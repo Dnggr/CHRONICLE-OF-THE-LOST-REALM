@@ -721,3 +721,38 @@ summaries, not private or verbatim chat transcripts.
 - Open: Halla has no portrait; her arc is optional and a hero who
   starts it late gets no payoff; the shunned hero can still "rest" and
   be left bread by the old scene.
+
+## 2026-12-05 — The world remembers: survival epilogue and call-backs
+
+- The common ending is no longer abrupt. `event7_survival_coda` now
+  leads into `assets/scenes/epilogue_survival.json`: Jessa Oddy and
+  Tilde, the archive page, bring the year's blank leaf of the Chronicle
+  to the Lamb and Latch. `epilogue_tidings` reports what each place
+  became (22 outcome-gated topics), `epilogue_names` reads this run's
+  dead and puts the living in the margin, `epilogue_year` lets the hero
+  name the year. The game's last scene is now `epilogue_last_leaf`,
+  with variants for each love partner (mira, karr, orin).
+- Seventeen call-backs now read flags from Events 1-3 and the Dragon
+  that nothing used: the Salt Road hanging and last bell, the Kirrens,
+  Farrant spared or hanged, the seed thief, Sorne's farewell, Rane,
+  Ansa Pell, the schism outcome, Hendrik's tools, Mara Dain, Ioan
+  Brek, Joss Harrow. Each is a person acting on what they heard, and
+  several open a way past a dice check. New scenes: `event5_precinct*`,
+  `event7_sorne_steps`, `event7_epilogue_tower`, `event7_epilogue_row`.
+- Fixed: Temple call-backs in Events 4 and 5 were gated on
+  `sun_temple_destroyed`, which no scene ever sets. They now use
+  `sun_temple_schism == 'resolved'` and the outcome.
+- Decided: the ruin above the prologue village is "the hill shrine, a
+  daughter-house of the Sun Temple in the Capital".
+- Invented canon, awaiting the user's yes or no: Hendrik's sister Ansa
+  is Ansa Pell of the Capital and Jory Pell is his nephew (merges two
+  Ansas); a spared Farrant becomes gallery door-ward; Clerk Pask of
+  Brinehithe is the seed thief's brother; yearly leaves and year-names
+  of the Chronicle; Sorne's forty Temple lamps.
+- Open: name collisions (Jory Pask and Jory Pell, two Josses, the Pask
+  family); `event7_epilogue_road` still says nobody knows the hero's
+  face; no pictures for any scene added today; `world_flags.reckoner`
+  and `orin_inquiry` are set and unread; `docs/story_timeline.md` does
+  not list today's flags; nothing was checked on a phone. Today's
+  story was written by sub-agents and checked by the scene-graph and
+  play-through tests, not read end to end.

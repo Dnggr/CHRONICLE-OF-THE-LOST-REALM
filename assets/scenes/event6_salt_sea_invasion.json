@@ -591,7 +591,7 @@
         "label": "Run for the south capstan, the one with the wheel chalked on it",
         "preview": "You dressed that pawl yourself. You know what it will hold.",
         "condition": "flags.invasion_pawl_dressed == true",
-        "aftermath": "There are soldiers on the bars, and they are heaving out of time. You do not take a bar. You stand at the drum where the old shipwright cannot be, and you call the stroke off the pawl, because you know its sound.\n\nIt drops into every tooth. Not one heave is given back to the sea.",
+        "aftermath": "There are soldiers on the bars, and they are heaving out of time. You take the bar nearest the drum, where you can hear the pawl, and you call the stroke off it over Torvald's, because you know its sound.\n\nIt drops into every tooth. Not one heave is given back to the sea.",
         "outcomeSuccessNode": "event6_chain_holds",
         "effects": {
           "reputation.commonfolk": 1,

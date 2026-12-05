@@ -34,7 +34,7 @@ class HistoryScreen extends StatelessWidget {
                 child: Text(
                   'No hero has fallen yet. The Chronicle is still blank.',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.merriweather(color: Colors.black54),
+                  style: GoogleFonts.pixelifySans(color: Theme.of(context).hintColor),
                 ),
               ),
             )
@@ -43,7 +43,7 @@ class HistoryScreen extends StatelessWidget {
               children: [
                 _HistoryStats(world: world),
                 const SizedBox(height: 20),
-                Text('Fallen Heroes', style: GoogleFonts.cinzel(fontSize: 18)),
+                Text('Fallen Heroes', style: GoogleFonts.silkscreen(fontSize: 18)),
                 const SizedBox(height: 8),
                 ...heroes.reversed.map((hero) => Card(
                       margin: const EdgeInsets.symmetric(vertical: 6),
@@ -66,9 +66,9 @@ class HistoryScreen extends StatelessWidget {
                                 padding: const EdgeInsets.only(top: 4),
                                 child: Text(
                                   'Relics left behind: ${hero.relicsLeft.join(', ')}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.black54,
+                                    color: Theme.of(context).hintColor,
                                   ),
                                 ),
                               ),
@@ -116,13 +116,12 @@ class _HistoryStats extends StatelessWidget {
         : causeCounts.entries.reduce((a, b) => a.value >= b.value ? a : b);
 
     return Card(
-      color: const Color(0xFFEFE8D8),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('The Realm', style: GoogleFonts.cinzel(fontSize: 16)),
+            Text('The Realm', style: GoogleFonts.silkscreen(fontSize: 16)),
             const SizedBox(height: 8),
             _StatLine('Current year', '${world.currentYear}'),
             _StatLine('Monarch', world.monarchInPower),
@@ -145,7 +144,7 @@ class _HistoryStats extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 'World flags: ${world.worldFlags.entries.map((e) => '${e.key}=${e.value}').join(', ')}',
-                style: const TextStyle(fontSize: 11, color: Colors.black45),
+                style: TextStyle(fontSize: 11, color: Theme.of(context).hintColor),
               ),
             ],
           ],

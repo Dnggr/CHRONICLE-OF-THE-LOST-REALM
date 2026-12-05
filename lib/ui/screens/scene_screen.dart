@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 
 import '../../engine/game_controller.dart';
 import '../../engine/settings_controller.dart';
 import '../../models/scene_log_entry.dart';
 import '../../models/scene_node.dart';
+import '../pixel.dart';
 import '../widgets/choice_button.dart';
 import '../widgets/narrative_text.dart';
 import '../widgets/stat_bar.dart';
@@ -53,6 +54,10 @@ class SceneScreen extends StatefulWidget {
 class _SceneScreenState extends State<SceneScreen> {
   final _scrollController = ScrollController();
 
+  /// Sits just above the previous entry's "you chose" line. See
+  /// [_followNarrativeReveal].
+  final _anchorKey = GlobalKey();
+
   @override
   void dispose() {
     _scrollController.dispose();
@@ -78,11 +83,23 @@ class _SceneScreenState extends State<SceneScreen> {
   /// rather than reconciled, since this one already covers every case
   /// that mattered (a fresh scene always animates in, so its own line
   /// completions always carry the scroll down to meet it).
+  ///
+  /// PROBLEM (pixel UI pass): following all the way to the bottom worked
+  /// while scenes were three lines long. With longer passages it scrolled
+  /// the opening of the new passage - and the reaction to the choice just
+  /// made - off the top of the screen before anyone could read them.
+  /// SOLUTION: follow the growing text only until the player's last
+  /// choice reaches the top of the viewport, then hold still. The reader
+  /// scrolls the rest at their own pace.
   void _followNarrativeReveal() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!_scrollController.hasClients) return;
+      final anchor = _anchorKey.currentContext?.findRenderObject();
+      if (!_scrollController.hasClients || anchor == null) return;
+      final anchorTop =
+          RenderAbstractViewport.of(anchor).getOffsetToReveal(anchor, 0).offset;
+      final position = _scrollController.position;
       _scrollController.animateTo(
-        _scrollController.position.maxScrollExtent,
+        anchorTop.clamp(position.minScrollExtent, position.maxScrollExtent),
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOut,
       );
@@ -107,7 +124,6 @@ class _SceneScreenState extends State<SceneScreen> {
             context.watch<SettingsController>().settings.showRollBanner;
 
         return Scaffold(
-          backgroundColor: const Color(0xFFE9E2D3), // parchment page
           body: SafeArea(
             child: Column(
               children: [
@@ -116,11 +132,11 @@ class _SceneScreenState extends State<SceneScreen> {
                 // above, and GameController only ever has those non-null
                 // while character is also non-null.
                 StatBar(character: controller.character!),
-                Container(height: 3, color: Colors.amber[800]),
+                Container(height: Px.unit, color: Px.of(context).text),
                 Expanded(
                   child: SingleChildScrollView(
                     controller: _scrollController,
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -128,6 +144,9 @@ class _SceneScreenState extends State<SceneScreen> {
                           _LogEntryView(
                             entry: controller.sceneLog[i],
                             isLatest: i == controller.sceneLog.length - 1,
+                            anchorKey: i == controller.sceneLog.length - 2
+                                ? _anchorKey
+                                : null,
                             arcTitle: i == controller.sceneLog.length - 1 &&
                                     controller.currentScene?.nodeType ==
                                         StoryNodeType.worldEvent
@@ -162,6 +181,7 @@ class _SceneScreenState extends State<SceneScreen> {
 class _LogEntryView extends StatelessWidget {
   final SceneLogEntry entry;
   final bool isLatest;
+  final Key? anchorKey;
   final String? arcTitle;
   final bool animateNarrative;
   final GameController controller;
@@ -171,6 +191,7 @@ class _LogEntryView extends StatelessWidget {
   const _LogEntryView({
     required this.entry,
     required this.isLatest,
+    this.anchorKey,
     this.arcTitle,
     required this.animateNarrative,
     required this.controller,
@@ -209,6 +230,7 @@ class _LogEntryView extends StatelessWidget {
             animate: animateNarrative,
             onRevealProgress: onNarrativeReveal,
           ),
+          SizedBox(key: anchorKey),
           // PROBLEM: the choices-vs-recap swap used to happen instantly,
           // mid-frame, with no transition at all - the single biggest
           // contributor to the "clicking a choice sucks" complaint.
@@ -245,25 +267,10 @@ class _LogEntryView extends StatelessWidget {
           // above) would have it competing for attention with that
           // animation.
           if (showingRecap && entry.chosenAftermath != null)
-            Container(
-              margin: const EdgeInsets.only(left: 20, bottom: 8, top: 4),
-              padding: const EdgeInsets.only(left: 12),
-              decoration: BoxDecoration(
-                border: Border(
-                    left: BorderSide(color: Colors.brown.withOpacity(0.24))),
-              ),
-              child: Text(
-                entry.chosenAftermath!,
-                style: GoogleFonts.merriweather(
-                  fontSize: 13,
-                  height: 1.5,
-                  fontStyle: FontStyle.italic,
-                  color: Colors.brown[600],
-                ),
-              ),
-            ),
-          if (showingRecap)
-            Divider(color: Colors.brown.withOpacity(0.15), height: 24),
+            // NarrativeText, not Text: aftermath lines use the same
+            // `@Name:` dialogue and `_emphasis_` markup as scenes do.
+            NarrativeText(text: entry.chosenAftermath!),
+          if (showingRecap) const SizedBox(height: 14),
         ],
       ),
     );
@@ -336,21 +343,17 @@ class _RecapLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = Px.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.only(top: 12, bottom: 8),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.subdirectory_arrow_right,
-              size: 14, color: Colors.brown[400]),
-          const SizedBox(width: 6),
+          Text('> ', style: Px.title(12, Px.gold)),
           Expanded(
             child: Text(
               entry.chosenLabel ?? '',
-              style: GoogleFonts.merriweather(
-                fontSize: 13,
-                fontStyle: FontStyle.italic,
-                color: Colors.brown[500],
-              ),
+              style: Px.body(14, c.muted, weight: FontWeight.w600, height: 1.3),
             ),
           ),
         ],
@@ -359,8 +362,8 @@ class _RecapLine extends StatelessWidget {
   }
 }
 
-/// A quiet scale marker. It tells the reader an arc has turned without
-/// interrupting the prose with a modal or a game-like chapter screen.
+/// A chapter plate. It marks that an arc has turned without stopping the
+/// prose for a modal.
 class _ArcTitleCard extends StatelessWidget {
   final String title;
 
@@ -369,23 +372,19 @@ class _ArcTitleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 18),
-      child: Column(
-        children: [
-          Divider(color: Colors.brown.withOpacity(0.25)),
-          const SizedBox(height: 8),
-          Text(
-            title.toUpperCase(),
+      padding: const EdgeInsets.only(bottom: 18, top: 6),
+      child: SizedBox(
+        width: double.infinity,
+        child: PxBox(
+          fill: Px.ink,
+          border: Px.gold,
+          shadow: Px.unit,
+          child: Text(
+            title,
             textAlign: TextAlign.center,
-            style: GoogleFonts.cinzel(
-              fontSize: 13,
-              letterSpacing: 1.3,
-              color: Colors.brown[700],
-            ),
+            style: Px.title(13, Px.gold),
           ),
-          const SizedBox(height: 8),
-          Divider(color: Colors.brown.withOpacity(0.25)),
-        ],
+        ),
       ),
     );
   }
@@ -399,13 +398,14 @@ class _WorldEventNotice extends StatelessWidget {
   const _WorldEventNotice({required this.text});
 
   static const _notices = <String, String>{
-    'event1_coda': 'Approaching world event · The War with the Northern Reach',
-    'event2_coda': 'The realm is changing again.',
-    'event3_coda': 'Approaching world event · Sickness in the Hollow Reaches',
-    'event4_coda': 'Approaching world event · The Succession Crisis',
-    'event5_coda': 'Approaching world event · Strange sails in the west',
-    'event6_coda': 'Approaching world event · The Dark Legion',
-    'event7_realm_falls': 'The final world event is approaching.',
+    'event1_coda': 'War is gathering in the Northern Reach.',
+    'event2_coda': 'Smoke over Skell Ridge.',
+    'event3_coda': 'Smoke over Skell Ridge.',
+    'dragon_coda': 'Sickness is spreading in the Hollow Reaches.',
+    'event4_coda': 'The King is dying. The court is counting heirs.',
+    'event5_coda': 'Strange sails in the west.',
+    'event6_coda': 'The Dark Legion is coming.',
+    'event7_realm_falls': 'The last world event is close.',
   };
 
   static String? forScene(String sceneId) => _notices[sceneId];
@@ -416,16 +416,12 @@ class _WorldEventNotice extends StatelessWidget {
       padding: const EdgeInsets.only(top: 14, bottom: 4),
       child: Row(
         children: [
-          Container(width: 18, height: 1, color: Colors.brown[400]),
+          Container(width: 9, height: 9, color: Px.gold),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              text.toUpperCase(),
-              style: GoogleFonts.merriweather(
-                fontSize: 10,
-                letterSpacing: 0.9,
-                color: Colors.brown[500],
-              ),
+              text,
+              style: Px.body(14, Px.of(context).muted, weight: FontWeight.w600),
             ),
           ),
         ],
@@ -442,22 +438,17 @@ class _CheckResultBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final success = result.success as bool;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: success
-            ? Colors.green.withOpacity(0.12)
-            : Colors.red.withOpacity(0.12),
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Text(
-        'Roll: ${result.roll} + ${result.modifier} = ${result.total} '
-        'vs DC ${result.difficultyClass} - ${success ? "Success" : "Failure"}',
-        style: TextStyle(
-          color: success ? Colors.green[800] : Colors.red[800],
-          fontWeight: FontWeight.w600,
-          fontSize: 13,
+    final color = success ? Px.verdigris : Px.oxblood;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8, top: 4),
+      child: PxBox(
+        fill: color,
+        border: color,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+        child: Text(
+          '${success ? "Success" : "Failure"}. Rolled ${result.roll} + '
+          '${result.modifier} = ${result.total} against ${result.difficultyClass}.',
+          style: Px.body(14, Px.vellum, weight: FontWeight.w600, height: 1.2),
         ),
       ),
     );
@@ -503,40 +494,39 @@ class _BottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = context.read<GameController>();
+    final c = Px.of(context);
+
+    void open(Widget screen) => Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => screen));
+
+    Widget tab(String label, VoidCallback onTap) => Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: PxButton(
+              onTap: onTap,
+              fill: c.page,
+              border: c.text,
+              padding: const EdgeInsets.symmetric(vertical: 11),
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                style: Px.title(11, c.text),
+              ),
+            ),
+          ),
+        );
 
     return Container(
-      color: const Color(0xFFCFC7B8),
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      decoration: BoxDecoration(
+        color: c.panel,
+        border: Border(top: BorderSide(color: c.text, width: Px.unit)),
+      ),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          IconButton(
-            icon: const Icon(Icons.home_outlined),
-            tooltip: 'Main Menu',
-            onPressed: controller.goToMainMenu,
-          ),
-          IconButton(
-            icon: const Icon(Icons.menu_book),
-            tooltip: 'Journal',
-            onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const JournalScreen()),
-              );
-            },
-          ),
-          const IconButton(
-            icon: Icon(Icons.inventory_2_outlined),
-            onPressed: null, // Phase 2: build inventory screen
-          ),
-          IconButton(
-            icon: const Icon(Icons.settings_outlined),
-            tooltip: 'Settings',
-            onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const SettingsScreen()),
-              );
-            },
-          ),
+          tab('Menu', controller.goToMainMenu),
+          tab('Journal', () => open(const JournalScreen())),
+          tab('Settings', () => open(const SettingsScreen())),
         ],
       ),
     );

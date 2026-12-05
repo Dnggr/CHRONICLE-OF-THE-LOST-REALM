@@ -18,6 +18,10 @@ mark a route complete because an NPC merely has a registry entry or one scene.
 - [x] Scene-log reveal animation, minimalist choice rows, and quiet event
   approach notices.
 - [x] NPC registry, timeline, route matrix, and project-memory documentation.
+- [x] The Dragon of Skell Ridge world event (37 scenes, about 13 choice points
+  on any one path, four outcomes), between Events 2/3 and Event 4.
+- [x] Pixel-art UI kit (`lib/ui/pixel.dart`) applied to every screen; dark
+  mode now reaches the reading screen.
 
 ## Priority 1 — reading-first vertical slice
 
@@ -91,6 +95,14 @@ Build these before adding more world events or combat systems.
      unused.
 
 ## Priority 2 — interludes and lore density
+
+- [ ] Dragon follow-ups: pay off the orphaned or stolen egg (Quill, Karr,
+  Marrow's court) in Event 5; a Tally return scene for `dragon_promised_tally`;
+  Wren and Pip (`dragon_pip`) in a later coda. The event is under rule 10's
+  20-30 choice-point floor and can take a texture pass.
+- [ ] The remaining catalogued minor events are still unauthored: Counterfeit
+  Coin Crisis, Undead Stirring, Royal Wedding/Funeral, Comet Year, Mercenary
+  Company War.
 
 - [ ] Add 2–4 reading interludes between every major-event pair. Use travel,
   meals, work, letters, rumors, arguments, and aftermath.

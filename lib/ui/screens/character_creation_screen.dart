@@ -82,7 +82,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     final portrait = Portraits.all[_portraitIndex];
 
     return Scaffold(
-      backgroundColor: const Color(0xFF1B1712),
+      backgroundColor: const Color(0xFF1F1A24),
       body: SafeArea(
         child: Column(
           children: [
@@ -101,9 +101,9 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                   Text(
                     'Chronicle of the Lost Realm',
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.cinzel(
+                    style: GoogleFonts.silkscreen(
                       color: Colors.amber[100],
-                      fontSize: 22,
+                      fontSize: 16,
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -145,9 +145,14 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                       ),
                       Expanded(
                         child: Center(
-                          child: CircleAvatar(
-                            radius: 36,
-                            backgroundColor: portrait.color,
+                          child: Container(
+                            width: 72,
+                            height: 72,
+                            decoration: BoxDecoration(
+                              color: portrait.color,
+                              border: Border.all(
+                                  color: Colors.amber[200]!, width: 3),
+                            ),
                             child: Icon(portrait.icon, color: Colors.white, size: 32),
                           ),
                         ),
@@ -189,7 +194,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                   Text(
                     'Your race/origin - determines how the world reacts to '
                     'you throughout the story.',
-                    style: GoogleFonts.merriweather(
+                    style: GoogleFonts.pixelifySans(
                       color: Colors.white54,
                       fontSize: 11,
                       fontStyle: FontStyle.italic,
@@ -249,18 +254,19 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                               );
                             },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.amber[800],
+                        backgroundColor: const Color(0xFFC9A227),
+                    foregroundColor: const Color(0xFF1F1A24),
                         disabledBackgroundColor: Colors.white12,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                       ),
-                      child: const Text('Begin!'),
+                      child: const Text('Begin the chronicle'),
                     ),
                   ),
                   if (_archetype == null)
                     const Padding(
                       padding: EdgeInsets.only(top: 8),
                       child: Text(
-                        'Pick an Origin below to continue.',
+                        'Pick an origin above to continue.',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: Colors.white38, fontSize: 12),
                       ),
@@ -285,7 +291,7 @@ class _SectionLabel extends StatelessWidget {
       padding: const EdgeInsets.only(top: 18, bottom: 6),
       child: Text(
         text,
-        style: GoogleFonts.cinzel(
+        style: GoogleFonts.silkscreen(
           color: Colors.amber[300],
           fontSize: 13,
           letterSpacing: 0.5,
@@ -315,17 +321,17 @@ class _DarkDropdown<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return DropdownButtonFormField<T>(
       value: value,
-      dropdownColor: const Color(0xFF262019),
-      style: const TextStyle(color: Colors.white),
+      dropdownColor: const Color(0xFF2E2733),
+      style: GoogleFonts.pixelifySans(color: Colors.white, fontSize: 15),
       decoration: InputDecoration(
         contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(color: Colors.amber[700]!),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.zero,
         ),
         focusedBorder: OutlineInputBorder(
           borderSide: BorderSide(color: Colors.amber[400]!),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.zero,
         ),
       ),
       items: items
@@ -356,7 +362,7 @@ class _PerkCaption extends StatelessWidget {
         children: [
           Text(
             description,
-            style: GoogleFonts.merriweather(
+            style: GoogleFonts.pixelifySans(
               color: Colors.white54,
               fontSize: 11,
               fontStyle: FontStyle.italic,
@@ -412,8 +418,8 @@ class _StatDistribution extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFF262019),
-        borderRadius: BorderRadius.circular(10),
+        color: const Color(0xFF2E2733),
+        borderRadius: BorderRadius.zero,
         border: Border.all(color: Colors.white12),
       ),
       child: Column(
@@ -492,16 +498,16 @@ class _ArchetypeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6),
-      color: isSelected ? Colors.amber.withOpacity(0.15) : const Color(0xFF262019),
+      color: isSelected ? Colors.amber.withOpacity(0.15) : const Color(0xFF2E2733),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.zero,
         side: BorderSide(
           color: isSelected ? Colors.amber[400]! : Colors.white12,
           width: isSelected ? 2 : 1,
         ),
       ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.zero,
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(14),
@@ -513,7 +519,7 @@ class _ArchetypeCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       archetype.displayName,
-                      style: GoogleFonts.cinzel(
+                      style: GoogleFonts.silkscreen(
                         color: Colors.amber[100],
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -527,7 +533,7 @@ class _ArchetypeCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 archetype.tagline,
-                style: GoogleFonts.merriweather(
+                style: GoogleFonts.pixelifySans(
                   color: Colors.white70,
                   fontSize: 12,
                   fontStyle: FontStyle.italic,
@@ -536,7 +542,7 @@ class _ArchetypeCard extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 archetype.description,
-                style: GoogleFonts.merriweather(
+                style: GoogleFonts.pixelifySans(
                   color: Colors.white60,
                   fontSize: 12,
                   height: 1.4,

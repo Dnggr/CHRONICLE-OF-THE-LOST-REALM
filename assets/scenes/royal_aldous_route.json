@@ -30,7 +30,7 @@
     "narrativeVariants": {"npc.ser_aldous_fenn.status == 'dead'": "The battlefield has been cleared badly. There are still bootprints in the mud, broken arrows under the grass, and a kettle boiling over a fire no one remembers to tend. You take the night watch beside the space where Aldous should have been.\n\nYou remember a man in a tavern calling you Aldric's pup. You remember Aldous saying grief was not the same thing as disorder. The silence is the answer to every question you did not ask in time.\n\nFar north, someone begins singing in a language you do not know. The tune carries over the dark fields like a promise neither army has earned."},
     "choices": [
       {"id":"royal_border_to_schism","label":"Carry the watch's lesson to the ruined Sun Temple","condition":"flags.sun_temple_destroyed == true","outcomeSuccessNode":"event3_empty_ground","effects":{"run_history":"Carried Aldous's border lesson toward the ruined Sun Temple"}},
-      {"id":"royal_border_to_plague","label":"Follow the sick soldiers toward the Hollow Reaches","condition":"flags.sun_temple_destroyed == false","outcomeSuccessNode":"event4_cough","effects":{"run_history":"Followed the wounded road toward the Hollow Reaches"}}
+      {"id":"royal_border_to_plague","label":"Follow the sick soldiers toward the Hollow Reaches","condition":"flags.sun_temple_destroyed == false","outcomeSuccessNode":"dragon_smoke","effects":{"run_history":"Followed the wounded road toward the Hollow Reaches"}}
     ]
   },
   {

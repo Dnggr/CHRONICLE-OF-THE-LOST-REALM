@@ -383,7 +383,7 @@
         "id": "war_to_plague",
         "label": "Follow the returning soldiers toward the Hollow Reaches",
         "condition": "origin.royal == false",
-        "outcomeSuccessNode": "event4_cough",
+        "outcomeSuccessNode": "dragon_smoke",
         "effects": {
           "run_history": "Followed reports of sickness from the northern camps"
         }
@@ -433,7 +433,7 @@
       {
         "id": "salt_checkin_to_plague",
         "label": "Follow the returning soldiers toward the Hollow Reaches",
-        "outcomeSuccessNode": "event4_cough",
+        "outcomeSuccessNode": "dragon_smoke",
         "effects": {
           "run_history": "Followed reports of sickness from the northern camps"
         }

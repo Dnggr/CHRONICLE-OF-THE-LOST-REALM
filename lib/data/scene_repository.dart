@@ -36,6 +36,9 @@ class SceneRepository {
     // same messenger scene that used to be the entire intro. See
     // npc_dialogue_and_routes.txt's CURRENT PLAYABLE SEQUENCE note.
     'assets/scenes/civilian_intro.json',
+    // Was committed but never listed here, so civilian_intro_messenger's
+    // only exit pointed at a scene that did not exist at runtime.
+    'assets/scenes/civilian_event_aldenmoor.json',
     'assets/scenes/royal_heir_route.json',
     'assets/scenes/royal_aldous_route.json',
     'assets/scenes/mira_talbot_route.json',
@@ -52,6 +55,10 @@ class SceneRepository {
     // validation, but its only entry choice is gated by sun_temple_destroyed.
     'assets/scenes/event2_northern_war.json',
     'assets/scenes/event3_sun_temple_schism.json',
+    // The Dragon of Skell Ridge sits on the road between the War/Schism
+    // codas and the Plague: every choice that used to lead straight to
+    // event4_cough now leads to dragon_smoke, and dragon_coda hands on.
+    'assets/scenes/event_dragon_skell_ridge.json',
     'assets/scenes/event4_hollow_plague.json',
     'assets/scenes/event5_succession_crisis.json',
     'assets/scenes/event6_salt_sea_invasion.json',

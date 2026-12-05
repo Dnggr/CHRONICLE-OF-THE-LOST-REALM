@@ -19,4 +19,17 @@ void main() {
     character.gold = 15;
     expect(evaluator.evaluate('gold >= 15'), isTrue);
   });
+
+  test('npc status conditions support != as well as ==', () {
+    final character = CharacterState(name: 'Test Hero');
+    final evaluator = ConditionEvaluator(
+      character: character,
+      world: WorldHistory(),
+    );
+
+    expect(evaluator.evaluate("npc.the_tollkeeper.status != 'dead'"), isTrue);
+    character.npcStatus['the_tollkeeper'] = 'dead';
+    expect(evaluator.evaluate("npc.the_tollkeeper.status != 'dead'"), isFalse);
+    expect(evaluator.evaluate("npc.the_tollkeeper.status == 'dead'"), isTrue);
+  });
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
+import '../pixel.dart';
 /// Renders narrative prose in a serif "book page" style, with an
 /// optional illustration dropped inline (matching the reference
 /// screenshot, where the image sits between two blocks of text).
@@ -41,8 +41,6 @@ class NarrativeText extends StatelessWidget {
   static final RegExp _dialoguePattern = RegExp(r'^@([^:]+):\s*(.*)$');
   static final RegExp _emphasisPattern = RegExp(r'_(.+?)_');
 
-  static const _proseColor = Color(0xFF2A2420);
-
   const NarrativeText({
     super.key,
     required this.text,
@@ -54,6 +52,7 @@ class NarrativeText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lines = text.split('\n');
+    final c = Px.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,12 +81,10 @@ class NarrativeText extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 2),
                   child: Text(
                     trimmed,
-                    style: GoogleFonts.merriweather(
-                      fontSize: 14,
-                      color: trimmed.startsWith('+')
-                          ? Colors.green[700]
-                          : Colors.red[700],
-                      fontWeight: FontWeight.w600,
+                    style: Px.body(
+                      15,
+                      trimmed.startsWith('+') ? Px.verdigris : Px.oxblood,
+                      weight: FontWeight.w600,
                     ),
                   ),
                 ),
@@ -105,11 +102,7 @@ class NarrativeText extends StatelessWidget {
                   TextSpan(
                     children: _emphasisSpans(
                       line,
-                      GoogleFonts.merriweather(
-                        fontSize: 16,
-                        height: 1.5,
-                        color: _proseColor,
-                      ),
+                      Px.body(17, c.text),
                     ),
                   ),
                 ),
@@ -261,49 +254,54 @@ class _RevealLineState extends State<_RevealLine>
   }
 }
 
-/// Screenplay-style dialogue block: an all-caps, letter-spaced speaker
-/// name, then the line indented below it. Deliberately kept in the same
-/// Merriweather serif family as the rest of the app (rather than
-/// switching to a literal Courier/monospace screenplay font) so
-/// dialogue doesn't visually clash with the surrounding prose - the
-/// STRUCTURE (name callout + indented line) is what was requested, not
-/// literal screenplay typesetting.
+/// A line of speech: the speaker's name on a small coloured plate, then
+/// their words set against a bar of the same colour. Each speaker keeps
+/// one colour for the whole game, so a long exchange can be followed by
+/// colour alone without re-reading the names.
 class _DialogueLine extends StatelessWidget {
   final String speaker;
   final String line;
 
   const _DialogueLine({required this.speaker, required this.line});
 
+  static const _plates = [
+    Px.oxblood,
+    Px.verdigris,
+    Color(0xFF3B5B8C),
+    Color(0xFF6B3F7A),
+    Color(0xFF8A5A2B),
+  ];
+
   @override
   Widget build(BuildContext context) {
+    // Sum of code units, not hashCode: it must be the same on every run.
+    final plate = _plates[
+        speaker.codeUnits.fold<int>(0, (a, b) => a + b) % _plates.length];
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: 7),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 24),
+          PxBox(
+            fill: plate,
+            border: plate,
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             child: Text(
-              speaker.toUpperCase(),
-              style: GoogleFonts.merriweather(
-                fontSize: 13,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1.6,
-                color: const Color(0xFF6B4B2A),
-              ),
+              speaker,
+              style: Px.body(13, Px.vellum, weight: FontWeight.w700, height: 1.1),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(left: 40, right: 12, top: 2),
+          Container(
+            margin: const EdgeInsets.only(left: Px.unit),
+            padding: const EdgeInsets.fromLTRB(11, 5, 8, 3),
+            decoration: BoxDecoration(
+              border: Border(left: BorderSide(color: plate, width: Px.unit)),
+            ),
             child: Text.rich(
               TextSpan(
                 children: NarrativeText._emphasisSpans(
                   line,
-                  GoogleFonts.merriweather(
-                    fontSize: 15,
-                    height: 1.4,
-                    color: NarrativeText._proseColor,
-                  ),
+                  Px.body(17, Px.of(context).text, height: 1.45),
                 ),
               ),
             ),
@@ -322,18 +320,20 @@ class _Illustration extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final path = 'assets/images/illustrations/$illustrationId.png';
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(8),
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: Px.of(context).text, width: Px.unit),
+      ),
       child: Image.asset(
         path,
         fit: BoxFit.cover,
         errorBuilder: (context, error, stackTrace) => Container(
           height: 180,
           alignment: Alignment.center,
-          color: Colors.black12,
+          color: Px.of(context).panel,
           child: Text(
             '[ illustration: $illustrationId ]',
-            style: const TextStyle(color: Colors.black45, fontSize: 12),
+            style: Px.body(12, Px.of(context).muted),
           ),
         ),
       ),

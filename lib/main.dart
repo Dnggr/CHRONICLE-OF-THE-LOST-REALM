@@ -7,6 +7,7 @@ import 'engine/save_manager.dart';
 import 'engine/settings_controller.dart';
 import 'ui/screens/character_creation_screen.dart';
 import 'ui/screens/main_menu_screen.dart';
+import 'ui/pixel.dart';
 import 'ui/screens/scene_screen.dart';
 
 Future<void> main() async {
@@ -56,11 +57,7 @@ class _ThemedApp extends StatelessWidget {
     return MaterialApp(
       title: 'Chronicle of the Lost Realm',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: Colors.amber,
-        brightness: settings.darkMode ? Brightness.dark : Brightness.light,
-      ),
+      theme: Px.theme(dark: settings.darkMode),
       // Global text-size setting: scales every Text widget in the app
       // via MediaQuery rather than threading a scale factor through
       // every widget individually.

@@ -23,10 +23,10 @@ class JournalScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('This Life', style: GoogleFonts.cinzel(fontSize: 18)),
+          Text('This Life', style: GoogleFonts.silkscreen(fontSize: 18)),
           Text(
             character.name,
-            style: const TextStyle(fontSize: 13, color: Colors.black54),
+            style: TextStyle(fontSize: 13, color: Theme.of(context).hintColor),
           ),
           const SizedBox(height: 8),
           if (history.isEmpty)
@@ -37,6 +37,12 @@ class JournalScreen extends StatelessWidget {
                   child: Text('• $h'),
                 )),
           const SizedBox(height: 24),
+          Text('Carried', style: GoogleFonts.silkscreen(fontSize: 18)),
+          const SizedBox(height: 8),
+          Text(character.inventory.isEmpty
+              ? 'Nothing but the road.'
+              : character.inventory.join(', ')),
+          const SizedBox(height: 24),
 
           // PROBLEM: the Honor System (Story & Systems Bible section 4)
           // had four reputation tracks and per-NPC trust, but nowhere
@@ -46,7 +52,7 @@ class JournalScreen extends StatelessWidget {
           // now" screen. Deliberately shown as raw signed numbers, not
           // a 0-100 bar - the bible's whole point was that these can go
           // negative and don't collapse into one good/evil axis.
-          Text('Reputation', style: GoogleFonts.cinzel(fontSize: 18)),
+          Text('Reputation', style: GoogleFonts.silkscreen(fontSize: 18)),
           const SizedBox(height: 8),
           _ReputationRow(label: 'Honor', value: character.reputation['honor'] ?? 0),
           _ReputationRow(label: 'Infamy', value: character.reputation['infamy'] ?? 0),
@@ -58,7 +64,7 @@ class JournalScreen extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               'People who remember you',
-              style: GoogleFonts.cinzel(fontSize: 13, color: Colors.black54),
+              style: GoogleFonts.silkscreen(fontSize: 13, color: Theme.of(context).hintColor),
             ),
             const SizedBox(height: 4),
             ...character.npcTrust.entries.map((entry) {
@@ -90,7 +96,7 @@ class JournalScreen extends StatelessWidget {
 
           const SizedBox(height: 24),
           Text('The Chronicle (past lives)',
-              style: GoogleFonts.cinzel(fontSize: 18)),
+              style: GoogleFonts.silkscreen(fontSize: 18)),
           const SizedBox(height: 8),
           if (deceased.isEmpty)
             const Text('No hero has yet fallen. You are the first.')
@@ -145,7 +151,7 @@ class _ReputationRow extends StatelessWidget {
               fontWeight: FontWeight.bold,
               color: value > 0
                   ? Colors.green[700]
-                  : (value < 0 ? Colors.red[700] : Colors.black54),
+                  : (value < 0 ? Colors.red[700] : Theme.of(context).hintColor),
             ),
           ),
         ],

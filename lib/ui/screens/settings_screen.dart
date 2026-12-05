@@ -117,10 +117,10 @@ class _SectionHeader extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 4),
       child: Text(
         title,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.bold,
-          color: Colors.black54,
+          color: Theme.of(context).hintColor,
           letterSpacing: 1.1,
         ),
       ),

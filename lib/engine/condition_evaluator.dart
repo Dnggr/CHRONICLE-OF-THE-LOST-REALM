@@ -19,7 +19,7 @@ import '../models/world_history.dart';
 ///                                      commonfolk (see Story & Systems Bible
 ///                                      section 4)
 ///   npc.<npc_id>.trust >= 3           (also <=, >, <, ==; negative allowed)
-///   npc.<npc_id>.status == 'dead'     absent from CharacterState.npcStatus
+///   npc.<npc_id>.status == 'dead'     (also !=) absent from CharacterState.npcStatus
 ///                                      implicitly means 'alive'
 ///
 /// This is intentionally NOT a full expression parser - it covers the
@@ -145,13 +145,16 @@ class ConditionEvaluator {
     // from npcStatus means 'alive' - see CharacterState.npcStatus's doc
     // comment for why only CHANGED statuses need an entry.
     final npcStatusCompare = RegExp(
-      r"^npc\.(\w+)\.status\s*==\s*'([^']*)'$",
+      r"^npc\.(\w+)\.status\s*(==|!=)\s*'([^']*)'$",
     ).firstMatch(expr);
     if (npcStatusCompare != null) {
       final npcId = npcStatusCompare.group(1)!;
-      final expected = npcStatusCompare.group(2)!;
+      final expected = npcStatusCompare.group(3)!;
       final actual = character.npcStatus[npcId] ?? 'alive';
-      return actual == expected;
+      // `!=` exists because the Tollkeeper's ending scene already used it:
+      // unsupported, it hid all three "he is alive" choices and left a
+      // living-Tollkeeper run with nothing to tap.
+      return (actual == expected) == (npcStatusCompare.group(2) == '==');
     }
 
     // Unknown expression format - fail safe by hiding the content rather

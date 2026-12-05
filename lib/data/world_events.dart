@@ -106,7 +106,9 @@ class WorldEvents {
         'A fixed mid-game story beat, or accelerated if a past '
         "playthrough's majorCanonEvents mentions the dragon by name. "
         'Elf-origin players can use old wards; Dwarf-origin players can '
-        'approach via tunnel networks.',
+        'approach via tunnel networks. PLAYABLE - see '
+        'assets/scenes/event_dragon_skell_ridge.json. The stage flag ends '
+        "at 'resolved'; dragon_egg_in_hand records who holds the egg.",
     legacyTieIn:
         "Strongest callback in the catalog - literally scales in "
         "difficulty based on a past character's failure against it.",

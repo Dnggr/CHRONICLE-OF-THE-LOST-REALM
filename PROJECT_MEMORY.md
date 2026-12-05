@@ -329,3 +329,50 @@ summaries, not private or verbatim chat transcripts.
   Wanderer and building the world-event tier once, shared - logged in
   npc_dialogue_and_routes.txt for the user to confirm or override.
 - Project total: 281 scenes, 20 files, zero issues.
+
+## 2026-12-05 — Pixel-art UI direction, Dragon of Skell Ridge, two soft-lock fixes
+
+- The user asked for the UI to become pixel art and for the story (world
+  events) and dialogue to continue. Illustrations and portrait art are
+  explicitly NOT a priority; placeholders stay.
+- This replaces the 2026-08-02 "parchment serif" look. The reading-first,
+  low-ornament intent of that entry still holds; only the visual language
+  changed.
+- `lib/ui/pixel.dart` is now the single source for the look: palette (ink,
+  vellum, oxblood, verdigris, gold), fonts (Silkscreen for headings,
+  Pixelify Sans for prose), `PxBox` (notched hard-edged panel with a solid
+  offset shadow) and `PxButton` (sinks when pressed), plus `Px.theme` for the
+  Material screens. New UI should compose these rather than hardcode colours.
+- Reading screen changes: square framed portrait, ten-segment health bar,
+  attributes in one row, boxed choices with previews, labelled Menu / Journal
+  / Settings buttons (the dead inventory icon is gone; the Journal now lists
+  what the hero carries), coloured name plates per speaker for `@Name:`
+  dialogue, and dark mode now applies to the reading screen.
+- Scroll behaviour changed: after a choice the view follows the new text only
+  until the chosen line reaches the top, so the choice's aftermath and the
+  opening of the next passage stay on screen.
+- Removed the engine's generic fallback aftermath ("The choice settles into
+  the room..."). A choice with no authored `aftermath` now shows nothing.
+  Aftermath text renders through `NarrativeText`, so it can use `@Name:` and
+  `_emphasis_`.
+- New world event: `assets/scenes/event_dragon_skell_ridge.json`, placed
+  between the War/Schism codas and the Plague. New NPCs in `npcs.dart`: Wren
+  Calloway, Ridge-Warden Dagna Holt, Brother Ansel Quill, Captain Isolde
+  Karr. Outcomes `appeased` / `bound` / `fled` / `slain` in
+  `world_flags.dragon_of_skell_outcome`. Elf and Dwarf origins each get their
+  own route; the Wanderer's `lore_dragon_rumor_known` is paid off in the
+  opening. `bound` unlocks a new choice in `event6_beachhead`. Flag reference
+  and open hooks are in `docs/story_timeline.md`.
+- Bugs found by the scene-graph check and fixed:
+  - `civilian_event_aldenmoor.json` was never listed in `SceneRepository`, so
+    the Civilian intro's only exit threw at runtime.
+  - `wanderer_tollkeeper_disposition` used `!=`, which the condition
+    evaluator did not support, hiding every choice when the Tollkeeper was
+    alive. The evaluator now supports `!=` for npc status (covered by a test).
+- Verified: `flutter analyze` has no errors, `flutter test` passes, all 338
+  scenes resolve with no dangling targets, and the menu, character creation
+  and reading screens were checked in a browser build in light and dark mode.
+  Not yet tested on a physical Android device.
+- Open follow-up: see the Dragon follow-ups and unauthored minor events in
+  `docs/production_priorities.md`. History, Journal and Settings inherit the
+  pixel theme but have not had a layout pass of their own.

@@ -120,6 +120,21 @@
     "narrative": "Two villages burn on opposite sides of the bay. Maren's people can fully defend only one before the invaders land in force. She does not dress the arithmetic up as courage.\n\n@Maren: Tell me which name I carry home. I will carry the other one myself.",
     "choices": [
       {
+        "id": "invasion_call_dragon",
+        "label": "Speak the oath of Skell Ridge into the west wind, and ask for what you are owed",
+        "condition": "flags.dragon_of_skell_outcome == 'bound'",
+        "preview": "A dragon on a far hill made you a promise.",
+        "aftermath": "You say it in the old court tongue, feeling foolish, with the smoke of two villages in your mouth. Nothing answers. Maren turns away to give her orders.\n\nThen the taste of iron comes up behind your teeth, and far inland the cloud tears open along a line. She crosses the bay once, low, older and greyer than you remembered, with something a third her size labouring in her wake. She does not burn the ships. She burns the water in front of them, a wall of steam a mile long, and the strange fleet backs its oars.\n\n@Maren: I'll carry neither name home, then. What in the deep did you just spend?",
+        "outcomeSuccessNode": "event6_repelled",
+        "effects": {
+          "world_flags.invasion_village_saved": "both",
+          "world_flags.dragon_debt_called": true,
+          "npc.maren_wick.trust": 2,
+          "reputation.commonfolk": 3,
+          "run_history": "Called the Dragon of Skell Ridge to the coast and saved both villages"
+        }
+      },
+      {
         "id": "invasion_save_cairn",
         "label": "Defend Cairnwake, where the children are gathered",
         "outcomeSuccessNode": "event6_repelled",

@@ -22,7 +22,7 @@ class DeathScreen extends StatelessWidget {
     final hero = controller.world.mostRecentHero;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF1B1712),
+      backgroundColor: const Color(0xFF1F1A24),
       body: SafeArea(
         child: Center(
           child: Padding(
@@ -32,7 +32,7 @@ class DeathScreen extends StatelessWidget {
               children: [
                 Text(
                   'The Chronicle Remembers',
-                  style: GoogleFonts.cinzel(
+                  style: GoogleFonts.silkscreen(
                     color: Colors.amber[200],
                     fontSize: 22,
                   ),
@@ -44,7 +44,7 @@ class DeathScreen extends StatelessWidget {
                     '${hero.yearOfDeath}, aged ${hero.ageAtDeath}.\n'
                     'Cause: ${hero.causeOfDeath}',
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.merriweather(
+                    style: GoogleFonts.pixelifySans(
                       color: Colors.white70,
                       fontSize: 14,
                       height: 1.5,
@@ -55,7 +55,7 @@ class DeathScreen extends StatelessWidget {
                   ...hero.majorCanonEvents.map(
                     (event) => Text(
                       '- $event',
-                      style: GoogleFonts.merriweather(
+                      style: GoogleFonts.pixelifySans(
                         color: Colors.white54,
                         fontSize: 12,
                       ),
@@ -65,7 +65,7 @@ class DeathScreen extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   'Their deeds are now canon. The world will remember.',
-                  style: GoogleFonts.merriweather(
+                  style: GoogleFonts.pixelifySans(
                     color: Colors.white38,
                     fontSize: 13,
                     fontStyle: FontStyle.italic,
@@ -75,7 +75,8 @@ class DeathScreen extends StatelessWidget {
                 ElevatedButton(
                   onPressed: controller.acknowledgeDeath,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.amber[800],
+                    backgroundColor: const Color(0xFFC9A227),
+                    foregroundColor: const Color(0xFF1F1A24),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 32,
                       vertical: 14,

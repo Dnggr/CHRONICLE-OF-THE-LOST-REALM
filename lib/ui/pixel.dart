@@ -1,0 +1,228 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+/// The whole pixel-art look lives here: one palette, two fonts, one
+/// hard-edged box, one button. Screens compose these instead of each
+/// hardcoding its own browns and ambers, which is also what finally lets
+/// the dark-mode setting reach the reading screen.
+class Px {
+  static const ink = Color(0xFF1F1A24);
+  static const inkPanel = Color(0xFF2E2733);
+  static const vellum = Color(0xFFE8DCB8);
+  static const vellumShade = Color(0xFFD3C59B);
+  static const oxblood = Color(0xFF8C2F39);
+  static const verdigris = Color(0xFF3F7D6E);
+  static const gold = Color(0xFFC9A227);
+
+  /// One pixel of the UI grid. Borders, notches and shadows are all
+  /// multiples of this so edges line up like sprite art.
+  static const unit = 3.0;
+
+  /// Page colours for the current brightness.
+  static ({Color page, Color panel, Color text, Color muted}) of(
+      BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return dark
+        ? (
+            page: ink,
+            panel: inkPanel,
+            text: vellum,
+            muted: const Color(0xFFA89F8A),
+          )
+        : (
+            page: vellum,
+            panel: vellumShade,
+            text: ink,
+            muted: const Color(0xFF6B5F58),
+          );
+  }
+
+  /// Headings and labels: Silkscreen. Prose and everything else:
+  /// Pixelify Sans, which stays readable across long passages.
+  static TextStyle title(double size, Color color) =>
+      GoogleFonts.silkscreen(fontSize: size, color: color, height: 1.25);
+
+  static TextStyle body(
+    double size,
+    Color color, {
+    FontWeight weight = FontWeight.w400,
+    double height = 1.5,
+  }) =>
+      GoogleFonts.pixelifySans(
+        fontSize: size,
+        color: color,
+        fontWeight: weight,
+        height: height,
+      );
+
+  static ThemeData theme({required bool dark}) {
+    final page = dark ? ink : vellum;
+    final panel = dark ? inkPanel : vellumShade;
+    final text = dark ? vellum : ink;
+    final base = ThemeData(
+      useMaterial3: true,
+      brightness: dark ? Brightness.dark : Brightness.light,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: gold,
+        brightness: dark ? Brightness.dark : Brightness.light,
+        surface: page,
+        onSurface: text,
+        primary: dark ? gold : oxblood,
+      ),
+      scaffoldBackgroundColor: page,
+    );
+    final edge = Border.all(color: text, width: unit);
+    const square = RoundedRectangleBorder();
+    return base.copyWith(
+      textTheme: GoogleFonts.pixelifySansTextTheme(base.textTheme),
+      appBarTheme: AppBarTheme(
+        backgroundColor: panel,
+        foregroundColor: text,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        titleTextStyle: title(16, text),
+        shape: Border(bottom: BorderSide(color: text, width: unit)),
+      ),
+      cardTheme: CardThemeData(
+        color: panel,
+        elevation: 0,
+        shape: Border.all(color: text, width: 2),
+      ),
+      dialogTheme: DialogThemeData(backgroundColor: page, shape: edge),
+      dividerTheme: DividerThemeData(color: text.withOpacity(0.25)),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(shape: square, elevation: 0),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(shape: square),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(shape: square),
+      ),
+    );
+  }
+}
+
+/// A hard-edged panel with one-pixel notched corners and a solid offset
+/// shadow: no blur, no radius, no anti-aliasing.
+class PxBox extends StatelessWidget {
+  final Widget child;
+  final Color fill;
+  final Color border;
+  final EdgeInsets padding;
+
+  /// Shadow offset in logical pixels; 0 draws the box flat.
+  final double shadow;
+
+  const PxBox({
+    super.key,
+    required this.child,
+    required this.fill,
+    required this.border,
+    this.padding = const EdgeInsets.all(12),
+    this.shadow = 0,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      painter: _PxPainter(fill, border, shadow),
+      child: Padding(
+        padding: padding + EdgeInsets.only(right: shadow, bottom: shadow),
+        child: child,
+      ),
+    );
+  }
+}
+
+class _PxPainter extends CustomPainter {
+  final Color fill;
+  final Color border;
+  final double shadow;
+
+  _PxPainter(this.fill, this.border, this.shadow);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const u = Px.unit;
+    final paint = Paint()..isAntiAlias = false;
+    final body = Offset.zero & Size(size.width - shadow, size.height - shadow);
+
+    // A rectangle with its four corner pixels knocked out.
+    void notched(Rect r, Color color) {
+      paint.color = color;
+      canvas.drawRect(Rect.fromLTRB(r.left + u, r.top, r.right - u, r.bottom),
+          paint);
+      canvas.drawRect(Rect.fromLTRB(r.left, r.top + u, r.right, r.bottom - u),
+          paint);
+    }
+
+    if (shadow > 0) {
+      notched(body.shift(Offset(shadow, shadow)), Colors.black.withOpacity(0.35));
+    }
+    notched(body, border);
+    notched(body.deflate(u), fill);
+  }
+
+  @override
+  bool shouldRepaint(_PxPainter old) =>
+      old.fill != fill || old.border != border || old.shadow != shadow;
+}
+
+/// A [PxBox] that sinks into its own shadow while pressed, the way a
+/// sprite button does. [pressed] holds it down from outside (used to keep
+/// the chosen dialogue option visibly pushed in).
+class PxButton extends StatefulWidget {
+  final Widget child;
+  final VoidCallback? onTap;
+  final Color fill;
+  final Color border;
+  final EdgeInsets padding;
+  final bool pressed;
+
+  const PxButton({
+    super.key,
+    required this.child,
+    required this.onTap,
+    required this.fill,
+    required this.border,
+    this.padding = const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+    this.pressed = false,
+  });
+
+  @override
+  State<PxButton> createState() => _PxButtonState();
+}
+
+class _PxButtonState extends State<PxButton> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final down = _down || widget.pressed;
+    return Semantics(
+      button: true,
+      enabled: widget.onTap != null,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onTap,
+        onTapDown: (_) => setState(() => _down = true),
+        onTapUp: (_) => setState(() => _down = false),
+        onTapCancel: () => setState(() => _down = false),
+        child: Padding(
+          // Same outer size either way, so pressing never shifts layout.
+          padding: down
+              ? const EdgeInsets.only(left: Px.unit, top: Px.unit)
+              : EdgeInsets.zero,
+          child: PxBox(
+            fill: widget.fill,
+            border: widget.border,
+            padding: widget.padding,
+            shadow: down ? 0 : Px.unit,
+            child: widget.child,
+          ),
+        ),
+      ),
+    );
+  }
+}

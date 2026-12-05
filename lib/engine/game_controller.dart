@@ -356,10 +356,13 @@ class GameController extends ChangeNotifier {
         nextSceneId = choice.outcomeSuccessNode;
       }
 
+      // No authored aftermath means no line at all. The old generic
+      // filler ("The choice settles into the room...") appeared under
+      // most choices and read as the story skipping; silence is honest.
       if (sceneLog.isNotEmpty) {
         sceneLog.last.chosenAftermath = lastCheckResult?.success == false
-            ? (choice.aftermathFailure ?? choice.aftermath ?? _defaultAftermath)
-            : (choice.aftermath ?? _defaultAftermath);
+            ? (choice.aftermathFailure ?? choice.aftermath)
+            : choice.aftermath;
       }
 
       activeCharacter.currentSceneId = nextSceneId;
@@ -397,10 +400,6 @@ class GameController extends ChangeNotifier {
       notifyListeners();
     }
   }
-
-  static const _defaultAftermath =
-      'The choice settles into the room. Someone hears it, someone reacts, '
-      'and the road carries the consequence forward.';
 
   Future<void> _handleDeath(String cause) async {
     final activeCharacter = character;

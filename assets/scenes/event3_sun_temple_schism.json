@@ -62,6 +62,6 @@
     "illustrationId": null,
     "narrative": "Someone must tend the sick in the Hollow Reaches soon. In the new hall, volunteers are already folding bandages. Beyond the city, a cough carries too long through a crowded inn.",
     "narrativeVariants": {"flags.sun_temple_schism_outcome == 'zealot_uprising'": "Someone must tend the sick in the Hollow Reaches soon. Bellik's watchmen close their gates early, and no one can say who will be allowed through them. Beyond the city, a cough carries too long through a crowded inn."},
-    "choices": [{"id":"schism_to_plague","label":"Travel toward the Hollow Reaches","outcomeSuccessNode":"event4_cough","effects":{"run_history":"Left the Sun Temple's aftermath for the Hollow Reaches"}}]
+    "choices": [{"id":"schism_to_plague","label":"Travel toward the Hollow Reaches","outcomeSuccessNode":"dragon_smoke","effects":{"run_history":"Left the Sun Temple's aftermath for the Hollow Reaches"}}]
   }
 ]

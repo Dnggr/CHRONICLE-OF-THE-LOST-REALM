@@ -1,95 +1,132 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../data/portraits.dart';
 import '../../models/character_state.dart';
+import '../pixel.dart';
 
-/// Recreates the top bar from the reference screenshot: portrait + name
-/// on the left, a grid of small stat readouts on the right.
+/// The top bar of the reading screen: framed portrait, name, a segmented
+/// health bar and gold on one line, then the six attributes in a row.
 ///
-/// STR/DEX/INT/WIS/CHA/CON matches Life in Adventure's D&D-style 6-stat
-/// system (see DEVLOG.md Session 4) - not a custom stat set.
-///
-/// PROBLEM: the avatar used to always show a plain letter regardless of
-/// character - once CharacterCreationScreen added a real Portrait
-/// picker (Session 5), the top bar needed to actually reflect it, or
-/// the picker would feel decorative. SOLUTION: look up
-/// character.portraitId in the Portraits registry and render its
-/// icon/color instead of a letter.
-///
-/// PROBLEM (UI pass, this session): health and gold just snapped to
-/// their new value the instant a choice applied an effect - easy to
-/// miss entirely if you weren't already looking at the top bar, and
-/// out of step with the rest of the pass's "make it relaxing to read"
-/// goal. SOLUTION: both readouts now animate through the change
-/// (a short count/crossfade) via AnimatedSwitcher + TweenAnimationBuilder,
-/// so a gold cost or a wound registers as something that visibly
-/// happened rather than a static number that was just... different now.
+/// STR/DEX/INT/WIS/CHA/CON matches the D&D-style 6-stat system (see
+/// DEVLOG.md Session 4) - not a custom stat set.
 class StatBar extends StatelessWidget {
   final CharacterState character;
 
   const StatBar({super.key, required this.character});
 
+  static const _attributes = {
+    'STR': 'strength',
+    'DEX': 'dexterity',
+    'INT': 'intelligence',
+    'WIS': 'wisdom',
+    'CHA': 'charisma',
+    'CON': 'constitution',
+  };
+
   @override
   Widget build(BuildContext context) {
-    final attrs = character.attributes;
+    final c = Px.of(context);
     final portrait = Portraits.byId(character.portraitId);
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: const BoxDecoration(
-        color: Color(0xFFCFC7B8), // parchment/tan like the reference
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      color: c.panel,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      child: Column(
         children: [
-          CircleAvatar(
-            radius: 26,
-            backgroundColor: portrait.color,
-            child: Icon(portrait.icon, color: Colors.white, size: 24),
+          Row(
+            children: [
+              PxBox(
+                fill: portrait.color,
+                border: c.text,
+                padding: const EdgeInsets.all(9),
+                child: Icon(portrait.icon, color: Colors.white, size: 22),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      character.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Px.title(14, c.text),
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        _HealthBar(
+                          current: character.healthCurrent,
+                          max: character.healthMax,
+                        ),
+                        const SizedBox(width: 8),
+                        _AnimatedReadout(
+                          text:
+                              '${character.healthCurrent}/${character.healthMax}',
+                        ),
+                        const Spacer(),
+                        Container(width: 9, height: 9, color: Px.gold),
+                        const SizedBox(width: 5),
+                        _AnimatedReadout(text: '${character.gold}'),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  character.name,
-                  style: GoogleFonts.cinzel(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              for (final entry in _attributes.entries)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 1.5),
+                    child: PxBox(
+                      fill: c.page,
+                      border: c.muted,
+                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      child: Text(
+                        '${entry.key} ${character.attributes[entry.value] ?? 0}',
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        style: Px.body(12, c.text,
+                            weight: FontWeight.w600, height: 1),
+                      ),
+                    ),
                   ),
                 ),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 4,
-                  children: [
-                    _StatChip(label: 'STR', value: attrs['strength'] ?? 0),
-                    _StatChip(label: 'DEX', value: attrs['dexterity'] ?? 0),
-                    _StatChip(label: 'INT', value: attrs['intelligence'] ?? 0),
-                    _StatChip(label: 'WIS', value: attrs['wisdom'] ?? 0),
-                    _StatChip(label: 'CHA', value: attrs['charisma'] ?? 0),
-                    _StatChip(label: 'CON', value: attrs['constitution'] ?? 0),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Icon(Icons.favorite, size: 14, color: Colors.red[700]),
-                    const SizedBox(width: 4),
-                    _AnimatedReadout(
-                      text: '${character.healthCurrent}/${character.healthMax}',
-                    ),
-                    const SizedBox(width: 12),
-                    const Icon(Icons.circle, size: 12, color: Colors.amber),
-                    const SizedBox(width: 4),
-                    _AnimatedReadout(text: '${character.gold}'),
-                  ],
-                ),
-              ],
-            ),
+            ],
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Ten hard squares. A wound empties a square, which reads faster at a
+/// glance than a number changing.
+class _HealthBar extends StatelessWidget {
+  final int current;
+  final int max;
+
+  const _HealthBar({required this.current, required this.max});
+
+  @override
+  Widget build(BuildContext context) {
+    final filled = max <= 0 ? 0 : (current * 10 / max).ceil().clamp(0, 10);
+    final empty = Px.of(context).muted.withOpacity(0.35);
+    return Semantics(
+      label: 'Health $current of $max',
+      child: Row(
+        children: [
+          for (var i = 0; i < 10; i++)
+            Container(
+              width: 7,
+              height: 10,
+              margin: const EdgeInsets.only(right: 2),
+              color: i < filled ? Px.oxblood : empty,
+            ),
         ],
       ),
     );
@@ -109,8 +146,6 @@ class _AnimatedReadout extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 260),
-      switchInCurve: Curves.easeOut,
-      switchOutCurve: Curves.easeIn,
       transitionBuilder: (child, animation) => FadeTransition(
         opacity: animation,
         child: SlideTransition(
@@ -124,30 +159,8 @@ class _AnimatedReadout extends StatelessWidget {
       child: Text(
         text,
         key: ValueKey(text),
-        style:
-            GoogleFonts.merriweather(fontSize: 13, fontWeight: FontWeight.w600),
-      ),
-    );
-  }
-}
-
-class _StatChip extends StatelessWidget {
-  final String label;
-  final int value;
-
-  const _StatChip({required this.label, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.08),
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Text(
-        '$label $value',
-        style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+        style: Px.body(13, Px.of(context).text,
+            weight: FontWeight.w600, height: 1),
       ),
     );
   }

@@ -245,6 +245,12 @@ class GameController extends ChangeNotifier {
       equipmentKit: equipmentKit,
       baseAttributes: baseAttributes,
     );
+    // Scene flags describe one hero's road (who hanged, who is loved,
+    // which stops were made). Left in place they made a second hero
+    // begin in the first one's finished world. What the dead leave
+    // behind lives in world.deceasedHeroes, not here.
+    world.worldFlags.clear();
+    await SaveManager.saveWorld(world);
     _loadCurrentScene();
     sceneLog = []; // fresh scroll for a fresh life
     _appendCurrentSceneToLog();

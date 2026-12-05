@@ -32,6 +32,17 @@
         }
       },
       {
+        "id": "succession_precinct",
+        "label": "First, walk round by the burnt precinct and see what became of it",
+        "preview": "You carried one corner of that coffin. Somebody there will remember which.",
+        "condition": "flags.sun_temple_schism == 'resolved'",
+        "aftermath": "You go down by the fish steps and across. Behind you the gate-tower thuds the quarter.",
+        "outcomeSuccessNode": "event5_precinct",
+        "effects": {
+          "run_history": "Went back to the Sun Temple precinct before the King died"
+        }
+      },
+      {
         "id": "succession_help_halvern",
         "label": "Cross to the Regent-Marshal and ask what needs doing",
         "preview": "A man with a list. Lists need hands.",
@@ -187,6 +198,182 @@
     ]
   },
   {
+    "sceneId": "event5_precinct",
+    "illustrationId": null,
+    "narrative": "The precinct is a quarter of an hour from the Vael Gate. You find you still know the way by the smell of lamp oil.\n\nThere are two pots on the Lamp Kitchen fire now. The inner door is a bench, set flat on four of the pillar stumps, and nine people are sitting on it in the noon sun with bowls. A place has been left at the near end. A carter who tries to take it is moved along, kindly, by a child.\n\n@Tansy: That one's kept. It's for whoever doesn't believe any of it. You can't have it unless you don't.\n\nBellik Thorne is sweeping round the bench legs. He sees you, and goes on to the end of his stroke before he straightens.\n\n@Bellik: I knew the boots. Sixth corner. You staggered worst.\n\n@Bellik: They've felted every bell in the city for the King. We'd none to felt. The Keeper asks whether that isn't the first time in twenty years this house has been ahead of the fashion.\n\nHe tips the broom-handle at the far side of the lane. A table stands in a porch there with one leg on a folded paper, and a serjeant beside it with nothing to do.\n\n@Bellik: He's in. He's always in. And the Pell woman's under the corn-hall arch, it being quarter-day. She asked me a month back whether you were dead. I said you weren't on my list.",
+    "narrativeVariants": {
+      "flags.sun_temple_schism == 'resolved' && flags.sun_temple_schism_outcome == 'zealot_uprising'": "The precinct is a quarter of an hour from the Vael Gate. You find you still know the way by the smell of lamp oil.\n\nThe gate is shut. There is a real chain on it now, and a hutch beside it with a slate roof, and in the hutch Bellik Thorne sits behind a book with his broom across his knees like a pike. On the west step, inside, one flagstone has been scrubbed paler than the rest.\n\n@Bellik: Name.\n\nYou give it. He writes it slowly, with his tongue between his teeth, and then turns the book round so that you can see he has spelled it right.\n\n@Bellik: Sixty-one today. He reads them every night. I asked him what he reads them for and he said, attendance. I said, that's no answer. He said it was the only one the Office holds.\n\nHe looks at the pale stone and away.\n\n@Bellik: I sweep that one last. I'd not have it thought I hurry.\n\nHe tips the broom-handle at the far side of the lane. A table stands in a porch there with one leg on a folded paper, and Serjeant Coyle beside it with nothing to do.\n\n@Bellik: He's in. He's always in. And the Pell woman's under the corn-hall arch, it being quarter-day. I've her name on forty pages. She comes regardless.",
+      "flags.sun_temple_schism == 'resolved' && flags.sun_temple_schism_outcome == 'faith_abandoned'": "The precinct is a quarter of an hour from the Vael Gate. You find you still know the way, though the smell of lamp oil has gone out of the lane.\n\nThe gate stands open on a brick, as it used to. The Lamp Kitchen is shuttered, and a bill for last harvest's hiring is still pasted across the shutter, with the day-rate struck through twice and written smaller each time. Somebody has sown beans between the pillar stumps.\n\nBellik Thorne is sweeping. There is nobody to sweep for. He goes round the beans.\n\n@Bellik: With the joints. Not across them.\n\nHe says it to the flagstones, and then sees you, and finishes the stroke before he straightens.\n\n@Bellik: I knew the boots. They've felted every bell in the city for the King. We sold ours for the metal in the spring. So you might say we were beforehand.\n\n@Bellik: Eleven came at dawn. They stand a while and go to work. I don't ask what they stood for. The Keeper would have asked. That was the difference between us.\n\nHe tips the broom-handle at the far side of the lane. A table stands in a porch there with one leg on a folded paper, and a serjeant beside it with nothing to do.\n\n@Bellik: He's in. Nothing to inquire into and he's in. And the Pell woman's under the corn-hall arch, it being quarter-day. She'd be glad of a face."
+    },
+    "choices": [
+      {
+        "id": "succession_precinct_ansa",
+        "label": "Go down to the corn-hall arch and find Ansa Pell",
+        "preview": "It is quarter-day. The flour price is being chalked up.",
+        "aftermath": "@Bellik: Tell her the broom's well. She asks after the broom. She does it to vex me.",
+        "outcomeSuccessNode": "event5_precinct_ansa"
+      },
+      {
+        "id": "succession_precinct_rane",
+        "label": "Cross the lane to the Inquisitor's table",
+        "preview": "He backed you once, or you him. He will have it written down which.",
+        "condition": "npc.inquisitor_rane.trust >= 1",
+        "aftermath": "Bellik Thorne watches you step off the precinct flags into the lane. He sweeps the place where you were standing.",
+        "outcomeSuccessNode": "event5_precinct_rane"
+      },
+      {
+        "id": "succession_precinct_leave",
+        "label": "Leave a copper in the pale ring by the gate, and go back up to the palace",
+        "preview": "You came to look. You have looked.",
+        "aftermath": "The ring is where it was. There is a bone button in it, and a child's tooth. You add a copper, and Bellik sweeps round all three.",
+        "outcomeSuccessNode": "event5_precinct_back",
+        "effects": {
+          "gold": -1
+        },
+        "condition": "gold >= 1"
+      },
+      {
+        "id": "succession_precinct_go",
+        "label": "Nod to Bellik Thorne, and go back up to the palace",
+        "preview": "The bells are thudding the hour. There is a king dying.",
+        "aftermath": "@Bellik: Mind the step. It's the one thing here that never burned, and it's had more people over than the fire did.",
+        "outcomeSuccessNode": "event5_precinct_back"
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_precinct_ansa",
+    "illustrationId": null,
+    "narrative": "The corn-hall arch is where the factors chalk the quarter's flour price, and where the wagon lists are nailed. Ansa Pell is on an upturned measure beneath the board, with a slate on her knee and her back to the wind. She copies the price down before she looks up.\n\n@Ansa: Forty-four the sack. It was thirty-eight. Sit, if you're stopping. Don't if you're not, I can't abide being stood over.\n\nShe has a little book sewn from factors' waste. Every page is a wagon list copied out fair, and against every list she has ruled a column of her own.\n\n@Ansa: You told me to leave the spoon out. So he's not buried, and if he's not buried he's somewhere, and if he's somewhere there's a list he's on. I've had every list they nail up here since. I'm on my fourth clerk. The third one moved to the river office to be shut of me.\n\nShe turns the book so you can read the heading of her column. It says _Not Answered._\n\n@Ansa: Nine wagoner's mates off that flour train. They'd written down the wagons. They'd written down the flour. I've six mothers now that come and sit with me quarter-days. We're a list ourselves.",
+    "narrativeVariants": {
+      "flags.schism_pell == 'buried'": "The corn-hall arch is where the factors chalk the quarter's flour price, and where the wagon lists are nailed. Ansa Pell is on an upturned measure beneath the board, with a slate on her knee and her back to the wind. She copies the price down before she looks up.\n\n@Ansa: Forty-four the sack. It was thirty-eight. Sit, if you're stopping. Don't if you're not, I can't abide being stood over.\n\n@Ansa: You told me to put the spoon in. I did. I've not been sorry. But I went to the corn-hall after and told them, he's buried, I saw the lid go on, now write him down dead. And they wouldn't. No body, no entry. He's to stay _absent from the train_ till the train comes back, and there is no train.\n\nShe taps the slate with one knuckle.\n\n@Ansa: So I come quarter-days and I ask it again. I'm on my fourth clerk. I'll not have him buried in one book and loose in another. A person ought to be the same in all of them.",
+      "flags.schism_pell == 'alone'": "The corn-hall arch is where the factors chalk the quarter's flour price, and where the wagon lists are nailed. Ansa Pell is on an upturned measure beneath the board, with a slate on her knee and her back to the wind. She copies the price down before she looks up.\n\n@Ansa: Forty-four the sack. It was thirty-eight. Sit, if you're stopping. Don't if you're not, I can't abide being stood over.\n\nOne hand stays in her apron pocket. It was in her apron pocket the last time you saw her.\n\n@Ansa: You never asked which I did. I thought about that after. Everyone else in that yard had an opinion, and you went and got under the coffin.\n\n@Ansa: I'll not tell you now, either. But I'll tell you what it bought. I come here quarter-days and I read every list they nail up, and I can do it without my hands shaking, because whichever it was, it was me that chose."
+    },
+    "choices": [
+      {
+        "id": "succession_ansa_owed",
+        "label": "Tell her that her brother Hendrik is dead, and what he said to tell her",
+        "preview": "You promised a wheelwright in Withy End. You never wrote it down.",
+        "condition": "npc.old_hendrik.status == 'dead' && flags.plague_ansa_told == 'owed'",
+        "aftermath": "You tell it standing, and then you sit, because she has not said anything.\n\n@You: He said to tell you he always knew what flour cost.\n\n@Ansa: He never. He'd a slate by the lathe and he rubbed it out every quarter and wrote it new. I saw it the once I went back.\n\nShe looks at the price on the board above her for a long time.\n\n@Ansa: Forty years I've sent him that. I thought it was all I had worth sending. I never once thought he was keeping it.\n\nShe wets her thumb and wipes her slate clean. Then she writes forty-four on it again, smaller, and under it the day.\n\n@Ansa: There's nobody to send it to. I'll keep it up all the same. Somebody at Withy End will want to know what he'd have known.\n\nShe gets up and pulls you down by the collar and kisses you on the forehead, hard, like stamping a sack.\n\n@Ansa: That's for coming yourself. A letter I could have burned.",
+        "outcomeSuccessNode": "event5_precinct_back",
+        "effects": {
+          "world_flags.plague_ansa_told": "told",
+          "reputation.honor": 1,
+          "reputation.commonfolk": 1,
+          "run_history": "Told Ansa Pell in person how her brother Hendrik died"
+        }
+      },
+      {
+        "id": "succession_ansa_letter",
+        "label": "Ask whether the letter from Withy End reached her",
+        "preview": "You wrote it at a dead man's bench. Letters go astray.",
+        "condition": "npc.old_hendrik.status == 'dead' && flags.plague_ansa_told == 'letter'",
+        "aftermath": "@Ansa: It came with the carrier in the wet. I'd it read to me by the clerk, the second one, the decent one. Then I had him read it again, with the door shut.\n\nShe takes it out of the back of the book. It has been folded so often that it has come into four pieces, and she has sewn it together again with flour-sack thread.\n\n@Ansa: You put in what he said about the flour. You needn't have. You could have written _he died quiet_ and I'd never have known there was more.\n\n@Ansa: I've told the factor here I want the price sent on to Withy End each quarter, same as ever. He said, to whom? I said, to the wheel shop. Whoever's in it. It's the shop that's owed.",
+        "outcomeSuccessNode": "event5_precinct_back",
+        "effects": {
+          "npc.ansa_pell.trust": 1,
+          "run_history": "Learned that the letter about Hendrik reached his sister"
+        }
+      },
+      {
+        "id": "succession_ansa_alive",
+        "label": "Tell her that Hendrik knows about Jory, and has set a draw-knife by for him",
+        "preview": "Her brother asked what the boy's hands were like. You could not tell him.",
+        "condition": "npc.old_hendrik.status != 'dead' && flags.plague_ansa_pell_known == true",
+        "aftermath": "@Ansa: You told Hendrik.\n\nShe says it flatly, and you cannot tell which way it will go.\n\n@Ansa: Forty years I've sent that man the price of flour and nothing else, so he'd not have to answer anything. And you've walked in and told him I've lost my boy.\n\n@You: He asked what Jory's hands were like.\n\nShe turns her own over on the slate and looks at them.\n\n@Ansa: Like his. Broad across and short in the thumb. He spoiled every spoon I gave him, working at it. I never said. I thought, that's Hendrik, that is, and I never said.\n\nShe opens the book and, at the foot of her column, writes a line that is not a wagon.\n\n@Ansa: _Draw-knife, Withy End, kept._ There. That's one thing answered. You can tell him it's on the list.",
+        "outcomeSuccessNode": "event5_precinct_back",
+        "effects": {
+          "npc.ansa_pell.trust": 2,
+          "npc.old_hendrik.trust": 1,
+          "run_history": "Carried word between Hendrik and his sister Ansa Pell"
+        }
+      },
+      {
+        "id": "succession_ansa_read",
+        "label": "Read the new wagon list aloud to her, top to bottom",
+        "preview": "She can copy figures. You are not sure she can read names.",
+        "aftermath": "You read it. Thirty-one names, the carriers of the autumn trains. She follows each one with her finger on the slate, as if the finger could read what she cannot.\n\nHe is not on it. You say so. She nods as she nodded in the precinct, quickly, to get it over.\n\n@Ansa: The clerk reads them too fast. He thinks it's a kindness. You went slow. I could hear each one not be him.\n\nShe puts a mark in her book.\n\n@Ansa: Go on up. They'll be wanting someone to carry a king. You're practised.",
+        "outcomeSuccessNode": "event5_precinct_back",
+        "effects": {
+          "npc.ansa_pell.trust": 1,
+          "reputation.commonfolk": 1,
+          "run_history": "Read the quarter-day wagon list to Ansa Pell"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_precinct_rane",
+    "illustrationId": null,
+    "narrative": "The Office of Inquiry is a porch, a table and a door that is never seen open. The table has one leg on a folded paper. Serjeant Coyle looks you over, and steps aside.\n\n@Coyle: You're expected. You're always expected, he says, it's only a matter of which day.\n\nHalvard Rane does not rise. The attendance book is open before him. The gloved hand holds it flat, and the burned one lies beside the ink where anyone may look at it.\n\n@Rane: Sit. There is no charge. You stood where I could see you, in the matter of the precinct, when it would have cost you nothing to stand elsewhere. I have it entered. I do not enter gratitude. There is no column.\n\nHe turns back some pages, and reads a line, and turns forward again.\n\n@Rane: The King will die this week. Then there will be a Hall of Claims, and a Herald, and a Roll with a leaf out of it. Yes. I know about the leaf. I was refused sight of it twice, and correctly. The Herald answers to form and to nothing else, and I had not the form.\n\n@Rane: I have it now. It took me eleven years to find. It is one sentence. I cannot use it, because the Office has no standing in a succession. You may have, by the end of the week. People like you generally do.",
+    "choices": [
+      {
+        "id": "succession_rane_form",
+        "label": "Ask him for the sentence",
+        "preview": "An Inquisitor is offering you a key. Ask what it opens.",
+        "aftermath": "@Rane: You stand. You do not touch the Roll. You say: _I, having standing, call for the leaf by its press and its shelf, and I will wait._ Third press, lowest shelf. Then you wait. That is the whole of it. The waiting is part of the form. My predecessors always spoke again, and so were held to have withdrawn.\n\nHe writes it on a slip, sands it, and holds it out in the burned hand. You understand that he has chosen the hand.\n\n@Rane: I do not ask what is on the leaf. I should like that noted. It is the first thing in twenty years I have helped to find without requiring to be told.\n\n@Coyle: He means good luck.\n\n@Rane: I mean what I said, Serjeant. It is a longer thing.",
+        "outcomeSuccessNode": "event5_precinct_back",
+        "effects": {
+          "world_flags.event5_rane_form": true,
+          "npc.inquisitor_rane.trust": 1,
+          "run_history": "Was taught the Herald's form of asking by Inquisitor Rane"
+        }
+      },
+      {
+        "id": "succession_rane_refuse",
+        "label": "Tell him you will not take a favour you cannot see the back of",
+        "preview": "He keeps a book. Everything in it is owed by somebody.",
+        "aftermath": "@Rane: That is prudent. I shall enter it as prudence.\n\nHe does. You watch him write it.\n\n@Rane: The sentence will keep. It has kept nine hundred years. But I will tell you one half of it for nothing, since I would not have you fail by my omission. When you have asked a herald a thing, stop speaking. Most people cannot.\n\n@Coyle: Mind the step. Quite a few don't.",
+        "outcomeSuccessNode": "event5_precinct_back",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Declined a favour from the Office of Inquiry"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_precinct_back",
+    "illustrationId": null,
+    "narrative": "You come back up to the Vael Gate as the hour thuds. The woman with the needle has moved on to the next tower. In the outer court the queue of petitioners has not grown shorter. It has only learned to sit.\n\nLady Marrow is still on the bench with her book. Her daughter still stands one pace behind and to the left. The Regent-Marshal has got as far as the south wall, where he is counting buckets.\n\n@Pie-seller: You've been down the hill. You've ash on your hem. Well, he's not died while you were gone, if that's what you ran for. Bench, ledger, or the gate. It's all there is.",
+    "choices": [
+      {
+        "id": "succession_back_halvern",
+        "label": "Cross to the Regent-Marshal and ask what needs doing",
+        "preview": "A man with a list. Lists need hands.",
+        "aftermath": "He does not look up from the buckets until he has finished the row. Then he looks up.",
+        "outcomeSuccessNode": "event5_halvern_table",
+        "effects": {
+          "npc.halvern_cotte.trust": 2,
+          "world_flags.succession_process": true,
+          "run_history": "Helped Regent-Marshal Halvern Cotte protect the succession process"
+        }
+      },
+      {
+        "id": "succession_back_marrow",
+        "label": "Go to the bench and ask Lady Marrow what she is waiting for",
+        "preview": "She has been waiting a long time. She may like to be asked.",
+        "aftermath": "She closes the book on one finger as you come, to keep a place she has not been reading.",
+        "outcomeSuccessNode": "event5_marrow",
+        "effects": {
+          "npc.lady_ysolde_marrow.trust": 1,
+          "run_history": "Asked Lady Ysolde Marrow to name her ambition openly"
+        }
+      },
+      {
+        "id": "succession_back_watch",
+        "label": "Stay under the gate arch and watch the watch change",
+        "preview": "Soldiers, keys, and the woman with the needle.",
+        "aftermath": "You find a dry stone under the arch. The pie-seller, seeing no custom in you, moves on down the queue.",
+        "outcomeSuccessNode": "event5_belltower",
+        "effects": {
+          "run_history": "Watched the Capital prepare for the King's death"
+        }
+      }
+    ]
+  },
+  {
     "sceneId": "event5_king",
     "illustrationId": null,
     "narrative": "A page finds you before the light goes. He is about eleven. He has been crying, and he is furious about it.\n\n@Page: His Grace wants somebody from outside. He said, not a lord, and not anybody who'll tell me I look better. You've got mud on you. Come on.\n\nThe King's chamber is too hot and smells of vinegar and oranges. A physician sleeps in a chair with his mouth open. The Regent-Marshal stands by the door with a writing-board, because somebody must witness what a king says, and he nods to you as to a clause he had expected.\n\nKing Aldric III is a small man in a nightcap. That is the first thing, and you cannot get past it. He has a road map spread over his knees, held flat by a prayer-book at one corner and a riding boot at the other.\n\n@King Aldric: You're from outside. Good. Sit. Not there, that's the physician's, he gets upset. What do onions cost?\n\nYou tell him.\n\n@King Aldric: Three coppers. They were one.\n\n@Halvern: When, Your Grace?\n\n@King Aldric: When I last bought one.\n\nHe thinks about it for some time.\n\n@King Aldric: I have never bought one. Somebody told me one. That's different, isn't it. I can see that's different.\n\nHe looks at you with pale, anxious, entirely sane eyes, like a clerk who has found the error in the ledger on the last day.\n\n@King Aldric: Tell me something else that's true. Anything. I have the afternoon.",
@@ -231,11 +418,27 @@
         "outcomeSuccessNode": "event5_king_maud"
       },
       {
-        "id": "succession_king_temple",
-        "label": "Tell him what stands where the Sun Temple stood",
-        "condition": "flags.sun_temple_destroyed == true",
-        "preview": "Empty ground, and the people who still climb to it.",
-        "aftermath": "You tell him. The bare ground. The people who still walk up at dawn, out of habit, and stand facing nothing.\n\n@King Aldric: Out of habit.\n\nHe nods slowly.\n\n@King Aldric: I was crowned out of habit. Nine years old. I wonder whether anybody has told them they may stop.\n\n@King Aldric: No. Don't tell them. I never liked being told.",
+        "id": "succession_king_temple_bench",
+        "label": "Tell him the precinct took its last door off the hinges and made a bench of it",
+        "preview": "He laid a stone there once. He may like to know what it carries.",
+        "condition": "flags.sun_temple_schism == 'resolved' && flags.sun_temple_schism_outcome == 'new_orthodoxy'",
+        "aftermath": "You tell him. The inner door set flat on four pillar stumps, and one place on it kept empty for whoever believes none of it.\n\n@King Aldric: I laid a stone there. I was twelve. They gave me a silver trowel, and a man stood behind me and did the actual laying.\n\nHe moves his hand on the map as if smoothing mortar.\n\n@King Aldric: A bench. That's better than anything I opened. Who sits in the empty place?\n\n@You: Nobody. That's the rule of it.\n\n@King Aldric: Then I've a seat in the precinct. Halvern. I qualify. Write that I qualify.",
+        "outcomeSuccessNode": "event5_king_maud"
+      },
+      {
+        "id": "succession_king_temple_watch",
+        "label": "Tell him there is a gate on the burnt precinct now, and a book of names at it",
+        "preview": "It is kept under a seal. Ask him whose.",
+        "condition": "flags.sun_temple_schism == 'resolved' && flags.sun_temple_schism_outcome == 'zealot_uprising'",
+        "aftermath": "You tell him. The gate, the chain, an old sexton made Captain of the Precinct Watch on an Inquisitor's paper, and every mourner's name taken at the step.\n\n@King Aldric: On whose seal?\n\n@Halvern: The Office of Inquiry holds a standing seal, Your Grace. It was granted the week of the fire. It has not been reviewed.\n\n@King Aldric: Twenty years. I gave a man a seal for a week and he has had it twenty years.\n\nHe looks at his own hand, the one with the ring on it, for some time.\n\n@King Aldric: Did they write your name?\n\n@You: Yes.\n\n@King Aldric: Then we are in the same book. I should think I'm on the first page.",
+        "outcomeSuccessNode": "event5_king_maud"
+      },
+      {
+        "id": "succession_king_temple_habit",
+        "label": "Tell him the precinct hired out for the harvest, and who still comes",
+        "preview": "Empty ground, and the people who still walk to it.",
+        "condition": "flags.sun_temple_schism == 'resolved' && flags.sun_temple_schism_outcome == 'faith_abandoned'",
+        "aftermath": "You tell him. The chain sold back at two-thirds. The bare ground. The people who still walk in at dawn, out of habit, and stand facing nothing while one old man sweeps round them.\n\n@King Aldric: Out of habit.\n\nHe nods slowly.\n\n@King Aldric: I was crowned out of habit. Nine years old. I wonder whether anybody has told them they may stop.\n\n@King Aldric: No. Don't tell them. I never liked being told.",
         "outcomeSuccessNode": "event5_king_maud"
       }
     ]
@@ -370,6 +573,20 @@
     "illustrationId": null,
     "narrative": "King Aldric III dies as the lamps are being lit.\n\nThe city learns it from the bells. Not a peal. The Great Tom in the palace tower begins to strike in its coat of felt, one stroke a minute, one for every year of the reign. People stop where they are. A carter gets down and holds his horse's head. On the fish steps a woman gutting herring counts aloud with the knife still in her hand.\n\n@Fishwife: Nine. Ten. He was a boy at ten. They stood him on a box.\n\nFifty-two strokes takes most of an hour. Nobody goes indoors.\n\nAt the palace gate a grey-armed woman with a sailmaker's palm strapped to her hand is passing strips of black felt down from a basket: offcuts from the clappers of forty-one towers. That is the custom. You tie one on your left wrist and wear it until there is a new name to ring. Then you burn it. Or you keep it, if the dead one was ever good to you.\n\n@Nan: One each. Left wrist. Don't tell me you didn't know him, nobody knew him, take it.\n\nThrough the gate you can see them carrying him down to the chapel on a door, because the state bier will not go round the turn of the stair, and in fifty-two years nobody thought to measure. A riding boot has been laid on his chest beside the prayer-book. Somebody thought he would want it.",
     "choices": [
+      {
+        "id": "succession_mourn_glover",
+        "label": "Ask the way to Needle Row, and carry a hanged man's letter back to the girl who wrote it",
+        "preview": "A glover's apprentice, fourteen. Her father was Odo Farrant.",
+        "condition": "inventory.contains('Letter from a Glover's Apprentice')",
+        "aftermath": "The glover's is shut for the tolling, like every shop. The girl is on the step with a white kid glove on a wooden hand, darning a fingertip by what light there is. She knows the letter before you have it out. She knows her own folds.\n\n@Girl: They sent his ledger and his boots. They never sent that. I thought he'd not got it.\n\n@You: He had it on him.\n\n@Girl: Was it raining?\n\nYou tell her. She nods. It seems to matter, and you do not ask why.\n\n@Girl: These are the Herald's. Master won't touch them, there's more darn than glove. I do them. If you see him, tell him the left thumb won't take another.\n\nShe cuts her own strip of felt in two with the glover's shears and ties half on your wrist. Her knot is better than Nan Pellow's.\n\n@Girl: I'd only one. I'm not wearing a whole one for the King. He signed things.",
+        "outcomeSuccessNode": "event5_eulogy",
+        "effects": {
+          "inventory_add": "Strip of Bell-Felt",
+          "reputation.honor": 1,
+          "world_flags.event5_glover_girl": true,
+          "run_history": "Carried Odo Farrant's letter back to his daughter in the Capital"
+        }
+      },
       {
         "id": "succession_mourn_count",
         "label": "Tie on a strip and stand in the street to the last stroke",
@@ -711,6 +928,17 @@
         }
       },
       {
+        "id": "succession_rolls_form",
+        "label": "Stand, and call for the leaf by its press and its shelf. Then wait",
+        "preview": "One sentence, from a man who spent eleven years finding it.",
+        "condition": "flags.event5_rane_form == true",
+        "aftermath": "@You: I, having standing, call for the leaf by its press and its shelf, and I will wait.\n\nThe thumb stops on the staff.\n\nYou wait. It is harder than the Inquisitor made it sound. The candle burns down the width of a finger. Wexler Doone looks at you as a lock might look at a key it had stopped expecting.\n\n@Wexler: Third press. Lowest shelf.\n\n@Wexler: That is in form. That is entirely in form. Fifty-two years. I had begun to think I should have to die and leave it to an apprentice, and I have no apprentice.\n\nHe puts on the darned gloves to do it, and goes to the back of the room with a candle.",
+        "outcomeSuccessNode": "event5_rolls_found",
+        "effects": {
+          "run_history": "Asked the Herald for the missing leaf in form, as Inquisitor Rane taught"
+        }
+      },
+      {
         "id": "succession_rolls_ask",
         "label": "Ask the Herald outright what was written on the missing leaf",
         "preview": "He knows. Whether he may say is another matter.",
@@ -969,6 +1197,9 @@
     "sceneId": "event5_claims",
     "illustrationId": null,
     "narrative": "The Hall of Claims has not been used in fifty-two years, and smells of it. Banners hang from the hammerbeams. The floor is lawyers. In the timber gallery along the west wall, two hundred of the Lower City have paid the door-ward a copper each to watch their betters decide, and they have brought bread.\n\nWexler Doone enters by the north door in darned gloves and strikes the floor three times.\n\n@Wexler: By the twelfth binding of the river compact, sealed at the fords in the reign of\n\n@Halvern: Please state the relevant part.\n\n@Wexler: All of it is relevant.\n\nHe reads all of it. It takes an hour. Lady Marrow sits through it without moving, her daughter one pace behind and to the left. Tobias Aldric yawns behind his felt. The Fourth Foot line the east wall and the Ninth the west, under the gallery. Each has been told to ground arms, and each is watching to see whether the other has.\n\nUp in the gallery a dockworker leans over the rail and looks you up and down.\n\n@Dockworker: That one stood the night. I heard. There was one like that in my granddad's day, came up off the roads and spoke sense in here. They've a stone to him at the fish steps. Looked taller.\n\n@Second Voice: They always look taller.\n\n@Wexler: The Herald now calls upon those with standing. Who speaks?\n\nThe Hall turns. It is extraordinarily quiet. Somewhere above the banners, a bell in its coat thuds eleven.",
+    "narrativeVariants": {
+      "flags.event1_farrant_fate == 'spared' && npc.odo_farrant.status != 'dead'": "The Hall of Claims has not been used in fifty-two years, and smells of it. Banners hang from the hammerbeams. The floor is lawyers. In the timber gallery along the west wall, two hundred of the Lower City have paid the door-ward a copper each to watch their betters decide, and they have brought bread.\n\nThe door-ward is Odo Farrant. You last saw him under a rope on the Salt Road. He has a tin box and a block of paper slips, and nobody goes up the stair without a slip.\n\n@Farrant: One copper, one receipt. Two hundred and four. I've turned away thirty, the gallery's rated for two hundred and I've stretched it four for infants in arms.\n\nHe does not thank you. He writes you a receipt, though you have paid nothing, and on the back of it he writes _Herald's stair, north-west corner, two feet wide, key with W.D._\n\n@Farrant: My girl's prenticed to a glover in Needle Row. I asked for the Capital to be near her. I count, now, before I'm asked to. You taught me that. It was dear.\n\nWexler Doone enters by the north door in darned gloves and strikes the floor three times.\n\n@Wexler: By the twelfth binding of the river compact, sealed at the fords in the reign of\n\n@Halvern: Please state the relevant part.\n\n@Wexler: All of it is relevant.\n\nHe reads all of it. It takes an hour. Lady Marrow sits through it without moving, her daughter one pace behind and to the left. Tobias Aldric yawns behind his felt. The Fourth Foot line the east wall and the Ninth the west, under the gallery. Each has been told to ground arms, and each is watching to see whether the other has.\n\nUp in the gallery a dockworker leans over the rail and looks you up and down.\n\n@Dockworker: That one stood the night. I heard. There was one like that in my granddad's day, came up off the roads and spoke sense in here. They've a stone to him at the fish steps. Looked taller.\n\n@Second Voice: They always look taller.\n\n@Wexler: The Herald now calls upon those with standing. Who speaks?\n\nThe Hall turns. It is extraordinarily quiet. Somewhere above the banners, a bell in its coat thuds eleven."
+    },
     "choices": [
       {
         "id": "succession_confirm_aldric",
@@ -1288,6 +1519,21 @@
         },
         "isFatal": true,
         "fatalCause": "Shot down between the Fourth Foot and the Ninth, trying to stop the killing in the Hall of Claims with open hands"
+      },
+      {
+        "id": "succession_war_farrant",
+        "label": "Shout for Odo Farrant to count them down the Herald's stair, and hold the stair-foot yourself",
+        "preview": "He knows how many went up. He wrote the way out on the back of your receipt.",
+        "condition": "flags.event1_farrant_fate == 'spared' && npc.odo_farrant.status != 'dead'",
+        "aftermath": "@You: Farrant! The stair!\n\nHe is already at the north-west corner with his tin box under his arm. He has had the key off Wexler Doone since the first hour, on a receipt.\n\n@Farrant: By tens! Infants are not a ten! Hands on the one in front!\n\nYou stand at the stair-foot and take them as they come, and turn each one toward the street. Above you a toll-clerk's voice counts through the noise of the bolts as he once counted salt wagons through a riot. A hundred and ninety. Two hundred. He comes down last, at two hundred and four, with the box.\n\n@Farrant: All slips answered. I'll not hang twice for a short count.\n\nThen the gallery goes, with nobody in it. Through the dust you see green velvet under a fallen beam.",
+        "outcomeSuccessNode": "event5_war_gallery",
+        "effects": {
+          "world_flags.succession_crisis": "resolved",
+          "world_flags.succession_crisis_outcome": "civil_war",
+          "reputation.commonfolk": 1,
+          "reputation.honor": 1,
+          "run_history": "Cleared the gallery of the Hall of Claims with Odo Farrant's count"
+        }
       },
       {
         "id": "succession_war_stair",

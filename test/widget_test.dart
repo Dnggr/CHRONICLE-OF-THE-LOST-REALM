@@ -99,4 +99,16 @@ void main() {
     hero.equipped['weapon'] = 'Steel Longsword';
     expect(hero.gear((i) => i.hit) + hero.gear((i) => i.damage), 2);
   });
+
+  test('a flag holding a word is neither true nor false', () {
+    final world = WorldHistory();
+    final evaluator =
+        ConditionEvaluator(character: CharacterState(name: 'x'), world: world);
+    expect(evaluator.evaluate('flags.love_mira == false'), isTrue);
+    world.worldFlags['love_mira'] = 'begun';
+    expect(evaluator.evaluate('flags.love_mira == false'), isFalse,
+        reason: 'the first meeting must not be offered again');
+    expect(evaluator.evaluate('flags.love_mira == true'), isFalse);
+    expect(evaluator.evaluate("flags.love_mira == 'begun'"), isTrue);
+  });
 }

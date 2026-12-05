@@ -688,3 +688,36 @@ summaries, not private or verbatim chat transcripts.
   `test/npc_intelligence_test.dart`. The menu, reading screen and a
   battle were looked at in a browser build at phone size. Not checked
   on a phone.
+
+## 2026-12-05 — The crossroads knows who you are; Halla Wend; two engine fixes
+
+- `assets/scenes/crossroads_reputation.json` (45 scenes): the stop
+  between events now reacts to standing. Infamy 6+: a notice with the
+  hero's description and a dearer inn; 10+: the fire is carried away
+  and the door shut. Common folk 12+ (and not wanted): a kept bench and
+  free stew. Honour 10+: asked to judge a carters' dispute. One rumour
+  scene per visit plays the hero's own deeds back slightly wrong.
+- Halla Wend, the Reckoner: three optional meetings across the
+  crossroads visits and a payoff on the last. She reads the hero's real
+  record aloud (Salt Road, war, Temple, Dragon, plague flags), predicts
+  the reply, lies once (Wisdom check to catch it) and hunts, hires or
+  merely studies the hero by reputation. Her state is
+  `npc.halla_wend.status` (met, reckoning, reckoning_arle, then ally,
+  bought, owed, eluded, parted, hunted, dead), mirrored in
+  `world_flags.reckoner`, which nothing reads yet (finale hook).
+- Invented canon, awaiting the user's yes or no: Halla is 51, takes a
+  tenth, has a mule called Remittance; Tobias Arle, a ferryman hanged
+  on her writ and a false witness; the reeve at Harrow seals her
+  writs; carters Jessamy Crane and Hobb Tarrant and the road custom
+  "who pulls you out takes a third".
+- Engine fix: `flags.x == false` now means "never set". It used to be
+  true for any flag holding a word, so the first meeting of a love
+  route was offered again after it had begun and could reset the route.
+- Engine fix: scene flags are cleared when a new hero begins. They were
+  kept in the permanent world record, so a second hero started in the
+  first hero's finished world (wars resolved, a lover already chosen).
+  The dead are still remembered through `deceasedHeroes`. If a flag is
+  ever meant to outlive a hero, it needs its own store.
+- Open: Halla has no portrait; her arc is optional and a hero who
+  starts it late gets no payoff; the shunned hero can still "rest" and
+  be left bread by the old scene.

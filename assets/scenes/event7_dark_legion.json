@@ -547,6 +547,17 @@
         "aftermath": "You spit on the stone, as you were taught, and ask the joiner for his worst chisel. He has trouble choosing."
       },
       {
+        "id": "legion_evening_sorne",
+        "label": "Go down to the Tithe Bridge, where a handcart has stopped and somebody is asking the children a question back",
+        "preview": "A plain deal box on the cart-tail. You know the hands that are flat on its lid.",
+        "condition": "flags.schism_sorne_farewell == true",
+        "aftermath": "@Child: What did you have for breakfast?\n\n@Voice: Would you call cold barley a breakfast? Then barley. What did you?\n\nThe child is not ready for that. No one has ever asked it back.",
+        "outcomeSuccessNode": "event7_sorne_steps",
+        "effects": {
+          "run_history": "Was found at Cawdle Cross by Relic-Keeper Sorne"
+        }
+      },
+      {
         "id": "legion_evening_eat",
         "label": "Sit on the hall steps and eat what Bram sent, slowly, like a person",
         "preview": "You cannot remember your last hot meal.",
@@ -605,15 +616,47 @@
     ]
   },
   {
+    "sceneId": "event7_sorne_steps",
+    "illustrationId": null,
+    "narrative": "Relic-Keeper Sorne has walked from the Capital behind a handcart. It has taken them eleven days, and they have used the same hands to push with as to keep the lid on the box.\n\nUnder the box, bedded in straw, are nine jars sealed with wax gone brown. Round them, wrapped in sacking, something chinks.\n\n@Sorne: Did I not say I could find one person? Do you know how? I asked on the grain road for the town where the doors have been hung the wrong way round. Should a thing like that be so easy to ask for?\n\nThey look up the lanes, where the doors stand proud of their frames. Then at the dark houses, the ones with nobody behind them.\n\n@Sorne: You mean every sill to be lit at one stroke? And who lights a sill in a house where no one is left?\n\nThey fold back the sacking. Temple lamps, the small kind, thick glass and a wick no longer than a thumbnail. Forty of them.\n\n@Sorne: What do you suppose the faithful were doing, all night, for nine hundred years? Watching? They were asleep. Is a lamp any use to a temple if it must be watched? These burn from dusk to dawn and want nobody.\n\n@Sorne: The oil is twenty years old. It is the oil that was under the floor when the house burned. Would you say there was anything it would rather be doing?\n\nThey lay both hands on the box again.\n\n@Sorne: Shall I tell you what I was afraid of, the whole road? That I should come, and it would not be wanted. Is it wanted?",
+    "choices": [
+      {
+        "id": "legion_sorne_lamps",
+        "label": "Take a jar under each arm. \"Come and be shown the empty houses.\"",
+        "preview": "Forty lamps that need no one. You have forty dark sills, and more.",
+        "aftermath": "You go up the river lanes with Iska's slate, and Sorne behind, and at every house with a chalk cross on the post you set a lamp on the sill and fill it. Sorne trims each wick. They do it as other people shut a child's door at night.\n\nIska comes on you at the nineteenth.\n\n@Iska: Who's this? What's that? Does it need a body by it?\n\n@Sorne: Does it look as if it does?\n\nIska looks at the lamp for a long moment. Then she turns her slate over and begins a new list on the back.\n\n@Iska: Forty. Then I can show the hill a river bank with no dark in it. People do a thing when they think the whole street's doing it. I'd a line here said _not enough._ I'm rubbing it out.",
+        "outcomeSuccessNode": "event7_incursion",
+        "effects": {
+          "world_flags.legion_sorne_oil": true,
+          "npc.sorne.trust": 1,
+          "reputation.commonfolk": 1,
+          "run_history": "Set the Sun Temple's last lamps on the empty sills of Cawdle Cross"
+        }
+      },
+      {
+        "id": "legion_sorne_box",
+        "label": "\"It's wanted. What's in the box now, Keeper?\"",
+        "preview": "They said it was lighter than it was. You never learned of what.",
+        "aftermath": "@Sorne: Did you think I should say?\n\nBut they turn the box a little toward you, and lift the lid by the width of two fingers. There is a stove-plate in it, black iron, with a face worn almost off. Under the plate there is nothing at all.\n\n@Sorne: Do you see how much room is left? I gave away what could be given. To a dyer's girl. To a man with no feet. Was I to carry it eleven days to a town with the dark coming and bring it full?\n\nThey shut it.\n\n@Sorne: Will you take the jars, or must I ask your list-woman? I am told she does not care for questions.\n\nIska Vell, when she is fetched, cares for this one. She has the forty lamps on forty dead sills before the light goes, and a new line on her slate, and for once it is longer than the one above it.",
+        "outcomeSuccessNode": "event7_incursion",
+        "effects": {
+          "world_flags.legion_sorne_oil": true,
+          "npc.sorne.trust": 2,
+          "run_history": "Set the Sun Temple's last lamps on the empty sills of Cawdle Cross"
+        }
+      }
+    ]
+  },
+  {
     "sceneId": "event7_incursion",
     "illustrationId": null,
     "narrative": "The Corn Hall bell rings four at dusk. One for a wedding, two for a fire, three for a body on the road. Four means nobody knows what has happened, and it is the bell people listen to hardest.\n\nFrom the Tithe Bridge you can see what the ringer saw.\n\nIt is coming from the north-east, off the old war roads, though no scout has come in to say from where. Every farm it has passed has a dark sill. Every quarrel the realm left unfinished lies somewhere along that line, the unburied and the unpaid and the things signed in a hurry, and it has called at each of them like a carrier collecting. The realm has been worn thin for a long time. Something has noticed, and put a hand to the thin place, and it has given.\n\nIt crosses the fields without raising dust. That is what you notice first, before the numbers, before the banners that hang straight down in a wind. A column of men ought to bring the ground up with it. This comes over the stubble like the shadow of a cloud, and the stubble does not bend. They wear every kit the realm ever issued: the old king's grey, the levy's undyed wool, a coast militia's tarred jackets. Here and there, quite distinctly, this year's.\n\nIt stops at the far end of the bridge. All of it, on the same step.\n\nOne figure walks out alone onto the span. It wears a mask as smooth as the inside of a shell, with no holes cut in it for eyes or mouth, and it carries nothing. It regards the town for a while: the dark sills, the doors hung backward.\n\n@Herald Unbound: You called this realm yours. It did not agree.\n\nThe voice is not loud. Everyone on the bank flinches from it anyway, each a little differently, because each of them has very nearly recognised it.\n\n@Iska: Then we make it disagree with you.\n\n@Herald Unbound: Open.\n\n@Iska: No. There. That's the first thing done.",
     "narrativeVariants": {
-      "flags.sun_temple_destroyed == true": "The Corn Hall bell rings four at dusk. One for a wedding, two for a fire, three for a body on the road. Four means nobody knows what has happened, and it is the bell people listen to hardest.\n\nFrom the Tithe Bridge you can see what the ringer saw.\n\nIt is coming from the south-west, from the hill where the Sun Temple stood. You can see the place from here in clear weather, a bald patch of ground where nothing was ever rebuilt. There is a light over it tonight that is not sunset. The old priests taught that the Temple kept nothing out. It kept people in the habit of not opening. For twenty years that ground has stood empty with no one left to teach the habit. Something has leaned on the place where a door used to be, and found that it was never locked, only watched.\n\nIt crosses the fields without raising dust. That is what you notice first, before the numbers, before the banners that hang straight down in a wind. A column of men ought to bring the ground up with it. This comes over the stubble like the shadow of a cloud, and the stubble does not bend. They wear every kit the realm ever issued: the old king's grey, the levy's undyed wool, a coast militia's tarred jackets. Here and there, quite distinctly, this year's.\n\nIt stops at the far end of the bridge. All of it, on the same step.\n\nOne figure walks out alone onto the span. It wears a mask as smooth as the inside of a shell, with no holes cut in it for eyes or mouth, and it carries nothing. It regards the town for a while: the dark sills, the doors hung backward.\n\n@Herald Unbound: You called this realm yours. It did not agree.\n\nThe voice is not loud. Everyone on the bank flinches from it anyway, each a little differently, because each of them has very nearly recognised it.\n\n@Iska: Then we make it disagree with you.\n\n@Herald Unbound: Open.\n\n@Iska: No. There. That's the first thing done.",
       "flags.succession_crisis_outcome == 'civil_war'": "The Corn Hall bell rings four at dusk. One for a wedding, two for a fire, three for a body on the road. Four means nobody knows what has happened, and it is the bell people listen to hardest.\n\nFrom the Tithe Bridge you can see what the ringer saw.\n\nIt is coming up the Capital road. The king's own road, the straight one, where for half a year two parties of the same house have been killing each other at the mileposts. The realm split itself down the middle and stood the halves apart, and this is what has come up through the gap. In the front rank the dead of both sides walk together in their two colours. They are, at last, in step.\n\nIt crosses the fields without raising dust. That is what you notice first, before the numbers, before the banners that hang straight down in a wind. A column of men ought to bring the ground up with it. This comes over the stubble like the shadow of a cloud, and the stubble does not bend. They wear every kit the realm ever issued: the old king's grey, the levy's undyed wool, a coast militia's tarred jackets. Here and there, quite distinctly, this year's.\n\nIt stops at the far end of the bridge. All of it, on the same step.\n\nOne figure walks out alone onto the span. It wears a mask as smooth as the inside of a shell, with no holes cut in it for eyes or mouth, and it carries nothing. It regards the town for a while: the dark sills, the doors hung backward.\n\n@Herald Unbound: You called this realm yours. It did not agree.\n\nThe voice is not loud. Everyone on the bank flinches from it anyway, each a little differently, because each of them has very nearly recognised it.\n\n@Iska: Then we make it disagree with you.\n\n@Herald Unbound: Open.\n\n@Iska: No. There. That's the first thing done.",
       "flags.plague_hollow_reaches_outcome == 'spreads_to_capital'": "The Corn Hall bell rings four at dusk. One for a wedding, two for a fire, three for a body on the road. Four means nobody knows what has happened, and it is the bell people listen to hardest.\n\nFrom the Tithe Bridge you can see what the ringer saw.\n\nIt is coming from the lime pits. Every town on the Capital road dug one this year, when the cough got out of the Hollow Reaches and into streets where it could not be counted. They were filled fast, without names, without a bell, with a twist of black cloth on the hurdle that means do not knock. Nobody was sat with. Nobody was told goodbye. The ground over those pits has been lifting for a week, gently, like bread. Tonight it has opened. What was put in unvisited has got up to pay the call itself.\n\nIt crosses the fields without raising dust. That is what you notice first, before the numbers, before the banners that hang straight down in a wind. A column of men ought to bring the ground up with it. This comes over the stubble like the shadow of a cloud, and the stubble does not bend. They wear every kit the realm ever issued: the old king's grey, the levy's undyed wool, a coast militia's tarred jackets. Here and there, quite distinctly, this year's.\n\nIt stops at the far end of the bridge. All of it, on the same step.\n\nOne figure walks out alone onto the span. It wears a mask as smooth as the inside of a shell, with no holes cut in it for eyes or mouth, and it carries nothing. It regards the town for a while: the dark sills, the doors hung backward.\n\n@Herald Unbound: You called this realm yours. It did not agree.\n\nThe voice is not loud. Everyone on the bank flinches from it anyway, each a little differently, because each of them has very nearly recognised it.\n\n@Iska: Then we make it disagree with you.\n\n@Herald Unbound: Open.\n\n@Iska: No. There. That's the first thing done.",
       "flags.foreign_invasion_outcome == 'full_invasion'": "The Corn Hall bell rings four at dusk. One for a wedding, two for a fire, three for a body on the road. Four means nobody knows what has happened, and it is the bell people listen to hardest.\n\nFrom the Tithe Bridge you can see what the ringer saw.\n\nIt is coming from the coast. The Salt Sea towns that fell in the summer never had their lights put out by anyone who lived there. The sills burned on for days in empty houses, latch off, for men who were not coming home. A whole shore of doors left open for the dead. Something has taken up the invitation. It comes along the river road from the burned harbours with the tide-mark still on it, and the invader's garrisons on that road have gone as quiet as everyone else.\n\nIt crosses the fields without raising dust. That is what you notice first, before the numbers, before the banners that hang straight down in a wind. A column of men ought to bring the ground up with it. This comes over the stubble like the shadow of a cloud, and the stubble does not bend. They wear every kit the realm ever issued: the old king's grey, the levy's undyed wool, a coast militia's tarred jackets. Here and there, quite distinctly, this year's.\n\nIt stops at the far end of the bridge. All of it, on the same step.\n\nOne figure walks out alone onto the span. It wears a mask as smooth as the inside of a shell, with no holes cut in it for eyes or mouth, and it carries nothing. It regards the town for a while: the dark sills, the doors hung backward.\n\n@Herald Unbound: You called this realm yours. It did not agree.\n\nThe voice is not loud. Everyone on the bank flinches from it anyway, each a little differently, because each of them has very nearly recognised it.\n\n@Iska: Then we make it disagree with you.\n\n@Herald Unbound: Open.\n\n@Iska: No. There. That's the first thing done.",
-      "flags.foreign_invasion_outcome == 'partial_occupation'": "The Corn Hall bell rings four at dusk. One for a wedding, two for a fire, three for a body on the road. Four means nobody knows what has happened, and it is the bell people listen to hardest.\n\nFrom the Tithe Bridge you can see what the ringer saw.\n\nIt is coming from the ceded shore. The treaty line they drew through the Salt Sea towns runs down the middle of streets and through the middle of families; on one side of it people may mourn in their own tongue, and on the other they may not. A realm that signs away half a street has left a seam in itself. Something has got its fingers into the seam and pulled. It comes along the river road through the gap.\n\nIt crosses the fields without raising dust. That is what you notice first, before the numbers, before the banners that hang straight down in a wind. A column of men ought to bring the ground up with it. This comes over the stubble like the shadow of a cloud, and the stubble does not bend. They wear every kit the realm ever issued: the old king's grey, the levy's undyed wool, a coast militia's tarred jackets. Here and there, quite distinctly, this year's.\n\nIt stops at the far end of the bridge. All of it, on the same step.\n\nOne figure walks out alone onto the span. It wears a mask as smooth as the inside of a shell, with no holes cut in it for eyes or mouth, and it carries nothing. It regards the town for a while: the dark sills, the doors hung backward.\n\n@Herald Unbound: You called this realm yours. It did not agree.\n\nThe voice is not loud. Everyone on the bank flinches from it anyway, each a little differently, because each of them has very nearly recognised it.\n\n@Iska: Then we make it disagree with you.\n\n@Herald Unbound: Open.\n\n@Iska: No. There. That's the first thing done."
+      "flags.foreign_invasion_outcome == 'partial_occupation'": "The Corn Hall bell rings four at dusk. One for a wedding, two for a fire, three for a body on the road. Four means nobody knows what has happened, and it is the bell people listen to hardest.\n\nFrom the Tithe Bridge you can see what the ringer saw.\n\nIt is coming from the ceded shore. The treaty line they drew through the Salt Sea towns runs down the middle of streets and through the middle of families; on one side of it people may mourn in their own tongue, and on the other they may not. A realm that signs away half a street has left a seam in itself. Something has got its fingers into the seam and pulled. It comes along the river road through the gap.\n\nIt crosses the fields without raising dust. That is what you notice first, before the numbers, before the banners that hang straight down in a wind. A column of men ought to bring the ground up with it. This comes over the stubble like the shadow of a cloud, and the stubble does not bend. They wear every kit the realm ever issued: the old king's grey, the levy's undyed wool, a coast militia's tarred jackets. Here and there, quite distinctly, this year's.\n\nIt stops at the far end of the bridge. All of it, on the same step.\n\nOne figure walks out alone onto the span. It wears a mask as smooth as the inside of a shell, with no holes cut in it for eyes or mouth, and it carries nothing. It regards the town for a while: the dark sills, the doors hung backward.\n\n@Herald Unbound: You called this realm yours. It did not agree.\n\nThe voice is not loud. Everyone on the bank flinches from it anyway, each a little differently, because each of them has very nearly recognised it.\n\n@Iska: Then we make it disagree with you.\n\n@Herald Unbound: Open.\n\n@Iska: No. There. That's the first thing done.",
+      "flags.sun_temple_schism == 'resolved' && flags.sun_temple_schism_outcome == 'faith_abandoned'": "The Corn Hall bell rings four at dusk. One for a wedding, two for a fire, three for a body on the road. Four means nobody knows what has happened, and it is the bell people listen to hardest.\n\nFrom the Tithe Bridge you can see what the ringer saw.\n\nIt is coming from the south-west, from the hill where the old shrine stood, a daughter-house of the Sun Temple that burned in the same week. You can see the place from here in clear weather, a bald patch of ground where nothing was ever rebuilt. There is a light over it tonight that is not sunset. The old priests taught that the Temple kept nothing out. It kept people in the habit of not opening. For twenty years that ground has stood empty, and this year the mother-house in the Capital sold its chain and hired out for the harvest, and there is no one left anywhere to teach the habit. Something has leaned on the place where a door used to be, and found that it was never locked, only watched.\n\nIt crosses the fields without raising dust. That is what you notice first, before the numbers, before the banners that hang straight down in a wind. A column of men ought to bring the ground up with it. This comes over the stubble like the shadow of a cloud, and the stubble does not bend. They wear every kit the realm ever issued: the old king's grey, the levy's undyed wool, a coast militia's tarred jackets. Here and there, quite distinctly, this year's.\n\nIt stops at the far end of the bridge. All of it, on the same step.\n\nOne figure walks out alone onto the span. It wears a mask as smooth as the inside of a shell, with no holes cut in it for eyes or mouth, and it carries nothing. It regards the town for a while: the dark sills, the doors hung backward.\n\n@Herald Unbound: You called this realm yours. It did not agree.\n\nThe voice is not loud. Everyone on the bank flinches from it anyway, each a little differently, because each of them has very nearly recognised it.\n\n@Iska: Then we make it disagree with you.\n\n@Herald Unbound: Open.\n\n@Iska: No. There. That's the first thing done."
     },
     "choices": [
       {
@@ -1262,6 +1305,28 @@
         "aftermath": "Iska nods once, and goes to find the ringer. She does not pick up the seventh key. She leaves it lying on the crate between the maps, and for the first time in nine days nobody has a use for it."
       },
       {
+        "id": "legion_oil_lanes",
+        "label": "Ring five, and let Sorne's forty lamps stand for the houses that cannot",
+        "preview": "The bridge went. But there is no dark sill left on the river bank for anyone to do sums by.",
+        "condition": "flags.legion_sorne_oil == true && flags.legion_families_saved == true && flags.legion_bridge_held == false",
+        "aftermath": "You do not have to talk anybody into anything. You walk them to the top of the lane at dusk and let them look.\n\nEvery sill on the bank is lit. Half of them have no hand behind them, and from the hill you cannot tell which half.\n\n@Sorne: Is it a lie, do you think? Or is it only the dead keeping a light for the living, for once, the other way about?\n\nNobody answers. They go home and trim their wicks.",
+        "outcomeSuccessNode": "event7_strike",
+        "effects": {
+          "run_history": "Raised a whole town's lights with the Temple's lamps on the empty sills"
+        }
+      },
+      {
+        "id": "legion_oil_bridge",
+        "label": "Ring five, and let Sorne's forty lamps stand for the houses that cannot",
+        "preview": "The river lanes are under the awnings. Their sills need not be dark for it.",
+        "condition": "flags.legion_sorne_oil == true && flags.legion_families_saved == false && flags.legion_bridge_held == true",
+        "aftermath": "You do not have to talk anybody into anything. You walk the hill people down to the Tithe Bridge at dusk and let them look.\n\nThe river lanes are lit, sill after sill, in houses whose people are standing silent under the awnings. From the bridge you cannot tell.\n\n@Sorne: Is it a lie, do you think? Or is it only somebody keeping their place for them?\n\nNobody answers. They go back up the hill and trim their wicks.",
+        "outcomeSuccessNode": "event7_strike",
+        "effects": {
+          "run_history": "Raised a whole town's lights with the Temple's lamps on the empty sills"
+        }
+      },
+      {
         "id": "legion_thin_lanes",
         "label": "Ring five with what you have, and go lane to lane making them believe it is enough",
         "preview": "The bridge went. Half a town must be talked into acting like a whole one.",
@@ -1633,6 +1698,17 @@
     },
     "choices": [
       {
+        "id": "legion_road_tower",
+        "label": "Climb the tower stair. Tamsin has been careful not to know you",
+        "preview": "Sixty-one steps. You struck that bell once with a soup ladle.",
+        "condition": "flags.rebellion_salt_road == 'resolved'",
+        "aftermath": "@Tamsin: Mind the worn one near the top. It's had another year of me.",
+        "outcomeSuccessNode": "event7_epilogue_tower",
+        "effects": {
+          "run_history": "Climbed the Kirren bell tower again after the Dark Legion"
+        }
+      },
+      {
         "id": "legion_road_lowfold",
         "label": "Turn up the wool road. There is a village on Skell Ridge you owe a visit",
         "preview": "Two days out of your way, to see how a count came out.",
@@ -1655,6 +1731,71 @@
     ]
   },
   {
+    "sceneId": "event7_epilogue_tower",
+    "illustrationId": null,
+    "narrative": "There are sixty-one steps. Your legs count them without being asked.\n\nTamsin has come up ahead of you. The rope is whole: new hemp gone grey with a year of hands. You can count its splices from the door. There is one.\n\n@Tamsin: I knew you at the yard gate. I said nowt to them below. You didn't hear this from me, but a road's easier on a person it doesn't know, and I thought you'd earned a quiet horse-trough.\n\nOn a nail by the south slit hangs the way-house ladle. Elm, worn pale, and bruised along the bowl.\n\n@Tamsin: Wick wanted it back for the pot. I said a thing that's rung a bell is a clapper, and you don't stir stew with a clapper.\n\n@Tamsin: What was rung that night they still argue, at the wagon-tail, when the queue's long. I let them. An argued bell is a remembered one.\n\nShe takes the rope off its cleat and holds the blue grip out to you. Nobody but a Kirren or a Kirren's prentice has ever been offered it.",
+    "narrativeVariants": {
+      "flags.event1_last_bell == 'four'": "There are sixty-one steps. Your legs count them without being asked.\n\nTamsin has come up ahead of you. The rope is whole: new hemp gone grey with a year of hands. You can count its splices from the door. There is one.\n\n@Tamsin: I knew you at the yard gate. I said nowt to them below. You didn't hear this from me, but a road's easier on a person it doesn't know, and I thought you'd earned a quiet horse-trough.\n\nOn a nail by the south slit hangs the way-house ladle. Elm, worn pale, and bruised along the bowl.\n\n@Tamsin: Wick wanted it back for the pot. I said a thing that's rung a bell is a clapper, and you don't stir stew with a clapper.\n\n@Tamsin: Four, you gave them. Nobody knows. And they came and looked, like I said. Carriers off eleven towers, in their coats, at two in the morning, standing about the Row wanting to be told. So we'd to tell them. Out loud, each to each, there being no stroke for it.\n\n@Tamsin: I've thought since that was the use of it. A three you can stay abed for. Four's rung different now, all down the line. It used to mean bar the door. Now it means come and hear.\n\nShe takes the rope off its cleat and holds the blue grip out to you. Nobody but a Kirren or a Kirren's prentice has ever been offered it.",
+      "flags.event1_last_bell == 'one'": "There are sixty-one steps. Your legs count them without being asked.\n\nTamsin has come up ahead of you. The rope is whole: new hemp gone grey with a year of hands. You can count its splices from the door. There is one.\n\n@Tamsin: I knew you at the yard gate. I said nowt to them below. You didn't hear this from me, but a road's easier on a person it doesn't know, and I thought you'd earned a quiet horse-trough.\n\nOn a nail by the south slit hangs the way-house ladle. Elm, worn pale, and bruised along the bowl.\n\n@Tamsin: Wick wanted it back for the pot. I said a thing that's rung a bell is a clapper, and you don't stir stew with a clapper.\n\n@Tamsin: One, you gave them. A wedding. I thought it was a cruel thing or a daft one, and I couldn't tell which. By morning there were carriers at the Row with ribbon on their whips, wanting to know who'd wed. We'd to say nobody. Only that the road was open.\n\n@Tamsin: It stuck. One's rung now when a quarrel's ended. Yeva Solt rang it herself at the back end, over a ledger. Two farms have had it for a boundary. It's got so brides complain they can't tell which is theirs.\n\nShe takes the rope off its cleat and holds the blue grip out to you. Nobody but a Kirren or a Kirren's prentice has ever been offered it.",
+      "flags.event1_last_bell == 'three'": "There are sixty-one steps. Your legs count them without being asked.\n\nTamsin has come up ahead of you. The rope is whole: new hemp gone grey with a year of hands. You can count its splices from the door. There is one.\n\n@Tamsin: I knew you at the yard gate. I said nowt to them below. You didn't hear this from me, but a road's easier on a person it doesn't know, and I thought you'd earned a quiet horse-trough.\n\nOn a nail by the south slit hangs the way-house ladle. Elm, worn pale, and bruised along the bowl.\n\n@Tamsin: Wick wanted it back for the pot. I said a thing that's rung a bell is a clapper, and you don't stir stew with a clapper.\n\n@Tamsin: Three, you gave them. For the toll-clerk. The carriers' towers nearly didn't answer, and then they did, and it's been an easier road to ring on since. I don't know why. I think it's that nobody now has to ask first who the three is for.\n\n@Tamsin: His girl came down from the Capital at midsummer. Fourteen. A glover's prentice. She climbed up here and asked which bell had rung her father, and I said this one, with a spoon. She asked if she might. One stroke, she rang, and let the rope go, and said that was all she'd come to do. She left me gloves. I ring in them, Sundays.\n\nShe takes the rope off its cleat and holds the blue grip out to you. Nobody but a Kirren or a Kirren's prentice has ever been offered it.",
+      "flags.event1_last_bell == 'refused'": "There are sixty-one steps. Your legs count them without being asked.\n\nTamsin has come up ahead of you. The rope is whole: new hemp gone grey with a year of hands. You can count its splices from the door. There is one.\n\n@Tamsin: I knew you at the yard gate. I said nowt to them below. You didn't hear this from me, but a road's easier on a person it doesn't know, and I thought you'd earned a quiet horse-trough.\n\nOn a nail by the south slit hangs the way-house ladle. Elm, worn pale, and bruised along the bowl.\n\n@Tamsin: Wick wanted it back for the pot. I said a thing that's rung a bell is a clapper, and you don't stir stew with a clapper.\n\n@Tamsin: You gave it back. I was vexed with you a month. Then I wasn't. Wick hit that bell till his arms went, no count in it at all, and I took a turn, and the next tower rang four because it couldn't tell what else to ring.\n\n@Tamsin: It's got a name now. A Wick. When a thing's happened there's no number for, you hit it till you're done, and the tower after rings four so the line knows to come. They rang one for Cawdle Cross the first night, before anybody had thought of five. So you might say the lad sent you your bell. I've not told him. He's bad enough.\n\nShe takes the rope off its cleat and holds the blue grip out to you. Nobody but a Kirren or a Kirren's prentice has ever been offered it."
+    },
+    "choices": [
+      {
+        "id": "legion_tower_ring",
+        "label": "Take the grip, and ring five on a proper rope",
+        "preview": "You have only ever sounded this bell with a spoon.",
+        "aftermath": "It is heavier than the ladle and far more willing. You find the stroke on the second pull. Five, round and grave, and the stopping is still the hardest part.\n\nBelow, along the Row, the sills come up one after another at noon. A mile off the next tower takes it. Then the next.\n\n@Tamsin: You drag your third. Marit would have said so. I'm only mentioning it.",
+        "outcomeSuccessNode": "event7_epilogue_row",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "run_history": "Rang five on the Kirren bell with a proper rope"
+        }
+      },
+      {
+        "id": "legion_tower_leave",
+        "label": "Close her hand on the rope again. It is her bell",
+        "preview": "You have rung enough things on this road.",
+        "aftermath": "@Tamsin: Well. That's twice you've handed something back up here.\n\nShe hitches the rope on its cleat.\n\n@Tamsin: Go down and eat. They'll put the slate in front of you. They put it in front of everyone, don't take it to heart.",
+        "outcomeSuccessNode": "event7_epilogue_row"
+      }
+    ]
+  },
+  {
+    "sceneId": "event7_epilogue_row",
+    "illustrationId": null,
+    "narrative": "The way-house door is the one lit door on the Row, as it was. The pot is on. The long table has carriers down both sides, and a place is made for you by people who do not look up to make it.\n\nMarit Kirren is in the chimney corner with a rug over her knees. She is eighty-two, and she has a new ladle, tin, which she holds as one holds a borrowed hat.\n\n@Marit: I know those boots. You rang my bell with my spoon. That girl has hung it on a nail like a saint's shin-bone. I want it understood that I was not consulted.\n\nWick puts the slate in front of you. _Where from, and what did you see._ You write: _Cawdle Cross. Five._\n\nMarit has it read to her, and is quiet.\n\n@Marit: Five. In eighty years I never added one. I took one away, once, a six there used to be for the tithe, that nobody mourned. And a stranger adds a stroke in a week.\n\n@Marit: It's a good stroke. I rang it Tuesday, in my head, to see how it sat. It sits. Wick, give this one the bottom of the pot, where the meat goes.",
+    "narrativeVariants": {
+      "npc.dessa_kirren.status == 'dead'": "The way-house door is the one lit door on the Row, as it was. The pot is on. The long table has carriers down both sides, and a place is made for you by people who do not look up to make it.\n\nThere is no Kirren at the pot but Wick. He is thirteen, and stands on a crate to stir. Tamsin comes down between the hours and does the lifting. On the wall behind him two aprons hang on two nails, and neither has been taken down.\n\nHe knows you. He looks at you for as long as it takes to fill a bowl. Then he fills it, and puts it down, and puts the slate beside it.\n\n_Where from, and what did you see._\n\nYou write: _Cawdle Cross. Five._ He reads it and does not wipe it.\n\n@Wick: Gran said a way-house feeds whoever. She never said I'd to talk to them.\n\nHe goes down the table with the pot. He comes back.\n\n@Wick: Dessa would have talked to you. She'd have had a deal to say. I've tried to think what, so as to say it for her, and I can't do her voice.\n\nHe takes your slate and hangs it on the wall beside the aprons, unwiped, with the writing out.\n\n@Wick: That's so they'd know how it came out. The road. They'd want telling. It's not for you.",
+      "npc.marit_kirren.status == 'dead'": "The way-house door is the one lit door on the Row, as it was. The pot is on. The long table has carriers down both sides, and a place is made for you by people who do not look up to make it.\n\nDessa Kirren keeps the house now. She does it from a high stool by the pot, with the bad ankle up on a crate, and what she cannot reach she points at, and Wick fetches.\n\nShe knows you. She ladles your bowl herself and sets it down in front of you exactly as hard as everybody else's.\n\n@Dessa: The same for everyone. That was Gran's before ever it was the Bailiff's. I'll not let him have the keeping of it.\n\nWick puts the slate in front of you. _Where from, and what did you see._ You write: _Cawdle Cross. Five._ She reads it upside down.\n\n@Dessa: I've wanted you to be worse than you are. It would have been a deal simpler. You stood there. So did sixty carriers, and I feed them every night. I've had a year to think what I'd have had you do, and I've not thought of one thing I would hang a person for not doing.\n\nThe pot hangs from a new hook. You know the iron. It held the rate board at the gate, and for one noon it held something else. Somebody has had it down since, and bent it to a use.\n\n@Dessa: Guests eat free here. You're not a guest yet. That's a copper, and it's going on the slate, not in my hand. You will have to come back down this road to pay it. That's what I've decided to do about you.",
+      "flags.event1_hanging == 'commuted'": "The way-house door is the one lit door on the Row, as it was. The pot is on. The long table has carriers down both sides, and a place is made for you by people who do not look up to make it.\n\nMarit Kirren is in the chimney corner with a rug over her knees and her eyes shut. They took her rope, the morning they did not hang her. The key went to Tamsin. Nobody thought to take her ears.\n\nOverhead the hour rings. Her lips move.\n\n@Marit: She's dragged the third again. Wick. Go up and tell her.\n\n@Wick: She'll say she didn't.\n\n@Marit: Then tell her I heard it from here with a rug on.\n\nShe opens her eyes, and they come straight to you.\n\n@Marit: I knew the step. You bought me a year of being ordered about by a girl of twenty. I've lain awake deciding whether to thank you.\n\nWick puts the slate in front of you. _Where from, and what did you see._ You write: _Cawdle Cross. Five._\n\n@Marit: I heard your five come up the road before any tower on it had the rope to ring it. On a pot-lid, somewhere east. I said to the room, that's a new stroke, mark the day. So there. They've my rope, and I'd it first all the same.\n\n@Marit: I've decided. Thank you. Don't make me say it twice. Give this one the bottom of the pot."
+    },
+    "choices": [
+      {
+        "id": "legion_row_lowfold",
+        "label": "Turn up the wool road. There is a village on Skell Ridge you owe a visit",
+        "preview": "Two days out of your way, to see how a count came out.",
+        "condition": "flags.dragon_of_skell == 'resolved'",
+        "aftermath": "You leave by the yard gate. Nobody rings you out. On this road that is a compliment.",
+        "outcomeSuccessNode": "event7_epilogue_lowfold",
+        "effects": {
+          "run_history": "Went back up the wool road to Lowfold"
+        }
+      },
+      {
+        "id": "legion_row_home",
+        "label": "Turn back toward the Cross. You left a room there, and a debt for bread",
+        "preview": "The road has had enough of you for one year.",
+        "aftermath": "You go back the way you came, slowly, by daylight. At every way-house the bell is rung as you pass, five, for practice, and at every one the sills come up along the row like a greeting.",
+        "outcomeSuccessNode": "event7_survival_coda",
+        "effects": {
+          "health": 5,
+          "run_history": "Ate at the Kirren way-house and turned back for Cawdle Cross"
+        }
+      }
+    ]
+  },
+  {
     "sceneId": "event7_epilogue_lowfold",
     "illustrationId": null,
     "narrative": "Lowfold still smells of wool-grease. It gets on your hands from the first gatepost, and you find you have missed it.\n\nThe gates still swing shut behind a flock on their own. But the house doors along the drove-ways have been rehung, every one, to open outward, and at child height on each post is a chalk mark: two strokes and a dot. The news went up the wool road with the carriers. Dagna Holt read it, said it was the first sensible order she had seen in thirty years, and had every hinge in the village turned in a day.\n\nWren Calloway is in the pens, counting a flock through a gate. She does not stop for you. You wait until she comes to the end.\n\n@Wren: Thirty-one. It was eleven when you came.\n\n@Wren: She's not come back. The high folds are open. Some nights I look up all the same.\n\nShe loops the gate shut.\n\n@Wren: It came here too, you know. Your thing from the low country. One night at the back end. Da's voice at the door, wanting his coat off the chair.\n\nShe says it levelly, the way she says a count.\n\n@Wren: I'd my hand on the bar. Then I asked what he'd had for his breakfast, like the carriers said to. And it didn't know. Da would have said, your mam's porridge, God help me. He said it every day of his life.\n\n@Wren: I ran from him once, when he told me to. This time I stayed where I was. It was the same thing, both times. Doing as he'd have wanted. I'd not seen that before.\n\nThe dog leans against her leg.\n\n@Wren: There's supper, if you want it.\n\nIt is not said stiffly, this time.",
@@ -1664,6 +1805,44 @@
       "flags.dragon_of_skell_outcome == 'slain'": "Lowfold still smells of wool-grease. It gets on your hands from the first gatepost, and you find you have missed it.\n\nThe gates still swing shut behind a flock on their own. But the house doors along the drove-ways have been rehung, every one, to open outward, and at child height on each post is a chalk mark: two strokes and a dot. The news went up the wool road with the carriers. Dagna Holt read it, said it was the first sensible order she had seen in thirty years, and had every hinge in the village turned in a day.\n\nWren Calloway is in the pens, counting a flock through a gate. She does not stop for you. You wait until she comes to the end.\n\n@Wren: Thirty-one. It was eleven when you came.\n\n@Wren: They still tell it in the taprooms, the one bolt. I've stopped setting them right. The ridge is quiet. I don't always like how quiet.\n\nShe loops the gate shut.\n\n@Wren: It came here too, you know. Your thing from the low country. One night at the back end. Da's voice at the door, wanting his coat off the chair.\n\nShe says it levelly, the way she says a count.\n\n@Wren: I'd my hand on the bar. Then I asked what he'd had for his breakfast, like the carriers said to. And it didn't know. Da would have said, your mam's porridge, God help me. He said it every day of his life.\n\n@Wren: I ran from him once, when he told me to. This time I stayed where I was. It was the same thing, both times. Doing as he'd have wanted. I'd not seen that before.\n\nThe dog leans against her leg.\n\n@Wren: There's supper, if you want it.\n\nIt is not said stiffly, this time."
     },
     "choices": [
+      {
+        "id": "legion_lowfold_joss_spade",
+        "label": "Go down to the burying-ground, where Joss Harrow is leaning on a spade",
+        "preview": "You promised to keep a number until he could stand to hear it.",
+        "condition": "flags.dragon_joss == 'spade'",
+        "aftermath": "It is the same spade. He has been turning the ground round her post for a border, and there is sheep's-bit planted in it.\n\n@Joss: It came for me and all. Back end. Her voice at the shutter. It wanted to tell me how it was. It said, _shall I tell you, Joss? You never asked._\n\nHis hands shift on the spade.\n\n@Joss: And I said, no. I've somebody keeping that for me. I'll have it off them or not at all. And it went on a while, and then it stopped.\n\n@Joss: I'd never have opened to be told. Not by that. I'd a promise it was being kept somewhere else.\n\nHe looks at you.\n\n@Joss: I can stand to hear it. I think I've been able a while. I only wanted it to be you.\n\nYou tell him. Nine steps, toward the trough. He nods at each word as at a count. Then he hands you the second spade, and you finish the border beside him.",
+        "outcomeSuccessNode": "event7_survival_coda",
+        "effects": {
+          "world_flags.dragon_joss": "truth",
+          "reputation.commonfolk": 1,
+          "run_history": "Kept the number for Joss Harrow until he asked for it"
+        }
+      },
+      {
+        "id": "legion_lowfold_joss_kind",
+        "label": "Go down to the burying-ground, where Joss Harrow is cutting a notch",
+        "preview": "You told him it was quick. He did not believe you.",
+        "condition": "flags.dragon_joss == 'kind'",
+        "aftermath": "He has cut the second notch in Aldith Penn's post. He does not turn round.\n\n@Joss: It came for me and all. Back end. Her voice at the shutter. It said, _Joss, it's all right. It was quick. I never knew._\n\n@Joss: Your words. Dagna's words. Everybody's. And I'd had a year's practice at not believing them, so I didn't believe it either. I kept the bar down out of plain habit.\n\nNow he turns.\n\n@Joss: So your kindness had a use. I'll not thank you for it. It was never her in it, and that's how I knew the thing at the shutter wasn't.\n\n@Joss: I'm asking again. I said I'd go on asking. How was it?\n\nYou tell him. Nine steps. The trough. He takes it as a man takes the weight of a gate he has been told was heavier.\n\n@Joss: Nine. Aye. She'd have been cursing.\n\nHe cuts a small mark beside the notch, a ninth of the length, and does not explain it.",
+        "outcomeSuccessNode": "event7_survival_coda",
+        "effects": {
+          "world_flags.dragon_joss": "truth",
+          "reputation.honor": 1,
+          "run_history": "Told Joss Harrow the truth about Aldith Penn at last"
+        }
+      },
+      {
+        "id": "legion_lowfold_joss_truth",
+        "label": "Go down to the burying-ground, where Joss Harrow is cutting a notch",
+        "preview": "You gave him a number once. Nine.",
+        "condition": "flags.dragon_joss == 'truth'",
+        "aftermath": "He has cut the second notch in Aldith Penn's post, and is blowing the dust out of it.\n\n@Joss: It came for me and all. Back end. Her voice at the shutter, clear as shearing-day. It said, _Joss, it's all right. It was quick. I never knew._\n\nHe folds the blade.\n\n@Joss: And I'd my hand on the bar, and I thought: nine. Toward the trough. Cursing the whole way. Whatever was out there had her voice and it had what everybody says. It hadn't the nine steps. Only two living people had that, and one was in the house.\n\n@Joss: I asked it how many. It said it was late. I've slept since.\n\nHe grips your arm above the elbow, once, hard, as he did before.\n\n@Joss: You gave me a thing with a handle. I'd not known it was for a door.",
+        "outcomeSuccessNode": "event7_survival_coda",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Learned that the truth told at Aldith Penn's grave kept Joss Harrow's door shut"
+        }
+      },
       {
         "id": "legion_lowfold_supper",
         "label": "Eat at the Calloway table, and go down in the morning",
@@ -1712,6 +1891,42 @@
       "flags.dragon_of_skell_outcome == 'slain'": "The realm survives.\n\nIt does not feel like victory in the months after, and nobody who was at Cawdle Cross calls it one. It feels like the morning after a fever: weak, clear, everything a little too bright. The dawns come at the proper hour again. The wells run sweet. On the common the sheep graze facing every which way, like sheep.\n\nWhat the Legion came through is still there. Nobody mended the realm that winter. They only learned where it was cracked, which is not the same thing, though it is where mending starts. Of the ones who sat down beneath the awnings, a little more than half have spoken since. Their people ask them the question every morning. It has stopped being a test. It is only what is said now, as other places say good day.\n\nAnd all down the grain road, town after town, without anybody ordering it, the doors open outward. Whatever was behind the Herald's mask never comes through. Nobody in the realm will ever learn what they were spared, which is the best way to be spared a thing.\n\nSer Aldous Fenn outlives it, and appears to regard this as a clerical error. He writes to you at the turn of the year: four lines, formal, clipped. He reports that the Old Watch has been granted a pension by a council that could agree on nothing else. He reports that he has at last been served a cup of tea made with water that had actually boiled, and that it was not worth the wait, and that he would not have missed it. He remains, he says, yours, at whatever door.\n\nOn Skell Ridge the high folds are open and nothing circles over them. The taprooms still tell the one bolt and the church roof. The shepherds do not tell it. They learned, the winter the Legion came, that the ridge had been kept by something for a very long time, and that an unkept place is a thin one. Lowfold put its lights out with the rest. It was the only village in the hills that had to.\n\nYou are at the Lamb and Latch on an evening at the dark end of the year, with your boots off, which is a thing people do again.\n\nBram Oddy's rushlight is on the sill. He put it out with the rest, that week. It was the first in the Cross that he lit again. The dog is asleep across the hearth, not the door.\n\nSomeone knocks.\n\nThe room goes still, the way rooms do now and will for a generation. Bram sets down the jug. He goes to the door and lays his hand flat on the wood, not on the latch, and he asks it as steadily as he can, which is not very.\n\n@Bram: What did you have for your breakfast?\n\nA pause. Rain. Then a young woman's voice, hoarse, and thoroughly out of patience.\n\n@Voice: Breakfast? I had a raw turnip at Marl ford, Da, and I ate it walking, and the levy has paid us off in buttons, and if you've let my bed I shall sleep in yours. Will you open this door!\n\nBram looks round at you. His face is not anything you could describe.\n\nThe dead say short things.\n\nYou nod. He lifts the latch, and pushes, and the door opens outward into the weather, and it is only a person who comes in.",
       "flags.dragon_of_skell_outcome == 'fled'": "The realm survives.\n\nIt does not feel like victory in the months after, and nobody who was at Cawdle Cross calls it one. It feels like the morning after a fever: weak, clear, everything a little too bright. The dawns come at the proper hour again. The wells run sweet. On the common the sheep graze facing every which way, like sheep.\n\nWhat the Legion came through is still there. Nobody mended the realm that winter. They only learned where it was cracked, which is not the same thing, though it is where mending starts. Of the ones who sat down beneath the awnings, a little more than half have spoken since. Their people ask them the question every morning. It has stopped being a test. It is only what is said now, as other places say good day.\n\nAnd all down the grain road, town after town, without anybody ordering it, the doors open outward. Whatever was behind the Herald's mask never comes through. Nobody in the realm will ever learn what they were spared, which is the best way to be spared a thing.\n\nSer Aldous Fenn outlives it, and appears to regard this as a clerical error. He writes to you at the turn of the year: four lines, formal, clipped. He reports that the Old Watch has been granted a pension by a council that could agree on nothing else. He reports that he has at last been served a cup of tea made with water that had actually boiled, and that it was not worth the wait, and that he would not have missed it. He remains, he says, yours, at whatever door.\n\nOn Skell Ridge the hearth-stone is cold and the dragon has not come back. Some evenings a shepherd will stand at the second wall and look north, in case. They keep a rushlight in the Tally tower now, on the highest sill, with the latch off. Nobody has said who it is for. It is not hope, they will tell you, if pressed. It is bookkeeping.\n\nYou are at the Lamb and Latch on an evening at the dark end of the year, with your boots off, which is a thing people do again.\n\nBram Oddy's rushlight is on the sill. He put it out with the rest, that week. It was the first in the Cross that he lit again. The dog is asleep across the hearth, not the door.\n\nSomeone knocks.\n\nThe room goes still, the way rooms do now and will for a generation. Bram sets down the jug. He goes to the door and lays his hand flat on the wood, not on the latch, and he asks it as steadily as he can, which is not very.\n\n@Bram: What did you have for your breakfast?\n\nA pause. Rain. Then a young woman's voice, hoarse, and thoroughly out of patience.\n\n@Voice: Breakfast? I had a raw turnip at Marl ford, Da, and I ate it walking, and the levy has paid us off in buttons, and if you've let my bed I shall sleep in yours. Will you open this door!\n\nBram looks round at you. His face is not anything you could describe.\n\nThe dead say short things.\n\nYou nod. He lifts the latch, and pushes, and the door opens outward into the weather, and it is only a person who comes in."
     },
-    "choices": []
+    "choices": [
+      {
+        "id": "legion_coda_fire",
+        "label": "Make room at the fire. She has not come in alone",
+        "preview": "Somebody small is standing behind her in the rain, holding a satchel shut with both arms.",
+        "aftermath": "You move your boots. Bram Oddy has not moved at all. He is looking at his daughter as a man looks at a loaf that has risen.",
+        "outcomeSuccessNode": "epilogue_jessa",
+        "effects": {
+          "world_flags.epi_names_begun": false,
+          "world_flags.epi_told_us": false,
+          "world_flags.epi_told_road": false,
+          "world_flags.epi_told_temple": false,
+          "world_flags.epi_told_ridge": false,
+          "world_flags.epi_told_reaches": false,
+          "world_flags.epi_told_chair": false,
+          "world_flags.epi_told_coast": false,
+          "world_flags.epi_named_hendrik": false,
+          "world_flags.epi_named_aldous": false,
+          "world_flags.epi_named_marit": false,
+          "world_flags.epi_named_dessa": false,
+          "world_flags.epi_named_farrant": false,
+          "world_flags.epi_named_ash": false,
+          "world_flags.epi_named_ysolde": false,
+          "world_flags.epi_named_tobias": false,
+          "world_flags.epi_named_halvern": false,
+          "world_flags.epi_named_iska": false,
+          "world_flags.epi_named_king": false,
+          "world_flags.epi_named_lowfold": false,
+          "world_flags.epi_named_unknown": false,
+          "world_flags.epi_named_liv_hendrik": false,
+          "world_flags.epi_named_liv_marit": false,
+          "world_flags.epi_named_liv_aldous": false,
+          "world_flags.epi_named_liv_iska": false,
+          "run_history": "Opened the door of the Lamb and Latch to Jessa Oddy at the dark end of the year"
+        }
+      }
+    ]
   }
 ]

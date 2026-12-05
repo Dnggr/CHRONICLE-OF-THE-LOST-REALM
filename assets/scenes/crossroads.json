@@ -5,6 +5,12 @@
     "illustrationId": null,
     "narrative": "Between one trouble and the next there is always a crossroads.\n\nThis one has a well, a notice post, a hedge-inn with its shutters up, and a patch of trodden grass where carters make camp. Roads leave it in every direction. For once nobody is waiting on you. Nobody here knows your name, or what you have done, or what you are supposed to do next.\n\nYou could rest. You could earn something, honestly or otherwise. You could go and see someone. Or you could simply pick up your pack and take the road that is waiting.\n\nIt is a strange feeling, and it takes you a moment to place it. It is having a choice that nobody will write down.",
     "narrativeVariants": {
+      "flags.road_stopped == false && reputation.infamy >= 6 && reputation.commonfolk >= 12": "Between one trouble and the next there is always a crossroads.\n\nThis one has a well, a notice post, a hedge-inn and a patch of trodden grass where carters make camp. There is a new sheet on the post. You know what it is before you are near enough to read it, because somebody has turned it to face the wood and driven the nail back in.\n\nNobody says who. A drover moves his pot along to make room at his fire, without looking up. A woman at the well draws a second bucket and leaves it on the kerb where you will find it. They have read the notice, every one of them. They have decided, for today, that they cannot read.\n\nYou could rest. You could earn something. You could go and see someone, or take the road that is waiting. It is a strange thing to be wanted twice over, and by such different people.",
+      "flags.road_stopped == false && reputation.infamy >= 10": "Between one trouble and the next there is always a crossroads.\n\nThis one knows you. You see it happen as you come down the last of the hill. A carter's wife calls two children in from the hedge. The lower shutter of the inn, which was up, comes down. On the post there is a sheet with a crown stamp and a description, and it is a fair description.\n\nAt the nearest fire two drovers look at you, and then at each other. They do not hurry. They bank the fire, lift the pot between them on a stick, and carry it forty yards down the grass to somebody else's. The warm ring of ash that they leave is the only place anyone is offering you.\n\nYou could rest there. You could earn something, though not from these people. You could go and see someone, or pick up your pack and take the road. Nobody here will be sorry whichever you choose, and they are careful to let you see it.",
+      "flags.road_stopped == false && reputation.infamy >= 6": "Between one trouble and the next there is always a crossroads.\n\nThis one has a well, a hedge-inn with its shutters up, a patch of trodden grass where carters make camp, and a notice post. There is a new sheet on the post, with a crown stamp in the corner and a block of close writing under it. Two carters are reading it. One of them looks round at you, and back at the sheet, and round at you again, like a man checking a tally.\n\nThen he finds something that needs doing at his wagon.\n\nNobody says anything. The talk at the fires does not stop when you pass. It only drops a little, as it does for a reeve, or a stranger with a dog. You have been somebody people nodded to. You notice the day that it ends.\n\nYou could rest. You could earn something, honestly or otherwise. You could go and see someone. Or you could pick up your pack and take the road that is waiting.",
+      "flags.road_stopped == false && reputation.commonfolk >= 12": "Between one trouble and the next there is always a crossroads.\n\nThis one has a well, a notice post, a hedge-inn with its shutters up, and a patch of trodden grass where carters make camp. You have hardly put your pack down before a girl of about seven arrives in front of you at a run, holding half a loaf in both hands, as you would hold a hen.\n\n@Child: Mam says it's you. Is it you?\n\nYou say that it probably is. She gives you the bread and runs back to report. At the middle fire a drover shifts a saddle off an upturned crate, dusts the crate with his cap, and goes on talking as if he had not done it.\n\nYou have never seen these people before. They have plainly heard of you from somebody who had, and that somebody was believed.\n\nYou could rest. You could earn something. You could go and see someone, or take the road that is waiting. For once there is a place kept for you, and it is harder to walk away from than an empty one.",
+      "flags.road_stopped == false && reputation.honor >= 10": "Between one trouble and the next there is always a crossroads.\n\nThis one has a well, a notice post, a hedge-inn with its shutters up, and a patch of trodden grass where carters make camp. A carter you have never met touches his cap to you. Another calls his boy over and points you out, and says something short, and the boy looks at you as he would look at a measure he had been told was true.\n\nIt is not the look you get for a sword, or for a strange face. Somewhere on the roads behind you a story has gone ahead: that you say what you saw, and that you do not take a side until you have heard both.\n\nYou could rest. You could earn something. You could go and see someone, or take the road that is waiting. Or you could find out what a good name costs. It is usually other people's quarrels.",
+      "flags.road_stopped == true && reputation.infamy >= 6": "The crossroads goes about its evening, and goes about it a little way off from you. Smoke from the carters' fires lies flat along the hedge. Somebody is watering a mule at the well, and moves to the far side of it when you come near.\n\nThe sheet on the notice post lifts and settles in the wind.\n\nThe road you came for is still there, pale in the dusk, in no hurry.",
       "flags.road_stopped == true": "The crossroads goes about its evening. Smoke from the carters' fires lies flat along the hedge. Somebody is watering a mule at the well.\n\nThe road you came for is still there, pale in the dusk, in no hurry."
     },
     "choices": [
@@ -320,6 +326,238 @@
         }
       },
       {
+        "id": "road_halla_1",
+        "label": "Go to the well, where a woman with a ledger has been paying people for news of you",
+        "condition": "npc.halla_wend.status == 'alive' && flags.road_reckoned == false",
+        "preview": "She has been writing since before you arrived.",
+        "outcomeSuccessNode": "halla_first",
+        "effects": {
+          "world_flags.road_reckoned": true,
+          "world_flags.road_stopped": true,
+          "npc.halla_wend.status": "met",
+          "world_flags.reckoner": "met"
+        }
+      },
+      {
+        "id": "road_halla_2",
+        "label": "Sit down at the well with the reckoner. She has set out a board",
+        "condition": "npc.halla_wend.status == 'met' && flags.road_reckoned == false",
+        "preview": "Halla Wend has done more reading.",
+        "outcomeSuccessNode": "halla_second",
+        "effects": {
+          "world_flags.road_reckoned": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_halla_3",
+        "label": "Go to Halla Wend, under the eave of the inn. Her ledger is shut",
+        "condition": "npc.halla_wend.status == 'reckoning' && flags.road_reckoned == false",
+        "preview": "She said that she would close your page. This is the reckoning.",
+        "outcomeSuccessNode": "halla_third",
+        "effects": {
+          "world_flags.road_reckoned": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_halla_3_arle",
+        "label": "Go to Halla Wend, under the eave of the inn. Her ledger is shut",
+        "condition": "npc.halla_wend.status == 'reckoning_arle' && flags.road_reckoned == false",
+        "preview": "She said that she would close your page. This is the reckoning.",
+        "outcomeSuccessNode": "halla_third",
+        "effects": {
+          "world_flags.road_reckoned": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_halla_last_ally",
+        "label": "Go to Halla Wend at the well. Her mule is loaded",
+        "condition": "flags.road_to == 'event7_omens' && npc.halla_wend.status == 'ally' && flags.road_reckoned == false",
+        "preview": "You have never seen the mule loaded.",
+        "outcomeSuccessNode": "halla_last_ally",
+        "effects": {
+          "world_flags.road_reckoned": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_halla_last_bought",
+        "label": "Go to Halla Wend at the well. Her mule is loaded",
+        "condition": "flags.road_to == 'event7_omens' && npc.halla_wend.status == 'bought' && flags.road_reckoned == false",
+        "preview": "Your account with her is closed. She is waiting all the same.",
+        "outcomeSuccessNode": "halla_last_bought",
+        "effects": {
+          "world_flags.road_reckoned": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_halla_last_owed",
+        "label": "Answer Halla Wend. She is at the well, with your writ in front of her",
+        "condition": "flags.road_to == 'event7_omens' && npc.halla_wend.status == 'owed' && flags.road_reckoned == false",
+        "preview": "She said that she would call it in once.",
+        "outcomeSuccessNode": "halla_last_owed",
+        "effects": {
+          "world_flags.road_reckoned": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_halla_last_eluded",
+        "label": "Go to Halla Wend at the well. She has no ledger out",
+        "condition": "flags.road_to == 'event7_omens' && npc.halla_wend.status == 'eluded' && flags.road_reckoned == false",
+        "preview": "She has no business with you. She is waiting all the same.",
+        "outcomeSuccessNode": "halla_last_open",
+        "effects": {
+          "world_flags.road_reckoned": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_halla_last_parted",
+        "label": "Go to Halla Wend at the well. She has no ledger out",
+        "condition": "flags.road_to == 'event7_omens' && npc.halla_wend.status == 'parted' && flags.road_reckoned == false",
+        "preview": "She has no business with you. She is waiting all the same.",
+        "outcomeSuccessNode": "halla_last_open",
+        "effects": {
+          "world_flags.road_reckoned": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_halla_last_hunted",
+        "label": "Face the reckoner. She is sitting on the milestone of the east road",
+        "condition": "flags.road_to == 'event7_omens' && npc.halla_wend.status == 'hunted' && flags.road_reckoned == false",
+        "preview": "She said that she would be where you were bound to go.",
+        "outcomeSuccessNode": "halla_last_hunted",
+        "effects": {
+          "world_flags.road_reckoned": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_halla_last_dead",
+        "label": "Go round by the back of the inn, where the reckoner's mule is still tethered",
+        "condition": "flags.road_to == 'event7_omens' && npc.halla_wend.status == 'dead' && flags.road_reckoned == false",
+        "preview": "Somebody has been feeding it.",
+        "outcomeSuccessNode": "halla_last_slain",
+        "effects": {
+          "world_flags.road_reckoned": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_rep_notice",
+        "label": "Read the new sheet on the notice post. The one about you",
+        "condition": "reputation.infamy >= 6 && flags.road_noticed == false && npc.halla_wend.status != 'dead' && npc.halla_wend.status != 'bought'",
+        "preview": "Good paper, a crown stamp, and a description.",
+        "outcomeSuccessNode": "rep_notice",
+        "effects": {
+          "world_flags.road_noticed": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_rep_inn_barred",
+        "label": "Go to the door of the hedge-inn for a hot meal",
+        "condition": "reputation.infamy >= 6 && flags.road_supped == false",
+        "preview": "The innkeeper has read the notice post.",
+        "outcomeSuccessNode": "rep_inn_barred",
+        "effects": {
+          "world_flags.road_supped": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_rep_inn_welcome",
+        "label": "Go into the hedge-inn for a hot meal",
+        "condition": "reputation.commonfolk >= 12 && reputation.infamy < 6 && flags.road_supped == false",
+        "preview": "Somebody seems to have told them you were coming.",
+        "outcomeSuccessNode": "rep_inn_welcome",
+        "effects": {
+          "world_flags.road_supped": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_rep_dispute",
+        "label": "Go over to the two carters who keep looking your way from beside the barley wagon",
+        "condition": "reputation.honor >= 10 && reputation.infamy < 6 && npc.jessamy_crane.status == 'alive'",
+        "preview": "They want a judge. They have heard that you are fair.",
+        "outcomeSuccessNode": "rep_dispute",
+        "effects": {
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_rep_dispute_return",
+        "label": "Go over to the carters' fire. Somebody there knows you from the barley wagon",
+        "condition": "npc.jessamy_crane.status == 'judged' && flags.road_disputed == false",
+        "preview": "You gave a judgement here once. Find out what became of it.",
+        "outcomeSuccessNode": "rep_dispute_return",
+        "effects": {
+          "world_flags.road_stopped": true,
+          "npc.jessamy_crane.status": "settled"
+        }
+      },
+      {
+        "id": "road_rumour_dragon_smoke",
+        "label": "Sit at the edge of the carters' fire and listen to the talk",
+        "condition": "flags.road_to == 'dragon_smoke' && flags.road_listened == false",
+        "preview": "They are telling the Salt Road. They have it nearly right.",
+        "outcomeSuccessNode": "rumour_salt_road",
+        "effects": {
+          "world_flags.road_listened": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_rumour_event4_cough",
+        "label": "Take your turn at the well, and listen to the talk",
+        "condition": "flags.road_to == 'event4_cough' && flags.road_listened == false",
+        "preview": "They are telling Skell Ridge. They have it nearly right.",
+        "outcomeSuccessNode": "rumour_dragon",
+        "effects": {
+          "world_flags.road_listened": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_rumour_event5_kings_health",
+        "label": "Sit at the edge of the carters' fire and listen to the talk",
+        "condition": "flags.road_to == 'event5_kings_health' && flags.road_listened == false",
+        "preview": "They are telling the Hollow Reaches. They have it nearly right.",
+        "outcomeSuccessNode": "rumour_plague",
+        "effects": {
+          "world_flags.road_listened": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_rumour_event6_strange_sails",
+        "label": "Sit at the edge of the carters' fire and listen to the talk",
+        "condition": "flags.road_to == 'event6_strange_sails' && flags.road_listened == false",
+        "preview": "They are telling the King's death. They have it nearly right.",
+        "outcomeSuccessNode": "rumour_court",
+        "effects": {
+          "world_flags.road_listened": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_rumour_event7_omens",
+        "label": "Take your turn at the well, and listen to the talk",
+        "condition": "flags.road_to == 'event7_omens' && flags.road_listened == false",
+        "preview": "They are telling the landing on the coast. They have it nearly right.",
+        "outcomeSuccessNode": "rumour_coast",
+        "effects": {
+          "world_flags.road_listened": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
         "id": "road_on_dragon_smoke",
         "label": "Shoulder your pack and take the hill road north",
         "condition": "flags.road_to == 'dragon_smoke'",
@@ -331,7 +569,12 @@
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
           "world_flags.road_loved": false,
-          "world_flags.road_stopped": false
+          "world_flags.road_stopped": false,
+          "world_flags.road_reckoned": false,
+          "world_flags.road_noticed": false,
+          "world_flags.road_supped": false,
+          "world_flags.road_listened": false,
+          "world_flags.road_disputed": false
         }
       },
       {
@@ -346,7 +589,12 @@
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
           "world_flags.road_loved": false,
-          "world_flags.road_stopped": false
+          "world_flags.road_stopped": false,
+          "world_flags.road_reckoned": false,
+          "world_flags.road_noticed": false,
+          "world_flags.road_supped": false,
+          "world_flags.road_listened": false,
+          "world_flags.road_disputed": false
         }
       },
       {
@@ -361,7 +609,12 @@
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
           "world_flags.road_loved": false,
-          "world_flags.road_stopped": false
+          "world_flags.road_stopped": false,
+          "world_flags.road_reckoned": false,
+          "world_flags.road_noticed": false,
+          "world_flags.road_supped": false,
+          "world_flags.road_listened": false,
+          "world_flags.road_disputed": false
         }
       },
       {
@@ -376,7 +629,12 @@
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
           "world_flags.road_loved": false,
-          "world_flags.road_stopped": false
+          "world_flags.road_stopped": false,
+          "world_flags.road_reckoned": false,
+          "world_flags.road_noticed": false,
+          "world_flags.road_supped": false,
+          "world_flags.road_listened": false,
+          "world_flags.road_disputed": false
         }
       },
       {
@@ -391,7 +649,12 @@
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
           "world_flags.road_loved": false,
-          "world_flags.road_stopped": false
+          "world_flags.road_stopped": false,
+          "world_flags.road_reckoned": false,
+          "world_flags.road_noticed": false,
+          "world_flags.road_supped": false,
+          "world_flags.road_listened": false,
+          "world_flags.road_disputed": false
         }
       }
     ]

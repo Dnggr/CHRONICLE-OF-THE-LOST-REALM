@@ -13,6 +13,7 @@ class SceneRepository {
     'assets/scenes/prologue.json',
     'assets/scenes/origin_prologues.json',
     'assets/scenes/crossroads.json',
+    'assets/scenes/crossroads_reputation.json',
     'assets/scenes/love_orin.json',
     // PROBLEM: origin intros were a single scene each, far short of the
     // rule-10 density floor (15-20 real choice points before the first
@@ -70,6 +71,7 @@ class SceneRepository {
     'assets/scenes/event6_salt_sea_invasion.json',
     'assets/scenes/event7_dark_legion.json',
     'assets/scenes/event8_demon_lord.json',
+    'assets/scenes/epilogue_survival.json',
   ];
 
   Future<void> loadAll() async {

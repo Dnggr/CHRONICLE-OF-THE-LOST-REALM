@@ -104,6 +104,31 @@
     "narrative": "The harbor office is the only building in Brinehithe with glass in every window. Inside, a young man in a clerk's collar is ruling lines in a ledger with enormous care, so that he will not have to look at the sea.\n\n@Clerk: Deputy Clerk of Tolls. Pask. If it is about the sails, there has been a dispatch.\n\nHe has it ready. It is from the capital, eleven days old, and it has clearly been read many times, since the folds have gone soft.\n\n_Unidentified sail off the western littoral is to be entered as mercantile traffic pending tariff assessment. Local officers will refrain from alarm._\n\n@Pask: So I have entered them. Cargo declared, none. Port of origin, not stated. If they are merchants, they owe harbor dues from the moment they cross the bar.\n\nHe turns the ledger round. He has made out the bill. It is correct to the half-penny.\n\nThrough the good glass you can see the top of the shingle, where an old woman is loading children into a hay cart. The bell over the town rings twice and stops.\n\n@Pask: The elder does not wait for dispatches. She says the last one arrived the week after the second evacuation and congratulated the coast on the first.\n\nHis pen has stopped. A blot is spreading on the bill, and he watches it spread.",
     "choices": [
       {
+        "id": "invasion_office_pask_beaten",
+        "label": "\"Pask. Is there a Pask at Hatherfold, with three acres?\"",
+        "preview": "A man with that name once came at you with a billhook, over a sack of seed.",
+        "condition": "flags.event1_thief == 'beaten'",
+        "aftermath": "The pen goes down.\n\n@Pask: My brother. He has written to me once in four years. It was to say that he tried to rob a seed wagon on the Salt Road, and the watch put him on the ground, and an old woman bound his arm before she bound the watch's.\n\nHe looks at your forearm. The scar is where a billhook would leave one.\n\n@Pask: He does not say he was wronged. I have read it for that. He says, _I would have done the same, set there._ It is the longest sentence he has ever sent me.\n\nHe shuts the official ledger and takes a smaller one out of his coat.\n\n@Pask: I am not permitted to count those sails as ships. So I have counted them here, privately, as a brother of a man who was once counted as a thief and was something else. There are fifty-eight. I should like somebody who knows the difference to have seen the figure.",
+        "outcomeSuccessNode": "event6_net_loft",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Was shown the true count of sails by the brother of the Hatherfold seed thief"
+        }
+      },
+      {
+        "id": "invasion_office_pask_paid",
+        "label": "\"Pask. Is there a Pask at Hatherfold, with three acres?\"",
+        "preview": "A man with that name once stood in front of you holding a slit sack shut with his fingers.",
+        "condition": "flags.event1_thief == 'paid'",
+        "aftermath": "The pen goes down.\n\n@Pask: My brother. He has written to me once in four years. It was to say that a stranger on the Salt Road caught him with his coat full of seed corn, and gave him three silver, and held the sack while he tied it.\n\nHe looks at your hands, as if the letter had described them.\n\n@Pask: He planted. He sent me the tally in the autumn, which he need not have done. Four bushels the acre. He wrote, _find out who, you are the one with the ledgers._\n\nHe unlocks the till drawer. Under the stamps there is a twist of paper, and in the paper three silver.\n\n@Pask: I have carried this under Sundries for a year. An office may not hold private money, and I could not think of another heading. Take it. Then I will show you the other ledger. The one I keep for myself, with the sails in it by number.\n\nThere are fifty-eight. He has entered each by the cut of its sail, since nobody would give him names.",
+        "outcomeSuccessNode": "event6_net_loft",
+        "effects": {
+          "gold": 3,
+          "reputation.commonfolk": 1,
+          "run_history": "Was repaid three silver by the brother of the Hatherfold seed thief"
+        }
+      },
+      {
         "id": "invasion_office_read",
         "label": "Read the dispatch again, for what it does not say",
         "preview": "Eleven days is a long time at court.",
@@ -173,6 +198,19 @@
     "illustrationId": null,
     "narrative": "In the morning you follow the sound of an adze to the shipyard, at the back of the harbor where the shingle turns to mud.\n\nTwo hulls stand in frame on the slip, ribs up, like something large that died on its back. Each has a number chalked on the stem: 58, 59. Someone has added a name under the 58 in charcoal, and someone else has rubbed most of it out with a sleeve.\n\nThe someone else is a square grey man walking the harbor mouth with a knotted line, calling numbers to a boy.\n\n@Torvald: Enge. I build them. I do not christen them. A hull is a quantity of oak that either keeps water out or does not, and it does not do it better for being called after your aunt.\n\nHe shows you what he has. An old harbor chain, links as thick as your wrist, lying in the mud where it was dropped after the last war. Two capstans, one seized. No rafts to float the chain on, since the old ones went for firewood in a hard winter.\n\nThen he takes you to a lean-to and pulls back a tarred cloth. Under it, on trestles, lies a single baulk of oak forty feet long, pale and straight and dry as a bone.\n\n@Torvald: Nine years seasoning. That was to be a keel. Mine. The only hull in this yard I meant to keep.\n\nHe lays the saw on it and looks along the blade.\n\n@Torvald: It will make six raft-beams. I have done the sum three times, hoping for five.",
     "choices": [
+      {
+        "id": "invasion_yard_hendrik",
+        "label": "Unroll what you carry of Hendrik's, and ask to look at the seized capstan",
+        "preview": "A wheelwright's edge. A capstan is a thing that goes round.",
+        "condition": "flags.hendrik_legacy_tool == true",
+        "aftermath": "@Torvald: That is a wheelwright's kit. Inland work.\n\nHe says it as another man might say _foreign_. But he watches.\n\nThe pawl has not rusted fast. It has been burred over, by thirty years of men kicking it home. You do what the old man at Withy End showed you over a cart-tyre, which is to find the one high place and take that down, and leave the rest alone. It takes the morning. At noon the pawl drops into the first tooth with a sound like a latch.\n\nTorvald turns the drum a quarter with one hand. He listens to it.\n\n@Torvald: Who taught you to take off so little?\n\n@You: A man who made wheels for sixty years.\n\n@Torvald: Then he knew what I know. Anybody can remove oak. I withdraw _inland_.\n\nHe chalks a mark on the south capstan. It is not a number. It is a small wheel, with spokes.",
+        "outcomeSuccessNode": "event6_unify",
+        "effects": {
+          "npc.torvald_enge.trust": 2,
+          "world_flags.invasion_pawl_dressed": true,
+          "run_history": "Freed the seized capstan at Brinehithe with Old Hendrik's tools"
+        }
+      },
       {
         "id": "invasion_yard_saw",
         "label": "Take the other handle of the saw",
@@ -252,6 +290,32 @@
           "npc.torvald_enge.trust": 2,
           "reputation.commonfolk": 1,
           "run_history": "Won a single vote from the Salt Road delegates for the harbor chain"
+        }
+      },
+      {
+        "id": "invasion_unify_row_key",
+        "label": "Ask the tally-clerk whether he was on the Row the morning the rope was forfeit",
+        "preview": "He has been told to promise nothing. He has not been told what he may remember.",
+        "condition": "flags.rebellion_salt_road_outcome == 'crushed' && flags.event1_hanging == 'commuted'",
+        "aftermath": "He looks up from his tally for the first time.\n\n@Tally-clerk: I was at the wagon-tail. I had the count of the queue. They brought the old ringer out, and then they did not hang her, and I am told that was you.\n\n@Tally-clerk: I was sent here to promise nothing. I have promised nothing. The minute will show it.\n\nHe takes the warehouse key off his belt and drops it. It rings on the lofting floor and lies on the chalk line of somebody's keel.\n\n@Tally-clerk: I have lost a key. I shall have to report it. I am a slow writer, and it is nine days to the guild hall.\n\n@Maren: Somebody pick that up before he finds it.\n\nThe garrison captain picks it up. He put down those carters a year ago. He holds the key out to Torvald as a man holds out something that was never his.",
+        "outcomeSuccessNode": "event6_one_plan",
+        "effects": {
+          "npc.torvald_enge.trust": 2,
+          "reputation.commonfolk": 1,
+          "run_history": "Was given the guild's iron by a tally-clerk who saw Marit Kirren spared"
+        }
+      },
+      {
+        "id": "invasion_unify_row_price",
+        "label": "Ask the tally-clerk what the Row would take for the iron (-10 Gold)",
+        "preview": "He knows your face. He was there when she hanged.",
+        "condition": "flags.rebellion_salt_road_outcome == 'crushed' && flags.event1_hanging == 'carried_out' && gold >= 10",
+        "aftermath": "@Tally-clerk: I was at the wagon-tail when they hanged Marit Kirren. You were nearer than I was.\n\nThe lofting floor goes quiet. Maren puts down her cup.\n\n@Tally-clerk: I do not say you tied it. I say you were nearer. The Row has had nobody to ring three for her since, and I am told to promise nothing, and to you I find that easy.\n\nHe turns a leaf of the tally.\n\n@Tally-clerk: Cost price. Ten. Paid on the boards, to the shipwright, not to me. And the iron goes down consigned to the elder. I will not have your name on a guild ticket. That is not the guild's instruction. It is mine.\n\nYou pay. Torvald picks the money up without counting it. Nobody on that floor speaks to you again until the bell rings the ebb.",
+        "outcomeSuccessNode": "event6_chain_work",
+        "effects": {
+          "gold": -10,
+          "npc.torvald_enge.trust": 1,
+          "run_history": "Bought the guild's iron at cost from a clerk who would not write the hero's name"
         }
       },
       {
@@ -520,6 +584,18 @@
         "outcomeFailNode": "event6_cord_caught",
         "effects": {
           "run_history": "Followed the blue cord to the one who left water for the coast"
+        }
+      },
+      {
+        "id": "invasion_defend_south",
+        "label": "Run for the south capstan, the one with the wheel chalked on it",
+        "preview": "You dressed that pawl yourself. You know what it will hold.",
+        "condition": "flags.invasion_pawl_dressed == true",
+        "aftermath": "There are soldiers on the bars, and they are heaving out of time. You do not take a bar. You stand at the drum where the old shipwright cannot be, and you call the stroke off the pawl, because you know its sound.\n\nIt drops into every tooth. Not one heave is given back to the sea.",
+        "outcomeSuccessNode": "event6_chain_holds",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "run_history": "Raised the harbor chain on the capstan freed with Hendrik's tools"
         }
       },
       {
@@ -870,6 +946,18 @@
         }
       },
       {
+        "id": "invasion_levy_ioan",
+        "label": "Look along the Reach file for a spearman who carries his left arm stiff",
+        "preview": "A flag-boy of the Reach, who kept a letter in his left boot.",
+        "condition": "flags.northern_war_outcome == 'stalemate_treaty' && npc.ioan_brek.trust >= 1",
+        "aftermath": "He sees you first, and breaks the file to say so, and is spoken to about it in Reach.\n\n@Ioan: You. From the Dun Well. Nobody is twice, in a war. I had given you up as once.\n\nThe arm has healed crooked. He holds the spear in the other. He tells you the hives were wrapped before the frost, all thirty, and that the one by the gate stung his father through the straw.\n\n@Ioan: So I took it out of the boot. The letter. I gave it to him in my hand and he read it with me standing there. It was terrible. I would do it again.\n\nThen he turns and says a good deal to his captain, fast, pointing at you with his chin. You hear _Dun Well_, twice.\n\n@Reach Captain: He says he met you on the wrong side of a war, and you behaved as if it were a road. He says that I may believe you about the sea.\n\nShe looks at the water, and at you.\n\n@Reach Captain: Then say where you want thirty spears, and I will not ask your marshal first. The treaty says _aid_. It does not say whose mouth it comes by.",
+        "outcomeSuccessNode": "event6_two_fires",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Was vouched for by Ioan Brek to the Reach spearmen on the coast"
+        }
+      },
+      {
         "id": "invasion_levy_reach",
         "label": "Speak to the file of Reach spearmen at the rear of the column",
         "preview": "The treaty sent them. Nobody has spoken to them since.",
@@ -889,6 +977,19 @@
         "outcomeSuccessNode": "event6_two_fires",
         "effects": {
           "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "invasion_levy_mara",
+        "label": "Answer the sergeant who is going down the column asking for \"the one who fidgets\"",
+        "preview": "Only one person has ever called you that.",
+        "condition": "npc.mara_dain.trust >= 3",
+        "aftermath": "@Sergeant: You, is it? There is an old woman keeps a brazier at the Aske road-end. She feeds every file that goes south and asks each one where it is bound. When we said the coast she said, then you will find a fidget there, in front, where nobody asked them to be.\n\nHe has it by heart. He has plainly been made to say it back to her.\n\n@Sergeant: I am to tell you: find out which side of the water they mean to stand on, and be on the other. And put the old ones where they can count. They will count anyway.\n\nHe unslings a bag. Chestnuts, a peck of them, roasted and gone cold on the road.\n\n@Sergeant: And these. She would not take money for them. She said to tell you that as well. She seemed to think it was news.\n\nYou take her at her word. Before dark you have Sten Quill and two net-menders past work sitting on the mole with a slate, counting oar-ports. That night the tide makes late and high.",
+        "outcomeSuccessNode": "event6_two_fires",
+        "effects": {
+          "health": 5,
+          "reputation.commonfolk": 1,
+          "run_history": "Had counsel and chestnuts from Mara Dain by way of the coast levy"
         }
       },
       {

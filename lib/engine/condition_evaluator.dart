@@ -48,8 +48,12 @@ class ConditionEvaluator {
     if (flagBool != null) {
       final key = flagBool.group(1)!;
       final expected = flagBool.group(2) == 'true';
-      final actual = world.worldFlags[key] == true;
-      return actual == expected;
+      // `== false` means "never set": a flag holding a word ('begun',
+      // 'resolved') is neither true nor false. Before this, a route
+      // flag set to 'begun' still passed `== false`, so the first
+      // meeting of a love route was offered again and reset it.
+      final value = world.worldFlags[key];
+      return expected ? value == true : (value == null || value == false);
     }
 
     final flagString = RegExp(

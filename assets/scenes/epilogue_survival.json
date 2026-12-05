@@ -1,0 +1,575 @@
+[
+  {
+    "sceneId": "epilogue_jessa",
+    "arcId": "epilogue_survival",
+    "arcTitle": "Epilogue · The Year's Leaf",
+    "nodeType": "world",
+    "illustrationId": null,
+    "narrative": "Jessa Oddy comes in sideways, as a person does who has slept eleven nights in a levy tent, and she does not let go of the door.\n\n@Jessa: There's one more. She's been at my heels since Marl ford, and she'll not come in till she's bidden. Palace manners.\n\n@Bram: Then ask her the\n\n@Jessa: I've asked her. Every morning for a week. Porridge, and she salts it. She's real, Da.\n\nThe one more is a girl of fourteen in a page's tabard gone grey with the road. She has a satchel hugged flat to her chest in both arms, like a thing that must not be bent. She stops on the sill and looks at the rushlight, and then at the door, standing open the wrong way behind her.\n\n@Girl: Tilde. Page of the archive. I am sent with the year's leaf.\n\nShe says it as she has plainly said it at every door on the grain road.\n\n@Tilde: The Chronicle has a leaf for every year. Who died in it, and one line each. The hundreds send in their returns at the back end, and the clerks write them fair. Only this year the returns came in as sums. _Cawdle Cross, sixty-one. Marl ford, four and a child._ The Archivist said he would not rule a line for a sum. He said a sum is what gets written when nobody was looking.\n\nShe unbuckles the satchel. There is one sheet of vellum in it between two boards, ruled, with nothing on it but the year.\n\n@Tilde: So he sent the pages out with the leaves, to take the names by mouth from somebody who knew them. I got the grain road. I asked in every town who I should ask. They all said the same person, and not one of them had the name. They said, the one who was here. They told me what you'd had for breakfast.\n\nBram Oddy looks at you. Jessa looks at you. So, after a moment, does the dog.\n\n@Tilde: Is it you? I've walked a long way if it isn't.",
+    "choices": [
+      {
+        "id": "epi_jessa_table",
+        "label": "\"It's me. Come in out of the door. You'll want the long table.\"",
+        "preview": "A child has walked the grain road in winter to ask you a question. Answer it.",
+        "aftermath": "She comes in. She wipes her boots twice, which nobody at the Lamb and Latch has done since it was built.\n\n@Bram: Long table. Jessa, the big pot. No, the big one. There'll be more than us by the time it's hot.\n\n@Jessa: I've been home the length of one breath.\n\n@Bram: And you've your coat on still, so you're dressed for it.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "run_history": "Was found by a page of the archive carrying the year's leaf of the Chronicle"
+        }
+      },
+      {
+        "id": "epi_jessa_coat",
+        "label": "Take the wet tabard off her shoulders first, and hang it by the fire",
+        "preview": "She has carried that satchel dry through eleven days of rain. Nobody has carried her.",
+        "aftermath": "She lets you, stiffly, with the satchel passed from arm to arm so that it never leaves her. Under the tabard she is very thin, and somebody has darned her elbows in three colours of wool.\n\n@Tilde: I'm not to be a trouble. The Archivist said, be no trouble and take no money.\n\n@Bram: He never said take no supper. I'd have heard.\n\nShe thinks about that with great seriousness.\n\n@Tilde: No. He didn't say that.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "run_history": "Was found by a page of the archive carrying the year's leaf of the Chronicle"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "epilogue_tidings",
+    "arcId": "epilogue_survival",
+    "illustrationId": null,
+    "narrative": "Bram puts the big pot on, though it is long past the hour for it. Word has gone down the lane, as word does. By the time Tilde's hands are warm enough to hold a pen there are thirty people in the Lamb and Latch, and nobody sent for them.\n\nShe will not begin until she has eaten. Jessa will not stop talking until she has. Between the two of them you get the realm a spoonful at a time: what a levy sees from the road, and what a page hears from under a table.\n\n@Jessa: Ask, then. We've come the length of it. You only ever saw each place the week it was on fire.",
+    "choices": [
+      {
+        "id": "epi_told_us_repelled",
+        "label": "\"What do they say of us, down the road?\"",
+        "preview": "Jessa has marched the length of it with two hundred strangers.",
+        "condition": "flags.dark_legion_outcome == 'repelled' && flags.epi_told_us == false",
+        "aftermath": "@Jessa: That the Cross has its doors on backwards, and that it's catching. Our sergeant had every tent in the levy laced to open outward. You cannot make a tent-flap open outward. We did it anyway.\n\n@Jessa: And they ask the question. The whole column, at reveille, man to man. It takes the best part of an hour. An officer tried to stop it for the time it wasted, and next morning nobody would know him till he'd answered.\n\n@Bram: What had he had?\n\n@Jessa: Kidneys. They've not let him forget it.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_us": true
+        }
+      },
+      {
+        "id": "epi_told_us_bargained_with",
+        "label": "\"What do they say of us, down the road?\"",
+        "preview": "Jessa has marched the length of it with two hundred strangers.",
+        "condition": "flags.dark_legion_outcome == 'bargained_with' && flags.epi_told_us == false",
+        "aftermath": "@Jessa: That the grain road bought itself off. They said it at the muster, and not kindly. I broke a man's tooth over it.\n\nShe looks at her knuckles.\n\n@Jessa: Then the same man came to me after, quiet, and asked how the question's put. And which night in the year it is they come. He'd a mother in the low country.\n\n@Jessa: I told him. All of it, twice over. I'd not see even him open.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_us": true
+        }
+      },
+      {
+        "id": "epi_told_road_concessions_won",
+        "label": "\"What is the Salt Road doing?\"",
+        "preview": "A levy pays toll like anybody. She will have opinions.",
+        "condition": "flags.rebellion_salt_road_outcome == 'concessions_won' && flags.epi_told_road == false",
+        "aftermath": "@Jessa: Charging us. Charter rate, chalked on a board, the same for a levy cart as a salt wain. Our sergeant tried rank at the Kirren gate, and a woman with a carter's forearms read him a clause.\n\n@Jessa: He paid. Then she had our axles greased for nothing, because the charter says the road is kept. I never saw a man so angry at being done a favour.\n\n@Tilde: The charter has a shelf of its own in the archive. The clerks can't abide it. It's the only paper we hold that the people named in it come in to check.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_road": true
+        }
+      },
+      {
+        "id": "epi_told_road_crushed",
+        "label": "\"What is the Salt Road doing?\"",
+        "preview": "A levy pays toll like anybody. She will have opinions.",
+        "condition": "flags.rebellion_salt_road_outcome == 'crushed' && flags.epi_told_road == false",
+        "aftermath": "@Jessa: Paying. There's a crown post every league and a rate board on every post, and nobody stands under the boards to talk. The wagons go through. I'll say that for it.\n\n@Jessa: But the bells still go ahead of you. You come round a bend and the gate's open and the kettle's on, and they've known an hour how many you are. Nobody's put that down. I don't think it can be.\n\n@Tilde: The Salt Road's return came in as _Disorders, concluded._ The Archivist sent it back. He wrote across it, _concluded for whom._",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_road": true
+        }
+      },
+      {
+        "id": "epi_told_road_regime_change",
+        "label": "\"What is the Salt Road doing?\"",
+        "preview": "A levy pays toll like anybody. She will have opinions.",
+        "condition": "flags.rebellion_salt_road_outcome == 'regime_change' && flags.epi_told_road == false",
+        "aftermath": "@Jessa: Governing, God help it. Nine delegates to a town and they vote on the price of oats. We stood half a day at a gate while they settled whether a levy was traffic or weather.\n\n@Jessa: They settled on weather. You can't charge weather. Then they fed us.\n\n@Tilde: They send the archive their minutes. All of them. The Archivist reads them at supper. He says it's the first government in nine hundred years to tell him what it quarrelled about, and he wishes it would leave off.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_road": true
+        }
+      },
+      {
+        "id": "epi_told_temple_new_orthodoxy",
+        "label": "\"And the burnt precinct, in the Capital?\"",
+        "preview": "Tilde passes it with the returns. She will have looked.",
+        "condition": "flags.sun_temple_schism_outcome == 'new_orthodoxy' && flags.epi_told_temple == false",
+        "aftermath": "@Tilde: There's a bench made out of a door, and two pots, and a place at the end nobody's let sit in. I asked the old man with the broom who it was for. He said, whoever believes none of it. I said I didn't know yet what I believed. He said then I might stand next to it. Not sit.\n\n@Tilde: They don't keep names there. It's the one place in the city I carry nothing to and nothing from. I go round that way on purpose.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_temple": true
+        }
+      },
+      {
+        "id": "epi_told_temple_zealot_uprising",
+        "label": "\"And the burnt precinct, in the Capital?\"",
+        "preview": "Tilde passes it with the returns. She will have looked.",
+        "condition": "flags.sun_temple_schism_outcome == 'zealot_uprising' && flags.epi_told_temple == false",
+        "aftermath": "@Tilde: There's a gate, and a book at the gate. They take your name going in. I gave mine. The old man in the hutch wrote it, and then he said, very low, that I needn't have given the right one.\n\n@Tilde: The Inquisitor sends the book up every quarter to be copied fair. Forty leaves of who came to mourn. The Archivist has it done. He says a list of everybody who came is not the worst thing a frightened man can make. He says it into his sleeve.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_temple": true
+        }
+      },
+      {
+        "id": "epi_told_temple_faith_abandoned",
+        "label": "\"And the burnt precinct, in the Capital?\"",
+        "preview": "Tilde passes it with the returns. She will have looked.",
+        "condition": "flags.sun_temple_schism_outcome == 'faith_abandoned' && flags.epi_told_temple == false",
+        "aftermath": "@Tilde: There's nothing. Beans. An old man sweeps round them. Some mornings there are people stood about on the flags before work, not saying anything, and then they go.\n\n@Jessa: We'd a lad in our file did that. Stood, facing where the sun comes. Sergeant asked what he was at. He said he didn't know, his mother did it.\n\n@Tilde: The Archivist says that's how the Chronicle began. Somebody stood about, and somebody else wrote down that they had.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_temple": true
+        }
+      },
+      {
+        "id": "epi_told_ridge_appeased",
+        "label": "\"Is there news off Skell Ridge?\"",
+        "preview": "The wool road joins the grain road at Marl ford. Carriers talk.",
+        "condition": "flags.dragon_of_skell_outcome == 'appeased' && flags.epi_told_ridge == false",
+        "aftermath": "@Jessa: Wool's come down. First clip off the high folds in two years, and it fetched double, since every bale's supposed to have been grazed under a dragon. They say a village up there gave her back what was hers and she went.\n\n@Jessa: The carriers say there's a lass counts the flocks through a gate at Lowfold and will not be hurried by God or wool-factor. Thirty-odd. It was eleven. She tells everyone it was eleven.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_ridge": true
+        }
+      },
+      {
+        "id": "epi_told_ridge_bound",
+        "label": "\"Is there news off Skell Ridge?\"",
+        "preview": "The wool road joins the grain road at Marl ford. Carriers talk.",
+        "condition": "flags.dragon_of_skell_outcome == 'bound' && flags.epi_told_ridge == false",
+        "aftermath": "@Jessa: They say there's an oath up there, cut in stone, between a village and a dragon, and both sides have kept it a year. Our sergeant said that was longer than the crown's kept one, and was put on a charge.\n\n@Jessa: The carriers say there's a lass counts the flocks through a gate at Lowfold. Thirty-odd. It was eleven. They say she looks up at the high folds before she shuts the gate, every time, like a body nodding to a neighbour.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_ridge": true
+        }
+      },
+      {
+        "id": "epi_told_ridge_slain",
+        "label": "\"Is there news off Skell Ridge?\"",
+        "preview": "The wool road joins the grain road at Marl ford. Carriers talk.",
+        "condition": "flags.dragon_of_skell_outcome == 'slain' && flags.epi_told_ridge == false",
+        "aftermath": "@Jessa: They sell dragon-scale at Marl ford. A copper the chip. It's slate, mostly. I bought one and it's slate.\n\n@Jessa: The carriers say the real one lies up on the ridge with the grass coming back round her, and Lowfold won't sell so much as a claw. There's a lass up there sets a dog on the buyers. Sixteen or so. She says the thing was somebody's mother and it's had enough done to it.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_ridge": true
+        }
+      },
+      {
+        "id": "epi_told_ridge_fled",
+        "label": "\"Is there news off Skell Ridge?\"",
+        "preview": "The wool road joins the grain road at Marl ford. Carriers talk.",
+        "condition": "flags.dragon_of_skell_outcome == 'fled' && flags.epi_told_ridge == false",
+        "aftermath": "@Jessa: Gone, they say. North, or up. Nobody saw her go, and that's the trouble with it. Every shepherd on the wool road looks at the sky before he opens a gate. They'll do it for forty years and their children will do it and not know why.\n\n@Jessa: Like us with a knock.\n\nNobody in the room says anything to that. Bram moves the rushlight a little on the sill, and moves it back.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_ridge": true
+        }
+      },
+      {
+        "id": "epi_told_reaches_contained",
+        "label": "\"The Hollow Reaches. Did the fever stay where it was put?\"",
+        "preview": "You left a ward-rope there, and a wheel shop.",
+        "condition": "flags.plague_hollow_reaches_outcome == 'contained' && flags.epi_told_reaches == false",
+        "aftermath": "@Jessa: It stayed. The ward-ropes are down. We were marched round Withy End, not through, on a marshal's order a year out of date. A woman came out to the road with a basket, and a vinegar rag over her face from plain habit, and sold us pasties at arm's length.\n\n@Jessa: We all knew why the arm. Nobody laughed.\n\n@Tilde: The Reaches' return was the only one that came with names on. Every one, and what they did. Somebody at Withy End had sat down and done it without being asked. The Archivist had to go and stand in the stair. You're not to say I said.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_reaches": true
+        }
+      },
+      {
+        "id": "epi_told_reaches_spreads_to_capital",
+        "label": "\"The Hollow Reaches. Did the fever stay where it was put?\"",
+        "preview": "You left a ward-rope there, and a wheel shop.",
+        "condition": "flags.plague_hollow_reaches_outcome == 'spreads_to_capital' && flags.epi_told_reaches == false",
+        "aftermath": "@Tilde: It came into the palace. I was nine days in the scullery with a vinegar pot. We lost eleven pages.\n\nShe says it to the table.\n\n@Tilde: I know all their names. I put them on the Capital's leaf myself. The Archivist let me. He said for once a page might as well be written by a page.\n\n@Tilde: That's why I asked for the long road, when he sent us out. Everybody thought I drew the short straw. There wasn't one. I put my hand up.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_reaches": true
+        }
+      },
+      {
+        "id": "epi_told_reaches_mysteriously_ends",
+        "label": "\"The Hollow Reaches. Did the fever stay where it was put?\"",
+        "preview": "You left a ward-rope there, and a wheel shop.",
+        "condition": "flags.plague_hollow_reaches_outcome == 'mysteriously_ends' && flags.epi_told_reaches == false",
+        "aftermath": "@Tilde: It stopped. The physicians wrote that it _yielded to measures._ The Archivist wrote under it, _which?_ They have not answered.\n\n@Jessa: We marched through. The ward-ropes are down, but they've left the posts. And every house burns a plague lamp one night in the year yet, in case it was the lamps.\n\n@Jessa: I asked a woman which night. She said they hadn't agreed, so most of them do the week.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_reaches": true
+        }
+      },
+      {
+        "id": "epi_told_chair_aldric_continues",
+        "label": "\"Who is in the chair?\"",
+        "preview": "A page hears a palace from under its tables.",
+        "condition": "flags.succession_crisis_outcome == 'aldric_continues' && flags.epi_told_chair == false",
+        "aftermath": "@Tilde: King Tobias. He comes down to the archive. Nobody sends him. He asked to see his own leaf, and the Archivist said there isn't one until you're dead, Your Grace. He said, good, then there's time.\n\n@Tilde: He asks the pages what onions cost. Somebody told him the old King used to. We're to answer true or the Archivist stops our candle. It was four coppers when I left.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_chair": true
+        }
+      },
+      {
+        "id": "epi_told_chair_marrow_ascends",
+        "label": "\"Who is in the chair?\"",
+        "preview": "A page hears a palace from under its tables.",
+        "condition": "flags.succession_crisis_outcome == 'marrow_ascends' && flags.epi_told_chair == false",
+        "aftermath": "@Tilde: The Queen. She's had the archive's accounts up three times and found the same error each time, and each time it was ours. The clerks are terrified. The roof's been mended, though. Nine hundred years of paper, and she's the first to ask if it was dry.\n\n@Tilde: Her daughter comes down for the old Rolls. She reads standing up. I brought her a stool once. She said thank you, and that she'd had enough of things brought.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_chair": true
+        }
+      },
+      {
+        "id": "epi_told_chair_regency_council",
+        "label": "\"Who is in the chair?\"",
+        "preview": "A page hears a palace from under its tables.",
+        "condition": "flags.succession_crisis_outcome == 'regency_council' && flags.epi_told_chair == false",
+        "aftermath": "@Tilde: Nobody. Seven chairs in a ring. They can't settle whose page I am, so I'm paid by all seven, a seventh part each, and one of them is always late.\n\n@Tilde: It was the council sent the leaves out. The Archivist asked, and they passed it five to two without a recess. He says in that room it counts as love.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_chair": true
+        }
+      },
+      {
+        "id": "epi_told_chair_civil_war",
+        "label": "\"Who is in the chair?\"",
+        "preview": "A page hears a palace from under its tables.",
+        "condition": "flags.succession_crisis_outcome == 'civil_war' && flags.epi_told_chair == false",
+        "aftermath": "@Tilde: Nobody yet. Or two people, a street apart. There are doors in the Hall of Claims yard that have never gone back on their hinges. People leave felt on them.\n\n@Tilde: The Archivist says the Chronicle answers to the dead until further notice. He says they're the only party in the Capital that has sent him no demands.\n\n@Jessa: We were paid by both sides, one month. In buttons, both times. I'll say this for the buttons, they matched.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_chair": true
+        }
+      },
+      {
+        "id": "epi_told_coast_repelled",
+        "label": "\"And the coast? You were there.\"",
+        "preview": "She went with the levy. She has not said yet what she saw.",
+        "condition": "flags.foreign_invasion_outcome == 'repelled' && flags.epi_told_coast == false",
+        "aftermath": "@Jessa: Held. I never saw a sail. We came after, and they'd nothing for two hundred soldiers to do, so they set us mending net.\n\n@Jessa: There's a loft with a net down one wall, never been wet. Every mesh is somebody drowned. A woman on a stool told my whole file its knots were a disgrace. Then she let each of us tie one, for whoever we liked.\n\nShe turns her cup round.\n\n@Jessa: I tied Mam's. She never saw the sea. The old woman looked at it a long while and didn't cut it out.\n\nBram Oddy gets up, and finds that the fire wants seeing to.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_coast": true
+        }
+      },
+      {
+        "id": "epi_told_coast_partial_occupation",
+        "label": "\"And the coast? You were there.\"",
+        "preview": "She went with the levy. She has not said yet what she saw.",
+        "condition": "flags.foreign_invasion_outcome == 'partial_occupation' && flags.epi_told_coast == false",
+        "aftermath": "@Jessa: Half held. There's a line of peeled stakes across the shingle and a market at it. Herring goes one way and red cloth the other, and one man gives short weight in both directions.\n\n@Jessa: Morning and evening the bell rings the tide and a bone whistle answers. We were set to guard the stakes. From what, nobody could tell us. I traded a button for a whistle.\n\nShe takes it out and puts it on the table. It is a bird's leg-bone, with three holes. Nobody picks it up.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_coast": true
+        }
+      },
+      {
+        "id": "epi_told_coast_full_invasion",
+        "label": "\"And the coast? You were there.\"",
+        "preview": "She went with the levy. She has not said yet what she saw.",
+        "condition": "flags.foreign_invasion_outcome == 'full_invasion' && flags.epi_told_coast == false",
+        "aftermath": "@Jessa: It's theirs. I'll not dress it. We were marched to a ditch, and shown the ditch, and marched back. They've a jetty. They've goats.\n\n@Jessa: On the east road there was an old woman with a hay cart and a net rolled up in it, the length of this room, and she'd not have it left. We carried it a mile for her, turn about. It weighs nothing. It's all knots, and every knot's somebody.\n\n@Tilde: She gave me the coast's names. All of them, out of her head, in the order of the net. I'd to send back to the archive for a second leaf.",
+        "outcomeSuccessNode": "epilogue_tidings",
+        "effects": {
+          "world_flags.epi_told_coast": true
+        }
+      },
+      {
+        "id": "epi_tidings_done",
+        "label": "\"That will do for the living. Open the leaf.\"",
+        "preview": "The room is full, and the pot is empty, and the girl has her pen out.",
+        "aftermath": "@Tilde: I'm to wash my hands first. It's the rule.\n\nBram brings the basin himself.",
+        "outcomeSuccessNode": "epilogue_names"
+      }
+    ]
+  },
+  {
+    "sceneId": "epilogue_names",
+    "arcId": "epilogue_survival",
+    "illustrationId": null,
+    "narrative": "Tilde dries her hands on her tabard, front and back, and lays the leaf on the long table between two candles. The year is written at its head. Under that, the lines run ruled and empty to the foot.\n\nThe room has gone as quiet as it goes for a knock. It is a different quiet.\n\n@Tilde: The name. Then what they did. Not what they died of. The clerks have that from the returns. The Archivist says, what they did with their hands. I'm to write it as it's said, and read it back, and you're to tell me if I have it wrong.\n\nShe dips the pen.\n\n@Tilde: I've not done this before. Nobody has, not this way round. Begin where you like.",
+    "narrativeVariants": {
+      "flags.epi_names_begun == true": "The leaf is filling. Tilde's hand has steadied. She has stopped looking up after every line to see whether she is allowed.\n\nRound the table people have begun to add their own, low, one name at a time, and she takes those too. Bram gives her his wife. Jessa gives a boy from her file who went through the ice at Marl ford. Nobody tells them the leaf was meant for the one who was there.\n\n@Tilde: There's room. Who else?"
+    },
+    "choices": [
+      {
+        "id": "epi_name_hendrik",
+        "label": "\"Hendrik, wheelwright, of Withy End. He took off as little as would do.\"",
+        "preview": "He taught you to find the one high place and leave the rest alone.",
+        "condition": "npc.old_hendrik.status == 'dead' && flags.epi_named_hendrik == false",
+        "aftermath": "@Tilde: _Took off as little as would do._ Is that wheels?\n\n@You: It was wheels when he said it.\n\nAt the next table Edric Slane the cooper holds up a chisel to the candle and sights along it.\n\n@Edric: Is that him whose stone went round this town? There's an edge on this yet. I've not had to touch it since.\n\nTilde looks from the chisel to the leaf. She adds four words, and reads them back: _His edges are still on._",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_hendrik": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_aldous",
+        "label": "\"Aldous Fenn, knight, of the Old Watch. He never went through a door first unless it was the bad one.\"",
+        "preview": "He would correct the wording. Say it anyway.",
+        "condition": "npc.ser_aldous_fenn.status == 'dead' && flags.epi_named_aldous == false",
+        "aftermath": "@Tilde: Which door was the bad one?\n\n@You: Whichever he was at.\n\nShe writes it. Then she sits with the pen up.\n\n@Tilde: We've a shelf of the Old Watch's returns. They're all in the one hand, forty years of it, and not one blot. I used to think nobody was that careful. I thought a clerk had copied them after.\n\nShe writes a second line under the first, small, and does not read it back to the room. You see it upside down. _Kept his own record. It was true._",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_aldous": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_marit",
+        "label": "\"Marit Kirren, bell-ringer of the Salt Road, eighty-one. Sixty years she rang three for other people's dead.\"",
+        "preview": "They hanged her at noon from the iron that held the rate board.",
+        "condition": "npc.marit_kirren.status == 'dead' && flags.epi_named_marit == false",
+        "aftermath": "@A Carrier: And nobody rang it for her. I was on that road. The rope had gone. There was nowt to ring.\n\nHe is at the back, with his hat in his hands. The room looks at him, and then at you.\n\n@Jessa: There's a pot.\n\nShe has the ladle in her fist before her father can say what the pot cost. She strikes the rim three times, slow, with a breath between. It sounds like a pan. Down the lane, after a moment, somebody who cannot know what it is for takes it up on a kettle.\n\n@Tilde: Do I put that she was rung?\n\n@A Carrier: Put it. Put where. Put it was late.",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_marit": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_dessa",
+        "label": "\"Dessa Kirren. Seventeen. She carried names down a road on a bad ankle, and I am the one who pointed.\"",
+        "preview": "There is no way to give this name that leaves you out of it.",
+        "condition": "npc.dessa_kirren.status == 'dead' && flags.epi_named_dessa == false",
+        "aftermath": "The room does not move. Tilde's pen has stopped above the vellum.\n\n@Tilde: Do I write that part? It's about you.\n\n@You: Write it. And write what she said at the end. _I held the pen. Same as the others. Put that._\n\nShe thinks. She is fourteen, and she has been taught by a man who sends back sums.\n\n@Tilde: I'll put _Carried the names. Held the pen. Asked that it be put._ That's hers. The pointing isn't hers. It goes on your leaf, when there is one. I'll tell the Archivist it's owing. He keeps a list of what's owing.\n\nShe writes it. Nobody at the table looks at you, which is a courtesy. Nobody leaves, which is another.",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_dessa": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_farrant",
+        "label": "\"Odo Farrant, toll-clerk. He kept a true ledger for a bad rate, and he had his daughter's letter on him.\"",
+        "preview": "Half this room has paid a toll and hated the hand that took it.",
+        "condition": "npc.odo_farrant.status == 'dead' && flags.epi_named_farrant == false",
+        "aftermath": "Somebody mutters that a toll-clerk is a toll-clerk.\n\n@Tilde: The Archivist says clerks go in the same as anybody. He says he looked it up, in case.\n\nShe writes it. _Kept a true ledger._ Then she stops.\n\n@Tilde: Is the daughter living?\n\nYou say that she is, in Needle Row, a glover's apprentice.\n\n@Tilde: Then I'll take her the line. When it's a clerk they never send to the family. I'll say it was read out in a full room and one man grumbled. She'll want to know about the grumbling. It means they were listening.",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_farrant": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_ash",
+        "label": "\"The Ash-Speaker. They gave no other name. They spoke nine words at a time, and died on the west step.\"",
+        "preview": "Tilde will want a name. There is none to give her.",
+        "condition": "npc.ash_speaker.status == 'dead' && flags.epi_named_ash == false",
+        "aftermath": "@Tilde: The Archivist says where there's no name I'm to take the office, and not make one up.\n\nShe writes slowly. She counts on the fingers of her left hand as she goes, and when she reads it back it is nine words exactly.\n\n@Tilde: _Spoke for the ash. Died on the west step._\n\n@Tilde: I thought they'd rather it was nine.",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_ash": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_ysolde",
+        "label": "\"Ysolde Marrow. Fifty years on a bench, with a book she was not reading.\"",
+        "preview": "The Capital will have written her down already, and shorter.",
+        "condition": "npc.lady_ysolde_marrow.status == 'dead' && flags.epi_named_ysolde == false",
+        "aftermath": "@Tilde: She's on the Capital's leaf. _Of House Marrow, in the disorders._ That's all the clerks would put.\n\n@You: Then put her on this one as well.\n\n@Tilde: May a person be on two?\n\n@Bram: I'm on three slates in this town and I'm not dead yet.\n\nShe writes. _Waited. Kept the accounts._ Then, after thought: _Was right about the roof._ You do not ask which roof. She seems very sure.",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_ysolde": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_tobias",
+        "label": "\"Tobias Aldric. When they called his name he hoped it was some other Tobias.\"",
+        "preview": "Nobody ever asked him whether he wanted it.",
+        "condition": "npc.cousin_tobias.status == 'dead' && flags.epi_named_tobias == false",
+        "aftermath": "There is a laugh, and it is not unkind.\n\n@Tilde: He used to come down to the archive kitchen. The pages liked him. He couldn't do anything, he said so himself, and he'd sit and peel things badly and ask us what we'd be if we could choose.\n\nShe writes it. _Asked the pages what they would choose._\n\n@Tilde: I said archivist. He said, good God, why. I've been thinking since what I ought to have told him.",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_tobias": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_halvern",
+        "label": "\"Halvern Cotte, Regent-Marshal. He moved a brazier two feet from a tapestry, and wrote down that he had.\"",
+        "preview": "A man who planned for everything, on paper, and was there when it came.",
+        "condition": "npc.halvern_cotte.status == 'dead' && flags.epi_named_halvern == false",
+        "aftermath": "@Tilde: We've forty of his folders. The Archivist won't have them shelved with the state papers. He keeps them by his own chair.\n\n@Tilde: The last page of every one says the same thing, in a different ink each year. I've copied it out so often for lines that I have it.\n\nShe writes it without looking up. _Did what could be done, and wrote down what could not._\n\n@Jessa: He walked the column every night at the coast. Asked each file what it was short of. He never had it to give. He asked, though. You'd be surprised how far that goes on a cold night.",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_halvern": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_iska",
+        "label": "\"Iska Vell, of this town. Seven keys and a slate. She was not late.\"",
+        "preview": "Everyone in this room is on one of her lists.",
+        "condition": "npc.iska_vell.status == 'dead' && flags.epi_named_iska == false",
+        "aftermath": "@Bram: She'd want the number. How many it was she kept.\n\nSomebody says it. Somebody else corrects it. Within a minute the whole of the Lamb and Latch is arguing a count, lane by lane, with fingers, and a tanner has been sent to fetch the slate from the Corn Hall to settle it.\n\nTilde waits. Then she writes, and reads it back over the noise.\n\n@Tilde: _Kept the count. It is still being checked._\n\nThe room likes that. Iska Vell would have said it was a line with no figure in it, and had the figure in by morning.",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_iska": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_king",
+        "label": "\"Aldric the Third. King. He asked what onions cost.\"",
+        "preview": "They carried him down on a door, because the bier would not take the stair.",
+        "condition": "flags.succession_crisis == 'resolved' && flags.epi_named_king == false",
+        "aftermath": "@Tilde: Kings have their own book. It's got gold on.\n\n@You: Then he can be in two.\n\n@Tilde: In the gold one he's _reigned fifty-two years._\n\nShe hears it as she says it.\n\n@Tilde: That's a sum. Isn't it. That's a sum with a crown on.\n\nShe writes _Asked what onions cost,_ and under it, because Bram tells her to, the price that night at the Cross.",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_king": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_lowfold",
+        "label": "\"Tam Calloway, shepherd, who told his daughter to run. Aldith Penn, shearer, who had no flock, and was given wool for her hand.\"",
+        "preview": "Two from a ridge village. Somebody ought to carry them this far down.",
+        "condition": "flags.dragon_of_skell == 'resolved' && flags.epi_named_lowfold == false",
+        "aftermath": "@Tilde: Given by who?\n\n@You: A girl. Off the collar of her own coat.\n\n@Tilde: Is the girl dead?\n\n@You: No.\n\n@Tilde: Then she can't have a line. But she can be in theirs.\n\nShe writes both, and reads the second back. _Aldith Penn. Ran nine steps. Was counted in by Wren Calloway._ You had not told her about the nine steps. The carriers had. It has come down the wool road by itself, as a number will.",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_lowfold": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_unknown",
+        "label": "\"And the ones who went under the awnings. I never had half their names.\"",
+        "preview": "You learned some faces, lane by lane. Not enough.",
+        "condition": "flags.epi_named_unknown == false",
+        "aftermath": "@Tilde: The Archivist said that would come. He said, where there's no name, take what they looked like. He says that's only a name nobody has shortened yet.\n\nSo you give her what you have. A man who kept his kitchen laid for two. A child with a toasting fork. A woman who answered the question with the same loaf nine mornings running, and on the tenth did not answer.\n\nYou find the room is helping. That was Annet's eldest. That was old Slane's brother, him with the thumb. Tilde writes fast, and for every one you describe, a name comes in from somewhere along the benches and is set down beside it.",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_unknown": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_liv_hendrik",
+        "label": "\"Is there a place on it for one who did not die? Hendrik, wheelwright. He was supposed to.\"",
+        "preview": "The fever had his name ready. It did not get to use it.",
+        "condition": "npc.old_hendrik.status != 'dead' && flags.hendrik_saved == true && flags.epi_named_liv_hendrik == false",
+        "aftermath": "@Tilde: There's no line for the living. It's a book of the dead.\n\n@You: Then rule a margin.\n\nShe turns the leaf a quarter round and rules a margin down its edge, with the back of the bread knife for a straight.\n\n@Tilde: The Archivist does it for floods. _Expected, and did not come._\n\nShe writes it small. _Hendrik, wheelwright. Expected. Did not come._\n\n@Tilde: He'll have to be told he's in. They like to know.",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_liv_hendrik": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_liv_marit",
+        "label": "\"For the margin. Marit Kirren, bell-ringer. They took the rope from her hands instead of putting it round her neck.\"",
+        "preview": "She was to hang at noon. She is in a chimney corner, listening.",
+        "condition": "flags.event1_hanging == 'commuted' && flags.epi_named_liv_marit == false",
+        "aftermath": "@Tilde: There's no line for the living.\n\n@A Carrier: Then make one. I was on that road. We'd the three ready to ring for her, and never rang it.\n\nShe turns the leaf a quarter round and rules a margin down its edge, with the back of the bread knife for a straight.\n\n@Tilde: _Marit Kirren. A three, not rung._\n\n@A Carrier: Aye. That's the best thing I ever didn't hear.",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_liv_marit": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_liv_aldous",
+        "label": "\"For the margin. Ser Aldous Fenn. He regards it as a clerical error.\"",
+        "preview": "He wrote you four lines at the turn of the year, and remained yours at whatever door.",
+        "condition": "npc.ser_aldous_fenn.status != 'dead' && flags.epi_named_liv_aldous == false",
+        "aftermath": "@Tilde: Oh, him. He writes to the archive. He has found eleven mistakes in the Old Watch's leaf for the year of the red weed, and he wants them amended in a different ink so that the error can still be seen.\n\nShe turns the leaf a quarter round and rules a margin down its edge, with the back of the bread knife for a straight.\n\n@Tilde: _Ser Aldous Fenn. Still correcting._\n\n@Tilde: The Archivist says he's the only man living who reads us. He says it as if it were a complaint. He's kept every letter.",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_liv_aldous": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_name_liv_iska",
+        "label": "\"For the margin. Iska Vell. She will be along directly to count how many names you have taken.\"",
+        "preview": "She had a key, and no family, and meant not to be late. She was not needed.",
+        "condition": "npc.iska_vell.status != 'dead' && flags.epi_named_liv_iska == false",
+        "aftermath": "She is along before the ink is dry, with the slate, having heard there was a list being made in her town without her.\n\n@Iska: How many's that? Dead and margin separate. And who's vouching for the spellings?\n\n@Tilde: I am.\n\n@Iska: Are you. Say Oddy.\n\nTilde spells it. Iska Vell looks at her for a moment as she once looked at a stranger who handed her the right tool.\n\n@Iska: Next thing. You're short. There's nine from the river lanes you've not got, I can see from here.\n\nShe sits down beside the page and takes the seventh key off over her head, to be out of the way of her writing arm. Tilde writes in the margin, without being told: _Iska Vell. Counting._",
+        "outcomeSuccessNode": "epilogue_names",
+        "effects": {
+          "world_flags.epi_named_liv_iska": true,
+          "world_flags.epi_names_begun": true
+        }
+      },
+      {
+        "id": "epi_names_done",
+        "label": "\"That is the leaf. Sand it.\"",
+        "preview": "It is past midnight. The candles are down to the width of a thumb.",
+        "aftermath": "Tilde does not sand it at once. She goes down every line with the feather end of the pen, moving her lips, as a carrier checks a load against the ticket.\n\n@Tilde: That's all of them you have?\n\nIt is all of them you have. It is not all of them. She seems to know the difference, and to have been told that it is allowed.",
+        "outcomeSuccessNode": "epilogue_year"
+      }
+    ]
+  },
+  {
+    "sceneId": "epilogue_year",
+    "arcId": "epilogue_survival",
+    "illustrationId": null,
+    "narrative": "She reads the whole of it back before she sands it. Name and line, in the flat careful voice of a child reading in church. At each one somebody in the room nods, or does not, and she waits the same either way.\n\nThen she turns the leaf round to face you.\n\n@Tilde: There's the head yet. Every year has a name as well as a number. _The Year of the Red Weed. The Year of Two Kings._ The clerks choose it, after, when they have seen how it came out. This once the Archivist said to let whoever gave the names give that too.\n\n@Tilde: He said to tell you it's not an honour. He said it's a job, and the pay is being blamed for it for nine hundred years.\n\nShe holds out the pen. She has inked it for you, too full, and a drop is gathering at the nib.",
+    "choices": [
+      {
+        "id": "epi_year_doors",
+        "label": "Write: \"The Year the Doors Were Turned.\"",
+        "preview": "What was done, by joiners, in a week.",
+        "aftermath": "@Bram: They'll think it was joinery.\n\n@You: It was.\n\nYou write it. Your hand is steadier than you expected, and the drop falls on the last word and makes it darker than the rest. Tilde says that happens, and that the clerks call it emphasis.\n\n@Tilde: Somebody will read that and have to go and find out what it means. I think that's a good head. I think that's what a head is for.",
+        "outcomeSuccessNode": "epilogue_last_leaf",
+        "effects": {
+          "world_flags.epi_year": "doors"
+        }
+      },
+      {
+        "id": "epi_year_question",
+        "label": "Write: \"The Year of the Question.\"",
+        "preview": "What was asked, at every door, by children.",
+        "aftermath": "@Tilde: They'll not know which question.\n\n@You: They'll ask.\n\nShe turns that over, and you watch her get there.\n\n@Tilde: Oh. So that it goes on being asked.\n\nYou write it. Down the table a child who ought to be in bed says, to nobody, _what did you have for breakfast,_ and is told by four people at once.",
+        "outcomeSuccessNode": "epilogue_last_leaf",
+        "effects": {
+          "world_flags.epi_year": "question"
+        }
+      },
+      {
+        "id": "epi_year_cracked",
+        "label": "Write: \"The Year Nothing Was Mended, and It Was Known Where.\"",
+        "preview": "The plain account. It will not flatter anyone.",
+        "aftermath": "@Tilde: That's long. It mayn't fit.\n\nShe rules a second line under the first with the bread knife, to give you room. You write it small.\n\n@Jessa: That's a miserable thing to call a year.\n\n@Bram: It's a true one. I'd rather be handed a true bill than a short one. You know then what to bring.\n\nTilde reads it over twice. She does not say it is a good one. She says the Archivist will like it, which you understand to be a different thing, and higher.",
+        "outcomeSuccessNode": "epilogue_last_leaf",
+        "effects": {
+          "world_flags.epi_year": "cracked",
+          "reputation.honor": 1
+        }
+      },
+      {
+        "id": "epi_year_open",
+        "label": "Give back the pen. \"Leave the head bare. Ask it at every door you pass, going home.\"",
+        "preview": "It was not your year. It was theirs. She has the legs for it.",
+        "aftermath": "She takes the pen. She looks at the bare head of the leaf, and then, with some feeling, at her boots.\n\n@Tilde: That's sixty towns.\n\n@You: You asked in sixty towns who to ask. They all knew.\n\n@Tilde: They'll all say different.\n\n@You: Then write them all. Rule it smaller.\n\n@Jessa: I'll walk her as far as Marl ford. Somebody ought to see she gets a breakfast she can answer for.\n\nTilde wipes the nib. She has the look of a person who came to fetch a bucket and has been given the well.",
+        "outcomeSuccessNode": "epilogue_last_leaf",
+        "effects": {
+          "world_flags.epi_year": "open",
+          "reputation.commonfolk": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "epilogue_last_leaf",
+    "arcId": "epilogue_survival",
+    "illustrationId": null,
+    "narrative": "Tilde leaves at first light on a carrier's cart, with the leaf between its boards and the boards inside her tabard, against the weather. Jessa Oddy has lent her a levy blanket and told her it is to be brought back in person. That is how the Oddys ask a guest to come again.\n\nAt the turn of the lane she stands up on the cart-tail and calls the head of the leaf back to you, to be sure she has it right. You tell her she has. She sits down satisfied. She is fourteen, and she has a year of the realm buttoned inside her coat, and she is chiefly anxious about the blanket.\n\nThe leaf will go into the black oak boards with the others. Nobody now living is likely to open the book at that place. That is not what it is for. It is for a clerk nine hundred years on, who turns to it by mistake while looking for something else, and finds that in a bad year somebody was looking.\n\nYou stand in the door of the Lamb and Latch. It opens outward. You have stopped noticing that, which is how you know that it has worked.\n\nThere is frost on the common, and the sheep are facing every which way. Somewhere down the river lanes a door is knocked. You hear the question asked, in a child's voice, bored with it, and you hear it answered at length.\n\n@Bram: Well? What will you have for your breakfast?\n\nIt is the first time anyone has asked you that as though the answer were only breakfast.\n\nYou tell him.\n\nThis is the end of this Chronicle.",
+    "narrativeVariants": {
+      "flags.love_partner == 'mira'": "Tilde leaves at first light on a carrier's cart, with the leaf between its boards and the boards inside her tabard, against the weather. Jessa Oddy has lent her a levy blanket and told her it is to be brought back in person. That is how the Oddys ask a guest to come again.\n\nAt the turn of the lane she stands up on the cart-tail and calls the head of the leaf back to you, to be sure she has it right. You tell her she has. She sits down satisfied. She is fourteen, and she has a year of the realm buttoned inside her coat, and she is chiefly anxious about the blanket.\n\nThe leaf will go into the black oak boards with the others. Nobody now living is likely to open the book at that place. That is not what it is for. It is for a clerk nine hundred years on, who turns to it by mistake while looking for something else, and finds that in a bad year somebody was looking.\n\nYou stand in the door of the Lamb and Latch. It opens outward. You have stopped noticing that, which is how you know that it has worked.\n\nThere is frost on the common, and the sheep are facing every which way. Somewhere down the river lanes a door is knocked. You hear the question asked, in a child's voice, bored with it, and you hear it answered at length.\n\nMira Talbot is at the long table behind you, where she sat the night through. She gave Tilde two names for the leaf and did not say whose they were, and nobody at the Cross would have asked. Tovin is asleep under the bench with the dog. She came down with her own bowls in a basket, four of them, since she will not eat off an inn's. One is brown, with a chip out of the rim.\n\n@Mira: Shut that door or come out of it. You're letting the year in.\n\nShe says it as she would in a kitchen of her own. Where that kitchen is to stand has not been settled this winter. It has been settled that you know the way to it.\n\n@Mira: Well? What will you have for your breakfast?\n\nShe has the brown bowl in her hand already. She has never yet asked you a question she did not mean to do something about.\n\nYou tell her.\n\nThis is the end of this Chronicle.",
+      "flags.love_partner == 'karr'": "Tilde leaves at first light on a carrier's cart, with the leaf between its boards and the boards inside her tabard, against the weather. Jessa Oddy has lent her a levy blanket and told her it is to be brought back in person. That is how the Oddys ask a guest to come again.\n\nAt the turn of the lane she stands up on the cart-tail and calls the head of the leaf back to you, to be sure she has it right. You tell her she has. She sits down satisfied. She is fourteen, and she has a year of the realm buttoned inside her coat, and she is chiefly anxious about the blanket.\n\nThe leaf will go into the black oak boards with the others. Nobody now living is likely to open the book at that place. That is not what it is for. It is for a clerk nine hundred years on, who turns to it by mistake while looking for something else, and finds that in a bad year somebody was looking.\n\nYou stand in the door of the Lamb and Latch. It opens outward. You have stopped noticing that, which is how you know that it has worked.\n\nThere is frost on the common, and the sheep are facing every which way. Somewhere down the river lanes a door is knocked. You hear the question asked, in a child's voice, bored with it, and you hear it answered at length.\n\nIsolde Karr stood through the whole of the reading with her back to the wall by the door, as she has stood through everything for twenty years. She gave Tilde eleven names of the Gilt Lances, in the order they fell, and what each was owed. Then there was no more wall to hold up, and you watched her notice it.\n\nShe is sitting now, on the bench outside, in the frost. The gilt gorget is off and lies beside her like a dinner plate.\n\n@Karr: I don't know who I am sitting down. I told you that.\n\nShe considers the common, and the sheep.\n\n@Karr: I am finding out. It is slower than a siege, and nobody is paying me.\n\nThere is a drawing of a hill in her coat. In the spring you will go south together and look for it, and she has already told you that it will turn out to be the one next to it.\n\n@Karr: Well? What did you have for breakfast?\n\nNothing yet, you say.\n\n@Karr: Then that is the first order of the day.\n\nIt is the first order she has given in a year that nobody could die of. You go in and see about it together.\n\nThis is the end of this Chronicle.",
+      "flags.love_partner == 'orin'": "Tilde leaves at first light on a carrier's cart, with the leaf between its boards and the boards inside her tabard, against the weather. Jessa Oddy has lent her a levy blanket and told her it is to be brought back in person. That is how the Oddys ask a guest to come again.\n\nAt the turn of the lane she stands up on the cart-tail and calls the head of the leaf back to you, to be sure she has it right. You tell her she has. She sits down satisfied. She is fourteen, and she has a year of the realm buttoned inside her coat, and she is chiefly anxious about the blanket.\n\nThe leaf will go into the black oak boards with the others. Nobody now living is likely to open the book at that place. That is not what it is for. It is for a clerk nine hundred years on, who turns to it by mistake while looking for something else, and finds that in a bad year somebody was looking.\n\nYou stand in the door of the Lamb and Latch. It opens outward. You have stopped noticing that, which is how you know that it has worked.\n\nThere is frost on the common, and the sheep are facing every which way. Somewhere down the river lanes a door is knocked. You hear the question asked, in a child's voice, bored with it, and you hear it answered at length.\n\nThere is a letter on the sill, under the rushlight, where Tilde left it. She had carried it eleven days beneath the leaf. The medic at the ford, she said, asked every page going west whether they would pass the Cross, and made her say the direction back to him twice.\n\nIt is one side, in the hand he keeps for statements.\n\n_Forty-one on the floor at the turn of the year. None of them is you. I report it because I said you would be told the truth by somebody who was there, and I find the office runs in both directions._\n\n_The linen came. I had asked eleven times. I do not know what to do with a twelfth form._\n\n_The girl says you are to give her names for a book. Give them slowly. A name taken in a hurry is a five._\n\n_Your road allows what it allows. The cup is where it was._\n\nYou read it standing in the door. Then you fold it into the lining of your coat, on the left, over the name that is written there.\n\n@Bram: Well? What will you have for your breakfast?\n\nYou tell him. And then you tell him you will want bread for the road as well, three days of it, as far as a barn by a ford.\n\nHe does not ask. He has a daughter home. He understands about being sent for.\n\nThis is the end of this Chronicle.",
+      "flags.dark_legion_outcome == 'bargained_with'": "Tilde leaves at first light on a carrier's cart, with the leaf between its boards and the boards inside her tabard, against the weather. Jessa Oddy has lent her a levy blanket and told her it is to be brought back in person. That is how the Oddys ask a guest to come again.\n\nAt the turn of the lane she stands up on the cart-tail and calls the head of the leaf back to you, to be sure she has it right. You tell her she has. She sits down satisfied. She is fourteen, and she has a year of the realm buttoned inside her coat, and she is chiefly anxious about the blanket.\n\nThe leaf will go into the black oak boards with the others. At its foot she has left three lines ruled and empty. She asked the room what they were for, and nobody at the Lamb and Latch would tell her. There is a night in the year when what knocks will knock. Those lines are for whoever opens. She will be told at the next town, by somebody kinder at it than you.\n\nNobody now living is likely to open the book at that place. That is not what it is for. It is for a clerk nine hundred years on, who turns to it by mistake, and finds that in a bad year somebody was looking, and wrote down the price.\n\nYou stand in the door of the Lamb and Latch. It opens outward. You have stopped noticing that, which is how you know that it has worked.\n\nThere is frost on the common, and the sheep are facing every which way. Somewhere down the river lanes a door is knocked. You hear the question asked, in a child's voice, bored with it, and you hear it answered at length.\n\n@Bram: Well? What will you have for your breakfast?\n\nHe asks it steadily. He will ask it every morning that he has, and one night in each year he will ask it through the wood, and you will be on the inside of that door with him.\n\nYou tell him.\n\nThis is the end of this Chronicle."
+    },
+    "choices": []
+  }
+]

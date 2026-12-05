@@ -586,3 +586,52 @@ summaries, not private or verbatim chat transcripts.
   chunky, people are cones. Places work; creatures and faces do not
   yet. Not yet viewed inside the app after the swap.
 
+
+## 2026-12-06 — Pictures for moments inside the events
+
+- User asked to continue generating the pictures. Added 22 pictures
+  for scenes inside the events, not only their openings (41 in all,
+  plus the four battle backdrops): the waystone, Hendrik's fire, the
+  granary line, the barricade, the march, the burning pinewoods, Mara
+  at the grave, the oil vault, Lowfold by day, the night raid, the
+  climb, the nest, the reckoning on the Tally tower, the pit, Hendrik's
+  last night, the city in mourning, the beachhead, the tide turning,
+  the first knock, the Tithe Bridge, the tithe barn, the last walk.
+  Scene ids and weather are in `Pictures.all` (`lib/ui/pictures.dart`).
+- `tool/blender_art.py`: the dragon is rebuilt (spine, ridge, horns,
+  legs, scalloped wings, lit eye) and now reads as a dragon; the
+  traveller has legs, shoulders, a hood and a pack; new pieces for
+  people facing the camera, sheep, horses, torches, crags, jars and
+  wheels. The older story pictures were re-rendered with the new
+  traveller and dragon.
+- Lessons: a lamp within about two metres of a pale figure or wall
+  burns out to white after the palette cut, so keep close lamps under
+  ~300 W; interiors need a near-black sky and their own lamps; look at
+  the contact sheet (`pixelate.py RAW_DIR SHEET.png`) before keeping.
+- Checked by contact sheet, `flutter analyze` and tests; not viewed
+  inside the running app.
+- Weak spots left: Hendrik's last night and the tide turning are murky;
+  the night-raid dragon is low in contrast against the fire sky; people
+  are still simple shapes at this size. No pictures yet for the
+  wanderer, civilian, royal and origin routes, or for Events 3 and 5
+  beyond one each.
+
+## 2026-12-06 — Pictures for the other routes; people rebuilt
+
+- User asked to fix the four weak spots listed above. Done:
+  - 22 more pictures (59 story pictures in all): two more each for
+    Events 1, 3 and 5, and first pictures for the wanderer, civilian,
+    royal, origin, Mira and Salt Road routes. Ids in `Pictures.all`.
+  - People in `tool/blender_art.py` are rebuilt (`body`): legs, belted
+    tunic, arms with hands, a head with hair or a hood, optional skirt.
+    `figure` is someone seen from behind, `person` someone facing us.
+  - Hendrik's last night and the tide turning are relit; the night-raid
+    dragon now glows against a darker sky.
+- Unfinished, because the user stopped the session before the full
+  re-render ended: only the first few older pictures were re-rendered
+  with the new people; the rest still show the earlier figures. Small
+  last tweaks to the forge, tavern, family table, royal storm and
+  rooftop pictures are in the script but not yet rendered. To finish:
+  `blender -b -P tool/blender_art.py -- RAW_DIR` then
+  `python3 tool/pixelate.py RAW_DIR SHEET.png`, and look at the sheet.
+- Not viewed inside the running app.

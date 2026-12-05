@@ -6,7 +6,8 @@ import 'package:flutter/material.dart';
 import 'pixel.dart';
 
 /// One frame of a sprite sheet whose frames sit side by side. The art
-/// is rendered by tool/make_art.py; nearest-neighbour scaling keeps the
+/// is rendered by tool/blender_art.py (pictures) and tool/make_art.py
+/// (portraits); nearest-neighbour scaling keeps the
 /// pixels square.
 class SheetFrame extends StatelessWidget {
   final String asset;
@@ -176,6 +177,52 @@ class Pictures {
     'event8_survived': Weather.none,
     'event7_survival_coda': Weather.none,
     'road_crossroads': Weather.none,
+    // Moments inside the events.
+    'prologue_village': Weather.none,
+    'prologue_roadside_camp': Weather.rain,
+    'chapter1_harvest_event': Weather.none,
+    'event1_barricade': Weather.none,
+    'event2_march': Weather.rain,
+    'event2_burning': Weather.embers,
+    'event2_mara_grave': Weather.none,
+    'event3_vault': Weather.none,
+    'dragon_lowfold': Weather.none,
+    'dragon_night_raid': Weather.embers,
+    'dragon_climb': Weather.snow,
+    'dragon_truth': Weather.embers,
+    'dragon_reckoning': Weather.none,
+    'event4_pit': Weather.rain,
+    'event4_hendrik_passing': Weather.none,
+    'event5_mourning': Weather.none,
+    'event6_beachhead': Weather.none,
+    'event6_tide_turns': Weather.ash,
+    'event7_first_knock': Weather.none,
+    'event7_bridge': Weather.ash,
+    'event8_barn': Weather.none,
+    'event8_walk': Weather.ash,
+    'event1_carrier_table': Weather.none,
+    'event1_uprising': Weather.none,
+    'event3_preacher': Weather.ash,
+    'event3_lodge': Weather.ash,
+    'event5_winter_garden': Weather.none,
+    'event5_claims': Weather.none,
+    // The other routes.
+    'wanderer_intro_07': Weather.none,
+    'corwin_river_crossing': Weather.none,
+    'corwin_bakery_found': Weather.none,
+    'wanderer_tollkeeper_approach': Weather.none,
+    'civilian_intro_07': Weather.none,
+    'civilian_return_home_01': Weather.none,
+    'royal_birthright': Weather.rain,
+    'royal_salt_road_tavern': Weather.none,
+    'royal_last_vigil': Weather.none,
+    'origin_elf_boundary': Weather.none,
+    'origin_dwarf_forge': Weather.embers,
+    'origin_orc_border': Weather.none,
+    'origin_demon_name': Weather.none,
+    'origin_civilian_table': Weather.none,
+    'mira_return_home': Weather.none,
+    'salt_road_petra_roof': Weather.none,
   };
 }
 

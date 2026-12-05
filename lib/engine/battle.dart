@@ -18,6 +18,12 @@ class Battle {
   bool _opening = false;
   final List<String> log = [];
 
+  /// What the last action looked like, for the screen to animate:
+  /// null = did not happen, 0 = missed, otherwise the damage.
+  int turn = 0;
+  int? lastDealt;
+  int? lastTaken;
+
   Battle({required this.hero, required this.enemy, Random? random})
       : _random = random ?? Random(),
         enemyHp = enemy.hp {
@@ -38,6 +44,7 @@ class Battle {
   /// turn gives +4: you watched how they move.
   void strike() {
     if (over) return;
+    _begin();
     final roll = _d(20);
     final total = roll + 2 + _fighting + (_opening ? 4 : 0);
     _opening = false;
@@ -45,10 +52,12 @@ class Battle {
       var damage = max(1, _d(8) + 2 + _fighting);
       if (roll == 20) damage *= 2;
       enemyHp = max(0, enemyHp - damage);
+      lastDealt = damage;
       log.add(roll == 20
           ? 'A clean opening. You hit for $damage.'
           : 'You strike for $damage.');
     } else {
+      lastDealt = 0;
       log.add('You swing ($total against ${enemy.defense}) and miss.');
     }
     if (won) {
@@ -61,6 +70,7 @@ class Battle {
   /// Halves the next blow and sets up the next strike.
   void guard() {
     if (over) return;
+    _begin();
     _guarding = true;
     _opening = true;
     log.add('You give ground and watch for an opening.');
@@ -70,6 +80,7 @@ class Battle {
   /// Dexterity against the enemy's reach. Failing costs a free hit.
   void flee() {
     if (over) return;
+    _begin();
     if (_d(20) + _mod('dexterity') >= 5 + enemy.attack) {
       fled = true;
       log.add('You break away and run.');
@@ -77,6 +88,12 @@ class Battle {
       log.add('You turn to run. It was waiting for that.');
       _enemyTurn();
     }
+  }
+
+  void _begin() {
+    turn++;
+    lastDealt = null;
+    lastTaken = null;
   }
 
   void _enemyTurn() {
@@ -87,8 +104,10 @@ class Battle {
           enemy.minDamage + _random.nextInt(enemy.maxDamage - enemy.minDamage + 1);
       if (_guarding) damage = (damage / 2).ceil();
       hero.healthCurrent = max(0, hero.healthCurrent - damage);
+      lastTaken = damage;
       log.add('${enemy.name} hits you for $damage.');
     } else {
+      lastTaken = 0;
       log.add('${enemy.name} attacks and you turn it aside.');
     }
     _guarding = false;

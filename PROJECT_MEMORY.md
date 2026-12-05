@@ -455,3 +455,24 @@ summaries, not private or verbatim chat transcripts.
   the crossroads; weapons and origin moves in battle; many new flags set
   by the rewrites are not read yet (listed in the writers' reports, not
   yet in `docs/story_timeline.md` in full).
+
+## 2026-12-05 — Pixel sprites, battle animation, story pictures
+
+- The user asked for 2D sprites, animation, effects and pixel-art story
+  pictures, reversing the earlier "leave the art" decision.
+- Decision: art is drawn in code, not image files. `lib/ui/sprites.dart`
+  holds sprites as rows of characters (one drawing, recoloured per enemy)
+  and `lib/ui/pictures.dart` composes a 96x54 picture from sky bands,
+  hills, ground, scenery sprites and animated weather. No asset pipeline,
+  sharp at any size. Hand-drawn PNG art can replace any of it later.
+- Battle screen now shows both fighters with an idle bob, a lunge and
+  strike frame, hit flash and shake, floating damage numbers, a screen
+  jolt when the hero is hit, and draining health bars. All motion is
+  skipped when the device asks for reduced motion.
+- Pictures open each world event, the crossroads and both endings
+  (`Pictures.all`, keyed by scene id; add an entry to add a picture).
+- Checked in a browser build at phone size: crossroads picture and a
+  battle exchange. Not checked on a phone.
+- Open follow-up: portraits and per-scene pictures beyond arc openings;
+  the battle log shows the enemy's answer before its animation plays.
+

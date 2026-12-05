@@ -6,6 +6,7 @@ import '../../engine/game_controller.dart';
 import '../../engine/settings_controller.dart';
 import '../../models/scene_log_entry.dart';
 import '../../models/scene_node.dart';
+import '../pictures.dart';
 import '../pixel.dart';
 import '../widgets/choice_button.dart';
 import '../widgets/narrative_text.dart';
@@ -228,6 +229,11 @@ class _LogEntryView extends StatelessWidget {
         children: [
           if (arcTitle != null)
             _EntranceFade(child: _ArcTitleCard(title: arcTitle!)),
+          if (Pictures.all[entry.sceneId] case final picture?)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: _EntranceFade(child: PixelPicture(picture)),
+            ),
           NarrativeText(
             text: entry.narrative,
             illustrationId: entry.illustrationId,

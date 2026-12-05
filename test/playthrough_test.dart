@@ -13,6 +13,7 @@ import 'package:lost_realm/engine/battle.dart';
 import 'package:lost_realm/engine/choice_effects.dart';
 import 'package:lost_realm/engine/condition_evaluator.dart';
 import 'package:lost_realm/engine/dice_roller.dart';
+import 'package:lost_realm/engine/npc_mind.dart';
 import 'package:lost_realm/models/character_state.dart';
 import 'package:lost_realm/models/scene_node.dart';
 import 'package:lost_realm/models/world_history.dart';
@@ -34,6 +35,7 @@ void main() {
     test('${archetype.id} always reaches an ending', () {
       final endings = <String, int>{};
       final visited = <String>{};
+      var remarks = 0;
       for (var seed = 0; seed < 300; seed++) {
         final random = Random(seed);
         final hero = CharacterState.fromCreationData(
@@ -57,6 +59,9 @@ void main() {
         for (var step = 0; step < 1500 && ending == null; step++) {
           final scene = scenes[hero.currentSceneId]!;
           visited.add(scene.sceneId);
+          if (NpcMind.observe(hero, world, scene, scene.narrative) != null) {
+            remarks++;
+          }
           if (scene.choices.isEmpty) {
             ending = 'ending:${scene.sceneId}';
             break;
@@ -84,11 +89,17 @@ void main() {
               enemy: Enemies.all[choice.battle]!,
               random: random,
             );
-            // A plain, sensible fighter: guard, then strike into the
-            // opening, and run when badly hurt.
+            // A sensible fighter who reads the enemy: guard what is
+            // heavy or set, cut through a feint, otherwise guard then
+            // strike, and run when badly hurt.
             for (var turn = 0; !fight.over; turn++) {
+              final read = fight.intentRead ? fight.intent : null;
               if (hero.healthCurrent < 20) {
                 fight.flee();
+              } else if (read == Intent.heavy || read == Intent.brace) {
+                fight.guard();
+              } else if (read == Intent.feint) {
+                fight.strike();
               } else if (turn.isEven) {
                 fight.guard();
               } else {
@@ -118,7 +129,8 @@ void main() {
         endings[kind] = (endings[kind] ?? 0) + 1;
       }
       // ignore: avoid_print
-      print('${archetype.id}: $endings, ${visited.length} scenes seen');
+      print('${archetype.id}: $endings, ${visited.length} scenes seen, '
+          '${(remarks / 300).toStringAsFixed(1)} remarks a run');
     });
   }
 }

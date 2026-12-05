@@ -248,6 +248,78 @@
         }
       },
       {
+        "id": "road_love_orin_1",
+        "label": "Follow the smell of vinegar and hot iron to the wagon tilt down the lane",
+        "condition": "flags.northern_war == 'resolved' && flags.love_orin == false && flags.road_loved == false",
+        "preview": "A field-medic you know from the Lathe has pitched where the carts come in. He will not have time for you.",
+        "aftermath": "There is a line of carters at the flap, holding thumbs and elbows and one small boy. Nobody in it is talking. You go to the end of it, and then, because you know how this tent works, round the side.",
+        "outcomeSuccessNode": "love_orin_1",
+        "effects": {
+          "world_flags.road_loved": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_love_orin_2",
+        "label": "Go down the lane and see whether Orin Vasse is where he said he would be",
+        "condition": "flags.love_orin == 'begun' && flags.orin_reckoned == false && flags.road_loved == false",
+        "preview": "He said the next crossroads. He does not say things for the pleasure of saying them.",
+        "aftermath": "You find you have been walking faster than the road required for the last mile. You notice it at the top of the lane, and do not slow down.",
+        "outcomeSuccessNode": "love_orin_2",
+        "effects": {
+          "world_flags.road_loved": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_love_orin_3",
+        "label": "Look for Orin's tilt. It will be wherever the water is cleanest",
+        "condition": "flags.love_orin == 'begun' && flags.orin_reckoned == true && flags.love_partner == false && flags.road_loved == false",
+        "preview": "You have begun choosing your road by where he will be. You have not told him.",
+        "aftermath": "You ask at the well. Nobody knows the name Vasse. Everybody knows where the man with the door is.",
+        "outcomeSuccessNode": "love_orin_3",
+        "effects": {
+          "world_flags.road_loved": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_love_orin_4",
+        "label": "Go to Orin. He will have decided something, and will tell you in the order he decided it",
+        "condition": "flags.love_orin == 'spoken' && flags.love_partner == false && flags.road_loved == false",
+        "preview": "He said he would have got used to it, or would tell you that he had not.",
+        "aftermath": "There is no line at the flap today. That is the first thing you see, and you do not like it.",
+        "outcomeSuccessNode": "love_orin_4",
+        "effects": {
+          "world_flags.road_loved": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_love_orin_friend_mira",
+        "label": "Go down the lane to Orin Vasse's tilt. He ought to hear it from you",
+        "condition": "flags.love_partner == 'mira' && flags.orin_reckoned == true && flags.orin_settled == false && flags.road_loved == false",
+        "preview": "You are promised elsewhere. He will know before you have sat down.",
+        "aftermath": "You rehearse it down the length of the lane. It is wasted effort, and you know that it is. Nobody has ever yet told that man a thing about themselves.",
+        "outcomeSuccessNode": "love_orin_elsewhere",
+        "effects": {
+          "world_flags.road_loved": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_love_orin_friend_karr",
+        "label": "Go down the lane to Orin Vasse's tilt. He ought to hear it from you",
+        "condition": "flags.love_partner == 'karr' && flags.orin_reckoned == true && flags.orin_settled == false && flags.road_loved == false",
+        "preview": "You are promised elsewhere. He will know before you have sat down.",
+        "aftermath": "You rehearse it down the length of the lane. It is wasted effort, and you know that it is. Nobody has ever yet told that man a thing about themselves.",
+        "outcomeSuccessNode": "love_orin_elsewhere",
+        "effects": {
+          "world_flags.road_loved": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
         "id": "road_on_dragon_smoke",
         "label": "Shoulder your pack and take the hill road north",
         "condition": "flags.road_to == 'dragon_smoke'",

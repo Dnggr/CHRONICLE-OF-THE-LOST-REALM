@@ -168,6 +168,16 @@
         }
       },
       {
+        "id": "demon_find_orin",
+        "label": "The door laid across two barrels, and the man counting the floor",
+        "condition": "npc.orin_vasse.trust >= 3 && flags.demon_with_orin == false",
+        "preview": "Orin Vasse got to the ford before the first cart.",
+        "outcomeSuccessNode": "event8_ally_orin",
+        "effects": {
+          "world_flags.demon_gathering_begun": true
+        }
+      },
+      {
         "id": "demon_find_road",
         "label": "The two women at the map, not looking at each other",
         "condition": "npc.yeva_solt.trust >= 2 && flags.demon_with_road == false",
@@ -395,6 +405,68 @@
           "world_flags.demon_ally_any": true,
           "npc.isolde_karr.trust": 3,
           "reputation.honor": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_ally_orin",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "At the east end of the barn somebody has stretched a wagon tilt between two posts, and under it is a door laid across two barrels. It smells of vinegar and hot iron. There is a line, and nobody in it is being asked for a chit.\n\nOrin Vasse does not look up.\n\n@Orin: Forty-one. Forty-two with the one by the fire who thinks I have not seen him. You. Are you hurt? Do not answer, I can see. Sit.\n\nThere is no crown mark anywhere on him. Legion men and crown men lie side by side on his floor, and a bearer with a white band goes between them with a bucket.\n\nWhen the line is done he takes out his book. You know the cover: a tally, in fives, a great many fives.\n\n@Orin: I never told you what these were. Each stroke is a person I treated who could not be written down. Deserters. The Reach. A fever that resolved. A name in my book would have hanged them, so I kept none, and I was proud of the precaution.\n\nHe turns the cover to the lantern. The fives nearest the spine are faint. Some are only a dent in the leather where a stroke used to be.\n\n@Orin: A hundred and thirty-one, at the Lathe. I make it a hundred and nineteen tonight. That thing takes what is not kept, and I have kept them nowhere. I hid them so well from the provost that I have hidden them from everyone.\n\nHis face does nothing whatever. It is how he says the worst thing he knows.\n\n@Orin: I can save a man from a rope. I do not know the treatment for this.",
+    "choices": [
+      {
+        "id": "demon_orin_love",
+        "label": "Open your coat, and show him the lining",
+        "condition": "flags.love_partner == 'orin'",
+        "preview": "His name is over your heart, spelled without the E.",
+        "aftermath": "It is still there. You have looked at it every night, as he looks at the fives. _To be told: O. Vasse, medic._ Every letter.\n\nHe puts two fingers on it. Not on you: on the ink.\n\n@Orin: It has not had that one.\n\n@Orin: No. Of course. You wrote it down, and you wore it, and you looked at it. I have been a fool with a lancet. Nineteen years keeping people alive, and not one hour keeping them.\n\nHe turns to a clean page and uncorks the ink.\n\n@Orin: Sit by me. You were there for some of them. A Reach forester who came down out of the fire carrying a child that was not his. Begin there. I shall describe, and you will tell me where I am wrong, which you have always done.\n\nHe writes until the lantern wants oil. Somewhere in it he takes hold of your hand, to keep it out of his way, and does not give it back.\n\n@Orin: Tomorrow I am at this door and you are at that one. If you are carried in to me I shall be extremely angry. I thought you should have that in advance.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_orin": true,
+          "world_flags.demon_ally_any": true,
+          "npc.orin_vasse.trust": 3,
+          "health": 10
+        }
+      },
+      {
+        "id": "demon_orin_friend",
+        "label": "\"Open it at the back. Is my line still there?\"",
+        "condition": "flags.love_orin == 'friends'",
+        "preview": "Friend; to be sent for.",
+        "aftermath": "He opens it. Your name, and by it, small and exact: _friend; to be sent for._ Every letter is as black as the day he wrote it.\n\n@Orin: It has not touched that.\n\nHe looks from the page to the cover, and back, as he would compare two wounds of the same date.\n\n@Orin: It is not the ink. I used the same ink. It is that there is somebody at the other end of it. You were sent for by nobody, and you came.\n\nHe turns to a clean page.\n\n@Orin: Then take the other end of these. I shall describe each one, and you will say it back to me, so that it is kept in two places. A Reach forester who came down out of the fire carrying a child that was not his. Say it.\n\nYou say it. He nods, and writes, and goes on to the next. It is the longest you have ever heard him talk, and none of it is about himself, and all of it is.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_orin": true,
+          "world_flags.demon_ally_any": true,
+          "npc.orin_vasse.trust": 3,
+          "health": 5
+        }
+      },
+      {
+        "id": "demon_orin_describe",
+        "label": "\"Describe them. Tilde will write. The Chronicle takes a description where there's no name.\"",
+        "preview": "A stroke on a cover is not a person. He never forgot a wound.",
+        "aftermath": "@Orin: I never asked a name. Not one.\n\nYou tell him he never forgot a wound, either.\n\nHe looks at you. Then he sits down on a barrel, which you have never seen him do, and shuts his eyes, and begins at the first stroke.\n\n@Orin: A Reach drummer, at Tolland Mere. Fifteen, perhaps. Fair. A pike wound low on the left side. He lay eight feet from my door for an hour, and I was setting an officer's finger. He is the first stroke, and the only one I did not treat. All the rest are on his account.\n\nThe page-girl writes. A forester who came down out of the fire carrying a child that was not his. A crown boy with a fever that resolved. A man in grey who rolled bandages one-handed against his knee, and that one you can give her yourself: Ioan Brek.\n\nIt takes most of an hour. On the cover of the book the faint strokes do not come back. But they stop going.\n\n@Orin: A hundred and nineteen. Holding. I can work with a figure that holds.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_orin": true,
+          "world_flags.demon_ally_any": true,
+          "npc.orin_vasse.trust": 2,
+          "reputation.honor": 1
+        }
+      },
+      {
+        "id": "demon_orin_door",
+        "label": "\"Bring your door up to the trough. When they go down at the reading, be nearest.\"",
+        "preview": "There will be work for him tomorrow. Tell him where.",
+        "aftermath": "@Orin: By the book.\n\nBy the book, you tell him. They will be on their feet for hours, saying names, with that thing drawing at them. The old will drop first.\n\n@Orin: The old, and whoever has not eaten. I shall want water, not wine, and somebody to keep count of who goes down, so that they are said over again when they get up.\n\nHe is already unlacing the tilt.\n\n@Orin: I have pitched behind the line all my life. Nobody ever asked me to stand in it.\n\nHe stops, with the lacing in his hand.\n\n@Orin: Tell them to write their names inside their coats tonight. All of them. It is an old soldier's precaution against being buried as nobody. If a man loses his name on my door tomorrow, I shall read it back to him off his own lining.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_orin": true,
+          "world_flags.demon_ally_any": true,
+          "npc.orin_vasse.trust": 2,
+          "reputation.commonfolk": 1
         }
       }
     ]
@@ -884,6 +956,7 @@
     "narrativeVariants": {
       "flags.love_partner == 'mira'": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now mostly young men trying to remember the way home. A lamplighter, out of habit, goes round and lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; and when you come to one whose name you never learned, describe them.\n\nThen you go home. It takes eleven days, at the pace of a mule with opinions.\n\nThere is nothing at Talbot farm but a chimney, a black square on the ground, and a length of whitewashed fence, standing by itself as if it had been told to. And a pear tree, scorched down one side, in bud on the other.\n\nMira stands in the yard and looks at it for a long time. Then she takes off her coat.\n\n@Mira: Well. The well's sound. Tovin, find me where the kitchen was.\n\nYou set the table that night on a door laid across two barrels, under the tree, with the valley dark below and here and there, already, a light. Four bowls. One is brown, with a chip out of the rim.\n\nIn the spring there will be forty farms' worth of seed in the ground, with a name chalked on every sack. You know where yours is.\n\nThis is the end of this Chronicle.",
       "flags.love_partner == 'karr'": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now mostly young men trying to remember the way home. A lamplighter, out of habit, goes round and lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; and when you come to one whose name you never learned, describe them.\n\nThe Gilt Lances are paid off in the square, out of a captain's own purse, to the last farthing and the last widow. It takes her a morning. Ruddock cries, and denies it.\n\nThen Isolde Karr takes off the gilt gorget she has worn for twenty years and hangs it on the palace railings, like a woman leaving a key.\n\n@Karr: I don't know who I am sitting down. I told you that.\n\nYou tell her you will find out together. It is the worst reasoning she has ever heard, and she says so.\n\nThe hill is in the south, eleven days off, and it is not the one in the drawing. It is the one next to it. The house wants a roof. The vines have been let go for ten years, and neither of you knows the first thing about them.\n\nThere is a bench by the door before there is a bed. By the first autumn there are two dogs, who argue.\n\nThis is the end of this Chronicle.",
+      "flags.love_partner == 'orin'": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now mostly young men trying to remember the way home. A lamplighter, out of habit, goes round and lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; and when you come to one whose name you never learned, describe them.\n\nOrin Vasse does not come to the square. There are forty on his floor who do not know yet that it is over, and he tells them, one at a time, in the order they came in.\n\nYou find him at dusk, washing to the elbow.\n\n@Orin: An eleventh reply. Somebody in what is left of the palace has restored me to the medical train, with arrears. I have written back asking for linen.\n\nHe does not take up the warrant. He takes the door, and the two barrels, and a cart. The tithe barn at Sallow Ford has a roof, and three roads meet below it. By the first frost there is a tilt stretched in the yard, and a white band nailed over the gate, hemmed, so that people will know they need no chit.\n\nHe goes on keeping the book. There are no fives in it now. He asks every one of them a name, and writes it, and where they are from, and who is to be told. He complains that it takes twice as long.\n\nYou have your own road still, and you walk it. But there is a line in a book that says where you are to be sent for, and a coat with a name in the lining, and in a barn by a ford one cup, the only cup, set down each night with its handle toward the door.\n\nThis is the end of this Chronicle.",
       "flags.demon_paid_toll == true": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now mostly young men trying to remember the way home. A lamplighter, out of habit, goes round and lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nYou are not what you were. There is a year of your childhood you will never get back, and a song, and the colour of a door. In the weeks that follow, people who love you learn to tell you things about yourself, gently, as you would tell a guest where the cups are kept. _You don't like the skin on milk. You were born at harvest. You laughed, the first time you met me._\n\nYou find you do not mind it. You had always carried all of that alone. Now it is kept in a dozen places, and none of them is you, and it cannot all be lost at once.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody. And when you come to one whose name you never learned, describe them.\n\nYou walk out by the east gate on a morning with frost in it. Somebody walks with you, to remind you of the way.\n\nThis is the end of this Chronicle.",
       "flags.demon_counted_in_lowfold == true": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now mostly young men trying to remember the way home. A lamplighter, out of habit, goes round and lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; write it down; and when you come to one whose name you never learned, describe them.\n\n@Dagna: So, a Tally. You've invented the Tally. We've had it nine hundred years, but do go on.\n\nThere is a great deal to rebuild. There are nine carts of seed, and two hundred and nine shepherds who would like to be home for the evening feed.\n\nYou go north with them. You had not decided to. It is only that when Lowfold turned for the wool road you were walking beside a tall girl in her father's coat, with a small boy riding on your shoulders telling you about a ewe called Table, and nobody seemed to think you were going anywhere else.\n\nYou are in the book, after all. Somebody would notice.\n\nAt the second wall there is a house with four chairs, and rowan on one of them. A sprig will do for two, if the two are not fussy.\n\nThis is the end of this Chronicle.",
       "flags.demon_dragon_warmed == true": "The door is closed. It latched like any door, on a room that is lived in. You do not think it will open again. Nothing wants out of a house where everyone is home.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now mostly young men trying to remember the way home. A lamplighter, out of habit, goes round and lights the lamps, though it is broad day.\n\nThe paving of the square stays warm for a day and a night. Children are not kept back from it. By evening somebody has chalked three verses on the palace steps, in plain letters a shepherd could read: _By flame given and flame returned._\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody. Keep the hearth. It turns out to be the same instruction.\n\nYou walk out by the east gate on a morning with frost in it. Far to the north, very high, something the colour of old iron is turning in the first sun, unhurried, with a smaller shape wobbling in her wake. You taste iron, faintly, and what comes with it is not a word. But it has the cadence of a clause discharged, and of another one, between friends, begun.\n\nThis is the end of this Chronicle."

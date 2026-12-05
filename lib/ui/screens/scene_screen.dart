@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
@@ -6,6 +8,9 @@ import '../../engine/game_controller.dart';
 import '../../engine/settings_controller.dart';
 import '../../models/scene_log_entry.dart';
 import '../../models/scene_node.dart';
+import '../../engine/dice_roller.dart';
+import '../../engine/npc_mind.dart';
+import '../effects.dart';
 import '../pictures.dart';
 import '../pixel.dart';
 import '../widgets/choice_button.dart';
@@ -129,8 +134,23 @@ class _SceneScreenState extends State<SceneScreen> {
         final showRollBanner =
             context.watch<SettingsController>().settings.showRollBanner;
 
+        final hero = controller.character!;
+        // The air on the page follows the last picture the reader saw:
+        // embers through the Dragon's chapters, ash under the Legion.
+        var air = Weather.none;
+        for (final entry in controller.sceneLog.reversed) {
+          final weather = Pictures.all[entry.sceneId];
+          if (weather != null) {
+            air = weather;
+            break;
+          }
+        }
+
         return Scaffold(
-          body: SafeArea(
+          body: Impact(
+            value: hero.healthCurrent,
+            danger: hero.healthCurrent * 4 <= hero.healthMax,
+            child: SafeArea(
             child: Column(
               children: [
                 // Safe to force-unwrap: reaching this line means isDead
@@ -140,7 +160,12 @@ class _SceneScreenState extends State<SceneScreen> {
                 StatBar(character: controller.character!),
                 Container(height: Px.unit, color: Px.of(context).text),
                 Expanded(
-                  child: SingleChildScrollView(
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: AmbientLayer(weather: air, strength: 0.45),
+                      ),
+                      SingleChildScrollView(
                     controller: _scrollController,
                     padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
                     child: Column(
@@ -173,10 +198,13 @@ class _SceneScreenState extends State<SceneScreen> {
                       ],
                     ),
                   ),
+                    ],
+                  ),
                 ),
                 _BottomNav(),
               ],
             ),
+          ),
           ),
         );
       },
@@ -212,6 +240,11 @@ class _LogEntryView extends StatelessWidget {
     required this.onNarrativeReveal,
   });
 
+  String? _moodOf(String speaker) {
+    final hero = controller.character;
+    return hero == null ? null : NpcMind.mood(hero, speaker);
+  }
+
   @override
   Widget build(BuildContext context) {
     final eventNotice = _WorldEventNotice.forScene(entry.sceneId);
@@ -236,11 +269,19 @@ class _LogEntryView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (arcTitle != null)
-            _EntranceFade(child: _ArcTitleCard(title: arcTitle!)),
+            PopIn(
+              from: 0.9,
+              bounce: true,
+              duration: const Duration(milliseconds: 520),
+              child: Glint(child: _ArcTitleCard(title: arcTitle!)),
+            ),
+          if (showRollBanner && entry.check != null)
+            _CheckResultBanner(result: entry.check!, animate: animateNarrative),
           if (Pictures.all[entry.sceneId] case final weather? when showPicture)
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
-              child: _EntranceFade(
+              child: _Developing(
+                animate: animateNarrative,
                 child: PixelPicture(entry.sceneId, weather: weather),
               ),
             ),
@@ -249,7 +290,17 @@ class _LogEntryView extends StatelessWidget {
             illustrationId: entry.illustrationId,
             animate: animateNarrative,
             onRevealProgress: onNarrativeReveal,
+            moodOf: _moodOf,
           ),
+          if (entry.observation != null)
+            _Observation(
+              text: entry.observation!,
+              animate: animateNarrative,
+              delay: Duration(
+                  milliseconds:
+                      min(1400, entry.narrative.split('\n').length * 75 + 200)),
+              moodOf: _moodOf,
+            ),
           SizedBox(key: anchorKey),
           // PROBLEM: the choices-vs-recap swap used to happen instantly,
           // mid-frame, with no transition at all - the single biggest
@@ -279,8 +330,11 @@ class _LogEntryView extends StatelessWidget {
                     showRollBanner: showRollBanner,
                     eventNotice: eventNotice,
                     isConfirming: isConfirming,
+                    stagger: animateNarrative,
                   ),
           ),
+          if (showingRecap && entry.consequences.isNotEmpty)
+            _Consequences(entry.consequences, animate: !isLatest),
           // The aftermath line only appears once the block has actually
           // settled into the recap state - showing it during the brief
           // confirm beat (while the chosen button is still highlighted
@@ -289,7 +343,7 @@ class _LogEntryView extends StatelessWidget {
           if (showingRecap && entry.chosenAftermath != null)
             // NarrativeText, not Text: aftermath lines use the same
             // `@Name:` dialogue and `_emphasis_` markup as scenes do.
-            NarrativeText(text: entry.chosenAftermath!),
+            NarrativeText(text: entry.chosenAftermath!, moodOf: _moodOf),
           if (showingRecap) const SizedBox(height: 14),
         ],
       ),
@@ -310,6 +364,9 @@ class _ChoiceList extends StatelessWidget {
   final String? eventNotice;
   final bool isConfirming;
 
+  /// Choices of a scene just arrived at come in one after another.
+  final bool stagger;
+
   const _ChoiceList({
     super.key,
     required this.entry,
@@ -317,11 +374,14 @@ class _ChoiceList extends StatelessWidget {
     required this.showRollBanner,
     required this.eventNotice,
     required this.isConfirming,
+    this.stagger = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final stillDeciding = entry.chosenLabel == null;
+    // Wait for most of the passage to have appeared first.
+    final lead = min(900, entry.narrative.split('\n').length * 60);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -332,24 +392,32 @@ class _ChoiceList extends StatelessWidget {
         // will start describing the NEXT scene instead, so these are
         // only shown while genuinely still deciding.
         if (stillDeciding) ...[
-          if (showRollBanner && controller.lastCheckResult != null)
-            _CheckResultBanner(result: controller.lastCheckResult!),
           if (eventNotice != null)
             _EntranceFade(child: _WorldEventNotice(text: eventNotice!)),
           const SizedBox(height: 8),
         ],
-        ...entry.choices.map((choice) {
-          final isThisChosen = entry.chosenLabel == choice.label;
-          return ChoiceButton(
-            label: choice.label,
-            preview: choice.preview,
-            onTap: entry.chosenLabel != null
-                ? null
-                : () => controller.selectChoice(choice),
-            isChosen: isConfirming && isThisChosen,
-            isDimmed: isConfirming && !isThisChosen,
-          );
-        }),
+        for (final (i, choice) in entry.choices.indexed)
+          () {
+            final isThisChosen = entry.chosenLabel == choice.label;
+            final button = ChoiceButton(
+              label: choice.label,
+              preview: choice.preview,
+              danger: choice.isFatal || choice.battle != null,
+              check: choice.hasStatCheck ? choice.requiredAttribute : null,
+              onTap: entry.chosenLabel != null
+                  ? null
+                  : () => controller.selectChoice(choice),
+              isChosen: isConfirming && isThisChosen,
+              isDimmed: isConfirming && !isThisChosen,
+            );
+            if (!stagger) return button;
+            return PopIn(
+              key: ValueKey(choice.id),
+              delay: Duration(milliseconds: lead + i * 90),
+              rise: 14,
+              child: button,
+            );
+          }(),
       ],
     );
   }
@@ -450,29 +518,290 @@ class _WorldEventNotice extends StatelessWidget {
   }
 }
 
+/// The dice, shown at the top of the scene they led to. On arrival the
+/// number tumbles before it lands, then the verdict is stamped on.
 class _CheckResultBanner extends StatelessWidget {
-  final dynamic result; // StatCheckResult
+  final StatCheckResult result;
+  final bool animate;
 
-  const _CheckResultBanner({required this.result});
+  const _CheckResultBanner({required this.result, this.animate = false});
 
   @override
   Widget build(BuildContext context) {
-    final success = result.success as bool;
+    final success = result.success;
     final color = success ? Px.verdigris : Px.oxblood;
+    final still = !animate || motionOff(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8, top: 4),
-      child: PxBox(
-        fill: color,
-        border: color,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-        child: Text(
-          '${success ? "Success" : "Failure"}. Rolled ${result.roll} + '
-          '${result.modifier} = ${result.total} against ${result.difficultyClass}.',
-          style: Px.body(14, Px.vellum, weight: FontWeight.w600, height: 1.2),
-        ),
+      padding: const EdgeInsets.only(bottom: 12, top: 4),
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: still ? 1 : 0, end: 1),
+        duration: const Duration(milliseconds: 1100),
+        builder: (context, t, _) {
+          final landed = t >= 0.6;
+          // Slows as it settles: a new face every step, steps get longer.
+          final face = landed
+              ? result.roll
+              : 1 + ((pow(t / 0.6, 0.5) * 14).floor() * 7 + result.roll) % 20;
+          final stamp = landed ? Curves.easeOutBack.transform((t - 0.6) / 0.4) : 0.0;
+          final mod = result.modifier;
+          return PxBox(
+            fill: landed ? color : Px.inkPanel,
+            border: landed ? color : Px.gold,
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            shadow: Px.unit,
+            child: Row(
+              children: [
+                Transform.rotate(
+                  angle: landed ? 0 : sin(t * 40) * 0.25,
+                  child: Container(
+                    width: 34,
+                    height: 34,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: Px.vellum,
+                      border: Border.all(color: Px.ink, width: Px.unit),
+                    ),
+                    child: Text('$face', style: Px.title(14, Px.ink)),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Opacity(
+                    opacity: landed ? 1 : 0.55,
+                    child: Text(
+                      '${result.roll} ${mod < 0 ? '-' : '+'} ${mod.abs()} = '
+                      '${result.total}  against ${result.difficultyClass}',
+                      style: Px.body(14, Px.vellum,
+                          weight: FontWeight.w600, height: 1.2),
+                    ),
+                  ),
+                ),
+                Transform.scale(
+                  scale: 0.4 + 0.6 * stamp,
+                  child: Opacity(
+                    opacity: stamp.clamp(0.0, 1.0),
+                    child: Transform.rotate(
+                      angle: -0.08,
+                      child: Text(
+                        success ? 'SUCCESS' : 'FAILED',
+                        style: Px.title(13, Px.vellum),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
+}
+
+/// Someone in the scene has noticed something about the hero. Set apart
+/// from the authored passage by a gold rule, because it is a reaction
+/// to this hero rather than part of the scene as written.
+class _Observation extends StatelessWidget {
+  final String text;
+  final bool animate;
+  final Duration delay;
+  final String? Function(String) moodOf;
+
+  const _Observation({
+    required this.text,
+    required this.animate,
+    required this.delay,
+    required this.moodOf,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Px.of(context);
+    final box = Padding(
+      padding: const EdgeInsets.only(top: 14, bottom: 4),
+      child: Container(
+        decoration: const BoxDecoration(
+          border: Border(left: BorderSide(color: Px.gold, width: Px.unit)),
+        ),
+        padding: const EdgeInsets.fromLTRB(12, 2, 0, 2),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const _Eye(),
+                const SizedBox(width: 7),
+                Text('NOTICED', style: Px.title(9, c.muted)),
+              ],
+            ),
+            const SizedBox(height: 4),
+            NarrativeText(text: text, moodOf: moodOf),
+          ],
+        ),
+      ),
+    );
+    return animate
+        ? PopIn(
+            delay: delay,
+            duration: const Duration(milliseconds: 460),
+            child: box)
+        : box;
+  }
+}
+
+/// A small pixel eye that blinks now and then.
+class _Eye extends StatefulWidget {
+  const _Eye();
+
+  @override
+  State<_Eye> createState() => _EyeState();
+}
+
+class _EyeState extends State<_Eye> with SingleTickerProviderStateMixin {
+  late final _c = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 3400));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (motionOff(context)) {
+      _c.stop();
+    } else if (!_c.isAnimating) {
+      _c.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _c,
+        builder: (context, _) {
+          final shut = _c.value > 0.93;
+          return SizedBox(
+            width: 15,
+            height: 9,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Container(
+                  width: 15,
+                  height: shut ? 3 : 9,
+                  color: Px.gold,
+                ),
+                if (!shut) Container(width: 5, height: 5, color: Px.ink),
+              ],
+            ),
+          );
+        },
+      );
+}
+
+/// What the choice changed, as small tags that arrive one by one.
+class _Consequences extends StatelessWidget {
+  final List<Consequence> items;
+  final bool animate;
+  const _Consequences(this.items, {required this.animate});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Px.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 6,
+        children: [
+          for (final (i, item) in items.indexed)
+            () {
+              final color = switch (item.tone) {
+                'good' => Px.verdigris,
+                'bad' => Px.oxblood,
+                _ => c.muted,
+              };
+              final tag = Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: color.withOpacity(0.14),
+                  border: Border.all(color: color, width: 2),
+                ),
+                child: Text(
+                  item.text,
+                  style: Px.body(13, c.text,
+                      weight: FontWeight.w600, height: 1.15),
+                ),
+              );
+              return animate
+                  ? PopIn(
+                      delay: Duration(milliseconds: 260 + i * 140),
+                      from: 0.7,
+                      bounce: true,
+                      rise: 6,
+                      child: tag,
+                    )
+                  : tag;
+            }(),
+        ],
+      ),
+    );
+  }
+}
+
+/// A picture arrives as blocks clearing off it, like a plate developing.
+class _Developing extends StatelessWidget {
+  final Widget child;
+  final bool animate;
+  const _Developing({required this.child, required this.animate});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!animate || motionOff(context)) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 900),
+      child: child,
+      builder: (context, t, child) => CustomPaint(
+        foregroundPainter: t >= 1
+            ? null
+            : _BlockPainter(t, Theme.of(context).scaffoldBackgroundColor),
+        child: child,
+      ),
+    );
+  }
+}
+
+class _BlockPainter extends CustomPainter {
+  final double t;
+  final Color cover;
+  _BlockPainter(this.t, this.cover);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const cols = 20, rows = 11;
+    final w = size.width / cols, h = size.height / rows;
+    final paint = Paint()
+      ..isAntiAlias = false
+      ..color = cover;
+    final r = Random(3);
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < cols; x++) {
+        // Clears roughly top-left to bottom-right, raggedly.
+        final at = (x / cols + y / rows) * 0.35 + r.nextDouble() * 0.3;
+        if (t < at) {
+          canvas.drawRect(
+              Rect.fromLTWH(x * w - 0.5, y * h - 0.5, w + 1, h + 1), paint);
+        }
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_BlockPainter old) => old.t != t;
 }
 
 /// A gentle, self-driving fade+rise used for anything that should ease

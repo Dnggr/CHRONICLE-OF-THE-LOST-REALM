@@ -57,6 +57,7 @@ class Items {
     Item('Notched Falchion', _w, _f, "A bandit's blade, heavy at the tip.", damage: 2),
     Item("Raider's Sea-Axe", _w, _r, 'Salt has eaten the haft. The edge is perfect.', hit: 1, damage: 2),
     Item('Legion Black Blade', _w, _r, 'It takes no shine and gives none back.', hit: 2, damage: 1),
+    Item("Reckoner's Ledger-Knife", _w, _r, 'Every notch on the grip is a name she brought in.', hit: 2, damage: 2),
     Item('Scale-Edge of Skell Ridge', _w, _l, 'A shed scale of the Skell dragon, ground to an edge. It is warm in the hand in any weather.', hit: 2, damage: 3),
     // Armor
     Item('Wooden Shield', _a, _c, 'Limewood. It has stopped one thing well.', defense: 1),
@@ -79,6 +80,7 @@ class Items {
     Item('Blight-Hound Fang', _t, _r, 'It does not rot. Nothing near it does.', hit: 2, defense: 1),
     Item('The Temple Hinge', _t, _l, 'The last working thing from the Sun Temple door. What it closes stays closed.', damage: 2, defense: 3),
     // Keepsakes
+    Item("Orin's Hemmed White Band", _k, _r, 'A medic\'s armband, hemmed by hand. It means: this one is to be told.'),
     Item('Worn Waterskin', _k, _c, 'It leaks at the seam you keep meaning to wax.'),
     Item('Pressed Silverleaf', _k, _c, 'From a tree older than the kingdom.'),
     Item('Lockpicks', _k, _c, 'A set of nine. You have names for them.'),

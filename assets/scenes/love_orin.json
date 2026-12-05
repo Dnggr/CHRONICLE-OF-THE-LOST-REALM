@@ -1,0 +1,453 @@
+[
+  {
+    "sceneId": "love_orin_1",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "The hospital is a wagon tilt stretched between two carts, a furlong down the lane, where the ground is dry and the well is uphill of the latrine. You would have known whose it was from that alone.\n\nOrin Vasse is at a door laid across two barrels, lancing a carter's thumb. He does not look up.\n\n@Orin: You. Sit on the cask. You are favouring the left knee.\n\nHe ties off, sends the carter away with instructions the man will not follow, and looks at you for the first time. It takes him about as long as a chit.\n\n@Orin: The right knee. I beg your pardon. I was reading you from memory, which is not reading. You have changed how you walk since the Lathe.\n\nA young man comes in backwards at the front end of a stretcher, keeping the poles level over the rut, talking to the load about barrels. Jory Pask does not see you. He is busy.\n\n@Orin: Four hundred and six carries. None dropped. You argued that boy off a rope and onto the front of a stretcher, and I have had the use of him ever since. So I know one thing to your credit, and I know it to the nearest carry.\n\nHe holds out a hand, palm up. It takes you a moment to understand that he wants yours. He turns them over, presses a thumbnail and watches the colour come back, and looks at the whites of your eyes as a man looks down a well.\n\n@Orin: Sleeping in your boots. Eating once a day, and standing up to do it. An old hurt under the ribs that you have decided not to count. And you did not come for salve. The pedlar sells salve.\n\nHe lets go.\n\n@Orin: So I do not know why you are here. I dislike that. Are you hurt, or are you staff?",
+    "narrativeVariants": {
+      "flags.war_jory_fate == 'pioneers' && flags.war_deserter_reported == true": "The hospital is a wagon tilt stretched between two carts, a furlong down the lane, where the ground is dry and the well is uphill of the latrine. You would have known whose it was from that alone.\n\nOrin Vasse is at a door laid across two barrels, lancing a carter's thumb. He does not look up.\n\n@Orin: You. Sit on the cask. You are favouring the left knee.\n\nHe ties off, sends the carter away with instructions the man will not follow, and looks at you for the first time. It takes him about as long as a chit.\n\n@Orin: The right knee. I beg your pardon. I was reading you from memory, which is not reading. You have changed how you walk since the Lathe.\n\n@Orin: I shall say this once, so that it is not sitting between us. You walked Jory Pask to the provost's cart. I know because I asked who had, and wrote the answer down. He went to the forward saps. He lasted until the second day.\n\nHe says it as he would read a pulse.\n\n@Orin: I do not tell you so to be paid in remorse. I cannot dress a wound with remorse. I tell you because an hour afterwards you came into my tent, and I said you were staff, and you washed to the elbow and were good. Those are the same person. I have been trying since the autumn to make that sum come out. So sit there, and I shall go on looking.\n\nHe holds out a hand, palm up. It takes you a moment to understand that he wants yours. He turns them over, presses a thumbnail and watches the colour come back, and looks at the whites of your eyes as a man looks down a well.\n\n@Orin: Sleeping in your boots. Eating once a day, and standing up to do it. An old hurt under the ribs that you have decided not to count. And you did not come for salve. The pedlar sells salve.\n\nHe lets go.\n\n@Orin: So I do not know why you are here. I dislike that. Are you hurt, or are you staff?",
+      "flags.war_jory_fate == 'pioneers'": "The hospital is a wagon tilt stretched between two carts, a furlong down the lane, where the ground is dry and the well is uphill of the latrine. You would have known whose it was from that alone.\n\nOrin Vasse is at a door laid across two barrels, lancing a carter's thumb. He does not look up.\n\n@Orin: You. Sit on the cask. You are favouring the left knee.\n\nHe ties off, sends the carter away with instructions the man will not follow, and looks at you for the first time. It takes him about as long as a chit.\n\n@Orin: The right knee. I beg your pardon. I was reading you from memory, which is not reading. You have changed how you walk since the Lathe.\n\n@Orin: The provost-serjeant told me about you. He has a bad stomach, and I am the only one who does not laugh. He said somebody stood at the tail of his cart and did sums at him for a boy, and that the sums were right, and that he sent the boy to the saps regardless. Pask lasted until the second day.\n\nHe wipes the lancet.\n\n@Orin: You lost. I mention it because you will have been telling yourself you should have argued better. You should not. I have checked your arithmetic. It was the morning that was wrong.\n\nHe holds out a hand, palm up. It takes you a moment to understand that he wants yours. He turns them over, presses a thumbnail and watches the colour come back, and looks at the whites of your eyes as a man looks down a well.\n\n@Orin: Sleeping in your boots. Eating once a day, and standing up to do it. An old hurt under the ribs that you have decided not to count. And you did not come for salve. The pedlar sells salve.\n\nHe lets go.\n\n@Orin: So I do not know why you are here. I dislike that. Are you hurt, or are you staff?",
+      "flags.war_jory_fate == 'hidden'": "The hospital is a wagon tilt stretched between two carts, a furlong down the lane, where the ground is dry and the well is uphill of the latrine. You would have known whose it was from that alone.\n\nOrin Vasse is at a door laid across two barrels, lancing a carter's thumb. He does not look up.\n\n@Orin: You. Sit on the cask. You are favouring the left knee.\n\nHe ties off, sends the carter away with instructions the man will not follow, and looks at you for the first time. It takes him about as long as a chit.\n\n@Orin: The right knee. I beg your pardon. I was reading you from memory, which is not reading. You have changed how you walk since the Lathe.\n\n@Orin: Pask keeps bees now. A jar of honey came to me in the spring by a salt-pedlar, with no letter, which was sensible of him.\n\nHe wipes the lancet.\n\n@Orin: You brought me a boy under a cloak and did not ask what I would do with him. Either you judged me correctly in the space of a breath, or you were willing to hand a life to a stranger and walk off. I have not decided which. I should like to.\n\nHe holds out a hand, palm up. It takes you a moment to understand that he wants yours. He turns them over, presses a thumbnail and watches the colour come back, and looks at the whites of your eyes as a man looks down a well.\n\n@Orin: Sleeping in your boots. Eating once a day, and standing up to do it. An old hurt under the ribs that you have decided not to count. And you did not come for salve. The pedlar sells salve.\n\nHe lets go.\n\n@Orin: So I do not know why you are here. I dislike that. Are you hurt, or are you staff?"
+    },
+    "choices": [
+      {
+        "id": "orin1_staff",
+        "label": "\"Staff.\" Roll your sleeves and wash to the elbow",
+        "preview": "Work beside him until the light goes. It is the only way he talks.",
+        "aftermath": "There is clean linen. He sees you notice.\n\n@Orin: Forty ells, from the Reach side, by a salt-pedlar, with no letter. I asked my own people nine times. I draw no conclusion. I merely fold it.\n\nYou hold basins. You hold a drover's leg, and a lamp, and once a small boy's attention while something is done to his ear. Orin says _there_ and _higher_ and _good_ and nothing else for three hours, and you find it is the easiest talk you have had in a year.\n\nAt dusk he counts the floor, and then, as if it followed, looks at you.\n\n@Orin: You put the basin where it was going to be wanted. Nobody is taught that. Come to the tilt at the next crossroads. I shall be there. The carts go where the trouble is going, and so, I notice, do you.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 1,
+          "reputation.commonfolk": 1,
+          "world_flags.love_orin": "begun",
+          "run_history": "Worked a day in Orin Vasse's hospital at a crossroads"
+        }
+      },
+      {
+        "id": "orin1_hurt",
+        "label": "\"Hurt. Under the ribs. I'd stopped counting it.\"",
+        "preview": "Let him look. Nobody has looked in a long while.",
+        "aftermath": "His hands are cold and quite impersonal, and they find the place at once.\n\n@Orin: Cracked, and knitted a little crooked. It will ache before rain for the rest of your life. I cannot mend it.\n\nHe binds it anyway, firm and flat, and the first full breath you take afterwards goes down farther than you remembered breath could go.\n\n@Orin: What I can do is tell you that it is real. I find most people want that more than the bandage. You have been walking about with a thing that hurt and nobody to say so to.\n\nHe knots off.\n\n@Orin: Come to the tilt at the next crossroads and I shall look at it again. That is a medical instruction. It is also, I notice, the first I have ever given that I should mind having disobeyed.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "health": 12,
+          "npc.orin_vasse.trust": 1,
+          "world_flags.love_orin": "begun",
+          "run_history": "Let Field-Medic Orin Vasse bind an old hurt"
+        }
+      },
+      {
+        "id": "orin1_pask",
+        "label": "\"Tell me about Pask. The two days. All of it.\"",
+        "condition": "flags.war_deserter_reported == true",
+        "preview": "He has not offered the rest. Ask for it.",
+        "aftermath": "@Orin: You want it. Very well.\n\nHe tells you. The wicker screen, which stops one arrow in three. The smock that was not his. That the boy dug well, having a cooper's hands, and was moved to the head of the sap on the second morning because he dug well. That it was through the neck, and quick, which Orin knows because he asked. That the letter went home.\n\n@Orin: Most people ask me to tell them it was not their doing. You asked what happened. It is the first thing I have had to set against the provost's cart, and it is not a small one.\n\nHe points at the basin.\n\n@Orin: Wash to the elbow. I have not forgiven you. It is not mine to do. But I can use you, and I should rather know you than be right about you. I shall be at the next crossroads. See that you are.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 1,
+          "world_flags.love_orin": "begun",
+          "run_history": "Asked Orin Vasse how Jory Pask died, and was told"
+        }
+      },
+      {
+        "id": "orin1_held",
+        "label": "\"You let me go on holding a dead man's hand. Why?\"",
+        "condition": "flags.war_hob_letter == 'held'",
+        "preview": "He said he did not like to say. Ask him now.",
+        "aftermath": "@Orin: Twenty minutes. It felt longer to you. It does.\n\nHe rinses the lancet.\n\n@Orin: I had eleven on the floor who were watching that door to learn what dying looked like in my tent. What they saw was that somebody stayed. Four of them I expected to lose to fright alone, and did not. I used you. I ought to have asked first. I am asking now, late: was it too much?\n\nYou tell him the truth of it. He nods, and writes nothing down, and you understand that this is a courtesy.\n\n@Orin: Come to the tilt at the next crossroads. I shall be there. I have further questions, and you are the first witness I have had who does not improve the story.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 1,
+          "world_flags.love_orin": "begun",
+          "run_history": "Asked Orin Vasse a question about Hob Dain"
+        }
+      },
+      {
+        "id": "orin1_written",
+        "label": "\"Hob Dain's letter stops in the middle of a sentence. Should I have finished it?\"",
+        "condition": "flags.war_hob_letter == 'written'",
+        "preview": "He lifted your fingers off the pen. Ask him why.",
+        "aftermath": "@Orin: No.\n\nIt is the quickest thing he has said.\n\n@Orin: I have read a great many coat letters. I am the one who takes the coats off. The finished ones all say the same. _If this has come to you._ His says _tell the girls their da_ and stops, and a child can hear the rest of it in her own father's voice for as long as she lives. You could not have written anything so good. Nor could he. I lifted your fingers because the sentence was done.\n\nHe looks at you a moment longer.\n\n@Orin: I had taken you for someone who needs to finish things. I was wrong. You need to be told you were allowed to stop. That is a different complaint, and a better one. Come to the tilt at the next crossroads. I should like to be wrong about you again.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 1,
+          "world_flags.love_orin": "begun",
+          "run_history": "Asked Orin Vasse a question about Hob Dain"
+        }
+      },
+      {
+        "id": "orin1_mother",
+        "label": "\"I let go of Hob Dain's hand to fetch his mother. I've never known if that was right.\"",
+        "condition": "flags.war_hob_letter == 'mother'",
+        "preview": "He was in the tent. He will have an opinion, and he will not soften it.",
+        "aftermath": "@Orin: It was a gamble with a dying man's last half hour. Half a mile there in mud, half a mile back at an old woman's pace. I put it at one chance in three that she arrived to a body.\n\n@Orin: I should not have taken those odds. I should have kept the hand, because the hand was certain. And she got there, and he laughed, and I have had to carry that about ever since: that you were right and I should have been wrong, in my own tent, on my own subject.\n\nHe does not seem to resent it. He seems interested.\n\n@Orin: I should like to understand how you decide things. It may take some time. I shall be at the next crossroads. The carts go where the trouble is going, and so, I notice, do you.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 1,
+          "world_flags.love_orin": "begun",
+          "run_history": "Asked Orin Vasse a question about Hob Dain"
+        }
+      },
+      {
+        "id": "orin1_leave",
+        "label": "\"Neither. I saw the tilt, that's all. You're busy.\"",
+        "preview": "Go back up the lane. He will not call after you.",
+        "aftermath": "@Orin: I am always busy. It is not a reason.\n\nBut he has already turned to the next one on the door, and you go. At the top of the lane you look back. He is not watching you. He is counting the floor.\n\nIt comes to you, some way up the road, that he gave you a choice of two things to be, and that neither of them was _nobody._",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {}
+      }
+    ]
+  },
+  {
+    "sceneId": "love_orin_2",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "He was right. The tilt is there, between the same two carts, a furlong down a different lane.\n\nHe is right about everything else today as well, and it is doing him no good. There is a child on the door, a carter's girl of about seven, with the wet cough. Orin has his ear to her back. His face does nothing whatever.\n\n@Orin: Not now.\n\nYou wait by the flap. He works for the better part of an hour, with steam and a tilted board and the flat of his hand, and at the end of it she is breathing the way a fouled pump draws, badly, but by herself. He gives her to her father and stands with his hands hanging.\n\n@Orin: She will do or she will not. I shall know by morning, and I can alter nothing between now and then. I dislike that hour more than any other. Sit down. I am poor company, and I should rather be poor company at somebody.\n\nHe washes. He looks at you sidelong while he does it, the way he reads a chit.\n\n@Orin: You have come a long way on a short ration since I saw you. New leather on the left boot, the right one resoled by somebody who was not a cobbler. You have been fighting, and then you have been mending, and I cannot tell from here which you were better at.\n\nHe dries his hands, a finger at a time.\n\n@Orin: After the Lathe I had you down as someone who goes toward the loudest thing and hits it. I wrote it, more or less. I am no longer sure of it, and I dislike a chart I cannot trust.\n\n@Orin: What have you been doing?",
+    "narrativeVariants": {
+      "flags.dragon_pip_rescue == 'carried_burned'": "He was right. The tilt is there, between the same two carts, a furlong down a different lane.\n\nHe is right about everything else today as well, and it is doing him no good. There is a child on the door, a carter's girl of about seven, with the wet cough. Orin has his ear to her back. His face does nothing whatever.\n\n@Orin: Not now.\n\nYou wait by the flap. He works for the better part of an hour, with steam and a tilted board and the flat of his hand, and at the end of it she is breathing the way a fouled pump draws, badly, but by herself. He gives her to her father and stands with his hands hanging.\n\n@Orin: She will do or she will not. I shall know by morning, and I can alter nothing between now and then. I dislike that hour more than any other. Sit down. I am poor company, and I should rather be poor company at somebody.\n\nHe washes. He looks at you sidelong while he does it, the way he reads a chit.\n\n@Orin: You are carrying that shoulder. A burn, some weeks old. Small ones, scattered, on the top of it and none on the back: lit straw, from above. A roof came down beside you while you were on your knees. People do not go on their knees in a burning house for the furniture.\n\n@Orin: Lowfold. I had a shepherd through here taking a boy to an aunt in the low country, burned from the neck to the wrist. I asked who brought him out. They described you.\n\nHe dries his hands, a finger at a time.\n\n@Orin: I supposed you would have come to me to be told it was not your fault. No. I am wrong. You have not asked, and you are not going to. You are going to sit there and let me think what I like. So I shall tell you what I know instead. He will keep the arm. I looked. What have you been telling yourself?",
+      "flags.dragon_of_skell_outcome == 'slain'": "He was right. The tilt is there, between the same two carts, a furlong down a different lane.\n\nHe is right about everything else today as well, and it is doing him no good. There is a child on the door, a carter's girl of about seven, with the wet cough. Orin has his ear to her back. His face does nothing whatever.\n\n@Orin: Not now.\n\nYou wait by the flap. He works for the better part of an hour, with steam and a tilted board and the flat of his hand, and at the end of it she is breathing the way a fouled pump draws, badly, but by herself. He gives her to her father and stands with his hands hanging.\n\n@Orin: She will do or she will not. I shall know by morning, and I can alter nothing between now and then. I dislike that hour more than any other. Sit down. I am poor company, and I should rather be poor company at somebody.\n\nHe washes. He looks at you sidelong while he does it, the way he reads a chit.\n\n@Orin: Skell Ridge. Do not tell me, it is on you. Wool-grease in the seams of that coat, a singe at the cuff, and every carter this fortnight with the same story about sixty lances and a throat. They say it took a long time dying.\n\nHe dries his hands, a finger at a time.\n\n@Orin: You are waiting for me to say it was well done. No. I am wrong. You are waiting for me not to. A whole valley has told you well done, and you have walked a day off your road to the one man on it who will only ask what it cost.\n\n@Orin: So. What did it cost?",
+      "flags.dragon_of_skell == 'resolved'": "He was right. The tilt is there, between the same two carts, a furlong down a different lane.\n\nHe is right about everything else today as well, and it is doing him no good. There is a child on the door, a carter's girl of about seven, with the wet cough. Orin has his ear to her back. His face does nothing whatever.\n\n@Orin: Not now.\n\nYou wait by the flap. He works for the better part of an hour, with steam and a tilted board and the flat of his hand, and at the end of it she is breathing the way a fouled pump draws, badly, but by herself. He gives her to her father and stands with his hands hanging.\n\n@Orin: She will do or she will not. I shall know by morning, and I can alter nothing between now and then. I dislike that hour more than any other. Sit down. I am poor company, and I should rather be poor company at somebody.\n\nHe washes. He looks at you sidelong while he does it, the way he reads a chit.\n\n@Orin: Skell Ridge. Do not tell me, it is on you. Wool-grease in the seams of that coat, and a singe at the cuff. And the thing is gone from up there, and no carter can tell me how, which means it was not done with a lance. Lance stories travel faster than carts.\n\nHe dries his hands, a finger at a time.\n\n@Orin: After the Lathe I had you down as someone who goes toward the loudest thing and hits it. I wrote it, more or less. I do not often have to redraw a chart.\n\n@Orin: What did you do up there?"
+    },
+    "choices": [
+      {
+        "id": "orin2_tell",
+        "label": "Tell him. In order, plainly, the way you would report a casualty",
+        "preview": "He asked. Nobody else has asked in a way you could answer.",
+        "aftermath": "You tell it without the parts that people like. He stops you twice, to ask where you were standing and what you did with your hands.\n\nHe does not say it was well done or ill done.\n\n@Orin: Thank you. That is the first account I have had of anything this year that did not have a hero in it. I believe it.\n\nHe hangs the cloth on its nail.\n\n@Orin: I ask because I have to know what a person does when there is no good answer on the door. It is the only thing about anyone I have ever found worth knowing. I am sorry. It is not a kind way to be looked at.",
+        "outcomeSuccessNode": "love_orin_2_clerk",
+        "effects": {
+          "npc.orin_vasse.trust": 1
+        }
+      },
+      {
+        "id": "orin2_girl",
+        "label": "\"Ask me tomorrow. Tell me about the girl on the door.\"",
+        "preview": "It is his bad hour, not yours.",
+        "aftermath": "He is silent long enough that you think you have misjudged it.\n\n@Orin: Sib. Her father carts lime. She told me the name of the horse before she told me her own, and she was right to, it is a better name.\n\n@Orin: I do not learn their names before the morning. It is a rule. If I have the name and lose the patient I am no use to the next one for an hour, and I cannot afford the hour. I asked hers. I am getting careless.\n\nHe looks at you, and then at the cloth in his hands.\n\n@Orin: I blame the company.",
+        "outcomeSuccessNode": "love_orin_2_clerk",
+        "effects": {
+          "npc.orin_vasse.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_orin_2_clerk",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "A horse stops in the lane. Not a cart: one horse, shod for roads, and a man getting down from it carefully, as people do who ride for a living and dislike it.\n\n@Orin: The lieutenant's cousin has a clerk. I wondered how long.\n\nHe does not look at the back of the tent. That is how you come to look there. The horse blanket hangs on its rope. Something behind it coughs, and stops itself.\n\n@Orin: Two. A Reach woman off the charcoal steadings, burned, who cannot go home because it is not there. And a crown pikeman who walked out of the saps in the autumn with the cough already in him. Either one is a rope for somebody.\n\nThe clerk comes in under the flap with a writing-case and the manner of a man who has been told to be civil. He looks at the door on its barrels, the brazier, the folded linen. He does not look at the blanket. He has not thought of it yet.\n\n@Clerk: Commission of inquiry into the medical train at the Lathe. Persons in enemy grey, treated at crown expense. I have Mr Vasse's statement, which is that he treated what was put on the door.\n\nHe turns to you. He has your name. He has it written down.\n\n@Clerk: You served in that tent. You were seen to carry. I ask you plainly, and I shall write what you say. What was behind the blanket?\n\nOrin has picked up a bandage and begun to roll it. He does not look at you. You understand that he is refusing to make your answer for you, and that it is costing him the roll. He has to start it twice.",
+    "choices": [
+      {
+        "id": "orin2_lie",
+        "label": "\"Fever cases. I never saw grey in that tent.\"",
+        "preview": "Lie to a crown commission, in writing, for him.",
+        "aftermath": "The clerk writes it. He writes slowly, and he watches you while he does, and you learn that you lie like someone who has not had the practice.\n\n@Clerk: Fever. It has been a great season for fever.\n\nBut he has an answer, and an answer is what he was sent for. He bows to the tent in general, and goes.\n\nOrin sets the bandage down.\n\n@Orin: That was for me. Nobody has lied for me since I was a boy. I had forgotten what it weighs.\n\n@Orin: You are bad at it. The colour went, here, under the jaw. Do not do it again. I cannot tell yet whether I am grateful or bought, and I shall not have you paying for me until I know.",
+        "outcomeSuccessNode": "love_orin_2_statement",
+        "effects": {
+          "world_flags.orin_inquiry": "lied",
+          "world_flags.orin_reckoned": true,
+          "reputation.honor": -1,
+          "npc.orin_vasse.trust": 2,
+          "run_history": "Lied to a crown inquiry to shield Field-Medic Orin Vasse"
+        }
+      },
+      {
+        "id": "orin2_truth",
+        "label": "\"Four men in Reach grey. One of them rolled his bandages. I'd carry them in again.\"",
+        "preview": "The truth, and stand on it. It may hang him.",
+        "aftermath": "The pen stops.\n\n@Clerk: You understand that I must write that.\n\nYou tell him to write it large. You tell him what a door across two barrels is, and what gets put on it, and that nobody in that tent once asked a wound which side of the well it drank from.\n\nHe writes all of it, the well included, and blots it. At the flap he hesitates.\n\n@Clerk: My brother was at the Lathe. Third company. He came home.\n\nHe does not say out of which tent. He goes.\n\n@Orin: Well. That is my warrant, and perhaps my neck. And I find I can breathe to the bottom of my chest for the first time since the autumn. I should never have asked it of you. I notice that I did not have to.",
+        "outcomeSuccessNode": "love_orin_2_statement",
+        "effects": {
+          "world_flags.orin_inquiry": "truth",
+          "world_flags.orin_reckoned": true,
+          "reputation.honor": 2,
+          "reputation.crown": -1,
+          "npc.orin_vasse.trust": 2,
+          "run_history": "Told a crown inquiry the truth about Orin Vasse's tent, and stood by it"
+        }
+      },
+      {
+        "id": "orin2_returns",
+        "label": "\"Before I answer. You'll have the returns. How many crown men walked back to the line out of that tent?\"",
+        "preview": "Make his own ledger answer him. It needs a clear head.",
+        "aftermath": "He has them. A clerk always has them. He finds the page with the air of a man humouring a witness, and then he reads it, and then he reads it again.\n\n@Clerk: Returned to duty, medical train at the Lathe: two hundred and twelve, of three hundred and forty. The next train on that front returned ninety.\n\nYou ask him what he supposes the difference was. You ask whether a man who sorts his wounded by the colour of the coat has time to be that good.\n\nHe is quiet. Then he writes two words, and shows them to you: _no finding._ At the flap he looks at the blanket for the first time, for exactly as long as it takes to decide not to.\n\n@Clerk: There is a draught at the back of your tent, Mr Vasse. I should see to it.\n\n@Orin: You made a ledger merciful. I did not know it could be done. I have been writing to the wrong department.",
+        "aftermathFailure": "He has them. A clerk always has them. He finds the page and reads it to you: two hundred and twelve returned to duty, of three hundred and forty.\n\nYou begin to say what that proves. You have not thought it through, and he has done nothing but think such things through since he could hold a pen.\n\n@Clerk: Quite. A very able man. Then by your own figures, every bandage he spent behind that blanket was owed to one of the hundred and twenty-eight of ours who did not walk back. You have made the charge for me. I am obliged.\n\nHe dips his pen.\n\n@Clerk: And you have told me there was a blanket. Now I shall have the rest.",
+        "requiredAttribute": "intelligence",
+        "difficultyClass": 11,
+        "outcomeFailNode": "love_orin_2_cornered",
+        "outcomeSuccessNode": "love_orin_2_statement",
+        "effects": {
+          "world_flags.orin_inquiry": "argued",
+          "world_flags.orin_reckoned": true,
+          "npc.orin_vasse.trust": 2,
+          "run_history": "Faced a crown inquiry on behalf of Field-Medic Orin Vasse"
+        }
+      },
+      {
+        "id": "orin2_shared",
+        "label": "\"Eleven more than he knows of. I carried them in myself. Put my name above his.\"",
+        "condition": "flags.war_aided_reach == true",
+        "preview": "Take the charge onto your own back.",
+        "aftermath": "@Clerk: That is a confession.\n\nYou tell him it is a return. Eleven, from the ditch on the Reach side of the well, two at a time. He may count them.\n\nHe writes. He is not a cruel man, you think. He is a man with a column, and you have just given him a second name to put at the head of it, and he does not know yet what his masters will make of two.\n\nWhen he has gone, Orin is looking at you as he looked at the chit, in one pass, and then again, more slowly.\n\n@Orin: I told you that day I did not see you do it. I saw every one. You came up out of that ditch eleven times, and the last three you could barely stand.\n\n@Orin: I have been wrong about a good many people. I do not think I was ever wrong in that direction before.",
+        "outcomeSuccessNode": "love_orin_2_statement",
+        "effects": {
+          "world_flags.orin_inquiry": "shared",
+          "world_flags.orin_reckoned": true,
+          "reputation.honor": 1,
+          "reputation.crown": -2,
+          "npc.orin_vasse.trust": 3,
+          "run_history": "Put your own name on the charge against Field-Medic Orin Vasse"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_orin_2_cornered",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "The clerk waits with his pen lifted. He is in no hurry. Behind the blanket somebody is holding their breath, and you can hear them doing it.\n\nOrin has not moved. He does not help you. He looks at the bandage in his hands, and you see him decide, quite visibly, that if you now say the worst thing for him he will not hold it against you.\n\n@Clerk: The blanket, if you please. What was behind it?",
+    "choices": [
+      {
+        "id": "orin2c_lie",
+        "label": "\"Fever cases. That's all I ever saw.\"",
+        "preview": "You have already said too much. Lie anyway.",
+        "aftermath": "@Clerk: Fever.\n\nHe writes it. Above it he writes the two hundred and twelve, and the hundred and twenty-eight, and the word _blanket_, underlined. It is not a finding. It is the materials for one.\n\nWhen he has gone, Orin lets out his breath.\n\n@Orin: That was a clever argument, badly timed. I have made the same one to myself, and it loses there as well.\n\n@Orin: And then you lied for me, which you do poorly. Do not do it again. I cannot tell yet whether I am grateful or bought.",
+        "outcomeSuccessNode": "love_orin_2_statement",
+        "effects": {
+          "world_flags.orin_inquiry": "lied",
+          "reputation.honor": -1,
+          "npc.orin_vasse.trust": 1,
+          "run_history": "Lied to a crown inquiry to shield Field-Medic Orin Vasse"
+        }
+      },
+      {
+        "id": "orin2c_truth",
+        "label": "\"Men in Reach grey. He treated them. Write that I said he was right to.\"",
+        "preview": "You have lost the argument. Keep the truth.",
+        "aftermath": "He writes it. All of it, in a clear hand, with your name under.\n\n@Clerk: I do not say he was wrong. I am not asked to say. I am asked to write.\n\nWhen he has gone, Orin lets out his breath.\n\n@Orin: That was a clever argument, badly timed. I have made the same one to myself, and it loses there as well.\n\n@Orin: You were beaten, and then you told the truth with nothing left to gain by it. I have known people brave enough to do the one. Hardly anybody does them in that order.",
+        "outcomeSuccessNode": "love_orin_2_statement",
+        "effects": {
+          "world_flags.orin_inquiry": "truth",
+          "reputation.honor": 1,
+          "reputation.crown": -1,
+          "npc.orin_vasse.trust": 2,
+          "run_history": "Told a crown inquiry the truth about Orin Vasse's tent, and stood by it"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_orin_2_statement",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "When the lane is quiet he goes behind the blanket. You hear him say two words in the Reach tongue, badly, and a woman laugh at how badly. He comes back and takes a sheet of paper from his writing-box. He has had it ready. It is in a fair hand, and it is long.\n\n@Orin: My statement. The full one. Dates, wounds, the grey, the blanket, and that I should do it again on the same evidence. I mean to send it to the commission by the next post-rider, whatever was said here today.\n\nHe sees your face.\n\n@Orin: Yes. I know what was just done on my account, and I know that this may undo it. Hear the reasoning before you quarrel with it. I have had longer to check it than you have.\n\n@Orin: At a place called Tolland Mere, my first campaign, I was told _crown wounded first._ There was a Reach drummer on the grass eight feet from my door. I had the time. I had not the permission. He took an hour, and I set an officer's finger while he took it. I have not asked permission since.\n\n@Orin: But I have hidden it. And a thing that is hidden is a thing the next medic believes cannot be done. If it is written, with my name under it, then when some boy with his first lancet is told _ours first,_ there will be a paper in a crown file that says one man refused. I do not need to win. I need to be on record.\n\nHe folds the sheet in three.\n\n@Orin: You will not talk me out of it. You are welcome to try. I should think less of you if you did not.",
+    "choices": [
+      {
+        "id": "orin2s_argue",
+        "label": "Try. \"They'll hang you. Then who is at the door?\"",
+        "preview": "Argue it as hard as you can. He has told you how it ends.",
+        "aftermath": "@Orin: Somebody. There were wounded before me, and tents. It is the best argument you have. I made it to myself in the autumn, and it is vanity. A door across two barrels does not need me in particular. That is the whole merit of it.\n\nYou try twice more. He hears each one out properly, turning it over as he would a doubtful dressing, and sets it down.\n\n@Orin: No.\n\nHe seals the paper. Then he looks at you for longer than he has yet.\n\n@Orin: You have fought for my neck for most of an hour, against the man with the best claim to it. I was not persuaded. I should like you to know that I was not unmoved. They are different, and I am careful about the difference.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 1,
+          "run_history": "Could not talk Orin Vasse out of confessing to the crown"
+        }
+      },
+      {
+        "id": "orin2s_read",
+        "label": "\"Then let me read it first. If it's going in a crown file, it should be right.\"",
+        "preview": "You cannot stop it. You can make it better.",
+        "aftermath": "It is exact, and dry, and in one place it is false. He has put the whole of it on himself. The pickets who took an interest in hedges, the bearers who never looked behind the blanket, are nowhere in it. You say so.\n\n@Orin: Deliberately.\n\nYou tell him that a record with a hole cut in it is not a record. He is quiet for some time.\n\n@Orin: _Assisted by persons whom I decline to name._ Will that do? It is true, and it hangs nobody.\n\nHe writes it in the margin, and initials it.\n\n@Orin: I have never had an editor. It is disagreeable. I find I should like you to read the next thing I write as well.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 2,
+          "run_history": "Read and corrected Orin Vasse's confession before he sent it"
+        }
+      },
+      {
+        "id": "orin2s_candle",
+        "label": "Say nothing. Take the wax from his box, and hold the candle for him",
+        "preview": "It is his neck, and his reasoning.",
+        "aftermath": "@Orin: You are not going to argue.\n\nYou say it is his neck. You say you went over the reasoning while he was talking, and it holds.\n\n@Orin: You went over it.\n\nHe seals the paper. His hand is steady. Yours, holding the candle, is not quite, and he sees it, and for once he says nothing about what he has seen.\n\nHe puts two fingers on your wrist instead, where the pulse is, as if to take it. He does not count. After a while you understand that he is only leaving them there.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 2,
+          "run_history": "Held the candle while Orin Vasse sealed his confession"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_orin_3",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "There is no crown mark on the tilt. Somebody has unpicked it, neatly, and the canvas is paler where it was.\n\n@Orin: Ten replies. The tenth dismisses me from the medical train, with forfeit of pay. It is the only one of the ten that answers what I wrote. I have kept it with the others.\n\nHe is boiling instruments in a fish-kettle. He has, if anything, more patients. There is a line at the flap, and nobody in it is being asked for a chit.\n\n@Orin: Sit. I have been reading about you.\n\n@Orin: Not in a ledger. In the carters. I ask every one of them what they have seen on the road. It is how I know where to pitch. In the last month four of them have described you without knowing they did.\n\n@Orin: They do not agree about what you did. They agree that you were there, at whatever it was, and that nobody had sent you.\n\n@Orin: After the Lathe I had you down as someone passing through. I have struck it out. You are not passing through anything. You are going the long way round to all of it.\n\nHe takes the kettle off. He dries each instrument and lays it in its roll, and when there is nothing left to dry he is obliged to look at you.\n\n@Orin: I shall tell you a difficulty. I read people. It is the whole of my trade. I can tell you what you have eaten, and how you slept, and which shoulder you would rather I did not ask about.\n\n@Orin: I cannot read what you want of me. I have tried. I get a different answer each time, and I know why. I want a particular answer, and a medic who wants a particular answer hears it in every chest. So I am the one person on this road who is no use on the question. I shall have to do what I tell the bearers never to do, and ask the patient.\n\nHis hands are flat on the door. They are perfectly still, which you have learned is not the same as calm.\n\n@Orin: What do you come here for?",
+    "narrativeVariants": {
+      "flags.plague_dose == 'sold'": "There is no crown mark on the tilt. Somebody has unpicked it, neatly, and the canvas is paler where it was.\n\n@Orin: Ten replies. The tenth dismisses me from the medical train, with forfeit of pay. It is the only one of the ten that answers what I wrote. I have kept it with the others.\n\nHe is boiling instruments in a fish-kettle. He has, if anything, more patients. There is a line at the flap, and nobody in it is being asked for a chit.\n\n@Orin: Sit. I have been reading about you.\n\n@Orin: The Reeve's office sends the Hollow Reaches returns to every medic on the roll, and nobody has remembered to take me off it. The Warden at Withy End keeps a good ledger.\n\n@Orin: _One flask. Pryce, factor. Consideration, thirty-five._ She writes a small hand when she is ashamed for somebody.\n\nHe does not raise his voice. He never has.\n\n@Orin: I expected to find that I was done with you. I am not, and it has interested me a good deal. Everyone who holds the last dose finds out their price. For most it is a face. Yours was a purse, and you know the figure to the coin, and you came here anyway, to the one man on this road certain to have read it.\n\n@Orin: So I shall not ask why. I shall ask what I ask a patient. Where does it hurt?\n\nHe takes the kettle off. He dries each instrument and lays it in its roll, and when there is nothing left to dry he is obliged to look at you.\n\n@Orin: I shall tell you a difficulty. I read people. It is the whole of my trade. I can tell you what you have eaten, and how you slept, and which shoulder you would rather I did not ask about.\n\n@Orin: I cannot read what you want of me. I have tried. I get a different answer each time, and I know why. I want a particular answer, and a medic who wants a particular answer hears it in every chest. So I am the one person on this road who is no use on the question. I shall have to do what I tell the bearers never to do, and ask the patient.\n\nHis hands are flat on the door. They are perfectly still, which you have learned is not the same as calm.\n\n@Orin: What do you come here for?",
+      "flags.plague_dose == 'locked'": "There is no crown mark on the tilt. Somebody has unpicked it, neatly, and the canvas is paler where it was.\n\n@Orin: Ten replies. The tenth dismisses me from the medical train, with forfeit of pay. It is the only one of the ten that answers what I wrote. I have kept it with the others.\n\nHe is boiling instruments in a fish-kettle. He has, if anything, more patients. There is a line at the flap, and nobody in it is being asked for a chit.\n\n@Orin: Sit. I have been reading about you.\n\n@Orin: The Reeve's office sends the Hollow Reaches returns to every medic on the roll, and nobody has remembered to take me off it. The Warden at Withy End keeps a good ledger.\n\n@Orin: _No issue made._ You had the last flask in your hand, and you locked the chest.\n\n@Orin: I have done it. At Tolland Mere I had one measure of poppy and two men screaming. I could not choose, so I gave it to neither, and called that fairness. It feels the cleanest of all the things one can do. It smells the worst afterwards.\n\n@Orin: I had you down as someone who cannot bear to do nothing. I was wrong. It seems you could not bear to be the one who decided. They are near neighbours. I know the house.\n\nHe takes the kettle off. He dries each instrument and lays it in its roll, and when there is nothing left to dry he is obliged to look at you.\n\n@Orin: I shall tell you a difficulty. I read people. It is the whole of my trade. I can tell you what you have eaten, and how you slept, and which shoulder you would rather I did not ask about.\n\n@Orin: I cannot read what you want of me. I have tried. I get a different answer each time, and I know why. I want a particular answer, and a medic who wants a particular answer hears it in every chest. So I am the one person on this road who is no use on the question. I shall have to do what I tell the bearers never to do, and ask the patient.\n\nHis hands are flat on the door. They are perfectly still, which you have learned is not the same as calm.\n\n@Orin: What do you come here for?",
+      "flags.plague_dose == 'hendrik'": "There is no crown mark on the tilt. Somebody has unpicked it, neatly, and the canvas is paler where it was.\n\n@Orin: Ten replies. The tenth dismisses me from the medical train, with forfeit of pay. It is the only one of the ten that answers what I wrote. I have kept it with the others.\n\nHe is boiling instruments in a fish-kettle. He has, if anything, more patients. There is a line at the flap, and nobody in it is being asked for a chit.\n\n@Orin: Sit. I have been reading about you.\n\n@Orin: The Reeve's office sends the Hollow Reaches returns to every medic on the roll, and nobody has remembered to take me off it. The Warden at Withy End keeps a good ledger.\n\n@Orin: _One flask. Hendrik, wheelwright._ An old man, and yours, with a family of strangers in the loft next door.\n\n@Orin: Triage is the art of not doing precisely that. I have taught it for nineteen years. I am very good on the subject.\n\n@Orin: And I shall tell you what I never told a pupil. On the day it is somebody of mine on the door I shall do exactly as you did, and write it up afterwards as a clinical judgement. So I am not reproaching you. I am asking what it was like. I shall need to know.\n\nHe takes the kettle off. He dries each instrument and lays it in its roll, and when there is nothing left to dry he is obliged to look at you.\n\n@Orin: I shall tell you a difficulty. I read people. It is the whole of my trade. I can tell you what you have eaten, and how you slept, and which shoulder you would rather I did not ask about.\n\n@Orin: I cannot read what you want of me. I have tried. I get a different answer each time, and I know why. I want a particular answer, and a medic who wants a particular answer hears it in every chest. So I am the one person on this road who is no use on the question. I shall have to do what I tell the bearers never to do, and ask the patient.\n\nHis hands are flat on the door. They are perfectly still, which you have learned is not the same as calm.\n\n@Orin: What do you come here for?",
+      "flags.plague_dose == 'both'": "There is no crown mark on the tilt. Somebody has unpicked it, neatly, and the canvas is paler where it was.\n\n@Orin: Ten replies. The tenth dismisses me from the medical train, with forfeit of pay. It is the only one of the ten that answers what I wrote. I have kept it with the others.\n\nHe is boiling instruments in a fish-kettle. He has, if anything, more patients. There is a line at the flap, and nobody in it is being asked for a chit.\n\n@Orin: Sit. I have been reading about you.\n\n@Orin: The Reeve's office sends the Hollow Reaches returns to every medic on the roll, and nobody has remembered to take me off it. The Warden at Withy End keeps a good ledger.\n\n@Orin: _One flask. Sedge, bargefolk, five persons._ And a second line under it that the Warden did not expect. A measure over, to an old wheelwright. Her count said one dose. You went and found there were two.\n\n@Orin: I have stood at that chest. I never once thought to ask whether the count was right. I took the arithmetic as given and prided myself on bearing it.\n\n@Orin: I had you down as someone who saves whoever is nearest. I have struck it out. You do not accept the sum until you have checked the figures yourself. I should have liked you for a pupil. I find I should like you for something else.\n\nHe takes the kettle off. He dries each instrument and lays it in its roll, and when there is nothing left to dry he is obliged to look at you.\n\n@Orin: I shall tell you a difficulty. I read people. It is the whole of my trade. I can tell you what you have eaten, and how you slept, and which shoulder you would rather I did not ask about.\n\n@Orin: I cannot read what you want of me. I have tried. I get a different answer each time, and I know why. I want a particular answer, and a medic who wants a particular answer hears it in every chest. So I am the one person on this road who is no use on the question. I shall have to do what I tell the bearers never to do, and ask the patient.\n\nHis hands are flat on the door. They are perfectly still, which you have learned is not the same as calm.\n\n@Orin: What do you come here for?",
+      "flags.plague_dose == 'strangers'": "There is no crown mark on the tilt. Somebody has unpicked it, neatly, and the canvas is paler where it was.\n\n@Orin: Ten replies. The tenth dismisses me from the medical train, with forfeit of pay. It is the only one of the ten that answers what I wrote. I have kept it with the others.\n\nHe is boiling instruments in a fish-kettle. He has, if anything, more patients. There is a line at the flap, and nobody in it is being asked for a chit.\n\n@Orin: Sit. I have been reading about you.\n\n@Orin: The Reeve's office sends the Hollow Reaches returns to every medic on the roll, and nobody has remembered to take me off it. The Warden at Withy End keeps a good ledger.\n\n@Orin: _One flask. Sedge, bargefolk, five persons._ Strangers, with an old man of your own lying in the stable.\n\n@Orin: That is triage. Five for one, and the five were not yours. I have known surgeons of thirty years who could not have done it, and they had not the old man to look at afterwards.\n\n@Orin: I had you down as someone who saves whoever is nearest. I wrote it, more or less, in a margin. I have struck it out. I do not enjoy being wrong. I find that I do not mind being wrong about you. It keeps being in the one direction.\n\nHe takes the kettle off. He dries each instrument and lays it in its roll, and when there is nothing left to dry he is obliged to look at you.\n\n@Orin: I shall tell you a difficulty. I read people. It is the whole of my trade. I can tell you what you have eaten, and how you slept, and which shoulder you would rather I did not ask about.\n\n@Orin: I cannot read what you want of me. I have tried. I get a different answer each time, and I know why. I want a particular answer, and a medic who wants a particular answer hears it in every chest. So I am the one person on this road who is no use on the question. I shall have to do what I tell the bearers never to do, and ask the patient.\n\nHis hands are flat on the door. They are perfectly still, which you have learned is not the same as calm.\n\n@Orin: What do you come here for?"
+    },
+    "choices": [
+      {
+        "id": "orin3_plain",
+        "label": "\"For you. I'd have thought it was on me like wool-grease.\"",
+        "preview": "He asked plainly. Answer plainly.",
+        "aftermath": "He says nothing for long enough that you count it. Four breaths.\n\n@Orin: It was. I had put it down to something else. I keep a column for signs that cannot mean what they appear to, and I had you in it.\n\nHe picks up a roll of bandage and puts it down again.\n\n@Orin: I am forty-one. I have slept beside a brazier for nineteen years, and I talk to people chiefly to keep them conscious. You should have that in front of you before you say it a second time.\n\nYou say it a second time.\n\n@Orin: Yes. Well. I shall need a little while to believe my own instrument. Come to the next crossroads. I shall have got used to it, or I shall tell you that I have not.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 2,
+          "world_flags.love_orin": "spoken",
+          "run_history": "Told Orin Vasse why you kept coming to his tent"
+        }
+      },
+      {
+        "id": "orin3_read",
+        "label": "\"To be read by someone who says so when he's wrong.\"",
+        "preview": "A true answer. Not the whole of it.",
+        "aftermath": "@Orin: That is a reason to visit a physician.\n\nHe considers you.\n\n@Orin: No. I was about to be wrong again. You would not walk a day off your road for a second opinion. You have not that sort of patience with yourself. It is a true answer, and it is the outside of one.\n\n@Orin: I can wait for the inside. I am good at the hour before morning. I have had the practice.\n\nHe gives you tea in the cup he drinks from, because there is one cup. You notice that he has set it down with the handle toward you.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 1,
+          "world_flags.love_orin": "spoken",
+          "run_history": "Sat late in Orin Vasse's tent, and gave him half an answer"
+        }
+      },
+      {
+        "id": "orin3_wait",
+        "label": "\"I don't know yet. Does it need a name tonight?\"",
+        "preview": "Do not be hurried. Not even by him.",
+        "aftermath": "@Orin: No. I withdraw the question. I asked it for my own comfort, which is no reason to ask a patient anything.\n\n@Orin: _Undetermined_ is a respectable entry. I have written it against better cases than this, and watched them declare themselves in their own time.\n\nHe hands you the end of a bandage to hold while he rolls it. It wants two people. It has, you now see, always wanted two people, and he has been doing it against his knee for nineteen years.\n\n@Orin: Come to the next crossroads. I shall not ask again. I shall merely be there, which I am told is a kind of asking.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 1,
+          "world_flags.love_orin": "spoken",
+          "run_history": "Rolled bandages with Orin Vasse, and left a question open"
+        }
+      },
+      {
+        "id": "orin3_purse",
+        "label": "Put your hand where the purse was. \"Here. It hurts here.\"",
+        "condition": "flags.plague_dose == 'sold'",
+        "preview": "He asked where. Show him.",
+        "aftermath": "@Orin: Yes. That is where I should have looked.\n\n@Orin: I can give you nothing for it. It is not the kind that is treated. It is the kind that is carried, and the most I can tell you is that you are carrying it correctly, which is to say badly.\n\nHe does not touch the place. He looks at it, as he would at a wound he had decided to leave open to drain.\n\n@Orin: The day it stops hurting, come and tell me. I shall be done with you then. Not before.\n\n@Orin: And you have not answered what I asked. I notice you would sooner show me the worst of yourself than say why you came. That is an answer too. I can read that one. Come to the next crossroads.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 2,
+          "world_flags.love_orin": "spoken",
+          "run_history": "Showed Orin Vasse where the factor's purse still hurt"
+        }
+      },
+      {
+        "id": "orin3_forgiven",
+        "label": "\"First tell me whether I'm forgiven for the lie.\"",
+        "condition": "flags.orin_inquiry == 'lied'",
+        "preview": "He said he could not tell if he was grateful or bought.",
+        "aftermath": "@Orin: There was nothing to forgive. I have thought about it most nights, so you may take that as a considered finding.\n\n@Orin: I was grateful. A man may be given a thing he would never have asked for. I had not known that. I have always done the giving, and I see now it is the easier end.\n\nHe turns a probe over in his fingers.\n\n@Orin: You risked a perjury charge for somebody you had met in a tent. I sent my statement the next day and made your lie worthless, and you came back regardless. I ask you again, because I have plainly been reading the wrong signs. What do you come here for?\n\nYou tell him. It takes fewer words than you expected.\n\n@Orin: Ah. Then I shall need until the next crossroads to believe my own instrument.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 2,
+          "world_flags.love_orin": "spoken",
+          "run_history": "Told Orin Vasse why you kept coming to his tent"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_orin_4",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "The tilt is half struck. One cart is loaded: the door, the barrels, the brazier gone cold, the linen in oilcloth. The other stands empty with its shafts down.\n\n@Orin: I am going on ahead. Hear the whole of it before you answer any part.\n\nHe has a carter's slate. On it, in a column, is where every cart of hurt people on this road has come from in the last month.\n\n@Orin: All from the one side. Whatever is next is there, and it is larger than the Lathe. When it breaks there will be one road out of it, and a ford on that road. I mean to be at the ford before the first cart. I have been after the first cart all my life.\n\n@Orin: You will tell me it is the worst place in the realm to stand. It is. That is the diagnosis, not an objection to it. I am not asking your leave. I am not asking you to come, either. You have a road of your own. I have watched you walk it, and I should no more take you off it than take a bearer off a stretcher.\n\nHe puts the slate down. He takes out the book with the fives on its cover, and opens it at the back, at a page you have not seen.\n\n@Orin: The medical train keeps a form for its own people. Trade, parish, wounds. And a line: _to be told._ Mine has stood empty nineteen years. I used to think that was tidy.\n\nHe turns the book round. Your name is on the line, in ink, in the hand he keeps for statements.\n\n@Orin: It binds you to nothing. It means that if I am put on a door somewhere, they send to you, and you are told the truth by somebody who was there. It is all a form can do. It is exactly what I wanted to ask you for. I had not the words, so I have used the crown's.\n\n@Orin: I have a knife for vellum, if I have read you wrong. I have been wrong about you before. Never yet, I think, in this direction.",
+    "choices": [
+      {
+        "id": "orin4_yes",
+        "label": "Take his pen. Write his name inside your own coat, where the letter goes",
+        "preview": "Yes. In his own terms.",
+        "aftermath": "You have no form. You have a coat, and since the Lathe you have known what the inside of a coat is for. You write it on the lining, over the heart, where a clerk would look: _to be told: O. Vasse, medic, wherever the carts are going._\n\nHe reads it upside down. His face does a number of things, one after another, none of which you have seen it do.\n\n@Orin: You have spelled it correctly. People put an E.\n\nThen he has your face between his hands, carefully, as he holds anything that might be hurt, and he kisses you once, like a man who has made up his mind to trust the instrument.\n\nHe unties the white band from his own arm. It has been washed many times. Somebody has hemmed it.\n\n@Orin: Staff. Wear that, and any medic in the realm will pass you through to me. Do not die on the way. I should have to be told, and I should not be good at it.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "health": 15,
+          "npc.orin_vasse.trust": 3,
+          "inventory_add": "Orin's Hemmed White Band",
+          "world_flags.love_orin": "together",
+          "world_flags.love_partner": "orin",
+          "world_flags.orin_settled": true,
+          "run_history": "Wrote Orin Vasse's name inside your coat, and was written into his book"
+        }
+      },
+      {
+        "id": "orin4_staff",
+        "label": "\"You weren't asking. I'm not answering. I'm reporting. Load the second cart.\"",
+        "preview": "Yes, and as far along his road as yours allows.",
+        "aftermath": "@Orin: I said that I was not asking you to come.\n\nYou say you heard him. You say your road and his have been the same road since the Lathe, and that he was the one who pointed it out.\n\nHe opens his mouth. He shuts it. You have never before seen him lose an argument, and he does it as he does everything, thoroughly.\n\n@Orin: As far as your road allows. Not a furlong past. I shall hold you to that, since it is plain you will not hold yourself.\n\nYou load the cart together. When it is done he unties the white band from his own arm, washed thin and hemmed, and knots it round yours, tight, as he ties a bearer's. Then he does not take his hands away.\n\nThat night, by the cold brazier, you take his pen and write inside your coat, where the letter goes: _to be told: O. Vasse, medic._ He watches. He corrects nothing.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "health": 15,
+          "npc.orin_vasse.trust": 3,
+          "inventory_add": "Orin's Hemmed White Band",
+          "world_flags.love_orin": "together",
+          "world_flags.love_partner": "orin",
+          "world_flags.orin_settled": true,
+          "run_history": "Wrote Orin Vasse's name inside your coat, and was written into his book"
+        }
+      },
+      {
+        "id": "orin4_friend",
+        "label": "\"Leave my name. Change the words. Not _to be told._ Friend. I'll come when I'm sent for.\"",
+        "preview": "Refuse the one thing. Offer the other, and mean it.",
+        "aftermath": "He looks at the line for some time. He does not reach for the knife.\n\n@Orin: I shall not scrape it. A scraped entry looks as though nothing was ever there. I shall amend it.\n\nHe rules a single stroke through the old words, and writes above them, small and exact: _friend; to be sent for._\n\n@Orin: There. One can see what was hoped, and what is so. That is an honest record. I had rather have it than a clean page.\n\nHe shuts the book. His hands are steady, which costs him something. Then they are busy, which costs him less.\n\n@Orin: I have had patients, and bearers, and ten replies. I have not had a friend since Tolland Mere. I do not know the dosage. You will have to tell me when I get it wrong.\n\nHe gives you the white band from his arm all the same. A friend may walk into a field hospital, he says. It is in no regulation. He has just made it one.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 2,
+          "reputation.honor": 1,
+          "inventory_add": "Orin's Hemmed White Band",
+          "world_flags.love_orin": "friends",
+          "world_flags.orin_settled": true,
+          "run_history": "Was entered in Orin Vasse's book as his friend, to be sent for"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_orin_elsewhere",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "He is rolling a bandage against his knee when you come in. He looks at you once, and stops.\n\n@Orin: Ah.\n\nHe finishes the roll. He always finishes the roll.\n\n@Orin: You are carrying yourself like a person who is expected somewhere. It is in the shoulders. I see it in soldiers on the day the discharge comes.\n\n@Orin: So that is one thing I can read after all. I had told myself I could not tell what you wanted of me because I wanted a particular answer. It seems the instrument works perfectly well when the answer is the other one.\n\nHe says it without bitterness, as he would report a pulse. Then he is quiet for exactly as long as he allows himself.\n\n@Orin: I am glad. I should like that noted, since my face will not have told you. You look less like someone sleeping in their boots. Whoever it is has done in a season what I should have gone at for years, with broth and instructions.\n\nHe takes out the book with the fives on its cover, and opens it at the back.\n\n@Orin: The medical train keeps a form for its own people. There is a line on it: _to be told._ Mine has stood empty nineteen years. I had thought of a name for it. I believe now that I had the right person and the wrong words.\n\n@Orin: May I put you down as a friend, to be sent for? It is in no regulation. I have stopped consulting the regulation.",
+    "narrativeVariants": {
+      "flags.love_partner == 'mira'": "He is rolling a bandage against his knee when you come in. He looks at you once, and stops.\n\n@Orin: Ah.\n\nHe finishes the roll. He always finishes the roll.\n\n@Orin: You have said _home_ twice since the flap. You never used that word in my hearing. There is loam under your nails, not road dirt, and somebody has mended that cuff with a farm stitch, doubled, meant to outlast the coat. You have a place, and a person in it.\n\n@Orin: So that is one thing I can read after all. I had told myself I could not tell what you wanted of me because I wanted a particular answer. It seems the instrument works perfectly well when the answer is the other one.\n\nHe says it without bitterness, as he would report a pulse. Then he is quiet for exactly as long as he allows himself.\n\n@Orin: I am glad. I should like that noted, since my face will not have told you. You look less like someone sleeping in their boots. Whoever it is has done in a season what I should have gone at for years, with broth and instructions.\n\nHe takes out the book with the fives on its cover, and opens it at the back.\n\n@Orin: The medical train keeps a form for its own people. There is a line on it: _to be told._ Mine has stood empty nineteen years. I had thought of a name for it. I believe now that I had the right person and the wrong words.\n\n@Orin: May I put you down as a friend, to be sent for? It is in no regulation. I have stopped consulting the regulation.",
+      "flags.love_partner == 'karr'": "He is rolling a bandage against his knee when you come in. He looks at you once, and stops.\n\n@Orin: Ah.\n\nHe finishes the roll. He always finishes the roll.\n\n@Orin: There is a paper inside your shirt, and you put your hand to it when you think nobody is looking. I am always looking. You smell of saddle-soap and of a better wine than is sold on this road. And you have begun to stand like someone with sixty people at their back.\n\n@Orin: So that is one thing I can read after all. I had told myself I could not tell what you wanted of me because I wanted a particular answer. It seems the instrument works perfectly well when the answer is the other one.\n\nHe says it without bitterness, as he would report a pulse. Then he is quiet for exactly as long as he allows himself.\n\n@Orin: I am glad. I should like that noted, since my face will not have told you. You look less like someone sleeping in their boots. Whoever it is has done in a season what I should have gone at for years, with broth and instructions.\n\nHe takes out the book with the fives on its cover, and opens it at the back.\n\n@Orin: The medical train keeps a form for its own people. There is a line on it: _to be told._ Mine has stood empty nineteen years. I had thought of a name for it. I believe now that I had the right person and the wrong words.\n\n@Orin: May I put you down as a friend, to be sent for? It is in no regulation. I have stopped consulting the regulation."
+    },
+    "choices": [
+      {
+        "id": "orin_e_write",
+        "label": "\"Put me down. And put where I'm to be found, so they don't waste a rider.\"",
+        "preview": "Accept the office he is offering.",
+        "aftermath": "He writes it. Your name, and under it, small and exact: _friend; to be sent for._ Then the place, which he asks you to spell.\n\n@Orin: There. That is an honest record.\n\nHe blots it and shuts the book, and his hands are busy again at once, which you have learned is how he gets past things.\n\n@Orin: I have not had a friend since Tolland Mere. I do not know the dosage. You will have to tell me when I get it wrong.\n\nHe unties the white band from his arm, washed thin, hemmed by somebody, and holds it out.\n\n@Orin: A friend may walk into a field hospital. It is in no regulation either. Go home. Come back when you are passing. You will be passing. You always are.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 2,
+          "inventory_add": "Orin's Hemmed White Band",
+          "world_flags.love_orin": "friends",
+          "world_flags.orin_settled": true,
+          "run_history": "Was entered in Orin Vasse's book as his friend, to be sent for"
+        }
+      },
+      {
+        "id": "orin_e_both",
+        "label": "\"Yes. And you're on mine. Somebody ought to be told about me who'll want the facts.\"",
+        "preview": "Make it run both ways.",
+        "aftermath": "@Orin: The facts.\n\nHe turns that over.\n\n@Orin: Yes. Whoever you have will want to be told gently, and should be. I shall be the one who is told exactly: what it was, and where, and how long. It is a real office. Hardly anybody is fit for it. I accept.\n\nHe writes your name in his book, and under it: _friend; to be sent for._ You write his inside your coat, below the other. He reads it upside down.\n\n@Orin: You have spelled it correctly. People put an E.\n\nHe unties the white band from his arm, washed thin and hemmed, and gives it to you, and for a moment both of you have hold of it.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.orin_vasse.trust": 2,
+          "inventory_add": "Orin's Hemmed White Band",
+          "world_flags.love_orin": "friends",
+          "world_flags.orin_settled": true,
+          "run_history": "Was entered in Orin Vasse's book as his friend, to be sent for",
+          "reputation.honor": 1
+        }
+      }
+    ]
+  }
+]

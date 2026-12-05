@@ -635,3 +635,56 @@ summaries, not private or verbatim chat transcripts.
   `blender -b -P tool/blender_art.py -- RAW_DIR` then
   `python3 tool/pixelate.py RAW_DIR SHEET.png`, and look at the sheet.
 - Not viewed inside the running app.
+
+
+## 2026-12-05 — Thinking enemies, noticing NPCs, effects pass
+
+- User request: fortify the story and NPCs, more UI effects and
+  animation, "more dynamic and high IQ" NPCs. The user then went to
+  sleep and asked for the work to be pushed to `main`.
+- Battles: the enemy now chooses its move before each turn
+  (`Intent`: strike, heavy, brace, feint) and the hero is shown a
+  "tell". Guard answers a heavy blow or a set guard; a strike cuts
+  through a feint. Each enemy has a `cunning` (0-3) and a `Nature`
+  (beast, coward, soldier, zealot, hunter) in `lib/data/enemies.dart`.
+  A cunning enemy predicts the hero's next move from what the hero has
+  done so far and counters it; the old "guard, strike, guard, strike"
+  now costs about twice the blood against the smart ones. Wisdom or
+  intelligence decides how often a clever enemy can be read. Beasts
+  frenzy when badly hurt; cowards run (counts as a win).
+- NPCs notice and remember (`lib/engine/npc_mind.dart`): someone the
+  hero is talking to may remark, once, on the hero being wounded,
+  worse or better than when they last met, feared, honoured, rich,
+  broke, carrying a legendary item, or looking like the last hero who
+  died. Lines are written per voice (nine tempers) with special lines
+  for Mira, Hendrik, Aldous, Wren, Karr, Sorne and Halla. Remarks are
+  added under the scene in a "NOTICED" panel; they never change
+  authored text. They are skipped in solemn scenes (matched by scene
+  id) and at most one every six scenes. To give a new speaker a mind,
+  add one line to `NpcMind.people`.
+- Name plates show how the speaker feels about the hero (from trust).
+  After a choice, small tags show what it changed ("Mira will remember
+  that.", "Honour +1", "-8 health"), worked out by the engine.
+- Effects (`lib/ui/effects.dart`): drifting motes on every screen that
+  follow the last picture's weather, a red wash and shake when health
+  drops, a slow pulse at a quarter health, a tumbling die for stat
+  checks, pictures that develop in blocks, choices that arrive one by
+  one, a beating marker on dangerous choices, slashes, sparks and
+  health-bar trails in battle, an animated menu and death screen. All
+  of it stands still when the device asks for reduced motion.
+- New character: Halla Wend, the Reckoner (enemy id `reckoner`,
+  cunning 3).
+- Third love route: Field-Medic Orin Vasse, `assets/scenes/love_orin.json`,
+  reachable by any hero who lived through the northern war. Flags
+  `love_orin` (begun, spoken, together, friends), `orin_reckoned`,
+  `orin_inquiry`, `orin_settled`; `love_partner` may now be 'orin'.
+  Paid off in the finale (`event8_ally_orin`).
+- Invented canon in the Orin route, awaiting the user's yes or no:
+  Orin is 41; his "tally of fives" counts the people he treated who
+  could not be written down; Tolland Mere was his first campaign; a
+  crown inquiry dismisses him from the medical train and he carries on
+  unlicensed.
+- Checked: all tests pass, including a new
+  `test/npc_intelligence_test.dart`. The menu, reading screen and a
+  battle were looked at in a browser build at phone size. Not checked
+  on a phone.

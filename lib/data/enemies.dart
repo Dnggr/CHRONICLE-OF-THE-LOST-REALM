@@ -1,3 +1,27 @@
+import '../engine/battle.dart' show Intent;
+
+/// How a kind of enemy fights when it is not thinking about you: the
+/// weights it picks its moves by.
+enum Nature {
+  /// Lunges and little else; frenzies when badly hurt.
+  beast({Intent.strike: 6, Intent.heavy: 2}),
+
+  /// Tricks over force; runs when the fight turns.
+  coward({Intent.strike: 4, Intent.feint: 3, Intent.brace: 2}),
+
+  /// Drilled: a bit of everything.
+  soldier({Intent.strike: 4, Intent.heavy: 2, Intent.brace: 2, Intent.feint: 1}),
+
+  /// Does not protect itself.
+  zealot({Intent.strike: 4, Intent.heavy: 4, Intent.feint: 1}),
+
+  /// Patient. Waits, then tricks.
+  hunter({Intent.strike: 3, Intent.brace: 3, Intent.feint: 3, Intent.heavy: 1});
+
+  final Map<Intent, int> habits;
+  const Nature(this.habits);
+}
+
 /// Who the hero can be killed by. `defense` is the number a strike must
 /// reach on d20 + modifier; `attack` is added to the enemy's own d20.
 class Enemy {
@@ -14,6 +38,20 @@ class Enemy {
   /// Taken from the body the first time the hero wins.
   final String? loot;
 
+  /// 0 to 3: how often it fights the hero's habits instead of its own,
+  /// and how hard its next move is to read.
+  final int cunning;
+  final Nature nature;
+
+  /// What the hero sees before each kind of move. Missing ones fall
+  /// back to plain descriptions in Battle.
+  final Map<Intent, String> tells;
+  final String? blankTell;
+
+  /// Said once, when it has guessed the hero right twice.
+  final String? learnLine;
+  final String? routLine;
+
   const Enemy({
     required this.id,
     required this.name,
@@ -25,6 +63,12 @@ class Enemy {
     required this.maxDamage,
     required this.deathCause,
     this.loot,
+    this.cunning = 1,
+    this.nature = Nature.soldier,
+    this.tells = const {},
+    this.blankTell,
+    this.learnLine,
+    this.routLine,
   });
 }
 
@@ -37,6 +81,13 @@ class Enemies {
       hp: 12, defense: 10, attack: 0, minDamage: 2, maxDamage: 5,
       deathCause: 'Knifed by a cutpurse on the Salt Road',
       loot: "Cutpurse's Knife",
+      cunning: 1,
+      nature: Nature.coward,
+      tells: {
+        Intent.feint: 'His eyes go to your purse and his knife goes somewhere else.',
+        Intent.brace: 'He backs to the ditch, knife out, hoping you will not come.',
+      },
+      routLine: 'The cutpurse drops his knife and runs for the hedge.',
     ),
     'wolf': Enemy(
       id: 'wolf',
@@ -45,6 +96,12 @@ class Enemies {
       hp: 16, defense: 11, attack: 2, minDamage: 3, maxDamage: 7,
       deathCause: 'Pulled down by a starved wolf',
       loot: "Wolf-Pelt Mantle",
+      cunning: 0,
+      nature: Nature.beast,
+      tells: {
+        Intent.strike: 'It comes in low, at the leg.',
+        Intent.heavy: 'It drops its haunches. It is going for the throat.',
+      },
     ),
     'bandit': Enemy(
       id: 'bandit',
@@ -53,6 +110,13 @@ class Enemies {
       hp: 20, defense: 11, attack: 2, minDamage: 3, maxDamage: 8,
       deathCause: 'Cut down by a bandit on the Salt Road',
       loot: "Notched Falchion",
+      cunning: 1,
+      nature: Nature.soldier,
+      tells: {
+        Intent.heavy: 'The billhook goes back over his shoulder, two-handed.',
+        Intent.feint: 'He looks at your head. His hands are already going low.',
+      },
+      learnLine: 'The bandit grins. He has seen men fight like you before.',
     ),
     'caravan_guard': Enemy(
       id: 'caravan_guard',
@@ -61,6 +125,12 @@ class Enemies {
       hp: 24, defense: 12, attack: 3, minDamage: 4, maxDamage: 9,
       deathCause: 'Killed robbing a merchant caravan',
       loot: "Guard's Mail Shirt",
+      cunning: 2,
+      nature: Nature.soldier,
+      tells: {
+        Intent.brace: 'He sets his back to the wagon wheel and waits. He is paid by the hour.',
+      },
+      learnLine: 'The guard nods to himself. He has counted your steps.',
     ),
     'deserter': Enemy(
       id: 'deserter',
@@ -69,6 +139,13 @@ class Enemies {
       hp: 26, defense: 12, attack: 3, minDamage: 4, maxDamage: 10,
       deathCause: 'Killed by a deserter from the northern war',
       loot: "Deserter's Brigandine",
+      cunning: 2,
+      nature: Nature.soldier,
+      tells: {
+        Intent.heavy: 'A drill-yard overhand, slow and by the book.',
+        Intent.feint: 'A half step you have seen sergeants teach. It is a lie.',
+      },
+      learnLine: 'The deserter has your rhythm. The army taught him to find it.',
     ),
     'blight_hound': Enemy(
       id: 'blight_hound',
@@ -77,6 +154,12 @@ class Enemies {
       hp: 22, defense: 12, attack: 3, minDamage: 4, maxDamage: 10,
       deathCause: 'Torn apart by a blight hound',
       loot: "Blight-Hound Fang",
+      cunning: 0,
+      nature: Nature.beast,
+      tells: {
+        Intent.strike: 'It snaps at whatever is nearest.',
+        Intent.heavy: 'It gathers itself, all four feet together.',
+      },
     ),
     'sea_raider': Enemy(
       id: 'sea_raider',
@@ -85,6 +168,14 @@ class Enemies {
       hp: 28, defense: 13, attack: 4, minDamage: 4, maxDamage: 10,
       deathCause: 'Killed by a raider from across the Salt Sea',
       loot: "Raider's Sea-Axe",
+      cunning: 2,
+      nature: Nature.hunter,
+      tells: {
+        Intent.heavy: 'The axe swings out wide on its lanyard, building.',
+        Intent.brace: 'He stands as if on a deck, knees soft, letting you come.',
+        Intent.feint: 'The axe goes up. The other hand has a knife in it.',
+      },
+      learnLine: 'The raider laughs once. He boards ships; he knows a pattern.',
     ),
     'legion_soldier': Enemy(
       id: 'legion_soldier',
@@ -93,6 +184,33 @@ class Enemies {
       hp: 30, defense: 13, attack: 4, minDamage: 5, maxDamage: 11,
       deathCause: 'Fell in battle against the Dark Legion',
       loot: "Legion Black Blade",
+      cunning: 2,
+      nature: Nature.zealot,
+      tells: {
+        Intent.strike: 'It steps in. No more to it than that.',
+        Intent.heavy: 'The black blade rises, unhurried, to the top of its arc.',
+        Intent.feint: 'It starts a cut and stops it. It is watching what you do.',
+      },
+      blankTell: 'Nothing in the face. Nothing in the shoulders.',
+      learnLine: 'It has stopped testing you. It knows what you do next.',
+    ),
+    'reckoner': Enemy(
+      id: 'reckoner',
+      name: 'Halla Wend, Reckoner',
+      intro: 'She has read everything written about you, and she is in no hurry.',
+      hp: 30, defense: 13, attack: 4, minDamage: 4, maxDamage: 10,
+      deathCause: 'Brought in dead by the reckoner Halla Wend',
+      loot: "Reckoner's Ledger-Knife",
+      cunning: 3,
+      nature: Nature.hunter,
+      tells: {
+        Intent.strike: 'She comes straight in, because you expected a trick.',
+        Intent.heavy: 'She commits, for once. The whole arm.',
+        Intent.brace: 'She waits with the point low. She would like you to hurry.',
+        Intent.feint: 'She shows you the knife. Watch the other hand.',
+      },
+      blankTell: 'She gives you nothing. She has practised giving nothing.',
+      learnLine: 'Halla Wend smiles. "Guard, then cut. You do it every time."',
     ),
   };
 }

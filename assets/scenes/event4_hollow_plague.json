@@ -606,17 +606,45 @@
         }
       },
       {
-        "id": "plague_corvin_temple",
-        "label": "Tell him you have seen what certainty left of the Sun Temple",
-        "condition": "flags.sun_temple_destroyed == true",
-        "preview": "You have watched this end once already.",
-        "aftermath": "You tell him about the ash, and the men who had been sure. You keep it short.\n\n@Corvin: Then they had the wrong reason. That does not mean there is none.\n\nBut he has to think before he says it, and the crowd sees him think. Certainty that pauses is only an opinion. The daughter takes her mother back into the queue, and three others follow her.",
+        "id": "plague_corvin_temple_zealots",
+        "label": "Tell him what you saw a sure crowd do on the west step of the Sun Temple",
+        "preview": "You have watched certainty finish its sentence once already.",
+        "condition": "flags.sun_temple_schism == 'resolved' && flags.sun_temple_schism_outcome == 'zealot_uprising'",
+        "aftermath": "You tell him about the west step. A teacher of nine words at a time, and the people who had held lamps and called them so, and what those people did on the morning they needed to be sure of something and that was the next thing offered. You keep it short.\n\n@Corvin: Then they were sure of the wrong thing. That does not mean there is nothing to be sure of.\n\nBut he has to think before he says it, and the crowd sees him think. Certainty that pauses is only an opinion. The daughter takes her mother back into the queue, and three others follow her.",
         "outcomeSuccessNode": "event4_ward",
         "effects": {
           "npc.corvin_ashby.trust": -1,
           "reputation.commonfolk": 1,
           "world_flags.plague_corvin": "defied",
-          "run_history": "Answered Corvin Ashby's sermon with the ruin of the Sun Temple"
+          "run_history": "Answered Corvin Ashby's sermon with what was done on the west step of the Sun Temple"
+        }
+      },
+      {
+        "id": "plague_corvin_temple_seat",
+        "label": "Tell him about the seat they keep empty in the Lamp Kitchen, where the Sun Temple stood",
+        "preview": "You have seen grief given somewhere to sit.",
+        "condition": "flags.sun_temple_schism == 'resolved' && flags.sun_temple_schism_outcome == 'new_orthodoxy'",
+        "aftermath": "You tell him. A shed with two pots. An inner door taken off its pins and made into a bench, so that there is nothing in the place to lock. And at every bench one seat left for whoever does not believe a word of it.\n\n@Corvin: And who sits in it?\n\n@You: Sometimes somebody. They get the same soup.\n\nHe turns that over. You can see him look for the sin in it, and not find one to hand.\n\n@Corvin: A seat is not an answer.\n\nNo, you say. It is somewhere to sit while there isn't one. The daughter has stopped listening to either of you. She takes her mother back into the queue, and three others follow her.",
+        "outcomeSuccessNode": "event4_ward",
+        "effects": {
+          "npc.corvin_ashby.trust": -1,
+          "reputation.commonfolk": 1,
+          "world_flags.plague_corvin": "defied",
+          "run_history": "Answered Corvin Ashby's sermon with the empty seat in the Lamp Kitchen"
+        }
+      },
+      {
+        "id": "plague_corvin_temple_hiring",
+        "label": "Tell him how the quarrel over the Sun Temple ended: in harvest hiring",
+        "preview": "You have watched people ask why for twenty years.",
+        "condition": "flags.sun_temple_schism == 'resolved' && flags.sun_temple_schism_outcome == 'faith_abandoned'",
+        "aftermath": "You tell him how it ended. Not in fire, and not in judgement. In nine days, and harvest hiring, and a chain sold back to the smith at two-thirds.\n\n@Corvin: Then they did not ask hard enough.\n\n@You: They asked for twenty years. In the end the farms wanted hands.\n\nHe opens his mouth for the next of his threes, and it is not there. Behind him the stable wants water carried. The daughter looks at her mother, and at the queue, and goes, and three others follow her.",
+        "outcomeSuccessNode": "event4_ward",
+        "effects": {
+          "npc.corvin_ashby.trust": -1,
+          "reputation.commonfolk": 1,
+          "world_flags.plague_corvin": "defied",
+          "run_history": "Answered Corvin Ashby's sermon with the end of the Sun Temple's quarrel"
         }
       }
     ]
@@ -967,6 +995,19 @@
           "world_flags.plague_wheel_taught": true,
           "npc.old_hendrik.trust": 2,
           "run_history": "Heard Old Hendrik's last telling of his sister's wedding, and learned how to seat a spoke"
+        }
+      },
+      {
+        "id": "plague_story_pell",
+        "label": "Ask whether his sister Ansa married a Pell, and has a son called Jory",
+        "preview": "You met an Ansa in the Capital, holding a horn spoon.",
+        "condition": "flags.sun_temple_schism == 'resolved'",
+        "aftermath": "The draw-knife stops turning.\n\n@Hendrik: Pell's the mill. Jory's her youngest. Chews whatever he's given. Spoons, pencils, the end of his own belt. How do you come to have that?\n\nYou tell him. The corn-hall, and its three clerks. _Not on the list._ The flour train, and some fords. A woman asleep sitting up on a kitchen bench in the Capital, with her hand closed on nothing.\n\nHe hears it to the end without a word, which you have not known him do before.\n\n@Hendrik: She never said. Last quarter-day she stood in my yard and told me what flour was fetching, and never said. Because I'd have come, and sat there being brave at her.\n\nHe laughs, once, and it is not the cough that stops him.\n\n@Hendrik: We're a pair. Fifty years, and neither of us has told the other one thing that mattered, in case it was a trouble.\n\nHe picks the draw-knife out of the row and lays it by itself, at the far end of the blanket.\n\n@Hendrik: That's the boy's. Not on the list is not dead. If he walks home, it's his, and you'll see he has it. The rest is as I said.",
+        "outcomeSuccessNode": "event4_quarantine",
+        "effects": {
+          "world_flags.plague_ansa_pell_known": true,
+          "npc.old_hendrik.trust": 2,
+          "run_history": "Told Old Hendrik that his nephew Jory Pell was missing from the flour train"
         }
       },
       {

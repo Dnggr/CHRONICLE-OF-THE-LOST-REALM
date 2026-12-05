@@ -59,7 +59,7 @@ class StatBar extends StatelessWidget {
                               '${character.healthCurrent}/${character.healthMax}',
                         ),
                         const Spacer(),
-                        Container(width: 9, height: 9, color: Px.gold),
+                        _Coin(gold: character.gold),
                         const SizedBox(width: 5),
                         _AnimatedReadout(text: '${character.gold}'),
                       ],
@@ -100,37 +100,92 @@ class StatBar extends StatelessWidget {
 
 /// Ten hard squares. A wound empties a square, which reads faster at a
 /// glance than a number changing.
-class _HealthBar extends StatelessWidget {
+/// Ten segments. A lost segment flashes pale before it empties, one
+/// after another from the right, so a wound is seen leaving. The last
+/// two segments blink when that is all there is.
+class _HealthBar extends StatefulWidget {
   final int current;
   final int max;
 
   const _HealthBar({required this.current, required this.max});
 
   @override
+  State<_HealthBar> createState() => _HealthBarState();
+}
+
+class _HealthBarState extends State<_HealthBar>
+    with SingleTickerProviderStateMixin {
+  late final _blink = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 700));
+
+  int get _filled => widget.max <= 0
+      ? 0
+      : (widget.current * 10 / widget.max).ceil().clamp(0, 10);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(_HealthBar old) {
+    super.didUpdateWidget(old);
+    _sync();
+  }
+
+  void _sync() {
+    final low = _filled <= 2 && !MediaQuery.of(context).disableAnimations;
+    if (low && !_blink.isAnimating) {
+      _blink.repeat(reverse: true);
+    } else if (!low && _blink.isAnimating) {
+      _blink.stop();
+      _blink.value = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _blink.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final filled = max <= 0 ? 0 : (current * 10 / max).ceil().clamp(0, 10);
+    final filled = _filled;
     final empty = Px.of(context).muted.withOpacity(0.35);
     return Semantics(
-      label: 'Health $current of $max',
-      child: Row(
-        children: [
-          for (var i = 0; i < 10; i++)
-            Container(
-              width: 7,
-              height: 10,
-              margin: const EdgeInsets.only(right: 2),
-              color: i < filled ? Px.oxblood : empty,
-            ),
-        ],
+      label: 'Health ${widget.current} of ${widget.max}',
+      child: AnimatedBuilder(
+        animation: _blink,
+        builder: (context, _) => Row(
+          children: [
+            for (var i = 0; i < 10; i++)
+              TweenAnimationBuilder<double>(
+                // 1 = full, 0 = empty. Segments further right go first.
+                tween: Tween(end: i < filled ? 1 : 0),
+                duration: Duration(milliseconds: 260 + (9 - i) * 45),
+                builder: (context, value, _) => Container(
+                  width: 7,
+                  height: 10,
+                  margin: const EdgeInsets.only(right: 2),
+                  color: value >= 1
+                      ? (filled <= 2 && _blink.value > 0.5
+                          ? const Color(0xFFE0564A)
+                          : Px.oxblood)
+                      : value <= 0
+                          ? empty
+                          // Mid-change: pale, like a struck fighter.
+                          : Px.vellum,
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
 }
 
-/// A small readout (health, gold) that crossfades + rises into its new
-/// value instead of snapping. Keyed by the text itself so
-/// AnimatedSwitcher only plays the transition when the value actually
-/// changes, not on every unrelated rebuild of StatBar.
 class _AnimatedReadout extends StatelessWidget {
   final String text;
 
@@ -156,6 +211,41 @@ class _AnimatedReadout extends StatelessWidget {
         style: Px.body(13, Px.of(context).text,
             weight: FontWeight.w600, height: 1),
       ),
+    );
+  }
+}
+
+
+/// The gold marker. It flips, edge-on and back, whenever the purse
+/// changes.
+class _Coin extends StatelessWidget {
+  final int gold;
+  const _Coin({required this.gold});
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.of(context).disableAnimations) {
+      return Container(width: 9, height: 9, color: Px.gold);
+    }
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(gold),
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 520),
+      builder: (context, t, _) {
+        // Two flips, in four hard steps each.
+        final width = [9.0, 5.0, 3.0, 5.0][(t * 8).floor() % 4];
+        return SizedBox(
+          width: 9,
+          height: 9,
+          child: Center(
+            child: Container(
+              width: t >= 1 ? 9 : width,
+              height: 9,
+              color: t < 1 && width == 3 ? const Color(0xFFEAD27A) : Px.gold,
+            ),
+          ),
+        );
+      },
     );
   }
 }

@@ -1,10 +1,11 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Intent;
 import 'package:provider/provider.dart';
 
 import '../../engine/battle.dart';
 import '../../engine/game_controller.dart';
+import '../effects.dart';
 import '../pictures.dart';
 import '../pixel.dart';
 import '../sprites.dart';
@@ -69,12 +70,42 @@ class _BattleScreenState extends State<BattleScreen>
         child: AnimatedBuilder(
           animation: _exchange,
           builder: (context, child) {
-            // The whole screen jolts when the hero is hit.
+            // The whole screen jolts when the hero is hit, harder for a
+            // heavy blow, and flashes white on a perfect strike.
             final t = _exchange.value;
             final hit = (battle.lastTaken ?? 0) > 0 && t > 0.55 && t < 0.8;
-            return Transform.translate(
-              offset: hit ? Offset(sin(t * 90) * 5, 0) : Offset.zero,
-              child: child,
+            final heavy = battle.lastIntent == Intent.heavy;
+            final crit = battle.lastCrit && t > 0.16 && t < 0.3;
+            return Stack(
+              fit: StackFit.passthrough,
+              children: [
+                Transform.translate(
+                  offset: hit
+                      ? Offset(sin(t * 90) * (heavy ? 10 : 5),
+                          heavy ? cos(t * 70) * 4 : 0)
+                      : Offset.zero,
+                  child: child,
+                ),
+                if (crit)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: ColoredBox(color: Px.vellum.withOpacity(0.55)),
+                    ),
+                  ),
+                if (hit)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: Px.oxblood.withOpacity(0.7),
+                            width: heavy ? 14 : 8,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             );
           },
           child: Padding(
@@ -89,8 +120,13 @@ class _BattleScreenState extends State<BattleScreen>
                     name: battle.enemy.name,
                     current: battle.enemyHp,
                     max: battle.enemy.hp,
-                    color: Px.vellum,
+                    color: battle.frenzied ? Px.gold : Px.vellum,
                     text: Px.vellum,
+                    tag: battle.frenzied
+                        ? 'FRENZIED'
+                        : battle.outguessed >= 2
+                            ? 'KNOWS YOUR RHYTHM'
+                            : null,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -110,7 +146,14 @@ class _BattleScreenState extends State<BattleScreen>
                     ),
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
+                if (!battle.over)
+                  _Tell(
+                    key: ValueKey(battle.turn),
+                    battle: battle,
+                    breath: _breath,
+                  ),
+                const SizedBox(height: 10),
                 Expanded(
                   child: PxBox(
                     fill: c.panel,
@@ -174,13 +217,13 @@ class _BattleScreenState extends State<BattleScreen>
                 else ...[
                   _Action(
                     label: 'Strike',
-                    hint: 'Attack. Hits harder after a guard.',
+                    hint: 'Attack. Cuts through a feint. Weak into a set guard.',
                     fill: c.panel,
                     onTap: () => controller.battleAct((b) => b.strike()),
                   ),
                   _Action(
                     label: 'Guard',
-                    hint: 'Halve the next blow and set up your strike.',
+                    hint: 'Halve a blow and set up your strike. A feint beats it.',
                     fill: c.panel,
                     onTap: () => controller.battleAct((b) => b.guard()),
                   ),
@@ -235,6 +278,13 @@ class _Arena extends StatelessWidget {
     final foeHurt = (dealt ?? 0) > 0 && t > 0.15 && t < 0.4;
     final heroHurt = (taken ?? 0) > 0 && t > 0.6 && t < 0.85;
     final bob = (breath * 2).roundToDouble();
+    // What it is about to do shows in how it stands, if you can read it.
+    final next = battle.over || !battle.intentRead || t < 1
+        ? null
+        : battle.intent;
+    final windup = next == Intent.heavy ? breath * 6 : 0.0;
+    final crouch = next == Intent.brace ? 3.0 : 0.0;
+    final sway = next == Intent.feint ? sin(breath * pi * 2) * 4 : 0.0;
 
     return LayoutBuilder(builder: (context, box) {
       final floor = box.maxHeight - 14;
@@ -270,21 +320,92 @@ class _Arena extends StatelessWidget {
             ),
           ),
           Positioned(
-            left: foeX + (foeHurt ? sin(t * 120) * 4 : 0),
-            top: floor - foe.stand.height * pixel - (2 - bob) + sunk,
+            left: foeX + (foeHurt ? sin(t * 120) * 4 : 0) + windup + sway,
+            top: floor - foe.stand.height * pixel - (2 - bob) + sunk + crouch,
             child: Opacity(
               opacity: battle.won ? (1 - t).clamp(0.0, 1.0) : 1,
               child: SpriteView(
                 foeMove > 0.3 ? foe.strike : foe.stand,
                 pixel: pixel,
                 flip: true,
-                flash: foeHurt ? Px.vellum : null,
+                flash: foeHurt
+                    ? Px.vellum
+                    : battle.frenzied && breath > 0.8
+                        ? Px.oxblood
+                        : null,
               ),
             ),
           ),
+          // The cut and what flies off it.
+          if ((dealt ?? 0) > 0)
+            Positioned.fill(
+              child: CustomPaint(
+                painter: SlashPainter(
+                  t: ((t - 0.12) / 0.3).clamp(0.0, 1.0),
+                  center: Offset(box.maxWidth * 0.86 - foeW / 2,
+                      floor - foe.stand.height * pixel / 2),
+                  leftward: false,
+                  color: battle.lastCrit ? Px.gold : Px.vellum,
+                ),
+              ),
+            ),
+          if ((dealt ?? 0) > 0)
+            Positioned.fill(
+              child: CustomPaint(
+                painter: SparkPainter(
+                  t: ((t - 0.16) / 0.5).clamp(0.0, 1.0),
+                  origin: Offset(box.maxWidth * 0.86 - foeW / 2,
+                      floor - foe.stand.height * pixel / 2),
+                  color: battle.lastCrit ? Px.gold : const Color(0xFFE07B2E),
+                  count: battle.lastCrit ? 22 : 10,
+                  seed: battle.turn,
+                  reach: battle.lastCrit ? 70 : 44,
+                ),
+              ),
+            ),
+          if ((taken ?? 0) > 0)
+            Positioned.fill(
+              child: CustomPaint(
+                painter: SlashPainter(
+                  t: ((t - 0.56) / 0.3).clamp(0.0, 1.0),
+                  center: Offset(box.maxWidth * 0.14 + 8 * pixel,
+                      floor - 8 * pixel),
+                  leftward: true,
+                  color: Px.oxblood,
+                ),
+              ),
+            ),
+          if ((taken ?? 0) > 0)
+            Positioned.fill(
+              child: CustomPaint(
+                painter: SparkPainter(
+                  t: ((t - 0.6) / 0.4).clamp(0.0, 1.0),
+                  origin: Offset(box.maxWidth * 0.14 + 8 * pixel,
+                      floor - 8 * pixel),
+                  color: Px.oxblood,
+                  count: battle.lastIntent == Intent.heavy ? 18 : 9,
+                  seed: battle.turn + 50,
+                ),
+              ),
+            ),
+          // A set guard throws a strike back with a dull flash.
+          if (dealt == 0 && battle.lastIntent == Intent.brace && t < 0.4)
+            Positioned(
+              left: foeX - 10,
+              top: floor - foe.stand.height * pixel,
+              child: Container(
+                width: 6,
+                height: foe.stand.height * pixel,
+                color: Px.vellum.withOpacity(1 - t / 0.4),
+              ),
+            ),
           if (dealt != null && t < 0.6)
             _Float(
-              text: dealt == 0 ? 'miss' : '-$dealt',
+              text: dealt == 0
+                  ? 'miss'
+                  : battle.lastCrit
+                      ? '-$dealt!'
+                      : '-$dealt',
               x: box.maxWidth * 0.72,
               progress: (t / 0.6).clamp(0.0, 1.0),
               color: dealt == 0 ? Px.of(context).muted : Px.gold,
@@ -380,16 +501,19 @@ class _Bar extends StatelessWidget {
   final int max;
   final Color color;
   final Color text;
+  final String? tag;
   const _Bar({
     required this.name,
     required this.current,
     required this.max,
     required this.color,
     required this.text,
+    this.tag,
   });
 
   @override
   Widget build(BuildContext context) {
+    final fraction = (current / max).clamp(0.0, 1.0);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -403,18 +527,151 @@ class _Bar extends StatelessWidget {
         Container(
           height: 12,
           decoration: BoxDecoration(border: Border.all(color: text, width: 2)),
-          // The bar drains over a moment instead of jumping.
-          child: TweenAnimationBuilder<double>(
-            tween: Tween(end: (current / max).clamp(0.0, 1.0)),
-            duration: const Duration(milliseconds: 350),
-            builder: (context, value, _) => FractionallySizedBox(
-              alignment: Alignment.centerLeft,
-              widthFactor: value,
-              child: Container(color: color),
-            ),
+          child: Stack(
+            children: [
+              // What was just lost lingers pale for a moment, then goes.
+              TweenAnimationBuilder<double>(
+                tween: Tween(end: fraction),
+                duration: const Duration(milliseconds: 1100),
+                curve: Curves.easeInCubic,
+                builder: (context, value, _) => FractionallySizedBox(
+                  alignment: Alignment.centerLeft,
+                  widthFactor: value,
+                  child: Container(color: text.withOpacity(0.45)),
+                ),
+              ),
+              TweenAnimationBuilder<double>(
+                tween: Tween(end: fraction),
+                duration: const Duration(milliseconds: 220),
+                builder: (context, value, _) => FractionallySizedBox(
+                  alignment: Alignment.centerLeft,
+                  widthFactor: value,
+                  child: Container(color: color),
+                ),
+              ),
+            ],
           ),
         ),
+        if (tag != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: PopIn(
+              key: ValueKey(tag),
+              from: 0.6,
+              bounce: true,
+              child: Text(tag!, style: Px.title(10, Px.gold)),
+            ),
+          ),
       ],
     );
   }
+}
+
+/// What the hero can read of the enemy's next move: an icon for the
+/// kind of move and a line of what the body is doing. Arrives fresh
+/// each turn.
+class _Tell extends StatelessWidget {
+  final Battle battle;
+  final Animation<double> breath;
+  const _Tell({super.key, required this.battle, required this.breath});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Px.of(context);
+    final read = battle.intentRead;
+    final intent = battle.intent;
+    final color = !read
+        ? c.muted
+        : switch (intent) {
+            Intent.heavy => Px.oxblood,
+            Intent.feint => const Color(0xFF6B3F7A),
+            Intent.brace => const Color(0xFF3B5B8C),
+            Intent.strike => Px.gold,
+          };
+    final label = !read
+        ? 'UNREADABLE'
+        : switch (intent) {
+            Intent.heavy => 'HEAVY BLOW',
+            Intent.feint => 'FEINT',
+            Intent.brace => 'SET GUARD',
+            Intent.strike => 'ATTACK',
+          };
+    return PopIn(
+      rise: 6,
+      duration: const Duration(milliseconds: 240),
+      child: PxBox(
+        fill: c.panel,
+        border: color,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        child: Row(
+          children: [
+            AnimatedBuilder(
+              animation: breath,
+              builder: (context, _) => Transform.scale(
+                scale: read && intent == Intent.heavy
+                    ? 1 + breath.value * 0.18
+                    : 1,
+                child: SizedBox(
+                  width: 26,
+                  height: 26,
+                  child: CustomPaint(
+                    painter: _IntentIcon(read ? intent : null, color),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(label, style: Px.title(10, color)),
+                  const SizedBox(height: 2),
+                  Text(battle.tell,
+                      style: Px.body(14, c.text, height: 1.25)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Icons on a 6x6 grid: sword, hammer, shield, crossed arrows, or a
+/// question mark when the enemy gives nothing away.
+class _IntentIcon extends CustomPainter {
+  final Intent? intent;
+  final Color color;
+  _IntentIcon(this.intent, this.color);
+
+  static const _art = {
+    Intent.strike: ['....##', '...##.', '..##..', '#.#...', '.#....', '#.#...'],
+    Intent.heavy: ['.####.', '######', '######', '..##..', '..##..', '..##..'],
+    Intent.brace: ['######', '######', '######', '.####.', '.####.', '..##..'],
+    Intent.feint: ['##..##', '.#..#.', '..##..', '..##..', '.#..#.', '##..##'],
+  };
+  static const _unknown = ['.####.', '#...##', '...##.', '..##..', '......', '..##..'];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rows = _art[intent] ?? _unknown;
+    final px = size.width / 6;
+    final paint = Paint()
+      ..isAntiAlias = false
+      ..color = color;
+    for (var y = 0; y < rows.length; y++) {
+      for (var x = 0; x < rows[y].length; x++) {
+        if (rows[y][x] == '#') {
+          canvas.drawRect(
+              Rect.fromLTWH(x * px, y * px, px + 0.5, px + 0.5), paint);
+        }
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_IntentIcon old) =>
+      old.intent != intent || old.color != color;
 }

@@ -1643,7 +1643,7 @@
         "id": "war_home_orin",
         "label": "Walk beside Orin Vasse, and ask what happens to him now",
         "preview": "Men were seen behind his blanket. Somebody will have written it down.",
-        "aftermath": "@Orin: There is to be an inquiry. Persons unknown, in enemy grey, treated at crown expense. The lieutenant has a cousin who takes an interest.\n\nHe listens to another chest. He writes a number in his book.\n\n@Orin: I shall tell them I treated what was put on the door. I did not ask it for its papers. I shall say so until they hang me or send me linen. I should prefer the linen.\n\nHe shuts the book. On its cover he has a tally, in fives, a great many fives. He sees you look and does not explain it.",
+        "aftermath": "@Orin: There is to be an inquiry. Persons unknown, in enemy grey, treated at crown expense. The lieutenant has a cousin who takes an interest.\n\nHe listens to another chest. He writes a number in his book.\n\n@Orin: I shall tell them I treated what was put on the door. I did not ask it for its papers. I shall say so until they hang me or send me linen. I should prefer the linen.\n\nHe shuts the book. On its cover he has a tally, in fives, a great many fives. He sees you look and does not explain it.\n\n@Orin: You will see me again. I do not say it to be pleasant. I go where the carts are going, and I have noticed which way you walk.",
         "outcomeSuccessNode": "event2_coda",
         "effects": {
           "npc.orin_vasse.trust": 2,

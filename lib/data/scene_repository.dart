@@ -13,6 +13,7 @@ class SceneRepository {
     'assets/scenes/prologue.json',
     'assets/scenes/origin_prologues.json',
     'assets/scenes/crossroads.json',
+    'assets/scenes/love_orin.json',
     // PROBLEM: origin intros were a single scene each, far short of the
     // rule-10 density floor (15-20 real choice points before the first
     // common event). SOLUTION: Wanderer is the first origin rebuilt to

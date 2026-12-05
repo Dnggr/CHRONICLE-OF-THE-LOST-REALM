@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../engine/game_controller.dart';
+import '../effects.dart';
+import '../pictures.dart';
 import '../pixel.dart';
 import 'history_screen.dart';
 import 'settings_screen.dart';
@@ -25,56 +27,113 @@ class MainMenuScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: Px.ink,
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(32),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                FittedBox(
-                  child: Text(
-                    'Chronicle of\nthe Lost Realm',
-                    textAlign: TextAlign.center,
-                    style: Px.title(26, Px.gold),
-                  ),
+      body: Stack(
+        children: [
+          // A fire somewhere below the edge of the screen.
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Px.ink, Px.ink, Color(0xFF3A1F26)],
+                  stops: [0, 0.55, 1],
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  deceasedCount == 0
-                      ? 'No hero has yet fallen. The realm awaits its first.'
-                      : 'The realm remembers $deceasedCount who came before.',
-                  textAlign: TextAlign.center,
-                  style: Px.body(14, Px.vellum.withOpacity(0.6)),
-                ),
-                const SizedBox(height: 48),
-                if (controller.hasActiveRun)
-                  _MenuButton(
-                    label: 'Continue',
-                    filled: true,
-                    onTap: controller.resumeGame,
-                  ),
-                _MenuButton(
-                  label: 'New Game',
-                  filled: !controller.hasActiveRun,
-                  onTap: () => _confirmNewGame(context, controller),
-                ),
-                _MenuButton(
-                  label: 'History',
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const HistoryScreen()),
-                  ),
-                ),
-                _MenuButton(
-                  label: 'Settings',
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const SettingsScreen()),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-        ),
+          const Positioned.fill(
+            child: AmbientLayer(weather: Weather.embers, strength: 0.9),
+          ),
+          SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(32),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    PopIn(
+                      duration: const Duration(milliseconds: 700),
+                      rise: 18,
+                      child: Glint(
+                        child: FittedBox(
+                          child: Text(
+                            'Chronicle of\nthe Lost Realm',
+                            textAlign: TextAlign.center,
+                            style: Px.title(26, Px.gold).copyWith(
+                              shadows: const [
+                                Shadow(
+                                    color: Color(0xFF5A3A12),
+                                    offset: Offset(3, 3)),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    PopIn(
+                      delay: const Duration(milliseconds: 350),
+                      child: Text(
+                        deceasedCount == 0
+                            ? 'No hero has yet fallen. The realm awaits its first.'
+                            : 'The realm remembers $deceasedCount who came before.',
+                        textAlign: TextAlign.center,
+                        style: Px.body(14, Px.vellum.withOpacity(0.6)),
+                      ),
+                    ),
+                    if (controller.world.mostRecentHero case final last?)
+                      PopIn(
+                        delay: const Duration(milliseconds: 500),
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(
+                            'Last: ${last.name}. ${last.causeOfDeath}.',
+                            textAlign: TextAlign.center,
+                            style: Px.body(13, Px.vellum.withOpacity(0.4)),
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 44),
+                    for (final (i, button) in [
+                      if (controller.hasActiveRun)
+                        _MenuButton(
+                          label: 'Continue',
+                          filled: true,
+                          onTap: controller.resumeGame,
+                        ),
+                      _MenuButton(
+                        label: 'New Game',
+                        filled: !controller.hasActiveRun,
+                        onTap: () => _confirmNewGame(context, controller),
+                      ),
+                      _MenuButton(
+                        label: 'History',
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                              builder: (_) => const HistoryScreen()),
+                        ),
+                      ),
+                      _MenuButton(
+                        label: 'Settings',
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                              builder: (_) => const SettingsScreen()),
+                        ),
+                      ),
+                    ].indexed)
+                      PopIn(
+                        key: ValueKey(button.label),
+                        delay: Duration(milliseconds: 600 + i * 110),
+                        rise: 16,
+                        child: button,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -1,18 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../../engine/game_controller.dart';
+import '../effects.dart';
+import '../pictures.dart';
+import '../pixel.dart';
 
-/// PROBLEM this screen used to have: it asked for the new hero's name
-/// directly and called a (now-removed) generic startNewRunAfterDeath(name)
-/// that skipped archetype selection entirely - so every resurrection was
-/// mechanically identical, defeating the whole point of adding origins.
-/// SOLUTION: DeathScreen's only job now is showing the recap. Tapping
-/// "Continue" calls GameController.acknowledgeDeath(), which routes back
-/// to the main menu (see AppScreen.mainMenu) - so the player can check
-/// History for their fallen hero's final entry, or Settings, before
-/// choosing "New Game" to go through the full archetype picker again.
+/// The end of a run. Ash falls, and what the Chronicle will keep of the
+/// hero is set down one line at a time, slowly enough to be read.
 class DeathScreen extends StatelessWidget {
   const DeathScreen({super.key});
 
@@ -20,74 +15,113 @@ class DeathScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = context.watch<GameController>();
     final hero = controller.world.mostRecentHero;
+    final deeds = hero?.majorCanonEvents ?? const <String>[];
+    // Only the last few deeds: a long life would run off the screen.
+    final shown = deeds.length > 6 ? deeds.sublist(deeds.length - 6) : deeds;
+    var beat = 0;
+    Duration next([int ms = 700]) => Duration(milliseconds: 600 + beat++ * ms);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF1F1A24),
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  'The Chronicle Remembers',
-                  style: GoogleFonts.silkscreen(
-                    color: Colors.amber[200],
-                    fontSize: 22,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                if (hero != null)
-                  Text(
-                    '${hero.name}, ${hero.title}, died in the year '
-                    '${hero.yearOfDeath}, aged ${hero.ageAtDeath}.\n'
-                    'Cause: ${hero.causeOfDeath}',
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.pixelifySans(
-                      color: Colors.white70,
-                      fontSize: 14,
-                      height: 1.5,
-                    ),
-                  ),
-                if (hero != null && hero.majorCanonEvents.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  ...hero.majorCanonEvents.map(
-                    (event) => Text(
-                      '- $event',
-                      style: GoogleFonts.pixelifySans(
-                        color: Colors.white54,
-                        fontSize: 12,
+      backgroundColor: Px.ink,
+      body: Stack(
+        children: [
+          const Positioned.fill(
+            child: AmbientLayer(weather: Weather.ash, strength: 0.8),
+          ),
+          SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    PopIn(
+                      duration: const Duration(milliseconds: 900),
+                      rise: 0,
+                      from: 1.15,
+                      child: Text(
+                        'The Chronicle\nRemembers',
+                        textAlign: TextAlign.center,
+                        style: Px.title(22, Px.gold),
                       ),
                     ),
-                  ),
-                ],
-                const SizedBox(height: 8),
-                Text(
-                  'Their deeds are now canon. The world will remember.',
-                  style: GoogleFonts.pixelifySans(
-                    color: Colors.white38,
-                    fontSize: 13,
-                    fontStyle: FontStyle.italic,
-                  ),
-                ),
-                const SizedBox(height: 32),
-                ElevatedButton(
-                  onPressed: controller.acknowledgeDeath,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFC9A227),
-                    foregroundColor: const Color(0xFF1F1A24),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 32,
-                      vertical: 14,
+                    const SizedBox(height: 20),
+                    if (hero != null) ...[
+                      PopIn(
+                        delay: next(),
+                        child: Text(
+                          '${hero.name}, ${hero.title}',
+                          textAlign: TextAlign.center,
+                          style: Px.title(14, Px.vellum),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      PopIn(
+                        delay: next(),
+                        child: Text(
+                          'died in the year ${hero.yearOfDeath}, '
+                          'aged ${hero.ageAtDeath}.',
+                          textAlign: TextAlign.center,
+                          style: Px.body(15, Px.vellum.withOpacity(0.75)),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      PopIn(
+                        delay: next(),
+                        child: Text(
+                          hero.causeOfDeath,
+                          textAlign: TextAlign.center,
+                          style: Px.body(16, const Color(0xFFD9756B),
+                              weight: FontWeight.w600),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      for (final deed in shown)
+                        PopIn(
+                          delay: next(380),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 2),
+                            child: Text(
+                              deed,
+                              textAlign: TextAlign.center,
+                              style: Px.body(13, Px.vellum.withOpacity(0.55)),
+                            ),
+                          ),
+                        ),
+                    ],
+                    const SizedBox(height: 14),
+                    PopIn(
+                      delay: next(),
+                      child: Text(
+                        'Their deeds are now canon. The world will remember.',
+                        textAlign: TextAlign.center,
+                        style: Px.body(13, Px.vellum.withOpacity(0.4))
+                            .copyWith(fontStyle: FontStyle.italic),
+                      ),
                     ),
-                  ),
-                  child: const Text('Begin a New Legend'),
+                    const SizedBox(height: 30),
+                    PopIn(
+                      delay: next(),
+                      child: SizedBox(
+                        width: 250,
+                        child: PxButton(
+                          onTap: controller.acknowledgeDeath,
+                          fill: Px.gold,
+                          border: Px.ink,
+                          child: Text(
+                            'Begin a New Legend',
+                            textAlign: TextAlign.center,
+                            style: Px.title(13, Px.ink),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

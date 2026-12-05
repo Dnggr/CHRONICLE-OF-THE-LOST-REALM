@@ -1,3 +1,4 @@
+import '../engine/dice_roller.dart';
 import 'scene_node.dart';
 
 /// PROBLEM: SceneScreen used to show exactly ONE scene at a time -
@@ -45,6 +46,15 @@ import 'scene_node.dart';
 /// `entry.choices` instead of the live getter, so it can never drift
 /// out from under itself no matter how far the controller has already
 /// progressed underneath it.
+/// One visible result of a choice: "Mira will remember that", "+12 gold".
+class Consequence {
+  final String text;
+
+  /// good, bad or plain: picks the colour.
+  final String tone;
+  const Consequence(this.text, this.tone);
+}
+
 class SceneLogEntry {
   final String sceneId;
   final String narrative;
@@ -67,6 +77,17 @@ class SceneLogEntry {
   /// the next scene in the continuous reading log.
   String? chosenAftermath;
 
+  /// What the choice visibly changed, worked out by the engine from the
+  /// state before and after.
+  List<Consequence> consequences = const [];
+
+  /// A passing remark from someone in the scene who has noticed the
+  /// state the hero is in (see NpcMind). Scene markup.
+  final String? observation;
+
+  /// The dice, if the player got here by a stat check.
+  final StatCheckResult? check;
+
   SceneLogEntry({
     required this.sceneId,
     required this.narrative,
@@ -74,5 +95,7 @@ class SceneLogEntry {
     this.illustrationId,
     this.chosenLabel,
     this.chosenAftermath,
+    this.observation,
+    this.check,
   });
 }

@@ -239,6 +239,8 @@ class Fighters {
     'legion_soldier': _person.recolor(_dress(
         helm: 'K', coat: 'K', trim: 'm', legs: 'K',
         boots: 'k', blade: 'm', haft: 'K', skin: 'e')),
+    'reckoner': _person.recolor(
+        _dress(helm: 'm', coat: 'B', trim: 'y', legs: 'K', blade: 'w')),
     'wolf': _beast.recolor(_pelt('e', 'K', 'y')),
     'blight_hound': _beast.recolor(_pelt('E', 'e', 'w')),
   };

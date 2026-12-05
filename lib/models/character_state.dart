@@ -87,6 +87,17 @@ class CharacterState {
 
   String currentSceneId;
 
+  /// What each speaker last saw of the hero and has already remarked
+  /// on, keyed by speaker name. Written by NpcMind.
+  Map<String, Map<String, dynamic>> npcMemory;
+
+  /// Scenes entered this run, and the scene of the last passing remark.
+  int steps;
+  int lastRemarkStep;
+
+  /// One person per run may see a dead hero in this one.
+  bool saidLegacy;
+
   CharacterState({
     required this.name,
     this.gender = 'Unspecified',
@@ -106,7 +117,12 @@ class CharacterState {
     Map<String, String>? npcStatus,
     List<String>? runHistory,
     this.currentSceneId = 'prologue_start',
-  })  : attributes = attributes ??
+    Map<String, Map<String, dynamic>>? npcMemory,
+    this.steps = 0,
+    this.lastRemarkStep = -99,
+    this.saidLegacy = false,
+  })  : npcMemory = npcMemory ?? {},
+        attributes = attributes ??
             {
               'strength': 10,
               'dexterity': 10,
@@ -208,6 +224,10 @@ class CharacterState {
         'npcStatus': npcStatus,
         'runHistory': runHistory,
         'currentSceneId': currentSceneId,
+        'npcMemory': npcMemory,
+        'steps': steps,
+        'lastRemarkStep': lastRemarkStep,
+        'saidLegacy': saidLegacy,
       };
 
   factory CharacterState.fromJson(Map<String, dynamic> json) {
@@ -235,6 +255,12 @@ class CharacterState {
       npcStatus: (json['npcStatus'] as Map?)?.cast<String, String>() ?? {},
       runHistory: (json['runHistory'] as List).cast<String>(),
       currentSceneId: json['currentSceneId'] as String,
+      npcMemory: (json['npcMemory'] as Map?)?.map((k, v) => MapEntry(
+              k as String, Map<String, dynamic>.from(v as Map))) ??
+          {},
+      steps: json['steps'] as int? ?? 0,
+      lastRemarkStep: json['lastRemarkStep'] as int? ?? -99,
+      saidLegacy: json['saidLegacy'] as bool? ?? false,
     );
   }
 }

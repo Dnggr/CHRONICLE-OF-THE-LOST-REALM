@@ -16,6 +16,8 @@ import 'condition_evaluator.dart';
 import 'dice_roller.dart';
 import 'choice_effects.dart';
 import 'legacy_engine.dart';
+import 'npc_mind.dart';
+import '../data/npcs.dart';
 import 'save_manager.dart';
 
 /// The top-level screen the app is showing. Added alongside
@@ -159,12 +161,19 @@ class GameController extends ChangeNotifier {
   /// entry. Must be called AFTER `character` and `currentScene` are both
   /// set to their new values (relies on `_resolvedCurrentNarrative` and
   /// `availableChoices`).
-  void _appendCurrentSceneToLog() {
+  void _appendCurrentSceneToLog({bool arriving = true}) {
     final scene = currentScene;
     if (scene == null) return;
+    final narrative = _resolvedCurrentNarrative;
     sceneLog.add(SceneLogEntry(
       sceneId: scene.sceneId,
-      narrative: _resolvedCurrentNarrative,
+      narrative: narrative,
+      // Only a scene just walked into: a resumed game re-shows the
+      // current scene and nobody should remark on the hero twice.
+      observation: arriving
+          ? NpcMind.observe(character!, world, scene, narrative)
+          : null,
+      check: arriving ? lastCheckResult : null,
       illustrationId: scene.illustrationId,
       // Frozen the instant this entry is created - see the PROBLEM/
       // SOLUTION note on SceneLogEntry.choices for why this can't just
@@ -202,7 +211,7 @@ class GameController extends ChangeNotifier {
   void resumeGame() {
     if (character == null) return;
     if (sceneLog.isEmpty) {
-      _appendCurrentSceneToLog();
+      _appendCurrentSceneToLog(arriving: false);
     }
     screen = AppScreen.playing;
     notifyListeners();
@@ -295,7 +304,11 @@ class GameController extends ChangeNotifier {
       // three more key prefixes, all still going through this one
       // effects-application block so there's still exactly one place
       // choice consequences get applied, not several.
+      final before = _Snapshot(activeCharacter);
       applyChoiceEffects(activeCharacter, world, choice.effects);
+      if (sceneLog.isNotEmpty) {
+        sceneLog.last.consequences = before.changesTo(activeCharacter);
+      }
 
       if (choice.isFatal) {
         await minFeedback;
@@ -478,5 +491,82 @@ class GameController extends ChangeNotifier {
     deathCause = null;
     screen = AppScreen.mainMenu;
     notifyListeners();
+  }
+}
+
+
+/// The hero's visible numbers at one moment, to tell the player what a
+/// choice changed.
+class _Snapshot {
+  final int health;
+  final int gold;
+  final Map<String, int> trust;
+  final Map<String, int> reputation;
+  final List<String> inventory;
+
+  _Snapshot(CharacterState hero)
+      : health = hero.healthCurrent,
+        gold = hero.gold,
+        trust = Map.of(hero.npcTrust),
+        reputation = Map.of(hero.reputation),
+        inventory = List.of(hero.inventory);
+
+  static const _tracks = {
+    'honor': 'Honour',
+    'infamy': 'Infamy',
+    'crown': 'Crown',
+    'commonfolk': 'Common folk',
+  };
+
+  List<Consequence> changesTo(CharacterState hero) {
+    final out = <Consequence>[];
+    hero.npcTrust.forEach((id, now) {
+      final delta = now - (trust[id] ?? 0);
+      if (delta == 0) return;
+      final full = Npcs.byId(id)?.displayName ?? id.replaceAll('_', ' ');
+      // "Captain Isolde Karr" is "Karr" to the reader; "Old Hendrik" is
+      // "Hendrik"; "Mira Talbot" is "Mira".
+      final words = full.split(' ');
+      final speaker = NpcMind.people.entries
+          .where((e) => e.value.id == id)
+          .map((e) => e.key)
+          .firstOrNull;
+      final name = speaker ?? words.last;
+      out.add(Consequence(
+        delta >= 3
+            ? '$name will remember that.'
+            : delta > 0
+                ? '$name noticed.'
+                : delta <= -3
+                    ? '$name will not forget that.'
+                    : '$name did not like that.',
+        delta > 0 ? 'good' : 'bad',
+      ));
+    });
+    hero.reputation.forEach((track, now) {
+      final delta = now - (reputation[track] ?? 0);
+      if (delta == 0) return;
+      final good = track == 'infamy' ? delta < 0 : delta > 0;
+      out.add(Consequence(
+        '${_tracks[track] ?? track} ${delta > 0 ? '+' : ''}$delta',
+        good ? 'good' : 'bad',
+      ));
+    });
+    final goldDelta = hero.gold - gold;
+    if (goldDelta != 0) {
+      out.add(Consequence('${goldDelta > 0 ? '+' : ''}$goldDelta gold',
+          goldDelta > 0 ? 'good' : 'plain'));
+    }
+    final healthDelta = hero.healthCurrent - health;
+    if (healthDelta != 0) {
+      out.add(Consequence(
+          '${healthDelta > 0 ? '+' : ''}$healthDelta health',
+          healthDelta > 0 ? 'good' : 'bad'));
+    }
+    final had = List.of(inventory);
+    for (final item in hero.inventory) {
+      if (!had.remove(item)) out.add(Consequence('Taken: $item', 'plain'));
+    }
+    return out;
   }
 }

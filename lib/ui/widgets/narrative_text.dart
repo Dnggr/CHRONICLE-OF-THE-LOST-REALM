@@ -40,6 +40,10 @@ class NarrativeText extends StatelessWidget {
   final bool animate;
   final VoidCallback? onRevealProgress;
 
+  /// How a speaker feels about the hero right now, as one word for the
+  /// name plate (see NpcMind.mood). Null hides it.
+  final String? Function(String speaker)? moodOf;
+
   static final RegExp _dialoguePattern = RegExp(r'^@([^:]+):\s*(.*)$');
   static final RegExp _emphasisPattern = RegExp(r'_(.+?)_');
 
@@ -49,6 +53,7 @@ class NarrativeText extends StatelessWidget {
     this.illustrationId,
     this.animate = false,
     this.onRevealProgress,
+    this.moodOf,
   });
 
   @override
@@ -95,6 +100,8 @@ class NarrativeText extends StatelessWidget {
               widgets.add(reveal(_DialogueLine(
                 speaker: dialogueMatch.group(1)!.trim(),
                 line: dialogueMatch.group(2)!.trim(),
+                mood: moodOf?.call(dialogueMatch.group(1)!.trim()),
+                speaking: animate,
               )));
             } else if (trimmed.isEmpty) {
               widgets.add(reveal(const SizedBox(height: 12)));
@@ -263,8 +270,26 @@ class _RevealLineState extends State<_RevealLine>
 class _DialogueLine extends StatelessWidget {
   final String speaker;
   final String line;
+  final String? mood;
 
-  const _DialogueLine({required this.speaker, required this.line});
+  /// True while the line is newly arrived: the face nods as it speaks.
+  final bool speaking;
+
+  const _DialogueLine({
+    required this.speaker,
+    required this.line,
+    this.mood,
+    this.speaking = false,
+  });
+
+  static const _moodColors = {
+    'devoted': Px.gold,
+    'trusting': Px.verdigris,
+    'warming': Px.verdigris,
+    'wary': Px.oxblood,
+    'hostile': Px.oxblood,
+    'estranged': Px.oxblood,
+  };
 
   static const _plates = [
     Px.oxblood,
@@ -288,7 +313,9 @@ class _DialogueLine extends StatelessWidget {
           if (face != null)
             Padding(
               padding: const EdgeInsets.only(right: 10, top: 1),
-              child: Portrait(face, size: 52),
+              child: speaking
+                  ? _Nod(child: Portrait(face, size: 52))
+                  : Portrait(face, size: 52),
             ),
           Expanded(child: _speech(context, plate)),
         ],
@@ -300,14 +327,29 @@ class _DialogueLine extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PxBox(
-          fill: plate,
-          border: plate,
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          child: Text(
-            speaker,
-            style: Px.body(13, Px.vellum, weight: FontWeight.w700, height: 1.1),
-          ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            PxBox(
+              fill: plate,
+              border: plate,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              child: Text(
+                speaker,
+                style: Px.body(13, Px.vellum,
+                    weight: FontWeight.w700, height: 1.1),
+              ),
+            ),
+            if (mood != null) ...[
+              const SizedBox(width: 8),
+              Container(
+                  width: 7,
+                  height: 7,
+                  color: _moodColors[mood] ?? Px.of(context).muted),
+              const SizedBox(width: 5),
+              Text(mood!, style: Px.body(12, Px.of(context).muted, height: 1.1)),
+            ],
+          ],
         ),
         Container(
           margin: const EdgeInsets.only(left: Px.unit),
@@ -354,6 +396,31 @@ class _Illustration extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+
+/// Two small dips of the head, once, as a line is spoken.
+class _Nod extends StatelessWidget {
+  final Widget child;
+  const _Nod({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.of(context).disableAnimations) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 900),
+      child: child,
+      builder: (context, t, child) {
+        // Wait for the line to have faded in, then dip twice in steps.
+        final phase = ((t - 0.3) / 0.7).clamp(0.0, 1.0);
+        final dip = phase <= 0 || phase >= 1
+            ? 0.0
+            : ((phase * 4).floor().isEven ? 2.0 : 0.0);
+        return Transform.translate(offset: Offset(0, dip), child: child);
+      },
     );
   }
 }

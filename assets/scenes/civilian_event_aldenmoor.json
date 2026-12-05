@@ -160,7 +160,7 @@
       {
         "id": "convergence_use_road_knowledge",
         "label": "Use what you've already learned on the road about this exact blight",
-        "condition": "world_flags.harvest_cause_known == true",
+        "condition": "flags.harvest_cause_known == true",
         "outcomeSuccessNode": "civilian_aldenmoor_knowledge",
         "effects": {
           "run_history": "Applied road-learned knowledge of the blight to help Aldenmoor"

@@ -456,7 +456,8 @@
           "world_flags.dragon_pip": "saved",
           "npc.wren_calloway.trust": 3,
           "reputation.commonfolk": 2,
-          "reputation.honor": 1
+          "reputation.honor": 1,
+          "world_flags.dragon_pip_rescue": "carried_clear"
         }
       }
     ]
@@ -476,7 +477,8 @@
         "effects": {
           "world_flags.dragon_pip": "burned",
           "npc.wren_calloway.trust": 2,
-          "reputation.commonfolk": 1
+          "reputation.commonfolk": 1,
+          "world_flags.dragon_pip_rescue": "carried_burned"
         }
       },
       {
@@ -488,7 +490,8 @@
         "effects": {
           "world_flags.dragon_pip": "burned",
           "npc.wren_calloway.trust": 1,
-          "reputation.commonfolk": 1
+          "reputation.commonfolk": 1,
+          "world_flags.dragon_pip_rescue": "carried_burned"
         }
       }
     ]
@@ -564,7 +567,7 @@
         "label": "\"The captain's right. End it at the nest, before another night like this.\"",
         "preview": "Speak for the hunt.",
         "aftermath": "A sound goes through the yard, not a cheer, lower than that. It is the sound of people being given permission to be angry. Karr inclines her head to you a careful inch. Quill takes off his spectacles and cleans them for a long time.",
-        "outcomeSuccessNode": "dragon_climb",
+        "outcomeSuccessNode": "dragon_burial",
         "effects": {
           "world_flags.dragon_counsel": "hunt",
           "npc.isolde_karr.trust": 2,
@@ -576,7 +579,7 @@
         "label": "\"The warden's right. Pull everyone in. Walls are cheaper than funerals.\"",
         "preview": "Speak for holding the village.",
         "aftermath": "@Dagna: First sense I've heard from a stranger this decade.\n\nHarl and a dozen others move at once toward the upper lanes with handcarts. Karr shrugs, as at weather. She will go up regardless. But she will go without Lowfold's blessing now, and she knows what that costs if it goes badly.",
-        "outcomeSuccessNode": "dragon_climb",
+        "outcomeSuccessNode": "dragon_burial",
         "effects": {
           "world_flags.dragon_counsel": "leave",
           "npc.dagna_holt.trust": 2,
@@ -588,11 +591,95 @@
         "label": "\"One day costs nothing. I'll go up with Brother Quill's questions myself.\"",
         "preview": "Speak for finding out why.",
         "aftermath": "@Karr: One day. Then I go, with or without your footnotes.\n\nQuill grips your forearm in both his ink-stained hands and cannot find a sentence, which for him is a remarkable event. He presses a folded page on you instead: a sketch of the forge-vents, and a list headed, in a neat clerk's hand, THINGS TO LOOK FOR.",
-        "outcomeSuccessNode": "dragon_climb",
+        "outcomeSuccessNode": "dragon_burial",
         "effects": {
           "world_flags.dragon_counsel": "learn",
           "npc.ansel_quill.trust": 3,
           "inventory_add": "Quill's List of Things to Look For"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_burial",
+    "arcId": "arc_dragon_skell_ridge",
+    "illustrationId": null,
+    "narrative": "Before anyone climbs anything, Lowfold buries its dead. It does this the same day, always, because a flock that has lost a ewe will stand about the body and not graze, and people are not different.\n\nThe burying-ground is on the lee side of the first wall. There are no headstones. Each grave has a gatepost, set upright, with a notch cut in it for every year the household has kept the grave tended. Some posts are notched to the top and have a second post beside them.\n\nInto each dead hand goes a lock of wool from the household's own flock, raw, unwashed. So they can be counted on the other side, Dagna says, in the voice of someone who neither believes it nor would dream of leaving it out.\n\nAldith Penn's people have no flock. She was a hired shearer, come up from the lowlands three springs ago. There is a silence at the graveside while everybody realises it, and then Wren Calloway steps forward, pulls a tuft from the fleece of her own coat collar, and closes the dead woman's fingers on it.\n\nWhen it is done, a young man with shearing-scars across both forearms comes and stands near you. He does not look at you. His name is Joss Harrow, and in five weeks he was to have stood with Aldith at the Tally.\n\n@Joss: They say you saw. From the lane. I was in the cellar. I was _in the cellar_.\n\n@Joss: Nobody will tell me. They say she didn't suffer, and they say it too fast. Was it quick?",
+    "choices": [
+      {
+        "id": "dragon_burial_truth",
+        "label": "\"She ran nine steps. She was making for the water trough. She was trying to live, right to the end.\"",
+        "preview": "Tell him what you counted.",
+        "aftermath": "He takes it like a blow he had braced for. His whole body goes rigid, and then, slowly, something in his shoulders comes down.\n\n@Joss: Nine. Toward the trough.\n\n@Joss: That's her. That's exactly her. She'd have been cursing the whole way.\n\nHe is crying, and almost smiling, and he grips your arm above the elbow once, hard, and lets go. You gave him something true to carry instead of something soft. It is heavier, but it has a handle.",
+        "outcomeSuccessNode": "dragon_ilse_ask",
+        "effects": {
+          "reputation.honor": 1,
+          "reputation.commonfolk": 1,
+          "world_flags.dragon_joss": "truth"
+        }
+      },
+      {
+        "id": "dragon_burial_kind",
+        "label": "\"It was quick. She would not have known.\"",
+        "preview": "Give him the mercy everyone else gave him.",
+        "aftermath": "@Joss: Aye. That's what they all say.\n\nHe nods, and thanks you, and walks away with his arms wrapped round himself. He did not believe you. He will go on asking, you think, for years, a different stranger each time, until someone tells him or he stops being able to ask.\n\nIt was a kindness. You are almost sure it was a kindness.",
+        "outcomeSuccessNode": "dragon_ilse_ask",
+        "effects": {
+          "world_flags.dragon_joss": "kind"
+        }
+      },
+      {
+        "id": "dragon_burial_spade",
+        "label": "Say nothing. Hand him the second spade, and fill the grave beside him",
+        "preview": "Some answers are a thing you do.",
+        "aftermath": "He stares at the spade. Then he takes it.\n\nYou fill Aldith Penn's grave together, the two of you, without a word, and it takes a long time because he will not let any clod fall hard. At the end he sets the gatepost himself and cuts the first notch with his shearing-blade, though the year is not yet out.\n\n@Joss: I'll ask you again. Some day. When I can stand to hear it.\n\nYou tell him you will remember the number until he does.",
+        "outcomeSuccessNode": "dragon_ilse_ask",
+        "effects": {
+          "reputation.commonfolk": 2,
+          "world_flags.dragon_joss": "spade"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_ilse_ask",
+    "arcId": "arc_dragon_skell_ridge",
+    "illustrationId": null,
+    "narrative": "That night the Calloways sleep in a neighbour's hayloft, and Ilse does not sleep. You find her on the loft steps with her husband's coat across her knees and a needle in her hand, putting a third patch on an elbow that already has two.\n\n@Ilse: Sit, if you're going to hover.\n\nShe sews as she talks. The stitches are very small.\n\n@Ilse: She's told you she's going up. She's told me too, as if it were the weather. I had her at seventeen. I know exactly how much use it is to forbid a girl that age a thing she's decided is hers to do.\n\n@Ilse: Three I buried between her and the boy. They never drew breath to be named, so there's no post for them, only a corner of the wall where I put my hand when I pass. And then Tam.\n\nThe needle stops.\n\n@Ilse: I'm not going to ask you to keep her safe. I asked the hill to keep Tam safe every morning for nineteen years, and you see what asking's worth.\n\n@Ilse: Tam died by himself. That's what I can't get past. Not that he died. He was forty yards from his own child and he died with nobody's hand on him. So I'm asking you one thing. Whatever's up there, whatever comes of it: don't let her be alone in it.",
+    "choices": [
+      {
+        "id": "dragon_ilse_promise",
+        "label": "\"She won't be alone. That one I can promise.\"",
+        "preview": "Give her the vow she asked for.",
+        "aftermath": "She looks at you for a long moment, weighing not the promise but the person. Then she bites off the thread.\n\n@Ilse: Good. Then you'll want this. It's cold on the top.\n\nIt is not the coat. It is a scarf, plain grey, knitted from the undyed wool of sheep that no longer exist. She winds it round your neck herself, briskly, as she would a child's, and for a moment her hand rests flat on your chest.",
+        "outcomeSuccessNode": "dragon_climb",
+        "effects": {
+          "world_flags.dragon_ilse_vow": true,
+          "inventory_add": "Ilse's Grey Scarf",
+          "npc.wren_calloway.trust": 1
+        }
+      },
+      {
+        "id": "dragon_ilse_honest",
+        "label": "\"I can't promise what the mountain decides. I can promise I'll come back and tell you all of it.\"",
+        "preview": "Refuse the vow. Offer a smaller, truer one.",
+        "aftermath": "@Ilse: All of it. Not the mended version.\n\nAll of it, you say.\n\n@Ilse: Nobody told me about Tam. Not properly. They said _it was quick_ and looked at their boots.\n\nShe nods slowly, and you see that you have, by accident, offered her the one thing she has wanted for six weeks and not known how to ask for.\n\n@Ilse: That'll do. That's worth more than the other, likely.",
+        "outcomeSuccessNode": "dragon_climb",
+        "effects": {
+          "reputation.honor": 1,
+          "world_flags.dragon_ilse_vow": false
+        }
+      },
+      {
+        "id": "dragon_ilse_three",
+        "label": "Ask her to show you the corner of the wall",
+        "preview": "The three who have no post.",
+        "aftermath": "She is so surprised that she simply gets up and takes you.\n\nIt is nothing. A place where the drystone turns, with a flat capstone worn pale and smooth at one spot, the size of a palm. She puts her hand there. After a moment, because it seems right, you put yours beside it. The stone is very cold.\n\n@Ilse: Nobody's ever asked. Not Tam, even. He couldn't.\n\nShe stands a while. When she speaks again her voice is steadier than it has been all night.\n\n@Ilse: Go on up, then. Mind my girl. And mind yourself; somebody's hand is on that wall for you, somewhere, I'd think.",
+        "outcomeSuccessNode": "dragon_climb",
+        "effects": {
+          "npc.wren_calloway.trust": 1,
+          "reputation.commonfolk": 1,
+          "world_flags.dragon_ilse_wall": true
         }
       }
     ]
@@ -612,7 +699,7 @@
         "label": "Ask her why she really came",
         "preview": "It was not for the oatcake.",
         "aftermath": "@Wren: Eleven sheep. Tally's in five weeks. Under twenty and we lose the high pasture, and then we're not shepherds, we're just people with a burned house. I can't make nine sheep. But if she's gone, the Tally might forgive a year.\n\nA pause.\n\n@Wren: And I want to look at her. Properly. I've only ever seen her while I was running.",
-        "outcomeSuccessNode": "dragon_old_forge",
+        "outcomeSuccessNode": "dragon_cairn",
         "effects": {
           "npc.wren_calloway.trust": 2
         }
@@ -622,7 +709,7 @@
         "label": "Show her how to set the butt of that crook against a charge",
         "preview": "Give her something to do with her hands.",
         "aftermath": "It is a shepherd's crook and not a spear, and you both know it. But you show her: the back foot, the low hand, the way you let the ground take the weight instead of your arms. She does it eleven times without being asked.\n\n@Wren: It wouldn't stop her.\n\nNo. But she is holding it differently now, and that was the point.",
-        "outcomeSuccessNode": "dragon_old_forge",
+        "outcomeSuccessNode": "dragon_cairn",
         "effects": {
           "npc.wren_calloway.trust": 1,
           "world_flags.dragon_wren_braced": true
@@ -633,9 +720,54 @@
         "label": "Share the oatcake and let the dark be quiet",
         "preview": "Tomorrow will be loud enough.",
         "aftermath": "You eat. The stars come out all at once, the way they do at height. Some time in the night you wake and she is asleep sitting up, the dog across her feet, and a warm wind is blowing down from the top of a mountain in winter, and you lie there and listen to it breathe.",
-        "outcomeSuccessNode": "dragon_old_forge",
+        "outcomeSuccessNode": "dragon_cairn",
         "effects": {
           "npc.wren_calloway.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_cairn",
+    "arcId": "arc_dragon_skell_ridge",
+    "illustrationId": null,
+    "narrative": "In the morning the path takes you across the top corner of Long Intake, and Wren stops walking.\n\nShe does not say why. She does not have to. There is a ring of black on the turf here like the others, but this one is small. And the dog has gone to the middle of it and lain down with its chin on its paws, the way a dog lies on a doorstep.\n\n@Wren: I've not been back. I said I had. I told Mam I'd been up and it was all grown over.\n\nIt is not grown over. Six weeks is not long enough, at this height. There is a sheep-bell in the ash, its leather strap burned away. There is the iron ferrule of a crook.\n\nShe goes in as far as the dog and stands there. The slope round about is scattered with stones, hundreds of them, grey, fist-sized, each exactly like the next. She stoops and picks one up, and turns it over, and looks at the hundreds of others.\n\n@Wren: It could be this one. He threw a stone at her. It could be this, or that, or any of them.\n\nHer voice has gone very thin.\n\n@Wren: That's all he had. That's the whole of what he had, and I can't even tell which one it was.",
+    "narrativeVariants": {
+      "flags.dragon_knows_tam == true": "In the morning the path takes you across the top corner of Long Intake, and Wren stops walking.\n\nShe does not say why. There is a ring of black on the turf here like the others, but this one is small. And the dog has gone to the middle of it and lain down with its chin on its paws, the way a dog lies on a doorstep.\n\n@Wren: I've not been back. I told Mam I'd been up and it was all grown over.\n\nIt is not grown over. There is a sheep-bell in the ash, its strap burned away. There is the iron ferrule of a crook.\n\nLoud, she told you, at the kitchen door. Sang to the sheep, and couldn't sing. Patched everything twice. You find you are looking at the place where a particular man stopped, not at a ring of ash, and that it is worse.\n\nShe stoops and picks up a stone. The slope is scattered with hundreds, each exactly like the next.\n\n@Wren: He threw a stone at her. It could be this one, or that, or any of them.\n\nHer voice has gone very thin.\n\n@Wren: That's the whole of what he had, and I can't even tell which one it was."
+    },
+    "choices": [
+      {
+        "id": "dragon_cairn_build",
+        "label": "\"Then it's all of them.\" Start gathering stones into a cairn",
+        "preview": "If you can't find the one, mark the place with every one.",
+        "aftermath": "She watches you set the first three. Then she is on her knees beside you, hauling stones two at a time, and neither of you stops until the cairn stands waist-high in the middle of the black ring. She puts the sheep-bell on top. The wind finds it at once.\n\n@Wren: All of them. Aye.\n\nShe wipes her face with a filthy sleeve and it makes it worse.\n\n@Wren: Mam can come up and see it. When it's safe. There's something to come up to now.",
+        "outcomeSuccessNode": "dragon_old_forge",
+        "effects": {
+          "npc.wren_calloway.trust": 3,
+          "world_flags.dragon_cairn": "built",
+          "run_history": "Built a cairn on Long Intake where Tam Calloway died"
+        }
+      },
+      {
+        "id": "dragon_cairn_throw",
+        "label": "Pick up a stone yourself, and throw it as hard as you can at the empty sky",
+        "preview": "Show her it is allowed.",
+        "aftermath": "It goes a pitiful distance and clatters down the scree.\n\nShe stares at you. Then she draws her arm back and throws hers, with a sound torn out of her that is not a word, and then another, and another, stone after stone, at the ridge, at the sky, at nothing, until her arm will not lift.\n\nShe sits down in the ash with the dog pressed against her and howls like a much younger child. You sit near, not touching, until it is finished.\n\n@Wren: I've been so _tidy_ about it. For Mam. For Pip.\n\nShe breathes.\n\n@Wren: It's not tidy. He's dead and it's not tidy at all.",
+        "outcomeSuccessNode": "dragon_old_forge",
+        "effects": {
+          "npc.wren_calloway.trust": 3,
+          "world_flags.dragon_cairn": "thrown"
+        }
+      },
+      {
+        "id": "dragon_cairn_wait",
+        "label": "Walk on a little way and give her the place to herself",
+        "preview": "This is not yours to stand in.",
+        "aftermath": "You wait at the wall with your back turned. You hear nothing for a long time. Then, very faint, somebody singing: a shearing song, the kind with forty verses, in a voice that cannot hold the tune and is not trying to.\n\nWhen she comes up to you her eyes are red and she has the crook-ferrule in her pocket.\n\n@Wren: He was no good at it either. Come on.",
+        "outcomeSuccessNode": "dragon_old_forge",
+        "effects": {
+          "npc.wren_calloway.trust": 2,
+          "world_flags.dragon_cairn": "alone"
         }
       }
     ]
@@ -754,7 +886,7 @@
         "label": "Run ahead and warn Dagna Holt what is coming",
         "preview": "Give the village the hours you can.",
         "aftermath": "Dagna hears you out with her jaw working.\n\n@Dagna: Into the cellars by dusk, then. Every one. And you can tell that captain that if a single stone of this village falls on a single child, she'll find out how much one arm can do.",
-        "outcomeSuccessNode": "dragon_reckoning",
+        "outcomeSuccessNode": "dragon_eve",
         "effects": {
           "npc.dagna_holt.trust": 2,
           "reputation.commonfolk": 1
@@ -765,7 +897,7 @@
         "label": "Take a rope and help bring the engine down",
         "preview": "If it must be fought here, let it at least be ready.",
         "aftermath": "It is brutal work and nobody talks. By the time the ballista stands assembled in the Tally yard, windlass and all, your palms are open and the sun is on the ridge.\n\n@Karr: Whatever happens tonight, you earned your share.\n\nYou find you do not want to ask what, precisely, is being shared.",
-        "outcomeSuccessNode": "dragon_reckoning",
+        "outcomeSuccessNode": "dragon_eve",
         "effects": {
           "npc.isolde_karr.trust": 2
         }
@@ -832,7 +964,7 @@
         "label": "Take one end of the sling",
         "preview": "It is heavier than it looks. Most things are.",
         "aftermath": "@Karr: You've just cost forty-one households a year's bread. I hope the lizard's grateful.\n\nShe says it without heat. Then she walks away to see to her engine, because dusk is coming whether she is paid or not, and so is the egg's mother.",
-        "outcomeSuccessNode": "dragon_reckoning",
+        "outcomeSuccessNode": "dragon_eve",
         "effects": {
           "world_flags.dragon_egg_in_hand": true,
           "npc.isolde_karr.trust": -2,
@@ -852,7 +984,7 @@
         "label": "Take the egg, and ask her to stand her lances down tonight",
         "preview": "She has given you one thing. Ask for the second.",
         "aftermath": "@Karr: I'll keep them at the engine. I won't loose unless she turns on the cellars. That's the most I can promise, and it's more than I'd have said this morning.\n\nShe helps you lift it into the sling. Her hands are gentler than yours.",
-        "outcomeSuccessNode": "dragon_reckoning",
+        "outcomeSuccessNode": "dragon_eve",
         "effects": {
           "world_flags.dragon_egg_in_hand": true,
           "world_flags.dragon_karr_stood_down": true,
@@ -873,7 +1005,7 @@
         "label": "Go to Dagna Holt with what you have left: the truth, and no proof",
         "preview": "There are hours yet before dusk.",
         "aftermath": "@Dagna: I believe you. It won't shift sixty lances before dark, but I believe you.\n\nShe looks up at the ridge.\n\n@Dagna: Cellars, then. And we see what kind of night it is.",
-        "outcomeSuccessNode": "dragon_reckoning",
+        "outcomeSuccessNode": "dragon_eve",
         "effects": {
           "npc.isolde_karr.trust": -2,
           "npc.dagna_holt.trust": 1
@@ -891,8 +1023,8 @@
         "id": "dragon_taken_go",
         "label": "Get it out of the village before the Lances count their stores",
         "preview": "You have until someone puts a palm on that canvas.",
-        "aftermath": "You are at the second wall when the shouting starts behind you. Not an alarm. One voice, Karr's, saying a single word over and over in a tone of pure exhausted fury. And above you, on the ridge, against the last of the light, something opens its wings.",
-        "outcomeSuccessNode": "dragon_reckoning",
+        "aftermath": "You are at the second wall when the shouting starts behind you. Not an alarm. One voice, Karr's, saying a single word over and over in a tone of pure exhausted fury. And above you, on the ridge, against the last of the light, something opens its wings.\n\nThere is no reaching the top before dark. You turn back, the two of you, with the sling between you, for the only stone roof in Lowfold.",
+        "outcomeSuccessNode": "dragon_eve",
         "effects": {
           "world_flags.dragon_egg_in_hand": true,
           "npc.wren_calloway.trust": 2,
@@ -912,10 +1044,55 @@
         "label": "Get up. There are still hours before dusk",
         "preview": "Bruised is not finished.",
         "aftermath": "Standing is a negotiation with every rib. Wren gets a shoulder under your arm. She has been crying and has stopped, and what is left in her face is harder and older.\n\n@Wren: Tell me what else there is. There has to be something else.",
-        "outcomeSuccessNode": "dragon_reckoning",
+        "outcomeSuccessNode": "dragon_eve",
         "effects": {
           "npc.isolde_karr.trust": -2,
           "npc.wren_calloway.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_eve",
+    "arcId": "arc_dragon_skell_ridge",
+    "illustrationId": null,
+    "narrative": "The last hour of light, Lowfold spends underground.\n\nThe cellars beneath the Tally tower were cut for wool, not people. Two hundred and six souls sit among the bales in the smell of lanolin and tallow candles, and they are very quiet. Somebody's baby is fretting. Somebody's grandfather is telling the story of a ram he once owned, to nobody, for comfort.\n\nBehind the cellar door, on two pegs, hangs a mattock. It is old, the haft black with handling. Dagna Holt sees you notice it.\n\n@Dagna: Mine. From the last time. I hung it where I'd have to pass it every Tally for thirty years. That was the sentence I gave myself. Nobody else was going to.\n\nShe does not take it down.\n\nPip Calloway has been watching the door. He is sitting up on a wool-bale with the dog, wide awake, and he asks his question the way children do, loudly, into a silence.\n\n@Pip: Has she got a mam? The dragon?\n\nEvery head near you turns.\n\n@Pip: Only everything's got a mam. Even the tups. So has she? And does her mam know she's been bad?",
+    "narrativeVariants": {
+      "flags.dragon_pip == 'burned'": "The last hour of light, Lowfold spends underground.\n\nThe cellars beneath the Tally tower were cut for wool, not people. Two hundred and six souls sit among the bales in the smell of lanolin and tallow candles, and they are very quiet.\n\nBehind the cellar door, on two pegs, hangs a mattock, the haft black with handling. Dagna Holt sees you notice it.\n\n@Dagna: Mine. From the last time. I hung it where I'd have to pass it every Tally for thirty years. That was the sentence I gave myself. Nobody else was going to.\n\nPip Calloway is lying on a wool-bale with his arm and neck in greased linen. The poppy-water has worn thin. He is not crying; he has gone past it into a kind of glassy, grown-up patience that is harder to look at. His good hand is wound in the dog's ruff.\n\n@Pip: Has she got a mam? The dragon?\n\nEvery head near you turns.\n\n@Pip: Only everything's got a mam. Even the tups. Does her mam know she burned me? Would she be sorry, d'you think, if she knew?"
+    },
+    "choices": [
+      {
+        "id": "dragon_eve_is_one",
+        "label": "\"She is one, Pip. There were eggs up there. That's what all this has been.\"",
+        "preview": "Tell a child the truth, in front of the village.",
+        "aftermath": "The cellar goes so still that you can hear the candles.\n\n@Pip: Oh.\n\nHe thinks about it with his whole face.\n\n@Pip: Then she's not bad. She's _looking_. Mam looked for me like that, when I got in the beck.\n\nIlse Calloway makes a sound and puts her hand over her mouth. Across the cellar an old shearer swears very softly, in the tone of a man revising something. And Dagna Holt reaches up at last and takes the mattock off its pegs, and holds it, and you cannot tell from her face what she means to do with it.",
+        "outcomeSuccessNode": "dragon_reckoning",
+        "effects": {
+          "world_flags.dragon_village_knows": true,
+          "npc.dagna_holt.trust": 1,
+          "reputation.honor": 1
+        }
+      },
+      {
+        "id": "dragon_eve_dont_know",
+        "label": "\"I don't know, Pip. I think nobody ever asked her.\"",
+        "preview": "An honest answer that is not the whole one.",
+        "aftermath": "@Pip: Somebody should.\n\nHe says it with total authority, and lies back.\n\n@Pip: You can't just not ask people things.\n\nWren, beside him, looks at you over his head. Above you, through six feet of stone, comes the first long groan of the tower taking a weight.",
+        "outcomeSuccessNode": "dragon_reckoning",
+        "effects": {
+          "npc.wren_calloway.trust": 1
+        }
+      },
+      {
+        "id": "dragon_eve_mattock",
+        "label": "Ask Dagna, quietly, what she would do with that mattock if she had the day again",
+        "preview": "Thirty years is long enough to have an answer.",
+        "aftermath": "@Dagna: I was nineteen. The serjeant said _clutch_, and I thought it meant a nest of something like rats. Then I saw them. They were warm. One of them moved when my shadow went over it.\n\nShe is speaking very low, so the children will not hear.\n\n@Dagna: I swung anyway. That's the part. I'd seen, and I swung, because the man next to me was swinging and I didn't want to be the one who stopped.\n\n@Dagna: If I had the day again I'd put the mattock down and take whatever they did to me for it. I've known that since the walk home. It's not a hard question. It was only ever hard to say out loud.\n\nShe looks at the cellar door, and the dusk beyond it.\n\n@Dagna: Seems I may get to answer it twice. Most don't.",
+        "outcomeSuccessNode": "dragon_reckoning",
+        "effects": {
+          "npc.dagna_holt.trust": 3,
+          "world_flags.dragon_old_clutch_known": true,
+          "world_flags.dragon_dagna_confessed": true
         }
       }
     ]
@@ -1011,7 +1188,8 @@
         "effects": {
           "npc.wren_calloway.trust": 2,
           "npc.ansel_quill.trust": 2,
-          "reputation.commonfolk": 2
+          "reputation.commonfolk": 2,
+          "world_flags.dragon_egg_fate": "home"
         }
       }
     ]
@@ -1026,15 +1204,30 @@
     },
     "choices": [
       {
-        "id": "dragon_bound_on",
+        "id": "dragon_bound_on_egg",
         "label": "Bow, the short bow, between equals",
         "preview": "It is what the stones say to do.",
         "outcomeSuccessNode": "dragon_wren_farewell",
         "effects": {
           "npc.wren_calloway.trust": 2,
           "npc.ansel_quill.trust": 3,
-          "reputation.honor": 2
-        }
+          "reputation.honor": 2,
+          "world_flags.dragon_egg_fate": "home"
+        },
+        "condition": "flags.dragon_egg_in_hand == true"
+      },
+      {
+        "id": "dragon_bound_on_noegg",
+        "label": "Bow, the short bow, between equals",
+        "preview": "It is what the stones say to do.",
+        "outcomeSuccessNode": "dragon_wren_farewell",
+        "effects": {
+          "npc.wren_calloway.trust": 2,
+          "npc.ansel_quill.trust": 3,
+          "reputation.honor": 2,
+          "world_flags.dragon_egg_fate": "karr"
+        },
+        "condition": "flags.dragon_egg_in_hand == false"
       }
     ]
   },
@@ -1048,15 +1241,30 @@
     },
     "choices": [
       {
-        "id": "dragon_fled_on",
+        "id": "dragon_fled_on_egg",
         "label": "Help Lowfold put out what is still burning",
         "preview": "The part of the work that is left.",
         "outcomeSuccessNode": "dragon_wren_farewell",
         "effects": {
           "npc.dagna_holt.trust": 2,
           "npc.wren_calloway.trust": 1,
-          "reputation.commonfolk": 2
-        }
+          "reputation.commonfolk": 2,
+          "world_flags.dragon_egg_fate": "quill"
+        },
+        "condition": "flags.dragon_egg_in_hand == true"
+      },
+      {
+        "id": "dragon_fled_on_noegg",
+        "label": "Help Lowfold put out what is still burning",
+        "preview": "The part of the work that is left.",
+        "outcomeSuccessNode": "dragon_wren_farewell",
+        "effects": {
+          "npc.dagna_holt.trust": 2,
+          "npc.wren_calloway.trust": 1,
+          "reputation.commonfolk": 2,
+          "world_flags.dragon_egg_fate": "karr"
+        },
+        "condition": "flags.dragon_egg_in_hand == false"
       }
     ]
   },
@@ -1070,15 +1278,30 @@
     },
     "choices": [
       {
-        "id": "dragon_slain_on",
+        "id": "dragon_slain_on_egg",
         "label": "Stay in the ring with the villagers until the stones go cold",
         "preview": "Somebody ought to.",
         "outcomeSuccessNode": "dragon_wren_farewell",
         "effects": {
           "npc.isolde_karr.trust": 1,
           "npc.ansel_quill.trust": -1,
-          "reputation.crown": 1
-        }
+          "reputation.crown": 1,
+          "world_flags.dragon_egg_fate": "quill"
+        },
+        "condition": "flags.dragon_egg_in_hand == true"
+      },
+      {
+        "id": "dragon_slain_on_noegg",
+        "label": "Stay in the ring with the villagers until the stones go cold",
+        "preview": "Somebody ought to.",
+        "outcomeSuccessNode": "dragon_wren_farewell",
+        "effects": {
+          "npc.isolde_karr.trust": 1,
+          "npc.ansel_quill.trust": -1,
+          "reputation.crown": 1,
+          "world_flags.dragon_egg_fate": "karr"
+        },
+        "condition": "flags.dragon_egg_in_hand == false"
       }
     ]
   },

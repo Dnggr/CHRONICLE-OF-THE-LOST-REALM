@@ -376,3 +376,29 @@ summaries, not private or verbatim chat transcripts.
 - Open follow-up: see the Dragon follow-ups and unauthored minor events in
   `docs/production_priorities.md`. History, Journal and Settings inherit the
   pixel theme but have not had a layout pass of their own.
+
+## 2026-12-05 — Dragon event deepened, two return routes, scene-graph test
+
+- The user asked to continue the story, "fortify it and add more emotions".
+  Interpreted as: deepen the Dragon event's emotional beats, pay off its
+  open hooks, and make the story data harder to break.
+- Added four scenes inside the event: Aldith Penn's burial and Joss
+  Harrow's question, Ilse Calloway's request the night before the climb,
+  the place on Long Intake where Tam Calloway died, and the cellar in the
+  last hour (Pip's question, Dagna's mattock).
+- Added `assets/scenes/dragon_aftermath_routes.json`: the egg at court
+  (Captain Karr's guilt, Corenna Marrow turning the egg, or Brother Quill
+  and the hatchling he will not admit he named Footnote), and a return to
+  Lowfold for the Tally. Both are optional choices in Event 5.
+- Wren Calloway is sixteen. Her route is friendship and found family only;
+  do not develop it as a romance.
+- `SceneRepository.sceneFiles` is now public so `test/scene_graph_test.dart`
+  can read the real story files. The test found two more bugs on its first
+  run: `origin_prologues.json` is orphaned (left unloaded, see priorities)
+  and one Civilian condition used `world_flags.` instead of `flags.`.
+- Added the INTERNET permission to the main Android manifest; without it a
+  release build cannot download the pixel fonts. Bundling the font files is
+  the better long-term fix and is not done.
+- Known engine limits that shaped the writing: conditions cannot be
+  combined with AND, `inventory.contains` cannot match item names that
+  contain an apostrophe, and no effect can change health.

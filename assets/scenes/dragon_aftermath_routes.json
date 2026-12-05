@@ -1,0 +1,475 @@
+[
+  {
+    "sceneId": "dragon_court_karr",
+    "arcId": "arc_dragon_aftermath",
+    "illustrationId": null,
+    "narrative": "The Lamplighters' Yard is where the Capital's hired swords drink when they are between wars. You would not have looked twice at the woman in the corner, except that she has new boots, a full jug, and a burn scar climbing her neck like ivy on a wall.\n\nIsolde Karr sees you and does not reach for anything. She pushes a second cup across the table with one finger.\n\n@Karr: Of all the yards. Sit down, then. I don't like talking to people's knees.\n\nShe has been drinking for some time, carefully, the way a person does who wants to be drunk and cannot quite manage it.\n\n@Karr: Four hundred crowns. That's what a live one fetches, if you were wondering. I've paid the forty-one households three years ahead. Ruddock's got a pension and a wrist that tells him when it'll rain.\n\n@Karr: And every morning I walk to the land agent's door, the one with the vineyard on his books, and I stand there, and I can't go in.\n\nShe turns the cup round and round.\n\n@Karr: It knocked the whole way south. In the wagon. Knock, knock, like a child at a door. Then at Vael it stopped, and I thought, good, it's died, that's that. I was _relieved_. Can you credit it?\n\n@Karr: It hadn't died. I looked. It had only stopped asking.",
+    "narrativeVariants": {
+      "flags.dragon_of_skell_outcome == 'bound'": "The Lamplighters' Yard is where the Capital's hired swords drink when they are between wars. You find it by following a taste of iron at the back of your teeth that has been getting stronger for three streets.\n\nIsolde Karr is in the corner, with new boots and a full jug and the burn scar climbing her neck. She sees you and goes grey.\n\n@Karr: No. Not you. They told me in the taprooms what you did on that hill. Said words at it. Made it a _promise_.\n\nShe pushes a second cup across with one finger. Her hand is not steady.\n\n@Karr: Four hundred crowns, a live one fetches. I've paid the forty-one households three years ahead. And every morning I walk to the land agent's door, the one with the vineyard, and I can't go in.\n\n@Karr: It knocked the whole way south. Knock, knock, like a child at a door. Then at Vael it stopped. I thought it had died, and I was _relieved_.\n\n@Karr: It hadn't died. It had only stopped asking.\n\nShe looks up at you, and you understand that she has been waiting, without knowing it, for exactly this: for somebody to come and collect.\n\n@Karr: You swore to find it. So. Here's me, found."
+    },
+    "choices": [
+      {
+        "id": "dragon_court_where",
+        "label": "\"Where is it now, Isolde?\"",
+        "preview": "Use her name. Ask the only question that matters.",
+        "aftermath": "@Karr: Lady Marrow's winter garden. Glass roof, orange trees in tubs, east side of her town house. There's a kitchen stair nobody watches, because who breaks into a house to steal a hot rock?\n\nShe says it all in one breath, like something she has rehearsed.\n\n@Karr: I'd come. I would. But if I'm seen, forty-one households lose the lady's good opinion, and she has a long memory. So that's what I am. Now you know the price of me exactly.\n\nShe does not look up as you go. But she says, to the cup:\n\n@Karr: It likes being hummed to. I found that out by accident. Don't tell anyone I knew.",
+        "outcomeSuccessNode": "dragon_court_glasshouse",
+        "effects": {
+          "npc.isolde_karr.trust": 1,
+          "run_history": "Learned from Captain Karr where the dragon's egg was being kept"
+        }
+      },
+      {
+        "id": "dragon_court_contempt",
+        "label": "\"You sold a child. Drink up. You can afford it.\"",
+        "preview": "Give her what she is asking for.",
+        "aftermath": "She takes it without flinching. She has been saying worse to herself.\n\n@Karr: Marrow's winter garden. East side, glass roof. Kitchen stair.\n\nShe throws it at you like a coin at a beggar, and you realise that your contempt was the fee, and she has just paid for it gladly.\n\n@Karr: Go on. Go and be better than me. Somebody ought to have the pleasure.",
+        "outcomeSuccessNode": "dragon_court_glasshouse",
+        "effects": {
+          "npc.isolde_karr.trust": -2,
+          "run_history": "Learned from Captain Karr where the dragon's egg was being kept"
+        }
+      },
+      {
+        "id": "dragon_court_walk_away",
+        "label": "Leave the cup where it is. There is a kingdom dying up the hill",
+        "preview": "One wrong at a time. This one is not yours.",
+        "aftermath": "@Karr: That's right. Leave it. Everybody does. That's how it got here.\n\nYou go out into the Capital's thin sunlight. Bells are being muffled all along the palace road, wrapped in black felt, for a king who has not died yet. You tell yourself that one hot stone under a glass roof is a small thing against that.\n\nThe iron taste, or the memory of smoke, stays in your mouth all day.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.dragon_egg_fate": "marrow",
+          "run_history": "Left the dragon's egg in Lady Marrow's keeping"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_court_glasshouse",
+    "arcId": "arc_dragon_aftermath",
+    "illustrationId": null,
+    "narrative": "The winter garden is the warmest room in the Capital. Orange trees stand in painted tubs under a roof of four hundred panes, and the air is so soft and wet that it beads on your skin.\n\nAt the centre, where a fountain ought to be, is a bed of raked charcoal in a brass surround. On it, in a cage of gilded bars with a lock no bigger than a thumbnail, sits the egg. Grey as unfired clay. Smaller than you remembered.\n\nSomeone is with it.\n\nCorenna Marrow has her sleeves rolled above the elbow and her court rings in a little heap on the fountain rim. She has both arms through the bars, and she is turning the egg a quarter-turn, slowly, the way a hen turns hers, and she is humming.\n\nShe hears you, and does not scream, and does not take her hands away.\n\n@Corenna: The servants won't go near it. Mother's bestiary says they must be turned, or the young one sticks to the shell. So.\n\nShe finishes the quarter-turn before she looks at you.\n\n@Corenna: She means it to hatch under a Marrow roof, hearing Marrow voices. A throne can be argued with. A dragon that comes when our house calls it can't. That is the whole plan. It is rather a good plan.\n\n@Corenna: It knocks when I hum. I've been thinking about what it is to be brought into a house for a purpose, before you've so much as opened your eyes. I didn't need to think long. I had notes.",
+    "choices": [
+      {
+        "id": "dragon_court_tell",
+        "label": "Tell her about Skell Ridge: the two cold eggs, the scraped hollow, the search",
+        "preview": "She has never been told whose it is.",
+        "requiredAttribute": "charisma",
+        "difficultyClass": 11,
+        "aftermath": "You tell it plainly. The fleeces carried up one at a time. The village turned over like a drawer. You do not soften the dead.\n\nShe listens with her hands still on the shell. When you have finished she takes them out of the cage, and from the heap of rings on the fountain rim she picks the smallest, a plain one, and turns it over. There is a key no bigger than a thumbnail soldered inside the band.\n\n@Corenna: Mother gave me the keeping of it. She said it would teach me to hold something valuable without becoming fond.\n\nShe fits the key.\n\n@Corenna: I am twenty-two years old and I have never once disobeyed her. I want you to know that, so that you understand what you are watching.",
+        "aftermathFailure": "You tell it badly. You are angry, and it comes out as a charge laid against her house, and a Marrow has been hearing those since the cradle. You watch her face close like a shutter.\n\n@Corenna: Everybody who comes to this house wants me to betray my mother for an excellent reason. They are always excellent. I've stopped being able to tell them apart.",
+        "outcomeSuccessNode": "dragon_court_freed",
+        "outcomeFailNode": "dragon_court_refused",
+        "effects": {
+          "npc.corenna_marrow.trust": 1
+        }
+      },
+      {
+        "id": "dragon_court_snatch",
+        "label": "The lock is the size of a thumbnail. Break it and go, while she is still deciding what you are",
+        "preview": "Do not make it her choice.",
+        "requiredAttribute": "dexterity",
+        "difficultyClass": 13,
+        "aftermath": "The lock gives at the second twist. The egg comes out against your chest, hot through your shirt, and something inside it lurches awake.\n\nCorenna Marrow has not moved. She stands with her wet hands hanging, watching you take it.\n\n@Corenna: I shall have to raise the house. I am going to count to a hundred first.\n\nHer voice shakes, and steadies.\n\n@Corenna: I should warn you that I count very slowly. One.",
+        "aftermathFailure": "The lock does not give. The bars ring like a struck glass, and somewhere below a door bangs, and boots start on the kitchen stair.\n\n@Corenna: Oh, you _fool_. I might have. If you'd asked, I might have.\n\nShe is already pulling you toward the garden door, the one the gardeners use, pushing you through it with both hands.",
+        "outcomeSuccessNode": "dragon_court_freed",
+        "outcomeFailNode": "dragon_court_refused",
+        "effects": {
+          "npc.lady_ysolde_marrow.trust": -1
+        }
+      },
+      {
+        "id": "dragon_court_leave_it",
+        "label": "Look at the two of them, the caged thing and the girl turning it, and go back down the stair",
+        "preview": "It is warm here, and tended. That may be all it can have.",
+        "aftermath": "@Corenna: You came all this way to look?\n\nYou tell her you came to see whether it was alone. It is not.\n\nShe does not answer. As you reach the stair the humming begins again behind you, low and tuneless, and under it, very faint, a knocking in time.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.dragon_egg_fate": "marrow",
+          "npc.corenna_marrow.trust": 1,
+          "run_history": "Left the dragon's egg in Corenna Marrow's care"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_court_freed",
+    "arcId": "arc_dragon_aftermath",
+    "illustrationId": null,
+    "narrative": "You go out through the Marrow kitchens with a dragon's egg inside your coat, past a scullion who looks at the bulge and decides she is not paid enough.\n\nIn the street it starts. Faint at first, then insistent, against your ribs: knock, knock. It has begun asking again.\n\nBrother Quill is at the Vael Gate, where your message told him to be, with a baker's handcart and a banked bread-oven on it that he has plainly bought outright with the Scriptorium's money. He has scorched a new set of sleeves.\n\n@Quill: Give it here. Gently. Oh, there you are. There you are.\n\nHe beds it down in the oven on a folded fleece. Lowfold wool, you see; he has carried a Lowfold fleece all the way to the Capital on the chance.\n\n@Quill: Nine days to Skell Ridge if the weather holds. I shall walk beside it the whole way and read to it. I am told they can hear.\n\nHe looks north, where there is nothing to see but roofs.\n\n@Quill: She went away over the burned peaks, the shepherds say. I don't know if she is alive. But I am going to put her child back in that hollow, on that fleece, on warm stone, and I am going to wait. A thing that searched six weeks will come back to look once more. I would stake my life on it. I rather am.",
+    "narrativeVariants": {
+      "flags.dragon_of_skell_outcome == 'bound'": "You go out through the Marrow kitchens with a dragon's egg inside your coat, past a scullion who looks at the bulge and decides she is not paid enough.\n\nIn the street it starts, against your ribs: knock, knock. It has begun asking again.\n\nAnd from very far away, nine days' walk to the north, something answers.\n\nIt comes as the taste of iron, and a pressure behind the eyes, and then a feeling you have no word for: as though a door that had been held shut against a gale had been allowed to open. You have to stop and put your hand on a wall. A carter asks if you are ill. You are laughing, and your face is wet.\n\n_And what was taken from thee shall be sought by me as though it were mine own._\n\nBrother Quill is at the Vael Gate with a baker's handcart and a banked bread-oven. He takes one look at you.\n\n@Quill: She knows. Doesn't she. She already knows.\n\nHe beds the egg down on a folded Lowfold fleece with hands that shake.\n\n@Quill: Nine days. I shall walk beside it and read to it. And when I get there I am going to stand in front of a dragon and tell her that a person kept a contract. I don't believe that has ever been written down before.",
+      "flags.dragon_of_skell_outcome == 'slain'": "You go out through the Marrow kitchens with a dragon's egg inside your coat, past a scullion who looks at the bulge and decides she is not paid enough.\n\nIn the street it starts, against your ribs: knock, knock. It has begun asking again.\n\nNobody is going to answer. You know that, and it does not. You stood in the Tally yard and gave a nod, and the only creature in the world this knocking is meant for died with her muzzle against a stable door.\n\nYou walk the length of the Capital with it going on and on against your heart.\n\nBrother Quill is at the Vael Gate with a baker's handcart and a banked bread-oven. He beds the egg down on a folded Lowfold fleece.\n\n@Quill: There you are. There, now.\n\n@Quill: I can't give it her. I've thought about what I can give it. Warmth. The right hill. The truth, when it is old enough, told by someone who was there and was sorry.\n\nHe looks at you over the oven door, not unkindly.\n\n@Quill: You could be one of the people who tells it. I think you had better be. I think that is what there is left to do."
+    },
+    "choices": [
+      {
+        "id": "dragon_court_freed_hum",
+        "label": "Before he closes the oven door, lean down and hum to it",
+        "preview": "Karr said it liked that. So did Corenna.",
+        "aftermath": "You have no tune. You hum anyway, low, the shape of a shearing song you heard once through a wall.\n\nThe knocking stops. Then it comes again, slower, in time.\n\n@Quill: Well. I shall add that to the footnote.\n\nHe shuts the door as you would close a nursery. You watch the handcart go out under the Vael Gate, an ink-stained man walking beside a bread-oven and talking to it, until the crowd closes over them.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.dragon_egg_fate": "freed",
+          "npc.ansel_quill.trust": 2,
+          "npc.lady_ysolde_marrow.trust": -2,
+          "npc.corenna_marrow.trust": 2,
+          "reputation.honor": 2,
+          "run_history": "Took the dragon's egg out of Lady Marrow's house and sent it home"
+        }
+      },
+      {
+        "id": "dragon_court_freed_go",
+        "label": "Tell him to go now, quickly, before the Marrow household is counted",
+        "preview": "Sentiment later. Distance first.",
+        "aftermath": "@Quill: Yes. Yes, quite right.\n\nHe goes. At the gate he looks back once and lifts a scorched sleeve, and then there is only the crowd.\n\nIt is some hours before you notice that you are still walking with one arm held across your chest, round a weight that is no longer there.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.dragon_egg_fate": "freed",
+          "npc.ansel_quill.trust": 1,
+          "npc.lady_ysolde_marrow.trust": -2,
+          "npc.corenna_marrow.trust": 2,
+          "reputation.honor": 2,
+          "run_history": "Took the dragon's egg out of Lady Marrow's house and sent it home"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_court_refused",
+    "arcId": "arc_dragon_aftermath",
+    "illustrationId": null,
+    "narrative": "You are in the lane behind the Marrow town house, with the gardeners' door shut at your back and the light going.\n\nYou did not get it. You say that to yourself once, plainly, because it is better said.\n\nThrough four hundred panes of glass you can still see the shape of her, small among the orange trees, standing by the brass cage with her arms wrapped round herself. Then she unwraps them. She pushes up her sleeves again. You watch Corenna Marrow put both hands back through the bars and bend her head, and though you cannot hear it, you know that she is humming.\n\nIt will hatch in that house. It will open its eyes on gilt bars and a girl who was also raised for a purpose, and who turns it faithfully every hour because nobody else will. That is not nothing. You are not sure it is enough.\n\nUp the hill the palace bells have begun, muffled in felt, one stroke at a time.",
+    "choices": [
+      {
+        "id": "dragon_court_refused_on",
+        "label": "Remember the house, the stair, and the size of the lock",
+        "preview": "Not today is not the same as never.",
+        "aftermath": "East side. Glass roof. A kitchen stair, and now a gardeners' door. You put it away with the other things you mean to come back for, and you go up the hill toward the bells.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.dragon_egg_fate": "marrow",
+          "npc.corenna_marrow.trust": 1,
+          "run_history": "Failed to free the dragon's egg from Lady Marrow's winter garden"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_court_quill",
+    "arcId": "arc_dragon_aftermath",
+    "illustrationId": null,
+    "narrative": "The Scriptorium at Vael keeps a house in the Capital for its petitioners, and the porter there greets you with the expression of a man who has had a difficult month.\n\n@Porter: The bakehouse. Round the back. Don't knock; it startles them, and then there's the sneezing.\n\nBrother Ansel Quill is sitting on a flour-sack with his back against the bread-oven. He is asleep. He has no eyebrows. Three habits hang on a line across the yard, each with a neat round hole burned through the chest.\n\nOn his lap, coiled nose to tail in the precise attitude of a cat, is something the size of a spring lamb. It is the grey of unfired clay, and damp-looking, and its wings are two crumpled leaves it has not learned the use of. When you come in it opens one eye, the colour of the inside of a forge, and regards you. Then it hiccups. A single spark goes up, and it watches it go with enormous interest.\n\n@Quill: Hm? Oh. Oh! It's you. Don't make any sudden — no, that's all right, it likes you. That's its liking face.\n\nHe does not get up. You gather that he cannot, without disturbing it, and that he has not been able to for some days.\n\n@Quill: It came on the road. Eleven days ago, in a hayrick, at four in the morning. I was the first thing it saw. I had read that this matters. I had not understood _how much_ it matters.\n\n@Quill: I am not naming it. It isn't mine to name. I have been very firm with myself about that.\n\nThe hatchling yawns, showing a great many teeth like new pins.\n\n@Quill: Stop that, Footnote.",
+    "narrativeVariants": {
+      "flags.dragon_of_skell_outcome == 'slain'": "The Scriptorium at Vael keeps a house in the Capital for its petitioners, and the porter there greets you with the expression of a man who has had a difficult month.\n\n@Porter: The bakehouse. Round the back. Go quiet. It's only just stopped.\n\nBrother Ansel Quill is sitting on a flour-sack with his back against the bread-oven. He has no eyebrows, and he has not slept. On his lap, coiled nose to tail, is something the size of a spring lamb, grey as unfired clay, with wings like two crumpled leaves.\n\n@Quill: It came on the road. Eleven days ago, at four in the morning. I was the first thing it saw.\n\nHe is stroking it between the eyes with one inky finger, over and over.\n\n@Quill: It cries at night. Not loud. A low, continuous sort of noise, like a great door moving on one hinge.\n\nYou know that sound. You heard it once from two hundred feet below, from a mother settled on cold eggs.\n\n@Quill: Nobody taught it that. It has never heard another of its kind. It is simply the noise they make for what is missing, and it came out of the shell already knowing there was something to miss.\n\nThe hatchling opens one eye, the colour of the inside of a forge, and looks at you. You were in the yard. It cannot know that. It hiccups, and a single spark goes up.\n\n@Quill: I am not naming it. I've been firm about that. Hush, Footnote. Hush, now."
+    },
+    "choices": [
+      {
+        "id": "dragon_court_quill_hold",
+        "label": "Ask if you can hold it",
+        "preview": "You carried it once, before it had a face.",
+        "outcomeSuccessNode": "dragon_court_footnote",
+        "effects": {
+          "npc.ansel_quill.trust": 1,
+          "world_flags.dragon_held_hatchling": true
+        }
+      },
+      {
+        "id": "dragon_court_quill_why",
+        "label": "\"Ansel. Why have you brought a dragon to the one city that will want to use it?\"",
+        "preview": "Somebody has to ask him.",
+        "aftermath": "@Quill: Because I am a clerk, and when a clerk is frightened he goes to get a piece of paper.\n\nHe laughs, a little wildly.\n\n@Quill: A Crown warrant of protection. I thought, if it is written down that this creature is under the King's peace, then nobody can cage it or sell it or point an engine at it. And I have been here nine days, and the King is dying, and three separate lords have sent men to ask how large it will grow and whether it can be taught to burn ships.",
+        "outcomeSuccessNode": "dragon_court_footnote",
+        "effects": {
+          "npc.ansel_quill.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_court_footnote",
+    "arcId": "arc_dragon_aftermath",
+    "illustrationId": null,
+    "narrative": "It weighs less than the egg did. That is the first surprise: all that knocking, all that heat, and what came out is mostly leg.\n\nIt climbs you without asking, hooks its chin over your shoulder, and goes boneless. Its heart is going very fast against your collarbone. It smells of hot bread and struck flint. After a moment it begins to make a small grinding noise, deep in its chest, and you understand that this is a thing a dragon does and that you are being purred at.\n\n@Quill: It only does that for me. And now you. I find I'm jealous, which is absurd.\n\nHe has got up at last, stiffly, and stands rubbing the feeling back into his legs.\n\n@Quill: I can't keep it here. I know that. The palace has started sending people. Yesterday it was a gentleman from Lady Marrow, with a cage on a cart, _in case I should find the care of it a burden_.\n\n@Quill: So I must take it somewhere. And I have sat in this bakehouse for nine days and I cannot decide, because every time I think of a place, I think of leaving it there.\n\nHe looks at the two of you, the creature asleep on your shoulder with a thread of smoke coming from one nostril.\n\n@Quill: You were on the ridge. You carried it before I did. Tell me where it belongs, and I'll believe you.",
+    "choices": [
+      {
+        "id": "dragon_footnote_lowfold",
+        "label": "\"Lowfold. Take it to Wren Calloway. She knows how to raise a thing that's lost its dam.\"",
+        "preview": "Give it to the shepherds.",
+        "aftermath": "@Quill: An orphan lamb goes to whoever has milk and patience. Yes. They have a word for it: a _cade_. A cade lamb follows the one who feeds it for the rest of its life.\n\nHe is nodding, faster and faster.\n\n@Quill: A village that grows up with a dragon in the fold. Children who are never taught the other word for her. Thirty years on, when somebody asks why it is happening again, it won't be.\n\nHe takes the hatchling back. It grumbles, and resettles, and puts its nose in his burnt sleeve.\n\n@Quill: I shall stay a season. To see it settled. Possibly two. They'll need someone to write it down.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.dragon_egg_fate": "lowfold",
+          "npc.ansel_quill.trust": 2,
+          "npc.wren_calloway.trust": 1,
+          "run_history": "Sent the dragon hatchling to be raised among the shepherds of Lowfold"
+        }
+      },
+      {
+        "id": "dragon_footnote_ridge",
+        "label": "\"The old forge. Its own hearth, on warm stone. It should grow up knowing what it is.\"",
+        "preview": "Give it back to the hill.",
+        "aftermath": "@Quill: Alone, though. Up there. With the wind.\n\nNot alone, you say. He has been firm about not naming it. He has not been firm about anything else.\n\nHe is quiet. Then he looks down at his own scorched chest, and at the creature, and you watch a clerk from Vael understand that he is going to live in a ruined dwarf-forge on top of a mountain.\n\n@Quill: I shall need a great deal more paper.\n\nHe says it bravely. The hatchling, back in his arms, hiccups a spark into his beard, and he puts it out with his thumb without seeming to notice he has learned how.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.dragon_egg_fate": "ridge",
+          "npc.ansel_quill.trust": 3,
+          "run_history": "Sent Brother Quill and the dragon hatchling to the old forge on Skell Ridge"
+        }
+      },
+      {
+        "id": "dragon_footnote_keep",
+        "label": "\"It belongs where it already is. It chose you, Ansel. Stop pretending it didn't.\"",
+        "preview": "Tell him what he cannot tell himself.",
+        "aftermath": "He opens his mouth to argue from authority and finds he has none.\n\n@Quill: I am forty-six. I have never kept so much as a cat. I correct footnotes.\n\nYou hand it back to him. It goes into his arms like water finding its level, and the grinding purr starts up again, louder.\n\n@Quill: Oh, _dear_.\n\nHe is weeping, quite openly, onto a dragon.\n\n@Quill: Then we'll go where they can't send carts. North, and then farther. I'll write when there's somewhere to write from. You will know the letter. There will be a hole burned in it.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.dragon_egg_fate": "quill_keeps",
+          "npc.ansel_quill.trust": 3,
+          "run_history": "Told Brother Quill the dragon hatchling was his to raise"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_tally_road",
+    "arcId": "arc_dragon_aftermath",
+    "illustrationId": null,
+    "narrative": "It is shearing-time when you come up the wool road again, and you would not know it for the same country.\n\nThe lower folds are green and loud. There are lambs on them, absurd, stiff-legged, running in gangs. The burned places on the hill have healed over into rings of grass brighter than the rest, the way a scar is paler than the skin.\n\nLowfold has new thatch, yellow as butter against the old grey. The Tally tower has a patch of fresh mortar a quarter of the way round. In every lane there are hurdles up and fleeces rolled, and the whole village smells of wool-grease and hot iron and sweat.\n\nNobody is watching the road. Why would they? You are in the middle of the lane before a shearer straightens from a ewe and shades her eyes, and then drops her blades in the straw.\n\nWren Calloway is taller. That is the first thing. She has her father's coat tied round her waist by the sleeves and a pair of shears through her belt, and she walks toward you the way she walked down that hill behind eleven sheep: steadily, as though hurrying might frighten something off.\n\n@Wren: I didn't ask you to come.\n\nShe stops an arm's length away.\n\n@Wren: I thought about asking. At the wall. I had it all ready to say, and then I didn't, because if I never asked then you couldn't not come. That's how I worked it.\n\nHer chin is not quite steady.\n\n@Wren: And here you are anyway, and I never got to find out if I was brave enough to ask.",
+    "narrativeVariants": {
+      "flags.dragon_promised_tally == true": "It is shearing-time when you come up the wool road again, and you would not know it for the same country.\n\nThe lower folds are green and loud. There are lambs on them, absurd, stiff-legged, running in gangs. The burned places on the hill have healed over into rings of grass brighter than the rest, the way a scar is paler than the skin.\n\nLowfold has new thatch, yellow as butter against the old grey. In every lane there are hurdles up and fleeces rolled, and the whole village smells of wool-grease and hot iron and sweat.\n\nSomebody _is_ watching the road. On the second wall, where you left her, a small figure is sitting with his legs dangling. He sees you and stands straight up on the capstones and yells down into the village in a voice that could turn a flock.\n\n@Pip: WREN! WREN, THEY CAME! I _SAID_!\n\nShe comes out of a shearing-shed with the blades still in her hand. She is taller. She has her father's coat tied round her waist by the sleeves. She walks up the lane toward you steadily, as though hurrying might frighten something off.\n\n@Wren: People say that. That's what I told you. People say they'll come back.\n\nShe stops an arm's length away. Her chin is not quite steady.\n\n@Wren: I've had him on that wall every morning since lambing. I told him not to. I told him you'd a whole realm to see to. I said it every single day, so that it'd be me that was right, and not him that was hurt."
+    },
+    "choices": [
+      {
+        "id": "dragon_tally_embrace",
+        "label": "Close the arm's length",
+        "preview": "She will not do it first. She has been the steady one for too long.",
+        "aftermath": "She holds on like someone who has not been held since a kitchen burned down. It is brief and fierce and smells of sheep. When she lets go she scrubs her face with her wrist, furious with it.\n\n@Wren: Right. Well. There's nineteen fleeces want rolling and you've got two hands.",
+        "outcomeSuccessNode": "dragon_tally_house",
+        "effects": {
+          "npc.wren_calloway.trust": 3
+        }
+      },
+      {
+        "id": "dragon_tally_wool",
+        "label": "Take the twist of wool out of the pocket over your heart, and show her you still have it",
+        "preview": "Yan, tan, tethera.",
+        "aftermath": "It has gone dark with handling, and the red thread has frayed. She looks at it lying in your palm, and at the pocket it came from.\n\n@Wren: You kept it there. The whole time.\n\nThe whole time.\n\nShe closes your fingers back over it with both her hands, hard, and cannot speak, and does not try to.",
+        "outcomeSuccessNode": "dragon_tally_house",
+        "effects": {
+          "npc.wren_calloway.trust": 4
+        }
+      },
+      {
+        "id": "dragon_tally_work",
+        "label": "\"You'd have been brave enough. Where do you want me?\"",
+        "preview": "Answer the thing she said, then get to work.",
+        "aftermath": "@Wren: Would I?\n\nShe considers it honestly, as she considers everything.\n\n@Wren: Aye. I think I would, now. Not then.\n\nShe jerks her head at the sheds, and you fall in beside her, and that is all the welcome there is, and it is a great deal.",
+        "outcomeSuccessNode": "dragon_tally_house",
+        "effects": {
+          "npc.wren_calloway.trust": 2
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_tally_house",
+    "arcId": "arc_dragon_aftermath",
+    "illustrationId": null,
+    "narrative": "The Calloway house was raised in a day. That is the custom: when a household burns out, every other household sends one pair of hands and one timber, and nobody goes home until there is a roof. The beams do not match. One is plainly a ship's spar, and nobody will say where Harl got it.\n\nIlse serves you from the pot first and herself last. But her own bowl is full this time, and she eats it.\n\nThere are four chairs at the table.\n\nThree of them are new, pale ash, pegged, good plain work. The fourth is black. It is one of the old ones, hauled out of the ruin, scorched from seat to finial, with one leg replaced in raw new wood so that it stands true. Nobody sits in it. The coat is not on its back; the coat is round Wren's waist. A sprig of rowan lies on the seat instead.\n\n@Ilse: Joss Harrow mended the leg. He'll not take anything for it. He comes Thursdays and sits on the step and doesn't say a great deal, and I give him his dinner. It suits us both.\n\nShe sees you looking at the chair.\n\n@Ilse: I thought I'd want it burned with the rest. Then I thought, no. It's been through it, the same as us. It can stand at the table with its mark on, the same as us.",
+    "narrativeVariants": {
+      "flags.dragon_ilse_vow == true": "The Calloway house was raised in a day. That is the custom: when a household burns out, every other household sends one pair of hands and one timber, and nobody goes home until there is a roof. The beams do not match.\n\nIlse meets you at the door. She looks at the grey scarf round your neck, which you have worn through two seasons and a kingdom's worth of weather, and she reaches up and straightens it, exactly as she did on the hayloft steps.\n\n@Ilse: You said she'd not be alone in it. I've heard the whole of what happened in that yard. From her, and from Dagna, and from Harl, who gets it wrong.\n\n@Ilse: She wasn't alone. You kept it. I don't know that anyone's kept a thing they said to me since Tam.\n\nShe serves you from the pot first. Her own bowl is full this time, and she eats it.\n\nThere are four chairs at the table. Three are new pale ash. The fourth is black, hauled out of the ruin, scorched from seat to finial, with one leg replaced in raw new wood so that it stands true. A sprig of rowan lies on the seat.\n\n@Ilse: It's been through it, the same as us. It can stand at the table with its mark on, the same as us.",
+      "flags.dragon_ilse_wall == true": "The Calloway house was raised in a day. That is the custom: when a household burns out, every other household sends one pair of hands and one timber, and nobody goes home until there is a roof. The beams do not match.\n\nIlse serves you from the pot first. Her own bowl is full this time, and she eats it.\n\nThere are four chairs at the table. Three are new pale ash. The fourth is black, hauled out of the ruin, scorched from seat to finial, with one leg replaced in raw new wood so that it stands true. A sprig of rowan lies on the seat.\n\n@Ilse: It's been through it, the same as us. It can stand at the table with its mark on.\n\nAfter the meal she takes you out, without explaining, to the corner where the drystone turns.\n\nThe pale worn place on the capstone is still there. Beside it, set into the wall where a through-stone was, are three small river pebbles, white, each no bigger than a hen's egg. They have been mortared in. It is the only mortar in a mile of drystone.\n\n@Ilse: You asked to see. Nobody ever had. After you'd gone I thought, well, if a stranger can look at it, I can.\n\n@Ilse: So I named them. Out loud, the once, with Wren stood by me. I'll not tell you the names; they're not for telling. But they've been said."
+    },
+    "choices": [
+      {
+        "id": "dragon_tally_house_rowan",
+        "label": "Ask what the rowan is for",
+        "preview": "There is always a reason, in Lowfold.",
+        "aftermath": "@Ilse: Keeps a place. If a body's gone droving and you don't know when they'll be back, you put rowan on their chair, so the house doesn't forget to expect them.\n\n@Ilse: I know he's not droving. I'm not soft in the head. But I found I'd sooner expect him and be wrong every night than stop.\n\nShe turns the sprig a little, so the berries face the door.",
+        "outcomeSuccessNode": "dragon_tally_pip",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "dragon_tally_house_eat",
+        "label": "Eat everything she gives you, and ask for more",
+        "preview": "The compliment she understands.",
+        "aftermath": "She fills the bowl again with a look of deep satisfaction, and then again. It is mutton and barley and it is the best thing you have eaten since the Capital.\n\n@Ilse: There. That's put some colour on you. They don't feed you, wherever it is you go.",
+        "outcomeSuccessNode": "dragon_tally_pip",
+        "effects": {
+          "npc.wren_calloway.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_tally_pip",
+    "arcId": "arc_dragon_aftermath",
+    "illustrationId": null,
+    "narrative": "Pip finds you at the wall after supper. He has grown the way boys do, all at once and unevenly, and lost two teeth at the front.\n\n@Pip: I'm eight now. I've got a ewe. Her name's Table.\n\nHe waits for you to ask.\n\n@Pip: Because I was under the table. When the bell went. Wren came and got me out from under, and I wouldn't let go the leg of it, and she had to carry me and I'd still got hold.\n\nHe climbs onto the capstones beside you, companionably, and swings his heels.\n\n@Pip: That was you, on the bell. Dagna says. I thought it was the tower shouting. I thought, the tower's shouting for _me_, it knows I'm under here.\n\n@Pip: I wasn't frightened after that. If the tower knew where I was, then somebody did.\n\nHe says it carelessly, looking at the hill. He has no idea what he has just handed you.",
+    "narrativeVariants": {
+      "flags.dragon_pip_rescue == 'carried_clear'": "Pip finds you at the wall after supper. He has grown the way boys do, all at once and unevenly, and lost two teeth at the front.\n\n@Pip: I'm eight now. I've got a ewe. Her name's Table.\n\nHe waits for you to ask.\n\n@Pip: Because I was under the table. When you came in. And Wren said I could have the first gimmer lamb for my own if I stopped asking to hear it again, so I named her that, so I wouldn't have to ask.\n\nHe climbs onto the capstones beside you, companionably, and swings his heels.\n\n@Pip: I remember it, you know. They think I don't. I remember the smoke had a lid on it. And the coat. And I remember thinking, that's a stranger, strangers don't come in for you. Only you did.\n\n@Pip: So now when there's somebody on the road I don't know, I think, well. They might.\n\nHe says it carelessly, looking at the hill. He has no idea what he has just handed you.",
+      "flags.dragon_pip_rescue == 'carried_burned'": "Pip finds you at the wall after supper. He has grown the way boys do, all at once and unevenly. He is wearing a shirt with the left sleeve buttoned to the wrist and the collar turned up high, on a warm evening.\n\n@Pip: I'm eight now. I've got a ewe. Her name's Table.\n\nHe climbs onto the capstones beside you. He uses his right hand for it, and the left one late and carefully, like a tool he is still learning.\n\n@Pip: Wren says you'll want to see. She says you'll have wondered.\n\nHe looks at you sidelong, to find out whether that is true. Then, with great ceremony, he unbuttons the cuff.\n\nThe scar runs from the back of his hand to above the elbow, and you know that it goes on from there up the side of his neck. It is pink and tight and shiny, ridged like the bark of a birch. The fingers do not open all the way.\n\n@Pip: It doesn't hurt. It pulls. The bonesetter says I'm to stretch it every day or it'll set like a claw, so I do, and I say the count while I do it.\n\n@Pip: Some of the lads call me Crackling. I hit one. Wren said I wasn't to hit them, I was to tell them how I got it and see who's laughing. But I don't know how to tell it. I was asleep for most of it.\n\nHe holds the arm out between you in the dusk, quite still.\n\n@Pip: You were there. What do I say?",
+      "flags.dragon_pip == 'burned'": "Pip finds you at the wall after supper. He has grown the way boys do, all at once and unevenly. He is wearing a shirt with the left sleeve buttoned to the wrist and the collar turned up high, on a warm evening.\n\n@Pip: I'm eight now. I've got a ewe. Her name's Table.\n\nHe climbs onto the capstones beside you. He uses his right hand for it, and the left one late and carefully, like a tool he is still learning.\n\n@Pip: Wren got me out. She went in on her knees. She's got one too, on her back, only she doesn't show anybody.\n\nHe looks at you sidelong, to find out whether that is true. Then, with great ceremony, he unbuttons the cuff.\n\nThe scar runs from the back of his hand to above the elbow, and you know that it goes on from there up the side of his neck. It is pink and tight and shiny, ridged like the bark of a birch. The fingers do not open all the way.\n\n@Pip: It doesn't hurt. It pulls. The bonesetter says I'm to stretch it every day or it'll set like a claw, so I do, and I say the count while I do it.\n\n@Pip: Some of the lads call me Crackling. I hit one. Wren said I wasn't to hit them, I was to tell them how I got it and see who's laughing. But I don't know how to tell it. I was asleep for most of it.\n\nHe holds the arm out between you in the dusk, quite still.\n\n@Pip: You were at the engine that night. You saw her come down. What do I say?"
+    },
+    "choices": [
+      {
+        "id": "dragon_tally_pip_story",
+        "label": "\"You say: I was seven, the roof came down, and I held on to my dog and didn't let go.\"",
+        "preview": "Give him the true telling. He has earned one.",
+        "aftermath": "@Pip: I _did_ hold on to her.\n\nHe says it wonderingly, as if you had found something in his own pocket.\n\n@Pip: I did. I had both arms round her. I didn't know that was a thing you could say.\n\nHe says it over under his breath, twice, getting the weight of it. Then he slides down off the wall and goes off toward the lane where the other boys are, not running, with his sleeve still rolled.",
+        "outcomeSuccessNode": "dragon_tally_count",
+        "effects": {
+          "world_flags.dragon_pip_story": true,
+          "npc.wren_calloway.trust": 2,
+          "reputation.honor": 1
+        },
+        "condition": "flags.dragon_pip == 'burned'"
+      },
+      {
+        "id": "dragon_tally_pip_sorry",
+        "label": "\"I'm sorry I wasn't faster, Pip.\"",
+        "condition": "flags.dragon_pip_rescue == 'carried_burned'",
+        "preview": "You have been carrying it. Say it to the person it belongs to.",
+        "aftermath": "He looks at you as though you had said something in another language.\n\n@Pip: Faster than what?\n\n@Pip: Nobody else came _at all_.\n\nHe rolls his sleeve down, businesslike, and pats your knee twice with the scarred hand, as he has seen his mother do to people who are being foolish.\n\n@Pip: You're all right. Don't be daft.\n\nIt is absolution from an eight-year-old on a wall, and it is complete, and you had not known how much you needed it until it was given.",
+        "outcomeSuccessNode": "dragon_tally_count",
+        "effects": {
+          "world_flags.dragon_pip_forgave": true,
+          "npc.wren_calloway.trust": 1
+        }
+      },
+      {
+        "id": "dragon_tally_pip_table",
+        "label": "Ask to be introduced to Table",
+        "preview": "The most important thing he owns.",
+        "aftermath": "Table is a small, cross-looking ewe with one black ear. Pip explains her at length: her dam, her faults, her tendency to bite. She bites you. He is delighted.\n\n@Pip: She does that to people she likes. She did it to Wren's finger and Wren said a word.\n\nYou are permitted to hold the bucket. It is the highest honour in his gift, and he watches you do it with a judge's eye.",
+        "outcomeSuccessNode": "dragon_tally_count",
+        "effects": {
+          "npc.wren_calloway.trust": 1
+        }
+      },
+      {
+        "id": "dragon_tally_pip_sit",
+        "label": "Sit on the wall with him and watch the hill go dark",
+        "preview": "He did not come out here to be answered.",
+        "aftermath": "You sit. He leans against your arm without seeming to notice he has done it, the way a lamb leans on whatever is nearest and warm. After a while he starts on the count, under his breath, not counting anything. Just to hear it.",
+        "outcomeSuccessNode": "dragon_tally_count",
+        "effects": {
+          "npc.wren_calloway.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_tally_count",
+    "arcId": "arc_dragon_aftermath",
+    "illustrationId": null,
+    "narrative": "The Tally Bell rings at noon, once, and Lowfold comes to the yard.\n\nDagna Holt stands on the tower step with the great book open on a trestle. The stones under her feet are still stained dark in a long streak that no scrubbing has shifted. Each household comes forward in turn, the head of it, and speaks its number, and the yard answers _Counted_.\n\n@Dagna: Harl.\n\n@Harl: Thirty-one.\n\nCounted.\n\n@Dagna: Penn. No household. One soul, Aldith, hired. Counted out.\n\nThe yard says it back, quietly. Joss Harrow, at the front, says it a beat after everyone else.\n\n@Dagna: Calloway.\n\nNobody moves. Ilse is looking at her daughter. And you understand, as the yard does, that for nineteen years a man has walked up to that step, and that the next person to do it will be telling the whole of Lowfold he is not coming.\n\nWren unties the coat from her waist. She puts it on, properly, arms through the sleeves. She walks to the step.\n\n@Dagna: The warden's ruling stands. Counts taken as at lambing last, this one year. Sixty, Calloway.\n\n@Wren: No.\n\nA stir.\n\n@Wren: I'll not be counted for sheep I haven't got. Da never took a number he'd not earned. Eleven ewes that came down off the hill. Six lambs living. Seventeen.\n\nSeventeen. Three short of twenty. Three short of the high pasture, and she has said it herself, aloud, in her father's coat, because the other thing was charity.\n\nThe yard is silent. Dagna's pen is above the page.",
+    "choices": [
+      {
+        "id": "dragon_tally_wait",
+        "label": "Say nothing. This is Lowfold's yard, and Lowfold has not finished",
+        "preview": "Trust them.",
+        "aftermath": "The silence goes on just long enough to be terrible.\n\n@Harl: Warden. Point of order. I lent three ewes to Calloway, Tuesday. Forgot to mention. Thirty-one's wrong. Twenty-eight.\n\n@Dagna: Did you.\n\n@Harl: Aye. Clean went out of my head.\n\n@Old Shearer: And I lent her the one. Black-faced. Meant to say.\n\n@Joss: Two. From Harrow. For the chair-leg. She overpaid.\n\nIt goes round the yard like the cup in a shearing-shed. One. Two. One. A widow with nine sheep to her name lends one of them. Dagna writes, and writes, and does not look up, and her mouth is doing something complicated.\n\n@Dagna: Calloway. Forty-four. Lent, not given. To be returned in lambs.\n\n@Wren: In lambs.\n\nIt is all she can get out. Counted, says Lowfold, like a wave coming in.",
+        "outcomeSuccessNode": "dragon_tally_ridge",
+        "effects": {
+          "reputation.commonfolk": 2,
+          "world_flags.dragon_tally": "village"
+        }
+      },
+      {
+        "id": "dragon_tally_buy",
+        "label": "Step out to the Guild drover at the back of the yard and buy three ewes, now (-15 Gold)",
+        "condition": "gold >= 15",
+        "preview": "Make up the number before the pen comes down.",
+        "aftermath": "The drover has never sold three sheep so fast or been glared at by so many people while doing it. You walk them to the step on a halter of your own belt.\n\nWren's face goes white, then red.\n\n@Wren: I said I'd not take a number I hadn't —\n\nNot given, you say. Lent. You expect lambs.\n\nShe stares at you. Behind her, Harl clears his throat and announces that now he thinks of it he lent three as well, Tuesday, and then the whole yard is at it, one and two and one, and Dagna is writing as fast as the pen will go.\n\n@Dagna: Calloway. Forty-seven. Lent, not given.\n\n@Wren: You'll get your lambs. Every one of you. And _you_, three of the best, if I have to carry them to wherever you are.\n\nCounted, says Lowfold.",
+        "outcomeSuccessNode": "dragon_tally_ridge",
+        "effects": {
+          "gold": -15,
+          "npc.wren_calloway.trust": 2,
+          "reputation.commonfolk": 3,
+          "world_flags.dragon_tally": "bought"
+        }
+      },
+      {
+        "id": "dragon_tally_speak",
+        "label": "\"Warden. I'd like Tam Calloway's count spoken. One stone, thrown, with his daughter behind him.\"",
+        "preview": "Nobody has said his name in this yard.",
+        "aftermath": "It is not in any grazing law. Dagna Holt looks at you for a long moment over the book.\n\n@Dagna: Calloway, Tam. One soul. Head of household, nineteen Tallies. Died on Long Intake between a dragon and his child.\n\nShe writes it. In the Tally book, in ink, where it will be read out every year that Lowfold stands.\n\n@Dagna: Counted out.\n\nThe yard says it. Ilse says it. Wren, on the step in his coat, says it last, and it is the first time she has said goodbye to him in front of anyone.\n\nThen Harl coughs, and mentions three ewes he lent on Tuesday and forgot, and it goes round the yard, one and two and one, until Dagna's pen stops at forty-four.\n\n@Dagna: Lent, not given. Counted.",
+        "outcomeSuccessNode": "dragon_tally_ridge",
+        "effects": {
+          "npc.wren_calloway.trust": 3,
+          "npc.dagna_holt.trust": 2,
+          "reputation.honor": 1,
+          "world_flags.dragon_tally": "tam"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_tally_ridge",
+    "arcId": "arc_dragon_aftermath",
+    "illustrationId": null,
+    "narrative": "In the long light after the Tally, Wren takes you up as far as the third wall.\n\nThere is snow on the crown of Skell Ridge. In June. It lies in the old forge-mouths like wool caught in a fence. No vapour rises there. The moss that grew bright as paint round the vents has gone brown.\n\n@Wren: Dagna comes up here most evenings. Just stands. Looking north.\n\nNorth, where she went: over the peaks the war burned bare, where there is nothing warm at all.\n\n@Wren: I thought I'd be glad of an empty hill. I am, in the day. I take the flock to Long Intake and nothing comes. It's what I wanted.\n\nShe leans on the wall.\n\n@Wren: Then of an evening I look up, and it's just a cold hill with a hole in it, and I think of her out there with nowhere. And I've the cairn, and Mam, and Pip, and forty-odd sheep that aren't even mine.\n\n@Wren: We put her out and we got to keep everything. I don't know what that makes us. I'd not undo it. I just don't think we're allowed to call it winning.",
+    "narrativeVariants": {
+      "flags.dragon_egg_fate == 'lowfold'": "In the long light after the Tally, Wren does not take you up the hill. She takes you to the Calloway barn, with a finger on her lips.\n\nIn the lambing-pen, in deep straw, a dozen cade lambs are asleep in a heap, the orphans and the third-of-triplets, the ones raised by hand. In the middle of the heap, with a lamb's chin on its back and its own chin on another lamb's rump, is something the grey of unfired clay.\n\nIt is the size of a sheepdog now. Its wings are folded properly. A thread of smoke goes up from one nostril with each breath, and the lambs have arranged themselves round it as they would round a warm stone.\n\n@Wren: Quill brought her at the turn of the year. Stood in the lane with a bread-oven on a handcart and said you'd sent him. I thought he'd gone soft.\n\n@Wren: She follows me. To the folds, to the beck. Stands at the wall and watches the flock, and if a ewe strays she goes round and puts it back. Nobody taught her. She just saw the dog do it.\n\nShe is whispering, and her face in the half-dark is lit with a kind of astonished tenderness she would be mortified to know was showing.\n\n@Wren: Pip named her. He wasn't let, and he did it anyway. He calls her Yan. Because she's the first. He says there'll be more one day, and they'll need counting.",
+      "flags.dragon_of_skell_outcome == 'appeased'": "In the long light after the Tally, Wren takes you up as far as the third wall.\n\nNineteen fleeces lie along it, rolled and tied, one from every twentieth sheep in Lowfold. The tithe. Or the rent.\n\n@Wren: We leave them at shearing. In the morning they're gone. Nobody's ever seen her take them. Dagna says that's manners.\n\nOn the crown of the ridge a thread of vapour goes straight up into the still evening. And as you watch, something lifts off the top: wide, unhurried, the colour of old iron in the low sun. Behind it, a beat late, wobbling badly, comes a second shape a quarter the size.\n\nThe small one cannot yet hold a line. It slips sideways, overcorrects, flaps like a dropped glove. The great one circles back, gets beneath it, and you see her rise very slightly so that the small one finds itself, for a moment, carried.\n\nWren is watching with her hand tight on the capstone.\n\n@Wren: That's what she was looking for. All that time. That.\n\n@Wren: Da used to walk backwards in front of me on the scree. When I was small. So if I went, I'd go into him.\n\nShe does not say anything else for a long while. The two shapes go round, and round, above a hill with sheep on it.",
+      "flags.dragon_of_skell_outcome == 'bound'": "In the long light after the Tally, Wren takes you up as far as the third wall.\n\nOver the Tally door, as you left the yard, you saw the new lintel: three verses, cut deep, in plain letters a shepherd can read. _By flame given and flame returned._ Quill's work. Children were sounding it out.\n\nOn the crown of the ridge a thread of vapour goes straight up into the still evening. The taste of iron comes up behind your teeth, and you know before you see her.\n\nShe does not circle. She comes straight down the face of the hill and lands on the turf above the third wall, forty paces off, and folds her wings, and looks at you with the clouded eye.\n\nThe sheep in the fold beside her go on grazing.\n\n@Wren: She does that. Comes and sits. The first time I near died. Now I just say good evening.\n\n@Wren: Good evening.\n\nThe great head dips an inch. Then it turns to you, and holds, and the pressure builds behind your eyes: not words, but something with the cadence of a line from the stones. An accounting. She is telling you the terms are being kept on her side, and asking, as a party to a contract may, after yours.",
+      "flags.dragon_of_skell_outcome == 'slain'": "In the long light after the Tally, Wren takes you up as far as the third wall.\n\nBehind you, on the tower, the skull faces the ridge. Somebody has put a twist of wool in its jaw. You asked who. Nobody knew, or nobody would say; but it is fresh, and it is not the first.\n\nThe high pasture is safe. The flock is on Long Intake and nothing comes. The forge-mouths on the crown still breathe their warm air out into the evening, for no one.\n\n@Wren: I go up, sometimes. To the nest. I shouldn't. The fleeces are still in it. She'd trodden them so flat they've kept the shape of her.\n\n@Wren: I thought when she was dead I'd stop seeing Da throw that stone. I do see it less. Now I see her crossing the yard. So I've swapped one for the other, and I don't know that it's a better bargain.\n\nShe picks at the moss on the wall.\n\n@Wren: I was glad. I want you to know that. When the bolt went in, I was glad right through. I'm not going to pretend I was better than I was.\n\n@Wren: I just hadn't known you could be glad of a thing and have it be wrong at the same time. I thought it'd be one or the other. Nobody tells you it can be both."
+    },
+    "choices": [
+      {
+        "id": "dragon_tally_ridge_stay",
+        "label": "Stay at the wall with her until the light is gone",
+        "preview": "There is nothing to add.",
+        "aftermath": "You stay. The swifts come out. Down in Lowfold somebody has started a fiddle, badly, for the Tally dance, and the sound comes up thin and brave over the folds.\n\n@Wren: Yan, tan, tethera.\n\nShe is counting the lit windows.\n\n@Wren: All there.",
+        "outcomeSuccessNode": "dragon_tally_leave",
+        "effects": {
+          "npc.wren_calloway.trust": 2
+        }
+      },
+      {
+        "id": "dragon_tally_ridge_say",
+        "label": "\"You said you'd only ever seen her while you were running. You've looked now.\"",
+        "preview": "Remind her how far she has come.",
+        "aftermath": "@Wren: I did say that. On the way up, that first night.\n\nShe turns it over.\n\n@Wren: I was so frightened of her I thought looking would kill me. And then I looked, and what it did was make everything more _complicated_, and I've been cross about it ever since.\n\nShe laughs, properly, for the first time since you have known her. It is loud and tuneless. It is, you would bet any money, exactly her father's.",
+        "outcomeSuccessNode": "dragon_tally_leave",
+        "effects": {
+          "npc.wren_calloway.trust": 3
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_tally_leave",
+    "arcId": "arc_dragon_aftermath",
+    "illustrationId": null,
+    "narrative": "You leave before the dance is over, because otherwise you will not leave.\n\nThey do not make a ceremony of it. Ilse puts a parcel of cold mutton in your pack without asking. Dagna Holt shakes your hand, once, with her one hand, and says that if you see anyone at the Capital you may tell them the matter of her pension is no longer under review, as she has stopped wanting it. Pip is asleep across two chairs with the dog.\n\nWren walks you to the second wall. She has always walked you to the second wall. This time she climbs up and sits on it, where her brother sat all spring.\n\n@Wren: I'll not ask you to come back. Same as before.\n\n@Wren: But there'll be rowan on the fourth chair. It's Da's, and it's for him. Only Mam says a sprig'll do for two, if the two aren't fussy.\n\nShe does not look at you while she says it. She looks at the road, the long pale line of it going down into the dark toward everything that is still waiting for you: a throne, a coast, strange sails.\n\n@Wren: So the house'll expect you. That's all. You needn't do anything about it.\n\nBehind her the Tally tower stands against the last green of the sky, and the fiddle goes on, and somewhere a ewe is calling a lamb that answers at once.",
+    "choices": [
+      {
+        "id": "dragon_tally_leave_royal",
+        "label": "Go down the road, toward the Capital and the vigil that is owed there",
+        "condition": "origin.royal == true",
+        "preview": "The house will expect you.",
+        "aftermath": "You do not say goodbye, because in Lowfold you do not thank people and it seems to be the same rule. You raise one hand, not waving. From the wall, she raises hers.",
+        "outcomeSuccessNode": "royal_last_vigil",
+        "effects": {
+          "world_flags.dragon_tally_attended": true,
+          "run_history": "Returned to Lowfold for the Tally, and was counted"
+        }
+      },
+      {
+        "id": "dragon_tally_leave_west",
+        "label": "Go down the road, west, toward the strange sails",
+        "condition": "origin.royal == false",
+        "preview": "The house will expect you.",
+        "aftermath": "You do not say goodbye, because in Lowfold you do not thank people and it seems to be the same rule. You raise one hand, not waving. From the wall, she raises hers.",
+        "outcomeSuccessNode": "event6_strange_sails",
+        "effects": {
+          "world_flags.dragon_tally_attended": true,
+          "run_history": "Returned to Lowfold for the Tally, and was counted"
+        }
+      }
+    ]
+  }
+]

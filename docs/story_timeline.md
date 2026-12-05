@@ -40,3 +40,11 @@ new content does not leave a coda with nowhere to go.
 - `bound` is already paid off once: `invasion_call_dragon` in
   `event6_beachhead`. A `bound` run without the egg also carries an unpaid
   promise to find the dragon's child; nothing reads that yet.
+- `dragon_egg_fate` (set by the endings, then by the court scenes):
+  `home`, `karr`, `quill` going in; `freed`, `marrow`, `lowfold`, `ridge`,
+  `quill_keeps` coming out of Event 5. Only `lowfold` is read so far (the
+  Tally return shows the hatchling in the Calloway barn).
+- `dragon_pip_rescue`: `carried_clear` or `carried_burned` when the player
+  went into the house; unset otherwise. `dragon_cairn`, `dragon_joss`,
+  `dragon_ilse_vow`, `dragon_ilse_wall` record the smaller emotional choices
+  and are read by the Tally return.

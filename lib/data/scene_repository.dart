@@ -4,12 +4,12 @@ import 'package:flutter/services.dart' show rootBundle;
 import '../models/scene_node.dart';
 
 /// Loads scene JSON files bundled under assets/scenes/ and gives fast
-/// lookup by sceneId. Add new files to the [_sceneFiles] list AND to
+/// lookup by sceneId. Add new files to the [sceneFiles] list AND to
 /// pubspec.yaml's assets section when you add new chapters.
 class SceneRepository {
   final Map<String, SceneNode> _scenesById = {};
 
-  static const List<String> _sceneFiles = [
+  static const List<String> sceneFiles = [
     'assets/scenes/prologue.json',
     // PROBLEM: origin intros were a single scene each, far short of the
     // rule-10 density floor (15-20 real choice points before the first
@@ -59,6 +59,9 @@ class SceneRepository {
     // codas and the Plague: every choice that used to lead straight to
     // event4_cough now leads to dragon_smoke, and dragon_coda hands on.
     'assets/scenes/event_dragon_skell_ridge.json',
+    // Optional returns to the dragon's cast: the egg at court (entered
+    // from event5_kings_health) and the Lowfold Tally (from event5_coda).
+    'assets/scenes/dragon_aftermath_routes.json',
     'assets/scenes/event4_hollow_plague.json',
     'assets/scenes/event5_succession_crisis.json',
     'assets/scenes/event6_salt_sea_invasion.json',
@@ -67,7 +70,7 @@ class SceneRepository {
   ];
 
   Future<void> loadAll() async {
-    for (final path in _sceneFiles) {
+    for (final path in sceneFiles) {
       final raw = await rootBundle.loadString(path);
       final decoded = jsonDecode(raw);
 

@@ -96,10 +96,15 @@ Build these before adding more world events or combat systems.
 
 ## Priority 2 — interludes and lore density
 
-- [ ] Dragon follow-ups: pay off the orphaned or stolen egg (Quill, Karr,
-  Marrow's court) in Event 5; a Tally return scene for `dragon_promised_tally`;
-  Wren and Pip (`dragon_pip`) in a later coda. The event is under rule 10's
-  20-30 choice-point floor and can take a texture pass.
+- [x] Dragon event texture pass: burial, Ilse's request, the cairn on Long
+  Intake, the cellar before the last night (41 scenes, 21-23 on any path).
+- [x] Egg at court (entered from `event5_kings_health`) and the Lowfold Tally
+  return (entered from `event5_coda`): `dragon_aftermath_routes.json`.
+- [ ] Nothing yet reads `dragon_egg_fate` values `freed`, `ridge`,
+  `quill_keeps` or `marrow` after Event 5. `marrow` (a dragon hatched in
+  Lady Marrow's house) wants a consequence in Events 6-7.
+- [ ] `origin_prologues.json` (18 scenes) is not loaded and nothing links to
+  it. Wire it or delete it.
 - [ ] The remaining catalogued minor events are still unauthored: Counterfeit
   Coin Crisis, Undead Stirring, Royal Wedding/Funeral, Comet Year, Mercenary
   Company War.
@@ -123,8 +128,9 @@ Build these before adding more world events or combat systems.
 - [ ] Add a relationship journal page with last meaningful interaction, route
   state, and remembered promises.
 - [ ] Add an accessibility/reduced-motion setting for text and button motion.
-- [ ] Add a scene-authoring validator that checks all targets, NPC IDs, flags,
-  and unreachable choices in CI.
+- [x] `test/scene_graph_test.dart` checks every scene file is loaded, every
+  target exists and every condition is readable. Not yet covered:
+  reachability and NPC ids.
 
 ## Priority 4 — playtesting and polish
 

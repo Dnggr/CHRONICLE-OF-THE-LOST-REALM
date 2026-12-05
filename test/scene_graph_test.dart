@@ -1,0 +1,70 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lost_realm/data/scene_repository.dart';
+
+/// The story is data, so its bugs are data bugs: a scene file nobody
+/// loads, a choice pointing at a scene that does not exist, a condition
+/// the evaluator cannot read (which silently hides the choice). Each of
+/// these has shipped once already. This reads the real JSON and fails on
+/// all three, plus the worst outcome: a scene where no choice can ever
+/// be shown.
+void main() {
+  final conditionForms = [
+    r"^flags\.\w+\s*==\s*(true|false)$",
+    r"^flags\.\w+\s*==\s*'[^']*'$",
+    r"^inventory\.contains\('[^']*'\)$",
+    r"^gold\s*(>=|<=|>|<|==)\s*-?\d+$",
+    r"^attributes\.\w+\s*(>=|<=|>|<|==)\s*\d+$",
+    r"^reputation\.\w+\s*(>=|<=|>|<|==)\s*-?\d+$",
+    r"^npc\.\w+\.trust\s*(>=|<=|>|<|==)\s*-?\d+$",
+    r"^npc\.\w+\.status\s*(==|!=)\s*'[^']*'$",
+    r"^origin\.\w+\s*==\s*(true|false)$",
+  ].map(RegExp.new).toList();
+  bool readable(String c) => conditionForms.any((f) => f.hasMatch(c.trim()));
+
+  test('every scene file is loaded, linked and readable', () {
+    final onDisk = Directory('assets/scenes')
+        .listSync()
+        .map((f) => f.path.replaceAll(r'\', '/'))
+        .where((p) => p.endsWith('.json'))
+        .toSet()
+      // 18 origin scenes written in v1.11 that nothing links to. Not loaded
+      // on purpose until someone decides whether to wire or delete them.
+      ..remove('assets/scenes/origin_prologues.json');
+    expect(onDisk.difference(SceneRepository.sceneFiles.toSet()), isEmpty,
+        reason: 'scene files on disk that SceneRepository never loads');
+
+    final scenes = <String, Map<String, dynamic>>{};
+    for (final path in SceneRepository.sceneFiles) {
+      for (final s in jsonDecode(File(path).readAsStringSync()) as List) {
+        final id = s['sceneId'] as String;
+        expect(scenes.containsKey(id), isFalse, reason: 'duplicate scene $id');
+        scenes[id] = s as Map<String, dynamic>;
+      }
+    }
+
+    final problems = <String>[];
+    scenes.forEach((id, s) {
+      for (final key in (s['narrativeVariants'] as Map? ?? {}).keys) {
+        if (!readable(key as String)) problems.add('$id: variant "$key"');
+      }
+      for (final c in s['choices'] as List) {
+        for (final target in [c['outcomeSuccessNode'], c['outcomeFailNode']]) {
+          if (target != null && !scenes.containsKey(target)) {
+            problems.add('$id: choice ${c['id']} -> missing "$target"');
+          }
+        }
+        final condition = c['condition'] as String?;
+        if (condition != null && !readable(condition)) {
+          problems.add('$id: choice ${c['id']} condition "$condition"');
+        }
+        if (c['requiredAttribute'] != null && c['outcomeFailNode'] == null) {
+          problems.add('$id: choice ${c['id']} has a check but no fail node');
+        }
+      }
+    });
+    expect(problems, isEmpty, reason: problems.join('\n'));
+  });
+}

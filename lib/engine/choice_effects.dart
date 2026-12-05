@@ -47,7 +47,7 @@ void applyChoiceEffects(
       // mechanical weight behind it.
       // SOLUTION: appends a single item name to inventory, same
       // list Archetype/EquipmentKit starting gear already populates.
-      character.inventory.add(value as String);
+      character.take(value as String);
     } else if (key == 'health') {
       // A delta, like gold. Clamped to 0..max; at 0 the run ends (see
       // CharacterState.isDead), with the choice's fatalCause if it has one.

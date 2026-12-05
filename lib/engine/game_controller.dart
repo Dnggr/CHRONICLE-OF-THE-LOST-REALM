@@ -10,6 +10,7 @@ import '../models/scene_log_entry.dart';
 import '../models/scene_node.dart';
 import '../models/world_history.dart';
 import '../data/enemies.dart';
+import '../data/items.dart';
 import 'battle.dart';
 import 'condition_evaluator.dart';
 import 'dice_roller.dart';
@@ -238,6 +239,7 @@ class GameController extends ChangeNotifier {
     _loadCurrentScene();
     sceneLog = []; // fresh scroll for a fresh life
     _appendCurrentSceneToLog();
+    await _collect(character!);
     await SaveManager.saveRun(character!);
     screen = AppScreen.playing;
     notifyListeners();
@@ -344,6 +346,7 @@ class GameController extends ChangeNotifier {
       // never waits extra; a fast one still shows the confirm state
       // long enough to register.
       await Future.wait([
+        _collect(activeCharacter),
         SaveManager.saveRun(activeCharacter),
         minFeedback,
       ]);
@@ -379,6 +382,27 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Wears [item] in its slot. Tapping what is already worn takes it off.
+  Future<void> equip(String item) async {
+    final hero = character;
+    if (hero == null) return;
+    final slot = Items.byName(item).slot.name;
+    if (hero.equipped[slot] == item) {
+      hero.equipped.remove(slot);
+    } else {
+      hero.equipped[slot] = item;
+    }
+    await SaveManager.saveRun(hero);
+    notifyListeners();
+  }
+
+  /// Remembers what this hero holds in the collection that outlives them.
+  Future<void> _collect(CharacterState hero) async {
+    if (world.collected.containsAll(hero.inventory)) return;
+    world.collected.addAll(hero.inventory);
+    await SaveManager.saveWorld(world);
+  }
+
   Future<void> finishBattle() async {
     final fight = battle;
     final choice = _battleChoice;
@@ -391,15 +415,23 @@ class GameController extends ChangeNotifier {
       await _handleDeath(fight.enemy.deathCause);
       return;
     }
+    final loot = fight.enemy.loot;
+    final looted =
+        fight.won && loot != null && !activeCharacter.inventory.contains(loot);
+    if (looted) activeCharacter.take(loot);
     if (sceneLog.isNotEmpty) {
-      sceneLog.last.chosenAftermath = fight.won
+      final aftermath = fight.won
           ? choice.aftermath
           : (choice.aftermathFailure ?? choice.aftermath);
+      sceneLog.last.chosenAftermath = looted
+          ? '${aftermath ?? ''}\n\nYou take the $loot. It is in your pack.'.trim()
+          : aftermath;
     }
     activeCharacter.currentSceneId = fight.won
         ? choice.outcomeSuccessNode
         : (choice.outcomeFailNode ?? choice.outcomeSuccessNode);
     _loadCurrentScene();
+    await _collect(activeCharacter);
     await SaveManager.saveRun(activeCharacter);
     _appendCurrentSceneToLog();
     notifyListeners();

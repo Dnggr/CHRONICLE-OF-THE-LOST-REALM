@@ -1,6 +1,7 @@
 import '../data/archetypes.dart';
 import '../data/backgrounds.dart';
 import '../data/equipment_kits.dart';
+import '../data/items.dart';
 import '../data/traits.dart';
 
 /// The active playthrough's character. This is wiped/reset on death -
@@ -37,6 +38,20 @@ class CharacterState {
   int healthMax;
   int gold;
   List<String> inventory;
+
+  /// Slot name (weapon, armor, artifact) to the item worn there.
+  Map<String, String> equipped;
+
+  /// Picks an item up, and wears it if that slot is empty.
+  void take(String name) {
+    inventory.add(name);
+    final slot = Items.byName(name).slot;
+    if (slot != ItemSlot.keepsake) equipped.putIfAbsent(slot.name, () => name);
+  }
+
+  /// Sum of one bonus across everything worn.
+  int gear(int Function(Item) stat) =>
+      equipped.values.fold(0, (sum, name) => sum + stat(Items.byName(name)));
   List<String> statusEffects;
 
   /// Set once at character creation from Archetype + Background + Trait
@@ -83,6 +98,7 @@ class CharacterState {
     this.healthMax = 100,
     this.gold = 10,
     List<String>? inventory,
+    Map<String, String>? equipped,
     List<String>? statusEffects,
     List<String>? originTags,
     Map<String, int>? reputation,
@@ -100,6 +116,7 @@ class CharacterState {
               'constitution': 10,
             },
         inventory = inventory ?? [],
+        equipped = equipped ?? {},
         statusEffects = statusEffects ?? [],
         originTags = originTags ?? [],
         reputation = reputation ??
@@ -157,16 +174,17 @@ class CharacterState {
       trait.id,
     ];
 
-    return CharacterState(
+    final hero = CharacterState(
       name: name,
       gender: gender,
       portraitId: portraitId,
       attributes: finalAttributes,
       gold: gold,
-      inventory: inventory,
       originTags: originTags,
       maxAge: archetype.maxAgeOverride ?? 65,
     );
+    inventory.forEach(hero.take);
+    return hero;
   }
 
   bool get isDead => healthCurrent <= 0 || age >= maxAge;
@@ -182,6 +200,7 @@ class CharacterState {
         'healthMax': healthMax,
         'gold': gold,
         'inventory': inventory,
+        'equipped': equipped,
         'statusEffects': statusEffects,
         'originTags': originTags,
         'reputation': reputation,
@@ -207,6 +226,7 @@ class CharacterState {
       healthMax: json['healthMax'] as int,
       gold: json['gold'] as int,
       inventory: (json['inventory'] as List).cast<String>(),
+      equipped: (json['equipped'] as Map?)?.cast<String, String>() ?? {},
       statusEffects: (json['statusEffects'] as List).cast<String>(),
       originTags: (json['originTags'] as List?)?.cast<String>() ?? [],
       reputation: (json['reputation'] as Map?)?.cast<String, int>() ??

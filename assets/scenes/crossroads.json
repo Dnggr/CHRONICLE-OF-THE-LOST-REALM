@@ -126,6 +126,45 @@
         }
       },
       {
+        "id": "road_pedlar",
+        "label": "Look over what is on the pedlar's cart",
+        "preview": "Steel, linen and mail. He names prices before you ask.",
+        "aftermath": "He folds back the oilcloth with the care of a man showing you his children.",
+        "outcomeSuccessNode": "road_pedlar",
+        "effects": {
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_scale_edge",
+        "label": "Take the dragon's scale to the smith under the hedge",
+        "condition": "flags.dragon_of_skell == 'resolved' && flags.got_scale_edge == false && gold >= 15",
+        "preview": "Fifteen silver. Scales have been coming down off Skell Ridge all season. Nobody has got an edge on one yet.",
+        "aftermath": "He breaks two files and a whetstone and stops swearing only when it starts to work. By dusk there is a blade the colour of old smoke on his anvil, and he will not pick it up bare-handed.\n\n@Smith: It's warm. It's been off the fire an hour and it's warm. Take it away.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "gold": -15,
+          "inventory_add": "Scale-Edge of Skell Ridge",
+          "world_flags.got_scale_edge": true,
+          "world_flags.road_stopped": true,
+          "run_history": "Had a blade ground from a scale of the Skell dragon"
+        }
+      },
+      {
+        "id": "road_carriers_coat",
+        "label": "See what the carters by the fire keep beckoning you over for",
+        "condition": "reputation.commonfolk >= 4 && flags.got_carriers_coat == false",
+        "preview": "They know your face. They seem pleased about it.",
+        "aftermath": "It is a coat. Road-grey, quilted thick, lined with felt cut from a bell muffle, and it has plainly been passed from cart to cart for weeks, each hand adding a row of stitches. Your name is sewn inside the collar, spelled the way people say it rather than the way it is written.\n\nNobody makes a speech. A woman holds it up against your shoulders, nods, and goes back to her supper.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "inventory_add": "The Carriers' Coat",
+          "world_flags.got_carriers_coat": true,
+          "world_flags.road_stopped": true,
+          "run_history": "Was given a coat by the carriers of the Salt Road"
+        }
+      },
+      {
         "id": "road_rob",
         "label": "Wait in the alders for the next merchant's wagon",
         "condition": "flags.road_fought == false",
@@ -560,6 +599,60 @@
           "world_flags.love_karr": "friends",
           "run_history": "Turned down Isolde Karr, and kept her friendship"
         }
+      }
+    ]
+  },
+  {
+    "sceneId": "road_pedlar",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "The cart is better stocked than the man. There is a padded jack that has had at least two owners, a mail shirt rolled in sacking and oil, and a longsword with a new grip on an older blade.\n\n@Pedlar: Everything's honest. Some of it's been honest for other people first.",
+    "choices": [
+      {
+        "id": "pedlar_jack",
+        "label": "Buy the padded jack",
+        "condition": "gold >= 10 && flags.shop_jack == false",
+        "preview": "10 silver.",
+        "aftermath": "It fits across the shoulders and nowhere else. It will do.",
+        "outcomeSuccessNode": "road_pedlar",
+        "effects": {
+          "gold": -10,
+          "inventory_add": "Padded Jack",
+          "world_flags.shop_jack": true
+        }
+      },
+      {
+        "id": "pedlar_sword",
+        "label": "Buy the steel longsword",
+        "condition": "gold >= 22 && flags.shop_sword == false",
+        "preview": "22 silver.",
+        "aftermath": "@Pedlar: Don't ask whose it was. I didn't.",
+        "outcomeSuccessNode": "road_pedlar",
+        "effects": {
+          "gold": -22,
+          "inventory_add": "Steel Longsword",
+          "world_flags.shop_sword": true
+        }
+      },
+      {
+        "id": "pedlar_mail",
+        "label": "Buy the riveted mail shirt",
+        "condition": "gold >= 28 && flags.shop_mail == false",
+        "preview": "28 silver.",
+        "aftermath": "It goes on like cold water and settles like a hand on your back.",
+        "outcomeSuccessNode": "road_pedlar",
+        "effects": {
+          "gold": -28,
+          "inventory_add": "Riveted Mail Shirt",
+          "world_flags.shop_mail": true
+        }
+      },
+      {
+        "id": "pedlar_leave",
+        "label": "Leave the cart",
+        "preview": "Back to the crossroads.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {}
       }
     ]
   }

@@ -37,13 +37,6 @@ class JournalScreen extends StatelessWidget {
                   child: Text('• $h'),
                 )),
           const SizedBox(height: 24),
-          Text('Carried', style: GoogleFonts.silkscreen(fontSize: 18)),
-          const SizedBox(height: 8),
-          Text(character.inventory.isEmpty
-              ? 'Nothing but the road.'
-              : character.inventory.join(', ')),
-          const SizedBox(height: 24),
-
           // PROBLEM: the Honor System (Story & Systems Bible section 4)
           // had four reputation tracks and per-NPC trust, but nowhere
           // in the UI showed them - a mechanic the player can never see

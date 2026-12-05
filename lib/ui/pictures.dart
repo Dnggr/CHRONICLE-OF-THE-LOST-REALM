@@ -162,6 +162,7 @@ enum Weather { none, rain, snow, embers, ash }
 class Pictures {
   static const all = <String, Weather>{
     'prologue_start': Weather.none,
+    'prologue_ruin_visit': Weather.none,
     'chapter1_harvest_intro': Weather.none,
     'event1_toll_trouble': Weather.rain,
     'event2_envoy': Weather.embers,

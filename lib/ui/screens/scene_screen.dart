@@ -14,6 +14,7 @@ import '../widgets/stat_bar.dart';
 import 'battle_screen.dart';
 import 'death_screen.dart';
 import 'journal_screen.dart';
+import 'pack_screen.dart';
 import 'settings_screen.dart';
 
 /// PROBLEM: this used to show exactly one scene at a time - picking a
@@ -544,6 +545,7 @@ class _BottomNav extends StatelessWidget {
       child: Row(
         children: [
           tab('Menu', controller.goToMainMenu),
+          tab('Pack', () => open(const PackScreen())),
           tab('Journal', () => open(const JournalScreen())),
           tab('Settings', () => open(const SettingsScreen())),
         ],

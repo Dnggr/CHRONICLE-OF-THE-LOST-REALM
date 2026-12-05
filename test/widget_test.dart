@@ -88,4 +88,15 @@ void main() {
     expect(deaths, greaterThan(0));
     expect(wins, greaterThan(0));
   });
+
+  test('gear is worn when picked up and counts in a fight', () {
+    final hero = CharacterState(name: 'Test Hero')
+      ..take('Iron Sword')
+      ..take('Steel Longsword')
+      ..take("Wren's Twist of Wool");
+    expect(hero.equipped, {'weapon': 'Iron Sword'});
+    expect(hero.gear((i) => i.damage), 1);
+    hero.equipped['weapon'] = 'Steel Longsword';
+    expect(hero.gear((i) => i.hit) + hero.gear((i) => i.damage), 2);
+  });
 }

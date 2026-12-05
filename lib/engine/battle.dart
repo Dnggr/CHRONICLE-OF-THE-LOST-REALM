@@ -46,10 +46,15 @@ class Battle {
     if (over) return;
     _begin();
     final roll = _d(20);
-    final total = roll + 2 + _fighting + (_opening ? 4 : 0);
+    final total = roll +
+        2 +
+        _fighting +
+        hero.gear((i) => i.hit) +
+        (_opening ? 4 : 0);
     _opening = false;
     if (roll == 20 || total >= enemy.defense) {
-      var damage = max(1, _d(8) + 2 + _fighting);
+      var damage =
+          max(1, _d(8) + 2 + _fighting + hero.gear((i) => i.damage));
       if (roll == 20) damage *= 2;
       enemyHp = max(0, enemyHp - damage);
       lastDealt = damage;
@@ -98,7 +103,10 @@ class Battle {
 
   void _enemyTurn() {
     final total = _d(20) + enemy.attack;
-    final defense = 12 + _mod('dexterity') + (_guarding ? 3 : 0);
+    final defense = 12 +
+        _mod('dexterity') +
+        hero.gear((i) => i.defense) +
+        (_guarding ? 3 : 0);
     if (total >= defense) {
       var damage =
           enemy.minDamage + _random.nextInt(enemy.maxDamage - enemy.minDamage + 1);

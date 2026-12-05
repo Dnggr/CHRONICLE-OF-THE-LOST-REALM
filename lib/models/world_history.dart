@@ -62,13 +62,18 @@ class WorldHistory {
   List<DeceasedHero> deceasedHeroes;
   Map<String, dynamic> worldFlags;
 
+  /// Every item any hero has ever held, for the collection.
+  Set<String> collected;
+
   WorldHistory({
     this.currentYear = 1200,
     this.monarchInPower = 'King Aldric III',
     List<DeceasedHero>? deceasedHeroes,
     Map<String, dynamic>? worldFlags,
+    Set<String>? collected,
   })  : deceasedHeroes = deceasedHeroes ?? [],
-        worldFlags = worldFlags ?? {};
+        worldFlags = worldFlags ?? {},
+        collected = collected ?? {};
 
   DeceasedHero? get mostRecentHero =>
       deceasedHeroes.isEmpty ? null : deceasedHeroes.last;
@@ -78,6 +83,7 @@ class WorldHistory {
         'monarchInPower': monarchInPower,
         'deceasedHeroes': deceasedHeroes.map((h) => h.toJson()).toList(),
         'worldFlags': worldFlags,
+        'collected': collected.toList(),
       };
 
   factory WorldHistory.fromJson(Map<String, dynamic> json) {
@@ -88,6 +94,7 @@ class WorldHistory {
           .map((h) => DeceasedHero.fromJson(h as Map<String, dynamic>))
           .toList(),
       worldFlags: (json['worldFlags'] as Map).cast<String, dynamic>(),
+      collected: (json['collected'] as List?)?.cast<String>().toSet(),
     );
   }
 }

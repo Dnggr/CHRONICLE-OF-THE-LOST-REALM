@@ -531,3 +531,58 @@ summaries, not private or verbatim chat transcripts.
   - Dessa and Marit Kirren can die in Event 1 and nothing later reacts.
   - Two unrelated characters are named Dessa (Kirren; "of the low acre").
 
+## 2026-12-05 — Inventory, rarity and the collection; art direction
+
+- User request: an inventory with armour, artifacts and swords, a
+  legendary system, and collectibles. Built:
+  - `lib/data/items.dart`: 50 items by name, each a weapon, armour,
+    artifact or keepsake, with a rarity (common, fine, rare, legendary)
+    and bonuses to hit, damage and defence. Scene JSON still hands
+    items out by name with `inventory_add`; an unlisted name is a
+    common keepsake.
+  - One item per slot is worn (`CharacterState.equipped`); the first
+    item found for an empty slot is worn automatically. Worn bonuses
+    apply in `lib/engine/battle.dart`.
+  - Each enemy drops one item the first time it is beaten
+    (`Enemy.loot`).
+  - `road_pedlar` scene at the crossroads sells three pieces of gear.
+  - Legendaries are story rewards, never bought plain: Scale-Edge of
+    Skell Ridge (crossroads smith, after the Dragon event), The
+    Carriers' Coat (commonfolk standing 4+), The Temple Hinge and The
+    King's Last Page (existing story items).
+  - Collection: `WorldHistory.collected` remembers every item any hero
+    has held, across deaths. Shown on the new Pack screen
+    (`lib/ui/screens/pack_screen.dart`, fourth tab on the bottom bar).
+- Art direction, from the user's reference screenshots: richly painted
+  pixel illustrations of settings, characters and landscapes, shown at
+  chosen moments, not after every choice. Pictures already show once
+  per scene visit. The generator cannot paint at that level; reaching
+  it needs hand-drawn or model-generated PNGs dropped into
+  `assets/images/illustrations/` (decision on the source is the
+  user's, still open).
+- Open follow-up: battle balance was tuned without gear and is now
+  easier with it; no selling or dropping items; gear does not affect
+  stat checks; more story moments should hand out rare items.
+
+## 2026-12-05 — Story pictures are now Blender renders
+
+- The user approved the direction ("that kind of art, add more
+  details"): pictures are small 3D sets built by script in Blender,
+  rendered with real light and haze, then cut down to 160x90 pixel art
+  with a 32-colour palette.
+- `tool/blender_art.py` holds one function per place (19: every story
+  picture, the four battle backdrops, and a new ruined temple for
+  `prologue_ruin_visit`). `tool/pixelate.py` turns the renders into the
+  two-frame sheets the app reads; the second frame has fires and
+  windows dimmed, so lights flicker.
+  Run: `blender -b -P tool/blender_art.py -- RAW_DIR [scene ids]` then
+  `python3 tool/pixelate.py RAW_DIR`. About 15 to 40 seconds a picture.
+- `tool/make_art.py` now only matters for the portraits; its picture
+  half is superseded.
+- Lessons: clouds must not cast shadows or the land goes dark; haze
+  above about 0.01 swallows anything far away; keep the traveller a
+  few metres from the camera or he fills the frame.
+- Weak spots to redo: the dragon reads as a dark wedge, trees are
+  chunky, people are cones. Places work; creatures and faces do not
+  yet. Not yet viewed inside the app after the swap.
+

@@ -476,3 +476,58 @@ summaries, not private or verbatim chat transcripts.
 - Open follow-up: portraits and per-scene pictures beyond arc openings;
   the battle log shows the enemy's answer before its animation plays.
 
+## 2026-12-05 — Rendered pixel art: portraits, pictures, arena backdrops
+
+- The user found the first code-drawn pictures too plain and asked for
+  character portraits, backgrounds, more detail and emotion, and
+  animation, "beautiful even though pixel", in the spirit of illustrated
+  text-adventure games. Use that as a quality bar, not something to copy.
+- Decision (replaces the "drawn in code" note above for pictures):
+  art is rendered to PNG on the user's PC by `python3 tool/make_art.py`
+  (Pillow and numpy; no GPU or image model is installed). Outputs:
+  `assets/images/portraits/<name>.png` (32x32, two frames: open, blink)
+  and `assets/images/illustrations/<scene id>.png` (160x90, two frames).
+  A new face or place is one line at the bottom of that script; a
+  hand-drawn PNG of the same name and size can replace any output.
+- Style rules that made it look right: shadows shift toward violet and
+  lights toward yellow; gradients are eight solid bands dithered only at
+  the joins; light is blended in a few steps, never a dot pattern;
+  foregrounds are dark silhouettes against a luminous sky with warm lit
+  windows; one small cloaked traveller appears in most pictures.
+- 44 speaking characters and 10 hero faces have portraits, shown beside
+  their dialogue lines, in the stat bar, character creation and battle.
+  `Portrait.forSpeaker` maps a speaker name to a file.
+- Fighters in battle are still the simpler code-drawn sprites
+  (`lib/ui/sprites.dart`); only their backdrops are rendered art.
+- Checked in a browser build: dialogue portraits with blink, the
+  crossroads picture, a battle on its backdrop. Not checked on a phone.
+- Open follow-up: redraw the battle fighters to the same standard;
+  speaking portraits (mouth frame); pictures for scenes inside events,
+  not only their openings.
+
+## 2026-12-05 — Events 1 and 3 rewritten
+
+- Event 1 (`event1_rebellion.json`, 40 scenes, committed 8869d1c): both
+  the carriers' table and the toll-clerk's table before any side is
+  chosen; the bell codes; optional grain-thief fight; three labelled
+  fatal choices. New NPCs `marit_kirren`, `odo_farrant` in
+  `lib/data/npcs.dart`. Outcome flag values unchanged.
+- Event 3 (`event3_sun_temple_schism.json`, 35 scenes, not yet
+  committed): the Capital precinct after the fire, Sorne and the boxed
+  disk, Inquisitor Rane, one optional fight, three labelled fatal
+  choices. Exit unchanged (crossroads, then the Dragon). No new NPC ids.
+- Changed: selling the relic is now Sorne trust -5 (was -3) and +30
+  gold, so a seller cannot still pass the finale's trust gate.
+- Both rewrites were written by sub-agents and checked by the scene
+  graph and play-through tests, not read end to end.
+- Open, for the user to decide or a later pass to fix:
+  - The prologue calls the hill ruin above the village "the Sun
+    Temple"; Events 2 and 3 put the Temple in the Capital.
+  - Event 4 and 5 call-backs to the Temple only show when
+    `sun_temple_destroyed` is true, so most players who lived Event 3
+    never see them; gate on `sun_temple_schism == 'resolved'` instead.
+  - `sun_temple_schism_outcome` and most new `event1_*` / `schism_*`
+    flags are set but not read by later events yet.
+  - Dessa and Marit Kirren can die in Event 1 and nothing later reacts.
+  - Two unrelated characters are named Dessa (Kirren; "of the low acre").
+

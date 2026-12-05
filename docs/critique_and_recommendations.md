@@ -75,11 +75,12 @@ outcome.
 (the Chronicle at Sallow Ford) as an epilogue. It is the game's thesis
 and should not be a punishment prize.
 
-### 6. No art, by decision, and it shows less than expected
-The pixel frame carries it. But every scene still reserves nothing for
-an illustration, and that is right: do not add empty boxes.
-**Do:** when art comes, start with eight images, one per world event
-title card. Not portraits. Portraits multiply.
+### 6. The art is uneven
+Pictures and portraits are now rendered pixel art (`tool/make_art.py`).
+The landscapes carry mood. The portraits share one head shape, and the
+battle fighters are a step behind the backdrops they stand on.
+**Do:** redraw the fighters first. Then pictures for the key scene
+inside each event, not only its opening.
 
 ### 7. Text size and reading comfort
 Pixel fonts are right for buttons, labels and name plates. Reading
@@ -98,12 +99,13 @@ exploitable). The scroll-back log is not saved, so a resumed game shows
 only the current scene.
 **Do:** save the log. Accept the battle leniency; it is kind to players.
 
-### 10. Events 1 and 3 are now the thin ones
-Event 1 (Salt Road rebellion) is 552 words and Event 3 (Sun Temple) is
-346, next to neighbours of 16,000 to 20,000. Event 1 is the first world
-event every player meets.
-**Do:** rewrite Event 1 next. Event 3 only fires on a legacy flag and can
-wait.
+### 10. The rewrites set flags nothing reads
+Events 1 and 3 are now full length (40 and 35 scenes). Between them
+they set some forty new flags for later events, and almost none are
+read yet. Choices that feel weighty have no echo.
+**Do:** pick five (who hanged on the Salt Road, what the hero rang at
+the end, Sorne's farewell, Rane's backing, Ansa Pell) and give each one
+line of call-back in a later event.
 
 ### 10b. Not tested on a phone
 No device or emulator was available in this session. The scripted

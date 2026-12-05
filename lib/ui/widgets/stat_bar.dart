@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../data/portraits.dart';
 import '../../models/character_state.dart';
+import '../pictures.dart';
 import '../pixel.dart';
 
 /// The top bar of the reading screen: framed portrait, name, a segmented
@@ -26,7 +26,6 @@ class StatBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Px.of(context);
-    final portrait = Portraits.byId(character.portraitId);
 
     return Container(
       color: c.panel,
@@ -35,12 +34,7 @@ class StatBar extends StatelessWidget {
         children: [
           Row(
             children: [
-              PxBox(
-                fill: portrait.color,
-                border: c.text,
-                padding: const EdgeInsets.all(9),
-                child: Icon(portrait.icon, color: Colors.white, size: 22),
-              ),
+              Portrait(character.portraitId, size: 46),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(

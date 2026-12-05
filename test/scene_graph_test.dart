@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lost_realm/data/enemies.dart';
+import 'package:lost_realm/data/portraits.dart';
 import 'package:lost_realm/data/scene_repository.dart';
+import 'package:lost_realm/ui/pictures.dart';
 
 /// The story is data, so its bugs are data bugs: a scene file nobody
 /// loads, a choice pointing at a scene that does not exist, a condition
@@ -69,5 +71,16 @@ void main() {
       }
     });
     expect(problems, isEmpty, reason: problems.join('\n'));
+  });
+
+  test('every picture and hero portrait has its image file', () {
+    for (final id in Pictures.all.keys) {
+      expect(File('assets/images/illustrations/$id.png').existsSync(), isTrue,
+          reason: 'no picture for $id; run python3 tool/make_art.py');
+    }
+    for (final p in Portraits.all) {
+      expect(File('assets/images/portraits/${p.id}.png').existsSync(), isTrue,
+          reason: 'no portrait ${p.id}; run python3 tool/make_art.py');
+    }
   });
 }

@@ -149,6 +149,11 @@ class _SceneScreenState extends State<SceneScreen> {
                           _LogEntryView(
                             entry: controller.sceneLog[i],
                             isLatest: i == controller.sceneLog.length - 1,
+                            // A scene returned to (the crossroads) shows its
+                            // picture once, not after every errand.
+                            showPicture: i == 0 ||
+                                controller.sceneLog[i - 1].sceneId !=
+                                    controller.sceneLog[i].sceneId,
                             anchorKey: i == controller.sceneLog.length - 2
                                 ? _anchorKey
                                 : null,
@@ -186,6 +191,7 @@ class _SceneScreenState extends State<SceneScreen> {
 class _LogEntryView extends StatelessWidget {
   final SceneLogEntry entry;
   final bool isLatest;
+  final bool showPicture;
   final Key? anchorKey;
   final String? arcTitle;
   final bool animateNarrative;
@@ -196,6 +202,7 @@ class _LogEntryView extends StatelessWidget {
   const _LogEntryView({
     required this.entry,
     required this.isLatest,
+    required this.showPicture,
     this.anchorKey,
     this.arcTitle,
     required this.animateNarrative,
@@ -229,10 +236,12 @@ class _LogEntryView extends StatelessWidget {
         children: [
           if (arcTitle != null)
             _EntranceFade(child: _ArcTitleCard(title: arcTitle!)),
-          if (Pictures.all[entry.sceneId] case final picture?)
+          if (Pictures.all[entry.sceneId] case final weather? when showPicture)
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
-              child: _EntranceFade(child: PixelPicture(picture)),
+              child: _EntranceFade(
+                child: PixelPicture(entry.sceneId, weather: weather),
+              ),
             ),
           NarrativeText(
             text: entry.narrative,

@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../engine/battle.dart';
 import '../../engine/game_controller.dart';
+import '../pictures.dart';
 import '../pixel.dart';
 import '../sprites.dart';
 
@@ -105,7 +106,6 @@ class _BattleScreenState extends State<BattleScreen>
                         battle: battle,
                         t: _exchange.value,
                         breath: _breath.value,
-                        ground: c.text,
                       ),
                     ),
                   ),
@@ -143,12 +143,20 @@ class _BattleScreenState extends State<BattleScreen>
                 PxBox(
                   fill: c.panel,
                   border: c.text,
-                  child: _Bar(
-                    name: hero.name,
-                    current: hero.healthCurrent,
-                    max: hero.healthMax,
-                    color: Px.verdigris,
-                    text: c.text,
+                  child: Row(
+                    children: [
+                      Portrait(hero.portraitId, size: 44),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _Bar(
+                          name: hero.name,
+                          current: hero.healthCurrent,
+                          max: hero.healthMax,
+                          color: Px.verdigris,
+                          text: c.text,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -197,13 +205,18 @@ class _Arena extends StatelessWidget {
   final Battle battle;
   final double t;
   final double breath;
-  final Color ground;
   const _Arena({
     required this.battle,
     required this.t,
     required this.breath,
-    required this.ground,
   });
+
+  static const _backdrop = {
+    'wolf': 'wild',
+    'blight_hound': 'wild',
+    'sea_raider': 'coast',
+    'legion_soldier': 'night',
+  };
 
   /// 0 -> 1 -> 0 across [from]..[to]: out and back.
   double _pulse(double from, double to) {
@@ -224,22 +237,21 @@ class _Arena extends StatelessWidget {
     final bob = (breath * 2).roundToDouble();
 
     return LayoutBuilder(builder: (context, box) {
-      final floor = box.maxHeight - 22;
+      final floor = box.maxHeight - 14;
       final heroX = box.maxWidth * 0.14 + heroMove * box.maxWidth * 0.3;
       final foeW = foe.stand.width * pixel;
-      final foeX =
-          box.maxWidth * 0.86 - foeW - foeMove * box.maxWidth * 0.3;
+      final foeX = box.maxWidth * 0.86 - foeW - foeMove * box.maxWidth * 0.3;
       // A beaten enemy sinks out of the arena; a beaten hero lies down.
       final sunk = battle.won ? t * 30 : 0.0;
 
       return Stack(
         clipBehavior: Clip.hardEdge,
         children: [
-          Positioned(
-            left: 0,
-            right: 0,
-            top: floor,
-            child: Container(height: Px.unit, color: ground),
+          Positioned.fill(
+            child: PixelPicture(
+              'arena_${_backdrop[battle.enemy.id] ?? 'road'}',
+              framed: false,
+            ),
           ),
           Positioned(
             left: heroX,
@@ -309,7 +321,16 @@ class _Float extends StatelessWidget {
         top: 34 - progress * 26,
         child: Opacity(
           opacity: progress >= 1 ? 0 : (1 - progress * progress),
-          child: Text(text, style: Px.title(16, color)),
+          // Hard ink shadow so the number reads on sky and on ground.
+          child: Text(
+            text,
+            style: Px.title(16, color).copyWith(
+              shadows: const [
+                Shadow(color: Px.ink, offset: Offset(2, 2)),
+                Shadow(color: Px.ink, offset: Offset(-1, -1)),
+              ],
+            ),
+          ),
         ),
       );
 }

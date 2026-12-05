@@ -8,6 +8,7 @@ import '../../data/equipment_kits.dart';
 import '../../data/portraits.dart';
 import '../../data/traits.dart';
 import '../../engine/game_controller.dart';
+import '../pictures.dart';
 
 /// PROBLEM: the original creation screen was just a name field + an
 /// archetype grid - much shallower than the reference game's chargen
@@ -107,7 +108,6 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                     ),
                   ),
                   const SizedBox(height: 20),
-
                   const _SectionLabel('Name'),
                   TextField(
                     controller: _nameController,
@@ -123,7 +123,6 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                       ),
                     ),
                   ),
-
                   const _SectionLabel('Gender'),
                   _DarkDropdown<String>(
                     value: _gender,
@@ -131,12 +130,12 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                     labelBuilder: (g) => g,
                     onChanged: (g) => setState(() => _gender = g),
                   ),
-
                   const _SectionLabel('Portrait'),
                   Row(
                     children: [
                       IconButton(
-                        icon: const Icon(Icons.chevron_left, color: Colors.white54),
+                        icon: const Icon(Icons.chevron_left,
+                            color: Colors.white54),
                         onPressed: () => setState(() {
                           _portraitIndex =
                               (_portraitIndex - 1 + Portraits.all.length) %
@@ -145,27 +144,19 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                       ),
                       Expanded(
                         child: Center(
-                          child: Container(
-                            width: 72,
-                            height: 72,
-                            decoration: BoxDecoration(
-                              color: portrait.color,
-                              border: Border.all(
-                                  color: Colors.amber[200]!, width: 3),
-                            ),
-                            child: Icon(portrait.icon, color: Colors.white, size: 32),
-                          ),
+                          child: Portrait(portrait.id, size: 96),
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.chevron_right, color: Colors.white54),
+                        icon: const Icon(Icons.chevron_right,
+                            color: Colors.white54),
                         onPressed: () => setState(() {
-                          _portraitIndex = (_portraitIndex + 1) % Portraits.all.length;
+                          _portraitIndex =
+                              (_portraitIndex + 1) % Portraits.all.length;
                         }),
                       ),
                     ],
                   ),
-
                   const _SectionLabel('Background'),
                   _DarkDropdown<Background>(
                     value: _background,
@@ -177,7 +168,6 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                     description: _background.description,
                     perkSummary: _background.perkSummary,
                   ),
-
                   const _SectionLabel('Trait'),
                   _DarkDropdown<Trait>(
                     value: _trait,
@@ -189,7 +179,6 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                     description: _trait.description,
                     perkSummary: _trait.perkSummary,
                   ),
-
                   const _SectionLabel('Origin'),
                   Text(
                     'Your race/origin - determines how the world reacts to '
@@ -208,7 +197,6 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                       onTap: () => setState(() => _archetype = archetype),
                     ),
                   ),
-
                   const _SectionLabel('Stat Distribution'),
                   _StatDistribution(
                     allocation: _statAllocation,
@@ -217,7 +205,6 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                     onIncrement: _incrementStat,
                     onDecrement: _decrementStat,
                   ),
-
                   const _SectionLabel('Starting Equipment'),
                   _DarkDropdown<EquipmentKit>(
                     value: _equipmentKit,
@@ -230,10 +217,10 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                     child: Text(
                       '${_equipmentKit.description} Grants: '
                       '${_equipmentKit.items.join(', ')}.',
-                      style: const TextStyle(color: Colors.white38, fontSize: 11),
+                      style:
+                          const TextStyle(color: Colors.white38, fontSize: 11),
                     ),
                   ),
-
                   const SizedBox(height: 28),
                   SizedBox(
                     width: double.infinity,
@@ -243,7 +230,9 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                           : () {
                               final name = _nameController.text.trim();
                               controller.beginRun(
-                                name: name.isEmpty ? _archetype!.displayName : name,
+                                name: name.isEmpty
+                                    ? _archetype!.displayName
+                                    : name,
                                 gender: _gender,
                                 portraitId: portrait.id,
                                 archetype: _archetype!,
@@ -255,7 +244,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                             },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFFC9A227),
-                    foregroundColor: const Color(0xFF1F1A24),
+                        foregroundColor: const Color(0xFF1F1A24),
                         disabledBackgroundColor: Colors.white12,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                       ),
@@ -434,7 +423,9 @@ class _StatDistribution extends StatelessWidget {
               Text(
                 '$pointsRemaining',
                 style: TextStyle(
-                  color: pointsRemaining == 0 ? Colors.greenAccent : Colors.amber[300],
+                  color: pointsRemaining == 0
+                      ? Colors.greenAccent
+                      : Colors.amber[300],
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -498,7 +489,8 @@ class _ArchetypeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6),
-      color: isSelected ? Colors.amber.withOpacity(0.15) : const Color(0xFF2E2733),
+      color:
+          isSelected ? Colors.amber.withOpacity(0.15) : const Color(0xFF2E2733),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.zero,
         side: BorderSide(
@@ -527,7 +519,8 @@ class _ArchetypeCard extends StatelessWidget {
                     ),
                   ),
                   if (isSelected)
-                    Icon(Icons.check_circle, color: Colors.amber[400], size: 18),
+                    Icon(Icons.check_circle,
+                        color: Colors.amber[400], size: 18),
                 ],
               ),
               const SizedBox(height: 4),

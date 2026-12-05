@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../pictures.dart';
 import '../pixel.dart';
+
 /// Renders narrative prose in a serif "book page" style, with an
 /// optional illustration dropped inline (matching the reference
 /// screenshot, where the image sits between two blocks of text).
@@ -277,37 +279,52 @@ class _DialogueLine extends StatelessWidget {
     // Sum of code units, not hashCode: it must be the same on every run.
     final plate = _plates[
         speaker.codeUnits.fold<int>(0, (a, b) => a + b) % _plates.length];
+    final face = Portrait.forSpeaker(speaker);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 7),
-      child: Column(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          PxBox(
-            fill: plate,
-            border: plate,
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            child: Text(
-              speaker,
-              style: Px.body(13, Px.vellum, weight: FontWeight.w700, height: 1.1),
+          if (face != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 10, top: 1),
+              child: Portrait(face, size: 52),
             ),
+          Expanded(child: _speech(context, plate)),
+        ],
+      ),
+    );
+  }
+
+  Widget _speech(BuildContext context, Color plate) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        PxBox(
+          fill: plate,
+          border: plate,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          child: Text(
+            speaker,
+            style: Px.body(13, Px.vellum, weight: FontWeight.w700, height: 1.1),
           ),
-          Container(
-            margin: const EdgeInsets.only(left: Px.unit),
-            padding: const EdgeInsets.fromLTRB(11, 5, 8, 3),
-            decoration: BoxDecoration(
-              border: Border(left: BorderSide(color: plate, width: Px.unit)),
-            ),
-            child: Text.rich(
-              TextSpan(
-                children: NarrativeText._emphasisSpans(
-                  line,
-                  Px.body(17, Px.of(context).text, height: 1.45),
-                ),
+        ),
+        Container(
+          margin: const EdgeInsets.only(left: Px.unit),
+          padding: const EdgeInsets.fromLTRB(11, 5, 8, 3),
+          decoration: BoxDecoration(
+            border: Border(left: BorderSide(color: plate, width: Px.unit)),
+          ),
+          child: Text.rich(
+            TextSpan(
+              children: NarrativeText._emphasisSpans(
+                line,
+                Px.body(17, Px.of(context).text, height: 1.45),
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

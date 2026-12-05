@@ -1,123 +1,1639 @@
 [
   {
     "sceneId": "event1_toll_trouble",
+    "arcId": "arc1_salt_road_rebellion",
+    "arcTitle": "Arc II · The Rebellion of the Salt Road",
+    "nodeType": "world",
     "illustrationId": null,
-    "narrative": "The Salt Road is choked with wagons and raised voices. At the toll gate, a merchant pushes a fistful of stamped guild scrip across the table. The crown clerk refuses it.\n\n@Merchant: Coin is leaving the road faster than grain. This is what we have.\n@Clerk: Then this is what you owe. Standard tender, or turn around.\n\nNobody is drawing steel. Not yet.",
+    "narrative": "The village track gives up being mud and becomes the Salt Road, and two days along it you reach the first toll gate: a bar across the way, a weighbridge, a squat bell tower, and forty wagons going nowhere.\n\nAt the table under the arch, a carrier with forearms like fence posts sets down a stack of stamped paper slips. The toll-clerk, a tidy man inked to the second knuckle, slides them back with one finger.\n\n@Carrier: Nine pence an axle. It was four at midsummer. There's no coin left on this road, Master Farrant. You've had it all. This is what we're paid in.\n\n@Farrant: Then it is what you are paid in, Joss. It is not what the Crown is paid in. Struck coin, or turn the team.\n\n@Carrier: It's seed grain. For the hill villages.\n\n@Farrant: I know what it is. I weighed it.\n\nNeither of them is shouting. That is the worst of it. On a wagon seat behind you a child is eating a raw turnip and watching, the way children watch adults do sums.",
     "narrativeVariants": {
-      "origin.civilian == true": "The Salt Road is choked with wagons and raised voices. At the toll gate, a merchant pushes a fistful of stamped guild scrip across the table. You recognize Guildmistress Yeva Solt's mark. The crown clerk refuses it.\n\n@Merchant: Coin is leaving the road faster than grain. This is what we have.\n@Clerk: Then this is what you owe. Standard tender, or turn around.\n\nNobody is drawing steel. Not yet."
+      "origin.civilian == true": "The village track gives up being mud and becomes the Salt Road, and two days along it you reach the first toll gate: a bar, a weighbridge, a squat bell tower, forty wagons going nowhere. You know the paper on the table before you are close enough to read it. A stamped wheel. Guildmistress Yeva Solt's mark.\n\nAt the table under the arch, a carrier with forearms like fence posts sets down a stack of stamped paper slips. The toll-clerk, a tidy man inked to the second knuckle, slides them back with one finger.\n\n@Carrier: Nine pence an axle. It was four at midsummer. There's no coin left on this road, Master Farrant. You've had it all. This is what we're paid in.\n\n@Farrant: Then it is what you are paid in, Joss. It is not what the Crown is paid in. Struck coin, or turn the team.\n\n@Carrier: It's seed grain. For the hill villages.\n\n@Farrant: I know what it is. I weighed it.\n\nNeither of them is shouting. That is the worst of it. On a wagon seat behind you a child is eating a raw turnip and watching, the way children watch adults do sums.",
+      "origin.wanderer == true": "You have paid a toll on this road before, to a man in a good coat with no right to ask. This gate is the other kind. It has a seal over the arch, a weighbridge, a squat bell tower, and forty wagons going nowhere.\n\nAt the table under the arch, a carrier with forearms like fence posts sets down a stack of stamped paper slips. The toll-clerk, a tidy man inked to the second knuckle, slides them back with one finger.\n\n@Carrier: Nine pence an axle. It was four at midsummer. There's no coin left on this road, Master Farrant. You've had it all. This is what we're paid in.\n\n@Farrant: Then it is what you are paid in, Joss. It is not what the Crown is paid in. Struck coin, or turn the team.\n\n@Carrier: It's seed grain. For the hill villages.\n\n@Farrant: I know what it is. I weighed it.\n\nNeither of them is shouting. That is the worst of it. On a wagon seat behind you a child is eating a raw turnip and watching, the way children watch adults do sums.",
+      "origin.royal == true": "The village track becomes the Salt Road, and two days along it you reach the first toll gate: a bar, a weighbridge, a squat bell tower, forty wagons going nowhere. Over the arch is your family's seal, repainted this year. The rate board under it has been repainted too.\n\nAt the table under the arch, a carrier with forearms like fence posts sets down a stack of stamped paper slips. The toll-clerk, a tidy man inked to the second knuckle, slides them back with one finger.\n\n@Carrier: Nine pence an axle. It was four at midsummer. There's no coin left on this road, Master Farrant. You've had it all. This is what we're paid in.\n\n@Farrant: Then it is what you are paid in, Joss. It is not what the Crown is paid in. Struck coin, or turn the team.\n\n@Carrier: It's seed grain. For the hill villages.\n\n@Farrant: I know what it is. I weighed it.\n\nNeither of them is shouting. That is the worst of it. On a wagon seat behind you a child is eating a raw turnip and watching, the way children watch adults do sums."
     },
     "choices": [
-      {"id":"toll_wanderer","label":"Point out the back road that avoids a day of hungry waiting","condition":"origin.wanderer == true","outcomeSuccessNode":"event1_closed_doors","effects":{"world_flags.toll_response":"wanderer_shortcut","reputation.commonfolk":1,"run_history":"Helped stranded travelers around the Salt Road toll"}},
-      {"id":"toll_civilian","label":"Name the guild mark and ask why its workers were pushed into scrip","condition":"origin.civilian == true","outcomeSuccessNode":"event1_closed_doors","effects":{"world_flags.toll_response":"civilian_recognized","reputation.commonfolk":1,"run_history":"Recognized Yeva Solt's guild scrip at the Salt Road toll"}},
-      {"id":"toll_royal","label":"Order the clerk to explain the levy in House Aldric's name","condition":"origin.royal == true","outcomeSuccessNode":"event1_closed_doors","effects":{"world_flags.toll_response":"royal_demand","reputation.crown":1,"run_history":"Demanded an account of the Salt Road levy in House Aldric's name"}},
-      {"id":"toll_elf","label":"Recall the last kingdom whose roads were priced beyond its people","condition":"origin.elf == true","outcomeSuccessNode":"event1_closed_doors","effects":{"world_flags.toll_response":"elf_warning","run_history":"Warned the toll crowd about an old kingdom's failed levies"}},
-      {"id":"toll_dwarf","label":"Inspect the toll weights and expose the clerk's false measure","condition":"origin.dwarf == true","outcomeSuccessNode":"event1_closed_doors","effects":{"world_flags.toll_response":"dwarf_exposed","reputation.commonfolk":1,"reputation.crown":-1,"run_history":"Exposed a false measure at the Salt Road toll"}},
-      {"id":"toll_vampire","label":"Make the clerk feel, for one breath, how afraid the crowd is","condition":"origin.vampire == true","outcomeSuccessNode":"event1_closed_doors","effects":{"world_flags.toll_response":"vampire_unsettled","reputation.infamy":1,"run_history":"Used an unsettling presence at the Salt Road toll"}},
-      {"id":"toll_mercenary","label":"Read the crowd like a camp before a mutiny and separate the angriest men","condition":"origin.mercenary == true","outcomeSuccessNode":"event1_closed_doors","effects":{"world_flags.toll_response":"mercenary_defused","reputation.commonfolk":1,"run_history":"Defused the Salt Road toll crowd before blades came out"}},
-      {"id":"toll_observe","label":"Watch who profits from the argument","outcomeSuccessNode":"event1_closed_doors","effects":{"world_flags.toll_response":"observed","run_history":"Witnessed the first Salt Road toll dispute"}}
+      {
+        "id": "toll_wanderer",
+        "label": "Point out the drovers' track that goes round the gate",
+        "condition": "origin.wanderer == true",
+        "preview": "You know roads. This one has a back door.",
+        "aftermath": "The three lightest carts take the track behind the alders, axle-deep and swearing. Farrant watches them go and writes something down. He does not send anyone after them. He has two guards and forty wagons.\n\n@Joss: That'll do for a handcart. It won't take a grain wain. But I'll remember who knew it.",
+        "outcomeSuccessNode": "event1_closed_doors",
+        "effects": {
+          "world_flags.toll_response": "wanderer_shortcut",
+          "reputation.commonfolk": 1,
+          "run_history": "Helped stranded travelers around the Salt Road toll"
+        }
+      },
+      {
+        "id": "toll_civilian",
+        "label": "Name the mark on the scrip, and ask why a guild is paying its people in paper",
+        "condition": "origin.civilian == true",
+        "preview": "You have been paid in that paper yourself.",
+        "aftermath": "@Joss: You know the Guildmistress's wheel?\n\nYou know it. A whole winter at home was bought and sold in it.\n\n@Farrant: I do not dispute that the mark is good. I would take Yeva Solt's word over most men's coin. I cannot send her word to the Capital in a sack.\n\nJoss looks at you a moment longer than at the clerk. Someone here can read the paper. That is news, and on this road news travels.",
+        "outcomeSuccessNode": "event1_closed_doors",
+        "effects": {
+          "world_flags.toll_response": "civilian_recognized",
+          "reputation.commonfolk": 1,
+          "run_history": "Recognized Yeva Solt's guild scrip at the Salt Road toll"
+        }
+      },
+      {
+        "id": "toll_royal",
+        "label": "Order the clerk to explain the levy, in House Aldric's name",
+        "condition": "origin.royal == true",
+        "preview": "Use the name. Everyone in earshot will remember it.",
+        "aftermath": "Farrant is on his feet before you finish, as though the chair had burned him. He recites it: nine pence by order in council, for the northern garrisons, payable in struck coin only.\n\nHe explains it so well that you understand he has been explaining it to himself, nightly.\n\nThe queue has gone quiet. Forty wagons of people are learning your face.",
+        "outcomeSuccessNode": "event1_closed_doors",
+        "effects": {
+          "world_flags.toll_response": "royal_demand",
+          "reputation.crown": 1,
+          "run_history": "Demanded an account of the Salt Road levy in House Aldric's name"
+        }
+      },
+      {
+        "id": "toll_elf",
+        "label": "Tell them about the last kingdom you watched price its own roads shut",
+        "condition": "origin.elf == true",
+        "preview": "You were there. It took forty years.",
+        "aftermath": "You tell it plainly. A good road, a fair toll, a war that needed paying for. Then the grass coming up through the paving, a little more each spring, until the collectors were taxing a meadow.\n\nNobody answers. But the carrier and the clerk have both stopped talking to listen, and for a moment they are standing on the same side of the table.",
+        "outcomeSuccessNode": "event1_closed_doors",
+        "effects": {
+          "world_flags.toll_response": "elf_warning",
+          "run_history": "Warned the toll crowd about an old kingdom's failed levies"
+        }
+      },
+      {
+        "id": "toll_dwarf",
+        "label": "Pick up the hundredweight from the weighbridge and turn it over",
+        "condition": "origin.dwarf == true",
+        "preview": "Iron does not lie. People who cast it do.",
+        "aftermath": "It is light. You knew it by the heft, and the underside proves it: drilled, and plugged with painted wood. Every load on this bridge has weighed a little more than it was.\n\nThe queue makes a low sound. Farrant has gone grey.\n\n@Farrant: Those are the weights I was issued. Capital-stamped. I have signed for them every quarter for eleven years.\n\nNobody believes him. You find, to your annoyance, that you do.",
+        "outcomeSuccessNode": "event1_closed_doors",
+        "effects": {
+          "world_flags.toll_response": "dwarf_exposed",
+          "reputation.commonfolk": 1,
+          "reputation.crown": -1,
+          "run_history": "Exposed a false measure at the Salt Road toll"
+        }
+      },
+      {
+        "id": "toll_vampire",
+        "label": "Let the clerk feel, for one breath, how afraid this queue is",
+        "condition": "origin.vampire == true",
+        "preview": "A small cruelty, or a small honesty.",
+        "aftermath": "You give it to him whole: forty wagons of it, the turnip child's included.\n\nHe waves three carts through uncounted. Then he sits and looks at his hands.\n\nThe fear was not new to him, you realise. He had only been keeping it somewhere else.",
+        "outcomeSuccessNode": "event1_closed_doors",
+        "effects": {
+          "world_flags.toll_response": "vampire_unsettled",
+          "reputation.infamy": 1,
+          "run_history": "Used an unsettling presence at the Salt Road toll"
+        }
+      },
+      {
+        "id": "toll_mercenary",
+        "label": "Read the queue like a camp before a mutiny, and give the angriest men a job",
+        "condition": "origin.mercenary == true",
+        "preview": "You have seen this evening before, in armour.",
+        "aftermath": "Two drovers and a lad with a billhook. You have them lifting a cracked wheel off its axle before they have decided whether they like you. Angry men are nearly always men with nothing in their hands.\n\nFarrant's two guards breathe out. One of them nods to you, soldier to soldier, and then looks ashamed of it.",
+        "outcomeSuccessNode": "event1_closed_doors",
+        "effects": {
+          "world_flags.toll_response": "mercenary_defused",
+          "reputation.commonfolk": 1,
+          "run_history": "Defused the Salt Road toll crowd before blades came out"
+        }
+      },
+      {
+        "id": "toll_orc",
+        "label": "Put your shoulder under the bogged wagon and clear the lane",
+        "condition": "origin.orc == true",
+        "preview": "Nobody here has asked your opinion. Lift something.",
+        "aftermath": "It comes out of the rut with a sound like a boot out of clay. The carriers stare at you, then at the wagon, then make room, which on a road is a form of welcome.\n\n@Joss: Ashbound, are you? They say your lot give a word once.\n\n@Farrant: So does the Crown. That is the difficulty.",
+        "outcomeSuccessNode": "event1_closed_doors",
+        "effects": {
+          "world_flags.toll_response": "orc_lifted",
+          "reputation.commonfolk": 1,
+          "run_history": "Cleared a bogged wagon at the Salt Road toll"
+        }
+      },
+      {
+        "id": "toll_demon",
+        "label": "Reckon aloud what this queue is costing, by the hour, and whom",
+        "condition": "origin.demon == true",
+        "preview": "You know what a debt looks like before it is called one.",
+        "aftermath": "You say the sum. So many wagons, so many hours, seed warming in the sack. Then the other column: a gate with a figure to meet and no coin on the road to meet it with.\n\nBoth men look at you as though you had read their post.\n\n@Farrant: Who told you the gate was assessed?\n\nNobody told you. A debt has a smell, and this road is thick with it.",
+        "outcomeSuccessNode": "event1_closed_doors",
+        "effects": {
+          "world_flags.toll_response": "demon_counted",
+          "run_history": "Reckoned the true cost of the Salt Road toll aloud"
+        }
+      },
+      {
+        "id": "toll_observe",
+        "label": "Say nothing, and watch who is doing well out of this",
+        "preview": "There is always someone.",
+        "aftermath": "Three wagons back, a woman in a coat that is mostly pockets is buying scrip from carriers for coin. Sixpence in the shilling. They take it. They have a gate to pay.\n\n@Woman: It's a deal, honestly. Ask anyone I've robbed.\n\nShe sees you watching and tips you a look that says you are welcome to a share of the shame.",
+        "outcomeSuccessNode": "event1_closed_doors",
+        "effects": {
+          "world_flags.toll_response": "observed",
+          "run_history": "Witnessed the first Salt Road toll dispute"
+        }
+      }
     ]
   },
   {
     "sceneId": "event1_closed_doors",
+    "arcId": "arc1_salt_road_rebellion",
     "illustrationId": null,
-    "narrative": "By dusk, a guild office is shuttered and a notice has been nailed across its door: UNFAIR CROWN LEVIES BLEED THE ROAD. A bell-ringer named Tamsin leans under the awning, pretending not to wait for anyone.\n\n@Tamsin: I hear the guilds are planning a petition. I also hear they bought enough arrows for a war. One of those is probably true.",
-    "narrativeVariants": {
-      "flags.toll_response == 'wanderer_shortcut'": "The travelers you rerouted are already gone by dusk, spared a day of standing in that line - but the line is still there for everyone else, and by dusk a guild office has been shuttered anyway, a notice nailed across its door: UNFAIR CROWN LEVIES BLEED THE ROAD. A bell-ringer named Tamsin leans under the awning, pretending not to wait for anyone.\n\n@Tamsin: Word is you know a back way round the worst of it. Wish you'd told the rest of us before the guild decided arrows were the answer instead.",
-      "flags.toll_response == 'civilian_recognized'": "Naming Yeva Solt's mark out loud turns out to matter more than you expected - by dusk, word has reached her that a stranger vouched for her workers at the toll gate. Her guild office is shuttered anyway, a notice nailed across the door: UNFAIR CROWN LEVIES BLEED THE ROAD. Tamsin the bell-ringer leans under the awning, pretending not to wait for anyone.\n\n@Tamsin: You're the one who spoke up for the guild scrip. Yeva doesn't forget names like that. Neither, for what it's worth, do I.",
-      "flags.toll_response == 'royal_demand'": "Invoking House Aldric's name gets the clerk talking, but it also gets your face remembered by everyone in earshot of a crown demand. By dusk, a guild office is shuttered anyway, a notice nailed across the door: UNFAIR CROWN LEVIES BLEED THE ROAD. Tamsin the bell-ringer leans under the awning, pretending not to wait for anyone.\n\n@Tamsin: Word travels fast when someone throws Aldric's name at a tax clerk. Some of it travels toward you kindly. Not all of it.",
-      "flags.toll_response == 'elf_warning'": "The old warning you gave the crowd doesn't stop the toll dispute, but it changes the shape of the argument - people start asking each other questions instead of just shouting. By dusk, a guild office is shuttered anyway, a notice nailed across the door: UNFAIR CROWN LEVIES BLEED THE ROAD. Tamsin the bell-ringer leans under the awning, pretending not to wait for anyone.\n\n@Tamsin: Someone's been telling the toll crowd old kingdom stories about roads priced past bearing. People are repeating it like scripture already.",
-      "flags.toll_response == 'dwarf_exposed'": "The false measure you exposed sends the crown clerk stammering through an excuse nobody believes, and the crowd's anger finds a specific target instead of a vague one. By dusk, a guild office is shuttered anyway, a notice nailed across the door: UNFAIR CROWN LEVIES BLEED THE ROAD. Tamsin the bell-ringer leans under the awning, pretending not to wait for anyone.\n\n@Tamsin: You're the one who caught the clerk's thumb on the scale. That story's already better than the original by the third retelling.",
-      "flags.toll_response == 'vampire_unsettled'": "Whatever the clerk felt in that one breath, it stayed with him - he waved the next dozen carts through without argument, pale and eager to be done for the day. By dusk, a guild office is shuttered anyway, a notice nailed across the door: UNFAIR CROWN LEVIES BLEED THE ROAD. Tamsin the bell-ringer leans under the awning, pretending not to wait for anyone.\n\n@Tamsin: Something spooked that clerk badly enough he left early. Nobody will say what. I have theories. I'm keeping them to myself, for once.",
-      "flags.toll_response == 'mercenary_defused'": "The angriest men you pulled aside cool off exactly the way you expected, given somewhere else to point their fear. By dusk, a guild office is shuttered anyway, a notice nailed across the door: UNFAIR CROWN LEVIES BLEED THE ROAD. Tamsin the bell-ringer leans under the awning, pretending not to wait for anyone.\n\n@Tamsin: No blood at the toll gate today, which around here counts as a small miracle. I hear that was your doing.",
-      "flags.toll_response == 'observed'": "You learn more standing quietly than most people learn shouting - who flinches at the clerk's numbers, who doesn't, who's already decided this is a fight worth having. By dusk, a guild office is shuttered, a notice nailed across the door: UNFAIR CROWN LEVIES BLEED THE ROAD. Tamsin the bell-ringer leans under the awning, pretending not to wait for anyone.\n\n@Tamsin: You've got the look of someone who watches first and decides later. I respect that. I also find it deeply suspicious."
-    },
+    "narrative": "By dusk the queue has become a camp. Cook-fires under the wagons, a baby somewhere, a dog doing the rounds.\n\nOn Carriers' Row the guild office is shuttered. A young woman in clerk's cuffs is nailing a notice across the door, and apologising to the door between strokes.\n\nUNFAIR CROWN LEVIES BLEED THE ROAD.\n\n@Woman: Don't mind me. I only hold the nails. The words are everybody's.\n\nShe pockets the hammer and is gone before you can ask whose hammer it is.\n\nThen the gate tower speaks. Three strokes, a breath, two more. Far down the road another bell answers, and beyond it one fainter.\n\nUnder the awning a ringer with rope-burned palms is pretending not to wait for anyone.\n\n@Tamsin: Three and two. Road closed. That's only practice, old Marit rings it every dusk now so the far towers keep their hand in. You didn't hear this from me, but the guild's writing a petition. Also the guild's bought arrows enough for a war. One of those is true. I had it straight. I just can't think which.\n\nAcross the way one candle burns in the weighbridge office, and a thin man is counting the day's take into a box, twice.",
     "choices": [
-      {"id":"rebellion_lore","label":"Ask Auditor Cassin Hollis what changed in the levy","outcomeSuccessNode":"event1_levy_lore","effects":{"run_history":"Learned how the Salt Road levy burdens small guilds"}},
-      {"id":"rebellion_continue","label":"Follow the road and see who is brave enough to move at night","outcomeSuccessNode":"event1_courier"}
+      {
+        "id": "rebellion_lore",
+        "label": "Knock at the weighbridge office and ask the man with the candle what changed",
+        "preview": "The arithmetic, from someone paid to do it.",
+        "outcomeSuccessNode": "event1_levy_lore",
+        "effects": {
+          "world_flags.event1_levy_arithmetic": true,
+          "run_history": "Learned how the Salt Road levy burdens small carriers"
+        }
+      },
+      {
+        "id": "rebellion_continue",
+        "label": "Walk the Row after dark and see who is brave enough to move at night",
+        "preview": "Notices get nailed by day. Something else happens later.",
+        "aftermath": "@Tamsin: Go on, then. I'd come, but I've a reputation for being where things happen, and it spoils them.\n\nThe fires burn down. The Row empties. Somewhere a shutter is eased open by someone taking great care with it.",
+        "outcomeSuccessNode": "event1_courier"
+      }
     ]
   },
   {
     "sceneId": "event1_levy_lore",
+    "arcId": "arc1_salt_road_rebellion",
     "illustrationId": null,
-    "narrative": "Auditor Cassin Hollis does not look up from his ledger. @Cassin: The large guilds pay once at the capital and pass the cost downward. Small carriers pay at every gate. The crown calls it efficiency. The road calls it starvation.\n\nHe closes the ledger. @Cassin: Knowing the arithmetic will not make the next choice cleaner.",
-    "choices": [{"id":"leave_cassin","label":"Go back to the road","outcomeSuccessNode":"event1_courier"}]
+    "narrative": "Auditor Cassin Hollis does not look up until he has finished the column. He is here to audit the gate, he says, not to defend it. Then he turns the ledger round so you can see.\n\n@Cassin: The great houses compound. One sum a year, paid at the Capital, on paper. A small carrier pays by the axle, at every gate, in coin. There are seven gates between the coast and the hills.\n\nHis finger moves down the page.\n\n@Cassin: Nine pence, two axles, seven gates. Ten shillings and sixpence a journey. A load of seed grain clears eleven shillings in a good week. This is not a good week.\n\n@Cassin: And the coin goes north to pay garrisons, and does not come back down. So the guild pays its people in paper, and the gate may not take paper. Each gate is assessed a sum by the quarter. Whatever the clerk fails to collect, the clerk owes.\n\nHe closes the ledger and squares it to the table's edge.\n\n@Cassin: Nobody on this road is stealing. I have checked. I would be easier in my mind if somebody were.",
+    "choices": [
+      {
+        "id": "levy_who_set_it",
+        "label": "Ask who set the nine pence",
+        "preview": "A sum has an author.",
+        "aftermath": "@Cassin: A council of eleven, in a warm room, in a good year. I have the minute. It is three lines long and one of them is the date.\n\nHe snuffs the candle with two wet fingers.\n\n@Cassin: Knowing the arithmetic will not make your next choice cleaner. I mention it because people expect it to.\n\nOutside, the Row has gone dark. A shutter is being eased open by someone taking great care with it.",
+        "outcomeSuccessNode": "event1_courier"
+      },
+      {
+        "id": "leave_cassin",
+        "label": "Thank him, and ask what he would do in the carriers' place",
+        "preview": "He counts. He may also think.",
+        "aftermath": "@Cassin: I am an auditor. I am never in anyone's place. It is the whole of the training.\n\nHe considers the box of coin.\n\n@Cassin: I should count what I could afford to lose. Then I should find out which of my friends had counted differently. That is usually where the trouble is.\n\nOutside, the Row has gone dark. A shutter is being eased open by someone taking great care with it.",
+        "outcomeSuccessNode": "event1_courier"
+      }
+    ]
   },
   {
     "sceneId": "event1_courier",
+    "arcId": "arc1_salt_road_rebellion",
     "illustrationId": null,
-    "narrative": "Near midnight, a young guild courier slips from an alley with a packet under one arm. A crown patrol turns the corner at the far end of the street. The courier sees you first.",
+    "narrative": "Near midnight a girl drops from the back window of the guild office with an oilcloth packet under her arm. She lands badly, on one ankle, and does not make a sound about it.\n\nAt the far end of the Row a lantern turns the corner. Six pikes of the gate patrol, and a bailiff in a plain black coat at their head. He stops at the nailed notice. He does not tear it down. He draws the nails with the back of a knife, folds the paper in four, and lays it in a book, flat, the way you would keep a pressed flower.\n\nThen he lifts the lantern.\n\nThe girl is in the one patch of shadow the street has left, and you are standing next to it. She looks at you, at the lantern, at you.\n\n@Courier: Please. It's names. It's only names.\n\nBeside you is a pig-keeper's stack of hurdles, shoulder high and badly tied. The patrol is forty paces off and walking.",
     "choices": [
-      {"id":"help_courier","label":"Create a distraction and help the courier escape","outcomeSuccessNode":"event1_unrest","effects":{"world_flags.player_rebellion_lean":"guild","npc.dessa_kirren.trust":1,"reputation.commonfolk":1,"run_history":"Helped a guild courier evade the crown patrol"}},
-      {"id":"report_courier","label":"Point the courier out to the patrol for the reward","outcomeSuccessNode":"event1_unrest","effects":{"world_flags.player_rebellion_lean":"crown","world_flags.rebellion_courier_reported":true,"reputation.crown":1,"reputation.commonfolk":-2,"run_history":"Reported a guild courier to the crown patrol"}},
-      {"id":"ignore_courier","label":"Step aside. Their fight has not become yours yet","outcomeSuccessNode":"event1_unrest","effects":{"world_flags.player_rebellion_lean":"none","run_history":"Stayed out of the courier's escape"}}
+      {
+        "id": "help_courier",
+        "label": "Put your boot through the hurdles and give the patrol a street full of pigs",
+        "preview": "Dexterity. Loud, quick, and you had better be gone after.",
+        "aftermath": "The stack goes over like a dropped hand of cards. Behind it there is a gate, and behind the gate there are, it turns out, eleven pigs with strong feelings about being woken.\n\nThe lantern swings. Somebody shouts a statute at a sow. A hand closes on your sleeve and pulls you through a gap you would not have said was there.",
+        "aftermathFailure": "The stack does not go over. It leans, thinks about it, and takes your leg with it. You go down among hurdles and a great deal of noise, which is at least what you wanted.\n\nBoots. The butt of a pike arrives under your ribs with no malice in it at all. Over the wall behind you, quick and uneven, a pair of feet lands and runs.",
+        "requiredAttribute": "dexterity",
+        "difficultyClass": 10,
+        "outcomeSuccessNode": "event1_courier_away",
+        "outcomeFailNode": "event1_courier_caught",
+        "effects": {
+          "world_flags.player_rebellion_lean": "guild",
+          "npc.dessa_kirren.trust": 1,
+          "reputation.commonfolk": 1,
+          "run_history": "Helped a guild courier evade the crown patrol"
+        }
+      },
+      {
+        "id": "report_courier",
+        "label": "Step into the light and point",
+        "preview": "There is a finder's fee for this. There is also the girl.",
+        "outcomeSuccessNode": "event1_courier_reward",
+        "effects": {
+          "world_flags.player_rebellion_lean": "crown",
+          "world_flags.rebellion_courier_reported": true,
+          "reputation.crown": 1,
+          "reputation.commonfolk": -2,
+          "run_history": "Reported a guild courier to the crown patrol"
+        }
+      },
+      {
+        "id": "ignore_courier",
+        "label": "Step back into the doorway. This is not yours yet",
+        "preview": "See nothing. Say nothing. Keep both hands.",
+        "outcomeSuccessNode": "event1_courier_aside",
+        "effects": {
+          "world_flags.player_rebellion_lean": "none",
+          "run_history": "Stayed out of the courier's escape"
+        }
+      },
+      {
+        "id": "courier_draw_steel",
+        "label": "Draw on six pikemen, in a street two carts wide",
+        "preview": "This is how people die for strangers. You would be one of them.",
+        "aftermath": "You get one of them. That is the honest count. He is nineteen and he looks surprised, and then the street is all ash-wood and iron and there is nowhere in it to stand.\n\nThe bailiff does not strike you. He holds the lantern steady so that his men can see what they are doing, and when it is done he kneels, closes your eyes with two fingers, and writes the hour in his book.\n\nThe girl is over the wall by then. She never learns your name. In the morning the Row will say a stranger died for a packet of names, and half the Row will sign because of it, and the other half will stay home.",
+        "outcomeSuccessNode": "event1_courier_away",
+        "effects": {
+          "run_history": "Drew steel on a crown patrol to cover a courier's escape"
+        },
+        "isFatal": true,
+        "fatalCause": "Run through by a crown gate patrol on the Salt Road, covering the escape of a courier who never learned their name"
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_courier_away",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "You go over two walls and through a wash-yard hung with other people's shirts. The girl runs with a hitch in it, favouring the ankle, and does not slow for it. Behind you the pigs are winning.\n\nShe stops under the bell tower, bent double, laughing without any breath to do it with.\n\n@Courier: Dessa. Kirren. I don't land like that. Usually. Tell no one.\n\nShe unwraps a corner of the oilcloth to check the paper is dry. You see a column of names, and beside most of them a cross, or a wheel, or a small careful drawing of a fish.\n\n@Dessa: Petition. Four hundred. Half can't write. I held the pen with them. Every one. So it's theirs.\n\nShe wraps it again. Her hands are quick and she is watching them as though they belonged to somebody more useful.\n\n@Dessa: Bailiff'd have had it in his book by now. Flat. He keeps everything flat.\n\nA door opens at the tower's foot and lets out a smell of barley and salt fish.\n\n@Dessa: That's Gran's. You'll eat. It's not thanks. It's the rule.",
+    "choices": [
+      {
+        "id": "away_ask_names",
+        "label": "Ask whether every name on it is real",
+        "preview": "She was very particular about the pen.",
+        "aftermath": "She stops with her hand on the door.\n\n@Dessa: All but one. He'd have signed. He said so, Tuesday. Then the fever took him Thursday and the page wanted a guild-warden's name at the top or they'd not open it.\n\n@Dessa: So I held the pen. Same as the others. Only he wasn't there.\n\nShe looks at you, very level, to see what you will do with it. Then she goes in.",
+        "outcomeSuccessNode": "event1_carrier_table",
+        "effects": {
+          "npc.dessa_kirren.trust": 1,
+          "world_flags.event1_knows_forgery": true
+        }
+      },
+      {
+        "id": "away_carry_packet",
+        "label": "Ask nothing. Take the packet so she can use both hands on the rail",
+        "preview": "Her ankle is worse than she is letting on.",
+        "aftermath": "She gives it to you. It takes her a moment. You gather that nobody has carried anything for Dessa Kirren in some time, and that she is not sure she likes it.\n\n@Dessa: Don't drop it. I'm joking. Don't, though.\n\nFour hundred names weigh almost nothing. You carry them up three steps and into the light.",
+        "outcomeSuccessNode": "event1_carrier_table",
+        "effects": {
+          "npc.dessa_kirren.trust": 2
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_courier_caught",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "The lantern comes down to your face and stays there. Behind it the bailiff is a narrow man of forty with a clerk's hands and a soldier's haircut. He looks at you as if you were a column that did not add.\n\n@Bailiff: Corin Reyes, bailiff of this gate. Statute of the Road, chapter four. Obstruction of a patrol in its duty: two shillings, or a day in the gate-house.\n\nHe does not reach for a pen. Behind him a pikeman is trying to turn a sow with the flat of his hand, and losing.\n\n@Reyes: I shall take neither tonight. I have nowhere to put you, and you have the look of somebody who would rather owe it. I shall take your face instead.\n\nHe writes something after all. It is short.\n\n@Reyes: She had a packet. You will tell me it was only names. They always tell me that, as though a name were a small thing to carry about at night.\n\nHe steps over your legs, quite carefully, and goes to see about the pig.\n\nWhen the lantern has gone a hand comes out of a doorway and takes your wrist.\n\n@Courier: That was the worst thing I ever saw. Thank you. Dessa. Can you walk? Gran'll feed you. It's the rule.",
+    "choices": [
+      {
+        "id": "caught_laugh",
+        "label": "Tell her the hurdles were stronger than they looked",
+        "preview": "Your ribs disagree with the joke.",
+        "aftermath": "@Dessa: They weren't. I watched. You kicked the one bit that was tied.\n\nShe gets a shoulder under your arm. She is half your weight and limping herself, and it does not appear to have crossed her mind that this will not work. It works as far as the door.",
+        "outcomeSuccessNode": "event1_carrier_table",
+        "effects": {
+          "health": -5,
+          "npc.dessa_kirren.trust": 1
+        }
+      },
+      {
+        "id": "caught_reyes",
+        "label": "Ask her what the bailiff does with the faces he takes",
+        "preview": "You are in a book now.",
+        "aftermath": "@Dessa: Keeps them. He's got Gran's. He's got mine since I was nine, for apples. He never hanged me for the apples.\n\nShe thinks about that, helping you up.\n\n@Dessa: He remembers what you did and he waits to see what you do. Gran says that's worse than a bad man. A bad man forgets.",
+        "outcomeSuccessNode": "event1_carrier_table",
+        "effects": {
+          "health": -5
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_courier_reward",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "It takes them no time at all. She does not run. With that ankle she could not have, and you see her work it out and decide to keep her dignity instead.\n\nThe bailiff takes the packet from under her arm himself, the way you would take a parcel from a tired child.\n\n@Bailiff: Dessa Kirren. I have you for apples, at nine. I had hoped that would be the whole of the page.\n\n@Dessa: It's names. It's a petition. It's lawful.\n\n@Reyes: Then it will read as lawful in the morning and you may have it back. If it reads otherwise, chapter six.\n\nShe looks at you then. It is not hatred. She is learning your face, the way a carrier learns a stretch of bad road.\n\n@Dessa: Tell my gran I landed badly. That's all. Tell her that.\n\nTwo pikes walk her off between them, slowly, on account of the limp.\n\nReyes counts two silver into your palm and has you make your mark for them in the book.\n\n@Reyes: Finder's shilling, twice. Statute pays it and so I pay it. The Kirren way-house feeds this whole queue. It is the only fire on the Row tonight. You will want to think about where you eat.",
+    "choices": [
+      {
+        "id": "reward_take",
+        "label": "Close your hand on the silver",
+        "preview": "It is lawful money. You earned it lawfully.",
+        "aftermath": "It is warm from his hand. Two silver is four days' bread, or a little under two gates for a grain wain. You know that now. You did not, yesterday.\n\nThere is one lit door on the whole Row, and it smells of barley. You find you are walking towards it. You are hungry, and it is the only fire.",
+        "outcomeSuccessNode": "event1_carrier_table",
+        "effects": {
+          "gold": 2
+        }
+      },
+      {
+        "id": "reward_leave",
+        "label": "Leave the coins on the open book and walk away",
+        "preview": "It will not undo the pointing.",
+        "aftermath": "@Reyes: It is entered as paid. I cannot un-enter it.\n\nHe moves the coins off the page with the back of his knife so they will not mark the paper, and leaves them on the step for whoever is poorest in the morning. You have the impression he has done that before.\n\nThere is one lit door on the Row, and you have a message for it.",
+        "outcomeSuccessNode": "event1_carrier_table",
+        "effects": {
+          "reputation.honor": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_courier_aside",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "The doorway is deep, and smells of onions. You stand in it and become part of the wall.\n\nThe girl understands at once. She does not waste a look on you. She goes for the wall at the end of the yard, slow with the ankle, and gets a knee over just as the lantern finds the place where she was.\n\nOne shoe is left behind in the road.\n\nThe patrol goes by at a walk. The bailiff is last, a narrow man in a plain black coat, and he stops level with your doorway without turning his head.\n\n@Bailiff: You saw nothing. That is permitted. Statute cannot compel a witness who was looking the other way.\n\nHe bends, picks up the shoe, and turns it over. It has been resoled three times, the last time with a piece of harness.\n\n@Bailiff: Corin Reyes, bailiff of this gate. I enter the ones who look away, too. Not as a charge. Only so that I know how many there are.\n\nHe sets the shoe on the sill beside you, as if it might be yours, and walks on.\n\nThe Row is black from end to end, apart from one door under the bell tower.",
+    "choices": [
+      {
+        "id": "aside_shoe",
+        "label": "Take the shoe with you",
+        "preview": "Somebody will be wanting it.",
+        "aftermath": "It weighs nothing. The harness-leather sole has been cut with a kitchen knife and stitched by somebody patient.\n\nYou carry it to the lit door the way you would carry a caught bird, not certain you have any right to it, and not able to leave it in the road.",
+        "outcomeSuccessNode": "event1_carrier_table",
+        "effects": {
+          "world_flags.event1_brought_shoe": true
+        }
+      },
+      {
+        "id": "aside_leave",
+        "label": "Leave it on the sill. You have decided this is not yours",
+        "preview": "Keep deciding it.",
+        "aftermath": "You leave it. It sits on the sill, a small plain shoe, looking like evidence.\n\nIt begins to rain, not much. There is one fire on the Row, and you are cold enough that it does not matter whose.",
+        "outcomeSuccessNode": "event1_carrier_table"
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_carrier_table",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "The Kirren way-house is one room built against the foot of the bell tower, so that the tower stair comes down into the kitchen like a guest. One table, long enough for twenty. Tonight it has thirty at it: drovers, a tinker, two gate guards with their helmets under the bench, the turnip child asleep on a sack.\n\nAn old woman is serving from the pot with a ladle as long as her forearm. She has a ringer's hands, the fingers set in a curl as though still closed on a rope, and an iron key on a cord at her neck.\n\nNobody pays. A boy of twelve goes down the table with a slate instead.\n\n@Wick: Where from, and what did you see? That's the price. Gran says a way-house is fed on news.\n\nDessa Kirren is at the far end with her foot in a bucket of cold water. She looks at you for exactly as long as it takes to be sure.\n\n@Dessa: That's the one from the doorway.\n\n@Marit: Then they saw nothing and they're hungry. Sit.\n\nShe fills your bowl to the same line as everyone's.\n\nThe back door opens on a woman of fifty with a sack of meal on her own shoulder. Rolled sleeves, ink on the wrist, hair pinned as though she had done it with a pen. She sets the sack by the hearth and is annoyed to be noticed.\n\n@Yeva: It is a commercial arrangement, Marit. Fed carriers pull further.\n\n@Marit: And what's in it for you, Yeva Solt?\n\nThe table laughs. It is plainly her own line, given back. The Guildmistress takes it well, and then turns it, like a coin, toward you.\n\n@Yeva: A fair question. I shall ask it of the stranger, presently. Eat first. Nobody answers me honestly on an empty stomach.",
+    "narrativeVariants": {
+      "flags.player_rebellion_lean == 'guild'": "The Kirren way-house is one room built against the foot of the bell tower, so that the tower stair comes down into the kitchen like a guest. One table, long enough for twenty. Tonight it has thirty at it: drovers, a tinker, two gate guards with their helmets under the bench, the turnip child asleep on a sack.\n\nAn old woman is serving from the pot with a ladle as long as her forearm. She has a ringer's hands, the fingers set in a curl as though still closed on a rope, and an iron key on a cord at her neck.\n\nNobody pays. A boy of twelve goes down the table with a slate instead.\n\n@Wick: Where from, and what did you see? That's the price. Gran says a way-house is fed on news.\n\nDessa has her foot in a bucket of cold water and is telling it, short and fast, and getting the pigs wrong on purpose.\n\n@Dessa: Eleven. No. Thirty. And this one kicked the hurdles.\n\n@Marit: Then they sit by the fire.\n\nShe fills your bowl a finger above the line. She looks to see whether you noticed. It is the whole of what she has to give, and she has given it.\n\nThe back door opens on a woman of fifty with a sack of meal on her own shoulder. Rolled sleeves, ink on the wrist, hair pinned as though she had done it with a pen. She sets the sack by the hearth and is annoyed to be noticed.\n\n@Yeva: It is a commercial arrangement, Marit. Fed carriers pull further.\n\n@Marit: And what's in it for you, Yeva Solt?\n\nThe table laughs. It is plainly her own line, given back. The Guildmistress takes it well, and then turns it, like a coin, toward you.\n\n@Yeva: A fair question. I shall ask it of the stranger, presently. Eat first. Nobody answers me honestly on an empty stomach.",
+      "flags.player_rebellion_lean == 'crown'": "The Kirren way-house is one room built against the foot of the bell tower, so that the tower stair comes down into the kitchen like a guest. One table, long enough for twenty. Tonight it has thirty at it: drovers, a tinker, two gate guards with their helmets under the bench, the turnip child asleep on a sack.\n\nAn old woman is serving from the pot with a ladle as long as her forearm. She has a ringer's hands, the fingers set in a curl as though still closed on a rope, and an iron key on a cord at her neck.\n\nNobody pays. A boy of twelve goes down the table with a slate instead.\n\n@Wick: Where from, and what did you see? That's the price. Gran says a way-house is fed on news.\n\nAt the far end a bowl is set, and filled, with nobody behind it. The steam is going off it. Nobody looks at it and everybody knows where it is.\n\nThe talk stops as you come in. On a road, the news gets to the table before you do.\n\n@Marit: I know what you are. Sit down. A way-house feeds who comes. Two hundred years it has, and I'll not be the Kirren who broke it over you.\n\nShe fills your bowl to the line. Exactly to the line. Her hand does not shake.\n\nThe back door opens on a woman of fifty with a sack of meal on her own shoulder. Rolled sleeves, ink on the wrist, hair pinned as though she had done it with a pen. She sets the sack by the hearth and is annoyed to be noticed.\n\n@Yeva: It is a commercial arrangement, Marit. Fed carriers pull further.\n\n@Marit: And what's in it for you, Yeva Solt?\n\nThe table laughs. It is plainly her own line, given back. The Guildmistress takes it well, and then turns it, like a coin, toward you.\n\n@Yeva: A fair question. I shall ask it of the stranger, presently. Eat first. Nobody answers me honestly on an empty stomach."
+    },
+    "choices": [
+      {
+        "id": "table_news_harvest",
+        "label": "Pay with what you saw: the harvest that failed in the hills",
+        "preview": "It is the only news you have, and it is theirs too.",
+        "aftermath": "You tell it. The blight, the granary, the sums everyone at home is doing. Wick's chalk goes slower and slower.\n\nA drover puts down his spoon.\n\n@Drover: That's where my load's bound. That's whose seed is sat out there warming.\n\n@Marit: Then it's your own bread in that queue, stranger. Eat. You'll want your strength for being angry at the right people.",
+        "outcomeSuccessNode": "event1_bell_codes",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "run_history": "Paid for supper at a carrier's table with news of the failed harvest"
+        }
+      },
+      {
+        "id": "table_ask_rope",
+        "label": "Ask the old woman how long her family has kept the bell",
+        "preview": "She is wearing the key. She may want to be asked.",
+        "aftermath": "@Marit: Since it was a horn. Before the gate, before the toll, before there was a crown that knew this road was here. A Kirren blew for floods. Then somebody's king gave us a bell, and his grandson sent a man to charge us for the road under it.\n\nShe wipes the ladle.\n\n@Marit: I don't say the Crown's a thief. I say we were here first, and we've been civil about it.",
+        "outcomeSuccessNode": "event1_bell_codes",
+        "effects": {
+          "npc.marit_kirren.trust": 1
+        }
+      },
+      {
+        "id": "table_message",
+        "label": "Give the old woman her granddaughter's message",
+        "condition": "flags.rebellion_courier_reported == true",
+        "preview": "She landed badly. That is all you were asked to say.",
+        "aftermath": "The ladle stops.\n\n@Marit: She said to say that.\n\n@You: Only that.\n\n@Marit: Aye. She would. She never lands badly.\n\nShe takes the full bowl from the empty place and pours it back into the pot, so that it is not wasted. Then she serves the next man from it.\n\n@Marit: Eat your supper. I'll hate you in the morning, when there's time.",
+        "outcomeSuccessNode": "event1_bell_codes",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Carried Dessa Kirren's message to her grandmother's table"
+        }
+      },
+      {
+        "id": "table_shoe",
+        "label": "Put the shoe on the table",
+        "condition": "flags.event1_brought_shoe == true",
+        "preview": "Resoled three times. Somebody patient.",
+        "aftermath": "@Dessa: That's mine.\n\nShe does not reach for it.\n\n@Dessa: You could've kicked something over. Shouted. Anything.\n\n@You: I could.\n\n@Dessa: But you brought the shoe.\n\n@Marit: Half a help's still a mouthful. Put it on, girl, and stop pricing gifts.\n\nDessa puts it on. She is still angry. She also moves along the bench, a hand's width.",
+        "outcomeSuccessNode": "event1_bell_codes",
+        "effects": {
+          "npc.dessa_kirren.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_bell_codes",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "When the bowls are stacked, Marit unhooks a lantern and goes up the tower stair without asking whether you are coming. Sixty-one steps. She takes them at one pace, like a clock.\n\nThe ringing chamber is bare boards, a slit window on the road each way, and the rope. It comes down through the ceiling as thick as your wrist and ends in a grip of blue wool gone the colour of dishwater. It is dark with two hundred years of hands.\n\n@Marit: One for a wedding. Two for a fire. Three for a body on the road. Four means nobody knows what's happened, so come and look. That's the one folk listen to hardest.\n\n@Marit: Long peal, fever. Shut your doors. And three and two.\n\nShe does not touch the rope when she says it.\n\n@Marit: Road closed. Every tower from the sea to the hills takes it up, and every carrier that hears it stops where they stand. Coast to hills by dark. It's been rung for floods, for the plague year, for a king's funeral. Never yet for a price.\n\nShe shows you the splices. Eleven, each bound in blue.\n\n@Marit: There's a statute. A false closure rung on a crown road is a hanging matter. It's the one piece of law every carrier's child has by heart. So it isn't Yeva Solt who closes this road, nor that clever clerk of hers, whatever they tell their meetings. It's whoever has a hand on this.",
+    "narrativeVariants": {
+      "flags.rebellion_courier_reported == true": "When the bowls are stacked, Marit unhooks a lantern and stands at the foot of the tower stair, looking at you.\n\n@Marit: You'll come up. You've put your hand to this road tonight. You'll see what it's tied to.\n\nSixty-one steps. She takes them at one pace, like a clock, and does not once look round to see whether you are behind her.\n\nThe ringing chamber is bare boards, a slit window on the road each way, and the rope. It comes down through the ceiling as thick as your wrist and ends in a grip of blue wool gone the colour of dishwater. It is dark with two hundred years of hands.\n\n@Marit: One for a wedding. Two for a fire. Three for a body on the road. Four means nobody knows what's happened, so come and look. That's the one folk listen to hardest.\n\n@Marit: Long peal, fever. Shut your doors. And three and two.\n\nShe does not touch the rope when she says it.\n\n@Marit: Road closed. Every tower from the sea to the hills takes it up, and every carrier that hears it stops where they stand. Coast to hills by dark. It's been rung for floods, for the plague year, for a king's funeral. Never yet for a price.\n\nShe shows you the splices. Eleven, each bound in blue.\n\n@Marit: There's a statute. A false closure rung on a crown road is a hanging matter. It's the one piece of law every carrier's child has by heart. So it isn't Yeva Solt who closes this road, nor that clever clerk of hers, whatever they tell their meetings. It's whoever has a hand on this."
+    },
+    "choices": [
+      {
+        "id": "codes_try",
+        "label": "Ask to feel the weight of it",
+        "preview": "One stroke. A wedding, she says, so nobody comes running.",
+        "aftermath": "She puts your hands where hers go. You pull, and nothing happens, and then the rope takes you up onto your toes as two tons of bronze goes over far above.\n\nOne note. It goes out along the road like a thing with somewhere to be.\n\n@Marit: You don't pull a bell. You ask it, and then you get out of its way. Most folk never learn the second half.",
+        "outcomeSuccessNode": "event1_road_morning",
+        "effects": {
+          "world_flags.event1_knows_codes": true,
+          "run_history": "Rang one stroke on the Salt Road bell under Marit Kirren's hands"
+        }
+      },
+      {
+        "id": "codes_would_she",
+        "label": "Ask whether she would ring three and two for a price",
+        "preview": "The statute wants a neck. She is wearing the key.",
+        "aftermath": "@Marit: If the road asks me. Not if a meeting does.\n\nShe looks out of the south slit, at sixty fires.\n\n@Marit: I'm eighty-one. If there's a neck owed for it, mine has had its use. I'd sooner it than Tamsin's, or the girl's. Don't tell them I've said so. They'd only argue, and I've not the years left for it.",
+        "outcomeSuccessNode": "event1_road_morning",
+        "effects": {
+          "npc.marit_kirren.trust": 1,
+          "world_flags.event1_marit_vow": true
+        }
+      },
+      {
+        "id": "codes_four",
+        "label": "Ask what four sounds like",
+        "preview": "The one people listen to hardest.",
+        "aftermath": "She does not ring it. She taps it out on the wall with one knuckle, evenly, and stops.\n\n@Marit: Like a question. That's all. You hear the fourth and you wait for a fifth, and it doesn't come, and then you go and get your coat.\n\n@Marit: I've rung it twice in my life. Both times I knew well enough what had happened. I only couldn't bring myself to say.",
+        "outcomeSuccessNode": "event1_road_morning"
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_road_morning",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "Morning comes up grey, and the queue has grown in the night. Sixty wagons. The drizzle is the fine kind that gets into a sheeted load from underneath.\n\nJoss, the carrier from the gate, has a sack open on his tailboard. He takes your hand without asking and pushes it in to the wrist. The grain is warm. Not sun-warm. Warm like something asleep.\n\n@Joss: Seed heats when it sits damp. A week of this and it'll chit in the sack. Then it's pig feed, and the hills plant nothing come spring.\n\nSix wagons down is a cart you know by its mended tailboard. It is from your own village. Rennick's eldest is on the seat with the parish purse in his lap, and the purse is flat. They pooled for three gates, he tells you. Nobody at home knew there were seven.\n\nAt the roadside an old man has a brazier, a tray of chestnuts, and a stool worn to the shape of him. He is selling to carriers and gate guards alike, and giving both the same change.\n\n@Coalgate: Fourth trouble I've sat through at this gate. The first was over salt. I'll tell you how they go, for a penny.\n\nA lad in a clerk's apron is working down the line toward you, reading faces.\n\n@Lad: Master Farrant's compliments. There's dinner at the levy house at noon, for any traveller who saw yesterday's dispute. He'd like it said that he asked.",
+    "narrativeVariants": {
+      "npc.mira_talbot.status == 'estranged'": "Morning comes up grey, and the queue has grown in the night. Sixty wagons. The drizzle is the fine kind that gets into a sheeted load from underneath.\n\nJoss, the carrier from the gate, has a sack open on his tailboard. He takes your hand without asking and pushes it in to the wrist. The grain is warm. Not sun-warm. Warm like something asleep.\n\n@Joss: Seed heats when it sits damp. A week of this and it'll chit in the sack. Then it's pig feed, and the hills plant nothing come spring.\n\nSix wagons down is a cart you know by its mended tailboard. It is from your own village, and Mira Talbot is on the seat with the parish purse in her lap. She has seen you. She gets down on the far side and becomes very busy with the horse's collar, and stays busy with it. The purse, left on the seat, is flat.\n\nAt the roadside an old man has a brazier, a tray of chestnuts, and a stool worn to the shape of him. He is selling to carriers and gate guards alike, and giving both the same change.\n\n@Coalgate: Fourth trouble I've sat through at this gate. The first was over salt. I'll tell you how they go, for a penny.\n\nA lad in a clerk's apron is working down the line toward you, reading faces.\n\n@Lad: Master Farrant's compliments. There's dinner at the levy house at noon, for any traveller who saw yesterday's dispute. He'd like it said that he asked.",
+      "npc.mira_talbot.trust >= 3": "Morning comes up grey, and the queue has grown in the night. Sixty wagons. The drizzle is the fine kind that gets into a sheeted load from underneath.\n\nJoss, the carrier from the gate, has a sack open on his tailboard. He takes your hand without asking and pushes it in to the wrist. The grain is warm. Not sun-warm. Warm like something asleep.\n\n@Joss: Seed heats when it sits damp. A week of this and it'll chit in the sack. Then it's pig feed, and the hills plant nothing come spring.\n\nSix wagons down is a cart you know by its mended tailboard. It is from your own village, and Mira Talbot is on the seat in her father's coat, with the parish purse in her lap.\n\n@Mira: Don't look like that. Somebody had to come who can count and argue both, and at home that's a short list. We pooled for three gates. Nobody told us there were seven.\n\nShe does not ask you for anything. She moves along the seat instead.\n\nAt the roadside an old man has a brazier, a tray of chestnuts, and a stool worn to the shape of him. He is selling to carriers and gate guards alike, and giving both the same change.\n\n@Coalgate: Fourth trouble I've sat through at this gate. The first was over salt. I'll tell you how they go, for a penny.\n\nA lad in a clerk's apron is working down the line toward you, reading faces.\n\n@Lad: Master Farrant's compliments. There's dinner at the levy house at noon, for any traveller who saw yesterday's dispute. He'd like it said that he asked."
+    },
+    "choices": [
+      {
+        "id": "morning_sheet",
+        "label": "Help Joss re-sheet the loads from underneath",
+        "preview": "Wet work on your back in the mud. It buys the seed a day.",
+        "aftermath": "You spend two hours under wagons, lacing tarred cloth to axle-trees while the rain runs down your sleeves. Nine loads. Joss works the next wagon over and talks the whole time about his wife's opinion of his brother.\n\nWhen you crawl out, somebody has left half a loaf on your coat. Nobody owns up to it.",
+        "outcomeSuccessNode": "event1_collector_table",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "run_history": "Sheeted seed-grain wagons against the wet on the stalled Salt Road"
+        }
+      },
+      {
+        "id": "morning_coalgate",
+        "label": "Pay the old man his penny and hear how troubles go",
+        "condition": "gold >= 1",
+        "preview": "He has outlasted three. He is selling a fourth.",
+        "aftermath": "@Coalgate: Three ways. The Crown wins, and the road sulks for ten years. Or the road wins, and finds out by Lady Day that somebody has to collect a toll, and it's them. Or a body in the middle gets everyone to sign a paper nobody likes.\n\nHe turns the chestnuts.\n\n@Coalgate: I sell most at the third. Whichever it is, there's a rope in it somewhere. There always is. Mind whose hand you put it in.\n\nHe gives you the chestnuts too. They were in the penny.",
+        "outcomeSuccessNode": "event1_collector_table",
+        "effects": {
+          "gold": -1,
+          "world_flags.event1_coalgate_advice": true
+        }
+      },
+      {
+        "id": "morning_cart_lad",
+        "label": "Ask Rennick's lad what the village told him to do if the coin ran out",
+        "condition": "npc.mira_talbot.trust <= 2 && npc.mira_talbot.status != 'estranged'",
+        "preview": "He is fifteen, and he is holding the parish purse.",
+        "aftermath": "@Lad: Come home. With or without.\n\nHe says it to the horse's ears.\n\n@Lad: They said it like the two were the same. They're not the same. I've sat here two days working out which of them I'd sooner walk in on.\n\nYou have nothing to give him that would get a cart through four gates. You tell him so. He nods, as if that were at least a straight answer, and he has not had many.",
+        "outcomeSuccessNode": "event1_collector_table"
+      },
+      {
+        "id": "morning_cart_mira",
+        "label": "Sit up on the cart with Mira a minute",
+        "condition": "npc.mira_talbot.trust >= 3 && npc.mira_talbot.status != 'estranged'",
+        "preview": "She moved along. That is an invitation, from her.",
+        "aftermath": "@Mira: Tovin said to tell you the hen's laying. One hen. He wants it known.\n\nShe looks along sixty wagons.\n\n@Mira: I've been two days hating that clerk. Then this morning his lad came down the line with a can of hot water for anyone with a baby. So now I don't know who to hate, and it's very tiring.\n\nShe does not ask what you mean to do. She has never once asked you that. She sits with her shoulder against yours until the lad in the apron reaches the cart.",
+        "outcomeSuccessNode": "event1_collector_table",
+        "effects": {
+          "npc.mira_talbot.trust": 1
+        }
+      },
+      {
+        "id": "morning_cart_estranged",
+        "label": "Leave two silver in the parish purse while her back is turned",
+        "condition": "npc.mira_talbot.status == 'estranged' && gold >= 2",
+        "preview": "She will know whose it is. She may throw it in the road.",
+        "aftermath": "You do it without a sound. Two silver will not get a cart through four gates. It will get it through one.\n\nMira does not turn from the horse. But as you walk off, the buckle she has been fastening for a full minute goes still under her hands, and you know that she heard the coins, and that she is deciding.\n\nThe purse is still on the seat when you look back. So is the silver.",
+        "outcomeSuccessNode": "event1_collector_table",
+        "effects": {
+          "gold": -2,
+          "reputation.honor": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_collector_table",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "The levy house is the only stone building on the Row. Upstairs a table is laid for six, on a cloth that has been darned along every fold.\n\nFarrant carves. It is a small joint of mutton, and he carves it so thin you could read the rate board through a slice. There are his two under-clerks, who eat as though being timed. There is the bailiff, Reyes, in his black coat. At the foot is an empty place with the good cup at it.\n\n@Farrant: The Captain-Reeve's. He rides in from the garrison this week. I lay for him so he cannot say I didn't.\n\nOn the mantel a letter is propped where he can see it from his chair, in a girl's round hand. His daughter is prenticed to a glover in the Capital, he says. The premium is paid to Michaelmas.\n\n@Farrant: I am not a fool. I know what I am to those wagons. So I will say it once, with meat on the table. This gate is assessed at ninety pounds the quarter. Assessed in a good year, by a gentleman who has never seen it rain here. What I do not collect, I owe. I stood surety with this house.\n\nHe puts the thinnest slice on his own plate.\n\n@Farrant: I don't ask you to like me. I ask you to have eaten here too.\n\nReyes is eating bread with nothing on it. He tears it small and eats every piece, and when a crumb falls he lifts it off the cloth with a fingertip. Nobody remarks on it. It has plainly been remarked on before.",
+    "choices": [
+      {
+        "id": "levy_table_short",
+        "label": "Ask Farrant what happens to him if the quarter comes up short",
+        "preview": "He has told you the sum. Ask for the rest of it.",
+        "aftermath": "@Farrant: The bond is called. The house goes. Then the premium, and my girl comes home with half a trade and a story about her father.\n\nHe straightens his knife on the cloth.\n\n@Farrant: I have had that scrip in my hand, you know. It's good paper. I'd take it tomorrow, if one soul above me would take it from me.\n\nOne of the under-clerks has stopped chewing. He is nineteen, and it has just occurred to him whose bond comes after Farrant's.",
+        "outcomeSuccessNode": "event1_guild_office",
+        "effects": {
+          "npc.odo_farrant.trust": 1,
+          "run_history": "Ate at the toll-clerk's table and heard what a short quarter would cost him"
+        }
+      },
+      {
+        "id": "levy_table_bread",
+        "label": "Ask the bailiff why he takes his bread dry",
+        "preview": "Everyone here has stopped asking. You are new.",
+        "aftermath": "@Reyes: I was raised in the gate-house rows. Butter was for the day the toll was paid. My mother paid this gate in eggs.\n\n@Reyes: The clerk before Master Farrant took them, against statute, and entered them as coin. He was dismissed for it. I do not know whether he was a good man who broke the law or a bad clerk who was kind. I have had thirty years, and I do not know.\n\nHe eats the crumb.\n\n@Reyes: So I keep to the page. The page at least is the same for everyone.",
+        "outcomeSuccessNode": "event1_guild_office",
+        "effects": {
+          "world_flags.event1_reyes_listened": true,
+          "run_history": "Learned that Bailiff Reyes's mother once paid the Salt Road toll in eggs"
+        }
+      },
+      {
+        "id": "levy_table_sum",
+        "label": "Set the auditor's sum on the cloth: ten and six a journey, against eleven",
+        "condition": "flags.event1_levy_arithmetic == true",
+        "preview": "You did the reading. See what it is worth here.",
+        "aftermath": "Farrant does not argue. He gets up, goes to the press, and comes back with four letters and four replies, tied in tape.\n\n@Farrant: April. June. August. Last month. I set out that same sum each time, in a fair hand.\n\nYou read the replies. Each is two lines. Each says the matter is noted.\n\n@Farrant: I keep them to show the auditor. I had not thought to be showing them to a traveller. It is a relief, somehow. Have some more of the mutton.",
+        "outcomeSuccessNode": "event1_guild_office",
+        "effects": {
+          "npc.odo_farrant.trust": 1,
+          "world_flags.event1_saw_letters": true
+        }
+      },
+      {
+        "id": "levy_table_courier",
+        "label": "Ask what becomes of the girl you pointed out",
+        "condition": "flags.rebellion_courier_reported == true",
+        "preview": "You were paid for her. You may as well know the price.",
+        "aftermath": "@Reyes: The petition read lawful. All of it but the first name, which belongs to a guild-warden dead of fever since last Thursday.\n\nHe lays his bread down.\n\n@Reyes: Chapter six. False instrument. She is held for the assize, or for whatever comes before the assize. She has asked for nothing but a bucket for her foot. She has had it.\n\nHe looks at you for some time.\n\n@Reyes: You asked. Most who take the shilling do not. I shall enter that as well.",
+        "outcomeSuccessNode": "event1_guild_office",
+        "effects": {
+          "world_flags.event1_knows_forgery": true
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_guild_office",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "The summons comes at lamp-lighting, by way of Tamsin, who delivers it as though she had thought of it herself.\n\nBehind its shutters the guild office is warm and smells of sealing wax. Yeva Solt is counting scrip into bundles of twenty, wetting her thumb. At a smaller desk the young woman who only held the nails is copying four hundred names fair, in a slanted hand, very fast.\n\n@Yeva: Petra Voss, my clerk. Petra, the stranger who has eaten at both ends of the Row.\n\n@Petra: I'm nobody. I keep the ledger. Do go on as if I weren't here, the Guildmistress generally does.\n\n@Yeva: The petition goes to the levy house on Thursday. A lawful hearing, the old rate back, scrip taken at the gate on my bond. If they refuse us, we carry slow. One wagon at a time, every farthing counted, a receipt for every axle. It is our right under chapter two, and the grain still moves.\n\n@Petra: It's a lovely plan. I copied it out myself. I only notice, and I'm no judge, that the ledger says we can't pay a carrier in anything at all by Advent. A petition takes nine weeks to be read. So we shall be very lawful for five weeks, and after that we shan't be anything.\n\n@Yeva: And your way closes the road to the seed as well as to the Crown.\n\n@Petra: For a week. The Crown can count a week. It has never once counted a petition.\n\nThey are not looking at each other. The hem of Petra's coat is stitched a good deal thicker than a hem needs to be. Yeva ties off a bundle and turns to you at last.\n\n@Yeva: Now. I hear about everything that is done on this Row after dark. You ate at Marit's, and you ate at Farrant's. What is in it for you?",
+    "choices": [
+      {
+        "id": "office_seed",
+        "label": "\"The seed in those wagons is for my neighbours.\"",
+        "preview": "The plainest answer you have.",
+        "aftermath": "@Yeva: Good. That is a reason with a date on it. I trust those.\n\n@Petra: It's an argument for my way or for hers, depending how long you think seed keeps. I wouldn't know. I only buy it.\n\nYeva writes something in the margin of the ledger. You think it is your name, and then, beside it, a figure.",
+        "outcomeSuccessNode": "event1_unrest",
+        "effects": {
+          "npc.yeva_solt.trust": 1,
+          "world_flags.rebellion_salt_road": "unrest"
+        }
+      },
+      {
+        "id": "office_both",
+        "label": "\"Nothing. I ate at both tables. I should like both still standing.\"",
+        "preview": "It is true. It may not be possible.",
+        "aftermath": "Petra laughs, once, before she can dress it as a cough.\n\n@Petra: Forgive me. It's only that it's what I'd say, if I wanted everyone to think well of me. I'm sure you mean it.\n\n@Yeva: She means it is what she does say. Often. Sit down, the pair of you are as bad as each other.\n\nNobody sits. But Petra looks at you again, properly, as one clerk looks at another's sums.",
+        "outcomeSuccessNode": "event1_unrest",
+        "effects": {
+          "npc.petra_voss.trust": 1,
+          "world_flags.rebellion_salt_road": "unrest"
+        }
+      },
+      {
+        "id": "office_undecided",
+        "label": "\"I have not decided. Ask me on Thursday.\"",
+        "preview": "Honest. It will cost you something with both of them.",
+        "aftermath": "@Yeva: Honest. Expensive, but honest.\n\n@Petra: Thursday is when everyone will have decided. That's rather the trouble with Thursdays.\n\nYeva goes back to her bundles. At the door you look round. Each of them has stopped work to watch you leave, and each stops watching the instant she sees the other is.",
+        "outcomeSuccessNode": "event1_unrest",
+        "effects": {
+          "world_flags.rebellion_salt_road": "unrest"
+        }
+      }
     ]
   },
   {
     "sceneId": "event1_unrest",
+    "arcId": "arc1_salt_road_rebellion",
     "illustrationId": null,
-    "narrative": "Three days later, the petition has become a crowd outside the levy house. Guildmistress Yeva Solt demands a hearing. Bailiff Corin Reyes answers with a statute book and a line of guards. Petra Voss watches Yeva from the edge of the square, calculating.\n\nThere is still time for words to matter.",
+    "narrative": "Thursday. The petition is received. That is the word the under-clerk uses on the levy-house step: _received_. He takes four hundred names, lays them in a deal box, and shuts the lid.\n\nBy noon the Row is full from wall to wall. It is not a mob. Carriers stand as they queue, in order of arrival, and somehow that is worse. Yeva Solt gets up on the mounting block.\n\n@Yeva: A hearing! Under chapter two! We ask for nothing that is not written!\n\nOn the step Reyes has the statute book open, and nine guards in a line that does not reach both walls. Farrant is at the upper window, not hiding, with one hand flat on the glass.\n\nThe Captain-Reeve came in the night. Osgar Vell is grey and upright, and has brought forty garrison lads who have never held a street. He looks over the crowd as a man looks over a kit inspection.\n\n@Vell: Bailiff. Why are these people still here? You, in front, stand up straight. Somebody tell that woman to come down before she falls.\n\nAt the back Petra Voss has her arms folded and is counting. Pikes, then heads, then pikes again. Up in the tower Marit Kirren is at the slit window, with her hands on nothing yet.\n\nNobody has thrown anything. There is still a minute in which words would matter. You can feel it, the way you feel for the tread of a stair in the dark.",
     "choices": [
-      {"id":"broker_unrest","label":"Broker a meeting between Yeva and the tax officer (Charisma check)","requiredAttribute":"charisma","difficultyClass":13,"outcomeSuccessNode":"event1_brokered","outcomeFailNode":"event1_organized","effects":{"run_history":"Attempted to broker the Salt Road dispute before it became a rebellion"}},
-      {"id":"let_unrest_grow","label":"Stand back as the guilds organize","outcomeSuccessNode":"event1_organized","effects":{"world_flags.rebellion_salt_road":"organized","run_history":"Let the Salt Road unrest become organized"}}
+      {
+        "id": "broker_unrest",
+        "label": "Go up the step and ask for one hour, one room, and both of them in it",
+        "preview": "Charisma. You have eaten with everyone who matters here.",
+        "aftermath": "You do not make a speech. You say: one hour, the table upstairs, the Guildmistress and the clerk. You say you have sat at that table and at Marit Kirren's, and that the meat was thin at both.\n\n@Vell: Who is this?\n\n@Reyes: A witness, Captain. Chapter two allows a hearing to be convened by any party not in dispute. I had forgotten it was there.\n\nHe had not forgotten. He was waiting to be asked by somebody he was permitted to hear.",
+        "aftermathFailure": "You get as far as the second step and the words _one hour_.\n\nThe Row is too wide and your voice is one voice. Half the crowd takes you for a guild speaker and the other half for a Crown one. The noise that comes back is two noises.\n\nThe Captain-Reeve turns his head and looks at you, as a man looks at a strap left undone.",
+        "requiredAttribute": "charisma",
+        "difficultyClass": 12,
+        "outcomeSuccessNode": "event1_brokered",
+        "outcomeFailNode": "event1_broker_failed",
+        "effects": {
+          "run_history": "Attempted to broker the Salt Road dispute before it became a rebellion"
+        }
+      },
+      {
+        "id": "let_unrest_grow",
+        "label": "Stay where you are. This is theirs to settle",
+        "preview": "You are a stranger with a full stomach. Let the Row speak.",
+        "aftermath": "The minute goes by.\n\nA stone goes up from somewhere near the back, almost lazily, and takes out one pane of the upper window, the one beside Farrant's hand. Reyes reads the riot clause, every word. By the end of it Yeva has got down off the block, because the next clause is the one about pikes.\n\n@Yeva: Not here. Kirren's barn, at dusk. Bring the roster.\n\nThe crowd does not run. It goes away as it came, in order of arrival.",
+        "outcomeSuccessNode": "event1_organized",
+        "effects": {
+          "world_flags.rebellion_salt_road": "organized",
+          "run_history": "Let the Salt Road unrest become organized"
+        }
+      }
     ]
   },
   {
     "sceneId": "event1_brokered",
+    "arcId": "arc1_salt_road_rebellion",
     "illustrationId": null,
-    "narrative": "For one long hour, neither side leaves the room. When the doors open, the levy is suspended for the winter and a review is promised in spring. It is not justice. It is enough to stop the square from burning tonight.",
-    "choices": [{"id":"record_early_concessions","label":"See the road absorb the compromise","outcomeSuccessNode":"event1_coda","effects":{"world_flags.rebellion_salt_road":"resolved","world_flags.rebellion_salt_road_outcome":"concessions_won","reputation.crown":2,"reputation.commonfolk":2,"run_history":"Won Salt Road concessions before an uprising"}}]
+    "narrative": "One hour, by the levy-house clock, which Farrant winds himself before anyone sits.\n\nIt is the same table. The darned cloth has been taken off, as though the cloth were for friends. Yeva sits on one side, with Petra behind her holding the papers. Farrant sits on the other. Reyes is at the end with the book. Vell stands at the window with his back to the room, which appears to be how he attends.\n\nIt is not eloquent. Yeva says a figure and Farrant says another, and Reyes finds the chapter that lets the two stand nearer together. At the half hour Farrant brings out four letters to the Capital and lays them down like a losing hand. Yeva reads all four. Then she reads the answers.\n\n@Yeva: Noted. They wrote you _noted_.\n\n@Farrant: Four times.\n\nSomething in the room has changed. Petra has stopped pretending not to listen.\n\nWhen it is drawn up it says: four pence the axle until the spring assize. Scrip to be taken at this gate on the guild's bond. A charter of standing, so that _the carters of the Salt Road shall have voice in the defense of the roads they keep_. A review.\n\n@Vell: I'll sign. I have forty men. I asked for two hundred in April. Let it be minuted that I signed because I can count.\n\nThere is ink left for one more clause, and time for no more than that. Reyes has the pen lifted. Everyone at the table has something they want in that line, and for once they are all looking at you.",
+    "choices": [
+      {
+        "id": "brokered_seed",
+        "label": "\"The seed grain goes through first. Today, and free.\"",
+        "preview": "The hills plant in spring or they do not plant.",
+        "aftermath": "Reyes writes it. Nine words. Farrant closes his eyes, does the sum of nine free loads against his quarter, and opens them again.\n\n@Farrant: Yes. Very well. Yes.\n\nThat is the line gone. The two drovers and whoever else is under the gate-house for carrying paper will wait there for the assize. Nobody at the table says so. Petra looks at the wet ink, and then at you, and writes nothing down.",
+        "outcomeSuccessNode": "event1_brokered_cost",
+        "effects": {
+          "world_flags.event1_broker_pressed": "seed",
+          "reputation.commonfolk": 1,
+          "run_history": "Spent the last clause of the Salt Road charter on free passage for seed grain"
+        }
+      },
+      {
+        "id": "brokered_prisoners",
+        "label": "\"Everyone held for carrying paper walks out tonight.\"",
+        "preview": "There are people under the gate-house for a list of names.",
+        "aftermath": "@Reyes: Chapter six permits release on a convened hearing's recommendation. I shall enter it as recommended.\n\nHe writes. That is the line gone. The seed will pay four pence like everything else, and the village carts with flat purses will borrow it from the scrip-buyers who work the queue, at the scrip-buyers' rate.\n\n@Yeva: You'd spend it on people.\n\nShe does not make it sound like a fault. She does make it sound like an entry.",
+        "outcomeSuccessNode": "event1_brokered_cost",
+        "effects": {
+          "world_flags.event1_broker_pressed": "prisoners",
+          "reputation.honor": 1,
+          "run_history": "Spent the last clause of the Salt Road charter on freeing those held for carrying paper"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_brokered_cost",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "By evening the bar is up and the queue is moving. It moves like a river going down after a flood, and leaves the same sort of things behind: a cracked wheel, a dead fire, the top of a turnip.\n\nFarrant takes the first scrip himself. He holds the paper to the light, as he would a coin, and writes it in, and his hand is not quite steady. His quarter will come up short by more than his house is worth. He knows the figure. He nodded to you across the table all the same. Once.\n\nNobody cheers. Carriers do not. A few touch the gatepost as they go under.\n\nUp the Row, Yeva already has her door open and is turning the paper into a ledger.\n\nPetra Voss finds you by the weighbridge. She has the fair copy of the charter under her arm, and holds it like something she had no part in.\n\n@Petra: It's a very good paper. I'd have got less, I'm sure. I'm no hand at a table.\n\nShe watches a wain go under the arch.\n\n@Petra: I'd have got it for good, though. This is till spring. By spring he'll have his two hundred men. I only mention it. You'll be somewhere else by then, I expect, and she will be here, being lawful.",
+    "narrativeVariants": {
+      "flags.rebellion_courier_reported == true && flags.event1_broker_pressed == 'prisoners'": "By evening the bar is up and the queue is moving. It moves like a river going down after a flood, and leaves the same sort of things behind: a cracked wheel, a dead fire, the top of a turnip.\n\nFarrant takes the first scrip himself. He holds the paper to the light, as he would a coin, and writes it in, and his hand is not quite steady. His quarter will come up short by more than his house is worth. He knows the figure. He nodded to you across the table all the same. Once.\n\nNobody cheers. Carriers do not. A few touch the gatepost as they go under.\n\nThree people come up the gate-house steps at dusk. The last is a girl with a limp. Dessa Kirren stops in the lamplight and finds you at once. She knows whose finger put her down there. Somebody has since told her whose word brought her up. You watch her try to make the two fit. She cannot. She goes home to her gran without having said anything at all.\n\nPetra Voss finds you by the weighbridge. She has the fair copy of the charter under her arm, and holds it like something she had no part in.\n\n@Petra: It's a very good paper. I'd have got less, I'm sure. I'm no hand at a table.\n\nShe watches a wain go under the arch.\n\n@Petra: I'd have got it for good, though. This is till spring. By spring he'll have his two hundred men. I only mention it. You'll be somewhere else by then, I expect, and she will be here, being lawful.",
+      "flags.rebellion_courier_reported == true && flags.event1_broker_pressed == 'seed'": "By evening the bar is up and the queue is moving. It moves like a river going down after a flood, and leaves the same sort of things behind: a cracked wheel, a dead fire, the top of a turnip.\n\nFarrant takes the first scrip himself. He holds the paper to the light, as he would a coin, and writes it in, and his hand is not quite steady. His quarter will come up short by more than his house is worth. He knows the figure. He nodded to you across the table all the same. Once.\n\nNobody cheers. Carriers do not. A few touch the gatepost as they go under.\n\nAt the foot of the gate-house wall there is a grating at ankle height. The seed carts go past it one by one. As the last of them rolls by, a hand comes out between the bars and lies flat on the wet stone, palm down. It is not asking for anything. She only wanted to feel the road move. The assize is in spring.\n\nPetra Voss finds you by the weighbridge. She has the fair copy of the charter under her arm, and holds it like something she had no part in.\n\n@Petra: It's a very good paper. I'd have got less, I'm sure. I'm no hand at a table.\n\nShe watches a wain go under the arch.\n\n@Petra: I'd have got it for good, though. This is till spring. By spring he'll have his two hundred men. I only mention it. You'll be somewhere else by then, I expect, and she will be here, being lawful."
+    },
+    "choices": [
+      {
+        "id": "brokered_tell_spring",
+        "label": "Tell Petra that spring is a great deal better than rams",
+        "preview": "It is what Yeva would say. It is also true.",
+        "aftermath": "@Petra: Yes. She said that. You should hear the two of you.\n\nBut there is no edge on it. She shifts the charter to her other arm.\n\n@Petra: I'll keep the ledger till spring, then. Somebody ought to know what it cost. I'm only the clerk. I shall be the one who knows.",
+        "outcomeSuccessNode": "event1_last_bell",
+        "effects": {
+          "world_flags.rebellion_salt_road": "resolved",
+          "world_flags.rebellion_salt_road_outcome": "concessions_won",
+          "reputation.crown": 2,
+          "reputation.commonfolk": 2,
+          "run_history": "Won Salt Road concessions before an uprising"
+        }
+      },
+      {
+        "id": "brokered_tell_right",
+        "label": "Tell her she may well be right",
+        "preview": "Nobody has said that to her today.",
+        "aftermath": "She looks at you, startled, and for a moment the modesty is gone clean out of her face. Underneath it is a tired woman of twenty-six who has done the sums.\n\n@Petra: Don't say that where she can hear. She would agree with you. And then where should I be?\n\nShe goes up the Row toward the open door. She does not hurry. She goes in.",
+        "outcomeSuccessNode": "event1_last_bell",
+        "effects": {
+          "world_flags.rebellion_salt_road": "resolved",
+          "world_flags.rebellion_salt_road_outcome": "concessions_won",
+          "reputation.crown": 2,
+          "reputation.commonfolk": 2,
+          "run_history": "Won Salt Road concessions before an uprising",
+          "npc.petra_voss.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_broker_failed",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "@Vell: Who is this?\n\nNobody knows. That turns out to be the whole of the trouble. You are not guild and you are not Crown. On this step, today, that does not make you a third thing. It makes you nothing.\n\n@Vell: Then move it.\n\nA garrison lad lays his pike-shaft across your chest and walks you back down the three steps. He says sorry as he does it. He is perhaps seventeen. The crowd breathes in.\n\nIt might have gone either way. What tips it is small. Near the back a stone goes up, almost lazily, and takes out one pane of the upper window, the one beside Farrant's hand.\n\nReyes reads the riot clause. He reads it well, every word. By the end Yeva Solt has got down off the block, because the next clause is the one about pikes.\n\n@Yeva: Not here. Not today. Kirren's barn, at dusk. Bring the roster.\n\nThe crowd does not run. It goes away as it came, in order of arrival.\n\nAt the broken window Farrant is picking glass out of the frame and laying it along the sill, piece by piece, as though somebody might want it back. On the step, the bailiff closes his book and looks at the place where you stood.\n\n@Reyes: Chapter two allows a hearing to be convened by any party not in dispute. I ought to have said so. I was waiting to be asked by somebody I was permitted to hear.",
+    "choices": [
+      {
+        "id": "failed_tell_reyes",
+        "label": "Tell the bailiff he could have said it anyway",
+        "preview": "He had the page. He had the voice.",
+        "aftermath": "@Reyes: Yes.\n\nIt is the only word he gives you. He writes it down, though. You watch him do it: one line, in the book where he keeps what people did. This time the name at the head of the line is his own.\n\nAt dusk there is a light in Kirren's barn.",
+        "outcomeSuccessNode": "event1_organized",
+        "effects": {
+          "world_flags.rebellion_salt_road": "organized",
+          "world_flags.event1_reyes_listened": true,
+          "run_history": "Failed to broker the Salt Road dispute, and told the bailiff so"
+        }
+      },
+      {
+        "id": "failed_go_barn",
+        "label": "Say nothing. Go and find the barn",
+        "preview": "You tried the step. Try the other end of the Row.",
+        "aftermath": "Your chest aches where the pike-shaft lay. The boy who did it is still on the step, staring at his own hands as if they had been lent to him.\n\nAt dusk there is a light in Kirren's barn, and a line of people going in by order of arrival. Somebody has kept you a place in it.",
+        "outcomeSuccessNode": "event1_organized",
+        "effects": {
+          "world_flags.rebellion_salt_road": "organized",
+          "run_history": "Failed to broker the Salt Road dispute before it became a rebellion"
+        }
+      }
+    ]
   },
   {
     "sceneId": "event1_organized",
+    "arcId": "arc1_salt_road_rebellion",
     "illustrationId": null,
-    "narrative": "Petitions become rosters. Roster-books become barricades. Yeva Solt wants a lawful strike that can force reform; Petra Voss says the crown only understands losses it can count. They ask you to choose in front of the workers.",
+    "narrative": "Kirren's barn holds two hundred standing. Tonight it holds three hundred. The roster is nailed to the tie-beam: every carrier on the road, by family, with a wheel chalked beside those who will stand. There are a great many wheels.\n\nDessa Kirren is keeping the count from the top of a barrel, with her bad foot up. Wick has the slate.\n\n@Dessa: Arden, six. Coombe, four. Sit down, Hal, I've got you. Next.\n\nYeva speaks first, from the threshing floor, with her sleeves rolled.\n\n@Yeva: We carry slow. One wagon at the table at a time. Farthings. A receipt for every axle, as chapter two allows. Nobody can hang a carrier for asking for a receipt. And the seed still reaches the hills. Late, but it reaches them. I will not starve a village to make a point to the Capital.\n\nThen Petra, who does not stand on anything. She speaks from among them, and apologises for it.\n\n@Petra: I'm sure that's right. I've no head for law. I only keep the books, and the books say the guild is dead by Advent, receipts and all. The Crown doesn't read receipts. It reads its takings. Close the road one week, three and two from the sea to the hills, and it will read that. Some seed will spoil. I know it. I'd sooner lose a week of seed than every carrier who would have carried next year's.\n\nNobody shouts. The barn is full of people doing one sum two ways.\n\n@Marit: Neither of you rings it. Mind that.\n\nThen somebody says: ask the stranger. It is Joss. The stranger ate at both tables, he says. No load in the queue, no bond at the gate.\n\nThe barn turns. Yeva and Petra turn with it. Neither of them would have chosen this, and each is too proud to say so. You look for an answer both of them could live with. They watch you look. There is not one.",
+    "narrativeVariants": {
+      "flags.rebellion_courier_reported == true": "Kirren's barn holds two hundred standing. Tonight it holds three hundred. The roster is nailed to the tie-beam: every carrier on the road, by family, with a wheel chalked beside those who will stand. There are a great many wheels.\n\nWick Kirren is keeping the count from the top of a barrel, alone, with a slate too big for him. His sister's name is on the roster. Somebody else has chalked the wheel beside it.\n\n@Wick: Arden, six. Coombe, four. Kirren. Kirren, five. No. Four, tonight.\n\nYeva speaks first, from the threshing floor, with her sleeves rolled.\n\n@Yeva: We carry slow. One wagon at the table at a time. Farthings. A receipt for every axle, as chapter two allows. Nobody can hang a carrier for asking for a receipt. And the seed still reaches the hills. Late, but it reaches them. I will not starve a village to make a point to the Capital.\n\nThen Petra, who does not stand on anything. She speaks from among them, and apologises for it.\n\n@Petra: I'm sure that's right. I've no head for law. I only keep the books, and the books say the guild is dead by Advent, receipts and all. The Crown doesn't read receipts. It reads its takings. Close the road one week, three and two from the sea to the hills, and it will read that. Some seed will spoil. I know it. I'd sooner lose a week of seed than every carrier who would have carried next year's.\n\nNobody shouts. The barn is full of people doing one sum two ways.\n\n@Marit: Neither of you rings it. Mind that.\n\nThen somebody says: ask the stranger. It is Joss. The stranger ate at both tables, he says. No load in the queue, no bond at the gate.\n\nThe barn turns. Yeva and Petra turn with it. Neither of them would have chosen this, and each is too proud to say so. You look for an answer both of them could live with. They watch you look. There is not one."
+    },
     "choices": [
-      {"id":"back_yeva","label":"Back Yeva's disciplined, lawful resistance","outcomeSuccessNode":"event1_uprising","effects":{"npc.yeva_solt.trust":3,"npc.petra_voss.trust":-3,"world_flags.rebellion_backed":"yeva","reputation.honor":1,"run_history":"Publicly backed Yeva Solt's lawful resistance"}},
-      {"id":"back_petra","label":"Back Petra's demand for a decisive break with the crown","outcomeSuccessNode":"event1_uprising","effects":{"npc.petra_voss.trust":3,"npc.yeva_solt.trust":-3,"world_flags.rebellion_backed":"petra","reputation.commonfolk":1,"reputation.crown":-1,"run_history":"Publicly backed Petra Voss against the crown"}}
+      {
+        "id": "back_yeva",
+        "label": "\"Carry slow. Keep it lawful, and keep the seed moving.\"",
+        "preview": "Yeva's way. Petra will hear you say it.",
+        "aftermath": "The hands go up, not all at once. It carries.\n\n@Petra: Carried. I'll draw up the receipts. I've a neat hand, it's the one thing everyone agrees on.\n\nShe says it lightly. She does not look at you for the rest of the night, which in a barn that full takes some doing. When she passes Yeva on the way out she says _Guildmistress_, and makes it sound like a rank in someone else's army.",
+        "outcomeSuccessNode": "event1_slow_carry",
+        "effects": {
+          "npc.yeva_solt.trust": 3,
+          "npc.petra_voss.trust": -3,
+          "world_flags.rebellion_backed": "yeva",
+          "reputation.honor": 1,
+          "run_history": "Publicly backed Yeva Solt's lawful resistance"
+        }
+      },
+      {
+        "id": "back_petra",
+        "label": "\"Close the road. Make it a loss the Crown can count.\"",
+        "preview": "Petra's way. Yeva will hear you say it.",
+        "aftermath": "The hands go up fast, as if they had been waiting. It carries.\n\nYeva stands very still.\n\n@Yeva: So. And what is in it for you, I wonder.\n\nIt is the first time she has asked it as though she did not want the answer. Then she turns to Marit.\n\n@Yeva: If it is rung, ring it clean. I shall have the seed wagons at the front, sheeted, ready to roll the hour it lifts.\n\nShe is already at work for a plan she voted against. Petra watches her do it, and does not look like someone who has won.",
+        "outcomeSuccessNode": "event1_three_and_two",
+        "effects": {
+          "npc.petra_voss.trust": 3,
+          "npc.yeva_solt.trust": -3,
+          "world_flags.rebellion_backed": "petra",
+          "reputation.commonfolk": 1,
+          "reputation.crown": -1,
+          "run_history": "Publicly backed Petra Voss against the crown"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_slow_carry",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "For four days the Salt Road is the most lawful place in the kingdom.\n\nOne wagon at the table. Joss counts out thirty-six farthings for his two axles, singly. Farrant counts them back, singly, because he must. Then Joss asks for his receipt, by the chapter, and Farrant writes it. Then the next wagon.\n\nEleven loads a day go under the arch. In a common week it is sixty.\n\nReyes stands by the table all four days with the book shut. There is nothing in it to stop this. Once you catch him very nearly smiling. Every carrier in the queue has the statute by heart, and is saying it right.\n\nYeva takes her turn in the line with a guild wagon like anybody else. When Farrant's ink runs dry she sends up a horn of her own.\n\n@Farrant: That is kind, Guildmistress.\n\n@Yeva: It is commercial. I cannot be given a receipt in spit.\n\nBy the third day his hand has cramped into a claw and an under-clerk writes while he signs. By the fourth, the seed at the back of the queue has begun to smell sweet, like a brewhouse.\n\n@Petra: It's going beautifully. I've told everyone so. We shall have justice by midsummer, and nothing to plant under it.\n\nOn the fourth evening the Captain-Reeve has a notice pasted to the gate. The slow carry is an obstruction of the Crown's road. At dawn the gate will be cleared and the queue passed through under escort, at nine pence, receipts suspended.",
+    "choices": [
+      {
+        "id": "slow_count",
+        "label": "Stand a turn at the table, counting farthings back for Farrant",
+        "preview": "His hand has gone. Somebody must count.",
+        "aftermath": "He lets you. You count thirty-six farthings back to a drover who counted them out to you, and both of you keep a straight face, and Farrant flexes his hand under the table where nobody will see.\n\n@Farrant: You know that I am being beaten with my own rule book. I should like it understood that I see the joke.\n\nHe signs the receipt left-handed. It is a very poor signature. He looks at it almost fondly.",
+        "outcomeSuccessNode": "event1_grain_thief",
+        "effects": {
+          "npc.odo_farrant.trust": 1,
+          "reputation.honor": 1
+        }
+      },
+      {
+        "id": "slow_tell_petra",
+        "label": "Tell Petra that eleven loads a day is eleven more than none",
+        "preview": "She will have the figures ready.",
+        "aftermath": "@Petra: It is. I've the tally here. Forty-four loads through, four hundred and six waiting, and the sweet smell started this morning at wagon ninety.\n\nShe shows you the page. It is beautifully kept.\n\n@Petra: I hope I'm wrong. I should say that. I've spent a good deal of my life hoping to be wrong about her, and it is very wearing how seldom she obliges.",
+        "outcomeSuccessNode": "event1_grain_thief",
+        "effects": {
+          "npc.petra_voss.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_three_and_two",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "Marit rings it at noon, so that nobody can say it was done in the dark.\n\nThree. A breath. Two.\n\nYou hear the next tower take it, and the next, going away down the road like a door being shut in every room of a long house. By dusk, Tamsin says, it will be at the sea.\n\nAnd the road stops. You had not known a road made a sound, until it did not. No axle. No harness. Nobody calling a team. Two hundred wagons between here and the coast, standing where they heard it.\n\nYeva Solt is in the middle of the Row with her head up, listening. When the last far bell has gone she lets out her breath, and goes to see the seed wagons brought to the front and sheeted double.\n\n@Yeva: If it must be shut, it shall open well.\n\nFor three days nothing moves. Farrant sits at his table in the arch from bell to bell with nothing to take, because he is paid to sit there. On the second day somebody leaves a loaf at his elbow, and he looks all down the queue to see who.\n\nOn the third day the seed at the back begins to smell sweet, like a brewhouse. Petra walks the line that evening with her ledger shut. She stops at wagon ninety and stands there some time.\n\nAt dusk the Captain-Reeve has a notice pasted to the gate. A false closure has been rung on a Crown road. The ringer is to be given up by dawn. At dawn, with the ringer or without, the gate will be cleared.",
+    "choices": [
+      {
+        "id": "closed_sheet",
+        "label": "Help Yeva double-sheet the seed wagons",
+        "preview": "She voted against this. She is working hardest.",
+        "aftermath": "She laces as she counts, fast and exact, and corrects your knots without comment.\n\n@Yeva: I do not forgive it. I want that understood. I am sheeting these because spoiled seed has no politics.\n\nAn hour later, on the far side of the same wagon, you hear her say it again, more quietly, to nobody. As though she needed to hear who she was.",
+        "outcomeSuccessNode": "event1_grain_thief",
+        "effects": {
+          "npc.yeva_solt.trust": 1,
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "closed_petra",
+        "label": "Go and stand with Petra at wagon ninety",
+        "preview": "She asked for a week of loss. Here is the third day of it.",
+        "aftermath": "She has a handful of the seed. Some of it has split, and shows a white thread.\n\n@Petra: I said some would spoil. I said it in front of three hundred people, very reasonably.\n\nShe closes her hand.\n\n@Petra: It's a different thing to hold. You needn't tell me so. I'm aware that I'm only the clerk who thought of it.\n\nShe puts the seed in her pocket, not back in the sack, and keeps her hand there.",
+        "outcomeSuccessNode": "event1_grain_thief",
+        "effects": {
+          "npc.petra_voss.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_grain_thief",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "The carriers set a watch on the seed, and tonight part of that watch is you.\n\nPast midnight, at the tail of the queue, you hear cloth tear.\n\nA man is at the last wagon with a billhook, slitting a sack into the lap of his coat. He works fast and badly. When he turns, you see that he holds the hook the way the levies are drilled to hold a pike: low, in both hands, the point at your belt. A farmer's tool and a soldier's stance.\n\n@Man: It's for planting. I'm not selling it. I've three acres at Hatherfold and nowt to put in them.\n\nHatherfold is two valleys over from your own village. The same blight, the same winter. By the weighing-ticket nailed to the tailboard, the seed in that sack is bound for a parish exactly like his. Not his.\n\nHe is thin in the way that is recent. The coat was cut for a bigger man, and he was that man in the spring.\n\n@Man: Don't make me. I was out with the last northern levy. I know how. Don't make me do it.\n\nBehind you, a long way up the queue, the watch-fire is a spark. Nobody has heard anything yet.",
+    "choices": [
+      {
+        "id": "thief_fight",
+        "label": "Take the hook off him",
+        "preview": "A fight. He is starved, and he is trained. You will bleed.",
+        "aftermath": "It is ugly and short and nothing like a song. In the end the hook goes under the wagon and he sits down hard against the wheel, holding his forearm shut with his other hand.\n\nHe does not ask for anything. He looks at the seed spilled in the road, and begins to rake it toward him with his heel.",
+        "aftermathFailure": "He is better than you thought, or only hungrier. The hook opens your sleeve and what is under it, and you give ground, and then you give the wagon.\n\nHe does not follow. He stands over the slit sack, breathing like a man who has run a mile, and watches you go.",
+        "battle": "bandit",
+        "outcomeSuccessNode": "event1_thief_down",
+        "outcomeFailNode": "event1_thief_fled",
+        "effects": {
+          "run_history": "Fought a starving farmer over a sack of seed grain on the Salt Road"
+        }
+      },
+      {
+        "id": "thief_let",
+        "label": "Step back, and let him fill his coat",
+        "preview": "One sack. Somebody's spring. His, or a stranger's.",
+        "aftermath": "He fills the coat. He ties the skirts up in a knot to hold it, the way a woman carries eggs in an apron, and goes up the bank without a word.\n\nIn the morning the sack is entered short. Joss looks at the slit, and then at you, and then enters it as rats. There is a parish in the hills that will plant one strip fewer in spring, and will never know why.",
+        "outcomeSuccessNode": "event1_eve",
+        "effects": {
+          "world_flags.event1_thief": "let_go"
+        }
+      },
+      {
+        "id": "thief_coin",
+        "label": "Hold out three silver, and tell him whose spring is in that sack",
+        "condition": "gold >= 3",
+        "preview": "Coin for bread. It will not plant his acres.",
+        "aftermath": "He looks at the coin a long time. Then he tries to put the seed back.\n\nIt will not go. The sack is slit. He pours it from his coat and it runs out at the bottom as fast as he pours, and he stands there trying to hold the cut shut with his fingers.\n\n@Man: I can't. I can't get it back in.\n\nYou hold the sack while he ties the slit with a strip of his own shirt. He takes the silver. He does not thank you, and you find that you would have thought less of him if he had.",
+        "outcomeSuccessNode": "event1_eve",
+        "effects": {
+          "gold": -3,
+          "reputation.honor": 1,
+          "world_flags.event1_thief": "paid"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_thief_down",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "Lanterns come down the queue. Joss first, with a wagon-tongue in his fist, and behind him Marit Kirren in a man's coat over her nightgown, carrying the way-house kettle as if she had known it would be wanted.\n\nShe looks at the man against the wheel. She looks at the hook under the wagon.\n\n@Marit: Hatherfold. You're Annot Pask's boy. I knew your mother. She came down this road for seed in the wet year and went home with it.\n\n@Man: She's dead.\n\n@Marit: I know she is. I rang three for her.\n\nShe binds his arm before she so much as glances at yours. He lets her. He is shaking now, the fight having gone out and left nothing behind it.\n\n@Joss: What do we do with him?\n\n@Marit: Feed him. A way-house feeds who comes. Then he can sheet wagons until that arm's knit, and go home with a peck of seed on the guild's account. Yeva will call it commercial.\n\nThe man looks up at you. There is no grudge in it and no gratitude.\n\n@Pask: You fight like somebody who's eaten this week.\n\nIt is not an insult. It is only what he noticed.",
+    "choices": [
+      {
+        "id": "down_rake",
+        "label": "Kneel and help him gather the spilled seed",
+        "preview": "It is going to the sparrows otherwise.",
+        "aftermath": "You pick it out of the wheel-ruts by lantern-light, grain by grain, the two of you, with your blood and his drying on your sleeves.\n\n@Pask: Daft. Fighting for it, then picking it up together.\n\n@Marit: That's most of history, lad. Mind the bit by the wheel.",
+        "outcomeSuccessNode": "event1_eve",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "world_flags.event1_thief": "beaten"
+        }
+      },
+      {
+        "id": "down_arm",
+        "label": "Hold out your own arm to Marit, and say nothing",
+        "preview": "You won. It does not feel like the word for it.",
+        "aftermath": "She does yours second. She is not gentle. She is thorough.\n\n@Marit: You were set to watch the seed and you watched it. I'll not tell you that was wrong.\n\nShe pulls the knot tight.\n\n@Marit: I'll not tell you it was right, either. I'm too old to know, and it's too late at night.",
+        "outcomeSuccessNode": "event1_eve",
+        "effects": {
+          "world_flags.event1_thief": "beaten"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_thief_fled",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "You back away up the queue with blood running into your cuff. Behind you the man stays where he is, a long moment. Then he takes what his coat will hold and goes up the bank into the dark. You hear him fall once in the bracken, and get up, and go on.\n\nBy the time the watch reaches the wagon with a lantern there is nothing to see but a slit sack and a trail of seed up the hill.\n\nJoss looks at your arm, and then at the sack.\n\n@Joss: One sack. We'd have given him a peck, if he'd come to the fire and asked.\n\nHe holds the lantern closer to the cut. It is long, and not deep. It is the kind of cut a man gives when he has been taught where to put a blade and cannot quite bring himself to.\n\n@Joss: They never ask. I wouldn't, neither. You'd sooner be a thief than a beggar, when it's your own acres.\n\nIn the morning there are sparrows all the way up the bank, following the line he took, as plain as a signpost. Nobody goes after him. The ticket on the tailboard is amended by one sack, in pencil, and the word beside it is _lost_.",
+    "choices": [
+      {
+        "id": "fled_ask_name",
+        "label": "Ask Joss whether anyone knows who he was",
+        "preview": "He said Hatherfold. He said three acres.",
+        "aftermath": "@Joss: Marit will. She knows every farm that ever sent a cart down. She'll not say, mind. She keeps a way-house. She'll want him able to come in out of the rain some day without us looking at him.\n\nHe ties a rag round your arm, badly, and tells you to have it seen to by somebody with sense.",
+        "outcomeSuccessNode": "event1_eve",
+        "effects": {
+          "world_flags.event1_thief": "escaped"
+        }
+      },
+      {
+        "id": "fled_say_nothing",
+        "label": "Let it be entered as lost",
+        "preview": "It is the true word, near enough.",
+        "aftermath": "Lost. It will go up the road on the ticket to a parish that pooled its coin for forty sacks and will get thirty-nine. Somebody will count them twice.\n\nYour arm throbs with your pulse. You walk back toward the one lit door on the Row, because that is where a cut gets seen to, and because there is nowhere else.",
+        "outcomeSuccessNode": "event1_eve",
+        "effects": {
+          "world_flags.event1_thief": "escaped"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_eve",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "The night before, the way-house is nearly empty. People are with their wagons.\n\nMarit sits you by the fire and goes over you as she would a harness, looking for whatever has frayed. What wants washing she washes, in salt water sharp with vinegar, and binds in strips of an old blue apron.\n\nAt the table Tamsin has a length of new hemp across her knees, measuring it for the bell rope's twelfth splice. Wick is asleep with his cheek on the slate.\n\n@Tamsin: You didn't hear this from me. The Captain's had a ram fetched down from the garrison. A proper one, with a roof on. Also he's written to the Capital that everything's settled and he wants for nothing. One of those I had from the lad who greased the wheels.\n\n@Marit: Both will be true. That man has been asking for help and saying he needs none since April.\n\nShe ties off the last strip.\n\n@Marit: It comes to the same morning, whichever way the barn voted. They'll want the gate cleared, and they'll want a name for the bell. I shall be on the rope at first light. Don't look at me so. If I ring, then a Kirren rang it, by a right older than their gate. If Tamsin rings, it's a girl hanged.\n\n@Tamsin: I never said I wouldn't.\n\n@Marit: No. That's why you're splicing.\n\nShe banks the fire the way she has banked it every night for sixty years, so that there will be embers for whoever comes in cold tomorrow.",
+    "choices": [
+      {
+        "id": "eve_sleep",
+        "label": "Sleep where you are, by the banked fire",
+        "preview": "Rest. There will not be another night like this one.",
+        "aftermath": "You sleep sitting up, as the old do, and wake once in the dark to find a blanket on you that smells of rope and barley. Someone is moving on the tower stair, slowly, counting the steps under her breath. Sixty-one.\n\nWhen you wake again it is grey at the shutters. Nothing hurts as it did.",
+        "outcomeSuccessNode": "event1_uprising",
+        "effects": {
+          "health": 15,
+          "world_flags.rebellion_salt_road": "uprising",
+          "run_history": "Slept by the Kirren fire on the night before the Salt Road gate was cleared"
+        }
+      },
+      {
+        "id": "eve_ask",
+        "label": "Ask her what she would do tomorrow, in your place",
+        "preview": "She has kept a table on this road for sixty years.",
+        "aftermath": "@Marit: Whatever lets you sit down at a stranger's table after. That's the whole of what I've gone by.\n\nShe puts a blanket over you as if you were Wick.\n\n@Marit: It's not a clever rule. It won't tell you who's right. It only tells you what you can't do. I've found that's most of it.\n\nYou sleep. In the morning, nothing hurts as it did.",
+        "outcomeSuccessNode": "event1_uprising",
+        "effects": {
+          "health": 15,
+          "npc.marit_kirren.trust": 1,
+          "world_flags.rebellion_salt_road": "uprising",
+          "run_history": "Asked Marit Kirren for her rule on the night before the Salt Road gate was cleared"
+        }
+      }
     ]
   },
   {
     "sceneId": "event1_uprising",
+    "arcId": "arc1_salt_road_rebellion",
     "illustrationId": null,
-    "narrative": "At dawn, someone rings the Salt Road bell until the rope snaps. Barricades close the gate. Captain-Reeve Osgar Vell gives the crowd one order to disperse. No one moves. Corin Reyes looks from his guards to the families behind the barricade, and for the first time cannot find a statute that makes the moment smaller.",
+    "narrative": "At first light Marit Kirren rings three and two, and does not stop.\n\nThree, a breath, two. Three, a breath, two. Down the road the towers take it up, until the whole grey morning is saying the same five strokes. She rings for the better part of an hour. Then, on a downstroke like any other, the rope parts above the eleventh splice and comes down through the ceiling in coils. The bell swings on, dumb, and is still.\n\nBy then the wagons are across the gate. Forty of them, chained wheel to wheel, with the seed at the centre where it will be hardest to burn. Six hundred people stand behind, by family.\n\nVell has the ram drawn up in the road, a roofed thing on six wheels, and his forty lads in two lines. He gives the order to disperse once, clearly, in the voice of a man who has been proved right and takes no joy in it.\n\n@Vell: I wrote in April that this would come. I wrote that I should need two hundred. You are being cleared by forty, because somebody saved the price of a hundred and sixty. Go home.\n\nNobody moves.\n\nReyes stands between the ram and the wagons with the book open in both hands. He looks at his guards. He looks at the families: Joss, the turnip child up on a wagon seat again, a row of Kirrens. He turns a page. He turns it back. For the first time there is nothing in it that will make this smaller.\n\nIn the arch Farrant has come out to his table and stands at it, alone, because that is where he is paid to stand.",
     "choices": [
-      {"id":"join_uprising","label":"Join the barricade and force the crown from the gate","outcomeSuccessNode":"event1_regime_change","effects":{"run_history":"Joined the Salt Road uprising"}},
-      {"id":"suppress_uprising","label":"Help Captain Vell break the barricade","outcomeSuccessNode":"event1_crushed","effects":{"run_history":"Helped suppress the Salt Road uprising"}},
-      {"id":"last_broker","label":"Make one final attempt to stop the violence (Wisdom check)","requiredAttribute":"wisdom","difficultyClass":15,"outcomeSuccessNode":"event1_last_compromise","outcomeFailNode":"event1_crushed","effects":{"run_history":"Made a final attempt to stop the Salt Road violence"}}
+      {
+        "id": "join_uprising",
+        "label": "Climb up onto the wagons",
+        "preview": "Stand with the people who fed you first.",
+        "aftermath": "Joss gives you a hand up without looking, as he would anyone. From the wagon-top you can see Farrant in the arch. He sees you too. He does not look betrayed. He looks like a man adding one more figure to a column he had already totalled.",
+        "outcomeSuccessNode": "event1_barricade",
+        "effects": {
+          "run_history": "Joined the Salt Road uprising"
+        }
+      },
+      {
+        "id": "suppress_uprising",
+        "label": "Walk across to the Captain-Reeve's lines",
+        "preview": "The law is on that side. So is the ram.",
+        "aftermath": "It is forty yards and six hundred people watch you walk them. Nobody calls out. From the tower door Wick Kirren looks at you with the slate held against his chest, and you see him not write anything.",
+        "outcomeSuccessNode": "event1_ram",
+        "effects": {
+          "run_history": "Helped suppress the Salt Road uprising"
+        }
+      },
+      {
+        "id": "last_broker",
+        "label": "Walk out to where the bailiff is standing, and speak to both sides",
+        "preview": "Wisdom. Harder than it was on Thursday. Everyone is frightened now.",
+        "aftermath": "You do not speak to the crowd, and you do not speak to Vell. You speak to the forty yards between them.\n\nYou say the four pence and the nine. You say the forty men and the two hundred. You say that nobody on this road was ever sent enough of anything, and that it is a poor reason to kill each other before breakfast.\n\nIt is very quiet. Somewhere a wagon-chain shifts. Then Reyes shuts the book. It is the loudest thing that has happened all morning.",
+        "aftermathFailure": "You walk out. You have the words. You have had them since Thursday.\n\nBehind you a wheel creaks. Somebody has already kicked the chock from under the ram. Vell did not give the word. A boy's foot gave it, out of plain fright, and six wheels have begun, very slowly, to turn.",
+        "requiredAttribute": "wisdom",
+        "difficultyClass": 13,
+        "outcomeSuccessNode": "event1_last_compromise",
+        "outcomeFailNode": "event1_between_lines",
+        "effects": {
+          "run_history": "Made a final attempt to stop the Salt Road violence"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_barricade",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "From the top of a wagon the road looks short. The ram is forty yards off and you can see the faces under its roof. Garrison lads, twelve to a rope. Half of them have eaten at Marit's table this week with their helmets under the bench.\n\n@Joss: They'll hit the chain between mine and Arden's. It's the old link. I've been meaning to see to it since Lammas.\n\nBehind you somebody is passing up wagon-tongues to brace with. Wick Kirren goes along the line with the slate, taking names, in case.\n\nOver the arch the crown banner hangs wet, your own height above the highest wagon. On the levy-house roof are Vell's six crossbows, wound, and pointed so far at nobody in particular.\n\nYeva Solt is on the seed wagons with her sleeves rolled. Petra Voss is three wagons along. Neither would have chosen to be up here for the other's reasons, and here they both are.\n\n@Vell: On my word.\n\nThe ram begins to roll. It comes slowly. There is a lad on the near rope who keeps looking up at the wagons, face by face, and you see him find one that he knows.",
+    "choices": [
+      {
+        "id": "barricade_brace",
+        "label": "Get down behind the old link and brace it with the drovers",
+        "preview": "It will hit where you are standing. That is the point.",
+        "aftermath": "Eight of you, shoulders to the tailboards, a wagon-tongue jammed under the chain. Joss counts it in.\n\nThe ram hits like a house falling over. The link screams, and holds. Something goes in your shoulder that will speak to you in wet weather for the rest of your life.\n\nIt does not hit twice. When you can see again, the ram is standing a yard back from the chain with its ropes slack. The lads under it are looking at their hands.",
+        "outcomeSuccessNode": "event1_regime_change",
+        "effects": {
+          "health": -8,
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "barricade_names",
+        "label": "Stand up straight and call to the lads on the ropes by name",
+        "preview": "You shared a bench with some of them.",
+        "aftermath": "You know three names. Hob. Perrin. The small one they call Dunnock. You say them, not loud, the way you would across a supper table.\n\nJoss takes it up. Then the Kirrens, who know all forty and their mothers.\n\nThe ram slows as a cart slows when the horse has stopped meaning it. Ten yards from the chain it is standing still, and Vell is giving an order to twenty-four boys who are being called home by name.",
+        "outcomeSuccessNode": "event1_regime_change",
+        "effects": {
+          "reputation.honor": 1
+        }
+      },
+      {
+        "id": "barricade_banner",
+        "label": "Climb the arch and cut the crown banner down, under six wound crossbows",
+        "preview": "They are pointed at nobody yet. You would be somebody.",
+        "aftermath": "You go up the gate's own ironwork, hand over hand. You get your knife to the halyard, and the banner comes away and goes down across the roof of the ram like a sheet over a bed.\n\nYou do not hear the crossbow. You only find that you are sitting on the arch with your back to the stone, very tired, and that the road looks beautiful from up here. It goes all the way to the hills.\n\nBelow, the ram has stopped. Nobody will push it over that cloth. So it did what you wanted. In the tower, a ringer with no rope strikes the bell three times with the flat of her hand. It is hardly a sound at all. Every carrier on the wagons takes off their cap.",
+        "outcomeSuccessNode": "event1_regime_change",
+        "effects": {
+          "run_history": "Cut down the crown banner at the Salt Road gate"
+        },
+        "isFatal": true,
+        "fatalCause": "Shot from the arch of the Salt Road gate while cutting down the crown banner"
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_ram",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "@Vell: You. You have shoulders. Near rope, third from the front. Step when the others step.\n\nSo you are under the roof of the ram, in a smell of tallow and wet wool and fear, with a rope across your palms.\n\nThe lad in front of you is saying something under his breath, steadily. It takes you a moment to know it. One for a wedding. Two for a fire. Three for a body on the road. He is a road child. They nearly all are. The garrison recruits where it is cheapest.\n\nThrough the slot you can see the wagons, and on them the people who filled your bowl. Joss. A row of Kirrens. The chain you are aimed at has one old link, worn bright.\n\nReyes has not moved out of the road. Vell rides up to him.\n\n@Vell: Bailiff. You are standing in the way of the Crown's engine.\n\n@Reyes: I am aware of where I am standing, Captain.\n\nBut he steps aside. He does it like a man setting down something he has carried so long that the arm stays crooked afterwards.\n\n@Vell: On my word.\n\nThe lad in front of you has got to four. Nobody knows.",
+    "choices": [
+      {
+        "id": "ram_pull",
+        "label": "Pull when the word comes",
+        "preview": "Do the thing you crossed the road to do.",
+        "aftermath": "Six wheels, twenty-five backs. It is surprisingly easy to start and impossible to stop. You feel the link go, through the rope, as you would feel a fish take.\n\nThen there is daylight where a wagon was, and the lad in front of you has stopped counting.",
+        "outcomeSuccessNode": "event1_crushed",
+        "effects": {
+          "world_flags.event1_helped_ram": true,
+          "reputation.crown": 1,
+          "reputation.infamy": 1
+        }
+      },
+      {
+        "id": "ram_shout",
+        "label": "Pull, and bellow at the wagons to get the children down first",
+        "preview": "You are on this rope. You still have a voice.",
+        "aftermath": "Vell turns in his saddle to see who is giving orders under his roof. But on the wagons Joss has heard you. The turnip child is lifted off the seat, and handed back, and back again, over six hundred heads.\n\nThen the word comes. You pull. The link goes.\n\nIt is the one thing you did this morning that you will be able to say aloud afterwards. You already know that you will say it too often.",
+        "outcomeSuccessNode": "event1_crushed",
+        "effects": {
+          "world_flags.event1_helped_ram": true,
+          "reputation.crown": 1,
+          "reputation.honor": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_between_lines",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "Nobody hears you. That is the first thing. The wheels of the ram are louder than a voice, and they were moving before you began.\n\nThe second thing is that you are standing in the forty yards between the ram and the wagons, and that nobody else is. Reyes has gone to the kerb. He has the shut book held against his chest in both arms, like a child he has been told to mind.\n\nIt comes on slowly. Six iron-shod wheels, a roof of wet hides, and under it two dozen boys who cannot see you and could not stop if they did. From the wagons Joss is shouting at you to get out of it. Up on the levy-house roof somebody's crossbow follows you, not unkindly.\n\nOn the lowest wagon the turnip child has stood up on the seat to see better. The seat is right above the old link, the bright one, where the chain will go.\n\nYou have about as long as it takes to say a short name.",
+    "choices": [
+      {
+        "id": "between_child",
+        "label": "Run for the wagons and pull the child down off the link",
+        "preview": "You will be at the chain when it breaks.",
+        "aftermath": "You get a fistful of smock and haul. The child comes off the seat like a sack, astonished, still holding a turnip.\n\nThen the ram arrives. The wagon bucks, and the tailboard takes you flat across the back and puts you in the road.\n\nYou lie there with someone's child under you, howling with rage at being rescued, and through the wheels you watch the boots go by.",
+        "outcomeSuccessNode": "event1_crushed",
+        "effects": {
+          "health": -10,
+          "reputation.commonfolk": 1,
+          "reputation.honor": 1
+        }
+      },
+      {
+        "id": "between_ditch",
+        "label": "Throw yourself clear, into the ditch",
+        "preview": "Live. Somebody else is nearer the child.",
+        "aftermath": "You go into the ditch among nettles and last year's leaves, and the ram goes past your head with a noise like a mill.\n\nJoss gets the child. You see it from where you lie: he jumps, and gets an arm round, and the tailboard gets him. He will carry that collarbone crooked for the rest of his life, and he will never once mention to you how he came by it.",
+        "outcomeSuccessNode": "event1_crushed"
+      },
+      {
+        "id": "between_stand",
+        "label": "Stand where you are, and make them stop it or come through you",
+        "preview": "It weighs three tons and the boys pushing it cannot see. It will not stop.",
+        "aftermath": "It does not stop. They cannot see you, and by the time the front lad does, the weight has its own opinion.\n\nBut they felt it. Twenty-four boys felt what the wheels went over, and the ram slewed, and lost its line, and struck the chain a yard wide of the old link. In the time that took, six hundred people got down off the wagons who would otherwise have been on them.\n\nThe Row will argue for years over whether that was what you meant. Marit Kirren will not argue. She will say you were a guest at her table, and that she had no rope to ring three with, and that she has never been so ashamed of a piece of hemp in her life.",
+        "outcomeSuccessNode": "event1_crushed",
+        "effects": {
+          "run_history": "Stood in front of the Captain-Reeve's ram at the Salt Road gate"
+        },
+        "isFatal": true,
+        "fatalCause": "Crushed under the Captain-Reeve's ram at the Salt Road gate, standing in the road where no one else would"
+      }
     ]
   },
   {
     "sceneId": "event1_regime_change",
+    "arcId": "arc1_salt_road_rebellion",
     "illustrationId": null,
-    "narrative": "The guards yield the gate before the crowd yields itself. By nightfall, the crown banner has been lowered and a guild-council banner hangs in its place. It is a victory with frightened faces beneath it.",
-    "choices": [{"id":"record_regime_change","label":"Leave the new council to its first difficult night","outcomeSuccessNode":"event1_coda","effects":{"world_flags.rebellion_salt_road":"resolved","world_flags.rebellion_salt_road_outcome":"regime_change","reputation.commonfolk":3,"reputation.crown":-3,"run_history":"Saw the Salt Road guild council replace crown authority"}}]
+    "narrative": "The guards yield the gate before the crowd yields itself.\n\nIt is not a charge. One garrison lad sets his pike down in the road, carefully, as you would set down something borrowed. Then the lad beside him. Then there is a sound like a hedge being laid, all down the line. Forty boys, called home.\n\nVell sits his horse in the middle of it. He does not rage. He takes off his gloves, counts what he has left, which is six crossbows and a bailiff, and rides up to the wagons alone.\n\n@Vell: I am surrendering a gate I was not given the men to hold. I want that written down by somebody who can spell.\n\n@Petra: I'll take it. I've a neat hand.\n\nBy noon the crown banner is lowered and folded, properly, by Reyes, who will not let it touch the ground. In its place they hang the guild-council's. It comes out of a box in the guild office, where it has lain since somebody's grandmother sewed it for a feast day, and it is still creased in squares.\n\nNobody cheers much. Six hundred people look up at a creased flag, and then at each other. You watch them begin to understand that there is nobody left to be angry at. Somebody must sit at the table in the arch tomorrow. Somebody must say what an axle costs.\n\nThen, from the levy house, shouting. It is a different kind. Somebody has remembered the clerk.",
+    "narrativeVariants": {
+      "flags.rebellion_courier_reported == true": "The guards yield the gate before the crowd yields itself.\n\nIt is not a charge. One garrison lad sets his pike down in the road, carefully, as you would set down something borrowed. Then the lad beside him. Then there is a sound like a hedge being laid, all down the line. Forty boys, called home.\n\nVell sits his horse in the middle of it. He does not rage. He takes off his gloves, counts what he has left, which is six crossbows and a bailiff, and rides up to the wagons alone.\n\n@Vell: I am surrendering a gate I was not given the men to hold. I want that written down by somebody who can spell.\n\n@Petra: I'll take it. I've a neat hand.\n\nBy noon the crown banner is lowered and folded, properly, by Reyes, who will not let it touch the ground. In its place they hang the guild-council's. It comes out of a box in the guild office, where it has lain since somebody's grandmother sewed it for a feast day, and it is still creased in squares.\n\nNobody cheers much. Six hundred people look up at a creased flag, and then at each other. You watch them begin to understand that there is nobody left to be angry at. Somebody must sit at the table in the arch tomorrow. Somebody must say what an axle costs.\n\nSomebody opens the gate-house cellar with a crowbar. Dessa Kirren comes up into the daylight on one good foot, to a cheer she does not appear to hear. She looks along the faces until she finds yours, up on a wagon, on her side. She frowns at it, as you would at a sum with two answers written one under the other.\n\nThen, from the levy house, shouting. It is a different kind. Somebody has remembered the clerk."
+    },
+    "choices": [
+      {
+        "id": "regime_find_farrant",
+        "label": "Go and look for Farrant before the crowd finds him",
+        "preview": "You ate his mutton. Somebody should know where he is.",
+        "aftermath": "His table in the arch is on its side. The ink has run out across the stones and thirty people have walked through it, so that black footprints lead away up the Row.\n\nYou follow them. You are perhaps a minute behind. A minute turns out to be a long time.",
+        "outcomeSuccessNode": "event1_council_night"
+      },
+      {
+        "id": "regime_watch_banner",
+        "label": "Stay a moment, and watch the banner try to hang straight",
+        "preview": "It is the only quiet thing on the Row.",
+        "aftermath": "It will not. The creases hold. A boy is sent up with a wet cloth to smooth it, and is cheered, and that is the cheer the day gets.\n\nWhen you turn round, the shouting at the levy house has stopped being words. Whatever is under the arch, it has had a rope found for it while you looked at a flag.",
+        "outcomeSuccessNode": "event1_council_night"
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_council_night",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "They have Odo Farrant under the arch, beside his own table. Thirty or forty of them. It is never the six hundred. A drover has a wagon rope over the lamp-iron, the one the rate board hangs from.\n\nFarrant's coat is torn at the shoulder. He has the gate ledger held to his stomach in both arms. They have told him to drop it and he will not. It is not courage. Nobody has signed for it.\n\n@Drover: Nine pence! My seed's pig-swill because of you!\n\n@Farrant: Yes. I know. I weighed it.\n\nReyes is at the kerb with the folded banner under one arm, and no guards. For the last hour he has been a bailiff with no Crown behind him, and there is no chapter for that. He looks at you.\n\nTwo hundred yards up the Row the new council is sitting for the first time: Yeva, Petra, Marit, Joss, five others. They are arguing over who keeps the gate key. They have not heard.\n\nThe drover takes up the slack.\n\nFarrant has seen you. He does not call out. He says, as a man might mention the weather:\n\n@Farrant: There is a letter on my mantel. If somebody would see that it is answered.",
+    "choices": [
+      {
+        "id": "council_between",
+        "label": "Walk in under the rope and stand in front of him",
+        "preview": "Thirty angry people. They will hit you first.",
+        "aftermath": "They do. You have nothing to say that would stop them, so you say nothing, and stand, and take it. A fist, a boot, the knotted end of the rope across your face.\n\nThen the blows are fewer. Then a carrier you sheeted wagons beside has hold of the drover's arm, and another has hold of his.\n\n@Joss: That's enough, Hal. That one ate at Marit's. So did the clerk, come to that. Twice.\n\nThe rope comes down off the lamp-iron by itself, slowly, like a thing ashamed.",
+        "outcomeSuccessNode": "event1_farrant_spared",
+        "effects": {
+          "health": -12,
+          "world_flags.event1_farrant_fate": "spared",
+          "reputation.honor": 2,
+          "npc.odo_farrant.trust": 2,
+          "run_history": "Stood between a Salt Road crowd and the toll-clerk they meant to hang"
+        }
+      },
+      {
+        "id": "council_fetch",
+        "label": "Run for the council. It is their gate now, so it is their rope",
+        "preview": "Two hundred yards. He may not have that long.",
+        "aftermath": "Petra reaches the arch first. She would not have said she could run.\n\n@Petra: If this council's first act is a hanging, the Crown needn't send two hundred men. It can send one clerk to write it down.\n\n@Yeva: Put it down, Hal Arden. I have your name on a roster. Do not make me write it in another book.\n\nEach of them has just said what the other would have. Neither notices. The rope comes down.\n\nFarrant's neck is marked. He will wear a high collar from now on. But he is standing.",
+        "outcomeSuccessNode": "event1_farrant_spared",
+        "effects": {
+          "world_flags.event1_farrant_fate": "spared",
+          "reputation.commonfolk": 1,
+          "run_history": "Fetched the Salt Road's new council in time to stop a hanging"
+        }
+      },
+      {
+        "id": "council_nothing",
+        "label": "Do nothing. You ate his mutton. You do not owe him your neck",
+        "preview": "He is a toll-clerk. They are six hundred, and they won.",
+        "outcomeSuccessNode": "event1_farrant_hanged",
+        "effects": {
+          "world_flags.event1_farrant_fate": "hanged",
+          "npc.odo_farrant.status": "dead",
+          "reputation.infamy": 1,
+          "run_history": "Stood by while a Salt Road crowd hanged the toll-clerk Odo Farrant"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_farrant_spared",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "Odo Farrant leaves by the south road at dusk, on foot, with the ledger under his arm and his daughter's letter inside his shirt.\n\nThe council has given him a pass for the seven gates, signed by nine people in order of arrival. Yeva has sent a bundle after him, separately, and denies it. He does not know yet that there are twenty shillings of scrip in it. He will find them at the second gate, and laugh, because nobody between here and the Capital will take them.\n\nHe stops where you are.\n\n@Farrant: I shall be called to account for ninety pounds, by a Crown that no longer holds the gate it wants them from. I expect it will still want them. It is very consistent.\n\nHe shifts the ledger.\n\n@Farrant: I have left the weights on the table. They are light. I never knew who drilled them, and I never dared ask. Tell your council to have new ones cast, and to weigh the first load in front of everybody. It is the one piece of advice I have that I was never allowed to take.\n\nHe looks back at the arch, the creased banner, the lamp-iron.\n\n@Farrant: You ate at my table. I said that was all I asked. I find that I wanted a little more than that, and that I had it. Good evening.\n\nHe goes. He does not look like a villain, or like a martyr. He looks like a clerk walking home to be ruined, at an ordinary pace.",
+    "choices": [
+      {
+        "id": "spared_weights",
+        "label": "Carry the light weights up to the council yourself",
+        "preview": "His advice. Somebody should deliver it.",
+        "aftermath": "You set them on the council table. Marit turns one over and finds the plug with her thumbnail.\n\n@Yeva: He told you. He could have told us any day in eleven years.\n\n@Petra: And been dismissed, and replaced by somebody who'd not have told us on his way out.\n\nYeva does not answer. But she sends Joss for the founder that same hour, and writes Farrant's name in the ledger, under _advice received_, with no figure beside it.",
+        "outcomeSuccessNode": "event1_last_bell",
+        "effects": {
+          "world_flags.rebellion_salt_road": "resolved",
+          "world_flags.rebellion_salt_road_outcome": "regime_change",
+          "reputation.commonfolk": 3,
+          "reputation.crown": -3,
+          "run_history": "Saw the Salt Road guild council replace crown authority",
+          "npc.yeva_solt.trust": 1
+        }
+      },
+      {
+        "id": "spared_watch",
+        "label": "Watch him out of sight",
+        "preview": "Nobody else is going to.",
+        "aftermath": "He does not look back. At the bend where the alders are, he stops and puts his hand on the last crown milestone, for a moment, as the carriers touch the gatepost. Then he is gone.\n\nBehind you somebody has set his table upright in the arch. Tomorrow somebody will sit at it. They do not yet know who.",
+        "outcomeSuccessNode": "event1_last_bell",
+        "effects": {
+          "world_flags.rebellion_salt_road": "resolved",
+          "world_flags.rebellion_salt_road_outcome": "regime_change",
+          "reputation.commonfolk": 3,
+          "reputation.crown": -3,
+          "run_history": "Saw the Salt Road guild council replace crown authority"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_farrant_hanged",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "It does not take long. It takes a great deal less time than a receipt.\n\nHe does not struggle. He holds the ledger until he cannot, and then it falls open in the mud at the last page written.\n\nThe council arrives a minute late. Yeva first, running, which you would not have thought to see. Then Petra. Then Marit on Joss's arm. The thirty or forty have already begun to be somewhere else.\n\nYeva cuts him down herself, with the little knife she keeps for sealing wax. It takes her three tries. She lays him on his own table, and straightens the torn coat, and then stands with her hands hanging.\n\n@Yeva: First entry. Before a rate. Before a key. This.\n\n@Petra: I'll write it.\n\n@Yeva: You will write it as it was.\n\n@Petra: I was going to.\n\nMarit looks up at her tower. Three, for a body on the road. She has no rope.\n\nReyes comes across from the kerb. He lays the folded banner on the table by Farrant's hand, since there is nowhere else for it, and opens his book.\n\n@Reyes: I have no authority here. I shall enter it all the same. Somebody will ask in the spring, and it ought to be the same for everyone.\n\nHe writes for some time. He does not look up at you. He has your face already. He is only adding to the line.",
+    "choices": [
+      {
+        "id": "hanged_letter",
+        "label": "Go up to the levy house and take the letter from the mantel",
+        "preview": "He asked that it be answered. He asked you.",
+        "aftermath": "The room is as it was. The darned cloth is folded on the press. The good cup is still at the Captain-Reeve's place.\n\nThe letter is from a girl of fourteen. She has learned to cut a thumb-piece. Her mistress says she has a hand for it. She asks whether the rain has stopped at the gate.\n\nYou sit down at his table with his pen. It is a long time before you get past the first two words.",
+        "outcomeSuccessNode": "event1_last_bell",
+        "effects": {
+          "world_flags.rebellion_salt_road": "resolved",
+          "world_flags.rebellion_salt_road_outcome": "regime_change",
+          "reputation.commonfolk": 3,
+          "reputation.crown": -3,
+          "run_history": "Saw the Salt Road guild council replace crown authority",
+          "inventory_add": "Letter from a Glover's Apprentice",
+          "reputation.honor": 1
+        }
+      },
+      {
+        "id": "hanged_leave",
+        "label": "Leave the arch. The council has its first night to get through",
+        "preview": "You did nothing. Go on doing it.",
+        "aftermath": "You walk up the Row. Nobody stops you, and nobody thanks you. The creased banner moves a little over the arch behind.\n\nAt the way-house door Wick Kirren is sitting with the slate on his knees. He has written _Farrant_ and then stopped, because the next thing the slate asks is where from and what did you see.",
+        "outcomeSuccessNode": "event1_last_bell",
+        "effects": {
+          "world_flags.rebellion_salt_road": "resolved",
+          "world_flags.rebellion_salt_road_outcome": "regime_change",
+          "reputation.commonfolk": 3,
+          "reputation.crown": -3,
+          "run_history": "Saw the Salt Road guild council replace crown authority"
+        }
+      }
+    ]
   },
   {
     "sceneId": "event1_last_compromise",
+    "arcId": "arc1_salt_road_rebellion",
     "illustrationId": null,
-    "narrative": "Your words do not make anyone happy. They make enough people afraid of the next minute to put weapons down. The crown accepts a written concession under witness; the guilds accept that the gate will remain standing.",
-    "choices": [{"id":"record_late_concessions","label":"Put the agreement into the Chronicle","outcomeSuccessNode":"event1_coda","effects":{"world_flags.rebellion_salt_road":"resolved","world_flags.rebellion_salt_road_outcome":"concessions_won","reputation.crown":1,"reputation.commonfolk":2,"run_history":"Brokered last-minute Salt Road concessions"}}]
+    "narrative": "Your words do not make anyone happy. They make enough people afraid of the next minute.\n\nVell looks at the wagons, and at his lads, and at you. You can see him do the sum: forty, and six hundred, and two dozen boys on a rope who know every face up there.\n\n@Vell: Chock that wheel.\n\nThey sign at the weighbridge, standing, because nobody will go into anybody's house. Farrant carries his table out from the arch. Petra writes, on account of the neat hand. Yeva dictates. Farrant corrects her figures twice, and she lets him.\n\nFour pence the axle until the spring assize. Scrip at the gate, on the guild's bond. No carrier to be pursued for anything rung or carried before this hour. And one line that Yeva will not give up: _the carters of the Salt Road shall have voice in the defense of the roads they keep_.\n\n@Vell: The defending of it. You are welcome to that. I have been asking for help with it since April.\n\nHe signs. Reyes witnesses, and then reads the whole of it aloud to six hundred people, so that it is the same for everyone.\n\nThe wagons are unchained by the people who chained them. The gate is left standing. The first load under the arch is seed.\n\nNobody shakes anybody's hand.",
+    "choices": [
+      {
+        "id": "late_read_paper",
+        "label": "Read the paper yourself before it is sanded",
+        "preview": "You talked them into it. See what it says.",
+        "aftermath": "It is two hundred words, in a slanted hand. Petra has put a full stop after _keep_ so firm that it has gone through the sheet.\n\n@Farrant: It is a short quarter for me whichever way I read it. I have read it both ways.\n\nHe sands it himself, and blows the sand off with great care, toward nobody.",
+        "outcomeSuccessNode": "event1_compromise_cost"
+      },
+      {
+        "id": "late_unchain",
+        "label": "Go and help Joss get the chain off the old link",
+        "preview": "Leave the paper to the people who can spell.",
+        "aftermath": "The link is worn bright and thin as a wedding ring. It would have gone at the first stroke. Joss turns it in his fingers.\n\n@Joss: I'd have been stood right behind that.\n\nHe puts it in his pocket rather than back on the chain. Then he goes to find a new one, and for the first time since Lammas he sees to it.",
+        "outcomeSuccessNode": "event1_compromise_cost",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_compromise_cost",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "By afternoon the road has taken it in, as a road takes rain.\n\nThe ones who are pleased are the ones who wanted to go home. That is most of them. They go.\n\nPetra Voss is sitting on the edge of the weighbridge with the pen still in her hand.\n\n@Petra: It's a good paper. I wrote it, I ought to know. Till spring. We had six hundred on the wagons and they had forty boys, and we have come away with _till spring_.\n\n@Petra: I'm not saying you were wrong. People would have died. I'm saying I shall never know now what we could have had, and I shall have to keep the books as though I did.\n\nAcross the road the Captain-Reeve is watching his ram turned about. It takes all forty.\n\n@Vell: You. The one who talks. I shall be broken for this. Not today. In a month, when the paper reaches somebody with a warm room. I signed regardless. I should like one person outside my command to have noticed.\n\nHe does not wait to hear whether you have.\n\nIn the arch Farrant has set his table back exactly where it stood, to the inch. He takes the first scrip of the afternoon and holds it up to the light.\n\nAbove all of them the bell hangs dumb. Marit Kirren, who rang a closure this morning and will not hang for it, stands looking up at her tower as she might at a horse gone lame.",
+    "choices": [
+      {
+        "id": "cost_vell",
+        "label": "Tell the Captain-Reeve that you noticed",
+        "preview": "He will not thank you. He asked, though.",
+        "aftermath": "@Vell: Good. Then it is on record somewhere, if only in your head.\n\nHe pulls on his gloves.\n\n@Vell: I shall deny having asked. You understand that. An officer who needs to be noticed is no use to anyone.\n\nHe rides off after his ram. He sits very straight. There is nobody left to see it but you.",
+        "outcomeSuccessNode": "event1_last_bell",
+        "effects": {
+          "world_flags.rebellion_salt_road": "resolved",
+          "world_flags.rebellion_salt_road_outcome": "concessions_won",
+          "reputation.crown": 1,
+          "reputation.commonfolk": 2,
+          "run_history": "Brokered last-minute Salt Road concessions"
+        }
+      },
+      {
+        "id": "cost_petra",
+        "label": "Tell Petra that you will never know either",
+        "preview": "It is the only honest thing you have for her.",
+        "aftermath": "@Petra: No. You'll be somewhere else, not knowing. I shall be here, not knowing, with her.\n\nShe caps the ink.\n\n@Petra: She thinks I nearly got everyone hanged. I think she nearly got everyone starved, very politely. We've agreed not to discuss it, which means we'll discuss it for twenty years.\n\nShe almost smiles. It is the nearest thing to hope you have seen on her.",
+        "outcomeSuccessNode": "event1_last_bell",
+        "effects": {
+          "world_flags.rebellion_salt_road": "resolved",
+          "world_flags.rebellion_salt_road_outcome": "concessions_won",
+          "reputation.crown": 1,
+          "reputation.commonfolk": 2,
+          "run_history": "Brokered last-minute Salt Road concessions",
+          "npc.petra_voss.trust": 1
+        }
+      }
+    ],
+    "narrativeVariants": {
+      "flags.rebellion_courier_reported == true": "By afternoon the road has taken it in, as a road takes rain.\n\nThe ones who are pleased are the ones who wanted to go home. That is most of them. They go.\n\nPetra Voss is sitting on the edge of the weighbridge with the pen still in her hand.\n\n@Petra: It's a good paper. I wrote it, I ought to know. Till spring. We had six hundred on the wagons and they had forty boys, and we have come away with _till spring_.\n\n@Petra: I'm not saying you were wrong. People would have died. I'm saying I shall never know now what we could have had, and I shall have to keep the books as though I did.\n\nAcross the road the Captain-Reeve is watching his ram turned about. It takes all forty.\n\n@Vell: You. The one who talks. I shall be broken for this. Not today. In a month, when the paper reaches somebody with a warm room. I signed regardless. I should like one person outside my command to have noticed.\n\nHe does not wait to hear whether you have.\n\nIn the arch Farrant has set his table back exactly where it stood, to the inch. He takes the first scrip of the afternoon and holds it up to the light.\n\nThe gate-house cellar is opened under the new clause. Dessa Kirren comes up the steps on one good foot and stands blinking. She finds you. She knows who pointed, and she has just been told who talked. She cannot make one face of the two, and she stops trying, and goes to her gran.\n\nAbove all of them the bell hangs dumb. Marit Kirren, who rang a closure this morning and will not hang for it, stands looking up at her tower as she might at a horse gone lame."
+    }
   },
   {
     "sceneId": "event1_crushed",
+    "arcId": "arc1_salt_road_rebellion",
     "illustrationId": null,
-    "narrative": "The barricade breaks. The survivors are dragged from the gate one by one. Corin Reyes turns his shield toward a family caught in the charge; whether he lives to regret the day is a question the road will carry for years. The courier you reported is among the condemned.",
-    "narrativeVariants": {"flags.rebellion_courier_reported == true":"The barricade breaks. The survivors are dragged from the gate one by one. Corin Reyes turns his shield toward a family caught in the charge; whether he lives to regret the day is a question the road will carry for years. The courier you reported is among the condemned, and recognizes you before the guard pulls them away."},
-    "choices": [{"id":"record_crushed","label":"Leave the broken gate behind","outcomeSuccessNode":"event1_coda","effects":{"world_flags.rebellion_salt_road":"resolved","world_flags.rebellion_salt_road_outcome":"crushed","reputation.crown":2,"reputation.commonfolk":-3,"reputation.infamy":2,"run_history":"Witnessed the Salt Road rebellion crushed"}}]
+    "narrative": "The old link goes at the first stroke. The ram carries on through the wagon behind it and takes a gatepost with it.\n\nAfter that it is not a battle. It is forty frightened boys, and a great many people trying to get down off wagons, and between them a ram that nobody is steering. A seed wagon goes over. The sacks split, and the road is ankle-deep in grain, and people are falling in it.\n\nVell rides through the middle, shouting his own lads back into line. It takes him a quarter of an hour. He never draws.\n\nWhere the Arden wagon went over, a family is pinned against the gate-house wall: a woman, an old man, three children. Two garrison lads have their pikes levelled and cannot seem to remember how to lift them. Corin Reyes walks in between. He has dropped the book. He has a guard's shield on his arm, turned toward his own men, and you hear him giving them their names, one at a time, in the voice he keeps for statute.\n\nA pike-butt takes him across the mouth. He stays standing.\n\nBy noon it is over. The survivors are sat in rows on the wet grain, and the under-clerks go along them with a list. They fetch Marit Kirren from the tower. She is waiting on the bottom stair with her coat on and the key in her lap.\n\n@Marit: I rang it. Put that down. Nobody else had a hand on it.\n\nFarrant is at his table in the arch, because somebody has told him to be. He has his pen and nothing to write. He is looking at the grain in the road.",
+    "narrativeVariants": {
+      "flags.rebellion_courier_reported == true": "The old link goes at the first stroke. The ram carries on through the wagon behind it and takes a gatepost with it.\n\nAfter that it is not a battle. It is forty frightened boys, and a great many people trying to get down off wagons, and between them a ram that nobody is steering. A seed wagon goes over. The sacks split, and the road is ankle-deep in grain, and people are falling in it.\n\nVell rides through the middle, shouting his own lads back into line. It takes him a quarter of an hour. He never draws.\n\nWhere the Arden wagon went over, a family is pinned against the gate-house wall: a woman, an old man, three children. Two garrison lads have their pikes levelled and cannot seem to remember how to lift them. Corin Reyes walks in between. He has dropped the book. He has a guard's shield on his arm, turned toward his own men, and you hear him giving them their names, one at a time, in the voice he keeps for statute.\n\nA pike-butt takes him across the mouth. He stays standing.\n\nBy noon it is over. The survivors are sat in rows on the wet grain, and the under-clerks go along them with a list. They fetch Marit Kirren from the tower. She is waiting on the bottom stair with her coat on and the key in her lap.\n\n@Marit: I rang it. Put that down. Nobody else had a hand on it.\n\nThey bring Dessa Kirren up from the gate-house cellar to sit with the rest, since it was her paper that began it. She sees her grandmother. Then she sees you. It is the same look as that night on the Row. Only now she has finished learning it.\n\nFarrant is at his table in the arch, because somebody has told him to be. He has his pen and nothing to write. He is looking at the grain in the road."
+    },
+    "choices": [
+      {
+        "id": "crushed_carry",
+        "label": "Help carry the hurt to the way-house",
+        "preview": "There is one fire on the Row. It is still lit.",
+        "aftermath": "You carry eleven. A drover with his foot turned round. Two garrison lads, because nobody sorts them at the door. The way-house feeds who comes.\n\nTamsin is serving from the pot, with the long ladle, and getting it wrong. Too much in one bowl, none in the next. Nobody corrects her. The one person who would have is under the gate-house tonight, with her coat on.",
+        "outcomeSuccessNode": "event1_sentences",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "crushed_stand",
+        "label": "Stand with the Captain-Reeve while the list is read",
+        "preview": "You are on the winning side. See what it has won.",
+        "aftermath": "@Vell: Forty men. One street. Nobody dead. I shall be commended. I want you to know that I know what that is worth.\n\nHe watches an under-clerk write _Kirren_.\n\n@Vell: I asked for two hundred so that nobody would dare, and nobody would hang. They sent me forty. So somebody dared. That is the whole of it. They will call it firmness.",
+        "outcomeSuccessNode": "event1_sentences",
+        "effects": {
+          "reputation.crown": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_sentences",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "Next morning the sentences go up on the gate-house wall, on the dry patch under the eave.\n\nReyes pastes them himself. His mouth is swollen shut on one side. He has a brush and a pot of flour paste, and he sets each sheet square and smooths it from the middle outward, so that there are no bubbles.\n\nFines, for the most part. Forty carriers at two shillings, payable in struck coin, which none of them has. Yeva Solt and Petra Voss bound over on the guild's surety, their names one under the other, which neither of them will like.\n\nThe last sheet is short.\n\n_Marit Kirren, widow, for the false ringing of a closure upon a Crown road. Chapter nine. To hang at this gate at noon._\n\n@Vell: It is the statute. I did not write it. I am to see it done, and then I am to write that the road is quiet. It will be. You will note that I asked for the men who would have made this unnecessary.\n\nHe goes in. Reyes smooths the last sheet and stands with the wet brush, reading his own hand.\n\nThe statute book is on the sill beside the paste. Somebody picked it out of the grain for him. It is swollen with wet, and lies open, face down.",
+    "choices": [
+      {
+        "id": "sentences_statute",
+        "label": "Take up the book and read chapter nine through to its end",
+        "preview": "Intelligence. He lives by the page. Read more of it than he has.",
+        "aftermath": "The pages are grey and stuck together. You part them with a fingernail, one at a time. Clause three is the hanging. Everybody knows clause three.\n\nThere are six clauses.\n\nYou hold the book out to him, open. He reads it. He reads it again. The brush is dripping paste onto his boot and he does not move his foot.",
+        "aftermathFailure": "The pages are grey and stuck together. You try to part them and chapter nine comes away in your hand in one wet wad, the ink run to a stain.\n\n@Reyes: There may have been more. I have not read past clause three in thirty years. I never had need.\n\nHe takes the ruined pages from you and lays them on the sill to dry, flat. They will not dry by noon.",
+        "requiredAttribute": "intelligence",
+        "difficultyClass": 11,
+        "outcomeSuccessNode": "event1_commuted",
+        "outcomeFailNode": "event1_gallows",
+        "effects": {
+          "run_history": "Searched the Statute of the Road for a way to spare Marit Kirren"
+        }
+      },
+      {
+        "id": "sentences_mother",
+        "label": "Ask him what his mother would have hanged for, at this gate",
+        "condition": "flags.event1_reyes_listened == true",
+        "preview": "She paid in eggs. He told you so himself.",
+        "aftermath": "He does not answer for a long time.\n\n@Reyes: Chapter three. Tender of goods in place of coin. A fine. Not a rope.\n\n@Reyes: But she would have rung that bell. If she had had one. I know that she would.\n\nHe picks up the swollen book and turns it over. He begins at chapter nine, clause one, with his finger under the line, like a boy. He does not stop at three.",
+        "outcomeSuccessNode": "event1_commuted",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Asked Bailiff Reyes what his own mother would have hanged for"
+        }
+      },
+      {
+        "id": "sentences_royal",
+        "label": "\"She will not hang. That is House Aldric's word.\"",
+        "condition": "origin.royal == true",
+        "preview": "You have the name. This is what it is for.",
+        "aftermath": "Reyes sets down the brush.\n\n@Reyes: A member of the House may remit. That will hold for as long as you are standing here.\n\nHe turns the wet book over.\n\n@Reyes: If there were a clause, it would hold after you had gone. I should prefer a clause. Give me a moment. I have not read past three in thirty years.\n\nHe reads. You stand there being the reason he is allowed to.",
+        "outcomeSuccessNode": "event1_commuted",
+        "effects": {
+          "reputation.crown": -1,
+          "reputation.commonfolk": 2,
+          "run_history": "Remitted a Salt Road hanging in House Aldric's name"
+        }
+      },
+      {
+        "id": "sentences_walk",
+        "label": "It is the law, and it was rung. Walk away",
+        "preview": "Noon is three hours off. You need not watch.",
+        "aftermath": "You walk as far as the alders. It is not far enough. The Row has no place that is out of sight of its gate. It was built so.\n\nAt a quarter to noon you find that you have walked back. You could not say when you turned round.",
+        "outcomeSuccessNode": "event1_gallows"
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_commuted",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "Chapter nine, clause six. It has been there all along.\n\n_Save where the ringer hold the rope by right of inheritance older than the grant of toll; in which case, forfeiture of the rope, and of the ringing, for the term of her life._\n\nReyes reads it out at noon, at the gate, where the other thing was to have been. His mouth makes hard work of it. He reads every word.\n\nThey take the tower key from Marit's neck. An under-clerk is sent to do it. He cannot manage the knot, and she undoes it for him.\n\n@Marit: They've left me my neck and taken what I used it for. That's the Crown all over. Very fair.\n\nShe does not weep. She puts her curled hands into her apron, where nobody need look at them.\n\nThe key goes to Tamsin, since there must be a ringer and she has no inheritance to forfeit. She holds it as you would hold something hot.\n\n@Vell: I would have hanged her. I want that understood. I would have done it, and slept. I am not sorry to be spared.\n\nReyes paints paste over the last sheet and lays a clean one on top. Then he looks at you, as far as the swelling allows.\n\n@Reyes: Nobody had asked me to read that far.",
+    "narrativeVariants": {
+      "flags.rebellion_courier_reported == true": "Chapter nine, clause six. It has been there all along.\n\n_Save where the ringer hold the rope by right of inheritance older than the grant of toll; in which case, forfeiture of the rope, and of the ringing, for the term of her life._\n\nReyes reads it out at noon, at the gate, where the other thing was to have been. His mouth makes hard work of it. He reads every word.\n\nThey take the tower key from Marit's neck. An under-clerk is sent to do it. He cannot manage the knot, and she undoes it for him.\n\n@Marit: They've left me my neck and taken what I used it for. That's the Crown all over. Very fair.\n\nShe does not weep. She puts her curled hands into her apron, where nobody need look at them.\n\nClause six does not reach chapter six. Dessa Kirren is not hanged, for the Captain-Reeve will not hang a girl on the same morning he has spared her grandmother. She is bound a year to the gate-house, to carry the Crown's letters on the road she carried the guild's. She comes out limping and goes straight to Marit. Over the old woman's shoulder she looks at you.\n\nThe key goes to Tamsin, since there must be a ringer and she has no inheritance to forfeit. She holds it as you would hold something hot.\n\n@Vell: I would have hanged her. I want that understood. I would have done it, and slept. I am not sorry to be spared.\n\nReyes paints paste over the last sheet and lays a clean one on top. Then he looks at you, as far as the swelling allows.\n\n@Reyes: Nobody had asked me to read that far."
+    },
+    "choices": [
+      {
+        "id": "commuted_marit",
+        "label": "Walk Marit back to her kitchen",
+        "preview": "She has a fire to bank.",
+        "aftermath": "She takes your arm, which she has not done before. She weighs nothing.\n\n@Marit: Eighty-one years I could tell the whole road a thing by lifting my hands. Now I'm an old woman with a pot.\n\nAt the door she stops.\n\n@Marit: It's a good pot, mind. I'll not have it said I was ungrateful. Come in. You'll eat.",
+        "outcomeSuccessNode": "event1_last_bell",
+        "effects": {
+          "world_flags.rebellion_salt_road": "resolved",
+          "world_flags.rebellion_salt_road_outcome": "crushed",
+          "world_flags.event1_hanging": "commuted",
+          "reputation.crown": 2,
+          "reputation.commonfolk": -2,
+          "reputation.infamy": 1,
+          "run_history": "Saw the Salt Road rebellion crushed, and its hanging commuted",
+          "npc.marit_kirren.trust": 2
+        }
+      },
+      {
+        "id": "commuted_reyes",
+        "label": "Ask Reyes what he will enter for today",
+        "preview": "He writes down what people did.",
+        "aftermath": "He shows you. He has never shown anyone. Under today's date there are two lines.\n\n_Sentence remitted under ch. 9 cl. 6._\n\n_The bailiff had not read the clause. This is entered against him._\n\n@Reyes: It is the same for everyone. I am included in everyone. I had lost sight of that.",
+        "outcomeSuccessNode": "event1_last_bell",
+        "effects": {
+          "world_flags.rebellion_salt_road": "resolved",
+          "world_flags.rebellion_salt_road_outcome": "crushed",
+          "world_flags.event1_hanging": "commuted",
+          "reputation.crown": 2,
+          "reputation.commonfolk": -2,
+          "reputation.infamy": 1,
+          "run_history": "Saw the Salt Road rebellion crushed, and its hanging commuted",
+          "reputation.honor": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_gallows",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "They do it at noon, at the gate, from the lamp-iron that holds the rate board.\n\nMarit Kirren walks from the gate-house on her own feet, in her good coat. She stops at the way-house door. The two guards let her. She looks in, to see that the fire is banked.\n\nUnder the arch she takes the key from her neck and puts it over Tamsin's head.\n\n@Marit: Three, girl. Not three and two. Only three. You'll have to do it with your hand. I've broke the rope.\n\n@Tamsin: I can't.\n\n@Marit: You can. You'd ring through your own funeral, you would. Ring through mine.\n\nReyes reads the sentence. He reads all of it. When he comes to her name he stops, and for a moment you think something. Then he goes on, because the page is the same for everyone.\n\nIt is crown rope, new, and still stiff.\n\nVell stands to attention through the whole of it with his hat off. It is the one courtesy he has, and he gives it entire.\n\nAfterwards, from the tower: three. Flat and small, struck with the heel of a hand on cold bronze. You would not hear it at the next tower. Every carrier on the Row hears it. They have their caps off already.\n\nFarrant has sat at his table through it, as he was told. When it is done he gets up, without leave, and goes across to the way-house, and banks the fire.",
+    "narrativeVariants": {
+      "flags.rebellion_courier_reported == true": "They do it at noon, at the gate, from the lamp-iron that holds the rate board.\n\nMarit Kirren walks from the gate-house on her own feet, in her good coat. She stops at the way-house door. The two guards let her. She looks in, to see that the fire is banked.\n\nUnder the arch she takes the key from her neck and puts it over Tamsin's head.\n\n@Marit: Three, girl. Not three and two. Only three. You'll have to do it with your hand. I've broke the rope.\n\n@Tamsin: I can't.\n\n@Marit: You can. You'd ring through your own funeral, you would. Ring through mine.\n\nReyes reads the sentence. He reads all of it. When he comes to her name he stops, and for a moment you think something. Then he goes on, because the page is the same for everyone.\n\nIt is crown rope, new, and still stiff.\n\nVell stands to attention through the whole of it with his hat off. It is the one courtesy he has, and he gives it entire.\n\nThen they bring Dessa. She is seventeen. She cannot walk it without help, and she will not take the guard's arm, so it is slow.\n\n@Dessa: I held the pen. Same as the others. Put that.\n\nShe looks for you, and finds you. Then she looks at the tower instead, and keeps looking at it.\n\nAfterwards, from the tower: three. Flat and small, struck with the heel of a hand on cold bronze. You would not hear it at the next tower. Every carrier on the Row hears it. They have their caps off already.\n\nFarrant has sat at his table through it, as he was told. When it is done he gets up, without leave, and goes across to the way-house, and banks the fire."
+    },
+    "choices": [
+      {
+        "id": "gallows_stand",
+        "label": "Stand, with your head uncovered, until she is cut down",
+        "condition": "flags.rebellion_courier_reported == false",
+        "preview": "It is all that is left to do for her.",
+        "aftermath": "They leave her the hour the statute asks. You stand through it. So does the Row.\n\nWhen she is brought down it is Joss who takes her, and Yeva Solt who pays the burial fee, in struck coin, counted out in front of Farrant with a face like a shut door. Farrant enters it. Then, under the table, where nobody will see, he slides the coins back across to her.\n\nShe takes them. Neither will ever speak of it.",
+        "outcomeSuccessNode": "event1_last_bell",
+        "effects": {
+          "world_flags.rebellion_salt_road": "resolved",
+          "world_flags.rebellion_salt_road_outcome": "crushed",
+          "reputation.crown": 2,
+          "reputation.commonfolk": -3,
+          "reputation.infamy": 2,
+          "run_history": "Witnessed the Salt Road rebellion crushed",
+          "world_flags.event1_hanging": "carried_out",
+          "npc.marit_kirren.status": "dead"
+        }
+      },
+      {
+        "id": "gallows_stand_reported",
+        "label": "Stand, with your head uncovered, until both are cut down",
+        "condition": "flags.rebellion_courier_reported == true",
+        "preview": "You pointed. You can at least not look away.",
+        "aftermath": "They leave them the hour the statute asks. You stand through it. Nobody stands near you.\n\nWhen it is over Wick Kirren comes down the Row with the slate held against his chest. He is twelve, and the way-house is his now. He stops in front of you. He holds up the slate. On it he has written, in a hand that is nearly his sister's:\n\n_Where from, and what did you see._\n\nHe waits. That is the price. You ate at the table.",
+        "outcomeSuccessNode": "event1_last_bell",
+        "effects": {
+          "world_flags.rebellion_salt_road": "resolved",
+          "world_flags.rebellion_salt_road_outcome": "crushed",
+          "reputation.crown": 2,
+          "reputation.commonfolk": -3,
+          "reputation.infamy": 2,
+          "run_history": "Witnessed the Salt Road rebellion crushed",
+          "world_flags.event1_hanging": "carried_out",
+          "npc.marit_kirren.status": "dead",
+          "npc.dessa_kirren.status": "dead"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event1_last_bell",
+    "arcId": "arc1_salt_road_rebellion",
+    "illustrationId": null,
+    "narrative": "That evening you climb the sixty-one steps for the last time.\n\nThe rope lies on the chamber floor where it fell, in coils, with the blue grip uppermost. Tamsin is sitting among it with the new hemp across her knees. She has been there for hours. It is not spliced.\n\n@Tamsin: It won't take. It parted above all the old splices, in the stretch that was never mended. You didn't hear this from me, but I think a rope gets tired in the places nobody has looked at.\n\nAbove you the bell hangs mouth down, and dumb.\n\nThrough the south slit you can see the road moving. Lanterns on wagons, going both ways, as far as the dark lets you look.\n\nWick Kirren has come up behind you with the long ladle from the way-house pot. He holds it out handle first, very formal.\n\n@Wick: Gran says the road's waiting to be told. All the towers. They heard three and two this morning and then nowt. Somebody has to ring what happened. She says not a Kirren. We're in it. She says a guest.\n\nYou'd have to strike it by hand, Tamsin says. It will sound like a pan.\n\nThe ladle is elm, worn pale. You have eaten from it.",
+    "narrativeVariants": {
+      "flags.event1_hanging == 'carried_out'": "That evening you climb the sixty-one steps for the last time.\n\nThe rope lies on the chamber floor where it fell, in coils, with the blue grip uppermost. Tamsin is sitting among it with the new hemp across her knees. She has been there for hours. It is not spliced.\n\n@Tamsin: It won't take. It parted above all the old splices, in the stretch that was never mended. You didn't hear this from me, but I think a rope gets tired in the places nobody has looked at.\n\nAbove you the bell hangs mouth down, and dumb.\n\nThrough the south slit you can see the road moving. One way only, at nine pence, under escort.\n\nWick Kirren has come up behind you with the long ladle from the way-house pot. He holds it out handle first. His eyes are swollen and he is very formal.\n\n@Wick: Tamsin rang three. That was for Gran. But the towers heard three and two before, and nobody's told them owt since. They'll still be shut, all down to the sea. Somebody has to ring what happened. Not a Kirren. We're in it. Gran would have said a guest.\n\nYou'd have to strike it by hand, Tamsin says. It will sound like a pan.\n\nThe ladle is elm, worn pale. You have eaten from it.",
+      "flags.rebellion_salt_road_outcome == 'crushed'": "That evening you climb the sixty-one steps for the last time.\n\nThe rope lies on the chamber floor where it fell, in coils, with the blue grip uppermost. Tamsin is sitting among it with the new hemp across her knees. She has been there for hours. It is not spliced.\n\n@Tamsin: It won't take. It parted above all the old splices, in the stretch that was never mended. You didn't hear this from me, but I think a rope gets tired in the places nobody has looked at.\n\nAbove you the bell hangs mouth down, and dumb.\n\nThrough the south slit you can see the road moving. One way only, at nine pence, under escort.\n\nWick Kirren has come up behind you with the long ladle from the way-house pot. He holds it out handle first, very formal.\n\n@Wick: Gran can't come up. She's not let. She says the towers heard three and two this morning and then nowt, and they'll still be shut, all down to the sea. Somebody has to ring what happened. Not a Kirren. We're in it. She says a guest.\n\nYou'd have to strike it by hand, Tamsin says. It will sound like a pan.\n\nThe ladle is elm, worn pale. You have eaten from it."
+    },
+    "choices": [
+      {
+        "id": "bell_four",
+        "label": "Four. Nobody knows yet what happened here",
+        "preview": "The one they listen to hardest.",
+        "aftermath": "Elm on bronze. It does sound like a pan. One. Two. Three. Four. You stop, and the stopping is the hardest part.\n\nNothing. Then, a mile off, the next tower takes it up on a proper rope: four, round and grave. Then the next. All the way to the sea, people are waiting for a fifth stroke, and fetching their coats.\n\n@Tamsin: Aye. That's the honest one. They'll come and look.",
+        "outcomeSuccessNode": "event1_coda",
+        "effects": {
+          "world_flags.event1_last_bell": "four",
+          "run_history": "Struck four on the broken Salt Road bell: nobody knows what happened"
+        }
+      },
+      {
+        "id": "bell_one",
+        "label": "One. The road is open. Let that be enough",
+        "preview": "The plainest stroke there is.",
+        "aftermath": "@Tamsin: One's a wedding.\n\n@You: I know.\n\nYou strike it. A single flat note. A mile off the next tower answers, on a proper rope, and makes it sound like something.\n\n@Tamsin: Well. I've rung for weddings where the two of them looked just like this Row does tonight. Some of those lasted.",
+        "outcomeSuccessNode": "event1_coda",
+        "effects": {
+          "world_flags.event1_last_bell": "one",
+          "run_history": "Struck one on the broken Salt Road bell, as for a wedding"
+        }
+      },
+      {
+        "id": "bell_three",
+        "label": "Three. There is a body on this road",
+        "condition": "flags.event1_farrant_fate == 'hanged'",
+        "preview": "He was a toll-clerk. It is still the count.",
+        "aftermath": "You strike three. Tamsin does not help, and does not stop you.\n\nThe next tower is a long time answering. It is a carrier's rope, and the carriers have heard by now who it is for. You think it will not come.\n\nThen it does. Three, slow, a mile off. And the next.\n\n@Wick: Gran says it's for whoever. That's the rule. It doesn't say who.",
+        "outcomeSuccessNode": "event1_coda",
+        "effects": {
+          "world_flags.event1_last_bell": "three",
+          "reputation.honor": 1,
+          "run_history": "Struck three on the broken Salt Road bell for the toll-clerk Odo Farrant"
+        }
+      },
+      {
+        "id": "bell_refuse",
+        "label": "Give the ladle back. It is not your road to speak for",
+        "preview": "You ate here. You do not live here.",
+        "aftermath": "Wick looks at the ladle. Then he climbs up on the coils of the dead rope and hits the bell himself, as hard as a boy of twelve can. There is no count in it at all. He just hits it.\n\nIt is a dreadful noise. Tamsin lets him. After a while she gets up and takes a turn.\n\nDown the road the next tower does not know what to answer. In the end it rings four.",
+        "outcomeSuccessNode": "event1_coda",
+        "effects": {
+          "world_flags.event1_last_bell": "refused",
+          "run_history": "Left the Salt Road to ring its own news"
+        }
+      }
+    ]
   },
   {
     "sceneId": "event1_coda",
+    "arcId": "arc1_salt_road_rebellion",
     "illustrationId": null,
-    "narrative": "A crown messenger rides hard toward the Capital with the Salt Road's news. Behind you, the toll gate wears a new scar. Ahead, the Northern Reach will hear how distracted—or weakened—House Aldric has become.",
+    "narrative": "On the north road a crown messenger passes you at a hard canter, with the Captain-Reeve's letter in his cuff. _The road is quiet._ It is true.\n\nThe gate behind you has new timber in it, pale as a fresh loaf, and a patch of wall that nobody in the queue looks at. The wagons go through at nine pence. The way-house fire is lit. Somebody has kept it in.\n\nAhead, the Northern Reach will hear that House Aldric spent a ram on its own carriers, and will draw its own conclusions about what is left for anybody else.\n\nBehind you, very faint, somebody is hitting a bell with something that is not a rope. It is not a code. It is not anything. It is only a sound made by people who will not leave a bell alone.",
     "narrativeVariants": {
-      "flags.rebellion_salt_road_outcome == 'concessions_won'": "A crown messenger rides hard toward the Capital with a signed Salt Road concession. Behind you, workers rebuild the toll gate without tearing down its banner. Ahead, the Northern Reach will hear that House Aldric was forced to bargain.",
-      "flags.rebellion_salt_road_outcome == 'regime_change'": "A crown messenger rides hard toward the Capital as a new guild-council banner rises over the toll gate. Ahead, the Northern Reach will hear that House Aldric lost a road without losing a war."
+      "flags.rebellion_salt_road_outcome == 'concessions_won'": "On the north road a crown messenger passes you at a hard canter, with a signed paper in his cuff. Four pence till spring, and one line about carters and the defense of roads that somebody in a warm room is going to read twice.\n\nBehind you the gate stands where it stood. The crown banner is still on it. Under the banner a toll-clerk is holding a slip of guild scrip up to the light, and a carrier is waiting, not patiently, for his receipt.\n\nAhead, the Northern Reach will hear that House Aldric was made to bargain on its own road, and by whom.\n\nBehind you, very faint, somebody is hitting a bell with something that is not a rope. It is not a code. It is not anything. It is only a sound made by people who will not leave a bell alone.",
+      "flags.rebellion_salt_road_outcome == 'regime_change'": "On the north road a crown messenger passes you at a hard canter. He carries the Captain-Reeve's surrender, in Petra Voss's neat hand, and a folded banner that was not let touch the ground.\n\nBehind you the guild-council's flag hangs over the arch, still creased from the box it came in. Under it nine people are trying to agree what an axle costs. They have found out already that it costs something.\n\nAhead, the Northern Reach will hear that House Aldric lost a road without losing a war.\n\nBehind you, very faint, somebody is hitting a bell with something that is not a rope. It is not a code. It is not anything. It is only a sound made by people who will not leave a bell alone."
     },
     "choices": [
-      {"id":"rebellion_to_royal_route","label":"Spend the last Salt Road evening among the townsfolk","condition":"origin.royal == true","outcomeSuccessNode":"royal_salt_road_tavern","effects":{"run_history":"Stayed among Salt Road townsfolk before travelling north"}},
-      {"id":"rebellion_visit_mira","label":"Take the quieter road back to Talbot farm","condition":"npc.mira_talbot.trust >= 3","outcomeSuccessNode":"mira_return_home","effects":{"run_history":"Returned to Talbot farm after the Salt Road rebellion"}},
-      {"id":"rebellion_face_mira","label":"Take the road past Talbot farm, even knowing Mira may see you","condition":"npc.mira_talbot.status == 'estranged'","outcomeSuccessNode":"mira_estranged_road","effects":{"run_history":"Faced the road past the estranged Talbot farm"}},
-      {"id":"rebellion_to_northern_war","label":"Take one last evening on the Salt Road before heading north","condition":"origin.royal == false","outcomeSuccessNode":"interlude_salt_road_letters","effects":{"run_history":"Stayed one last evening on the Salt Road before travelling north"}}
+      {
+        "id": "rebellion_to_royal_route",
+        "label": "Spend the last Salt Road evening among the townsfolk",
+        "condition": "origin.royal == true",
+        "preview": "One more night under their roof, as nobody in particular.",
+        "outcomeSuccessNode": "royal_salt_road_tavern",
+        "effects": {
+          "run_history": "Stayed among Salt Road townsfolk before travelling north"
+        }
+      },
+      {
+        "id": "rebellion_visit_mira",
+        "label": "Take the quieter road back to Talbot farm",
+        "condition": "npc.mira_talbot.trust >= 3",
+        "preview": "Somebody there will want to know how the seed fared.",
+        "outcomeSuccessNode": "mira_return_home",
+        "effects": {
+          "run_history": "Returned to Talbot farm after the Salt Road rebellion"
+        }
+      },
+      {
+        "id": "rebellion_face_mira",
+        "label": "Take the road past Talbot farm, even knowing Mira may see you",
+        "condition": "npc.mira_talbot.status == 'estranged'",
+        "preview": "The gate will be shut. Go anyway.",
+        "outcomeSuccessNode": "mira_estranged_road",
+        "effects": {
+          "run_history": "Faced the road past the estranged Talbot farm"
+        }
+      },
+      {
+        "id": "rebellion_to_northern_war",
+        "label": "Take one last evening on the Salt Road before heading north",
+        "condition": "origin.royal == false",
+        "preview": "There are letters waiting at the inn.",
+        "outcomeSuccessNode": "interlude_salt_road_letters",
+        "effects": {
+          "run_history": "Stayed one last evening on the Salt Road before travelling north"
+        }
+      }
     ]
   }
 ]

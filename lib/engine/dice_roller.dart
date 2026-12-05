@@ -16,6 +16,11 @@ class StatCheckResult {
   });
 }
 
+/// Attributes run 8-18; added raw to a d20 they beat every difficulty in
+/// the game, so no check could fail. 10 is average (+0), every 2 points
+/// above is +1.
+int attributeModifier(int score) => ((score - 10) / 2).floor();
+
 class DiceRoller {
   final Random _random;
 

@@ -1,20 +1,5 @@
 [
   {
-    "sceneId": "origin_wanderer_fork",
-    "illustrationId": null,
-    "narrative": "At a fork beyond the yellow field, a woman kneels beside a broken axle while her son holds a lantern too close to the oil. The boy looks at your pack, then at the road behind you—the quick look of someone deciding whether a stranger is a danger or an answer.\n\n@Woman: We can manage.\n\nThe lie is gentle. It is also familiar. You have survived on lies like that: _I can manage. I only need one more mile. I am not lost._\n\nYou set your pack down beside the wheel. The boy relaxes first; his mother is too tired to do so until the work is finished.",
-    "choices": [
-      {
-        "id": "wanderer_help_axle",
-        "label": "Brace the cart and ask where the road has been failing",
-        "preview": "You make help practical before you make it personal.",
-        "aftermath": "The axle holds. In return, the woman tells you of rain that smells of pennies and wheat that dies standing up.",
-        "outcomeSuccessNode": "prologue_roadside_camp",
-        "effects": {"reputation.commonfolk": 1, "world_flags.wanderer_helped_axle": true, "run_history": "Helped a stranded family and learned of the failing Salt Road fields"}
-      }
-    ]
-  },
-  {
     "sceneId": "origin_civilian_table",
     "illustrationId": null,
     "narrative": "Before you leave, your family makes you sit at the table. No one says this is a farewell. Your mother puts the good bowl in front of you anyway, the one with the blue line around its rim.\n\n@Mother: Eat while it is hot. A brave fool still needs breakfast.\n\nYour younger sibling keeps asking whether sick wheat can make people sick. Your father counts the remaining seed grain with his thumb, stopping whenever he notices you watching. Ordinary households have their own court etiquette: the person doing the worrying pretends the worry belongs to nobody.\n\nYou tell them you will send word from the next town. The promise lands heavily, because all of you know the road may ask more of you first.",
@@ -25,7 +10,11 @@
         "preview": "You cannot fix a harvest tonight, but you can refuse to take the larger share.",
         "aftermath": "Your mother says nothing until you reach the door, then presses a wrapped heel of bread into your hand.",
         "outcomeSuccessNode": "origin_civilian_debt",
-        "effects": {"reputation.honor": 1, "world_flags.civilian_shared_meal": true, "run_history": "Left home after sharing the household's last comfortable meal"}
+        "effects": {
+          "reputation.honor": 1,
+          "world_flags.civilian_shared_meal": true,
+          "run_history": "Left home after sharing the household's last comfortable meal"
+        }
       },
       {
         "id": "civilian_take_meal",
@@ -33,7 +22,10 @@
         "preview": "You accept care as a debt to be repaid, not a comfort to be ashamed of.",
         "aftermath": "Your father finally meets your eyes. The promise is heard by everyone at the table.",
         "outcomeSuccessNode": "origin_civilian_debt",
-        "effects": {"world_flags.civilian_promised_return": true, "run_history": "Promised the family to return with an answer for the failing fields"}
+        "effects": {
+          "world_flags.civilian_promised_return": true,
+          "run_history": "Promised the family to return with an answer for the failing fields"
+        }
       }
     ]
   },
@@ -48,7 +40,11 @@
         "preview": "You cannot erase the debt, but you refuse to let it become a number without a face.",
         "aftermath": "Joren gives you a list of farms along the Salt Road. Nera watches, uneasy, but does not stop you.",
         "outcomeSuccessNode": "prologue_roadside_camp",
-        "effects": {"reputation.commonfolk": 1, "world_flags.civilian_debt_names": true, "run_history": "Carried the names of indebted Salt Road families toward the crisis"}
+        "effects": {
+          "reputation.commonfolk": 1,
+          "world_flags.civilian_debt_names": true,
+          "run_history": "Carried the names of indebted Salt Road families toward the crisis"
+        }
       }
     ]
   },
@@ -63,7 +59,10 @@
         "preview": "You ask for truth before you ask for permission.",
         "aftermath": "Sael names no secret, but her hand closes over yours: 'Do not let the young kingdoms call this new.'",
         "outcomeSuccessNode": "origin_elf_reedboat",
-        "effects": {"world_flags.elf_blighthistory": true, "run_history": "Learned that the elven elders recognize the returning blight"}
+        "effects": {
+          "world_flags.elf_blighthistory": true,
+          "run_history": "Learned that the elven elders recognize the returning blight"
+        }
       }
     ]
   },
@@ -78,7 +77,11 @@
         "preview": "You make the warning small enough for a child to carry without being crushed by it.",
         "aftermath": "The boat slips free. The child sings the first line badly, then correctly, then runs home with it.",
         "outcomeSuccessNode": "origin_elf_parting",
-        "effects": {"reputation.commonfolk": 1, "world_flags.elf_warning_song": true, "run_history": "Passed an old blight warning into the reed settlements"}
+        "effects": {
+          "reputation.commonfolk": 1,
+          "world_flags.elf_warning_song": true,
+          "run_history": "Passed an old blight warning into the reed settlements"
+        }
       }
     ]
   },
@@ -93,7 +96,10 @@
         "preview": "You choose intervention over the safety of being correct from afar.",
         "aftermath": "The red thread moves against your wrist as you leave the grove behind.",
         "outcomeSuccessNode": "prologue_roadside_camp",
-        "effects": {"world_flags.elf_left_council": true, "run_history": "Left the elven boundary to warn the lowlands in person"}
+        "effects": {
+          "world_flags.elf_left_council": true,
+          "run_history": "Left the elven boundary to warn the lowlands in person"
+        }
       }
     ]
   },
@@ -108,7 +114,10 @@
         "preview": "You trust the mountain to those assigned to it and answer the trouble no one else has claimed.",
         "aftermath": "You leave your maker's mark on the stair rail: a promise that someone must come back and check the crack.",
         "outcomeSuccessNode": "prologue_roadside_camp",
-        "effects": {"world_flags.dwarf_tunnel_marked": true, "run_history": "Left a mountain warning behind to answer the miller's call"}
+        "effects": {
+          "world_flags.dwarf_tunnel_marked": true,
+          "run_history": "Left a mountain warning behind to answer the miller's call"
+        }
       }
     ]
   },
@@ -123,7 +132,10 @@
         "preview": "You accept a human promise without pretending it will be easy to keep.",
         "aftermath": "Sella exhales. For a moment, she looks at you as though you are simply another traveler heading into bad weather.",
         "outcomeSuccessNode": "origin_vampire_well",
-        "effects": {"world_flags.vampire_tomas_button": true, "run_history": "Carried an innkeeper's button while searching for a missing farm boy"}
+        "effects": {
+          "world_flags.vampire_tomas_button": true,
+          "run_history": "Carried an innkeeper's button while searching for a missing farm boy"
+        }
       }
     ]
   },
@@ -138,7 +150,11 @@
         "preview": "You choose distance where hunger would make closeness dangerous.",
         "aftermath": "Tomas runs with the brass button clenched in his fist. You wait until his heartbeat is gone before facing the farm road.",
         "outcomeSuccessNode": "prologue_roadside_camp",
-        "effects": {"reputation.honor": 1, "world_flags.vampire_spared_tomas": true, "run_history": "Helped Tomas flee the sick farm without giving in to hunger"}
+        "effects": {
+          "reputation.honor": 1,
+          "world_flags.vampire_spared_tomas": true,
+          "run_history": "Helped Tomas flee the sick farm without giving in to hunger"
+        }
       }
     ]
   },
@@ -153,7 +169,11 @@
         "preview": "You use command without turning the town into a camp.",
         "aftermath": "The baker does not salute. She nods once and starts giving the right people the right jobs.",
         "outcomeSuccessNode": "origin_mercenary_badge",
-        "effects": {"reputation.commonfolk": 1, "world_flags.mercenary_granary_warned": true, "run_history": "Read the signs around a threatened granary and organized its civilians"}
+        "effects": {
+          "reputation.commonfolk": 1,
+          "world_flags.mercenary_granary_warned": true,
+          "run_history": "Read the signs around a threatened granary and organized its civilians"
+        }
       }
     ]
   },
@@ -168,7 +188,10 @@
         "preview": "You risk being believed because the town deserves the whole danger, not a convenient version.",
         "aftermath": "The guard lowers the crossbow by an inch. He listens. That inch is enough to keep the alley from becoming a grave.",
         "outcomeSuccessNode": "origin_mercenary_broken_company",
-        "effects": {"world_flags.mercenary_grey_vetch_seen": true, "run_history": "Revealed the Grey Vetch Company's involvement to a frightened town guard"}
+        "effects": {
+          "world_flags.mercenary_grey_vetch_seen": true,
+          "run_history": "Revealed the Grey Vetch Company's involvement to a frightened town guard"
+        }
       }
     ]
   },
@@ -183,7 +206,10 @@
         "preview": "You leave defenses behind and follow the pressure that created the threat.",
         "aftermath": "The old badge stays in your pocket, heavier than a coin and less useful than either hand on a weapon.",
         "outcomeSuccessNode": "prologue_roadside_camp",
-        "effects": {"world_flags.mercenary_protected_granary": true, "run_history": "Left the granary guarded and pursued the hunger driving the threat"}
+        "effects": {
+          "world_flags.mercenary_protected_granary": true,
+          "run_history": "Left the granary guarded and pursued the hunger driving the threat"
+        }
       }
     ]
   },
@@ -198,7 +224,10 @@
         "preview": "You accept an oath that asks for witness, not victory.",
         "aftermath": "The camp answers with one hand against one chest: not applause, but a promise to remember your words.",
         "outcomeSuccessNode": "origin_orc_border",
-        "effects": {"world_flags.orc_truth_oath": true, "run_history": "Swore an Ashbound oath to learn the truth behind the lowland famine"}
+        "effects": {
+          "world_flags.orc_truth_oath": true,
+          "run_history": "Swore an Ashbound oath to learn the truth behind the lowland famine"
+        }
       }
     ]
   },
@@ -213,7 +242,11 @@
         "preview": "You meet suspicion with a public promise he can hold you to.",
         "aftermath": "The captain searches the wagon, finds only salt and hard bread, and has to return it in front of his own soldiers.",
         "outcomeSuccessNode": "prologue_roadside_camp",
-        "effects": {"reputation.commonfolk": 1, "world_flags.orc_border_witness": true, "run_history": "Used an Ashbound oath to get famine food across the border"}
+        "effects": {
+          "reputation.commonfolk": 1,
+          "world_flags.orc_border_witness": true,
+          "run_history": "Used an Ashbound oath to get famine food across the border"
+        }
       },
       {
         "id": "orc_share_cakes",
@@ -221,7 +254,11 @@
         "preview": "You choose an ugly compromise over a delay that could starve the workers.",
         "aftermath": "The old woman curses you for wasting food, then grips your forearm when the guards look away.",
         "outcomeSuccessNode": "prologue_roadside_camp",
-        "effects": {"gold": -2, "world_flags.orc_border_compromise": true, "run_history": "Sacrificed supplies to move Ashbound food through the border checkpoint"}
+        "effects": {
+          "gold": -2,
+          "world_flags.orc_border_compromise": true,
+          "run_history": "Sacrificed supplies to move Ashbound food through the border checkpoint"
+        }
       }
     ]
   },
@@ -236,7 +273,11 @@
         "preview": "You break the ritual before it can turn grief into a doorway.",
         "aftermath": "The chalk sparks against your heel. Something on the other side notices that you chose refusal.",
         "outcomeSuccessNode": "origin_demon_name",
-        "effects": {"reputation.honor": 1, "world_flags.demon_broke_circle": true, "run_history": "Stopped a desperate apprentice from opening an infernal summons"}
+        "effects": {
+          "reputation.honor": 1,
+          "world_flags.demon_broke_circle": true,
+          "run_history": "Stopped a desperate apprentice from opening an infernal summons"
+        }
       }
     ]
   },
@@ -251,7 +292,10 @@
         "preview": "You make yourself visible so the frightened child is not the easiest target.",
         "aftermath": "The warden hesitates at the certainty in your voice. The apprentice slips behind the fountain keeper.",
         "outcomeSuccessNode": "origin_demon_suspicion",
-        "effects": {"world_flags.demon_claimed_name": true, "run_history": "Claimed a chosen name before a temple warden and protected an apprentice"}
+        "effects": {
+          "world_flags.demon_claimed_name": true,
+          "run_history": "Claimed a chosen name before a temple warden and protected an apprentice"
+        }
       },
       {
         "id": "demon_draw_warden",
@@ -259,7 +303,11 @@
         "preview": "You choose to be hunted rather than let suspicion settle on someone weaker.",
         "aftermath": "Boots follow you into the rain. By the time the warden realizes the trick, the apprentice is gone.",
         "outcomeSuccessNode": "origin_demon_suspicion",
-        "effects": {"reputation.infamy": 1, "world_flags.demon_evaded_warden": true, "run_history": "Led a temple warden away so a frightened apprentice could escape"}
+        "effects": {
+          "reputation.infamy": 1,
+          "world_flags.demon_evaded_warden": true,
+          "run_history": "Led a temple warden away so a frightened apprentice could escape"
+        }
       }
     ]
   },
@@ -274,7 +322,10 @@
         "preview": "You go toward the sign that may condemn you because it may also explain what is coming.",
         "aftermath": "The warden watches you leave and does not call the guards. That is not trust. It is a beginning of uncertainty.",
         "outcomeSuccessNode": "origin_demon_departure",
-        "effects": {"world_flags.demon_ember_direction": true, "run_history": "Followed an infernal disturbance toward the Salt Road"}
+        "effects": {
+          "world_flags.demon_ember_direction": true,
+          "run_history": "Followed an infernal disturbance toward the Salt Road"
+        }
       }
     ]
   },
@@ -289,7 +340,10 @@
         "preview": "You choose a human road with no guarantee that humans will choose you back.",
         "aftermath": "The pendant cools. Your chosen name remains your own for another mile.",
         "outcomeSuccessNode": "prologue_roadside_camp",
-        "effects": {"world_flags.demon_chose_road": true, "run_history": "Took the Salt Road despite the danger of being blamed for what waited there"}
+        "effects": {
+          "world_flags.demon_chose_road": true,
+          "run_history": "Took the Salt Road despite the danger of being blamed for what waited there"
+        }
       }
     ]
   }

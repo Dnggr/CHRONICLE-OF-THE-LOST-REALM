@@ -276,7 +276,8 @@
         "effects": {
           "gold": -5,
           "run_history": "Bought a whetstone from Old Ferrick"
-        }
+        },
+        "condition": "gold >= 5"
       },
       {
         "id": "ferrick_leave_pouch",
@@ -428,7 +429,8 @@
         "effects": {
           "gold": -10,
           "run_history": "Paid the Tollkeeper without argument"
-        }
+        },
+        "condition": "gold >= 10"
       },
       {
         "id": "toll_talk_down",

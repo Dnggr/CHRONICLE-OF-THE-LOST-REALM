@@ -5,95 +5,889 @@
     "arcTitle": "Arc IX · The Demon Lord",
     "nodeType": "world",
     "illustrationId": null,
-    "narrative": "The thing beyond the opened door is not a king, not a god, and not a name anyone can safely keep. The Dark Legion kneels without being commanded. The Demon Lord has been revealed, and the realm understands at last that every earlier war was merely human.",
+    "narrative": "You walk toward it because everyone else is walking away, and somebody ought to see.\n\nIt is a door. That is all. It stands where the Herald stood, with nothing round it and nothing behind it, the height of a church and the width of a man's two arms, and it is open inward by the breadth of a hand.\n\nThe Dark Legion is kneeling. Nobody ordered it. Ten thousand of them have simply gone down, the way wheat goes down under wind, facing the gap.\n\nThere is no light in the gap, and no dark either. You keep trying to look at it and finding you have looked at something else. The smoke from the burning quarter bends toward it. So does the sound: you can see a bell swinging in a tower and not hear it.\n\nA Legion standard-bearer kneels ten paces from you, helm off. He is perhaps twenty. He is crying, calmly, without any change of expression.\n\n@Standard-Bearer: I had a brother. I had one this morning. I know that I did, I can feel where he goes. I can't find his name.\n\nHe turns his face up to you as if you might have it.\n\n@Standard-Bearer: What was he called?\n\nThe gap widens by a finger's breadth. Behind you, in the city, another bell goes silent in the middle of its stroke.\n\nYou understand it then, completely. There is nothing here to argue with. Every war you have walked through was people wanting things. This does not want. It is where things go when they are not kept.",
     "choices": [
       {
-        "id": "demon_last_names",
-        "label": "Gather the living and read the names of the lost",
-        "outcomeSuccessNode": "event8_gathering",
+        "id": "demon_look",
+        "label": "Hold still, and make yourself look straight at the gap",
+        "preview": "Know what it is before you run from it.",
+        "requiredAttribute": "wisdom",
+        "difficultyClass": 11,
+        "aftermath": "You look. It costs you something you will not be able to list afterward, because that is what it took: a small thing, a colour, the name of a dog you had as a child.\n\nBut you see it. It is not coming out. Nothing is coming out. Things are going _in_. The whole realm is tilted toward that hand's breadth like water toward a drain, and what goes first is whatever is held most loosely: a name nobody says anymore, a grave nobody tends.\n\nIt takes what is not kept. You hold on to that, with both hands.",
+        "aftermathFailure": "You look, and the looking slides off, and for a moment you cannot remember why you are standing in a square full of kneeling soldiers. Your own name is there when you reach for it. Only just. It felt like a stair that was one step shorter than you expected.",
+        "outcomeSuccessNode": "event8_unnamed",
+        "outcomeFailNode": "event8_unnamed",
         "effects": {
-          "run_history": "Gathered the survivors before confronting the Demon Lord"
+          "world_flags.demon_lord": "revealed",
+          "run_history": "Looked into the open door at the fall of the realm"
         }
       },
       {
-        "id": "demon_sorne",
-        "label": "Seek Relic-Keeper Sorne's hidden answer",
-        "condition": "npc.sorne.trust >= 1",
-        "outcomeSuccessNode": "event8_relic",
+        "id": "demon_brother",
+        "label": "Kneel by the standard-bearer. \"Tell me about him. What did he do with his hands?\"",
+        "preview": "He is the enemy. He has lost a name.",
+        "aftermath": "@Standard-Bearer: He whittled. Spoons. He was no good, the bowls split, our mother had a drawer of them.\n\nHe stops. His mouth works.\n\n@Standard-Bearer: Davin. _Davin._ He was called Davin, he was older, he whittled spoons.\n\nHe grabs your wrist so hard the bones grind, and says it again, and again, a soldier of the Dark Legion kneeling in a fallen city saying his brother's name like a man bailing a boat. Above you the gap does not close. But for the space of a breath it does not widen either.\n\nYou notice that. You put it away to think about.",
+        "outcomeSuccessNode": "event8_unnamed",
         "effects": {
-          "run_history": "Sought Sorne's hidden relic before the final confrontation"
+          "world_flags.demon_lord": "revealed",
+          "world_flags.demon_saw_name_hold": true,
+          "reputation.honor": 1,
+          "run_history": "Helped a soldier of the Dark Legion find his brother's name"
+        }
+      },
+      {
+        "id": "demon_charge",
+        "label": "Draw steel and go through the kneeling ranks at it, now, while it is only a hand's breadth",
+        "preview": "This ends your chronicle here. There is nothing in that gap for a blade to find.",
+        "aftermath": "They do not stop you. That is the last thing you have time to find strange. Ten thousand soldiers let you run the whole length of the square with a drawn sword, and not one of them turns his head, as you would not turn your head for a moth going at a lamp.\n\nYou reach it. You swing. There is nothing to meet the blade, and then no blade, and then no arm that held one, and it does not hurt. It is like a word going out of your head.\n\nSomebody behind you shouts your name. You hear the first half.",
+        "outcomeSuccessNode": "event8_unnamed",
+        "isFatal": true,
+        "fatalCause": "Charged the open door alone, and was taken in mid-stride",
+        "effects": {
+          "run_history": "Charged the open door alone at the fall of the realm"
         }
       }
     ]
   },
   {
-    "sceneId": "event8_relic",
+    "sceneId": "event8_unnamed",
+    "arcId": "arc8_demon_lord",
     "illustrationId": null,
-    "narrative": "Sorne finally gives you the relic, a plain disk of dark metal that seems to weigh less when you stop trying to understand it.\n\n@Sorne: The Temple was not protecting the world from this. It was teaching the world not to open doors it could not close.\n\nFor once, there is no question after the answer.",
+    "narrative": "A hand closes in your collar and hauls.\n\n@Iska: Walk. Don't run, running makes people look. Walk as though you've somewhere to be.\n\nResistance-Warden Iska Vell gets you out of the square by the tannery steps and does not let go until there are three streets between you and the sound of nothing.\n\nShe has a list. She always has a list. It is on the back of a requisition form, in pencil, and as she walks she reads it under her breath like a woman checking a larder.\n\n@Iska: Barley for four days. Eleven carts, nine with sound axles. Two hundred and some who can walk. A ford, a day east, with a tithe barn that has a roof.\n\nShe stops reading. She is looking at the last line, and you watch her not understand it.\n\n@Iska: I wrote a name here. Somebody I was to find before we left. It's my own hand. I can read every letter of it.\n\nShe holds the paper out. There is a line of pencil at the bottom. You can see that it is writing. You cannot make it be a word.\n\n@Iska: I survived my whole first cell. Did I tell you that? Eight of us, and then me. I have said their names every night for six years, before I sleep, so that there'd be one place they were still kept.\n\nHer voice is perfectly steady. Her hand is not.\n\n@Iska: There were eight this morning. I counted on the stair just now, and I make it seven, and I do not know who I have dropped.",
     "choices": [
       {
-        "id": "demon_relic_continue",
-        "label": "Carry the relic to the last gathering",
+        "id": "demon_iska_count",
+        "label": "\"Say the seven. Out loud, to me. Then there are two of us keeping them.\"",
+        "preview": "Do the next small thing. It is her own method.",
+        "aftermath": "She says them. Seven names, in a stairwell, in the voice she uses for inventories. You say each one back.\n\nAt the sixth she stops, and her eyes go wide.\n\n@Iska: Orrin. The eighth was Orrin, he was the youngest, he went between the fifth and the sixth because that's how we stood at muster.\n\nShe writes it on the requisition form, pressing so hard the pencil tears the paper, and then she writes it on her own forearm.\n\n@Iska: It doesn't take what's _said_. Did you see that? It took him while I was only thinking them. Saying it to somebody put him back.\n\nShe looks at you as she looks at a map when a road turns up on it.\n\n@Iska: Small achievable next step. We get to the barn. We find every soul who can read. And we start saying.",
+        "outcomeSuccessNode": "event8_barn",
+        "effects": {
+          "npc.iska_vell.trust": 2,
+          "world_flags.demon_saw_name_hold": true
+        }
+      },
+      {
+        "id": "demon_iska_move",
+        "label": "Take the list out of her hand and fold it. \"East. The ford. Mourn on the road.\"",
+        "preview": "She taught you this. Keep her moving.",
+        "aftermath": "She lets you take it. For three more streets she says nothing, and you think you have done right.\n\nAt the east gate she stops dead in the press of carts.\n\n@Iska: Orrin.\n\n@Iska: He was called Orrin. A woman just shouted it at her boy, there, by the trough, and it went back in like a key.\n\nShe is gripping the tailboard of a wagon.\n\n@Iska: I'd have lost him by the ford. If nobody had happened to say it. I want you to understand how near that was, because I think it is the only thing we have learned today, and we learned it by luck.",
+        "outcomeSuccessNode": "event8_barn",
+        "effects": {
+          "npc.iska_vell.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_barn",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "The tithe barn at Sallow Ford was built to hold a tenth of everything three parishes could grow. It holds people now, and it is not full.\n\nNobody has lit the big fire. There are a dozen small ones along the threshing floor, each with its own knot of survivors, and from every knot comes the same low sound. At first you take it for prayer. It is not. They are telling each other who they are.\n\n@A Mother: You're Anwen. You're six. You don't like the skin on milk. Say it back.\n\n@A Child: I'm Anwen. I'm six.\n\nIska's doing. She went down the carts on the road with her pencil, and by nightfall the whole column was at it.\n\nAt the far end, on an upturned trough, under a lantern, lies a book.\n\nYou know it. Everyone in the realm knows it, though few have seen it: the Chronicle. Boards of black oak, a spine as thick as a man's forearm, a thousand years of who lived and how they ended. It was kept in the palace archive. A girl of fourteen, a page, went back in for it when the roof was already burning, and carried it out wrapped in a curtain. She is asleep against the trough with both arms still round the curtain.\n\n@Iska: It's lighter than it was. I had two men weigh it at the gate and again here. It's lost a pound on the road.\n\nShe opens it near the front. The vellum is there. The ruled lines are there. Page after page of ruled lines, in a clerk's good ink, and nothing written on them.\n\n@Iska: It's going from the oldest end. The ones nobody alive has said.\n\nShe closes it, gently.\n\n@Iska: That door is a day's walk off, and it'll be wider tomorrow. I can give you one night. Find out who we've got. Then somebody has to carry this back to it and read.",
+    "choices": [
+      {
+        "id": "demon_barn_who",
+        "label": "Walk the fires and see who is left",
+        "preview": "The last muster. It is made of everyone you ever helped.",
         "outcomeSuccessNode": "event8_gathering",
         "effects": {
-          "world_flags.demon_relic_held": true,
-          "reputation.honor": 1,
-          "run_history": "Carried Sorne's relic to the final confrontation"
+          "world_flags.demon_lord": "gathering_dread",
+          "run_history": "Reached the tithe barn at Sallow Ford with the last of the realm"
+        }
+      },
+      {
+        "id": "demon_barn_page",
+        "label": "First, put your coat over the sleeping page",
+        "preview": "She went back in for a book.",
+        "aftermath": "She does not wake. Her hands are blistered across both palms, where the curtain was hot. Someone has salved them, badly.\n\n@Iska: Her name's Tilde. She says it wasn't brave, she says she only didn't want to be the one who'd left it. I told her that's what brave is. She didn't believe me either.\n\nYou tuck the collar under the girl's chin. It is the only thing you have done all day that could not possibly be undone.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_lord": "gathering_dread",
+          "reputation.commonfolk": 1,
+          "run_history": "Reached the tithe barn at Sallow Ford with the last of the realm"
         }
       }
     ]
   },
   {
     "sceneId": "event8_gathering",
+    "arcId": "arc8_demon_lord",
     "illustrationId": null,
-    "narrative": "The remaining defenders gather without banners. Iska brings maps. Mira's farmers bring carts. Aldous, if he lives, brings an oath. There are fewer names than there should be, but they are real names, and they stand.\n\n@Iska: We are not here because we believe we cannot lose. We are here because this is where losing stops being the only thing we do.",
+    "narrative": "You walk the length of the threshing floor, fire to fire.\n\nThis is what a realm comes to when it is poured through a sieve. There are no banners. There is a cooper with his tools and no barrels. There are four of the Capital's lamplighters, who brought their poles. There is a man holding a goose.\n\nAnd here and there, at one fire or another, a face turns toward you, and it is a face you know.\n\nEvery road you took is in this barn, if anyone from it lived. You find that you are afraid to look. Not of who is missing. Of who came.",
     "narrativeVariants": {
-      "npc.ser_aldous_fenn.status == 'alive'": "The remaining defenders gather without banners. Iska brings maps. Mira's farmers bring carts. Ser Aldous Fenn brings an oath. There are fewer names than there should be, but they are real names, and they stand.\n\n@Aldous: No oath can promise victory. It can promise that no one faces this alone."
+      "flags.demon_gathering_begun == true": "You go on down the threshing floor.\n\nThe fires are burning lower. The murmur has not stopped: _you are, you are, say it back._ Somewhere near the doors a fiddle has started up, very quietly, playing one phrase and then the same phrase again, as a person does who is making sure of it."
     },
     "choices": [
       {
-        "id": "demon_confront",
-        "label": "Lead the survivors to the open door (Wisdom check)",
-        "requiredAttribute": "wisdom",
-        "difficultyClass": 17,
-        "outcomeSuccessNode": "event8_survived",
-        "outcomeFailNode": "event8_fallen",
+        "id": "demon_find_aldous",
+        "label": "The old knight by the door, sitting very upright, with a whetstone",
+        "condition": "npc.ser_aldous_fenn.status != 'dead' && flags.demon_with_aldous == false",
+        "preview": "Ser Aldous Fenn is alive.",
+        "outcomeSuccessNode": "event8_ally_aldous",
         "effects": {
+          "world_flags.demon_gathering_begun": true
+        }
+      },
+      {
+        "id": "demon_find_mira",
+        "label": "The carts drawn up outside, and the woman arguing with a mule",
+        "condition": "npc.mira_talbot.trust >= 3 && flags.demon_with_mira == false",
+        "preview": "You would know that voice in the dark.",
+        "outcomeSuccessNode": "event8_ally_mira",
+        "effects": {
+          "world_flags.demon_gathering_begun": true
+        }
+      },
+      {
+        "id": "demon_find_hendrik",
+        "label": "The sound of a mallet on a wheel-rim, three taps and a pause",
+        "condition": "npc.old_hendrik.status != 'dead' && flags.hendrik_saved == true && flags.demon_with_hendrik == false",
+        "preview": "It cannot be. It is.",
+        "outcomeSuccessNode": "event8_ally_hendrik",
+        "effects": {
+          "world_flags.demon_gathering_begun": true
+        }
+      },
+      {
+        "id": "demon_find_lowfold",
+        "label": "The fire that smells of wool-grease, where someone is counting",
+        "condition": "flags.dragon_of_skell == 'resolved' && flags.demon_with_lowfold == false",
+        "preview": "Yan, tan, tethera.",
+        "outcomeSuccessNode": "event8_ally_lowfold",
+        "effects": {
+          "world_flags.demon_gathering_begun": true
+        }
+      },
+      {
+        "id": "demon_find_karr",
+        "label": "The picket line of sixty horses, and the scarred woman checking girths",
+        "condition": "npc.isolde_karr.trust >= 2 && flags.demon_with_karr == false",
+        "preview": "The Gilt Lances came.",
+        "outcomeSuccessNode": "event8_ally_karr",
+        "effects": {
+          "world_flags.demon_gathering_begun": true
+        }
+      },
+      {
+        "id": "demon_find_road",
+        "label": "The two women at the map, not looking at each other",
+        "condition": "npc.yeva_solt.trust >= 2 && flags.demon_with_road == false",
+        "preview": "The Salt Road sent its own.",
+        "outcomeSuccessNode": "event8_ally_road",
+        "effects": {
+          "world_flags.demon_gathering_begun": true
+        }
+      },
+      {
+        "id": "demon_sorne",
+        "label": "The figure sitting apart from every fire, with a box on their knees",
+        "condition": "npc.sorne.trust >= 1 && flags.demon_relic_held == false",
+        "preview": "Relic-Keeper Sorne has a last question for you.",
+        "outcomeSuccessNode": "event8_relic",
+        "effects": {
+          "world_flags.demon_gathering_begun": true,
+          "run_history": "Sought Sorne's hidden relic before the final confrontation"
+        }
+      },
+      {
+        "id": "demon_last_names",
+        "label": "Go to the trough, and open the Chronicle",
+        "preview": "The reading of the names. There is no more night than this.",
+        "outcomeSuccessNode": "event8_names",
+        "effects": {
+          "world_flags.demon_gathering_begun": true,
+          "run_history": "Gathered the survivors before confronting the Demon Lord"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_ally_aldous",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "Ser Aldous Fenn has taken the stool nearest the barn doors, as he has taken the place nearest every door in every room you have ever seen him in. His sword is across his knees. He is putting an edge on it with small, even strokes, and his hands shake between the strokes and not during them.\n\nHe is old. You had somehow not let yourself know it. The war and the court and the Legion have each taken a little, and what is left is very upright and very thin, like a fence post after the fence is gone.\n\n@Aldous: There you are.\n\nHe says it as he said it when you were late to lessons.\n\n@Aldous: I've been making an inventory of my oaths. One has leisure for it. I swore to a king, who is dead. To a house, which is ash. To a realm, and I'm told there is a day's walk of it left.\n\nThe whetstone goes on.\n\n@Aldous: I find none of them is discharged. It is a curious thing about an oath. You'd think that when the thing you swore to is gone, the oath would go with it. It doesn't. It simply stands there, with nothing to lean on. Rather like me.\n\nHe tests the edge on his thumbnail.\n\n@Aldous: I can't promise you a victory. No oath can. I looked into that square and there is nothing in it a sword is for.\n\n@Aldous: But I can promise you this, and I have never yet broken one. No one faces this alone. Not while I have legs. Possibly for a short while after.",
+    "narrativeVariants": {
+      "origin.royal == true": "Ser Aldous Fenn has taken the stool nearest the barn doors, as he has taken the place nearest every door in every room you have ever been in since you were small enough to be lifted over a threshold. His sword is across his knees. He is putting an edge on it with small, even strokes.\n\nHe is old. You had somehow not let yourself know it. What is left of him is very upright and very thin, like a fence post after the fence is gone.\n\n@Aldous: There you are.\n\nHe says it exactly as he said it when you were seven and late to lessons, and something in your chest gives way.\n\n@Aldous: I've been making an inventory of my oaths. To your grandfather, who is dead. To your house, which is ash. To a throne. I am told there is a tithe barn.\n\nThe whetstone goes on.\n\n@Aldous: I find none of them is discharged. You were the last of them, you know. The others I swore kneeling, in a hall, with people watching. You I swore in a nursery, to nobody, with one finger held in your fist because you wouldn't let it go.\n\nHe tests the edge on his thumbnail and does not look up.\n\n@Aldous: I can't promise you a victory. There is nothing in that square a sword is for.\n\n@Aldous: But no one faces this alone. Least of all you. I have had that one in hand for a very long time, and I should like, if it's all the same, to see it through."
+    },
+    "choices": [
+      {
+        "id": "demon_aldous_stand",
+        "label": "\"Then stand with me at the reading. Not in front. Beside.\"",
+        "preview": "Ask him for the thing he has always given without being asked.",
+        "aftermath": "@Aldous: Beside.\n\nHe considers the word as though it were a posting he had not held before.\n\n@Aldous: I have stood in front of people for fifty years. I'm not certain I know the footwork.\n\nBut he gets up, joint by joint, and sheathes the sword, and for the first time in your life he walks at your shoulder and not half a pace ahead of it.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_aldous": true,
+          "world_flags.demon_ally_any": true,
+          "npc.ser_aldous_fenn.trust": 2
+        }
+      },
+      {
+        "id": "demon_aldous_release",
+        "label": "\"I release you, Aldous. From all of them. You've done enough.\"",
+        "preview": "Give an old man leave to rest.",
+        "aftermath": "The whetstone stops.\n\n@Aldous: That is kindly meant. I'll not pretend otherwise.\n\nHe sets the stone down on his knee, very precisely.\n\n@Aldous: But you can't. Nobody can. I didn't swear them _to_ anyone, in the end, I've lately realised. I swore them so that I should be a particular kind of man. Release me and I'm only an old fellow on a stool, and I find I'd rather not meet that door as him.\n\nHe picks the stone up again.\n\n@Aldous: I'll be at your shoulder. You needn't have asked. It was good of you to try and spare me.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_aldous": true,
+          "world_flags.demon_ally_any": true,
+          "npc.ser_aldous_fenn.trust": 3,
+          "reputation.honor": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_ally_mira",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "There are nine carts outside, drawn up axle to axle against the wind, and Mira Talbot is telling a mule what she thinks of it.\n\nShe sees you. She finishes the sentence, because the mule has it coming, and then she walks over and looks you up and down like a field she is deciding whether to replant.\n\n@Mira: You look terrible.\n\nShe has flour to the elbows and a cut over one eye that somebody has stitched with ordinary thread.\n\n@Mira: Before you ask. Tovin's with the carts. The farm's gone, they burned it Tuesday, and I've decided I'm not going to feel that until there's time.\n\nShe jerks her chin at the wagons.\n\n@Mira: Go on. Look what I brought to the end of the world.\n\nYou lift a tarpaulin. Sacks. Dozens, stacked tight, each one tied and chalked. You put your hand on one. It is not flour.\n\n@Mira: Seed. Barley, oats, the good blue pea. Every cooperative household put in their keeping-back. Forty farms' worth of next year.\n\n@Mira: There's people in there on a quarter ration who know it's out here. Not one's asked me for it. I'd half like them to, so I could tell them no.\n\nShe pulls the tarpaulin back and ties it, hard.\n\n@Mira: Somebody has to assume there's a spring. I'd sooner be a fool with seed than right with none. So that's what I've got. It's no use at all against that door.",
+    "choices": [
+      {
+        "id": "demon_mira_love",
+        "label": "\"Is the bowl still out?\"",
+        "condition": "flags.love_partner == 'mira'",
+        "preview": "The farm is ash. Ask anyway.",
+        "aftermath": "She stops with the tarpaulin rope in her hands.\n\n@Mira: The bowl.\n\nShe goes to the lead cart and digs under the seat, among the seed, and comes up with a thing wrapped in a flour sack. Brown. A chip out of the rim.\n\n@Mira: The house was alight. I'd Tovin by the one hand. I went back in for a bowl. Don't you ever tell anyone.\n\nShe puts it in your hands and closes her own round them, hard.\n\n@Mira: That's where you're coming. I don't care if it's a field with nothing on it. You said _here_, and here's wherever this is.\n\nShe kisses you, in front of nine carts and forty farmers and a mule, and nobody says a word, except Tovin, who says _finally._",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_mira": true,
+          "world_flags.demon_ally_any": true,
+          "npc.mira_talbot.trust": 3,
+          "health": 10
+        }
+      },
+      {
+        "id": "demon_mira_use",
+        "label": "\"It's the most use of anything in this barn. Chalk the names on the sacks. Whose field each one's for.\"",
+        "preview": "A thing with a name on it is kept.",
+        "aftermath": "She stares at you. Then she is rooting in her apron for chalk.\n\n@Mira: Ansel's low acre. The widow Garrow's strip by the beck. That stony corner of ours that only ever grew thistles and my mother.\n\nShe is writing as fast as she can talk. Other farmers come, and take chalk, and by the time you leave them every sack on nine carts has a name and a place on it, and a dozen people are standing in the wind reciting fields to each other like a litany.\n\n@Mira: I'll be at your reading. I can't read fast. But I can read _loud_.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_mira": true,
+          "world_flags.demon_ally_any": true,
+          "npc.mira_talbot.trust": 2,
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "demon_mira_sorry",
+        "label": "\"I'm sorry about the farm, Mira.\"",
+        "preview": "She said she would not feel it. Say it anyway.",
+        "aftermath": "@Mira: Don't.\n\nBut you have, and her face does something it has been refusing to do since Tuesday. She turns her back on you and stands with both hands on the cart rail, and her shoulders go, once, like a rope taking a load.\n\nThen she wipes her nose on her wrist.\n\n@Mira: There. That's done. I've had it now.\n\n@Mira: The fence you mended was still standing, you know. When we left. The whole place alight and that one length of fence stood there, like it'd been told to.\n\nShe almost laughs.\n\n@Mira: I'll be at your reading. Somebody has to stand at the back and tell them to speak up.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_mira": true,
+          "world_flags.demon_ally_any": true,
+          "npc.mira_talbot.trust": 3
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_ally_hendrik",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "Three taps and a pause. Three taps and a pause. You would know it anywhere; it is the first sound of this whole long road.\n\nOld Hendrik is sitting on the ground with a cartwheel between his knees, re-seating a spoke. He has no business being alive. He was dying when you met him, and he has gone on dying through a famine and a plague and a war, with the unhurried thoroughness he brings to everything.\n\n@Hendrik: Don't stand in my light.\n\nHe has not looked up.\n\n@Hendrik: This is the wheel off the cart that's to carry that book back. Felloe's sound, but some fool's driven it over cobbles with a loose tyre. I'll not have a thousand years of dead folk dumped in a ditch for want of a wedge.\n\nTap, tap, tap.\n\n@Hendrik: Did I ever tell you about the miller at Cray? Had a wheel made, wouldn't pay the price of seasoned ash, went to a cheaper man. Third week it shed a spoke on the mill hill and the cart went through his own front door.\n\nYou have heard it. The first time it was a brewer, and the cart went into a river. The second time it was a bishop.\n\n@Hendrik: Point being.\n\nHe sets the mallet down. He looks up at last, and his eyes are wet and bright and entirely unsurprised to see you.\n\n@Hendrik: Point being, I've told that story forty years and changed it every time, and it's never once got lost. A thing doesn't have to be told the same. It only has to be told.",
+    "choices": [
+      {
+        "id": "demon_hendrik_hold",
+        "label": "Sit down and hold the wheel steady for him",
+        "preview": "As you did, or failed to, at the very start.",
+        "aftermath": "You take the rim. He drives the wedge. It is the same job he gave you on the roadside the day you met, and your hands remember it better than you do.\n\n@Hendrik: There. Now you've got the feel. I knew you would, I said so, I said that one's got hands.\n\nHe had said nothing of the kind. You let him have it.\n\n@Hendrik: I'll come to your reading. I can't see the page any more. But you put me by somebody who can, and I'll tell you if they've got it wrong.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_hendrik": true,
+          "world_flags.demon_ally_any": true,
+          "npc.old_hendrik.trust": 2
+        }
+      },
+      {
+        "id": "demon_hendrik_story",
+        "label": "\"Tell me the one about the miller again. The whole thing.\"",
+        "preview": "He wants to. He has been waiting.",
+        "aftermath": "It is a tanner this time, and the cart goes into a wedding.\n\nHe tells it all, with the voices. Halfway through you realise that a ring of children has formed behind you, and that he has been pitching it to them for some while, and that there are now twenty more people in this barn who will be able to say, in fifty years, _there was an old wheelwright at Sallow Ford._\n\n@Hendrik: And the moral is, pay for ash.\n\nHe winks at you over their heads. He knows exactly what he is doing. He has been doing it for forty years: making himself hard to lose.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_hendrik": true,
+          "world_flags.demon_ally_any": true,
+          "npc.old_hendrik.trust": 3,
+          "reputation.commonfolk": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_ally_lowfold",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "@Dagna: Two hundred and four. Two hundred and five. Harl, stand still, you've been counted twice and you're not worth it.\n\nRidge-Warden Dagna Holt is doing a Tally in a tithe barn at the end of the world, because it is the day for it. She has the great book open on a hay-bale and the green cloak-pin in her empty sleeve.\n\nLowfold is here. All of it. They walked down off Skell Ridge behind their sheep, and the sheep are outside in the lee of the wall, and it is the only livestock in the camp nobody has suggested eating.\n\nA tall girl in a man's coat, patched at both elbows, is at the far side of the fire with a small boy asleep across her knees. She looks up. She does not get up; she cannot, without waking him. She simply looks at you, and her whole face says: _you, here, of course._\n\n@Wren: We brought the book. Every name counted in Lowfold since the first wall. Dagna says the one in there's losing pages.\n\n@Wren: Ours isn't. I've looked. I think it's because we say it. Every year, every name, out loud, in the yard, whether anybody wants to or not.\n\n@Dagna: Two hundred and nine. Counted.\n\nShe shuts the book and regards you over it.\n\n@Dagna: Well. You've the look of somebody who's found out what a count is for. Took you long enough. Sit down, you make the place untidy.",
+    "choices": [
+      {
+        "id": "demon_lowfold_ask",
+        "label": "\"Will Lowfold read with me? At the door?\"",
+        "preview": "Ask a village to walk toward it.",
+        "aftermath": "Nobody answers at once. They are shepherds; they do not volunteer.\n\n@Harl: Is it far?\n\nA day, you tell him.\n\n@Harl: We'd want to be back for the evening feed.\n\n@Dagna: That's a yes. You'll learn the language.\n\nWren eases her brother off her knees onto a fleece, and stands, and pulls her father's coat straight.\n\n@Wren: I'm not being left with the sheep. I've done my running. I did it at the second wall, and I'm finished with it.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_lowfold": true,
+          "world_flags.demon_ally_any": true,
+          "npc.wren_calloway.trust": 2,
+          "npc.dagna_holt.trust": 1
+        }
+      },
+      {
+        "id": "demon_lowfold_count",
+        "label": "\"Count me, Warden.\"",
+        "preview": "You have never been in anyone's book.",
+        "aftermath": "Dagna Holt looks at you for a long moment. Then she opens the Tally book again, wets her pencil, and turns to the last page of Lowfold.\n\n@Dagna: No household. One soul. Came up the wool road behind eleven sheep.\n\nShe writes your name. In the Lowfold book, under the Calloways, in ink that will be read aloud in a yard every shearing for as long as there is a yard.\n\n@Dagna: Counted.\n\nThe whole fire says it back. Wren says it loudest.\n\n@Dagna: Now you can't get lost. We'd notice. It's a great nuisance, being counted, you'll find. Somebody always knows where you ought to be.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_lowfold": true,
+          "world_flags.demon_ally_any": true,
+          "world_flags.demon_counted_in_lowfold": true,
+          "npc.wren_calloway.trust": 3,
+          "npc.dagna_holt.trust": 2,
+          "run_history": "Was written into the Tally book of Lowfold"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_ally_karr",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "The Gilt Lances have a picket line and a latrine trench and a watch rota chalked on a board, and are the only body in the camp that looks as if it means to be here on purpose.\n\nIsolde Karr is going down the horses, lifting each hoof. She has not bought a vineyard. You can tell by the boots.\n\n@Karr: Don't. I know what you're going to say. _What's a mercenary doing at a battle nobody's paying for._ I've had it from every one of my own.\n\nShe drops the hoof and straightens.\n\n@Karr: I pay forty-one households. You know that. Widows' shares. I've a roll of them, here, names and villages, I've carried it since the Carrow.\n\nShe takes it out of her jerkin. It is a strip of linen, soft as skin with handling.\n\n@Karr: Three nights ago I read it over, the way I do, and there were thirty-eight. Same cloth. Three lines just gone, like they'd never been stitched.\n\n@Karr: Three of my dead, that I'd swear I could see the faces of, and I cannot tell you who.\n\nHer jaw is working.\n\n@Karr: I owe those people. It's the one debt I've never been late on. And something's reaching into my coat and making it so I can't even pay, because I don't know who to.\n\nShe folds the linen with great care.\n\n@Karr: So. Nobody's hiring. I've come to collect on my own account, for once. You can tell me where you want sixty lances that can't hurt it.",
+    "choices": [
+      {
+        "id": "demon_karr_love",
+        "label": "Take the half-drawing out of your shirt, and hold it up to hers",
+        "condition": "flags.love_partner == 'karr'",
+        "preview": "A house, a bench, two bad dogs.",
+        "aftermath": "She has her half out before you have finished unfolding yours. They go together along the tear: a house, a bench, two dogs.\n\n@Karr: Still got it. I'd money on you losing it.\n\nHer voice is not quite right. She clears her throat.\n\n@Karr: I checked it every night, same as the roll. In case that thing took the bench. It's taken three of my dead. It's not had the bench.\n\nShe folds both halves together and puts them inside your shirt, and leaves her hand there, flat, over them.\n\n@Karr: You carry it. I'm standing in front of you tomorrow and I don't want it cut. Tell me where you want sixty lances.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_karr": true,
+          "world_flags.demon_ally_any": true,
+          "npc.isolde_karr.trust": 3,
+          "health": 10
+        }
+      },
+      {
+        "id": "demon_karr_ring",
+        "label": "\"Around the reading. Facing out. Nobody gets to the book while a name's still unread.\"",
+        "preview": "Give soldiers a thing soldiers can do.",
+        "aftermath": "@Karr: A cordon. Against ten thousand.\n\nShe thinks about it professionally.\n\n@Karr: They're kneeling. If they stay kneeling, it's a parade. If they get up, it's about four minutes. I've sold worse odds to better men.\n\nShe whistles through her teeth, and sixty heads come up along the picket line.\n\n@Karr: Ruddock! We're a fence. Tell them it's the last contract and the pay's that they get to keep their mothers' names.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_karr": true,
+          "world_flags.demon_ally_any": true,
+          "npc.isolde_karr.trust": 2
+        }
+      },
+      {
+        "id": "demon_karr_roll",
+        "label": "\"Give me the roll. Read me the thirty-eight. We'll put them in the Chronicle tonight, in ink.\"",
+        "preview": "Help her pay the debt she can still pay.",
+        "aftermath": "She reads them. Thirty-eight names and thirty-eight villages, by firelight, to a page-girl with blistered hands who writes each one into the back of the great book in a round, careful script.\n\nAt the thirty-first, Ruddock, who has been standing by with his bad wrist tucked in his belt, clears his throat.\n\n@Ruddock: Pell, Captain. After Marrick comes Pell, that had the twins. You always read Pell after Marrick.\n\nShe turns on him. Then she is not angry at all.\n\n@Karr: Pell. And then the Haskes, both brothers. Pell, Haske, Haske.\n\nForty-one. The girl writes them in. Karr watches the ink dry on every one, and when it is done she lets out a breath she seems to have been holding since the Carrow.\n\n@Karr: Right. Now I'm in a mood to stand in front of something.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_karr": true,
+          "world_flags.demon_ally_any": true,
+          "npc.isolde_karr.trust": 3,
+          "reputation.honor": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_ally_road",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "Yeva Solt and Petra Voss are bent over the same map from opposite sides of the same barrel, and they are being very civil.\n\n@Yeva: The east bell-line is intact as far as Cray. That's eleven towers.\n\n@Petra: Nine. Two of yours are guild towers, and the guild's keys are with me.\n\n@Yeva: Then eleven, with your keys.\n\n@Petra: I didn't say you couldn't have them.\n\nThey see you at the same moment and both straighten, and for an instant they look like what they were on the Salt Road: two women who each believe the other one nearly ruined everything, and are each perhaps a quarter right.\n\n@Yeva: The bell codes. You remember. Three and two for a closed road, long peal for fever. The carrier families have rung news down that road for two hundred years. A message leaves the coast at dawn, it's in the hills by dark.\n\n@Petra: She wants to ring the Chronicle.\n\n@Yeva: I want every tower between here and the sea to take up whatever name is being read at that door, and pass it on. So it isn't a few hundred people saying them in one square. So it's the whole road.\n\n@Petra: It's an absurd idea. It needs every ringer on the line to stay at a rope through whatever comes. For an hour, perhaps more.\n\nShe unhooks a ring of keys from her belt and puts it on the map, between them.\n\n@Petra: I've already sent riders.",
+    "choices": [
+      {
+        "id": "demon_road_both",
+        "label": "\"You've each just done the other's part. Has either of you noticed?\"",
+        "preview": "Say the thing they will not.",
+        "aftermath": "A silence.\n\n@Yeva: She sent riders before I'd finished asking.\n\n@Petra: She had the tower list by heart. I'd have needed the ledgers.\n\nThey look at each other across the barrel. It is not a reconciliation. It is two tired people admitting that the work goes faster with the other one in the room, which on the Salt Road is as close as anyone gets.\n\n@Petra: Tamsin's on the Cray rope. She'll hold it. That girl would ring through her own funeral.\n\n@Yeva: Read slowly, at the door. Leave a breath between names. A bell needs time to carry.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_road": true,
+          "world_flags.demon_ally_any": true,
+          "npc.yeva_solt.trust": 2,
+          "npc.petra_voss.trust": 2
+        }
+      },
+      {
+        "id": "demon_road_thanks",
+        "label": "Take the keys off the map and put them in Yeva's hand yourself",
+        "preview": "Finish the gesture Petra could not quite make.",
+        "aftermath": "@Petra: I was getting to that.\n\n@Yeva: You were not.\n\nBut Yeva closes her fingers on the ring, and Petra does not ask for it back, and something that has been wrong between them since before you met either one shifts a little on its foundations.\n\n@Yeva: Read slowly, at the door. Leave a breath between names. A bell needs time to carry.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_road": true,
+          "world_flags.demon_ally_any": true,
+          "npc.yeva_solt.trust": 3,
+          "npc.petra_voss.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_relic",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "Relic-Keeper Sorne sits where no firelight reaches, with a plain deal box on their knees, and does not get up.\n\n@Sorne: Do you know why a temple has a door?\n\nYou have learned not to answer Sorne's questions. They are not asked in order to be answered.\n\n@Sorne: Not to keep people out. Any fool can keep people out; you build a wall. A door is for the other thing. A door is a promise that what is on the far side can be _shut away again._\n\nThe box opens. Inside, on a bed of dry moss, lies a disk of dark metal the size of your palm. It has no mark on it. It seems to weigh less the longer you look.\n\n@Sorne: When the Sun Temple fell, every faction came to me for this. They thought it was power. I let them think so. It was easier to hide a thing people wanted for the wrong reason.\n\n@Sorne: What would you say a hinge is?\n\nA thing a door turns on, you say, before you can stop yourself.\n\n@Sorne: Good. You do answer, when it matters.\n\nThey lift the disk out and hold it toward you on a flat hand.\n\n@Sorne: The Temple was never guarding the world against what is behind that door. It couldn't have. It was keeping the one part without which the door cannot be closed from this side, and teaching nine hundred years of children not to open what they could not shut.\n\n@Sorne: They forgot the lesson and kept the building. Then they lost the building. Here is the part. Have you somewhere to put it?",
+    "choices": [
+      {
+        "id": "demon_relic_continue",
+        "label": "Take the hinge",
+        "preview": "It weighs almost nothing. That is the frightening part.",
+        "aftermath": "It is cold, and then it is exactly the warmth of your hand, and then you cannot feel it at all unless you think about it.\n\n@Sorne: It will not do it for you. Do you understand? A hinge does not shut a door. Somebody still has to push.\n\nFor once there is no question after the answer. Sorne closes the empty box, and sits with it, and you see that they have been carrying it so long they do not know what to do with their hands.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_relic_held": true,
+          "reputation.honor": 1,
+          "inventory_add": "The Temple Hinge",
+          "run_history": "Carried Sorne's relic to the final confrontation"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_names",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "You open the Chronicle at the back, where the ink is newest and the pages have not yet begun to go.\n\nThe barn comes to you. Nobody calls it. The small fires are left to themselves, and the whole of what remains of the realm draws in round an upturned trough and a lantern, and waits.\n\nThe page-girl, Tilde, is awake. She has the pen. Whatever is said tonight she will write, so that it is in the book as well as in the air.\n\nThis is not a ceremony anyone has performed before. There is no form for it. There is only the oldest thing people do when someone is gone, which is to say who they were.\n\nYou are the one standing at the book. They are waiting for you to begin.",
+    "narrativeVariants": {
+      "flags.demon_names_spoken == true": "The lantern has been trimmed once already. Tilde's pen has not stopped.\n\nAround the trough they are saying their own, now, each in turn, quietly, to whoever is next to them. A cooper names his master. A lamplighter names three streets that burned. The man with the goose, it turns out, is naming the goose.\n\nThe book lies open under your hands. The page you are on is full. You turn it, and the next is ruled and clean."
+    },
+    "choices": [
+      {
+        "id": "demon_name_hendrik",
+        "label": "\"Hendrik. Called Old Hendrik. A wheelwright. He told three stories and never the same way twice.\"",
+        "condition": "npc.old_hendrik.status == 'dead' && flags.demon_named_hendrik == false",
+        "preview": "Say him.",
+        "aftermath": "@A Voice: The one about the miller.\n\nA carter, at the back. He is nodding.\n\n@A Carter: He mended my axle at the Aldenmoor turn and wouldn't take but a heel of bread. Told me about a brewer whose cart went in a river. Went on an hour.\n\nIt was a miller, you say. Or a bishop.\n\n@A Carter: It was a brewer when I had it.\n\nTilde writes all three. Somewhere, you are quite sure, an old man would be pleased to learn that he is already being told wrong.",
+        "outcomeSuccessNode": "event8_names",
+        "effects": {
+          "world_flags.demon_named_hendrik": true,
+          "world_flags.demon_names_spoken": true
+        }
+      },
+      {
+        "id": "demon_name_aldous",
+        "label": "\"Aldous Fenn. Knight. He stood nearest the door in every room he was ever in.\"",
+        "condition": "npc.ser_aldous_fenn.status == 'dead' && flags.demon_named_aldous == false",
+        "preview": "Say him.",
+        "aftermath": "Nobody adds to it. He was not a man people had stories about. He was the man standing behind the person the stories were about.\n\nSo you tell one. Something small: how he tested an edge on his thumbnail, how he said _there you are_ when you were late, as though your arriving at all had confirmed a private theory.\n\nTilde writes it down. When you have finished, a soldier you do not know, with the Capital garrison's badge half torn from his sleeve, comes to attention where he stands and stays there, by himself, until you turn the page.",
+        "outcomeSuccessNode": "event8_names",
+        "effects": {
+          "world_flags.demon_named_aldous": true,
+          "world_flags.demon_names_spoken": true
+        }
+      },
+      {
+        "id": "demon_name_tollkeeper",
+        "label": "\"The Tollkeeper. Nobody knew another name for him. I ought to have asked.\"",
+        "condition": "npc.the_tollkeeper.status == 'dead' && flags.demon_named_tollkeeper == false",
+        "preview": "Say even him.",
+        "aftermath": "A stir. Somebody mutters that he was a thief and a taker of hostages.\n\nHe was, you say. He is also dead, and that gap is not going to sort the ones we liked from the ones we did not. If it gets him, it has practised on him for the rest.\n\nTilde looks up to see whether you mean it. Then she writes: _The Tollkeeper. Kept a toll. Name not learned._ It is the most honest line in the book.",
+        "outcomeSuccessNode": "event8_names",
+        "effects": {
+          "world_flags.demon_named_tollkeeper": true,
+          "world_flags.demon_names_spoken": true,
+          "reputation.honor": 1
+        }
+      },
+      {
+        "id": "demon_name_lowfold",
+        "label": "\"Tam Calloway, who threw a stone. Aldith Penn, who ran nine steps.\"",
+        "condition": "flags.dragon_of_skell == 'resolved' && flags.demon_named_lowfold == false",
+        "preview": "The ridge's dead.",
+        "aftermath": "@A Young Man's Voice: Toward the trough.\n\nIt is Joss Harrow, somewhere in the dark at the edge of the lantern.\n\n@Joss: She was making for the water trough. She'd have been cursing the whole way. Put that. Put that she was cursing.\n\nTilde puts it. And a girl's voice, level and exact, adds from the other side of the fire that Tam Calloway sang to his sheep and could not sing, and patched everything twice, because a thing mended once is only waiting.",
+        "outcomeSuccessNode": "event8_names",
+        "effects": {
+          "world_flags.demon_named_lowfold": true,
+          "world_flags.demon_names_spoken": true
+        }
+      },
+      {
+        "id": "demon_name_family",
+        "label": "Say the name you have not said aloud since you left home",
+        "condition": "flags.demon_named_family == false",
+        "preview": "Yours. The one this whole road started from.",
+        "aftermath": "It is strange in your mouth. You have carried it so long as a weight that you had forgotten it was a word.\n\nYou say who they were. Not what happened; who they were. What they did with their hands. What they called you when nobody else was by.\n\nNobody here knew them. It does not matter. Two hundred strangers listen as people listen to something they will be asked to remember, and Tilde writes, and when you stop there is a hand on your back that you do not look round to identify.",
+        "outcomeSuccessNode": "event8_names",
+        "effects": {
+          "world_flags.demon_named_family": true,
+          "world_flags.demon_names_spoken": true
+        }
+      },
+      {
+        "id": "demon_name_unknown",
+        "label": "\"And the ones whose names I never learned. I'm going to describe them instead.\"",
+        "condition": "flags.demon_named_unknown == false",
+        "preview": "Everyone you passed on the road.",
+        "aftermath": "A woman at a well who gave you water and no conversation. A boy who held your horse. A soldier on the wrong side who nodded to you across a ford. The standard-bearer in the square, and his brother who whittled spoons.\n\nYou go on until your voice gives. You had not known there were so many. Every one of them had a morning, and somebody who knew how they took their bread.\n\n@Tilde: I've written _and others, described._ Is that right?\n\nIt is the rightest thing in the book.",
+        "outcomeSuccessNode": "event8_names",
+        "effects": {
+          "world_flags.demon_named_unknown": true,
+          "world_flags.demon_names_spoken": true,
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "demon_names_close",
+        "label": "Close the book. It is nearly light",
+        "preview": "Whatever has been said is what you will carry.",
+        "outcomeSuccessNode": "event8_night",
+        "effects": {
+          "run_history": "Read the names of the lost aloud at Sallow Ford"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_night",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "There is an hour left before the grey. You are made to lie down. Iska is firm about it: she has a line on her list that says _reader, 1 hr,_ and she stands over you until it can be ticked.\n\nYou do not sleep. But you are warm, and someone has put half a loaf by your head, and the murmur of the barn goes over you like water over a stone.\n\nNear morning Tilde comes and sits by you with the book in her lap.\n\n@Tilde: I've been looking at how they're written. The old entries. There's the name, and the year, and then there's always one line. Just one. _Held the ford at Cray. Was kind to horses. Ruled through fear, not law._\n\n@Tilde: I think the clerks chose. I think somebody a long time ago sat with a pen and decided what each person was _for._\n\nShe turns to the last written page. Below the final entry there is a ruled line, empty.\n\n@Tilde: I don't want to choose yours. I don't know you well enough, and I think I'd get it wrong, and then that's what you'd be for a thousand years.\n\nShe holds out the pen, the wrong way round, feather first, the way a child offers a knife.\n\n@Tilde: You don't have to. It's only that you might not get to, after.",
+    "choices": [
+      {
+        "id": "demon_epitaph_stood",
+        "label": "Write: \"Did not face it alone, and did not let anyone else.\"",
+        "preview": "What you were for.",
+        "aftermath": "The pen scratches. Your hand is steadier than you expected.\n\n@Tilde: That's a good one.\n\nShe blows on the ink, carefully, as she has seen clerks do.",
+        "outcomeSuccessNode": "event8_walk",
+        "effects": {
+          "health": 15,
+          "run_history": "Did not face it alone, and did not let anyone else"
+        }
+      },
+      {
+        "id": "demon_epitaph_small",
+        "label": "Write: \"Mended a fence. Carried water. Held a wheel steady.\"",
+        "preview": "What you were for.",
+        "aftermath": "@Tilde: That's all?\n\nThat is most of it, you tell her. The rest was only where you happened to be standing while you did those.\n\nShe reads it again, lips moving, and you see her decide to remember it.",
+        "outcomeSuccessNode": "event8_walk",
+        "effects": {
+          "health": 15,
+          "run_history": "Mended a fence, carried water, held a wheel steady"
+        }
+      },
+      {
+        "id": "demon_epitaph_wrong",
+        "label": "Write: \"Got a great deal wrong. Kept walking toward it anyway.\"",
+        "preview": "What you were for.",
+        "aftermath": "@Tilde: Are you allowed to put that? In the Chronicle?\n\nYou hold the pen. You are allowed.\n\n@Tilde: I'd like mine to say that. When I've got more wrong.",
+        "outcomeSuccessNode": "event8_walk",
+        "effects": {
+          "health": 15,
+          "run_history": "Got a great deal wrong, and kept walking toward it anyway"
+        }
+      },
+      {
+        "id": "demon_epitaph_blank",
+        "label": "Give the pen back. \"Leave it ruled. Let whoever's left decide.\"",
+        "preview": "Trust the living with it.",
+        "aftermath": "She takes the pen. She looks at the empty line for a while.\n\n@Tilde: Then I'll have to watch you properly. Today. So I get it right.\n\nShe says it as a threat, and settles herself against the trough to begin.",
+        "outcomeSuccessNode": "event8_walk",
+        "effects": {
+          "health": 15,
+          "reputation.honor": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_walk",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "You go back at first light, with the Chronicle on a cart.\n\nYou had thought you would go alone, or with a handful. You come out of the barn and the whole camp is standing in the road.\n\n@Iska: I told them it was volunteers. I told them twice. I've a line here that says _rear party, 40, to hold the ford,_ and I can't get one soul to be it.\n\nSo the last of the realm walks west, into the place everyone else has fled. Carters and coopers. Children on shoulders. The man with the goose. They are saying the names as they go, raggedly, each one what they have, and it makes a sound like a hedge full of sparrows.\n\nIt is wider. You can see that from the hill above the city. The gap that was a hand's breadth is the width of a doorway now, and the Capital leans toward it: the towers out of true, the river running uphill a little at that one place.\n\nThe Legion is still kneeling. You walk in among them. The column goes down the long street between ten thousand bowed backs, and not a helm turns.\n\nNo. One turns. A young standard-bearer, ten paces from the door, lifts his head as the cart goes by. His lips are moving. He has been saying one word, over and over, since yesterday.\n\nThen the square, and the cart stops, and there is nothing left between you and it but forty yards of paving.",
+    "narrativeVariants": {
+      "flags.demon_ally_any == false": "You go back at first light, with the Chronicle on a cart.\n\nYou had not looked for company. There was nobody at those fires who owed you a mile. You made this road by yourself, mostly; you were always just leaving somewhere.\n\nYou come out of the barn and the whole camp is standing in the road.\n\n@Iska: I told them it was volunteers. I've a line here that says _rear party, 40, to hold the ford,_ and I can't get one soul to be it.\n\nThey do not know you. They are coming anyway. Carters and coopers, children on shoulders, the man with the goose, all walking west into the place everyone else has fled, saying their names as they go.\n\nNot for you. You understand that. For the book on the cart. It is a strange comfort, and it is a real one: you never gathered these people, and here they are, because the thing you are doing is worth doing whoever does it.\n\nThe gap is the width of a doorway now. The Capital leans toward it. The Legion is still kneeling; the column goes down the long street between ten thousand bowed backs.\n\nThen the square, and the cart stops, and there is nothing left between you and it but forty yards of paving."
+    },
+    "choices": [
+      {
+        "id": "demon_walk_last",
+        "label": "Lift the Chronicle off the cart yourself",
+        "preview": "It is lighter than it was last night.",
+        "aftermath": "It should take two. It takes one. You get your arms under the black oak boards and it comes up off the cart like an empty box, and that, more than the door, more than the leaning towers, is what frightens you.\n\nYou carry a thousand years of the dead across the square, and they weigh about as much as a child.",
+        "outcomeSuccessNode": "event8_threshold",
+        "effects": {
+          "world_flags.demon_lord": "confrontation",
           "run_history": "Led the survivors against the Demon Lord"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_threshold",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "At ten paces you can feel it. Not a wind. A slope. The paving under your boots is flat, and every part of you insists that it is tilted, and that the easy direction is forward.\n\nThings come loose here. You reach for the name of the village where you were born and there is a moment, a single dropped stitch, when it is not there.\n\nYou set the Chronicle down on the stones and open it. The first hundred pages are bare ruled vellum. As you watch, a line of writing on the hundred-and-first thins, like breath going off a window, and is gone.\n\nThe gap is in front of you. You do not look at it. You have learned that much.\n\nBehind you the realm has stopped at the edge of the square. Two hundred people, a goose, a cart. They have gone quiet. They are waiting to be told what to say.\n\nIt does not hate you. That would be something to push against. It is only open, and everything not held is sliding toward it, and it will go on until there is no one left who remembers that there was anything here.\n\nYou have your voice, and whatever you carried up that road.",
+    "narrativeVariants": {
+      "flags.dragon_of_skell_outcome == 'bound'": "At ten paces you can feel it. Not a wind. A slope. The paving under your boots is flat, and every part of you insists that the easy direction is forward.\n\nYou reach for the name of the village where you were born and there is a moment, a single dropped stitch, when it is not there.\n\nYou set the Chronicle down on the stones and open it. The first hundred pages are bare ruled vellum.\n\nThen the taste of iron floods your mouth, stronger than you have ever known it, and a shadow crosses the square.\n\nShe comes down out of the north on wings the colour of old iron and lands on the palace steps, behind the door, where the Herald stood. The stone cracks under her. Ten thousand kneeling soldiers do not look up. She does not look at them. She lowers her head until one clouded eye is level with the gap, and regards it, and you feel her judgement of it as a pressure behind your own eyes: _cold. Unkept. A hearth nobody tends._\n\nShe turns the eye to you. An accounting. A party to a contract, asking what is required.\n\nBehind you the realm has stopped at the edge of the square, and is very quiet indeed."
+    },
+    "choices": [
+      {
+        "id": "demon_read_chorus",
+        "label": "Turn to the people behind you. \"I'll read a name. You say it back. All of you. Loud.\"",
+        "condition": "flags.demon_ally_any == true && flags.demon_names_spoken == true",
+        "preview": "Not one voice. All of them.",
+        "requiredAttribute": "constitution",
+        "difficultyClass": 9,
+        "outcomeSuccessNode": "event8_chorus",
+        "outcomeFailNode": "event8_fallen",
+        "aftermathFailure": "You read the first name and they roar it back, and the slope under you eases. You read the second. At the third your voice cracks, and in the half-breath where you have no sound, the stones tilt.",
+        "effects": {
+          "run_history": "Read the Chronicle aloud at the open door, and the realm answered"
+        }
+      },
+      {
+        "id": "demon_read_alone",
+        "label": "Read the names at it. Every one you spoke last night, and then on down the page",
+        "condition": "flags.demon_names_spoken == true",
+        "preview": "Your voice against it. It will be a near thing.",
+        "requiredAttribute": "wisdom",
+        "difficultyClass": 12,
+        "outcomeSuccessNode": "event8_closing",
+        "outcomeFailNode": "event8_fallen",
+        "aftermath": "You read. You do not hurry and you do not look up. Name, and what they did with their hands. Name, and how they took their bread. With each one the slope under your boots levels by the thickness of a page.",
+        "aftermathFailure": "You read. Somewhere in the second column you lose your place, and look up to find it, and you have looked at the gap.",
+        "effects": {
+          "run_history": "Read the Chronicle aloud, alone, at the open door"
         }
       },
       {
         "id": "demon_seal",
-        "label": "Use Sorne's relic to seal the door (Charisma check)",
+        "label": "Set the Temple Hinge against the edge of the door, and push",
         "condition": "flags.demon_relic_held == true",
+        "preview": "A hinge does not shut a door. Somebody still has to push.",
         "requiredAttribute": "charisma",
-        "difficultyClass": 15,
-        "outcomeSuccessNode": "event8_survived",
+        "difficultyClass": 11,
+        "outcomeSuccessNode": "event8_closing",
         "outcomeFailNode": "event8_fallen",
+        "aftermath": "There is an edge. You had not thought there would be. The disk goes against it with a click like a latch in a familiar house, and for the first time the door is a made thing, with a weight, that swings.\n\nYou put your shoulder to nothing and shove. And because a door wants a reason, you shout the reasons at it: every name you have, every field, every dog.",
+        "aftermathFailure": "The disk seats with a click. You shove, and the door moves, a hand's breadth, toward shut. Then you run out of names to push with. You are standing with your shoulder against the end of the world and your mind gone white, and it begins, gently, to swing back.",
         "effects": {
           "run_history": "Attempted to seal the Demon Lord's door with Sorne's relic"
+        }
+      },
+      {
+        "id": "demon_dragon_oath",
+        "label": "\"By flame given and flame returned. A hearth nobody tends. Tend it.\"",
+        "condition": "flags.dragon_of_skell_outcome == 'bound'",
+        "preview": "Ask a dragon what her kind do with a cold place.",
+        "outcomeSuccessNode": "event8_dragon_door",
+        "effects": {
+          "run_history": "Called the Dragon of Skell Ridge to the open door"
+        }
+      },
+      {
+        "id": "demon_chosen_name",
+        "label": "Say the third name. The one you chose, alone, into a rain barrel",
+        "condition": "origin.demon == true",
+        "preview": "The first was a command. The second was an insult. This one is yours.",
+        "requiredAttribute": "charisma",
+        "difficultyClass": 10,
+        "outcomeSuccessNode": "event8_closing",
+        "outcomeFailNode": "event8_fallen",
+        "aftermath": "The pendant at your throat goes white-hot. Whatever is behind that door knows the other two. It has always known them. They were made for it to call you by.\n\nIt does not know this one. Nobody gave it to you. Nobody could take it. You said it first to rainwater, because there was no one else, and you say it now to a square with two hundred people in it, and they say it back.\n\nA thing that takes what is not kept has nothing to say to a name that was kept against every reason there was.",
+        "aftermathFailure": "You open your mouth for the third name, and the first one comes instead. The command. It has been waiting behind your teeth all your life, and the door knows it, and answers.",
+        "effects": {
+          "run_history": "Spoke a chosen name at the open door"
+        }
+      },
+      {
+        "id": "demon_own_name",
+        "label": "Stand in front of it and say your own name, and keep saying it",
+        "preview": "If you carry nothing else, you carry that.",
+        "requiredAttribute": "wisdom",
+        "difficultyClass": 14,
+        "outcomeSuccessNode": "event8_closing",
+        "outcomeFailNode": "event8_fallen",
+        "aftermath": "It is not much to set against the end of the world: one name, and that one yours.\n\nBut you find, saying it, that it is not only yours. It has your mother's voice in it calling you in. It has every person who ever shouted it across a yard. You are not one name. You are everybody who ever used it.\n\nAnd behind you, raggedly, uncertainly, two hundred strangers who learned it an hour ago begin to say it too.",
+        "aftermathFailure": "You say it. You say it again. On the third time it is only a sound, and you cannot remember what it was meant to be attached to.",
+        "effects": {
+          "run_history": "Stood before the open door with nothing but a name"
+        }
+      },
+      {
+        "id": "demon_go_in",
+        "label": "Walk through, turn, and pull it shut behind you from the inside",
+        "preview": "This will work. You will not come back, and you will not be forgotten.",
+        "outcomeSuccessNode": "event8_inside",
+        "effects": {
+          "run_history": "Chose to close the door from the far side"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_chorus",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "You read a name.\n\nThey say it back. It is not a shout, the first time. They are shy of it. Then you read the second, and a woman at the front who has been holding herself very straight lets go and bellows it, and after that it is like a dam.\n\nName. _Name._ Name. _Name._\n\nIt has a rhythm. Somebody finds it and begins to stamp. The lamplighters take it up with their poles on the paving. You read, and two hundred people and a cart and a goose give it back to you so hard that you feel it in your breastbone, and at each one the slope under your boots levels by the thickness of a page.\n\nAnd the Chronicle is getting heavier. You can see it. The bare vellum at the front is darkening line by line, the ink coming back up through it the way a footprint fills with water.\n\nThe gap is narrower. A doorway. A man's shoulders.\n\nThen you turn the page, and you have come to the end of what is written, and there is a hand's breadth still open, and your mind is empty.\n\nSilence in the square. The slope begins, very gently, to return.\n\n@A Voice: Davin.\n\nIt is behind the door. No. It is beside it, ten paces off, among the kneeling ranks. A young standard-bearer of the Dark Legion has got to his feet.\n\n@Standard-Bearer: Davin. He whittled spoons.\n\nAnd the soldier next to him looks up, and says a woman's name. And the one beyond. It goes back through the Legion like wind through wheat, ten thousand of the enemy standing up one by one, each with the single name they had managed to hold.\n\nThe door closes on the sound of it. There is no slam. There is only, where it was, the palace steps, and morning.",
+    "narrativeVariants": {
+      "flags.demon_with_road == true": "You read a name.\n\nThey say it back, shy of it at first. Then a woman at the front bellows the second, and after that it is like a dam.\n\nName. _Name._ Name. _Name._\n\nYou remember what you were told: read slowly, leave a breath. You leave a breath. And in it, from the east gate, a bell.\n\nOne stroke. Then, farther off, fainter, another, on a different note. Then a third you can barely hear. The carrier towers are taking it. Every name you read goes down the Salt Road tower to tower, to Cray, to the hills, to the sea, rung by people who will hold a rope through whatever comes, and somewhere on that line a girl named Tamsin is ringing as though it were her own funeral and she meant to enjoy it.\n\nIt is not two hundred people saying them in one square. It is the whole road.\n\nThe Chronicle is getting heavier. The bare vellum at the front is darkening line by line, the ink coming back up through it the way a footprint fills with water.\n\nThe gap narrows. A doorway. A man's shoulders. A hand.\n\nThen you turn the page and you have come to the end of what is written, and there is a hand's breadth still open.\n\n@A Voice: Davin.\n\nA young standard-bearer of the Dark Legion has got to his feet among the kneeling ranks.\n\n@Standard-Bearer: Davin. He whittled spoons.\n\nAnd the soldier next to him says a woman's name. And the one beyond. Ten thousand of the enemy stand up one by one, each with the single name they had managed to hold, and the bells take those too.\n\nThe door closes on the sound of it. Where it was there are only the palace steps, and morning, and all down the east the towers ringing."
+    },
+    "choices": [
+      {
+        "id": "demon_chorus_done",
+        "label": "Close the Chronicle. It takes both arms now",
+        "preview": "It weighs what it should.",
+        "outcomeSuccessNode": "event8_survived",
+        "effects": {
+          "world_flags.demon_lord": "resolved",
+          "world_flags.demon_lord_outcome": "door_closed",
+          "reputation.honor": 2,
+          "reputation.commonfolk": 2
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_closing",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "It goes slowly. You had imagined, if you had imagined anything, a great slam and a light.\n\nIt is more like closing a door in a house where someone is ill. A little, and wait. A little more.\n\nThe gap is a doorway. Then the width of a man's shoulders. The towers of the Capital come upright by degrees, with a long grinding of stone that goes on like something clearing its throat. The river lies down in its bed. Behind you a bell that was swinging in silence is suddenly, startlingly, loud.\n\nAt a hand's breadth it stops.\n\nYou have nothing left. Your voice is a rasp. The slope is still there, slight, patient. It can wait. It has all the time there is, and you are one person at the end of your breath.\n\n@A Voice: Davin.\n\nTen paces off, among the kneeling ranks, a young standard-bearer has got to his feet.\n\n@Standard-Bearer: Davin. He whittled spoons. The bowls split. Our mother had a drawer of them.\n\nThe soldier beside him lifts his head, and says a woman's name. And the one beyond him. It goes back through the Dark Legion like wind through wheat: ten thousand of the enemy rising one by one, each with the single name he had managed to keep.\n\nYou did not close it. You held it nearly shut for long enough, and then everyone else arrived.\n\nThere is no slam. There is only, where it was, the palace steps, and morning.",
+    "choices": [
+      {
+        "id": "demon_closing_done",
+        "label": "Sit down on the paving, because your legs have decided",
+        "preview": "It is over.",
+        "outcomeSuccessNode": "event8_survived",
+        "effects": {
+          "world_flags.demon_lord": "resolved",
+          "world_flags.demon_lord_outcome": "door_closed",
+          "reputation.honor": 2,
+          "health": -10
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_dragon_door",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "She considers it.\n\nYou feel her turn the question over, enormous and unhurried. A cold place. A hollow scraped down to slag, with nothing in it. She knows that shape. She came home to it once, and searched six weeks.\n\nThe great head swings to the gap. She does not breathe flame. You have seen her do this one other time, in a yard in Lowfold, over an egg: only breath, long and slow, the heat of a body that has lain forty winters on the deep fire of the world.\n\nThe frost goes off the square in a widening ring. The paving steams. The kneeling ranks nearest her stir and lift their heads, like men waking in a room where someone has lit the stove.\n\nThe gap does not close. It _warms._ For the first time you can look at it, and there is something there to see: a doorway, old, with a worn sill, standing open on a room that has been empty a very long time. It is the saddest thing you have ever looked at, and it is no longer frightening at all.\n\nA taste of iron. A line from the stones, given back to you: _the hearth kept._ Her half is done. A dragon can warm a hall. She cannot be the one who lives in it.\n\nShe is waiting, with the patience of a party to a contract, for you to keep yours.\n\nYou open the Chronicle. It is warm under your hands. You begin to read the names into the lit doorway, one by one, like someone carrying furniture back into a house.",
+    "choices": [
+      {
+        "id": "demon_dragon_done",
+        "label": "Read until the room is full, and then pull the door to",
+        "preview": "It closes like any door, on a room that is lived in.",
+        "aftermath": "It takes until noon. The realm reads with you, in shifts, passing the book along. When the last page is turned the doorway is full of a kind of crowded quiet, like a house at night with everyone home, and you put your hand on the edge of it and draw it shut.\n\nIt latches. It is only wood and iron.\n\nThe dragon lowers her head an inch. The short bow, between equals. Then she opens her wings and goes north, to a ridge with sheep on it.",
+        "outcomeSuccessNode": "event8_survived",
+        "effects": {
+          "world_flags.demon_lord": "resolved",
+          "world_flags.demon_lord_outcome": "door_closed",
+          "world_flags.demon_dragon_warmed": true,
+          "reputation.honor": 3
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_inside",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "You close the Chronicle and hold it out behind you without looking. Somebody takes it. Small hands, blistered. You hear her say _no,_ very quietly, once.\n\nThe slope does the walking. That is the mercy of it. You only have to stop resisting.\n\nAt five paces you reach for your mother's face and it is not there. At three, the road: the whole long road, the wheel and the fence and every fire, going out like lamps down a street. You have a moment of pure animal terror. You had thought you would at least keep that.\n\nThen you are on the sill, and you turn round.\n\nYou can see them. That is what nobody could have told you. From in here the world is very small and very bright, a lit window at the end of a dark lane, and they are all in it: two hundred people at the edge of a square, with a cart.\n\nYou no longer know their names. You no longer know yours.\n\nBut you know what a door is. Your hands know. You have closed a great many in your life, on cold nights, with people asleep inside. You take hold of the edge.\n\nThe last thing you hear, from the far side, through the narrowing gap, is a child's voice, a girl of fourteen, shouting something. One word, the same word, over and over, with her whole chest.\n\nYou do not recognise it.\n\nYou think, as the latch drops: _somebody is being called in. Good. It's late._",
+    "choices": [
+      {
+        "id": "demon_inside_end",
+        "label": "Let the Chronicle keep your name",
+        "preview": "Tilde has the pen. She watched you properly.",
+        "aftermath": "The door is shut. On the palace steps there is nothing, and morning.\n\nA girl kneels on the paving with a book too heavy for her and writes on the last ruled line, pressing so hard the nib splays. She writes the name. She writes the year. Then, because she was asked to choose and has never chosen anything so carefully, she writes the one line.\n\nBehind her, two hundred people say it aloud. Every tower on the Salt Road takes it up. They will say it every year, in a yard, at shearing, whether anyone wants to or not.\n\nThis is the end of this Chronicle.",
+        "outcomeSuccessNode": "event8_survived",
+        "isFatal": true,
+        "fatalCause": "Walked through the open door and closed it from the far side",
+        "effects": {
+          "world_flags.demon_lord": "resolved",
+          "world_flags.demon_lord_outcome": "closed_from_within",
+          "run_history": "Closed the Demon Lord's door from the inside, and saved what was left"
         }
       }
     ]
   },
   {
     "sceneId": "event8_fallen",
+    "arcId": "arc8_demon_lord",
     "illustrationId": null,
-    "narrative": "The light around the door goes out. There is no final speech to make it kinder. In the last moment, the people beside you remain people beside you—and that is all the victory the world can offer.",
+    "narrative": "It is not like falling. It is like forgetting what you came into a room for.\n\nYou are standing in a square. There is a book at your feet. There are a great many people behind you, and they are making a noise, and you cannot think why they would be upset.\n\nIn front of you is somewhere to go. That is the only clear thing. The ground runs that way, easy as a path downhill at the end of a long day, and you are very tired, and it would be no trouble at all.\n\nYou take a step.\n\nYou had a name. You are almost sure. It was on the tip of your tongue a moment ago. It does not seem important. Nothing does; that is what is so restful. The road, whatever road it was. The people on it. All of that was somebody else's, somebody who was always just leaving somewhere, and you set it down, the whole heavy pack of it, and take another step.\n\nThere is something in your hand, or in your pocket, or behind you. One small snag in the smoothness. A thread you have not quite let go.",
     "choices": [
+      {
+        "id": "demon_fall_wool",
+        "label": "Close your fingers on the thing in the pocket over your heart",
+        "condition": "inventory.contains('Wren's Twist of Wool')",
+        "preview": "Greasy, grey, tied with red thread. Somebody gave it to you for exactly this.",
+        "aftermath": "_So you can count. If you forget how._\n\nYan. You do not know what it means. Tan. It is only a sound. Tethera, methera, pip.\n\nA hill. A girl with a crook too long for her, counting a flock that would not come to more than eleven, and starting again as if the number might be kinder.\n\nSethera, lethera, hovera, dovera, dick.\n\nYou are a person who was given this. That is a place to stand. From there you can reach the next thing, the kitchen with four chairs, and from the kitchen the road, and from the road, hand over hand like someone climbing a rope out of a well, yourself.",
+        "outcomeSuccessNode": "event8_counted_back",
+        "effects": {
+          "health": -25
+        },
+        "fatalCause": "Died closing the door, with a twist of wool in one hand"
+      },
+      {
+        "id": "demon_fall_called",
+        "label": "Turn your head toward the noise behind you",
+        "condition": "flags.demon_ally_any == true",
+        "preview": "It is one word. They are all saying the same word.",
+        "aftermath": "They are saying it over and over. A whole square of people, and one voice above the rest, cracked, furious, a voice that has told you before now that you look terrible.\n\nIt is a name. It is being thrown at you like a rope.\n\nYou do not know whose it is. But you know _them_. The shape of that old man standing too straight. The girl with the book. And if they are all shouting one name at one person, and you are the person, then.\n\nIt goes back in like a key.",
+        "outcomeSuccessNode": "event8_counted_back",
+        "effects": {
+          "health": -25
+        },
+        "fatalCause": "Died closing the door, with their name still in a friend's mouth"
+      },
       {
         "id": "demon_final_death",
         "label": "Let the Chronicle keep your name",
+        "preview": "Take the last step. There is nothing left to hold.",
+        "aftermath": "You go in as a word goes out of a head.\n\nBehind you a girl of fourteen snatches a book up off the paving and writes, fast, before she can lose it: the name, the year, one line. She gets it down. Whatever else was taken, that was not.\n\nThe gap is open by a hand's breadth still. But two hundred people in a square have just watched what it costs, and they have a book, and a method, and they are beginning, raggedly, to read.\n\nThis is the end of this Chronicle. It may not be the end of theirs.",
         "outcomeSuccessNode": "event8_fallen",
         "isFatal": true,
-        "fatalCause": "Fell before the Demon Lord"
+        "fatalCause": "Fell before the Demon Lord",
+        "effects": {
+          "world_flags.demon_lord_outcome": "hero_taken"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_counted_back",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "You come back to yourself on your knees, one stride from the sill, with blood running from your nose and the taste of a struck bell in your mouth.\n\nYou are not whole. You can feel the gaps, like a tongue finding a lost tooth: a year of your childhood, the words to a song, the colour of a particular door. They are not coming back. That was the toll, and it has been paid.\n\nBut you have your name. And you are angry, suddenly, cleanly, in a way you have not been through this whole long patient horror. It took the colour of a _door._\n\nYou get one foot under you.\n\nThe gap is right there. A hand's breadth. Close enough to touch, and you understand that nobody has ever been this close and still known who they were, and that it is, at this distance, only a door: tall, old, hung badly, standing open in a draught.\n\nYou have closed a great many doors in your life.\n\nBehind you the square is roaring. You do not need to make out the words.",
+    "choices": [
+      {
+        "id": "demon_counted_shut",
+        "label": "Put your shoulder to it",
+        "preview": "Somebody still has to push.",
+        "aftermath": "It is heavy. It is exactly as heavy as a thousand years of people. You push, and your boots skid, and then there are hands on your back, and more hands on theirs, the whole square behind you leaning in like a village raising a roof.\n\nIt shuts with a small sound. A latch. Wood and iron.",
+        "outcomeSuccessNode": "event8_survived",
+        "effects": {
+          "world_flags.demon_lord": "resolved",
+          "world_flags.demon_lord_outcome": "door_closed",
+          "world_flags.demon_paid_toll": true,
+          "reputation.honor": 2
+        }
       }
     ]
   },
   {
     "sceneId": "event8_survived",
+    "arcId": "arc8_demon_lord",
     "illustrationId": null,
-    "narrative": "The door closes. Not forever, perhaps, but long enough for the realm to become a place where children can again believe a door is only wood and iron. The surviving defenders go home carrying names, scars, and a future they made together.\n\nThis is the end of this Chronicle.",
+    "narrative": "The door is closed. Not for ever, perhaps. Sorne would have a question about that. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, in a square full of soldiers who an hour ago were the enemy and are now mostly young men trying to remember the way home. Somebody shares out bread. A lamplighter, out of habit, goes round and lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask you what should be done. You tell them: the same as last night. Every year. In every yard that will have it. Say who they were, aloud, to somebody; write it down; and when you come to one whose name you never learned, describe them.\n\nIt is not much of a rite. It has no temple. It is only the thing people have always done, made into a habit so that it cannot be dropped by accident.\n\nThere is a great deal to rebuild, and almost nothing to do it with. There are nine carts of seed.\n\nYou walk out of the Capital by the east gate on a morning with frost in it. You have a name, and people who know it, and a road you have walked before. A mile out you find you are counting your steps under your breath, in an old shepherds' count that somebody taught you once.\n\nThis is the end of this Chronicle.",
+    "narrativeVariants": {
+      "flags.love_partner == 'mira'": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now mostly young men trying to remember the way home. A lamplighter, out of habit, goes round and lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; and when you come to one whose name you never learned, describe them.\n\nThen you go home. It takes eleven days, at the pace of a mule with opinions.\n\nThere is nothing at Talbot farm but a chimney, a black square on the ground, and a length of whitewashed fence, standing by itself as if it had been told to. And a pear tree, scorched down one side, in bud on the other.\n\nMira stands in the yard and looks at it for a long time. Then she takes off her coat.\n\n@Mira: Well. The well's sound. Tovin, find me where the kitchen was.\n\nYou set the table that night on a door laid across two barrels, under the tree, with the valley dark below and here and there, already, a light. Four bowls. One is brown, with a chip out of the rim.\n\nIn the spring there will be forty farms' worth of seed in the ground, with a name chalked on every sack. You know where yours is.\n\nThis is the end of this Chronicle.",
+      "flags.love_partner == 'karr'": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now mostly young men trying to remember the way home. A lamplighter, out of habit, goes round and lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; and when you come to one whose name you never learned, describe them.\n\nThe Gilt Lances are paid off in the square, out of a captain's own purse, to the last farthing and the last widow. It takes her a morning. Ruddock cries, and denies it.\n\nThen Isolde Karr takes off the gilt gorget she has worn for twenty years and hangs it on the palace railings, like a woman leaving a key.\n\n@Karr: I don't know who I am sitting down. I told you that.\n\nYou tell her you will find out together. It is the worst reasoning she has ever heard, and she says so.\n\nThe hill is in the south, eleven days off, and it is not the one in the drawing. It is the one next to it. The house wants a roof. The vines have been let go for ten years, and neither of you knows the first thing about them.\n\nThere is a bench by the door before there is a bed. By the first autumn there are two dogs, who argue.\n\nThis is the end of this Chronicle.",
+      "flags.demon_paid_toll == true": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now mostly young men trying to remember the way home. A lamplighter, out of habit, goes round and lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nYou are not what you were. There is a year of your childhood you will never get back, and a song, and the colour of a door. In the weeks that follow, people who love you learn to tell you things about yourself, gently, as you would tell a guest where the cups are kept. _You don't like the skin on milk. You were born at harvest. You laughed, the first time you met me._\n\nYou find you do not mind it. You had always carried all of that alone. Now it is kept in a dozen places, and none of them is you, and it cannot all be lost at once.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody. And when you come to one whose name you never learned, describe them.\n\nYou walk out by the east gate on a morning with frost in it. Somebody walks with you, to remind you of the way.\n\nThis is the end of this Chronicle.",
+      "flags.demon_counted_in_lowfold == true": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now mostly young men trying to remember the way home. A lamplighter, out of habit, goes round and lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; write it down; and when you come to one whose name you never learned, describe them.\n\n@Dagna: So, a Tally. You've invented the Tally. We've had it nine hundred years, but do go on.\n\nThere is a great deal to rebuild. There are nine carts of seed, and two hundred and nine shepherds who would like to be home for the evening feed.\n\nYou go north with them. You had not decided to. It is only that when Lowfold turned for the wool road you were walking beside a tall girl in her father's coat, with a small boy riding on your shoulders telling you about a ewe called Table, and nobody seemed to think you were going anywhere else.\n\nYou are in the book, after all. Somebody would notice.\n\nAt the second wall there is a house with four chairs, and rowan on one of them. A sprig will do for two, if the two are not fussy.\n\nThis is the end of this Chronicle.",
+      "flags.demon_dragon_warmed == true": "The door is closed. It latched like any door, on a room that is lived in. You do not think it will open again. Nothing wants out of a house where everyone is home.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now mostly young men trying to remember the way home. A lamplighter, out of habit, goes round and lights the lamps, though it is broad day.\n\nThe paving of the square stays warm for a day and a night. Children are not kept back from it. By evening somebody has chalked three verses on the palace steps, in plain letters a shepherd could read: _By flame given and flame returned._\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody. Keep the hearth. It turns out to be the same instruction.\n\nYou walk out by the east gate on a morning with frost in it. Far to the north, very high, something the colour of old iron is turning in the first sun, unhurried, with a smaller shape wobbling in her wake. You taste iron, faintly, and what comes with it is not a word. But it has the cadence of a clause discharged, and of another one, between friends, begun.\n\nThis is the end of this Chronicle."
+    },
     "choices": []
   }
 ]

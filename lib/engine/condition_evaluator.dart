@@ -7,7 +7,8 @@ import '../models/world_history.dart';
 ///   flags.<key> == true
 ///   flags.<key> == false
 ///   flags.<key> == 'someString'
-///   inventory.contains('itemName')
+///   inventory.contains('itemName')     (the name may contain apostrophes)
+///   <any> && <any> && ...              every part must be true
 ///   gold >= 15                         (also <=, >, <, ==)
 ///   attributes.<key> >= 12            (also <=, >, <, ==)
 ///   origin.<tag> == true              (also == false) - checks the archetype/
@@ -37,6 +38,10 @@ class ConditionEvaluator {
     if (expression == null || expression.trim().isEmpty) return true;
     final expr = expression.trim();
 
+    // `A && B && C`: every part must hold. There is no OR and no
+    // brackets; write a second choice or variant for an alternative.
+    if (expr.contains('&&')) return expr.split('&&').every(evaluate);
+
     final flagBool = RegExp(
       r"^flags\.(\w+)\s*==\s*(true|false)$",
     ).firstMatch(expr);
@@ -57,7 +62,7 @@ class ConditionEvaluator {
     }
 
     final invContains = RegExp(
-      r"^inventory\.contains\('([^']*)'\)$",
+      r"^inventory\.contains\('(.*)'\)$",
     ).firstMatch(expr);
     if (invContains != null) {
       final item = invContains.group(1)!;

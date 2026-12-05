@@ -402,3 +402,41 @@ summaries, not private or verbatim chat transcripts.
 - Known engine limits that shaped the writing: conditions cannot be
   combined with AND, `inventory.contains` cannot match item names that
   contain an apostrophe, and no effect can change health.
+
+## 2026-12-05 — Event rewrites, battles, crossroads, love routes
+
+- The user asked for: Events 5-8 rewritten to Dragon-event depth (finale
+  first), a health effect with real fatal outcomes, AND in conditions, a
+  phone play-through, a written critique, and freedom to change the intro
+  and weaker events. Mid-session they added: enemies with a turn-based
+  battle the hero can die in, love routes, and more freedom in how to play.
+- Engine: conditions accept `A && B`; `health` is an effect (0 ends the
+  run); item names may hold apostrophes; effects live in
+  `lib/engine/choice_effects.dart`. Stat checks now add
+  `floor((attribute - 10) / 2)`, not the raw attribute: before this no
+  check could fail. Use difficulties 8-14. Gold floors at 0 and the engine
+  no longer silently refuses unaffordable choices (it caused soft locks);
+  purchases need a `gold >= N` condition.
+- Battles: a choice may carry `"battle": "<enemy id>"` (see
+  `lib/data/enemies.dart`). Win goes to outcomeSuccessNode, fleeing to
+  outcomeFailNode, losing is death. `lib/engine/battle.dart`,
+  `lib/ui/screens/battle_screen.dart`.
+- `assets/scenes/crossroads.json`: a stop between world events where the
+  player may rest, buy salve, work, take a bounty (battle), rob a wagon
+  (battle, infamy) or visit a lover. Exits into the next event are routed
+  through it with the flag `road_to`.
+- Love routes: Mira Talbot and Captain Isolde Karr, three stages each
+  (`love_mira`, `love_karr`: begun, spoken, together or friends;
+  `love_partner`). Both pay off in the finale. Wren stays a friend.
+- Rewritten: Event 8 (finale: the door, the Chronicle, the reading of the
+  names at Sallow Ford), Events 2, 4 and 6, the shared prologue scenes.
+  Orc and Demon-Bound origins were unplayable (dead end on scene one);
+  `origin_prologues.json` is now loaded and wired in.
+- `test/playthrough_test.dart` plays every origin 300 times with real
+  conditions, effects, dice and battles and fails on any soft lock. No
+  phone or emulator was available; this replaced the phone play-through
+  and does not test feel.
+- `docs/critique_and_recommendations.md` holds the critique.
+- Open follow-up: Events 5 and 7 rewrites still in progress at the time of
+  this entry; death rate under random play is high and needs a balance
+  pass; Event 3 not rewritten; third love route; outlaw consequences.

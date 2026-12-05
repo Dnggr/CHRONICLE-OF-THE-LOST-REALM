@@ -10,6 +10,7 @@ import '../pixel.dart';
 import '../widgets/choice_button.dart';
 import '../widgets/narrative_text.dart';
 import '../widgets/stat_bar.dart';
+import 'battle_screen.dart';
 import 'death_screen.dart';
 import 'journal_screen.dart';
 import 'settings_screen.dart';
@@ -113,6 +114,9 @@ class _SceneScreenState extends State<SceneScreen> {
         if (controller.isDead) {
           return const DeathScreen();
         }
+
+        final battle = controller.battle;
+        if (battle != null) return BattleScreen(battle: battle);
 
         if (controller.currentScene == null || controller.sceneLog.isEmpty) {
           return const Scaffold(

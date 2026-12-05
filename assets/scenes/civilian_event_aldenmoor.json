@@ -62,7 +62,8 @@
           "gold": -10,
           "world_flags.civilian_aldenmoor_choice": "sent_word",
           "run_history": "Sent word and coin to Aldenmoor while continuing on yourself"
-        }
+        },
+        "condition": "gold >= 10"
       }
     ]
   },

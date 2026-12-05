@@ -1,0 +1,566 @@
+[
+  {
+    "sceneId": "road_crossroads",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "Between one trouble and the next there is always a crossroads.\n\nThis one has a well, a notice post, a hedge-inn with its shutters up, and a patch of trodden grass where carters make camp. Roads leave it in every direction. For once nobody is waiting on you. Nobody here knows your name, or what you have done, or what you are supposed to do next.\n\nYou could rest. You could earn something, honestly or otherwise. You could go and see someone. Or you could simply pick up your pack and take the road that is waiting.\n\nIt is a strange feeling, and it takes you a moment to place it. It is having a choice that nobody will write down.",
+    "narrativeVariants": {
+      "flags.road_stopped == true": "The crossroads goes about its evening. Smoke from the carters' fires lies flat along the hedge. Somebody is watering a mule at the well.\n\nThe road you came for is still there, pale in the dusk, in no hurry."
+    },
+    "choices": [
+      {
+        "id": "road_rest",
+        "label": "Make camp on the trodden grass and sleep a full night",
+        "condition": "flags.road_rested == false",
+        "preview": "Rest. You are more hurt than you have been admitting.",
+        "aftermath": "You sleep as you have not slept since you left home: on your back, boots off, with a stranger's fire near enough to hear. Nobody wakes you. In the morning the stiffness has gone out of the worst of it, and a carter's wife has left a heel of bread on your pack without a word.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "health": 20,
+          "world_flags.road_rested": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_salve",
+        "label": "Buy a pot of comfrey salve and clean linen from the pedlar",
+        "condition": "gold >= 8 && flags.road_salved == false",
+        "preview": "Eight silver. He swears by it. It smells as if he is right.",
+        "aftermath": "@Pedlar: On thick, and leave it be. Don't pick. Everyone picks.\n\nIt stings like a wasp and then, slowly, it stops stinging at all.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "gold": -8,
+          "health": 25,
+          "world_flags.road_salved": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_work",
+        "label": "Take a day's wages mending the inn's fence and hauling water",
+        "condition": "flags.road_worked == false",
+        "preview": "Honest work. Nobody will sing about it.",
+        "aftermath": "By evening your hands are blistered in places the sword never reached. The innkeeper counts six silver into your palm and adds a bowl of mutton stew, because you did not stop when the rain came on.\n\n@Innkeeper: You could stay, you know. There's always fence.\n\nIt is the most tempting offer anyone has made you all year.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "gold": 6,
+          "reputation.commonfolk": 1,
+          "world_flags.road_worked": true,
+          "world_flags.road_stopped": true,
+          "run_history": "Worked a day for wages at a crossroads inn"
+        }
+      },
+      {
+        "id": "road_bounty_wolf",
+        "label": "Read the notice post, and go and do what it asks",
+        "condition": "flags.road_to == 'dragon_smoke' && flags.road_fought == false",
+        "preview": "A fight. A real one. You can die of it.",
+        "aftermath": "A drover has chalked the board: _WOLF, the grey one, taking lambs at the Harrow ford. One silver from every flock on this road to whoever ends it._",
+        "aftermathFailure": "A drover has chalked the board: _WOLF, the grey one, taking lambs at the Harrow ford. One silver from every flock on this road to whoever ends it._",
+        "battle": "wolf",
+        "outcomeSuccessNode": "road_bounty_won",
+        "outcomeFailNode": "road_bounty_fled",
+        "effects": {
+          "world_flags.road_fought": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_bounty_bandit",
+        "label": "Read the notice post, and go and do what it asks",
+        "condition": "flags.road_to == 'event4_cough' && flags.road_fought == false",
+        "preview": "A fight. A real one. You can die of it.",
+        "aftermath": "Nailed to the post, in a reeve's square hand: _A man with a billhook is stopping carts at the alder brake. He has hurt two carters. Twelve silver, on proof._",
+        "aftermathFailure": "Nailed to the post, in a reeve's square hand: _A man with a billhook is stopping carts at the alder brake. He has hurt two carters. Twelve silver, on proof._",
+        "battle": "bandit",
+        "outcomeSuccessNode": "road_bounty_won",
+        "outcomeFailNode": "road_bounty_fled",
+        "effects": {
+          "world_flags.road_fought": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_bounty_deserter",
+        "label": "Read the notice post, and go and do what it asks",
+        "condition": "flags.road_to == 'event5_kings_health' && flags.road_fought == false",
+        "preview": "A fight. A real one. You can die of it.",
+        "aftermath": "A notice with a crown seal, already torn at one corner: _Deserter from the northern levies, armed, mailed, robbing the mourners' road. Fifteen silver. He will not come quietly._",
+        "aftermathFailure": "A notice with a crown seal, already torn at one corner: _Deserter from the northern levies, armed, mailed, robbing the mourners' road. Fifteen silver. He will not come quietly._",
+        "battle": "deserter",
+        "outcomeSuccessNode": "road_bounty_won",
+        "outcomeFailNode": "road_bounty_fled",
+        "effects": {
+          "world_flags.road_fought": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_bounty_sea_raider",
+        "label": "Read the notice post, and go and do what it asks",
+        "condition": "flags.road_to == 'event6_strange_sails' && flags.road_fought == false",
+        "preview": "A fight. A real one. You can die of it.",
+        "aftermath": "Chalked on a net-loft door: _One of THEIRS came ashore at the Sker to count our boats. He is still in the dunes. The village will pay what it has._",
+        "aftermathFailure": "Chalked on a net-loft door: _One of THEIRS came ashore at the Sker to count our boats. He is still in the dunes. The village will pay what it has._",
+        "battle": "sea_raider",
+        "outcomeSuccessNode": "road_bounty_won",
+        "outcomeFailNode": "road_bounty_fled",
+        "effects": {
+          "world_flags.road_fought": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_bounty_legion_soldier",
+        "label": "Read the notice post, and go and do what it asks",
+        "condition": "flags.road_to == 'event7_omens' && flags.road_fought == false",
+        "preview": "A fight. A real one. You can die of it.",
+        "aftermath": "No notice. Only a woman at the well, saying it quietly to anyone armed: _There is one of them standing in my orchard. It has stood there three days. It does not eat. Please._",
+        "aftermathFailure": "No notice. Only a woman at the well, saying it quietly to anyone armed: _There is one of them standing in my orchard. It has stood there three days. It does not eat. Please._",
+        "battle": "legion_soldier",
+        "outcomeSuccessNode": "road_bounty_won",
+        "outcomeFailNode": "road_bounty_fled",
+        "effects": {
+          "world_flags.road_fought": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_rob",
+        "label": "Wait in the alders for the next merchant's wagon",
+        "condition": "flags.road_fought == false",
+        "preview": "Turn robber. The guard will fight, and people will remember your face.",
+        "aftermath": "You tie a cloth over your face. It smells of your own breath. A wagon comes, with one guard walking at the wheel, and you step out into the road.\n\nHe looks at you without surprise. He has been expecting someone like you all year.",
+        "aftermathFailure": "You tie a cloth over your face and step out into the road. The guard looks at you without surprise.",
+        "battle": "caravan_guard",
+        "outcomeSuccessNode": "road_rob_won",
+        "outcomeFailNode": "road_rob_fled",
+        "effects": {
+          "reputation.infamy": 1,
+          "world_flags.road_fought": true,
+          "world_flags.road_stopped": true,
+          "world_flags.road_outlaw": true
+        }
+      },
+      {
+        "id": "road_love_mira_1",
+        "label": "Take the day's detour to Talbot farm",
+        "condition": "npc.mira_talbot.trust >= 3 && npc.mira_talbot.status != 'estranged' && flags.love_mira == false && flags.road_loved == false",
+        "preview": "You have news worth hearing. You have been saving it.",
+        "outcomeSuccessNode": "love_mira_1",
+        "effects": {
+          "world_flags.road_loved": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_love_mira_2",
+        "label": "Go by way of Talbot farm. The fence will want looking at",
+        "condition": "flags.love_mira == 'begun' && flags.road_loved == false",
+        "preview": "It is not about the fence.",
+        "outcomeSuccessNode": "love_mira_2",
+        "effects": {
+          "world_flags.road_loved": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_love_mira_3",
+        "label": "Go home to Talbot farm",
+        "condition": "flags.love_mira == 'spoken' && flags.love_partner == false && flags.road_loved == false",
+        "preview": "You have started calling it that. You noticed a week ago.",
+        "outcomeSuccessNode": "love_mira_3",
+        "effects": {
+          "world_flags.road_loved": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_love_karr_1",
+        "label": "Walk over to the picket line where the Gilt Lances are camped",
+        "condition": "npc.isolde_karr.trust >= 2 && flags.love_karr == false && flags.road_loved == false",
+        "preview": "Sixty horses, one latrine trench, and a captain who pays in advance.",
+        "outcomeSuccessNode": "love_karr_1",
+        "effects": {
+          "world_flags.road_loved": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_love_karr_2",
+        "label": "Find the Gilt Lances' fire. She said there would be a second bottle",
+        "condition": "flags.love_karr == 'begun' && flags.road_loved == false",
+        "preview": "She keeps her word. It is the one thing she is vain about.",
+        "outcomeSuccessNode": "love_karr_2",
+        "effects": {
+          "world_flags.road_loved": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_love_karr_3",
+        "label": "Go to Isolde's tent, and do not pretend you were passing",
+        "condition": "flags.love_karr == 'spoken' && flags.love_partner == false && flags.road_loved == false",
+        "preview": "Neither of you is passing. That is the difficulty.",
+        "outcomeSuccessNode": "love_karr_3",
+        "effects": {
+          "world_flags.road_loved": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_on_dragon_smoke",
+        "label": "Shoulder your pack and take the hill road north",
+        "condition": "flags.road_to == 'dragon_smoke'",
+        "preview": "Whatever is next has waited long enough.",
+        "outcomeSuccessNode": "dragon_smoke",
+        "effects": {
+          "world_flags.road_rested": false,
+          "world_flags.road_salved": false,
+          "world_flags.road_worked": false,
+          "world_flags.road_fought": false,
+          "world_flags.road_loved": false,
+          "world_flags.road_stopped": false
+        }
+      },
+      {
+        "id": "road_on_event4_cough",
+        "label": "Shoulder your pack and take the causeway into the lowlands",
+        "condition": "flags.road_to == 'event4_cough'",
+        "preview": "Whatever is next has waited long enough.",
+        "outcomeSuccessNode": "event4_cough",
+        "effects": {
+          "world_flags.road_rested": false,
+          "world_flags.road_salved": false,
+          "world_flags.road_worked": false,
+          "world_flags.road_fought": false,
+          "world_flags.road_loved": false,
+          "world_flags.road_stopped": false
+        }
+      },
+      {
+        "id": "road_on_event5_kings_health",
+        "label": "Shoulder your pack and take the King's Road to the Capital",
+        "condition": "flags.road_to == 'event5_kings_health'",
+        "preview": "Whatever is next has waited long enough.",
+        "outcomeSuccessNode": "event5_kings_health",
+        "effects": {
+          "world_flags.road_rested": false,
+          "world_flags.road_salved": false,
+          "world_flags.road_worked": false,
+          "world_flags.road_fought": false,
+          "world_flags.road_loved": false,
+          "world_flags.road_stopped": false
+        }
+      },
+      {
+        "id": "road_on_event6_strange_sails",
+        "label": "Shoulder your pack and take the coast road",
+        "condition": "flags.road_to == 'event6_strange_sails'",
+        "preview": "Whatever is next has waited long enough.",
+        "outcomeSuccessNode": "event6_strange_sails",
+        "effects": {
+          "world_flags.road_rested": false,
+          "world_flags.road_salved": false,
+          "world_flags.road_worked": false,
+          "world_flags.road_fought": false,
+          "world_flags.road_loved": false,
+          "world_flags.road_stopped": false
+        }
+      },
+      {
+        "id": "road_on_event7_omens",
+        "label": "Shoulder your pack and take the last road east",
+        "condition": "flags.road_to == 'event7_omens'",
+        "preview": "Whatever is next has waited long enough.",
+        "outcomeSuccessNode": "event7_omens",
+        "effects": {
+          "world_flags.road_rested": false,
+          "world_flags.road_salved": false,
+          "world_flags.road_worked": false,
+          "world_flags.road_fought": false,
+          "world_flags.road_loved": false,
+          "world_flags.road_stopped": false
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "road_bounty_won",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "It is over quickly, at the end, as it usually is. You stand over what you have done with your arms shaking and your breath sawing, and feel nothing noble at all. Only alive, and for a moment almost sick with it.\n\nYou bring back the proof the notice asked for. People come out of their doors to look. Nobody cheers. A woman puts a purse in your hand and closes your fingers on it, and an old man who lost two lambs, or a cart, or a night's sleep, nods to you as he would nod to a neighbour who has mended his gate.\n\nThat nod is worth more than the purse. You know it, and you take the purse too.",
+    "choices": [
+      {
+        "id": "road_bounty_paid",
+        "label": "Wash your hands at the well. It takes a while",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "gold": 12,
+          "reputation.honor": 1,
+          "reputation.commonfolk": 1,
+          "run_history": "Took a bounty at a crossroads, and lived"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "road_bounty_fled",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "You run. There is no better word for it.\n\nYou stop when your legs stop, in a ditch, with your heart going like a bird in a box, and you lie there until you are sure nothing has followed. Then you walk back to the crossroads the long way, so as not to pass the notice post.\n\nNobody asks. That is worse. A carter makes room for you at his fire and passes the pot without looking at you, as you would for anyone who had seen what was out there and come back with nothing but their skin.\n\nIt is still your skin. You find, after a while, that you can be glad of that.",
+    "choices": [
+      {
+        "id": "road_bounty_shame",
+        "label": "Eat what you are given, and say nothing",
+        "outcomeSuccessNode": "road_crossroads"
+      }
+    ]
+  },
+  {
+    "sceneId": "road_rob_won",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "The guard is down. He is breathing, and cursing you in a low steady voice. The merchant has climbed onto his own wagon seat with his hands up, a fat grey man with ink on his cuffs, and he is crying.\n\n@Merchant: Take it. It's cloth, it's only cloth. I've a daughter at Cray. Take it.\n\nThe strongbox is under the seat. Twenty-five silver. It is more than you would earn in a month of fences, and it took a quarter of an hour.\n\nYou ride no wagon and you keep no ledger, but you can do this sum. This is how it starts for every man with a billhook on every road in the Realm. It was easy. It will be easier next time.\n\nThe guard has stopped cursing. He is looking at your eyes over the cloth. He is memorising them.",
+    "choices": [
+      {
+        "id": "road_rob_take",
+        "label": "Take the strongbox",
+        "preview": "You came for it.",
+        "aftermath": "It is heavy and it clinks. All the way back you hear it clink.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "gold": 25,
+          "reputation.infamy": 2,
+          "reputation.commonfolk": -1,
+          "run_history": "Robbed a merchant on the open road"
+        }
+      },
+      {
+        "id": "road_rob_leave",
+        "label": "Leave the box. Bind the guard's arm, and go",
+        "preview": "You have found out what you needed to know about yourself.",
+        "aftermath": "You tear your own face-cloth into strips for his arm. He lets you. He does not stop staring.\n\n@Guard: What in hell was that for, then?\n\nYou have no answer for him. You are not sure you have one for yourself.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Stopped a merchant on the road, and took nothing"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "road_rob_fled",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "He is better than you, or today he is. You break off and go through the alders with a wagon-guard's laughter following you, and behind it the merchant's high voice shouting for the reeve.\n\nYou took nothing. You will be described at the next three inns all the same: the height of you, your coat, the way you run.",
+    "choices": [
+      {
+        "id": "road_rob_slink",
+        "label": "Turn your coat inside out and come back to the crossroads by dark",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "reputation.infamy": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_mira_1",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "The pear tree is in leaf. The fence you mended is still standing, and somebody has whitewashed it.\n\nMira is on the barn roof with a mouthful of nails. She sees you from up there, and for a moment she simply stops, hammer raised, outlined against the sky.\n\n@Mira: You said you'd bring news worth hearing.\n\nShe has to take the nails out of her mouth to say it.\n\n@Mira: Well? I'm not coming down for promises.\n\nSo you stand in her yard with your head tipped back and tell her. All of it, the road and what was on it, the things you did well and the things you did not. It takes a long time. Tovin comes and sits on the well-cover to listen. Somewhere in the middle of it Mira climbs down, without your noticing, and when you finish she is standing rather close, with her arms folded, looking at you as she looks at weather.\n\n@Mira: That's the first time anyone's come back here and told me the bad parts.\n\n@Mira: Stay to supper. I'm not asking. There's a hen that's stopped laying and I've been wanting an excuse.",
+    "choices": [
+      {
+        "id": "mira1_stay",
+        "label": "Stay to supper, and wash up after",
+        "preview": "Three bowls. She gives Tovin the fullest.",
+        "aftermath": "You dry while she washes. It is a small kitchen. Twice your elbows touch, and neither of you says pardon.\n\nAt the gate she holds out a cloth with the last of the hen in it.\n\n@Mira: For the road. Don't read anything into it.\n\nYou read a great deal into it, all the way back.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "health": 10,
+          "npc.mira_talbot.trust": 1,
+          "world_flags.love_mira": "begun",
+          "run_history": "Sat down to supper at Talbot farm"
+        }
+      },
+      {
+        "id": "mira1_go",
+        "label": "Thank her, and go while there is light",
+        "preview": "You are not ready to sit at that table.",
+        "aftermath": "@Mira: Suit yourself.\n\nShe goes back up the ladder. But at the bend in the lane you look round, and she is not hammering. She is sitting on the ridge of the barn with her chin on her knees, watching the road.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.mira_talbot.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_mira_2",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "It is raining at Talbot farm, the long grey rain that sets in for the day, and so there is no pretending about fences.\n\nYou end up in the barn, the two of you, sorting seed potatoes into the good and the doubtful, because Mira cannot sit idle and talk at the same time.\n\n@Mira: Can I say a thing, and you not make a face?\n\n@Mira: When my mother died I was nineteen and Tovin was two. I've not been looked after since. I'm not complaining of it. I'm telling you so you'll know why I'm bad at this.\n\nShe turns a potato over and puts it with the doubtful.\n\n@Mira: You come up that lane and I'm glad. Stupid glad, glad like a dog. And then I'm angry, because being glad means there's something of mine out on that road again, where I can't see to it.\n\nShe has still not looked at you.\n\n@Mira: I buried enough. I'd made up my mind not to have anything else I could lose. Then you mended a fence.",
+    "choices": [
+      {
+        "id": "mira2_honest",
+        "label": "\"I can't promise to come back. I can promise that I'll want to, every time.\"",
+        "preview": "News worth hearing. Not promises.",
+        "aftermath": "She does look at you then.\n\n@Mira: That's the first true thing a person on a horse ever said to me.\n\nShe puts her hand, earthy from the potatoes, flat against the side of your face. She leaves it there a moment, as if testing whether a thing is warm.\n\n@Mira: All right. I'll risk that. Gods know I've planted on worse.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.mira_talbot.trust": 2,
+          "world_flags.love_mira": "spoken",
+          "run_history": "Told Mira Talbot the truth in a barn in the rain"
+        }
+      },
+      {
+        "id": "mira2_hand",
+        "label": "Say nothing. Take the doubtful potato back out of the pile, and put it with the good",
+        "preview": "She will understand that better than a speech.",
+        "aftermath": "She stares at the potato. Then she laughs, a real one, sudden and too loud, and has to wipe her eyes with her wrist.\n\n@Mira: You great fool. It's got blight.\n\nBut she leaves it where you put it. It is still there, on its own shelf, the next time you come.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.mira_talbot.trust": 2,
+          "world_flags.love_mira": "spoken",
+          "run_history": "Sorted seed potatoes with Mira Talbot"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_mira_3",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "There is a fourth bowl on the table.\n\nNobody mentions it. It is simply there, a brown one with a chip in the rim, set at the place by the window where you have sat each time. Tovin sees you see it and goes red with the effort of saying nothing.\n\nAfter supper Mira walks you out to the pear tree. It is a clear night, and the whole valley is laid out below, forty farms' worth of small lights.\n\n@Mira: They'll want you again. Whoever they are this time. There's always something larger.\n\n@Mira: I'm not going to ask you not to go. I'd think less of you, and then where would I be.\n\nShe pulls a splinter of bark off the tree and turns it in her fingers.\n\n@Mira: But I'm a farmer. I don't know how to care about a thing and not put it in the ground. So I'm asking you straight, the once. When it's done, whatever it is. Is this where you're coming?",
+    "choices": [
+      {
+        "id": "mira3_yes",
+        "label": "\"Yes. Here. Keep the bowl out.\"",
+        "preview": "Give her an answer she can plant.",
+        "aftermath": "She does not say anything. She puts both arms round you and holds on, hard, like someone bracing a gatepost in a wind, and you find that you are holding on just as hard.\n\nFrom the house comes the sound of a boy trying to cheer quietly.\n\n@Mira: Tovin, go to _bed._\n\nShe kisses you once, briskly, as she does everything, and then again, not briskly at all.\n\n@Mira: Now go on. The sooner you're gone, the sooner you're back. I've a field to think about.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "health": 15,
+          "npc.mira_talbot.trust": 3,
+          "world_flags.love_mira": "together",
+          "world_flags.love_partner": "mira",
+          "run_history": "Promised Mira Talbot a homecoming, under the pear tree"
+        }
+      },
+      {
+        "id": "mira3_no",
+        "label": "\"I don't know where I'm coming. I won't lie to you under your own tree.\"",
+        "preview": "It is the truth. It will cost you the bowl.",
+        "aftermath": "She nods, slowly, several times.\n\n@Mira: No. You wouldn't. That's the trouble with you.\n\nShe presses the bit of bark into your hand and folds your fingers over it.\n\n@Mira: Then you're a friend of this house, and there's supper when you pass. I mean it. I'll not be small about it.\n\nShe is not small about it. But the next time you come, there are three bowls.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.mira_talbot.trust": 1,
+          "reputation.honor": 1,
+          "world_flags.love_mira": "friends",
+          "run_history": "Told Mira Talbot the truth, and stayed her friend"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_karr_1",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "Isolde Karr is sitting on an upturned bucket outside her tent with her boots off, darning a sock. She does not get up.\n\n@Karr: If you've come to hire us, I'm dear. If you've come to lecture me, I've had it, and from better.\n\nYou say you came because you saw the banner.\n\n@Karr: Hm.\n\nShe bites off the thread.\n\n@Karr: Ruddock, the other bucket. And the bottle that isn't for the men.\n\nIt is a pale gold wine from somewhere south. She pours it into two tin cups and looks at hers a moment before she drinks.\n\n@Karr: That's the hill I'm going to buy. Or the one next to it. I've a drawing.\n\nShe has. It is in her jerkin with the widows' roll: a square of paper gone soft at the folds, with a house on it, and rows, and in one corner, very small, a dog. She shows it to you as other people show a wound.\n\n@Karr: Twenty years I've been one contract off that hill. You'll notice I'm still here.",
+    "choices": [
+      {
+        "id": "karr1_dog",
+        "label": "\"What's the dog called?\"",
+        "preview": "Of everything on the paper, ask about that.",
+        "aftermath": "She looks at you for a long moment. Then the scarred side of her mouth goes up.\n\n@Karr: Nobody's ever asked about the dog.\n\n@Karr: Sergeant. He's called Sergeant. He doesn't exist yet, and he's the only one in this company who's never argued with me.\n\nShe tops up your cup without being asked.\n\n@Karr: Come by again. There's a second bottle. I don't open it for just anybody.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.isolde_karr.trust": 1,
+          "world_flags.love_karr": "begun",
+          "run_history": "Drank southern wine with Captain Isolde Karr"
+        }
+      },
+      {
+        "id": "karr1_why",
+        "label": "\"Why are you still here, then?\"",
+        "preview": "She told you she is dishonest about herself. Find out how.",
+        "aftermath": "@Karr: Because forty-one households eat on what I earn, and a vineyard feeds one.\n\nIt comes out quickly, like something often said. Then she grimaces.\n\n@Karr: That's the answer I give. The other one is that I don't know who I am sitting down. Go away, you're bad for me.\n\nBut she says, as you go, that there is a second bottle.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.isolde_karr.trust": 1,
+          "world_flags.love_karr": "begun",
+          "run_history": "Drank southern wine with Captain Isolde Karr"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_karr_2",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "The second bottle is better than the first. She opens it with a knife.\n\nIt is late. The camp has gone quiet round you: the picket line shifting, a sentry coughing, Ruddock snoring like a saw. You are both on the ground now, backs against her saddle, close enough to share a blanket and both pretending the night is not cold enough to need to.\n\n@Karr: I'll tell you a thing I've told nobody. I count them.\n\n@Karr: Not the dead. Everyone counts the dead. I count the ones I _liked._ Every person I ever let myself like, in this trade. I've a number.\n\nShe turns the cup in her fingers.\n\n@Karr: And I count how many are left. It's a sum. I'm honest about sums. And the sum says: don't.\n\nShe has turned her head. The scar goes from her temple to her jaw, white in the firelight. She is looking at you like someone reading the price on a thing she had not meant to want.\n\n@Karr: So you see my difficulty.",
+    "choices": [
+      {
+        "id": "karr2_scar",
+        "label": "Touch the scar, lightly, where it starts",
+        "preview": "Ask with your hand.",
+        "aftermath": "She goes absolutely still. Nobody touches the captain of the Gilt Lances.\n\nThen she lets her breath go, and leans her face into your palm, with her eyes shut, as a tired horse leans on a gate.\n\n@Karr: The Carrow. A boy with a billhook. He was more frightened than I was.\n\n@Karr: Damn you. That's the sum gone.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.isolde_karr.trust": 2,
+          "world_flags.love_karr": "spoken",
+          "run_history": "Sat late by Isolde Karr's fire"
+        }
+      },
+      {
+        "id": "karr2_sum",
+        "label": "\"Then add one. I'm no good at being careful either.\"",
+        "preview": "Meet arithmetic with arithmetic.",
+        "aftermath": "@Karr: That's the worst reasoning I ever heard.\n\nShe pulls the blanket over both of you with one hard, practical jerk.\n\n@Karr: I'm cold, that's all. Don't flatter yourself.\n\nShe is asleep on your shoulder inside a quarter of an hour, like a woman who has not slept beside anyone in twenty years and has just remembered how.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.isolde_karr.trust": 2,
+          "world_flags.love_karr": "spoken",
+          "run_history": "Sat late by Isolde Karr's fire"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_karr_3",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "She has the drawing out on the camp table, and a stub of pencil, and she does not look up when you come in.\n\n@Karr: Shut the flap. I'm doing something stupid and I'd as soon not have witnesses.\n\nShe is drawing. Next to the house, by the door, where there was nothing, she has put in a bench. It is a bad drawing. It is clearly a bench for two.\n\n@Karr: I pay in advance. You know that about me. I never ask a soul to go anywhere on a promise.\n\nShe turns the paper round and pushes it across.\n\n@Karr: So. There's the hill. There's the house, there's Sergeant. I can't pay you, there's nothing in it but work and weather, and I'm told I'm hard to live with. I'm told it by sixty people daily.\n\nHer hand is flat on the table. It is not quite steady.\n\n@Karr: When this is over. If there's an over. I'm asking. I've not asked anybody anything since I was nineteen, so I've likely done it wrong.",
+    "choices": [
+      {
+        "id": "karr3_yes",
+        "label": "Take the pencil, and draw a second dog",
+        "preview": "Yes.",
+        "aftermath": "She looks at it. It is, if anything, a worse dog than hers.\n\n@Karr: What's that one called?\n\nCorporal, you tell her. Somebody has to argue with the sergeant.\n\nIsolde Karr laughs until she has to sit down on the cot, and then she pulls you down next to her by the front of your coat, and for some time after that the Gilt Lances manage without their captain.\n\nIn the morning she folds the drawing in half, tears it carefully down the fold, and puts the half with the bench on it inside your shirt.\n\n@Karr: In advance. Don't lose it. And don't die, I've costed you in.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "health": 15,
+          "npc.isolde_karr.trust": 3,
+          "inventory_add": "Half a Drawing of a Vineyard",
+          "world_flags.love_karr": "together",
+          "world_flags.love_partner": "karr",
+          "run_history": "Was asked to a vineyard by Isolde Karr, and said yes"
+        }
+      },
+      {
+        "id": "karr3_no",
+        "label": "\"Isolde. I'd be one more on your count. I won't do that to you.\"",
+        "preview": "Refuse her, kindly. She will take it like a soldier.",
+        "aftermath": "@Karr: Ah.\n\nShe turns the paper back round and looks at the bench.\n\n@Karr: Well. That's arithmetic. I can't quarrel with arithmetic.\n\nShe does not rub the bench out. She pours two cups, and pushes one to you, and her hand is perfectly steady now, which is how you know what it cost.\n\n@Karr: There's a bucket here whenever you want it. I mean that. I've few enough people I can drink the good bottle with.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.isolde_karr.trust": 1,
+          "reputation.honor": 1,
+          "world_flags.love_karr": "friends",
+          "run_history": "Turned down Isolde Karr, and kept her friendship"
+        }
+      }
+    ]
+  }
+]

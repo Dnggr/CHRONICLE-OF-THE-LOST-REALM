@@ -9,8 +9,11 @@ import '../models/character_state.dart';
 import '../models/scene_log_entry.dart';
 import '../models/scene_node.dart';
 import '../models/world_history.dart';
+import '../data/enemies.dart';
+import 'battle.dart';
 import 'condition_evaluator.dart';
 import 'dice_roller.dart';
+import 'choice_effects.dart';
 import 'legacy_engine.dart';
 import 'save_manager.dart';
 
@@ -64,6 +67,11 @@ class GameController extends ChangeNotifier {
   /// beat rather than a flicker. Both of those are handled in
   /// [selectChoice] below.
   bool isSelectingChoice = false;
+
+  /// Non-null while a fight is on screen; [_battleChoice] is the choice
+  /// that started it and says where winning or fleeing leads.
+  Battle? battle;
+  SceneChoice? _battleChoice;
 
   GameController({
     required this.sceneRepository,
@@ -254,14 +262,6 @@ class GameController extends ChangeNotifier {
     // directly after state has changed.
     if (!availableChoices.contains(choice)) return;
 
-    // A JSON author can forget a `gold >= N` condition. Keep the story
-    // data friendly, but enforce the economy here as a final safeguard so
-    // an unaffordable negative delta can never create negative gold.
-    final goldDelta = choice.effects['gold'];
-    if (goldDelta is num && activeCharacter.gold + goldDelta.toInt() < 0) {
-      return;
-    }
-
     // PROBLEM (UI pass, this session): this used to be set AFTER the
     // first notifyListeners() below, so the very first frame SceneScreen
     // drew after a tap had no idea which of possibly several buttons
@@ -293,46 +293,7 @@ class GameController extends ChangeNotifier {
       // three more key prefixes, all still going through this one
       // effects-application block so there's still exactly one place
       // choice consequences get applied, not several.
-      choice.effects.forEach((key, value) {
-        if (key.startsWith('world_flags.')) {
-          final flagKey = key.substring('world_flags.'.length);
-          LegacyEngine.applyFlagEffect(world, flagKey, value);
-        } else if (key == 'run_history') {
-          activeCharacter.runHistory.add(value as String);
-        } else if (key.startsWith('reputation.')) {
-          // value is a DELTA (e.g. -2, +5), not an absolute value - so
-          // repeated choices accumulate naturally instead of overwriting.
-          final track = key.substring('reputation.'.length);
-          final delta = (value as num).toInt();
-          activeCharacter.reputation[track] =
-              (activeCharacter.reputation[track] ?? 0) + delta;
-        } else if (key.startsWith('npc.') && key.endsWith('.trust')) {
-          final npcId = key.substring(4, key.length - '.trust'.length);
-          final delta = (value as num).toInt();
-          activeCharacter.npcTrust[npcId] =
-              (activeCharacter.npcTrust[npcId] ?? 0) + delta;
-        } else if (key.startsWith('npc.') && key.endsWith('.status')) {
-          final npcId = key.substring(4, key.length - '.status'.length);
-          activeCharacter.npcStatus[npcId] = value as String;
-        } else if (key == 'gold') {
-          // PROBLEM: several Harvest Failure choices promise a gold cost
-          // in their label ("-15 Gold") but nothing applied it - effects
-          // only understood world_flags/run_history/reputation/npc keys.
-          // SOLUTION: a plain numeric delta on character.gold, same
-          // pattern as every other numeric effect here.
-          final delta = (value as num).toInt();
-          activeCharacter.gold += delta;
-        } else if (key == 'inventory_add') {
-          // PROBLEM: Old Hendrik's aftermath scenes hand the player a
-          // physical keepsake (his toolkit if he lived, his whetstone if
-          // he didn't) - narratively real, but nothing applied it to the
-          // save data, so "inheriting" his tools was prose with no
-          // mechanical weight behind it.
-          // SOLUTION: appends a single item name to inventory, same
-          // list Archetype/EquipmentKit starting gear already populates.
-          activeCharacter.inventory.add(value as String);
-        }
-      });
+      applyChoiceEffects(activeCharacter, world, choice.effects);
 
       if (choice.isFatal) {
         await minFeedback;
@@ -340,10 +301,20 @@ class GameController extends ChangeNotifier {
         return;
       }
 
+      if (choice.battle != null) {
+        await minFeedback;
+        _battleChoice = choice;
+        battle = Battle(
+          hero: activeCharacter,
+          enemy: Enemies.all[choice.battle]!,
+        );
+        return;
+      }
+
       String nextSceneId;
       if (choice.hasStatCheck) {
-        final modifier =
-            activeCharacter.attributes[choice.requiredAttribute!] ?? 0;
+        final modifier = attributeModifier(
+            activeCharacter.attributes[choice.requiredAttribute!] ?? 10);
         final result = diceRoller.check(
           modifier: modifier,
           difficultyClass: choice.difficultyClass!,
@@ -381,7 +352,7 @@ class GameController extends ChangeNotifier {
         await _handleDeath(
           activeCharacter.age >= activeCharacter.maxAge
               ? 'Old age'
-              : 'Wounds sustained',
+              : (choice.fatalCause ?? 'Wounds sustained'),
         );
         return;
       }
@@ -399,6 +370,39 @@ class GameController extends ChangeNotifier {
       isSelectingChoice = false;
       notifyListeners();
     }
+  }
+
+  void battleAct(void Function(Battle) action) {
+    final fight = battle;
+    if (fight == null || fight.over) return;
+    action(fight);
+    notifyListeners();
+  }
+
+  Future<void> finishBattle() async {
+    final fight = battle;
+    final choice = _battleChoice;
+    final activeCharacter = character;
+    if (fight == null || choice == null || activeCharacter == null) return;
+    if (!fight.over) return;
+    battle = null;
+    _battleChoice = null;
+    if (fight.lost) {
+      await _handleDeath(fight.enemy.deathCause);
+      return;
+    }
+    if (sceneLog.isNotEmpty) {
+      sceneLog.last.chosenAftermath = fight.won
+          ? choice.aftermath
+          : (choice.aftermathFailure ?? choice.aftermath);
+    }
+    activeCharacter.currentSceneId = fight.won
+        ? choice.outcomeSuccessNode
+        : (choice.outcomeFailNode ?? choice.outcomeSuccessNode);
+    _loadCurrentScene();
+    await SaveManager.saveRun(activeCharacter);
+    _appendCurrentSceneToLog();
+    notifyListeners();
   }
 
   Future<void> _handleDeath(String cause) async {

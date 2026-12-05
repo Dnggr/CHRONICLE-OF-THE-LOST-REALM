@@ -34,6 +34,11 @@ class SceneChoice {
   final Map<String, dynamic> effects;
 
   /// If true, taking this choice ends the current run in death.
+  /// Enemy id from lib/data/enemies.dart. Taking this choice starts a
+  /// turn-based fight: win goes to outcomeSuccessNode, fleeing goes to
+  /// outcomeFailNode, losing is death.
+  final String? battle;
+
   final bool isFatal;
   final String? fatalCause;
 
@@ -49,6 +54,7 @@ class SceneChoice {
     this.aftermath,
     this.aftermathFailure,
     this.effects = const {},
+    this.battle,
     this.isFatal = false,
     this.fatalCause,
   });
@@ -66,6 +72,7 @@ class SceneChoice {
       aftermath: json['aftermath'] as String?,
       aftermathFailure: json['aftermathFailure'] as String?,
       effects: (json['effects'] as Map?)?.cast<String, dynamic>() ?? const {},
+      battle: json['battle'] as String?,
       isFatal: json['isFatal'] as bool? ?? false,
       fatalCause: json['fatalCause'] as String?,
     );

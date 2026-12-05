@@ -2,7 +2,7 @@
   {
     "sceneId": "prologue_start",
     "illustrationId": "king_honors_hero",
-    "narrative": "Every road out of the Realm begins with a reason to leave. Yours is not the same as anyone else's.\n\nBefore the Salt Road, before the failing fields, before the first person asks what you will sacrifice for a stranger—there is the life that taught you how to answer.",
+    "narrative": "Nobody sets out to be written down.\n\nThere is a book in the Capital, bound in black oak, as thick as a man's forearm. It holds a thousand years of who lived in the Realm and how they ended: a name, a year, and one line apiece. _Held the ford at Cray. Was kind to horses. Ruled through fear, not law._ The clerks call it the Chronicle. Most people will never see it. All of them are going into it.\n\nYour line is not written yet.\n\nIt begins as everyone's does, somewhere small, on an ordinary morning, with a reason to leave. A field going yellow in the wrong month. A door you could not stay behind. Someone who asked you for something, or failed to.\n\nBefore the Salt Road, before the first stranger asks what you will give up for them, there is the life that taught you how to answer.",
     "choices": [
       {
         "id": "begin_wanderer",
@@ -45,40 +45,57 @@
         "label": "Remember why your company wants you dead",
         "condition": "origin.mercenary == true",
         "outcomeSuccessNode": "prologue_mercenary_intro"
+      },
+      {
+        "id": "begin_orc",
+        "label": "Remember who answers for you",
+        "condition": "origin.orc == true",
+        "outcomeSuccessNode": "prologue_orc_intro"
+      },
+      {
+        "id": "begin_demon",
+        "label": "Remember the name you chose",
+        "condition": "origin.demon == true",
+        "outcomeSuccessNode": "prologue_demon_intro"
       }
     ]
   },
   {
     "sceneId": "prologue_village",
     "illustrationId": "outskirt_village",
-    "narrative": "The road out of your village splits at an old stone marker. To the west, smoke rises from the direction of a burned-out shrine the locals no longer speak of. To the east, a merchant caravan struggles to right an overturned cart.",
+    "narrative": "By morning the rain has gone through, and the Salt Road steams.\n\nA mile on, it splits at an old stone marker, worn so smooth that the two names cut into it can only be read with a thumb. East runs the cart road, down to the farms. West, a sheep track climbs to a hill with something burnt on top of it: a few black pillars against the sky, where the locals say there was a shrine once, and then change the subject.\n\nOn the cart road, forty yards off, there is shouting.\n\nA merchant's wagon has gone over in the mud with a wheel in the ditch. Three carters are heaving at it from three different directions. A mule has sat down. The caravan master, a small man in a good coat, is standing on a crate giving orders nobody can hear, and every crate that slides off the load makes all of them shout louder.\n\nUnder the shouting, they are frightened. You can hear it. This is a month's goods, and the road behind them is not safe after dark, and there are crows on the marker stone.",
     "narrativeVariants": {
-      "flags.sun_temple_destroyed == true": "The road out of your village splits at an old stone marker, one arm pointing toward the ruin of the Sun Temple - the one your childhood hero is said to have destroyed. To the east, a merchant caravan struggles to right an overturned cart."
+      "flags.sun_temple_destroyed == true": "By morning the rain has gone through, and the Salt Road steams.\n\nA mile on, it splits at an old stone marker. East runs the cart road, down to the farms. West, a sheep track climbs to the ruin of the Sun Temple.\n\nYou grew up on that story. Everyone your age did. The hero who burned it is the one you played at being, in the yard, with a stick. Half the village called him a saint and the other half spat. Nobody ever told you what he was like.\n\nOn the cart road, forty yards off, there is shouting.\n\nA merchant's wagon has gone over in the mud with a wheel in the ditch. Three carters are heaving at it from three different directions. A mule has sat down. The caravan master, a small man in a good coat, is standing on a crate giving orders nobody can hear.\n\nUnder the shouting, they are frightened. This is a month's goods, and the road behind them is not safe after dark."
     },
     "choices": [
       {
         "id": "help_caravan_presence",
-        "label": "Talk the frightened merchants into calm and organize the lift (Charisma check)",
+        "label": "Get in among them. One voice, one count, everybody lifts on three",
         "requiredAttribute": "charisma",
         "difficultyClass": 12,
         "outcomeSuccessNode": "prologue_altar_blessing",
         "outcomeFailNode": "prologue_altar_curse",
         "effects": {
           "run_history": "Helped the merchant caravan on the village road"
-        }
+        },
+        "preview": "Frightened people will follow anyone who sounds sure.",
+        "aftermath": "You do not shout. You walk up to the biggest carter and put his hands where they ought to go, and then the next, and by the time you say _on three_ they are all looking at you.\n\nIt comes up on the second heave, with a sound like a boot out of a bog.",
+        "aftermathFailure": "You shout. So does everybody else. For one moment they do all lift together, and it is the wrong moment, and the wagon comes up and keeps going and lies down on its other side.\n\nA crate bursts. In the scramble somebody is very close against you, briefly, and then is not."
       },
       {
         "id": "help_caravan_royal",
-        "label": "Invoke House Aldric's name and order the road cleared",
+        "label": "\"In the name of House Aldric. You, you and you: that side. Lift.\"",
         "condition": "origin.royal == true",
         "outcomeSuccessNode": "prologue_altar_blessing",
         "effects": {
           "run_history": "Used the Aldric name to clear the caravan road"
-        }
+        },
+        "preview": "You were taught this voice before you could read.",
+        "aftermath": "It works. It always works. Three grown men stop arguing and do as they are told by someone half their age in a plain cloak, because of how the words were said.\n\nThe wagon comes upright. The caravan master gets down off his crate and bows, and does not quite meet your eyes. You notice that you have just done to these men what you watched your father do to a room."
       },
       {
         "id": "help_caravan_vampire",
-        "label": "Meet the caravan master's eyes and quietly compel him to calm (Charisma check)",
+        "label": "Catch the caravan master's eye, and hold it, and tell him he is calm",
         "condition": "origin.vampire == true",
         "requiredAttribute": "charisma",
         "difficultyClass": 10,
@@ -86,65 +103,152 @@
         "outcomeFailNode": "prologue_altar_curse",
         "effects": {
           "run_history": "Used unnatural charm on the caravan master"
-        }
+        },
+        "preview": "It is not persuasion. You know that.",
+        "aftermath": "His face goes smooth. He steps down off the crate and begins giving quiet, sensible orders in a voice that is not entirely his.\n\nThe wagon comes upright. He thanks you warmly. He will have a headache by evening, and a dream he cannot account for, and he will never know he was robbed of twenty minutes of his own fear.",
+        "aftermathFailure": "He looks back at you. Something in him, older than his good coat, knows what is looking.\n\n@Caravan Master: Get away from me.\n\nHe says it quietly. The carters hear it anyway. In the confusion that follows the wagon goes over a second time, and somebody is very close against you, briefly, and then is not."
       },
       {
         "id": "visit_ruin",
-        "label": "Walk west toward the ruined shrine instead",
-        "outcomeSuccessNode": "prologue_ruin_visit"
+        "label": "Leave them to it. Take the sheep track, up to the burnt hill",
+        "outcomeSuccessNode": "prologue_ruin_visit",
+        "preview": "It is not your wagon.",
+        "aftermath": "You go up through wet bracken. The shouting follows you for a long way, and then a rise of ground cuts it off, all at once, like a door closing."
       }
     ]
   },
   {
     "sceneId": "prologue_altar_blessing",
     "illustrationId": null,
-    "narrative": "Your steady voice cuts through the panic. Within minutes the cart is upright, the goods secured, and the caravan master presses a few coins into your hand along with a word of thanks that spreads ahead of you on the road.\n\n+ Gold, 5\n+ Reputation with local merchants",
+    "narrative": "The caravan master counts his crates twice. All there. He takes his hat off, puts it on again, and does not seem to know what to do with his hands until he remembers that he is a merchant, and reaches for his purse.\n\n@Caravan Master: I don't know your name, and I'd rather not, I'm no good with them. But I'll know your face. I'm on this road spring and autumn, and I talk. Gods help me, I talk to everyone.\n\nHe presses coins into your palm and closes your fingers over them himself.\n\n@Caravan Master: Take it. Don't be noble at me, I've had a morning.\n\nThe mule gets up, of its own accord, now that nobody needs it to.\n\nThe carters nod to you as they pass. One of them, the big one, touches his cap. It is a small thing. You find you go on thinking about it for some way up the hill.",
     "choices": [
       {
         "id": "continue_1",
-        "label": "Continue toward the capital",
-        "outcomeSuccessNode": "prologue_ruin_visit"
+        "label": "Pocket the coins and take the sheep track up to the burnt hill",
+        "outcomeSuccessNode": "prologue_ruin_visit",
+        "effects": {
+          "gold": 5,
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },
   {
     "sceneId": "prologue_altar_curse",
     "illustrationId": null,
-    "narrative": "Your attempt to organize the lift only adds to the chaos. A crate slips, and in the scramble a masked figure in the crowd lifts your coin pouch clean before vanishing down a side street.\n\n- Gold, 10",
+    "narrative": "When the wagon is finally righted, by the carters, without you, you put your hand to your belt and find a neat cut strap and nothing on the end of it.\n\nNobody saw. Or everybody did. But up the lane, going a little too fast for someone with nowhere to be, is a thin figure in a coat too big for it.\n\nA carter with a split lip glances at the strap, and then at you, and shrugs. There is no malice in it.\n\n@Carter: Road's like that this year. It was never, before. You'd leave a cart overnight.\n\nHe spits, carefully, away from you.\n\n@Carter: Folk are hungry. It makes them quick.\n\nYou stand in the mud with a lighter belt and a first, small lesson: that meaning well and doing good are different trades, and you have only served your time at one of them.",
     "choices": [
       {
         "id": "continue_2",
-        "label": "Shake it off and continue toward the capital",
-        "outcomeSuccessNode": "prologue_ruin_visit"
+        "label": "Tie off the cut strap and take the sheep track up the hill",
+        "outcomeSuccessNode": "prologue_ruin_visit",
+        "effects": {
+          "gold": -10
+        }
+      },
+      {
+        "id": "prologue_chase_cutpurse",
+        "label": "Run him down",
+        "preview": "Your first fight. He has a knife, and you can be hurt.",
+        "battle": "cutpurse",
+        "aftermath": "He hears you coming and turns at the stile, with a little knife held out in front of him in both hands, like something he is afraid of.",
+        "aftermathFailure": "He hears you coming and turns at the stile, with a little knife held out in both hands. It is a small knife. It is still a knife, and you find that you do not want your purse that much.",
+        "outcomeSuccessNode": "prologue_cutpurse_caught",
+        "outcomeFailNode": "prologue_ruin_visit",
+        "effects": {
+          "run_history": "Chased a cutpurse on the Salt Road"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "prologue_cutpurse_caught",
+    "illustrationId": null,
+    "narrative": "He sits down in the nettles, all at once, holding his arm. The knife is in the ditch. Close to, he is perhaps fifteen, and the coat was a grown man's: his father's, at a guess, and his father not wearing it any more.\n\nYour purse is inside his shirt. He gets it out himself and holds it up to you without being asked, and then he does a thing you were not ready for. He flinches, and shuts his eyes, and waits.\n\nSomebody taught him what comes next. It was not the first time he was caught.\n\n@Boy: There's two little ones at home. I'm not saying it so you'll go easy. I'm only saying.\n\nThe purse is in your hand. It is exactly as heavy as it was this morning. You beat a starving child in a fight, and you are, you notice, breathing hard, and bleeding a little, and rather pleased with yourself. The last of those is the one you will remember.",
+    "choices": [
+      {
+        "id": "cutpurse_keep",
+        "label": "Take your purse and go. \"Find another road.\"",
+        "preview": "It is yours. He would have left you with nothing.",
+        "aftermath": "He does not thank you for not hitting him. He simply gets up, watching your hands, and goes over the stile and away across the field, not running, holding his arm.",
+        "outcomeSuccessNode": "prologue_ruin_visit",
+        "effects": {
+          "world_flags.prologue_cutpurse": "kept"
+        }
+      },
+      {
+        "id": "cutpurse_share",
+        "label": "Count half of it out into his hand",
+        "preview": "You will be poorer. Two little ones will eat.",
+        "aftermath": "He stares at the coins. Then at you. His whole face is working at it, trying to find the trick.\n\n@Boy: What d'you want for it?\n\nNothing, you tell him. He does not believe you. He takes it anyway, and at the stile he turns and looks back, once, like a person looking at something that does not fit with what he knows.",
+        "outcomeSuccessNode": "prologue_ruin_visit",
+        "effects": {
+          "gold": -5,
+          "reputation.honor": 1,
+          "reputation.commonfolk": 1,
+          "world_flags.prologue_cutpurse": "shared",
+          "run_history": "Beat a cutpurse on the Salt Road, and gave him half the purse"
+        }
       }
     ]
   },
   {
     "sceneId": "prologue_ruin_visit",
     "illustrationId": "ruined_watchtower",
-    "narrative": "Blackened pillars rise from the hillside, all that remains of the old shrine. Local children dare each other to spend a night among the ruins; none ever have.",
+    "narrative": "The hill is higher than it looked, and quieter.\n\nNothing has been built here since the fire. Seven pillars are standing, black to the height of a man and grey above, where the rain has had them. The floor between is cracked flagstone with grass in the cracks, and on the grass, here and there, small things: a knot of thread, a child's wooden horse, a heel of bread gone green.\n\nSomebody still comes up. Not to pray. To leave things.\n\nThe village children, you were told once, dare each other to spend a night here. None ever has.\n\nIn the far corner, where a wall has come down, something moves. It is the wrong size for a fox.",
     "narrativeVariants": {
-      "flags.sun_temple_destroyed == true": "Blackened pillars rise from the hillside - the Sun Temple, burned twenty years past by a hero whose name is still spoken in this village, in equal parts reverence and fear. A weathered marker nearby reads only: here he knelt, before the end."
+      "flags.sun_temple_destroyed == true": "The hill is higher than it looked, and quieter.\n\nThe Sun Temple burned twenty years ago, and nothing has been built here since. Seven pillars are standing, black to the height of a man and grey above. On the grass between them lie small things: a knot of thread, a child's wooden horse.\n\nBy the fallen gate stands a marker, newer than the rest, already weathered. Somebody paid a mason for it. It gives no name. It says only: _here he knelt, before the end._\n\nYou stand a while in front of that. All your childhood he was a man with a torch. Nobody ever said he knelt.\n\nIn the far corner, where a wall has come down, something moves. It is the wrong size for a fox."
     },
     "choices": [
       {
         "id": "search_ruin",
-        "label": "Step closer to whatever's moving in the rubble",
+        "label": "Go toward it, slowly, with your hands where it can see them",
+        "preview": "Whatever lives here has been left alone a long time.",
         "outcomeSuccessNode": "prologue_ruin_encounter"
+      },
+      {
+        "id": "ruin_leave_offering",
+        "label": "First, leave something of your own among the offerings",
+        "preview": "You have little. That seems to be the custom.",
+        "aftermath": "A button would do, or a crust. You find you have put down the thing you could least spare, and you do not pick it up again.\n\nThere is no feeling of being answered. There is only the wind in the pillars, and the sense, when you straighten, that the thing in the corner has stopped moving in order to watch.",
+        "outcomeSuccessNode": "prologue_ruin_encounter",
+        "effects": {
+          "reputation.honor": 1,
+          "world_flags.prologue_left_offering": true,
+          "run_history": "Left an offering at the burnt shrine on the hill"
+        }
       }
     ]
   },
   {
     "sceneId": "prologue_ruin_encounter",
     "illustrationId": null,
-    "narrative": "Something moves between the fallen stones - not rubble, not wind. A gaunt shape uncurls itself and watches you with two mismatched eyes, one gold, one clouded white.\n\n@Stray: You are not one of the temple's. Why do you come here?\n\nIts voice is dry, like pages turning.\n\n@You: I heard there was something to find in these ruins.\n\n@Stray: Everyone hears that. _Almost none of them mean it._\n\nThe creature studies you a moment longer, then steps aside from a half-buried door you hadn't noticed.",
+    "narrative": "It uncurls from the rubble joint by joint: gaunt, grey, the shape of a dog that somebody described to a person who had never seen one. It has two eyes that do not match. One is gold. The other is clouded white, like a coin left in a fire.\n\n@Stray: You are not one of the temple's.\n\nIts voice is dry, like pages turning.\n\n@Stray: They smelled of lamp oil and being right. You smell of rain. Why do you come here?\n\nYou say that you heard there was something to find in the ruins.\n\n@Stray: Everyone hears that. _Almost none of them mean it._\n\nIt looks at you a while longer with the gold eye, and then, for a shorter time, with the white one. You have the feeling that the second look saw more.\n\n@Stray: There is a book, in a city, that will hold one line about you. I have read the ones before yours. I should like, this once, to be surprised.\n\nIt steps aside. Behind it, half buried in the fallen wall, is a door you would swear had not been there.",
     "choices": [
       {
         "id": "enter_door",
         "label": "Step through the door",
-        "outcomeSuccessNode": "chapter1_harvest_intro"
+        "preview": "It opens on daylight, and a road going down.",
+        "outcomeSuccessNode": "chapter1_harvest_intro",
+        "effects": {
+          "run_history": "Passed the burnt shrine and its keeper on the way to the farms"
+        }
+      },
+      {
+        "id": "ruin_ask_line",
+        "label": "\"What did the lines before mine say?\"",
+        "preview": "It has read them.",
+        "aftermath": "@Stray: The same few things. _Meant well. Arrived late. Was brave once, in the wrong place._\n\nIt yawns, showing a great many teeth, none of them quite the right shape.\n\n@Stray: And now and then, very rarely, one I had to read twice. Go on. The door will not stay.",
+        "outcomeSuccessNode": "chapter1_harvest_intro",
+        "effects": {
+          "world_flags.prologue_asked_stray": true,
+          "run_history": "Asked the keeper of the burnt shrine what the Chronicle says of the dead"
+        }
       }
-    ]
+    ],
+    "narrativeVariants": {
+      "flags.prologue_left_offering == true": "It uncurls from the rubble joint by joint: gaunt, grey, the shape of a dog that somebody described to a person who had never seen one. One eye is gold. The other is clouded white, like a coin left in a fire.\n\n@Stray: You left something.\n\nIts voice is dry, like pages turning. It has not looked toward the offerings. It did not need to.\n\n@Stray: The temple's people never did. They took. Twenty years I have kept this hill, and the ones who bring things are always the ones with nothing. I have not worked out why. I am not sure I want to.\n\nIt looks at you with the gold eye, and then, for a shorter time, with the white one. You have the feeling that the second look saw more.\n\n@Stray: There is a book, in a city, that will hold one line about you. I have read the ones before yours. I should like, this once, to be surprised.\n\nIt steps aside. Behind it, half buried in the fallen wall, is a door you would swear had not been there."
+    }
   },
   {
     "sceneId": "prologue_civilian_intro",
@@ -154,7 +258,7 @@
       {
         "id": "civilian_answer_call",
         "label": "Go where the fields are failing",
-        "outcomeSuccessNode": "prologue_roadside_camp",
+        "outcomeSuccessNode": "origin_civilian_table",
         "effects": {
           "run_history": "Answered a farmer's warning about failing fields"
         }
@@ -179,12 +283,12 @@
   {
     "sceneId": "prologue_elf_intro",
     "illustrationId": null,
-    "narrative": "You have watched kingdoms call their disasters unprecedented, then repeat the same old mistake with newer banners. The wind from the Hollow Reaches carries a dry, wrong taste—the memory of a blight your people named long before Aldric's line.\n\nAt the boundary stone, a young human couple has tied red thread around a dead branch for luck. You do not tell them the old name for the sickness. Some knowledge is a blade; some is only weight.\n\nYou take your bow from its case. Old knowledge is only wisdom if it is used before the graveyard fills.",
+    "narrative": "You have watched kingdoms call their disasters unprecedented, then repeat the same old mistake with newer banners. The wind from the Hollow Reaches carries a dry, wrong taste, the memory of a blight your people named long before Aldric's line.\n\nAt the boundary stone, a young human couple has tied red thread around a dead branch for luck. You do not tell them the old name for the sickness. Some knowledge is a blade; some is only weight.\n\nYou take your bow from its case. Old knowledge is only wisdom if it is used before the graveyard fills.",
     "choices": [
       {
         "id": "elf_follow_blight",
         "label": "Trace the blight-wind toward the lowlands",
-        "outcomeSuccessNode": "prologue_roadside_camp",
+        "outcomeSuccessNode": "origin_elf_boundary",
         "effects": {
           "run_history": "Followed an ancient blight-wind toward the lowlands"
         }
@@ -199,7 +303,7 @@
       {
         "id": "dwarf_answer_miller",
         "label": "Take the road with your tools",
-        "outcomeSuccessNode": "prologue_roadside_camp",
+        "outcomeSuccessNode": "origin_dwarf_forge",
         "effects": {
           "run_history": "Set out to answer a miller's call for help"
         }
@@ -214,7 +318,7 @@
       {
         "id": "vampire_leave_inn",
         "label": "Follow the scent of fear toward the farms",
-        "outcomeSuccessNode": "prologue_roadside_camp",
+        "outcomeSuccessNode": "origin_vampire_inn",
         "effects": {
           "run_history": "Followed the first signs of famine from a roadside inn"
         }
@@ -229,7 +333,7 @@
       {
         "id": "mercenary_take_contract",
         "label": "Head for the threatened granary",
-        "outcomeSuccessNode": "prologue_roadside_camp",
+        "outcomeSuccessNode": "origin_mercenary_scout",
         "effects": {
           "run_history": "Took the road to a village threatened by hunger"
         }

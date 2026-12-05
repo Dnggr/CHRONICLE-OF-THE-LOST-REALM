@@ -5,12 +5,16 @@
     "arcTitle": "Arc VII · The Foreign Invasion",
     "nodeType": "world",
     "illustrationId": null,
-    "narrative": "The first ships appear as black scratches on the Salt Sea. The harbor office calls them merchants until the third vessel lowers no colors at all. Harbormaster Sten Quill keeps his spyglass trained on them.\n\n@Sten: They do not sail like anyone I know. That is worse than sailing like an enemy.\n\nCoastal Elder Maren Wick is already sending children inland.",
+    "narrative": "The road ends at Brinehithe because everything does. Past the last house there is a shingle bank, a stone mole, and then the Salt Sea, grey as a knife that has been used on fish.\n\nYou smell the town before you see it: tar, smokehouses, wet rope. A bell is ringing somewhere above the roofs, two strokes and a pause, two strokes and a pause, and nobody in the street looks up. A woman gutting herring on her doorstep finishes the fish in her hand, wipes the knife on her apron, and only then goes down to move her baskets above the weed line. The bell is not an alarm, you gather. It is the tide going out, said aloud.\n\nOn the mole a narrow man in a harbormaster's cap has a spyglass on the horizon, and has had for some time. There is a cup at his elbow with a skin on it. Three black scratches sit on the line where the sea stops. As you watch, a fourth comes up beside them.\n\n@Sten: The office has them entered as merchants. I entered them myself, yesterday, when there were two.\n\nHe does not lower the glass.\n\n@Sten: Merchants show colors. A merchant wants you to know whose cargo you are paying for. Those have shown me nothing since dawn. They do not sail like anyone I know, and that is worse than sailing like an enemy.\n\nBehind you, at the top of the shingle, an old woman in a tarred coat is lifting children into a hay cart. She does it without hurry, like someone stacking loaves she has already counted. A girl hands her a cup. She thanks the girl, sets the cup on the tailboard, and forgets it.",
+    "narrativeVariants": {
+      "flags.succession_crisis_outcome == 'civil_war'": "The road ends at Brinehithe because everything does. Past the last house there is a shingle bank, a stone mole, and then the Salt Sea, grey as a knife that has been used on fish.\n\nYou smell the town before you see it: tar, smokehouses, wet rope. A bell is ringing somewhere above the roofs, two strokes and a pause, two strokes and a pause, and nobody in the street looks up. A woman gutting herring on her doorstep finishes the fish in her hand, wipes the knife on her apron, and only then goes down to move her baskets above the weed line. The bell is not an alarm, you gather. It is the tide going out, said aloud.\n\nFor two days you have been walking against soldiers. They were going east, toward the capital and toward each other, under three different badges, and none of them asked where you were bound. Nobody is bound for the coast this year. That is how you know the coast is on its own.\n\nOn the mole a narrow man in a harbormaster's cap has a spyglass on the horizon, and has had for some time. There is a cup at his elbow with a skin on it. Three black scratches sit on the line where the sea stops. As you watch, a fourth comes up beside them.\n\n@Sten: The office has them entered as merchants. I entered them myself, yesterday, when there were two.\n\nHe does not lower the glass.\n\n@Sten: Merchants show colors. A merchant wants you to know whose cargo you are paying for. Those have shown me nothing since dawn. They do not sail like anyone I know, and that is worse than sailing like an enemy.\n\nBehind you, at the top of the shingle, an old woman in a tarred coat is lifting children into a hay cart. She does it without hurry, like someone stacking loaves she has already counted. A girl hands her a cup. She thanks the girl, sets the cup on the tailboard, and forgets it."
+    },
     "choices": [
       {
         "id": "invasion_lore",
-        "label": "Ask Sten what the ships are carrying",
-        "outcomeSuccessNode": "event6_unify",
+        "label": "Ask the harbormaster what the ships are carrying",
+        "preview": "A man who has looked at ships for forty years.",
+        "outcomeSuccessNode": "event6_sten_lore",
         "effects": {
           "world_flags.invasion_lore_known": true,
           "run_history": "Learned the strange Salt Sea ships match no known navy"
@@ -18,8 +22,9 @@
       },
       {
         "id": "invasion_help_maren",
-        "label": "Help Maren Wick organize the first evacuation",
-        "outcomeSuccessNode": "event6_unify",
+        "label": "Go up the shingle and take the other end of whatever the old woman is lifting",
+        "preview": "Work first. She looks like she would prefer it.",
+        "outcomeSuccessNode": "event6_evacuation",
         "effects": {
           "npc.maren_wick.trust": 2,
           "reputation.commonfolk": 1,
@@ -28,8 +33,9 @@
       },
       {
         "id": "invasion_wait",
-        "label": "Wait for the court's official answer",
-        "outcomeSuccessNode": "event6_unify",
+        "label": "Find the harbor office and ask what the court has said",
+        "preview": "Somebody must be in charge of this.",
+        "outcomeSuccessNode": "event6_harbour_office",
         "effects": {
           "run_history": "Waited for official word about the strange sails"
         }
@@ -37,41 +43,445 @@
     ]
   },
   {
+    "sceneId": "event6_sten_lore",
+    "illustrationId": null,
+    "narrative": "He hands you the glass without being asked, which you will learn is the most he ever says to anyone.\n\nThe ships jump close. They are long and high-sided, planked the wrong way round, each strake tucked under the one above it instead of over. The sails are a dull red that has not faded in patches the way dyed sail does. There are no pennants, no figureheads, no name on any bow that you can find.\n\n@Sten: Forty years I have kept the book. Every hull that crossed the bar, where from, where bound, what she drew. I do not ask their business. Their business is not mine. Their draught is.\n\nHe takes a ledger from inside his coat. It is warm from him. The last page has four entries in a neat hand, and in each of them the column headed _Whence_ is empty.\n\n@Sten: You asked what they carry. Watch the waterline when they come about. A hull full of cargo sits still. A hull full of people moves, because they all go to one rail to look at the land.\n\nYou watch. The nearest ship turns, slowly. Her whole near side dips, like a head bowing.\n\n@Sten: I would rather leave a column empty than put a guess in it. A guess in a ledger is a fact in ten years.",
+    "choices": [
+      {
+        "id": "invasion_sten_whence",
+        "label": "\"If you had to guess. Not for the book.\"",
+        "preview": "Ask for the thing he will not write down.",
+        "aftermath": "@Sten: There is a chart in the office older than the office. West of the last sounding, somebody has drawn a coast and then scraped it off again. You can see it if you hold the vellum to the window.\n\nHe closes the ledger.\n\n@Sten: Somebody knew once, and thought better of it. That is all I have, and I have had it for forty years, and I never liked it.\n\nThe bell rings the turn of the tide. He writes the hour in the margin and leaves the column empty.",
+        "outcomeSuccessNode": "event6_net_loft",
+        "effects": {}
+      },
+      {
+        "id": "invasion_sten_count",
+        "label": "Count the oar ports and tell him the number",
+        "preview": "Give him something for the book.",
+        "aftermath": "You count twice to be sure. Thirty a side on the nearest. He writes it down at once, in the correct column, and for a moment looks almost happy.\n\n@Sten: Thirty. Then sixty at the oars, and reliefs, and whoever is at the rail. Two hundred a hull, near enough.\n\nHe looks at the horizon, where there are now five.\n\n@Sten: Thank you. I had hoped you would say twenty.",
+        "outcomeSuccessNode": "event6_net_loft",
+        "effects": {}
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_evacuation",
+    "illustrationId": null,
+    "narrative": "@Maren: You. Two arms and no cart. Take the end of that bench.\n\nYou take the end of the bench. It goes into the hay cart crossways, and children go onto it in a row, and the old woman checks each one at the neck the way you would check a harness. Every child wears a cork net-float on a string, with a mark burned into it. A fish. Three bars. A crooked cross.\n\n@Maren: House marks. So that when they are mislaid, somebody knows which door to bring them to. They will be mislaid. They are children.\n\nShe is past seventy and short, and she has a bad knee she manages by never standing still on it. People come to her at a walk, are told one thing, and leave at a trot. A boy asks if he can bring the cat. She says the cat has more sense than any of them and will bring itself.\n\nThe cart is bound for Cairnwake, she tells you, on the south horn of the bay. It is a rock with forty houses on it and a mile of causeway that the sea takes back twice a day.\n\n@Maren: Nothing with a keel has ever got near it. Twice in my life this coast has sent its young to Cairnwake, and twice it has had them back.\n\nShe pats the axle as the cart moves off.\n\n@Maren: Third cart. Same axle, I think.",
+    "choices": [
+      {
+        "id": "invasion_evac_before",
+        "label": "Ask her what happened the other two times",
+        "preview": "She brought it up. Perhaps she wants it asked.",
+        "aftermath": "@Maren: The first time I was on the cart. The second time I was loading it.\n\nShe watches the cart down to the bend.\n\n@Maren: Both times the ships came for the salt, took the salt, and went. Both times we came back to roofs. Burned roofs, but you can thatch a burned roof. I would like, once before I die, to come back and find the kettle still on the hook.\n\nThat is all she says about it. You notice she has given you two evacuations and no people.",
+        "outcomeSuccessNode": "event6_net_loft",
+        "effects": {}
+      },
+      {
+        "id": "invasion_evac_lift",
+        "label": "Keep lifting, and let her talk or not",
+        "preview": "Another cart is already backing in.",
+        "aftermath": "You load two more carts. By the second she has stopped telling you where to stand, which you take as promotion.\n\nWhen the last tailboard goes up she looks for her cup, finds it cold, and drinks half of it anyway with the face of someone taking medicine.\n\n@Maren: You will want feeding. Net loft, at dark. Everyone eats there when there is weather, and this is weather.",
+        "outcomeSuccessNode": "event6_net_loft",
+        "effects": {
+          "npc.maren_wick.trust": 1
+        }
+      },
+      {
+        "id": "invasion_evac_why",
+        "label": "\"Why not send them inland?\"",
+        "preview": "Question the plan while there is still time to.",
+        "aftermath": "@Maren: With what? Inland is four days by cart, and there are no carts. The crown had our carts for the war. Inland is other people's bread, and they have been asked for it three times already this year.\n\nShe says it without heat.\n\n@Maren: Cairnwake is a tide away, and the baker there owes me. I work with what is a tide away. So will you, by the end of the week.",
+        "outcomeSuccessNode": "event6_net_loft",
+        "effects": {}
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_harbour_office",
+    "illustrationId": null,
+    "narrative": "The harbor office is the only building in Brinehithe with glass in every window. Inside, a young man in a clerk's collar is ruling lines in a ledger with enormous care, so that he will not have to look at the sea.\n\n@Clerk: Deputy Clerk of Tolls. Pask. If it is about the sails, there has been a dispatch.\n\nHe has it ready. It is from the capital, eleven days old, and it has clearly been read many times, since the folds have gone soft.\n\n_Unidentified sail off the western littoral is to be entered as mercantile traffic pending tariff assessment. Local officers will refrain from alarm._\n\n@Pask: So I have entered them. Cargo declared, none. Port of origin, not stated. If they are merchants, they owe harbor dues from the moment they cross the bar.\n\nHe turns the ledger round. He has made out the bill. It is correct to the half-penny.\n\nThrough the good glass you can see the top of the shingle, where an old woman is loading children into a hay cart. The bell over the town rings twice and stops.\n\n@Pask: The elder does not wait for dispatches. She says the last one arrived the week after the second evacuation and congratulated the coast on the first.\n\nHis pen has stopped. A blot is spreading on the bill, and he watches it spread.",
+    "choices": [
+      {
+        "id": "invasion_office_read",
+        "label": "Read the dispatch again, for what it does not say",
+        "preview": "Eleven days is a long time at court.",
+        "aftermath": "It is in a secretary's hand, not a minister's. There is no seal on it, only the stamp they use for grain returns. Nobody who could have sent ships read this before it was sent. Somebody cleared it off a desk.\n\n@Pask: I thought that too. I thought, well, they are busy.\n\nHe says it the way you would say it of a parent.",
+        "outcomeSuccessNode": "event6_net_loft",
+        "effects": {}
+      },
+      {
+        "id": "invasion_office_bill",
+        "label": "\"Keep the bill. Somebody may want to present it.\"",
+        "preview": "A small kindness, or a joke. He can decide.",
+        "aftermath": "He looks at you, and then at the bill, and something in his collar loosens.\n\n@Pask: To whom, though?\n\n@Pask: No. I see. You are being kind.\n\nHe blots it, folds it, and puts it in the drawer where the office keeps things it means to act on. Then he puts on his coat and goes out to see whether the elder needs anyone who can write a list.",
+        "outcomeSuccessNode": "event6_net_loft",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "invasion_office_leave",
+        "label": "Leave him to his lines and go out to the shingle",
+        "preview": "The office has given its answer.",
+        "aftermath": "You have lost an hour to a dispatch. The carts have gone by the time you reach the top of the shingle, and the old woman in the tarred coat looks you over as she would a boat that came in after the catch was sold.\n\n@Maren: Office, was it? Well. Now you know what is coming to help.\n\nShe points with her chin at a long building by the mole.\n\n@Maren: Net loft, at dark. There is food, and you can be useful tomorrow.",
+        "outcomeSuccessNode": "event6_net_loft",
+        "effects": {}
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_net_loft",
+    "illustrationId": null,
+    "narrative": "The net loft runs the length of the mole, a stone barn with one long room over the chandlery. At dark the whole town climbs the stair with a bowl. There is a pot of something made of barley and cockles, and nobody asks who you are until you have eaten it.\n\nThe north wall is covered by a net.\n\nIt hangs from rafter to floor, forty paces long, and it has never been wet. You can see that from the color. A fishing net goes black with tar and work. This one is every shade of twine from new straw to old bone, and no two handspans of it are tied alike.\n\n@Maren: The Long Net. Every mesh is somebody the sea kept. When a body is not found, the nearest kin says the name to the ebb. End of the mole, first low water, once. Then they tie a mesh, with the family's own knot. After that the name is in the net and it stays there.\n\nAlong the top beam are nailed the name-boards of lost boats. SORRY, MOTHER. KETTLE'S ADVANCE. THE REST NEXT YEAR.\n\nHalf the town has come up to mend. They sit along the wall with netting needles, going over old meshes where the twine has rotted, and they talk about the sails without looking at each other.\n\nAbove Maren's head, in a row perhaps thirty years old, there is a hole the width of a hand. Its edges have been whipped round with fresh twine, neatly, so it cannot run. Someone has kept that hole from growing for a long time, and never once closed it.",
+    "choices": [
+      {
+        "id": "invasion_loft_hole",
+        "label": "Ask her about the hole",
+        "preview": "It is right above her chair. She must know you have seen it.",
+        "aftermath": "@Maren: Twine is dear.\n\nShe hands you a bowl to hold while she threads her needle, which takes longer than it should. Along the wall, three women have stopped talking.\n\n@Maren: You will find, if you stay, that this coast will tell you anything at all about the dead. Ask about the living and they will show you the door.\n\nShe has not said which of those the hole is.",
+        "outcomeSuccessNode": "event6_torvald_yard",
+        "effects": {
+          "world_flags.invasion_saw_gap": true
+        }
+      },
+      {
+        "id": "invasion_loft_mend",
+        "label": "Pick up a spare needle and ask to be shown",
+        "preview": "Everyone else in the room has their hands full.",
+        "aftermath": "She gives you a mesh low on the wall where the twine has gone soft as bread.\n\n@Maren: Pell. Went off the bar the year of the red weed, and the whole house with him inside five winters. Nobody left to mend it. So it is yours tonight.\n\nYour knot is a stranger's knot, lumpy and too tight. She looks at it and does not cut it out.\n\n@Maren: You mend a stranger's mesh the same as your own. That is the whole of our religion. There is no second part.",
+        "outcomeSuccessNode": "event6_torvald_yard",
+        "effects": {
+          "npc.maren_wick.trust": 1,
+          "world_flags.invasion_mended_mesh": true,
+          "run_history": "Mended a stranger's mesh in the Long Net at Brinehithe"
+        }
+      },
+      {
+        "id": "invasion_loft_boards",
+        "label": "Read the name-boards along the beam",
+        "preview": "Odd things to call a boat.",
+        "aftermath": "A man mending beside you follows your eyes.\n\n@Mender: You name a boat for what you owe. Borrowed the money off your mother, she is SORRY, MOTHER till she sinks. Nobody pays the debt off. An unnamed boat is bad luck, and a paid-up man has no reason to go out.\n\nHe bites off his twine.\n\n@Mender: THE REST NEXT YEAR was my uncle. He meant it, too. Every year.",
+        "outcomeSuccessNode": "event6_torvald_yard",
+        "effects": {}
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_torvald_yard",
+    "illustrationId": null,
+    "narrative": "In the morning you follow the sound of an adze to the shipyard, at the back of the harbor where the shingle turns to mud.\n\nTwo hulls stand in frame on the slip, ribs up, like something large that died on its back. Each has a number chalked on the stem: 58, 59. Someone has added a name under the 58 in charcoal, and someone else has rubbed most of it out with a sleeve.\n\nThe someone else is a square grey man walking the harbor mouth with a knotted line, calling numbers to a boy.\n\n@Torvald: Enge. I build them. I do not christen them. A hull is a quantity of oak that either keeps water out or does not, and it does not do it better for being called after your aunt.\n\nHe shows you what he has. An old harbor chain, links as thick as your wrist, lying in the mud where it was dropped after the last war. Two capstans, one seized. No rafts to float the chain on, since the old ones went for firewood in a hard winter.\n\nThen he takes you to a lean-to and pulls back a tarred cloth. Under it, on trestles, lies a single baulk of oak forty feet long, pale and straight and dry as a bone.\n\n@Torvald: Nine years seasoning. That was to be a keel. Mine. The only hull in this yard I meant to keep.\n\nHe lays the saw on it and looks along the blade.\n\n@Torvald: It will make six raft-beams. I have done the sum three times, hoping for five.",
+    "choices": [
+      {
+        "id": "invasion_yard_saw",
+        "label": "Take the other handle of the saw",
+        "preview": "He has not asked. He is not going to.",
+        "aftermath": "It is a two-man saw, and for the first few strokes you are no help at all. Then you find his rhythm, which is slow and does not vary.\n\nNine years of seasoning comes off in pale curls that smell faintly sweet. He does not speak until the first beam drops.\n\n@Torvald: Square. Good.\n\nHe picks a curl of the shaving off his sleeve, looks at it, and puts it in his pocket, and you both pretend he has not.",
+        "outcomeSuccessNode": "event6_unify",
+        "effects": {
+          "npc.torvald_enge.trust": 2,
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "invasion_yard_name",
+        "label": "\"What would you have called her?\"",
+        "preview": "Ask the man who does not christen them.",
+        "aftermath": "@Torvald: Sixty. She would have been Hull Sixty.\n\nHe sets the saw.\n\n@Torvald: The coast names them anyway, behind my back. I have built forty boats called for somebody's debts. I owe nobody. I thought I would like one boat on this water that was called nothing, and was paid for, and was mine.\n\nThe saw bites.\n\n@Torvald: Well. Now I owe an oak tree.",
+        "outcomeSuccessNode": "event6_unify",
+        "effects": {
+          "npc.torvald_enge.trust": 1
+        }
+      },
+      {
+        "id": "invasion_yard_hold",
+        "label": "\"Will the chain hold?\"",
+        "preview": "Ask the question the town is asking.",
+        "aftermath": "@Torvald: Against oared ships, for one tide, if the rafts are new, if there are men on both capstans who do what they are told, and if somebody pays for the iron to free the seized one.\n\nHe counts them on the saw's teeth.\n\n@Torvald: That is three ifs. I do not launch anything with more than two. Come to the loft at noon and watch them argue about which if belongs to whom.",
+        "outcomeSuccessNode": "event6_unify",
+        "effects": {}
+      }
+    ]
+  },
+  {
     "sceneId": "event6_unify",
     "illustrationId": null,
-    "narrative": "The raids begin before the court agrees on their name. Shipwright Torvald Enge can reinforce the harbor chain, but only if guild coin, crown soldiers, and local boats cooperate. Every faction has a reason to distrust the others.\n\n@Torvald: A hull does not care whose banner paid for its nails. It either floats or it does not.",
+    "narrative": "The council meets on Torvald's lofting floor, the one room on the coast big enough, where the lines of every hull he has built are chalked full-size on the boards. People stand where they can. The crown's garrison captain has ended up on the keel of a herring boat. Maren has a stool, on account of the knee, and a cup, on account of somebody's daughter.\n\nThe salt guild has sent a factor with a ledger. He wishes to know, before anything else, who will be indemnifying the wagons.\n\nThe captain has thirty men and orders to protect the customs house. The coast has boats and nobody to put in them but the people who fish them. The iron for the chain is in a guild warehouse. Everybody in the room has been let down by someone else in it, and can give you the year.\n\n@Torvald: I will say this once. A hull does not care whose banner paid for its nails. It floats or it does not. So does a coast.\n\nNobody answers him. Outside, the bell rings the flood.",
+    "narrativeVariants": {
+      "flags.rebellion_salt_road_outcome == 'crushed'": "The council meets on Torvald's lofting floor, the one room on the coast big enough, where the lines of every hull he has built are chalked full-size on the boards. People stand where they can. The crown's garrison captain has ended up on the keel of a herring boat. Maren has a stool, on account of the knee, and a cup, on account of somebody's daughter.\n\nThe guild bench has one man on it, a tally-clerk sent because nobody who mattered would come. After the Salt Road was put down, the carters learned what the crown's protection costs. He has been told to promise nothing, and he is doing it thoroughly.\n\nThe captain has thirty men and orders to protect the customs house. The coast has boats and nobody to put in them but the people who fish them. The iron for the chain is in a guild warehouse. Everybody in the room has been let down by someone else in it, and can give you the year.\n\n@Torvald: I will say this once. A hull does not care whose banner paid for its nails. It floats or it does not. So does a coast.\n\nNobody answers him. Outside, the bell rings the flood.",
+      "flags.rebellion_salt_road_outcome == 'concessions_won'": "The council meets on Torvald's lofting floor, the one room on the coast big enough, where the lines of every hull he has built are chalked full-size on the boards. People stand where they can. The crown's garrison captain has ended up on the keel of a herring boat. Maren has a stool, on account of the knee, and a cup, on account of somebody's daughter.\n\nThe guild bench is full. These are the carters who won their charter on the Salt Road, and they sit like people who have lately discovered that sitting at a table works. Their factor, a broad woman with a carter's forearms, has brought the charter with her in an oilcloth in case anyone asks by what right.\n\nThe captain has thirty men and orders to protect the customs house. The coast has boats and nobody to put in them but the people who fish them. The iron for the chain is in a guild warehouse. Everybody in the room has been let down by someone else in it, and can give you the year.\n\n@Torvald: I will say this once. A hull does not care whose banner paid for its nails. It floats or it does not. So does a coast.\n\nNobody answers him. Outside, the bell rings the flood.",
+      "flags.rebellion_salt_road_outcome == 'regime_change'": "The council meets on Torvald's lofting floor, the one room on the coast big enough, where the lines of every hull he has built are chalked full-size on the boards. People stand where they can. The crown's garrison captain has ended up on the keel of a herring boat. Maren has a stool, on account of the knee, and a cup, on account of somebody's daughter.\n\nThe guild bench is overfull. Since the Salt Road changed hands, the carters are the government in three towns, and they have sent nine delegates who must agree among themselves before any one of them may speak. They have agreed twice since breakfast.\n\nThe captain has thirty men and orders to protect the customs house. The coast has boats and nobody to put in them but the people who fish them. The iron for the chain is in a guild warehouse. Everybody in the room has been let down by someone else in it, and can give you the year.\n\n@Torvald: I will say this once. A hull does not care whose banner paid for its nails. It floats or it does not. So does a coast.\n\nNobody answers him. Outside, the bell rings the flood."
+    },
     "choices": [
       {
         "id": "invasion_unify",
-        "label": "Put the guilds, crown, and coast under one defense plan",
+        "label": "Speak for the crown, and put guild, garrison and coast under one plan",
+        "preview": "You have standing at court. Spend it.",
+        "aftermath": "You say whose name you can use, and you use it. The captain stands straighter on his chalk keel. He has been waiting eleven days for anyone at all to tell him he is allowed.\n\n@Captain: One plan. Under whose hand?\n\n@Maren: Mine. I have done it twice. You can have it back when the ships are gone.\n\nHe looks at you. You nod. He salutes an old woman on a stool, and to his credit he does it properly.",
         "condition": "reputation.crown >= 1",
-        "outcomeSuccessNode": "event6_raids",
+        "outcomeSuccessNode": "event6_one_plan",
         "effects": {
-          "world_flags.invasion_unified": true,
           "npc.torvald_enge.trust": 2,
           "reputation.honor": 1,
+          "reputation.crown": 1,
           "run_history": "Unified coastal guilds and crown forces before the invasion"
         }
       },
       {
+        "id": "invasion_unify_carters",
+        "label": "Ask the carters what their new charter is for, if not this",
+        "preview": "They won a seat at a table. This is a table.",
+        "aftermath": "The factor unwraps the charter from its oilcloth and reads the clause aloud, in case anyone doubts it. _The carters of the Salt Road shall have voice in the defense of the roads they keep._\n\n@Factor: We asked for that. We bled for that. I am not going home to say we were offered it and wanted indemnity instead.\n\nShe puts the warehouse key on the lofting floor, on the chalk line of somebody's rudder. The captain, who fought her people a year ago, looks at the key for a long moment and then asks where she wants his men.",
+        "condition": "flags.rebellion_salt_road_outcome == 'concessions_won'",
+        "outcomeSuccessNode": "event6_one_plan",
+        "effects": {
+          "npc.torvald_enge.trust": 2,
+          "reputation.commonfolk": 1,
+          "run_history": "Called the Salt Road carters to the defense of the coast"
+        }
+      },
+      {
+        "id": "invasion_unify_delegates",
+        "label": "Ask the nine delegates for one vote, on one question",
+        "preview": "Give a committee something it can finish.",
+        "aftermath": "You put it as plainly as it will go. Iron for the chain, yes or no. Not the wagons, not the indemnity, not who commands.\n\nThey confer. It takes the length of time it takes Maren's cup to go cold. Then nine hands go up, one of them late.\n\n@Delegate: Carried. We wish it minuted that it was unanimous.\n\n@Torvald: I will chalk it on the floor.\n\nHe does. It is still there a week later, between the lines of two boats.",
+        "condition": "flags.rebellion_salt_road_outcome == 'regime_change'",
+        "outcomeSuccessNode": "event6_one_plan",
+        "effects": {
+          "npc.torvald_enge.trust": 2,
+          "reputation.commonfolk": 1,
+          "run_history": "Won a single vote from the Salt Road delegates for the harbor chain"
+        }
+      },
+      {
         "id": "invasion_buy_chain",
-        "label": "Pay Torvald for a stronger harbor chain (-25 Gold)",
+        "label": "Put twenty-five gold on the lofting floor for the iron (-25 Gold)",
+        "preview": "Buy the one thing that can be bought.",
+        "aftermath": "The coins make a small sound on the boards. The room looks at them the way a room looks at someone who has started to sing.\n\n@Torvald: That frees the capstan and buys the raft bolts. It does not buy men to turn it.\n\nHe picks the money up himself, before the factor can offer to hold it.\n\n@Torvald: But I can find men for a thing that exists. It is the things that do not exist I cannot crew.",
         "condition": "gold >= 25",
-        "outcomeSuccessNode": "event6_raids",
+        "outcomeSuccessNode": "event6_chain_work",
         "effects": {
           "gold": -25,
-          "world_flags.invasion_harbor_ready": true,
           "npc.torvald_enge.trust": 2,
-          "run_history": "Fund a reinforced harbor chain against the invasion"
+          "run_history": "Funded a reinforced harbor chain against the invasion"
+        }
+      },
+      {
+        "id": "invasion_speak",
+        "label": "Step onto the chalk and argue it out yourself",
+        "preview": "No office behind you. Only what you can say.",
+        "aftermath": "You do not tell them to trust each other. You tell them what Sten Quill counted through his glass, and what two hundred to a hull comes to, and you ask each bench in turn what it has that would stop that alone.\n\nNobody likes the answer. That is why it works.",
+        "aftermathFailure": "You start well. Then the captain asks by what authority you address a crown officer, and you find you have been speaking for some time to people who were waiting for you to finish.",
+        "requiredAttribute": "charisma",
+        "difficultyClass": 11,
+        "outcomeSuccessNode": "event6_one_plan",
+        "outcomeFailNode": "event6_council_breaks",
+        "effects": {
+          "run_history": "Argued the coast's factions toward a single defense"
         }
       },
       {
         "id": "invasion_divide",
-        "label": "Let each faction guard its own shore",
+        "label": "Say nothing, and let each of them guard what is theirs",
+        "preview": "It is not your coast. Perhaps it is not your argument.",
+        "outcomeSuccessNode": "event6_own_shores",
+        "effects": {
+          "run_history": "Allowed the coast to face invasion as divided factions"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_one_plan",
+    "illustrationId": null,
+    "narrative": "For three days the coast behaves like one animal.\n\nGuild wagons bring iron down to the yard and take barrels of smoked herring back up, because Maren will not have a cart leave Brinehithe empty. The captain's soldiers are put on the capstans under a shipwright's orders. They hate it, and learn it, in that order. Torvald's six beams become two rafts, and the chain comes out of the mud a link at a time, each one scrubbed by children too small to send away.\n\nThe signal is Maren's. Every village on the bay has a tide bell and everyone alive here can read one. Two strokes for the ebb, three for the flood. So a landing will be three and three and three, without the pause, and whoever hears it rings it on.\n\n@Maren: We tried beacons the first time. Lovely things. It rained.\n\nThe last cart of children is ready at the top of the shingle. The causeway to Cairnwake dries in an hour, and the baker there is owed a roster of who is coming to turn the south capstan.\n\n@Maren: You have been useful in a room. Go and be useful on a rock. And eat something there. She will be offended if you do not.",
+    "choices": [
+      {
+        "id": "invasion_plan_cart",
+        "label": "Walk the last cart across the causeway yourself",
+        "preview": "Sixty-odd children and a mile of wet stone.",
+        "aftermath": "The carter is twelve and has done the crossing more often than you have crossed a street. She tells you to keep between the withies and not to stop for anything a child drops.\n\nBehind you, the chain's first raft goes into the water with a sound like a door closing.",
+        "outcomeSuccessNode": "event6_cairnwake",
+        "effects": {
+          "world_flags.invasion_unified": true
+        }
+      },
+      {
+        "id": "invasion_plan_ask",
+        "label": "\"You are not coming?\"",
+        "preview": "She sends everyone to Cairnwake. She does not go.",
+        "aftermath": "@Maren: I have a harbor to mind.\n\nIt comes too fast. She hears it herself.\n\n@Maren: I do not cross that causeway. I send people across it. It is a difference I have kept up for thirty years and I am too old to look into it now. Mind the withies.\n\nYou go. When you look back from the first marker she is still at the top of the shingle, standing on the bad knee.",
+        "outcomeSuccessNode": "event6_cairnwake",
+        "effects": {
+          "world_flags.invasion_unified": true,
+          "world_flags.invasion_saw_gap": true
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_chain_work",
+    "illustrationId": null,
+    "narrative": "Money does what it can.\n\nThe seized capstan is cut free and re-pinned in a day. The raft bolts come down from the guild warehouse the moment they are paid for, and not before. Torvald's six beams become two rafts, and the chain comes out of the mud a link at a time, scrubbed by children too small to send away.\n\nWhat money has not done is put anyone under anyone. The captain's thirty men stay at the customs house, as ordered. The guild's wagons stand loaded in their own yard, facing inland. The capstans will be turned by net-menders and boys, with one shipwright to shout at both ends.\n\n@Torvald: It is a good chain. I will say that. I would rather have a good chain and a bad plan than the other way about. A plan does not stop a ram.\n\nHe rubs a link with his thumb.\n\n@Torvald: I would rather have both. I mention it for the record.\n\nAt the top of the shingle the last cart of children is ready, and the causeway to Cairnwake dries within the hour. Maren finds you with a list in her hand.\n\n@Maren: You have bought us a tide. Now come and see what it is for. Take this to the baker on the rock, and eat there. She will be offended if you do not.",
+    "choices": [
+      {
+        "id": "invasion_chain_cart",
+        "label": "Walk the last cart across the causeway yourself",
+        "preview": "Sixty-odd children and a mile of wet stone.",
+        "aftermath": "The carter is twelve and has done the crossing more often than you have crossed a street. She tells you to keep between the withies and not to stop for anything a child drops.\n\nBehind you, the chain's first raft goes into the water with a sound like a door closing. You paid for that sound. It is a strange thing to own.",
+        "outcomeSuccessNode": "event6_cairnwake",
+        "effects": {
+          "world_flags.invasion_harbor_ready": true
+        }
+      },
+      {
+        "id": "invasion_chain_captain",
+        "label": "Stop at the customs house first, and ask the captain for ten men",
+        "preview": "He has orders. He also has eyes.",
+        "aftermath": "@Captain: My orders are to hold the customs house.\n\n@Captain: I have read them a number of times, hoping they said something else.\n\nHe does not give you ten men. But as you leave he is standing at the window that faces the capstans, and he has a sergeant with him, and he is pointing. It may be nothing. You cross the causeway not knowing.",
+        "outcomeSuccessNode": "event6_cairnwake",
+        "effects": {
+          "world_flags.invasion_harbor_ready": true
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_council_breaks",
+    "illustrationId": null,
+    "narrative": "It takes them about as long to come apart as it took you to make your case.\n\nThe captain reads his orders aloud, all of them, including the date. The guild's man asks again about indemnity, and when a skipper laughs at him he closes his ledger and does not open it again. Then someone at the back says what the crown's soldiers did on this coast the last time they were quartered here. The captain says he was nine years old at the time. The skipper says so was the girl.\n\nAfter that there is nothing to chair.\n\nMaren ends it by standing up. It costs her something in the knee and she lets them all see it.\n\n@Maren: Go and guard what is yours. Leave the door on the latch, in case you think better of it.\n\nThey go out by three different doors. Torvald is left on his lofting floor among the chalk lines of forty boats, with a piece of chalk in his hand and nothing to add up.\n\nMaren comes over to you. Someone has refilled her cup. She looks into it and finds it has gone cold again.\n\n@Maren: You argued well. Nobody was listening. It is a different trade.\n\n@Maren: Do not take it home with you. I have watched this room fail twice with better speakers than either of us.",
+    "choices": [
+      {
+        "id": "invasion_breaks_sorry",
+        "label": "\"I made it worse.\"",
+        "preview": "Say it before someone else does.",
+        "aftermath": "@Maren: You made it louder. It was already worse.\n\nShe gives you the cold cup to hold while she gets her stick, and then seems to forget you have it. You carry an old woman's tea down the stair of a shipyard, behind her, like a page.",
+        "outcomeSuccessNode": "event6_own_shores",
+        "effects": {
+          "world_flags.invasion_council_broke": true,
+          "npc.maren_wick.trust": 1
+        }
+      },
+      {
+        "id": "invasion_breaks_torvald",
+        "label": "Help Torvald sweep the loft, since nobody else has stayed",
+        "preview": "There is chalk dust on everything.",
+        "aftermath": "He sweeps round the lines, never over them. You follow his lead.\n\n@Torvald: This one drowned four. This one is still fishing. This one I got the sheer wrong and she rolled like a pig, and they loved her.\n\nHe leans on the broom.\n\n@Torvald: Wood I can make do what I say. I have never once managed it with people.",
+        "outcomeSuccessNode": "event6_own_shores",
+        "effects": {
+          "world_flags.invasion_council_broke": true,
+          "npc.torvald_enge.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_own_shores",
+    "illustrationId": null,
+    "narrative": "You said nothing, and the room took it for agreement. Each bench heard that it was right.\n\nSo the coast guards itself in pieces.\n\nThe captain's thirty men fortify the customs house, and do it well. The guild's wagons are drawn into a ring around the salt pans, facing inland. The skippers haul their own boats above the weed line and sleep under them with gutting knives. Between these three places are stretches of shingle that belong to nobody's orders.\n\nTorvald saws his oak regardless. There is no iron for the seized capstan, so he rigs the chain to the one that turns and lashes the far end to a mooring stone.\n\n@Torvald: It will stop a rowing boat. If the rowing boat is polite.\n\nAt the top of the shingle the last cart of children is ready, and the causeway to Cairnwake dries within the hour. Maren has a list for the baker on the rock.\n\n@Maren: Take it over. Eat there, she will be offended if you do not. And look at the place properly while you are about it. I want one person on this coast who has seen all of it and is not from any of it.",
+    "narrativeVariants": {
+      "flags.invasion_council_broke == true": "By evening the three doors they left by have become three camps.\n\nSo the coast guards itself in pieces.\n\nThe captain's thirty men fortify the customs house, and do it well. The guild's wagons are drawn into a ring around the salt pans, facing inland. The skippers haul their own boats above the weed line and sleep under them with gutting knives. Between these three places are stretches of shingle that belong to nobody's orders.\n\nTorvald saws his oak regardless. There is no iron for the seized capstan, so he rigs the chain to the one that turns and lashes the far end to a mooring stone.\n\n@Torvald: It will stop a rowing boat. If the rowing boat is polite.\n\nAt the top of the shingle the last cart of children is ready, and the causeway to Cairnwake dries within the hour. Maren has a list for the baker on the rock.\n\n@Maren: Take it over. Eat there, she will be offended if you do not. And look at the place properly while you are about it. I want one person on this coast who has seen all of it and is not from any of it."
+    },
+    "choices": [
+      {
+        "id": "invasion_own_cart",
+        "label": "Walk the last cart across the causeway yourself",
+        "preview": "Sixty-odd children and a mile of wet stone.",
+        "aftermath": "The carter is twelve and has done the crossing more often than you have crossed a street. She tells you to keep between the withies and not to stop for anything a child drops.\n\nBehind you there is no sound of work from the harbor. Only the bell, two strokes, the ebb.",
+        "outcomeSuccessNode": "event6_cairnwake",
+        "effects": {
+          "world_flags.invasion_fractured": true
+        }
+      },
+      {
+        "id": "invasion_own_look",
+        "label": "Walk the empty shingle between the three camps first",
+        "preview": "See the gaps for yourself.",
+        "aftermath": "It is four hundred paces from the customs house to the salt pans, and six hundred from the pans to the boats. You walk it in the time it takes to eat an apple.\n\nA child could land a fleet in either gap. You are fairly sure that, out past the horizon, somebody with a glass has already seen it.",
+        "outcomeSuccessNode": "event6_cairnwake",
+        "effects": {
+          "world_flags.invasion_fractured": true
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_cairnwake",
+    "illustrationId": null,
+    "narrative": "The causeway is a mile of fitted stone with seaweed on both shoulders, marked every twenty paces by a withy stuck upright in the mud. Halfway over, you understand that you are walking on the sea floor, and that the sea has only stepped out.\n\nCairnwake is a rock with forty houses on it, built close, the way sheep stand in rain. There is one landing place, one well, a bakehouse with the biggest chimney, and a squat tower with a bell.\n\nA boy of about nine is at the tower door with a lump of chalk, writing the hours of tomorrow's tides. He sees the cart. He plainly wants to run and look at sixty new children. He finishes the last figure first, checks it against the sky, and then runs.\n\nThe baker meets the cart with flour to her elbows and counts the children in by their cork tags, touching each one, saying the house mark aloud. Fish. Three bars. Crooked cross.\n\n@Hesper: Sixty-three. Maren's list says sixty-one. Two of you are stowaways, and I will find out which at bedtime when nobody claims you.\n\nSupper is called the kettle. It is cockles and barley and sea-beet boiled in the bakehouse copper, and Cairnwake eats it from the one pot, standing round, each with their own spoon. You have no spoon. This causes a silence.\n\nThe bell boy looks at you for some time. Then he wipes his own on his shirt and holds it out, handle first. It is horn, with a notch cut in the end.\n\n@Tibb: It is the only one I have that is mine. So you have to give it back.",
+    "choices": [
+      {
+        "id": "invasion_cairn_eat",
+        "label": "Take the spoon, and eat from the pot with the rest of them",
+        "preview": "Sixty-three children are watching to see if you do it right.",
+        "aftermath": "You do it wrong. You take from the middle, and a girl of five informs you that the middle is for the smallest and strangers eat from the edge.\n\nYou eat from the edge. It is hot and salt and better than it has any right to be. Tibb watches every spoonful go to your mouth as though counting them, and you realise he has had no supper, and will not until you are done.\n\nYou finish quickly. He nods, satisfied, and eats what is left with his fingers rather than ask for it back in front of everyone.",
+        "outcomeSuccessNode": "event6_cairnwake_bell",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "run_history": "Ate the kettle at Cairnwake with a borrowed spoon"
+        }
+      },
+      {
+        "id": "invasion_cairn_hesper",
+        "label": "Eat, and ask the baker how a rock feeds sixty-three extra mouths",
+        "preview": "There is one copper and a great many spoons.",
+        "aftermath": "@Hesper: Badly. Then worse. Then Northwatch sends a boat of herring across, and I send it back full of bread, and neither of us says thank you because then we would have to keep count.\n\nShe scrapes the copper for a child who has come round twice.\n\n@Hesper: The oven door has not shut properly since spring. I lose a quarter of my heat out of the gap. I have asked for a smith four times. I expect I will get one the day after I no longer need him. Eat, you are holding the boy's spoon.",
+        "outcomeSuccessNode": "event6_cairnwake_bell",
+        "effects": {
+          "run_history": "Ate the kettle at Cairnwake with a borrowed spoon"
+        }
+      },
+      {
+        "id": "invasion_cairn_tibb",
+        "label": "Eat, and ask the boy what the notch in the spoon is for",
+        "preview": "It is plainly important.",
+        "aftermath": "@Tibb: So I know it in the dark. Grandda cut it. He cut one in the bell rope as well, at the place your hands go, so you know you have got the right hold without looking.\n\nHe considers you.\n\n@Tibb: He rang forty-one years and never missed a turn. Then his hands went. I have rang a year and two months. I have not missed one either, but it is not the same yet.\n\nHe takes you to see the rope as soon as you have swallowed.",
+        "outcomeSuccessNode": "event6_cairnwake_bell",
+        "effects": {
+          "world_flags.invasion_knows_tibb": true,
+          "run_history": "Ate the kettle at Cairnwake with a borrowed spoon"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_cairnwake_bell",
+    "illustrationId": null,
+    "narrative": "The bell loft is a room the size of a cart, open on four sides, with the whole bay in it.\n\nFrom here you can see how the coast is made. Brinehithe at the head of the bay, its mole like a bent arm. The north horn five miles off across the water, a dark headland with a notch in it where the fishing fleet lies. And this rock, the south horn, with the causeway already narrowing as the flood comes round both sides to meet in the middle.\n\n@Tibb: Three for the flood, at the turn. Two for the ebb. You ring when the water stands still, not before. Before is a lie and after is no use.\n\nHe has his hands on the notch in the rope. He is watching a particular stone at the foot of the rock.\n\n@Tibb: And if I ring and ring and do not stop, that is the causeway going under with somebody on it. Then everybody comes.\n\nThe water touches his stone. He rings three, with his whole weight, and his feet leave the floor on each one.\n\nThe baker comes up the ladder behind you with a heel of bread for him. She looks out at the causeway closing, and her hand goes to her collar and holds something there. When she sees you looking she lets you see it. A cork float, dark with age, on a string. The mark burned into it is a small bird.\n\n@Hesper: I came over on Maren's cart. The last time. I was six. Everyone else on that bench was fetched home afterward.\n\n@Hesper: Dunnock is not my name. It is whose door I was brought to.",
+    "choices": [
+      {
+        "id": "invasion_bell_ring",
+        "label": "Ask Tibb if you can take one stroke at the ebb",
+        "preview": "A serious request. He will treat it as one.",
+        "aftermath": "He thinks about it until the stars are out.\n\nThe ebb turns in the last dark before dawn. He wakes you with a hand over your mouth, as if the tide might hear. He puts your fists on the notch, under his.\n\n@Tibb: Do not pull. Fall.\n\nYou fall. The bell speaks once, enormous, and you feel it in your teeth. He takes the second stroke himself. Then he stops with the rope still swinging, and you follow his eyes across the bay to the head of it, where the sky over Brinehithe is the wrong color.\n\nYou are halfway over the causeway at a run before you find the horn spoon in your coat.",
         "outcomeSuccessNode": "event6_raids",
         "effects": {
-          "world_flags.invasion_fractured": true,
-          "run_history": "Allowed the coast to face invasion as divided factions"
+          "inventory_add": "Tibb's Horn Spoon",
+          "world_flags.invasion_rang_bell": true,
+          "world_flags.invasion_knows_tibb": true,
+          "run_history": "Rang one stroke of the Cairnwake tide bell"
+        }
+      },
+      {
+        "id": "invasion_bell_tag",
+        "label": "Ask Hesper why she kept the tag",
+        "preview": "She showed it to you. She did not have to.",
+        "aftermath": "@Hesper: In case. For about ten years, in case. Then because it was the only thing I had come with.\n\nShe tucks it back.\n\n@Hesper: Now I count them in by it. Every child that lands on this rock gets touched and named at the door, and when they go home I count them out the same. Nobody is going to stand on that causeway at six years old thinking the tide has been explained to everyone but them.\n\nYou sleep by the oven. Before dawn the ebb bell rings two, and then Tibb is shouting from the tower, and the sky over Brinehithe is the wrong color. You are halfway across the causeway before you find his spoon in your coat.",
+        "outcomeSuccessNode": "event6_raids",
+        "effects": {
+          "inventory_add": "Tibb's Horn Spoon",
+          "world_flags.invasion_knows_hesper": true
+        }
+      },
+      {
+        "id": "invasion_bell_watch",
+        "label": "Stay in the loft and watch the bay go dark",
+        "preview": "Learn the shape of it while there is light.",
+        "aftermath": "You count the lights. Brinehithe, a scatter. Northwatch, a single low line where the boats are rafted. And far out, where there should be none, seven small red points that do not move the way stars do.\n\nTibb sleeps at the foot of the rope with one hand on it. He wakes for the ebb without being called, rings two, and stops with his mouth open.\n\nThe sky over Brinehithe is the wrong color. You go down the ladder, and over the causeway with the last of the ebb round your ankles, and it is not until you are across that you find his spoon in your coat.",
+        "outcomeSuccessNode": "event6_raids",
+        "effects": {
+          "inventory_add": "Tibb's Horn Spoon"
         }
       }
     ]
@@ -79,52 +489,468 @@
   {
     "sceneId": "event6_raids",
     "illustrationId": null,
-    "narrative": "Fleet-Marshal Reyva Ashkindle's raiders strike at dawn, disciplined enough to be terrifying. They burn warehouses but leave crates of water at a civilian road. Driftwood Yannic Corr sells a salvaged enemy map for the price of a small house.\n\n@Reyva: I did not choose the war that made my office necessary. I will still finish the duty it gave me.\n@Yannic: For half that price, I can tell you which village gets hit next.",
+    "narrative": "They came in on the last of the flood in six longboats, and by the time you reach the town they are almost finished.\n\nIt is not what you expected a raid to be. Nobody is shouting. The raiders move in files of ten to the sound of a bone whistle, and each file has a task. One fires the cordage store. One fires the salt warehouse. One stands across the lane with shields and simply prevents anyone from reaching the first two. They do not go into the houses. A file passes a woman frozen in her doorway with a baby, and the man at the end of it touches his forehead to her, as you would to a stranger at a funeral.\n\nThe chain is not up. Torvald has men at the capstans and they are heaving, but the far raft has swung on the tide, and beyond the harbor mouth the big red-sailed ships are standing in.\n\nOn the mole stands a tall woman in a grey coat with her hands clasped behind her, watching the fire the way Torvald watches a seam. When the ropewalk hands break and run for the inland road, she turns her head a little, and the whistle changes, and the shield file opens to let them through.\n\nAt the crossroads where the road leaves town, where the running people will pass, somebody has set six casks of fresh water in a row and a sack of ship's biscuit. Each cask is tied at the bung with a knot of blue cord.\n\nA handcart rattles up beside you, through the smoke, pushed by a cheerful man in three coats.\n\n@Yannic: Driftwood Corr, at your service and everybody's. I have one of their charts. Fell out of a boat, into my hand. For the price of a small house it is yours.\n\nA warehouse roof falls in. He waits politely for the noise to stop.\n\n@Yannic: For half that, I will just tell you which village gets hit next.",
+    "narrativeVariants": {
+      "flags.invasion_unified == true": "They came in on the last of the flood in six longboats, and by the time you reach the town they are almost finished.\n\nIt is not what you expected a raid to be. Nobody is shouting. The raiders move in files of ten to the sound of a bone whistle, and each file has a task. One fires the cordage store. One fires the salt warehouse. One stands across the lane with shields and simply prevents anyone from reaching the first two. They do not go into the houses. A file passes a woman frozen in her doorway with a baby, and the man at the end of it touches his forehead to her, as you would to a stranger at a funeral.\n\nThe plan held, as far as it went. The bells rang three and three down the whole bay before the first boat touched, and the captain's men were on the capstans in their shirts. But the far raft has swung on the tide, the chain is still a fathom under, and beyond the harbor mouth the big red-sailed ships are standing in to finish what the longboats began.\n\nOn the mole stands a tall woman in a grey coat with her hands clasped behind her, watching the fire the way Torvald watches a seam. When the ropewalk hands break and run for the inland road, she turns her head a little, and the whistle changes, and the shield file opens to let them through.\n\nAt the crossroads where the road leaves town, where the running people will pass, somebody has set six casks of fresh water in a row and a sack of ship's biscuit. Each cask is tied at the bung with a knot of blue cord.\n\nA handcart rattles up beside you, through the smoke, pushed by a cheerful man in three coats.\n\n@Yannic: Driftwood Corr, at your service and everybody's. I have one of their charts. Fell out of a boat, into my hand. For the price of a small house it is yours.\n\nA warehouse roof falls in. He waits politely for the noise to stop.\n\n@Yannic: For half that, I will just tell you which village gets hit next.",
+      "flags.invasion_fractured == true": "They came in on the last of the flood in six longboats, and by the time you reach the town they are almost finished.\n\nIt is not what you expected a raid to be. Nobody is shouting. The raiders move in files of ten to the sound of a bone whistle, and each file has a task. One fires the cordage store. One fires the salt warehouse. One stands across the lane with shields and simply prevents anyone from reaching the first two. They do not go into the houses. A file passes a woman frozen in her doorway with a baby, and the man at the end of it touches his forehead to her, as you would to a stranger at a funeral.\n\nThere was nothing to stop them. The captain's men are holding the customs house, exactly as ordered, and holding it well, while the ropewalk burns two hundred paces from their loopholes. The guild wagons left in the night. Torvald has boys on the one good capstan and the chain is still on the bottom, and beyond the harbor mouth the big red-sailed ships are standing in.\n\nOn the mole stands a tall woman in a grey coat with her hands clasped behind her, watching the fire the way Torvald watches a seam. When the ropewalk hands break and run for the inland road, she turns her head a little, and the whistle changes, and the shield file opens to let them through.\n\nAt the crossroads where the road leaves town, where the running people will pass, somebody has set six casks of fresh water in a row and a sack of ship's biscuit. Each cask is tied at the bung with a knot of blue cord.\n\nA handcart rattles up beside you, through the smoke, pushed by a cheerful man in three coats.\n\n@Yannic: Driftwood Corr, at your service and everybody's. I have one of their charts. Fell out of a boat, into my hand. For the price of a small house it is yours.\n\nA warehouse roof falls in. He waits politely for the noise to stop.\n\n@Yannic: For half that, I will just tell you which village gets hit next."
+    },
     "choices": [
       {
         "id": "invasion_buy_map",
-        "label": "Buy Yannic's map (-15 Gold)",
+        "label": "Buy the chart from Yannic Corr (-15 Gold)",
+        "preview": "He is the only person here enjoying himself.",
         "condition": "gold >= 15",
-        "outcomeSuccessNode": "event6_beachhead",
+        "outcomeSuccessNode": "event6_yannic_map",
         "effects": {
           "gold": -15,
           "world_flags.invasion_map_known": true,
           "reputation.infamy": 1,
-          "run_history": "Bought an invader map from Driftwood Yannic"
+          "run_history": "Bought an invader chart from Driftwood Yannic"
         }
       },
       {
         "id": "invasion_parley",
-        "label": "Ask Reyva why she leaves water for civilians",
-        "outcomeSuccessNode": "event6_beachhead",
+        "label": "Wait for dark, and follow the blue cord back to whoever tied it",
+        "preview": "Quietly. Their pickets are good.",
+        "aftermath": "You lie in the dune grass above the crossroads until the fires are embers. Near midnight, three figures come up from the beach, carrying something heavy between two of them. You let them pass. You keep your breath shallow and put your feet where the sand is wet and makes no sound.",
+        "aftermathFailure": "You lie in the dune grass until the fires are embers. Near midnight three figures come up from the beach. You shift your weight to see better, and a tussock of dry grass snaps under your knee like a twig in a church.",
+        "requiredAttribute": "dexterity",
+        "difficultyClass": 10,
+        "outcomeSuccessNode": "event6_blue_cord",
+        "outcomeFailNode": "event6_cord_caught",
         "effects": {
-          "npc.reyva_ashkindle.trust": 1,
+          "run_history": "Followed the blue cord to the one who left water for the coast"
+        }
+      },
+      {
+        "id": "invasion_defend",
+        "label": "Run for the north capstan and put your back into a bar",
+        "preview": "The chain goes up in the next minute or it does not go up.",
+        "aftermath": "There is a gap on the bar between a net-mender and a boy. You fill it. Torvald is calling the stroke in a voice with no fear in it at all, only numbers.",
+        "aftermathFailure": "There is a gap on the bar between a net-mender and a boy. You fill it. Torvald is calling the stroke. On the fourth heave the pawl slips.",
+        "requiredAttribute": "strength",
+        "difficultyClass": 10,
+        "outcomeSuccessNode": "event6_chain_holds",
+        "outcomeFailNode": "event6_chain_hurt",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "run_history": "Helped Torvald's crews raise the harbor chain during the raids"
+        }
+      },
+      {
+        "id": "invasion_wharf",
+        "label": "Go out along the burning chandlery wharf and cut the tar lighter adrift before it catches",
+        "preview": "The wharf is alight underneath. Nobody else is going, and they are right.",
+        "aftermath": "The lighter holds forty barrels of pitch and is moored under the net loft. If it goes, the loft goes, and the Long Net with it. You think that is why you are running.\n\nThe planks are hot through your boots. You reach the mooring and get your knife through one strand, two. On the mole, the woman in the grey coat has turned to watch you, and you see her lift one hand, sharply, as if to call you back.\n\nThe wharf does not burn through. It simply opens. You go down among the piles with the lighter's rope in your fist, and it has parted, and she drifts clear on the ebb, unburnt, turning slowly.\n\nThey say your name to the ebb the next night, from the end of the mole, once. Maren ties the mesh herself, with her own knot, since nobody knows yours.",
+        "outcomeSuccessNode": "event6_northwatch",
+        "effects": {
+          "run_history": "Cut the tar lighter adrift from the burning wharf at Brinehithe and saved the Long Net"
+        },
+        "isFatal": true,
+        "fatalCause": "Fell through the burning chandlery wharf at Brinehithe, cutting a tar lighter adrift to save the Long Net"
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_yannic_map",
+    "illustrationId": null,
+    "narrative": "He counts your gold twice, bites one piece from habit, and unrolls the chart on his handcart with a flourish.\n\nIt is beautiful. That is the first, unwelcome thing. It is drawn on something finer than vellum, in three inks, and every sounding in the bay is on it. The bar. The causeway, with the hours it dries written beside it in a script you cannot read but can count. Whoever made this sat off this coast for a month with a lead-line and a great deal of patience.\n\nThere are two marks on it in red. One is on the south horn. One is on the north. They are the same mark.\n\n@Yannic: You see why the telling was half price. It is not which village. It is both. Nobody likes that, so I discount it.\n\nHe begins loading his cart again. Among the salvage you notice a bundle of the raiders' own short spears, tied with a crown quartermaster's tally-tag.\n\n@Yannic: Do not look at me like that. The crown has no spears. I have spears. Where I got them is a matter between me and the tide.\n\n@Yannic: I intend to be the one soul on this coast who is richer in spring than he was in autumn. Somebody ought to be. It gives the rest of you something to look forward to.\n\nBehind him the bone whistle sounds three falling notes. The longboats pull off. The big ships, finding the town already burnt, stand out to sea again, and the chain comes up dripping across an empty harbor mouth, an hour late.",
+    "choices": [
+      {
+        "id": "invasion_map_maren",
+        "label": "Take the chart straight to Maren",
+        "preview": "She should see the two red marks before anyone else does.",
+        "aftermath": "She reads it for a long time, holding it away from her at arm's length.\n\n@Maren: They have the causeway hours right. I had hoped they would be stupid.\n\nShe rolls it up and gives it to a boy to run to Torvald.\n\n@Maren: Both, then. Good. It is better to know. I shall want you to go across to Northwatch on the morning tide and look at the other mark with your own eyes. There is a boat in from there now, begging rope.",
+        "outcomeSuccessNode": "event6_northwatch",
+        "effects": {
+          "npc.maren_wick.trust": 1
+        }
+      },
+      {
+        "id": "invasion_map_yannic",
+        "label": "\"And when it is over, Yannic? What then?\"",
+        "preview": "Ask the one man with a plan for afterward.",
+        "aftermath": "@Yannic: A house with a slate roof. Inland. Somewhere a person can leave a bucket outside overnight and it is still his bucket in the morning.\n\nHe sets off, then stops.\n\n@Yannic: I was nine in the last one. I came out of it with one shoe. I mean no harm by any of this. I only mean to have both shoes.\n\nYou take the chart to Maren. She reads it at arm's length and sends you to Northwatch on the morning tide, to look at the other mark.",
+        "outcomeSuccessNode": "event6_northwatch",
+        "effects": {}
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_blue_cord",
+    "illustrationId": null,
+    "narrative": "They set the cask down at the crossroads, beside the others. Two are sailors. The third is the woman in the grey coat, and she has been carrying the sack of biscuit herself.\n\nShe kneels to tie the cord. Her hands are quick at it. Then she stands, sways, and puts a palm flat against the signpost.\n\n@Reyva: You may come out of the grass. You are very good, but I have been eleven months on a deck. The land moves under me now. I notice anything in it that keeps still.\n\nHer sailors reach for their knives. She says one word and they stop.\n\n@Reyva: Fleet-Marshal Reyva Ashkindle. I regret the warehouses. I do not apologise for them. You will understand the distinction, or you will not, and I am too tired to mind which.\n\nClose to, she is perhaps fifty, with cropped grey hair and the face of someone who sleeps in a chair. There is salt dried white in the seams of her coat.\n\n@Reyva: The Marshal before me brought this fleet here and died of it. His chair is bolted to the deck of my cabin. I have not had it taken up. I eat standing.\n\n@Reyva: I did not choose the war that made my office necessary. I will still finish the duty it gave me. But nothing in that duty says a child must be thirsty on a road.\n\nShe glances at the two sailors.\n\n@Reyva: I must ask you not to mention this to my officers. I am aware I have no means of enforcing the request.",
+    "choices": [
+      {
+        "id": "invasion_reyva_why",
+        "label": "\"Why are you here at all? What do you want with this coast?\"",
+        "preview": "Ask her the thing Sten Quill's ledger cannot.",
+        "aftermath": "@Reyva: You have seen our ships. Did you find their names?\n\nYou did not.\n\n@Reyva: They are painted on the inside, where the crew can read them. Mine is called A Mild Winter. Her sisters are Enough, and Second Harvest, and The Road Was Open.\n\nShe lets you work it out.\n\n@Reyva: We name a ship for what we have not got. I cannot take them home. There is no order I could write that says go home. That is all I will tell you, and it is more than my captains know I think.\n\nShe gives you a length of the blue cord. Tie it to the south withy of the causeway at slack water, she says, and a boat will come without weapons. She says _will_. Then, more honestly, she says she will try.",
+        "outcomeSuccessNode": "event6_northwatch",
+        "effects": {
+          "npc.reyva_ashkindle.trust": 2,
+          "world_flags.invasion_parley_open": true,
+          "world_flags.invasion_lore_known": true,
+          "run_history": "Learned Fleet-Marshal Reyva Ashkindle protects civilians in secret"
+        }
+      },
+      {
+        "id": "invasion_reyva_bells",
+        "label": "Tell her what the bells on this coast are for",
+        "preview": "She has been hearing them for a month.",
+        "aftermath": "You tell her. Three for the flood. Two for the ebb. The name said once from the end of the mole. The net that is never wet.\n\nShe listens with her whole attention, as you imagine she listens to a pilot.\n\n@Reyva: We put a stone in the sea. One for each. From the home shore, so that it is our own ground they lie in. I have been at sea eleven months and I ran out of stones in the fourth.\n\nShe looks toward the dark where the net loft is.\n\n@Reyva: That lighter under your loft was not on my list. Tell your elder so. She will not believe it, but I should like it said.\n\nShe gives you a length of blue cord. The south withy of the causeway, at slack water, and a boat will come unarmed. She will try.",
+        "outcomeSuccessNode": "event6_northwatch",
+        "effects": {
+          "npc.reyva_ashkindle.trust": 3,
           "world_flags.invasion_parley_open": true,
           "run_history": "Learned Fleet-Marshal Reyva Ashkindle protects civilians in secret"
         }
       },
       {
-        "id": "invasion_defend",
-        "label": "Hold the harbor with Torvald's crews",
-        "outcomeSuccessNode": "event6_beachhead",
+        "id": "invasion_reyva_cask",
+        "label": "Pick up the far end of the next cask and help her carry it",
+        "preview": "There are four more on the beach.",
+        "aftermath": "She looks at you over the barrel as if you had spoken a language she had not heard in years.\n\nYou carry four casks with an enemy marshal, up a dune, in the dark. Neither of you has the breath to talk. At the last one she sits down on it, suddenly, and puts her head between her knees.\n\n@Reyva: The land. It will pass. Do not tell anyone I can be defeated by a hill.\n\nWhen she can stand, she gives you a length of blue cord. South withy of the causeway, slack water, and a boat will come without weapons.\n\n@Reyva: I should have liked to meet you in a year when we both had enough.",
+        "outcomeSuccessNode": "event6_northwatch",
+        "effects": {
+          "npc.reyva_ashkindle.trust": 3,
+          "world_flags.invasion_parley_open": true,
+          "reputation.honor": 1,
+          "run_history": "Carried water with Fleet-Marshal Reyva Ashkindle for the people her fleet had burned out"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_cord_caught",
+    "illustrationId": null,
+    "narrative": "Two more of them were in the grass behind you the whole time. You learn this when one puts a knee in your back.\n\nThey do not beat you. They are too well drilled to bother. They take your knife, turn out your coat, find the horn spoon, look at it, and give it back. Then they walk you down to the crossroads with your arm up behind you, to where a tall woman in a grey coat is straightening from the row of casks.\n\nShe is not pleased. With you or with them, you cannot tell.\n\n@Reyva: Fleet-Marshal Ashkindle. You have seen something I would have preferred you did not, and I have no lawful reason to detain you for it.\n\nOne of the pickets says something short. She answers shorter.\n\n@Reyva: He suggests the sea. He is a careful officer and I value him. No.\n\nShe looks at you for a moment longer. She has the face of someone who sleeps in a chair, and there is salt dried white in the seams of her coat. You think she is about to say something else. The picket is watching her, and she does not.\n\n@Reyva: Return this person to the road. With their boots.\n\nThey do. They are not gentle about the last part. You lie in the ditch by the signpost with a mouthful of sand, and listen to the cask being tied off with blue cord, an arm's length away, by someone who will not now speak to you.",
+    "choices": [
+      {
+        "id": "invasion_caught_limp",
+        "label": "Get up, find your knife in the road where they dropped it, and walk back to town",
+        "preview": "She let you go. That is all you learned.",
+        "aftermath": "Your shoulder will not lift above the collarbone for a week.\n\nMaren looks at the sand in your hair and asks nothing. She has a boat in from Northwatch begging rope, and a place in it for someone who can still pull with one arm.\n\n@Maren: Whatever that was, it has cost you a morning and a shoulder. Go across with her. See the north horn. Sit down in the boat.",
+        "outcomeSuccessNode": "event6_northwatch",
+        "effects": {
+          "health": -8,
+          "run_history": "Was caught by the invaders' pickets and released on their marshal's word"
+        }
+      },
+      {
+        "id": "invasion_caught_drink",
+        "label": "Drink from the blue-corded cask first, since it is there, and then walk back",
+        "preview": "It is good water. That is the maddening part.",
+        "aftermath": "It tastes of oak and of somewhere else. You drink until your head clears.\n\nIn the morning the casks are empty and the ropewalk families have filled their bottles and gone inland, and nobody in Brinehithe will say who left them. Maren has a boat in from Northwatch begging rope, and looks at your shoulder.\n\n@Maren: You have been in a ditch. Go across with her and see the north horn. You can tell me about the ditch when I have time to be angry.",
+        "outcomeSuccessNode": "event6_northwatch",
+        "effects": {
+          "health": -8,
+          "run_history": "Was caught by the invaders' pickets and released on their marshal's word"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_chain_holds",
+    "illustrationId": null,
+    "narrative": "The pawl clacks. Clacks again. Each clack is a hand's width of chain coming up out of the dark water, and it comes with weed on it, and a crab, and thirty years of mud.\n\n@Torvald: Heave. And hold. Heave. And hold. You in the middle, lower. You are lifting it. I want it pushed.\n\nYou get lower. The bar stops fighting you.\n\nThe lead ship is close enough now to hear. Sixty oars, one drum. She is coming for the gap between the rafts, where a chain that is a fathom down will only scrape her keel.\n\nThe chain breaks the surface in a line of white water from mole to mooring. It hangs there, black, dripping, as thick as your wrist.\n\nThe drum stops. Sixty oars rise, and stand like a comb, and then all go down backward at once. The red ship sits back on her haunches a boat's length short of the links.\n\nNobody cheers. They hang on the capstan bars and breathe. The boy beside you is sick, tidily, over the side of the mole.\n\nOut on the water the bone whistle sounds three falling notes. The longboats pull off from the burning stores and are taken up, and the ships turn away to seaward one after another.\n\nTorvald walks along the mole and puts his palm on the chain where it comes over the stone.\n\n@Torvald: One tide. I said one tide. Nobody is to tell me it will do two.",
+    "choices": [
+      {
+        "id": "invasion_holds_torvald",
+        "label": "\"What would it take to do two?\"",
+        "preview": "He said not to. Ask him anyway.",
+        "aftermath": "@Torvald: A second chain. Which I have not got. Or hulls sunk in the gap, which I have. Fifty-eight and Fifty-nine would do it.\n\nHe looks at them on the slip.\n\n@Torvald: I should not mind. A hull that keeps the sea out of a town has done what a hull is for. It is only an odd way round to do it.\n\nThere is a boat in from Northwatch for rope, he tells you, and Maren wants somebody sent back in her who has seen this.",
+        "outcomeSuccessNode": "event6_northwatch",
+        "effects": {
+          "npc.torvald_enge.trust": 2
+        }
+      },
+      {
+        "id": "invasion_holds_boy",
+        "label": "Fetch the boy some water and sit with him on the mole",
+        "preview": "He is about twelve and has just stopped a fleet.",
+        "aftermath": "He drinks. He looks at his hands, which are open and bleeding in the same four places as yours.\n\n@Boy: Is that it? Is that what it is like?\n\nYou tell him that is about what it is like. He nods, and after a while he asks if you think they will let him tell it in the loft tonight, or if someone older will get to.\n\nMaren finds you both there and sends you to the boat in from Northwatch. The boy, she sends to bed.",
+        "outcomeSuccessNode": "event6_northwatch",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_chain_hurt",
+    "illustrationId": null,
+    "narrative": "A capstan with the pawl out is a wheel with twenty people on it and the whole weight of a harbor chain trying to turn it the other way.\n\nIt turns the other way.\n\nThe bar comes round and takes you under the ribs and you are in the air, quite calmly, and then on the stones of the mole with no breath in you at all. You hear Torvald roaring a number. You hear the pawl kicked home. You hear, from very far off, a boy saying somebody is hurt, and realise that you are the somebody.\n\nBy the time you can sit up, they have it turning again without you. The chain comes up late. It comes up in time to stop the lead ship, whose oars rise like a comb and go down backward a boat's length short of the links. But it does not come up in time for the ropewalk, which the longboats reach unhindered and burn from end to end before the whistle calls them off.\n\nA quarter mile of covered walk, where every rope on this coast was laid. It burns with a clear, clean flame, like a wick.\n\nTorvald comes and looks down at you. He does not ask how you are. He presses two fingers along your side as he would along a plank, finds the place, and grunts.\n\n@Torvald: Sprung, not broken. You will not like stairs.\n\n@Torvald: The pawl was my pawl. I pinned it. I will be thinking about that for some time, so you need not.",
+    "choices": [
+      {
+        "id": "invasion_hurt_up",
+        "label": "Let him haul you to your feet",
+        "preview": "There is a boat in from Northwatch, and Maren wants you in it.",
+        "aftermath": "He does it the way he would step a mast, with care for the thing and none for its feelings.\n\n@Torvald: Sit in the stern. Do not row. If she asks you to row, say Enge said no.\n\nMaren looks at how you are standing and says only that Northwatch has good air for ribs, which you suspect is not a thing.",
+        "outcomeSuccessNode": "event6_northwatch",
+        "effects": {
+          "health": -12,
+          "npc.torvald_enge.trust": 1,
+          "run_history": "Was thrown by the harbor capstan as the ropewalk burned"
+        }
+      },
+      {
+        "id": "invasion_hurt_rope",
+        "label": "Ask him how long to lay new rope without a ropewalk",
+        "preview": "Change the subject for both of you.",
+        "aftermath": "@Torvald: By hand, in the street, with a hook in a doorpost? A boat's worth in a week. A fleet's worth by the time your grandchildren have boats.\n\nHe helps you up while he is saying it, so that neither of you has to notice.\n\n@Torvald: Northwatch has cordage laid by. Their skipper is here now asking for ours, which is funny, or will be. Go back with her. Sit in the stern.",
+        "outcomeSuccessNode": "event6_northwatch",
+        "effects": {
+          "health": -12,
+          "run_history": "Was thrown by the harbor capstan as the ropewalk burned"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_northwatch",
+    "illustrationId": null,
+    "narrative": "The boat that takes you across the bay is a broad tarred lugger with SORRY, ABEL on her bow in white.\n\n@Ineke: I sank his. I was fifteen and I knew where the rocks were better than he did. I borrowed his name to get this one built, because nobody would lend to me under mine.\n\nIneke Vane is about thirty-five, with a rope burn across one palm so old it has gone silver. She sails with the tiller under her arm and both hands free to eat.\n\n@Ineke: You had Hesper's kettle? Then you have eaten my herring. She never says whose it is.\n\nNorthwatch is a notch in a headland, a deep cove with a breakwater across it and a ruined watchtower above. Sixty boats lie inside, rafted gunwale to gunwale, so that you could cross the harbor on their decks. Behind them stand the smokehouses, shut and breathing blue at the eaves. Four hundred people on this coast will eat this winter from what is hanging in there.\n\nOn the quay a very old man sits on a fish box with a net over his knees, mending by feel. He looks up as the lugger comes in and reads her bow, as he must have every day for twenty years.\n\n@Abel: So you should be.\n\nShe throws him the line. He catches it without putting down his needle.\n\nDinner is smoked herring off the rack and a split oatcake, eaten standing on the quay. Nobody in Northwatch sits down to eat ashore while a boat of theirs is out. One is. She was on harbor watch at Brinehithe when the raid came in.",
+    "choices": [
+      {
+        "id": "invasion_north_eat",
+        "label": "Eat standing, with the rest of them, and watch the harbor mouth",
+        "preview": "Sixty boats in. One not.",
+        "aftermath": "The herring is the color of an old penny and comes apart in your fingers. You eat it looking seaward, because everyone is.\n\nIneke eats two and puts a third in her pocket.\n\n@Ineke: Colm Ansty. That is who is out. He owes me for a sail. I have told his wife I shall want it by Friday, so that she will think I expect him.\n\nThe light goes. Nobody sits.",
+        "outcomeSuccessNode": "event6_ebb",
         "effects": {
           "reputation.commonfolk": 1,
-          "run_history": "Helped Torvald's crews hold the harbor through the raids"
+          "run_history": "Ate standing on the quay at Northwatch while a boat was out"
         }
+      },
+      {
+        "id": "invasion_north_abel",
+        "label": "Ask the old man to show you the mend he is making",
+        "preview": "He has not looked at his hands once.",
+        "aftermath": "He cannot hear you. Ineke says it again, into his good ear, at a volume that turns heads on the far quay.\n\nHe takes your fingers and puts them on the twine. A round turn, a hitch, and a tuck you cannot see and can barely feel.\n\n@Abel: Vane knot. My mother's. You can tell a Vane net in the dark. That one cannot tie it.\n\n@Ineke: I can tie it.\n\n@Abel: She ties something. It holds. It is not that.\n\nHe is smiling at the net when he says it.",
+        "outcomeSuccessNode": "event6_ebb",
+        "effects": {
+          "world_flags.invasion_knows_abel": true,
+          "run_history": "Ate standing on the quay at Northwatch while a boat was out"
+        }
+      },
+      {
+        "id": "invasion_north_count",
+        "label": "Walk the raft of boats from one side of the cove to the other, reading names",
+        "preview": "Sixty debts, gunwale to gunwale.",
+        "aftermath": "NOT YET PAID FOR. MOTHER SOLD THE COW. ASK ME IN SPRING. A small neat boat called simply FORTY SILVER, and a big ugly one called I KNOW, I KNOW.\n\nThey are moored so tight that a spark on one would have the lot. You say so. Ineke, behind you on the next deck, says they have been told that by every stranger since her grandmother's day.\n\n@Ineke: It is the only way sixty fit. We would need a bigger cove. I have asked God for one.\n\nYou eat your herring standing on the deck of ASK ME IN SPRING, looking at the harbor mouth.",
+        "outcomeSuccessNode": "event6_ebb",
+        "effects": {
+          "run_history": "Ate standing on the quay at Northwatch while a boat was out"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_ebb",
+    "illustrationId": null,
+    "narrative": "The watch boat does not come in.\n\nAt low water, in the dark, Northwatch walks out along its breakwater. Nobody calls them. They come out of their doors when the bell rings two, and go in a line, without lanterns, since everyone here knows the stones.\n\nAt the end stands a man of about twenty with a woman holding his sleeve. He is the brother. She is the wife. He faces the sea, which has drawn back and left the rocks bare and stinking.\n\n@Brother: Colm Ansty.\n\nOnce, in an ordinary voice, as you would call someone to supper.\n\nNothing else happens. That is the custom, all of it. The sea has been told whom it has. Now nobody will say the name again until the wife has tied his mesh in the Long Net at Brinehithe, with the Ansty knot. It may be weeks before she can get there. Until then he has no name on this coast. People will say _her man_, or _the watch boat_.\n\nThey walk back. Someone has lit the smokehouse fires again, because herring does not wait.\n\n@Ineke: Southerners expect a song.\n\nShe has stayed at the end of the breakwater, and so have you.\n\n@Ineke: If it comes to both horns at once, Maren will hold the rock. Sixty bairns. I would do the same. I would do the same, and I would be wrong, because there are four hundred who will eat out of this cove in winter and some of those are bairns as well. They are only not standing in a row where you can count them.\n\n@Ineke: I am not asking. I am saying it so you know that I know.",
+    "choices": [
+      {
+        "id": "invasion_ebb_promise",
+        "label": "\"If it comes to that, I will speak for the fleet.\"",
+        "preview": "She said she was not asking. Answer anyway.",
+        "aftermath": "She looks at you for a while in the dark.\n\n@Ineke: You should not have said that. Now I shall expect it.\n\nShe walks back along the breakwater ahead of you, quickly, like someone who has put down something heavy and does not trust it to stay down. In the morning she sails you to Brinehithe herself and says nothing the whole way but the names of rocks.",
+        "outcomeSuccessNode": "event6_slack_water",
+        "effects": {
+          "world_flags.invasion_promised_fleet": true,
+          "run_history": "Promised Ineke Vane to speak for the Northwatch fleet"
+        }
+      },
+      {
+        "id": "invasion_ebb_honest",
+        "label": "\"I do not know what I will say. I have eaten in both places.\"",
+        "preview": "Give her the truth, which is smaller.",
+        "aftermath": "@Ineke: Aye. That is the trouble with feeding people.\n\nIt is nearly a laugh.\n\n@Ineke: Good. I would sooner have that than a promise. A promise I would have to hold you to, and I have enough folk owing me.\n\nIn the morning she sails you back to Brinehithe. As you step onto the mole she says that if you see Hesper again, the loaves were short last week, and she is to be told.",
+        "outcomeSuccessNode": "event6_slack_water",
+        "effects": {
+          "world_flags.invasion_knows_ineke": true
+        }
+      },
+      {
+        "id": "invasion_ebb_silent",
+        "label": "Say nothing, and stand there until she is ready to walk back",
+        "preview": "It was not a question.",
+        "aftermath": "The tide turns while you stand there. You hear it rather than see it, a change in the sound among the rocks, like a breath going the other way.\n\nOn the quay, the bell rings three.\n\n@Ineke: There. He will be hearing that somewhere. They all do, they say. I do not know who they asked.\n\nShe sails you back to Brinehithe in the morning. Abel reads the bow as you leave, and tells it so it should be.",
+        "outcomeSuccessNode": "event6_slack_water",
+        "effects": {}
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_slack_water",
+    "illustrationId": null,
+    "narrative": "You come back to Brinehithe and discover that you cannot go any further. Your legs inform you of this at the top of the net loft stair.\n\nMaren looks at you once.\n\n@Maren: Down. There, under the net. Nobody steps on a person lying under the net, it is the one place in town.\n\nYou lie down under forty paces of other people's dead. Someone you never see properly puts a hot stone wrapped in sacking against your side. Someone else leaves a bowl. The town goes on above you, with its needles, mending and talking low.\n\nYou sleep through two bells. When you wake it is the dead hour of the afternoon, slack water, when the tide has stopped going out and has not yet thought of coming in. The harbor outside is as flat as a plate. The loft is empty except for Maren, in her chair beneath the hole, with a cup on the floor beside her that has a skin on it.\n\nShe is not mending. She is looking at the stair, and you understand she has been keeping the place quiet for you. She has sent people away to do it.\n\n@Maren: There is a thing I say to the young ones. You cannot bail a boat while you are swimming beside it. Get in first.\n\n@Maren: I have never once done it myself. I am told that is how you can tell it is good advice.\n\nOutside, on the road from the east, there is dust. A good deal of it, and coming on at the pace of people on foot.",
+    "choices": [
+      {
+        "id": "invasion_slack_hole",
+        "label": "Ask her, now that the loft is empty, who the hole is for",
+        "preview": "Slack water. If she will ever say, it is now.",
+        "aftermath": "She does not answer for so long that you think she has not heard.\n\n@Maren: Osk. My husband. The second evacuation.\n\n@Maren: He went back along the causeway for the Cairnwake bell rope. They would have cut the rope, you see, the raiders, and he had spliced it himself. The tide had turned. I had one boat left with room in it and forty people on the strand.\n\nHer hand is flat on her knee.\n\n@Maren: I gave the order to push off. I gave it. I did not look round, because I had told the young ones not to. I have never said his name to the ebb, because the moment I do, that is what happened.\n\nShe picks up the cold cup, and holds it, and does not drink.",
+        "condition": "npc.maren_wick.trust >= 3",
+        "outcomeSuccessNode": "event6_levy",
+        "effects": {
+          "health": 15,
+          "npc.maren_wick.trust": 2,
+          "world_flags.invasion_osk_known": true,
+          "run_history": "Heard from Maren Wick who the gap in the Long Net is kept for"
+        }
+      },
+      {
+        "id": "invasion_slack_tea",
+        "label": "Get up, make her a fresh cup, and stand over her until she drinks it",
+        "preview": "Someone ought to see it done once.",
+        "aftermath": "The kettle is on the hob at the end of the loft. You make it strong, as the town does, and put it in her hands.\n\nShe looks at it. She looks at you. She lifts it.\n\nBoots on the stair. A boy with a message, out of breath. Soldiers on the east road, hundreds, and who is to quarter them? She sets the cup on the floor and is at the stairhead before he has finished, knee and all.\n\nYou look at the cup for a while. Then you drink it yourself. It is very good.",
+        "outcomeSuccessNode": "event6_levy",
+        "effects": {
+          "health": 15,
+          "npc.maren_wick.trust": 1
+        }
+      },
+      {
+        "id": "invasion_slack_sleep",
+        "label": "Shut your eyes again and take the rest she has bought you",
+        "preview": "She cleared a whole loft for it.",
+        "aftermath": "You sleep through a third bell. You dream of nothing, which is the best kind.\n\nWhen you wake, the ache in you has gone from a shout to a remark. Someone has put a blanket over you that smells of tar, and tucked it in at the feet as you would for a child. Maren's chair is empty. From the street comes the sound of a great many boots, halting.",
+        "outcomeSuccessNode": "event6_levy",
+        "effects": {
+          "health": 20
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_levy",
+    "illustrationId": null,
+    "narrative": "The crown arrives on the seventh day, on foot. Two hundred of the king's infantry come down the east road in column, road-grey and footsore, and at their head rides Regent-Marshal Halvern Cotte.\n\nHe is a spare man of sixty with ink on his cuff, and he rides a borrowed cob as if it were a chair of office. Under his arm is a leather folder tied with tape. He dismounts at the net loft, gives Maren a bow that has been correct for forty years, and opens the folder on a fish barrel.\n\n@Halvern: Contingency Fourteen. Hostile landing, western littoral. I drew it up eleven years ago. It assumes a squadron at Vessair, which was sold. A coast road, which has washed out. And an author eleven years younger.\n\n@Maren: And a coast that does as it is told?\n\n@Halvern: Page six. I have always been doubtful of page six.\n\nLater you find him in the loft, alone, reading the Long Net with his hands behind him, mesh by mesh, as you would read a wall of names.\n\n@Halvern: This is a casualty roll. It is better kept than ours.",
+    "narrativeVariants": {
+      "flags.dragon_egg_fate == 'marrow'": "The Marrow levy arrives on the seventh day, and you hear it before you see it. Under the tramp of three hundred well-shod men there is another sound, thin and rising, like a kettle left on.\n\nThey have brought a siege wagon. On its bed, chained at four corners, crouches a half-grown dragon with an iron basket locked over its jaws. Behind the wagon, on a borrowed cob, rides Regent-Marshal Halvern Cotte. Nobody in the column is looking at him, and he does not look at the wagon.\n\nHe is a spare man of sixty with ink on his cuff, and he rides a borrowed cob as if it were a chair of office. Under his arm is a leather folder tied with tape. He dismounts at the net loft, gives Maren a bow that has been correct for forty years, and opens the folder on a fish barrel.\n\n@Halvern: Contingency Fourteen. Hostile landing, western littoral. I drew it up eleven years ago. It assumes a squadron at Vessair, which was sold. A coast road, which has washed out. And an author eleven years younger.\n\n@Maren: And a coast that does as it is told?\n\n@Halvern: Page six. I have always been doubtful of page six.\n\nLater you find him in the loft, alone, reading the Long Net with his hands behind him, mesh by mesh, as you would read a wall of names.\n\n@Halvern: This is a casualty roll. It is better kept than ours.\n\n@Halvern: The animal is not in Fourteen. I wish that noted. I was not consulted about the animal.",
+      "flags.succession_crisis_outcome == 'civil_war'": "The crown arrives on the seventh day, and it is forty men.\n\nThey come down the east road in good order, because the man at their head will not have it otherwise. Regent-Marshal Halvern Cotte had four thousand under him in spring. They are presently engaged against one another, he tells Maren, under three claimants, and each claimant has written to assure him the coast is uppermost in their thoughts.\n\n@Halvern: I have brought the forty who would still take an order from an office rather than a person. I apologise for the number. I do not apologise for the men.\n\nHe is a spare man of sixty with ink on his cuff, and he rides a borrowed cob as if it were a chair of office. Under his arm is a leather folder tied with tape. He dismounts at the net loft, gives Maren a bow that has been correct for forty years, and opens the folder on a fish barrel.\n\n@Halvern: Contingency Fourteen. Hostile landing, western littoral. I drew it up eleven years ago. It assumes a squadron at Vessair, which was sold. A coast road, which has washed out. And an author eleven years younger.\n\n@Maren: And a coast that does as it is told?\n\n@Halvern: Page six. I have always been doubtful of page six.\n\nLater you find him in the loft, alone, reading the Long Net with his hands behind him, mesh by mesh, as you would read a wall of names.\n\n@Halvern: This is a casualty roll. It is better kept than ours.",
+      "flags.succession_crisis_outcome == 'marrow_ascends'": "The Marrow levy arrives on the seventh day: three hundred men in new livery, well shod, under a young officer who has been told the coast will be grateful. Behind them, on a borrowed cob, rides Regent-Marshal Halvern Cotte.\n\nHe has been retained, he explains, in an advisory capacity. He says it as you might read out your own headstone to check the spelling.\n\nHe is a spare man of sixty with ink on his cuff, and he rides a borrowed cob as if it were a chair of office. Under his arm is a leather folder tied with tape. He dismounts at the net loft, gives Maren a bow that has been correct for forty years, and opens the folder on a fish barrel.\n\n@Halvern: Contingency Fourteen. Hostile landing, western littoral. I drew it up eleven years ago. It assumes a squadron at Vessair, which was sold. A coast road, which has washed out. And an author eleven years younger.\n\n@Maren: And a coast that does as it is told?\n\n@Halvern: Page six. I have always been doubtful of page six.\n\nLater you find him in the loft, alone, reading the Long Net with his hands behind him, mesh by mesh, as you would read a wall of names.\n\n@Halvern: This is a casualty roll. It is better kept than ours.",
+      "flags.succession_crisis_outcome == 'regency_council'": "The crown arrives on the seventh day, four days after it would have been most use. A hundred and twenty infantry come down the east road behind Regent-Marshal Halvern Cotte, who carries a writ with seven signatures on it.\n\n@Halvern: Each of the seven had to be found, and each wished one word changed. I have the seven drafts, should anyone ask why I am late. Nobody will ask. I kept them anyway.\n\nHe is a spare man of sixty with ink on his cuff, and he rides a borrowed cob as if it were a chair of office. Under his arm is a leather folder tied with tape. He dismounts at the net loft, gives Maren a bow that has been correct for forty years, and opens the folder on a fish barrel.\n\n@Halvern: Contingency Fourteen. Hostile landing, western littoral. I drew it up eleven years ago. It assumes a squadron at Vessair, which was sold. A coast road, which has washed out. And an author eleven years younger.\n\n@Maren: And a coast that does as it is told?\n\n@Halvern: Page six. I have always been doubtful of page six.\n\nLater you find him in the loft, alone, reading the Long Net with his hands behind him, mesh by mesh, as you would read a wall of names.\n\n@Halvern: This is a casualty roll. It is better kept than ours."
+    },
+    "choices": [
+      {
+        "id": "invasion_levy_fourteen",
+        "label": "Ask to read Contingency Fourteen",
+        "preview": "A man who planned for this eleven years ago.",
+        "aftermath": "He lets you. It is forty pages in a clerk's hand. It has an annex on the feeding of displaced children, and a paragraph on tide bells that is nearly right.\n\nOn the last page, in different ink, someone has added a single line. _In the event that none of the above is available, the officer present will do what can be done and write down what could not._\n\n@Halvern: I add to it most years. It is a habit. Some men keep a garden.\n\nThat night the tide makes late and high, with the wind behind it.",
+        "outcomeSuccessNode": "event6_two_fires",
+        "effects": {
+          "npc.halvern_cotte.trust": 2,
+          "run_history": "Read Regent-Marshal Cotte's eleven-year-old plan for the coast"
+        }
+      },
+      {
+        "id": "invasion_levy_dragon",
+        "label": "Go and look at what the Marrow levy has brought on the chain",
+        "preview": "It has not stopped making that noise.",
+        "aftermath": "It is the size of a plough horse and the grey of a wet slate. An iron basket is locked over its jaws. Four chains run from a collar to the corners of a siege wagon, and its handlers carry hooks.\n\nIt was hatched in a stable and raised in a yard. It has never seen the sea. Each time a wave breaks on the shingle it flattens itself to the wagon bed and makes a sound like a kettle coming to the boil.\n\n@Handler: It is to be shown to them. From the mole. Her ladyship says the sight will do the work.\n\nYou have seen what its dam was, on her ridge. This one is watching the water with its whole body, like a dog watching a raised hand.",
+        "condition": "flags.dragon_egg_fate == 'marrow'",
+        "outcomeSuccessNode": "event6_two_fires",
+        "effects": {
+          "world_flags.invasion_saw_chained_dragon": true,
+          "run_history": "Saw the Marrow dragon chained on a siege wagon at Brinehithe"
+        }
+      },
+      {
+        "id": "invasion_levy_veterans",
+        "label": "Find the Northern veterans among them and ask what they make of the ground",
+        "preview": "They won a war this year. They know what one looks like.",
+        "aftermath": "They are easy to find. They are the ones asleep. A sergeant with a frost-split ear wakes long enough to walk the shingle with you, and what he makes of it is short.\n\n@Sergeant: Two horns and a town. They will go for the horns. I would. You hold a bay by its corners.\n\n@Sergeant: We beat the Reach on ground like a table. This is not that. But we are owed eight months' pay, and they tell us it is in Brinehithe, so here we stand.\n\nNobody has told him there is no pay in Brinehithe. You do not either.",
+        "condition": "flags.northern_war_outcome == 'aldric_victory'",
+        "outcomeSuccessNode": "event6_two_fires",
+        "effects": {
+          "reputation.crown": 1
+        }
+      },
+      {
+        "id": "invasion_levy_reach",
+        "label": "Speak to the file of Reach spearmen at the rear of the column",
+        "preview": "The treaty sent them. Nobody has spoken to them since.",
+        "aftermath": "There are thirty, in wolfskin, standing a little apart, as guests do at a wedding where they know only the groom. Their captain has the treaty clause by heart. _Mutual aid against a third power._ She says it like a recipe she does not trust.\n\n@Reach Captain: We have no sea in the Reach. I have told my people it is a lake with bad manners.\n\nShe asks which way it will come from. You point at all of it. She nods slowly, and goes to tell them.",
+        "condition": "flags.northern_war_outcome == 'stalemate_treaty'",
+        "outcomeSuccessNode": "event6_two_fires",
+        "effects": {
+          "reputation.honor": 1
+        }
+      },
+      {
+        "id": "invasion_levy_young",
+        "label": "Ask a sergeant why so many of them are boys",
+        "preview": "Half the column has never shaved.",
+        "aftermath": "@Sergeant: Because the men are in the north. In it. Under it. The Reach kept the field and what was on it.\n\nHe is perhaps nineteen himself.\n\n@Sergeant: The Regent-Marshal asked for veterans. They sent him a letter saying we are veterans. I have it here, I was told to carry it.\n\nHe shows you. It is signed and sealed and it does say that.",
+        "condition": "flags.northern_war_outcome == 'northern_victory'",
+        "outcomeSuccessNode": "event6_two_fires",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "invasion_levy_quarter",
+        "label": "Help Maren quarter the soldiers before dark",
+        "preview": "Somebody has to decide whose floor they sleep on.",
+        "aftermath": "She does it by trade. Farmers' sons to the smokehouses, where they will respect the meat. Town boys to the net loft, where they will be too frightened of the net to steal. Officers to the harbor office, with Deputy Clerk Pask, who is delighted.\n\n@Maren: And you where I can find you.\n\nYou have barely lain down when the wind goes round to the west.",
+        "outcomeSuccessNode": "event6_two_fires",
+        "effects": {
+          "npc.maren_wick.trust": 1,
+          "reputation.commonfolk": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_two_fires",
+    "illustrationId": null,
+    "narrative": "It begins with a bell.\n\nSouth, from Cairnwake, across five miles of black water: three strokes. Then three more with no pause. Then three more. In the net loft every sleeper is on their feet before the third set, and someone is already hauling on Brinehithe's own rope to send it on.\n\nThen, under it, out of step, another bell begins from the north.\n\nYou are on the mole with half the town when the fires show. One on the south horn, low and spreading. One on the north, in the notch of the headland, and that one climbs fast, as fire does when it finds tar. Between them, straight off the harbor mouth, the big ships have come in on the flood and are lowering boats in rows.\n\nIt takes very little time to understand. Tibb chalked it on his tower door. The tide is making. The causeway is under, and will be for six hours, and there are sixty-three children on that rock with no way off it but by boat. In the north cove sixty boats lie rafted gunwale to gunwale behind a breakwater, and cannot get out past what is coming in.\n\n@Torvald: I have hulls for two hundred. Not four. Whichever way they go, they cannot come back and go the other. Not on this tide.\n\n@Halvern: Then it is one or the other. I am sorry. I have turned it over as I would a ledger, and it comes out the same from both ends.\n\nMaren has said nothing. She is at the end of the mole with her back to all of you, looking from one fire to the other.",
+    "narrativeVariants": {
+      "flags.invasion_map_known == true": "It begins with a bell.\n\nSouth, from Cairnwake, across five miles of black water: three strokes. Then three more with no pause. Then three more. In the net loft every sleeper is on their feet before the third set, and someone is already hauling on Brinehithe's own rope to send it on.\n\nThen, under it, out of step, another bell begins from the north.\n\nYou are on the mole with half the town when the fires show. One on the south horn, low and spreading. One on the north, in the notch of the headland, and that one climbs fast, as fire does when it finds tar. Between them, straight off the harbor mouth, the big ships have come in on the flood and are lowering boats in rows.\n\nIt takes very little time to understand. Tibb chalked it on his tower door. The tide is making. The causeway is under, and will be for six hours, and there are sixty-three children on that rock with no way off it but by boat. In the north cove sixty boats lie rafted gunwale to gunwale behind a breakwater, and cannot get out past what is coming in.\n\n@Torvald: I have hulls for two hundred. Not four. Whichever way they go, they cannot come back and go the other. Not on this tide.\n\n@Halvern: Then it is one or the other. I am sorry. I have turned it over as I would a ledger, and it comes out the same from both ends.\n\nMaren has said nothing. She is at the end of the mole with her back to all of you, looking from one fire to the other.\n\nYou knew. You had it in three inks, two red marks, the same mark. It did not help, and you find that you had expected it to."
+    },
+    "choices": [
+      {
+        "id": "invasion_fires_torvald",
+        "label": "\"Split them. A hundred to each.\"",
+        "preview": "Say it, so that someone can tell you why not.",
+        "aftermath": "@Torvald: A hundred does not hold either. It has to be enough to stand in a lane, or enough to break a raft out past a breakwater. A hundred is neither. A hundred is two places lost and my boats with them.\n\nHe is not angry. He has only done the sum already.\n\n@Torvald: I would give you a third answer if the wood had one in it. Go and talk to her. She is waiting for whoever comes.",
+        "outcomeSuccessNode": "event6_beachhead",
+        "effects": {}
+      },
+      {
+        "id": "invasion_fires_halvern",
+        "label": "Ask Halvern what Contingency Fourteen says about this",
+        "preview": "Forty pages. One of them must.",
+        "aftermath": "He does not need to open the folder.\n\n@Halvern: Annex C. _Where two positions cannot both be held, the officer present will preserve that which cannot be replaced._\n\n@Halvern: I wrote that at a desk. I remember being pleased with it. I did not then know what the two things would be.\n\nHe takes the page out, folds it once, and puts it in his breast pocket, face inward. Then he nods toward the end of the mole.",
+        "outcomeSuccessNode": "event6_beachhead",
+        "effects": {
+          "npc.halvern_cotte.trust": 1
+        }
+      },
+      {
+        "id": "invasion_fires_maren",
+        "label": "Walk out along the mole and stand beside her",
+        "preview": "She has not turned round. She knows who it will be.",
+        "aftermath": "She does not look at you. The wind has her coat flat against her.\n\n@Maren: I had the baker on a cart when she was six. I taught the Vane girl to scull.\n\nBoth bells are still going, a little out of time with each other, so that every so often they fall together into a single stroke.\n\n@Maren: I am going to ask you a thing in a moment. I am sorry for it. You are the only one here who is not from either.",
+        "outcomeSuccessNode": "event6_beachhead",
+        "effects": {}
       }
     ]
   },
   {
     "sceneId": "event6_beachhead",
     "illustrationId": null,
-    "narrative": "Two villages burn on opposite sides of the bay. Maren's people can fully defend only one before the invaders land in force. She does not dress the arithmetic up as courage.\n\n@Maren: Tell me which name I carry home. I will carry the other one myself.",
+    "narrative": "She turns round.\n\nShe does not make a speech. She tells you what is on each horn in the voice she uses for tide tables, so that you cannot say afterward that you were not told.\n\nSouth. Sixty-three children with cork tags, in a bakehouse on a rock. Forty houses. A baker who came there on a cart at six and was never fetched. A boy on a bell rope who has not missed a turn in a year and two months. Six hours until the causeway dries.\n\nNorth. Sixty boats that feed four hundred through the winter, and the smokehouses behind them. A deaf old man on a fish box. His daughter, who will try to take the fleet out through the fire whether anyone comes to help her or not.\n\n@Maren: Whichever one I do not go to, I send word. Hold as you can, get out as you can. Some will. I have sent that word before. Some did.\n\nBehind her the boats are filling. Torvald is at the first one with a lantern, counting heads against the planking. Halvern stands with his folder shut. Both bells are still ringing, out of step, and the fires are doubled in the water.\n\nShe does not dress the arithmetic up as courage. She looks at you, because you have eaten in both places and are from neither. She told you that was what she wanted you for.\n\n@Maren: Tell me which name I carry home. I will carry the other one myself.",
     "choices": [
       {
         "id": "invasion_call_dragon",
         "label": "Speak the oath of Skell Ridge into the west wind, and ask for what you are owed",
-        "condition": "flags.dragon_of_skell_outcome == 'bound'",
         "preview": "A dragon on a far hill made you a promise.",
         "aftermath": "You say it in the old court tongue, feeling foolish, with the smoke of two villages in your mouth. Nothing answers. Maren turns away to give her orders.\n\nThen the taste of iron comes up behind your teeth, and far inland the cloud tears open along a line. She crosses the bay once, low, older and greyer than you remembered. She does not burn the ships. She burns the water in front of them, a wall of steam a mile long, and the strange fleet backs its oars.\n\n@Maren: I'll carry neither name home, then. What in the deep did you just spend?",
+        "condition": "flags.dragon_of_skell_outcome == 'bound'",
         "outcomeSuccessNode": "event6_repelled",
         "effects": {
           "world_flags.invasion_village_saved": "both",
@@ -136,61 +962,378 @@
       },
       {
         "id": "invasion_save_cairn",
-        "label": "Defend Cairnwake, where the children are gathered",
-        "outcomeSuccessNode": "event6_repelled",
+        "label": "\"Cairnwake.\"",
+        "preview": "The children. The rock. Say it and it is done.",
+        "aftermath": "@Maren: Cairnwake.\n\nShe shuts her eyes, once, for about as long as a bell stroke.\n\n@Maren: I would have said the same. I want that known, so it is not only yours.\n\nThen she is shouting for the boats to bear south, and for a runner to light the north beacon with the word nobody wants. You go down the weedy steps into the first hull. Across the water the fire in the notch of the headland is climbing, and you make yourself look at it, because someone should.",
+        "outcomeSuccessNode": "event6_cairnwake_stand",
         "effects": {
           "world_flags.invasion_village_saved": "cairnwake",
           "npc.maren_wick.trust": 1,
           "reputation.commonfolk": 2,
-          "run_history": "Defended Cairnwake while the second coastal village fell"
+          "run_history": "Chose to defend Cairnwake while Northwatch burned"
         }
       },
       {
         "id": "invasion_save_north",
-        "label": "Defend Northwatch, where the fishing fleet shelters",
-        "outcomeSuccessNode": "event6_partial",
+        "label": "\"Northwatch.\"",
+        "preview": "The fleet. The winter. Say it and it is done.",
+        "aftermath": "@Maren: Northwatch.\n\nShe lets a breath go that she seems to have been holding since the cart.\n\n@Maren: That is the right sum. I have been afraid all night that somebody would do the right sum.\n\n@Maren: The baker has a good cellar. She will get them into it. It is a good cellar.\n\nShe says it twice, and then she is shouting for the boats to bear north. You go down the weedy steps into the first hull. Behind you, south, the Cairnwake bell is still ringing three and three and three, a child's whole weight on each stroke.",
+        "outcomeSuccessNode": "event6_northwatch_stand",
         "effects": {
           "world_flags.invasion_village_saved": "northwatch",
-          "npc.maren_wick.trust": -1,
-          "run_history": "Defended Northwatch while Cairnwake fell"
+          "run_history": "Chose to defend Northwatch while Cairnwake burned"
         }
       },
       {
         "id": "invasion_offer_terms",
-        "label": "Use Reyva's private channel to negotiate a withdrawal",
+        "label": "Show her the blue cord. \"Give me one hour, and a boy who can scull.\"",
+        "preview": "The Fleet-Marshal said she would try. Find out what that is worth.",
+        "aftermath": "@Maren: You have a what?\n\nYou tell her, in as few words as it will go. The casks. The woman in the grey coat. The south withy.\n\nShe looks at the cord in your hand for a long moment, as she might at a rope of unknown make.\n\n@Maren: An hour. I can hold two hundred people in open boats for one hour and no more, and every minute of it is somebody's roof. Go.\n\nTorvald's boy sculls you out to the first withy of the drowned causeway. It stands a man's height out of the flood. You tie the cord with fingers that will not work properly, and wait.",
         "condition": "flags.invasion_parley_open == true",
-        "outcomeSuccessNode": "event6_partial",
+        "outcomeSuccessNode": "event6_parley",
         "effects": {
-          "world_flags.invasion_terms": true,
-          "npc.reyva_ashkindle.trust": 3,
-          "reputation.honor": 1,
-          "run_history": "Negotiated a limited withdrawal with Fleet-Marshal Reyva"
+          "npc.reyva_ashkindle.trust": 1,
+          "run_history": "Tied the blue cord to the causeway withy and asked the invader for terms"
         }
       },
       {
         "id": "invasion_break_line",
-        "label": "Throw every remaining force at the beachhead",
-        "outcomeSuccessNode": "event6_full",
+        "label": "\"Neither. Every boat at the landing itself, between the horns.\"",
+        "preview": "Refuse the choice. Refusing has a price too, and it is higher.",
+        "aftermath": "@Maren: That is not what I asked you.\n\n@Halvern: There is no annex for it. I should say so. Two hundred in fishing boats against the main body is not a plan. It is a wish.\n\nNobody speaks. The bells go on.\n\n@Maren: But I said I would take an answer, and that is one.\n\nShe looks south, then north, and you watch her send the word to both horns at once. Hold as you can. Get out as you can. Then she gets down into a boat herself, bad knee first, and no one dares to help her.",
+        "outcomeSuccessNode": "event6_last_charge",
         "effects": {
+          "world_flags.invasion_village_saved": "neither",
           "run_history": "Committed every remaining force to the Salt Sea beachhead"
         }
       }
     ]
   },
   {
+    "sceneId": "event6_cairnwake_stand",
+    "illustrationId": null,
+    "narrative": "There is one landing place on the rock and the raiders have it. Torvald's boats go in on the seaward side instead, over ledges no keel was meant for, and you hear good planking open with a sound like cloth tearing.\n\nCairnwake is three lanes and a square. The files are already in two of the lanes, moving to the bone whistle, firing thatch as they come. They do not want the children. They want the rock, which anchors the south of the bay. But fire does not take orders, and the bakehouse has the biggest chimney in the village and sixty-three children inside.\n\nHesper is in the bakehouse door with a peel in her fists, the long wooden paddle for the loaves. Behind her you can hear the smallest ones being counted, over and over, by an older girl with a shaking voice. Fish. Three bars. Crooked cross.\n\nAbove everything the bell is still going. Three and three and three. Tibb has rung since the first boat touched. You can hear that he is tiring, because the third stroke of each set comes late.\n\n@Hesper: Seaward steps. That is the only way off. I can take them out in tens if somebody keeps that lane shut and somebody stands in the water to hand them up.\n\nAcross the bay, the fire in the north has reached something that burns white. You know what is moored there, and how tightly. You do not look again.",
+    "choices": [
+      {
+        "id": "invasion_cs_lane",
+        "label": "Take a place in the lane with Maren's people and keep it shut",
+        "preview": "Shields ahead, children behind. Stand in between.",
+        "aftermath": "You hold it with a boathook, between a net-mender with a gutting knife and one of Halvern's men who has lost his helmet. The files come on in step. They stop a spear's length off, and stay there, and you understand they have been told to take the rock and not been told to die for a bakery.\n\nIt is still two hours of being struck at. Something opens your forearm and you do not see what.\n\nBehind you, in tens, the children go down the seaward steps. You never see them go. You hear the baker counting.",
+        "outcomeSuccessNode": "event6_tide_turns",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "run_history": "Held the bakehouse lane at Cairnwake while the children were taken off"
+        },
+        "battle": "sea_raider",
+        "outcomeFailNode": "event6_gave_ground",
+        "aftermathFailure": "He is better at this than you are, and he is not even trying hard. You give a step. Then another."
+      },
+      {
+        "id": "invasion_cs_surf",
+        "label": "Go down into the surf at the seaward steps and hand the children up into the boats",
+        "preview": "Cold water to the chest, in the dark, sixty-three times.",
+        "aftermath": "The first wave takes your breath, and the second gives it back. After that it is only lifting.\n\nThey come down the steps in tens, each with a hand on the one in front. You take them under the arms and pass them up over the gunwale to whoever is reaching. Every one of them is lighter than you expect. A girl of five tells you, in the trough of a wave, that the middle is for the smallest.\n\nYou stop feeling your feet at about thirty. At sixty-three the baker comes down the steps last, touches your shoulder as she would a tag, and says a house mark you do not have.",
+        "aftermathFailure": "The first wave takes your breath. You lift, and lift. They come in tens, each lighter than you expect. Somewhere past forty you stop being able to feel your feet, and then the backwash of a big sea takes them out from under you altogether.",
+        "requiredAttribute": "constitution",
+        "difficultyClass": 11,
+        "outcomeSuccessNode": "event6_tide_turns",
+        "outcomeFailNode": "event6_under",
+        "effects": {
+          "reputation.commonfolk": 2,
+          "run_history": "Stood in the surf at Cairnwake and handed sixty-three children into the boats"
+        }
+      },
+      {
+        "id": "invasion_cs_count",
+        "label": "Stand at the bakehouse door with Hesper and count them out by their tags",
+        "preview": "She needs a second voice that does not shake.",
+        "aftermath": "You take the door. She takes the cellar steps. Each child that passes, you touch at the neck and say the mark aloud, and she says it back from below, so that the number exists in two heads.\n\nFish. Fish. Three bars. A small bird, on a boy of four. Your voice catches on that one, and hers does not.\n\nAt sixty-one she stops.\n\n@Hesper: Two short.\n\nThe two stowaways are under the kneading trough. She brings them out by their collars, marks them on the forehead with a floury thumb, and says they are Dunnocks now and can argue about it later.",
+        "outcomeSuccessNode": "event6_tide_turns",
+        "effects": {
+          "world_flags.invasion_knows_hesper": true,
+          "run_history": "Counted the children of the coast out of Cairnwake by their cork tags"
+        }
+      },
+      {
+        "id": "invasion_cs_bell",
+        "label": "Climb the tower, send Tibb down to the boats, and take the rope yourself",
+        "preview": "The boats are finding the steps by that bell. The tower is the first thing the raiders will fire.",
+        "aftermath": "He will not let go. You have to put your hands over his on the notch and say that the ringer goes with the children, that it is the rule, that his grandfather would say so. You have no idea whether it is the rule. He goes down the ladder crying with rage.\n\nDo not pull. Fall.\n\nYou ring three and three and three. Below, in the smoke, boat after boat finds the seaward steps by the sound and nothing else. You count them leaving. When the stair catches you are still ringing, and you think, quite clearly, that you never gave him back his spoon.\n\nThey say the bell did not stop until the rope burned through above your hands. A boy on the Brinehithe shingle heard the last stroke, and knew the hour by it, and wrote it down.",
+        "outcomeSuccessNode": "event6_tide_turns",
+        "effects": {
+          "reputation.commonfolk": 3,
+          "run_history": "Rang the Cairnwake bell until the tower burned, so the boats could find the children"
+        },
+        "isFatal": true,
+        "fatalCause": "Burned in the bell tower at Cairnwake, ringing the boats in to the children until the rope parted"
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_northwatch_stand",
+    "illustrationId": null,
+    "narrative": "The outer row of the raft is already alight when Torvald's boats come through the gap in the breakwater.\n\nEverything every stranger ever told them has come true. The fire is going from deck to deck at the pace of a man walking. NOT YET PAID FOR is burning. I KNOW, I KNOW is burning. Skippers are on their own boats with axes, cutting moorings, shoving hulls apart with their feet, and beyond the breakwater the raiders' longboats are standing off in a neat line, waiting for the cove to do their work for them.\n\nSORRY, ABEL is at the head of the raft with her sail half up. Ineke has a tow line over her shoulder and is roaring at the next three boats to make fast to it. If the head of the raft can be dragged out through the gap, the rest can follow in a string. If it cannot, sixty boats burn at their moorings and the smokehouses go next.\n\nOn the quay, Abel is sitting on his fish box with the net over his knees. He cannot hear the fire. He can see it. He is mending.\n\n@Ineke: Somebody get that line to MOTHER SOLD THE COW. Somebody. Then keep those longboats off my gap.\n\nSouth, across five miles of water, the Cairnwake bell is ringing three and three and three. As you jump down onto the breakwater it goes on ringing. Some time in the next hour, you do not notice exactly when, it stops.",
+    "choices": [
+      {
+        "id": "invasion_ns_wall",
+        "label": "Stand on the breakwater with the boathooks and keep the longboats off the gap",
+        "preview": "Stone underfoot, sea on both sides, and them coming.",
+        "aftermath": "Three longboats try the gap. A breakwater is a bad place to be attacked and a worse place to attack, and the Northwatch men have fended boats off these stones since they could walk.\n\nIt is still done with poles and hands in the dark. A grapnel comes over and takes the skin off your shoulder on its way to the man behind you. You shove it back into the sea.\n\nBehind you, a boat at a time, the fleet comes through the gap in a string, each hull scorched down one side. You count eleven. Twenty. You lose count somewhere past thirty, which is the best thing that has happened all week.",
+        "outcomeSuccessNode": "event6_tide_turns",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "run_history": "Held the Northwatch breakwater while the fishing fleet was towed clear"
+        },
+        "battle": "sea_raider",
+        "outcomeFailNode": "event6_gave_ground",
+        "aftermathFailure": "He is better at this than you are, and he is not even trying hard. You give a step. Then another."
+      },
+      {
+        "id": "invasion_ns_swim",
+        "label": "Take the tow line in your teeth and swim it across to the next boat",
+        "preview": "Black water, burning tar on top of it, forty yards.",
+        "aftermath": "The water is so cold it seems solid. There is fire on it in patches, floating, and you go under those and come up where it is dark.\n\nThe line weighs more with every yard. You get a hand on the rudder of MOTHER SOLD THE COW and someone hauls you up by the hair and takes the rope out of your mouth, and you lie in her bilge and listen to it come taut.\n\nThe raft moves. The head of it swings, slowly, toward the gap, and behind it the whole fleet begins to follow, like a net being drawn.\n\n@Ineke: Whoever that was. You are owed a boat.",
+        "aftermathFailure": "The water is so cold it seems solid. There is fire on it in patches, and you go under those. The line weighs more with every yard. You come up for air where you judged it was dark, and you have judged wrong.",
+        "requiredAttribute": "constitution",
+        "difficultyClass": 11,
+        "outcomeSuccessNode": "event6_tide_turns",
+        "outcomeFailNode": "event6_under",
+        "effects": {
+          "reputation.commonfolk": 2,
+          "run_history": "Swam the tow line across burning water to drag the Northwatch fleet clear"
+        }
+      },
+      {
+        "id": "invasion_ns_axe",
+        "label": "Go along the raft with an axe, cutting moorings ahead of the fire",
+        "preview": "Boat to boat, over the gunwales, with the heat at your back.",
+        "aftermath": "You go from deck to deck as you walked them four days ago, reading the names, and this time you cut each one loose as you read it. ASK ME IN SPRING. FORTY SILVER. The skippers shove them apart behind you with oars.\n\nThe fire gets nine. You get the rest clear of each other, so that a spark on one is no longer a spark on all. Your eyebrows are gone and your hands will blister.\n\nWhen the string goes out through the gap you are standing on the last hull in the cove. You do not know whose it is, or what they owe.",
+        "outcomeSuccessNode": "event6_tide_turns",
+        "effects": {
+          "health": -5,
+          "run_history": "Cut the rafted boats of Northwatch apart ahead of the fire"
+        }
+      },
+      {
+        "id": "invasion_ns_abel",
+        "label": "Go to the old man on the quay and get him up off his fish box",
+        "preview": "He cannot hear it coming.",
+        "aftermath": "He will not get up. You shout into his good ear. He pats your hand, as he would a child's who has brought him something.\n\n@Abel: She is taking them out. I can see that. I have my back to a stone wall and a net wants finishing. Where would you have me go that is better?\n\nSo you stand in front of him instead, with a boathook. Nobody comes up the quay. The files have no orders about old men. He finishes the net as the last boat clears the gap. He cuts the twine with his teeth and holds the mesh up to the firelight to check it.\n\n@Abel: There. A Vane knot. Tell that one, when she comes in, that is how it goes.",
+        "outcomeSuccessNode": "event6_tide_turns",
+        "effects": {
+          "world_flags.invasion_knows_abel": true,
+          "run_history": "Stood guard over Abel Vane on the quay at Northwatch"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_under",
+    "illustrationId": null,
+    "narrative": "There is a moment under the water when it is quite peaceful. The noise of the bell and the fire and the whistle all stops at once, like a door shutting on a loud room. It is green down here, lit from above. You think, I will just rest.\n\nThen your back hits the ledge and all the air goes out of you in silver.\n\nYou come up once and get half a breath. The next sea puts you into the rock sideways. You have time to see the seaward steps, and the line of children on them with their hands on each other's shoulders, and a boat's bow going up and up against the sky. Then there is a long pole under your arm and somebody very strong on the other end of it.\n\nIt is the baker's peel. She has you by it as she would take a loaf out of the back of the oven. She gets you onto the bottom step and stands on your coat so that the next wave cannot have you.\n\n@Hesper: Stay there. You are in the way anywhere else.\n\nYou lie on the weed and cough salt. The children step over you in tens. One of them, passing, tells you kindly that you are all wet.\n\nYou did perhaps forty. Someone else did the rest. From the step, with your cheek on the stone, you hear the baker count the last one into the boat and then count them all again.",
+    "narrativeVariants": {
+      "flags.invasion_village_saved == 'northwatch'": "You come up under fire.\n\nIt is floating tar, a raft of it the size of a table, and it is on your hair and the back of your neck before you understand what the light is. You go down again by instinct. The line is round your wrist and has been pulling you toward the bottom of the cove the whole time.\n\nThere is a moment down there when it is quite peaceful. The noise of the burning fleet stops like a door shutting. You think, I will just rest. Above you the hulls of sixty boats are black against the orange, close as paving.\n\nThen a boathook takes you through the collar and you are dragged up a tarred plank like a catch.\n\nIt is SORRY, ABEL. Ineke has the tiller under one arm and you under the other, and she is still shouting at three other boats. Somebody else has the line. Somebody else swam it. You lie in her bilge among the herring scales and cough up the cove.\n\n@Ineke: Stay down. You will only be hit by the boom.\n\nThe lugger heels. Through the scupper you can see the head of the raft beginning to swing toward the gap, and behind it, slowly, the rest. The back of your neck is one long burn and you cannot feel your hands.\n\n@Ineke: That is twice now I have fished something useless out of this cove. The other one was a cow."
+    },
+    "choices": [
+      {
+        "id": "invasion_under_up",
+        "label": "Get onto your knees, and then your feet, and help with the last boat",
+        "preview": "There is still a tide to wait out.",
+        "aftermath": "Something in your side grinds when you stand. You stand anyway, and take the bow line of the last boat because it does not need two good arms.\n\nThe night goes on for hours after that. You remember very little of it, and all of it is cold.",
+        "outcomeSuccessNode": "event6_tide_turns",
+        "effects": {
+          "health": -12,
+          "run_history": "Nearly drowned in the surf on the night the horns burned"
+        }
+      },
+      {
+        "id": "invasion_under_lie",
+        "label": "Lie where you are told and breathe until someone comes for you",
+        "preview": "You have done what you had in you.",
+        "aftermath": "Nobody comes for a long time, because everybody has something more urgent than you, and you find that restful. The sea comes up the step and goes down it. The bell rings. The fire across the bay burns down from white to red.\n\nToward the turn of the tide somebody throws a tarred coat over you without stopping.",
+        "outcomeSuccessNode": "event6_tide_turns",
+        "effects": {
+          "health": -12,
+          "run_history": "Nearly drowned in the surf on the night the horns burned"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_gave_ground",
+    "illustrationId": null,
+    "narrative": "You last about as long as it takes to learn that you are outmatched.\n\nThe man in front of you is not angry and not in a hurry. He has a short spear and a round shield and he uses them like tools he was issued. You give a step, then another, and then your back is against the bakehouse wall and there is no more lane to give.\n\nThe net-mender beside you closes the place where you were. She does it without comment. She is sixty and has a gutting knife, and she stands where you stood as she would take a turn at a pump. The raider looks at her. Something in his drill has no answer for her, and he stops coming.\n\nYou go back through the bakehouse door because it is the only way left to go. Inside it is dark and hot and full of children being very quiet. A girl of five looks at the blood on your sleeve and then at your face.\n\n@Girl: Did you lose?\n\nYou tell her you did. She thinks about it, and moves along the bench to make room.\n\nSo you sit with them. When Hesper calls for the next ten, you walk them to the seaward steps with a hand on the first one's shoulder. It is a job. Somebody had to do it. Behind you the lane holds, without you, for two hours.",
+    "narrativeVariants": {
+      "flags.invasion_village_saved == 'northwatch'": "You last about as long as it takes to learn that you are outmatched.\n\nThe man in front of you is not angry and not in a hurry. He has a short spear and a round shield and he uses them like tools he was issued. You give a step, then another. Your heel comes down on nothing, the edge of the breakwater, and you go back along it instead, crabwise, with your pole up.\n\nThe Northwatch men close the place where you were. They do it without comment. An old skipper with a boathook simply stands where you stood, as he would take a turn at a pump, and the raider looks at him, and at the length of the boathook, and stops coming.\n\nYou sit down on the wet stone behind them with your hands shaking. Nobody has time to think less of you. A boy is sent along with a bucket of pitch and you hold the bucket. It is a job. Somebody had to hold it.\n\nThrough the gap, a boat at a time, the fleet comes out in a string, each hull scorched down one side. You count them from where you sit. You find that you badly want the number to be large, as though that would make your part of it larger.\n\nIt is thirty-eight. Your part is the bucket."
+    },
+    "choices": [
+      {
+        "id": "invasion_gave_work",
+        "label": "Keep doing the job in front of you until the tide turns",
+        "preview": "You are not the wall. Be the hands.",
+        "aftermath": "Nobody mentions it afterward. That is not kindness. On this coast a person who cannot do one thing is handed another, and the first is not brought up again unless they bring it up themselves.",
+        "outcomeSuccessNode": "event6_tide_turns",
+        "effects": {
+          "run_history": "Gave ground to a raider and spent the night carrying instead"
+        }
+      },
+      {
+        "id": "invasion_gave_say",
+        "label": "Tell whoever is nearest that you broke, and ask where you are wanted",
+        "preview": "Say it once and have it over.",
+        "aftermath": "@Maren: Did you run inland?\n\nYou did not.\n\n@Maren: Then you did not break. You were moved. I have been moved off better ground than that by worse people. Take the bow line of that boat and stop looking at your feet.",
+        "outcomeSuccessNode": "event6_tide_turns",
+        "effects": {
+          "npc.maren_wick.trust": 1,
+          "run_history": "Gave ground to a raider and spent the night carrying instead"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_parley",
+    "illustrationId": null,
+    "narrative": "The boat that comes has four rowers and no weapons you can see. She is in the stern, in the grey coat, with a small iron pot on a brazier between her boots.\n\nShe pours into two cups without handles and passes you one across the gap between the boats. It is tea of some kind, bitter and smoky, and it is hot. It is the first hot drink anyone has put in your hand since you came to this coast and been allowed to finish.\n\n@Reyva: You have very little time, and I have less. I will tell you what I can do, and it will not be what you came for.\n\nBehind her the two fires stand in the water.\n\n@Reyva: Those are not raids. A red mark on our charts is an order already given, to captains already ashore. I can be slow on one beach. A file can lose its way in strange lanes. A whistle can be misheard. My captains will forgive one failure tonight as weather.\n\n@Reyva: Two is a decision. They would have another marshal by morning, one who sleeps well. You would not like him.\n\nYou ask her anyway. Both. She does you the courtesy of thinking about it, and then shakes her head.\n\n@Reyva: And I keep the horn I take. I must have a shore to stand these people on. I will hold it as gently as such a thing can be held. That is not the Fleet's word. It is mine. It is worth less, and it will last exactly as long as I do.\n\nShe drinks. Her hand is steady on the cup and not on the gunwale.\n\n@Reyva: So. I am sorry to ask it. I gather somebody already has. Which?",
+    "choices": [
+      {
+        "id": "invasion_terms_cairn",
+        "label": "\"Be slow on the south. The rock with the children.\"",
+        "preview": "Name it to the enemy, as you would not to Maren.",
+        "aftermath": "@Reyva: The south.\n\nShe says a few words to her rowers. One of them looks at her quickly, and then at the bottom of the boat.\n\n@Reyva: My files will reach the bakery an hour after your causeway dries. They will find it empty. I will be very displeased with them.\n\nShe holds out her hand for the cup. You give it back.\n\n@Reyva: I should have liked to meet you in a year when we both had enough.\n\nBehind you, when you are back among Maren's boats, the fire in the north goes white.",
+        "outcomeSuccessNode": "event6_partial",
+        "effects": {
+          "world_flags.invasion_village_saved": "cairnwake",
+          "world_flags.invasion_terms": true,
+          "npc.reyva_ashkindle.trust": 2,
+          "reputation.honor": 1,
+          "run_history": "Negotiated a limited withdrawal with Fleet-Marshal Reyva: Cairnwake spared, Northwatch taken"
+        }
+      },
+      {
+        "id": "invasion_terms_north",
+        "label": "\"Be slow on the north. The cove with the boats.\"",
+        "preview": "Name it to the enemy, as you would not to Maren.",
+        "aftermath": "@Reyva: The north.\n\nShe says a few words to her rowers. One of them begins to answer and she looks at him until he stops.\n\n@Reyva: My longboats will find the gap in that breakwater difficult. Your fleet will have come out through it before they manage. I will be very displeased with them.\n\nShe holds out her hand for the cup. You give it back.\n\n@Reyva: I should have liked to meet you in a year when we both had enough.\n\nWhen you are back among Maren's boats, the bell in the south is still ringing. It rings for most of an hour more.",
+        "outcomeSuccessNode": "event6_partial",
+        "effects": {
+          "world_flags.invasion_village_saved": "northwatch",
+          "world_flags.invasion_terms": true,
+          "npc.reyva_ashkindle.trust": 2,
+          "reputation.honor": 1,
+          "run_history": "Negotiated a limited withdrawal with Fleet-Marshal Reyva: Northwatch spared, Cairnwake taken"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_last_charge",
+    "illustrationId": null,
+    "narrative": "Everything that floats goes at the landing.\n\nTorvald's boats, the levy in them shoulder to shoulder with net-menders. Hulls Fifty-eight and Fifty-nine, towed off the slip unplanked above the waterline, packed with tar barrels and set alight. Maren, in the stern of a herring boat, with her stick across her knees.\n\nFor the length of about a hundred oar strokes it looks like something. The fire-hulls go in among the landing boats and the neat rows break. A red ship swings broadside to get clear and fouls her neighbor. You hear, for the first time, the bone whistle sound uncertain.\n\nThen the big ships open their oar ports on the landward side, all together, and what comes out is not oars.\n\nThey are some kind of engine. You never see one clearly. You see the first boat in your line come apart, plank from plank, as though it had been unpicked. You see the second. Torvald is standing up in the third with the lantern, shouting a number that is the count of people he has put on the water. It is getting smaller as he shouts it.\n\nSouth, the bell at Cairnwake rings three and three and stops between one stroke and the next. North, something burns white.\n\nThere is still a way in. There is one gap, between the two fouled ships, and the first boat through it will take everything those engines have. The boats behind it might then reach the beach.",
+    "narrativeVariants": {
+      "flags.dragon_egg_fate == 'marrow'": "Everything that floats goes at the landing.\n\nTorvald's boats, the levy in them shoulder to shoulder with net-menders. Hulls Fifty-eight and Fifty-nine, towed off the slip unplanked above the waterline, packed with tar barrels and set alight. Maren, in the stern of a herring boat, with her stick across her knees.\n\nAnd on the mole, where it can be seen from every enemy deck, the Marrow siege wagon with its chains run out. They have unlocked the iron basket. The handlers stand behind with their hooks. The young dragon is to flame once, on command, toward the sea.\n\nIt looks at the sea. The sea is on fire and full of screaming. It gets under the wagon. When they hook it out, it flames, once, as hard as it can, at the nearest thing that has ever hurt it, and that is its own chain. The links glow and hold. Nobody on the red ships so much as turns to look.\n\nFor the length of about a hundred oar strokes it looks like something. The fire-hulls go in among the landing boats and the neat rows break. A red ship swings broadside to get clear and fouls her neighbor. You hear, for the first time, the bone whistle sound uncertain.\n\nThen the big ships open their oar ports on the landward side, all together, and what comes out is not oars.\n\nThey are some kind of engine. You never see one clearly. You see the first boat in your line come apart, plank from plank, as though it had been unpicked. You see the second. Torvald is standing up in the third with the lantern, shouting a number that is the count of people he has put on the water. It is getting smaller as he shouts it.\n\nSouth, the bell at Cairnwake rings three and three and stops between one stroke and the next. North, something burns white.\n\nThere is still a way in. There is one gap, between the two fouled ships, and the first boat through it will take everything those engines have. The boats behind it might then reach the beach."
+    },
+    "choices": [
+      {
+        "id": "invasion_charge_bow",
+        "label": "Take the bow of the first boat through the gap",
+        "preview": "The first boat does not come back. Everyone in it knows that.",
+        "aftermath": "Nobody orders it. Six people climb across from other boats to row yours. One of them is the boy from the capstan. You tell him to get out and he explains that he is twelve and you are not his elder.\n\nYou go through the gap standing, with a boathook, because there is nothing else to hold.\n\nIt works, after its fashion. The engines take your boat, and are still reloading when the second and the third get through behind you. Forty people reach that beach who would not have, and hold a strip of shingle for the length of one tide.\n\nThe sea keeps you. Maren says the name to the ebb herself, at the last low water Brinehithe has before it becomes someone else's port. She says seven names. She gets every one right.",
+        "outcomeSuccessNode": "event6_full",
+        "effects": {
+          "reputation.honor": 3,
+          "run_history": "Took the first boat through the gap at the Salt Sea beachhead"
+        },
+        "isFatal": true,
+        "fatalCause": "Unmade by the invaders' ship-engines in the first boat through the gap at the Salt Sea beachhead"
+      },
+      {
+        "id": "invasion_charge_torvald",
+        "label": "Get across to Torvald's boat and help him pull people out of the water",
+        "preview": "He is counting. Make the number stop falling.",
+        "aftermath": "You go over the side with a line round your waist four times. You bring back three people. The fourth time a piece of somebody's hull comes down the face of a wave and lays your scalp open to the bone.\n\nTorvald sews it himself, later, with sail twine and a sailmaker's palm, by lantern. He does it well. It is the same stitch he uses for canvas.\n\n@Torvald: Sixty-one. I put two hundred and six on the water and I have brought back sixty-one. I had Fifty-eight and Fifty-nine. I have now built nothing that floats.",
+        "outcomeSuccessNode": "event6_full",
+        "effects": {
+          "health": -15,
+          "npc.torvald_enge.trust": 2,
+          "run_history": "Pulled survivors from the water as the last charge broke"
+        }
+      },
+      {
+        "id": "invasion_charge_maren",
+        "label": "Stay by Maren, and get her boat back to the mole when it turns",
+        "preview": "Someone has to be alive to send the word inland.",
+        "aftermath": "She does not thank you for it. When the line breaks she is trying to stand up in the stern, to see who is in the water. You sit her down by force and take the oars from a dead man.\n\n@Maren: You asked for neither name. Well. Now I have both.\n\nShe says nothing else until the keel touches. Then she gets out, bad knee first, and starts telling people which carts.",
+        "outcomeSuccessNode": "event6_full",
+        "effects": {
+          "npc.maren_wick.trust": -1,
+          "run_history": "Brought Maren Wick back from the last charge alive"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_tide_turns",
+    "illustrationId": null,
+    "narrative": "You had forgotten that there would be a turn.\n\nIt comes in the grey before dawn. A bell rings two, slowly, in a hand that is very tired. Two for the ebb. The water that has been climbing all night stands still, and then, as you watch a particular stone, begins to leave it.\n\nSmoke lies flat across the whole bay. One horn is still burning and you know which. Somebody near you is asleep sitting up with an oar across his knees. Somebody else is saying a list of names under her breath, checking it.\n\nAs the light comes you can see what the night bought.\n\nThe chain is still across the harbor mouth, black and dripping, with a red ship's ram gouged bright into three of its links. They tried it twice in the dark. It did two tides. Nobody will tell Torvald so. Brinehithe is still behind it with its roofs on.\n\nSo the fleet has a burnt horn and no harbor, and a horn without a harbor is only a rock to be cold on. Out past the bar the bone whistle sounds three falling notes. The longboats are being taken up, one after another, and the big ships are turning their heads to the west.",
+    "narrativeVariants": {
+      "flags.invasion_unified == true": "You had forgotten that there would be a turn.\n\nIt comes in the grey before dawn. A bell rings two, slowly, in a hand that is very tired. Two for the ebb. The water that has been climbing all night stands still, and then, as you watch a particular stone, begins to leave it.\n\nSmoke lies flat across the whole bay. One horn is still burning and you know which. Somebody near you is asleep sitting up with an oar across his knees. Somebody else is saying a list of names under her breath, checking it.\n\nAs the light comes you can see what the night bought.\n\nThe chain is still across the harbor mouth, with a red ship's ram gouged bright into three of its links. Behind it the captain's men are asleep on the capstan bars in their shirts. Guild wagons stand along the mole with their tailboards down, and the carters are handing bread up to people in boats. All night the bells carried the word round the bay faster than a ship could row it. Everywhere the longboats touched, they found somebody standing there who had been told.\n\nSo the fleet has a burnt horn and no harbor, and a horn without a harbor is only a rock to be cold on. Out past the bar the bone whistle sounds three falling notes. The big ships are turning their heads to the west.",
+      "flags.invasion_fractured == true": "You had forgotten that there would be a turn.\n\nIt comes in the grey before dawn. A bell rings two, slowly, in a hand that is very tired. Two for the ebb. The water that has been climbing all night stands still, and then, as you watch a particular stone, begins to leave it.\n\nSmoke lies flat across the whole bay. One horn is still burning and you know which. Somebody near you is asleep sitting up with an oar across his knees. Somebody else is saying a list of names under her breath, checking it.\n\nAs the light comes you can see what the night cost.\n\nThe customs house held. It held perfectly, with thirty men at its loopholes, and nothing came against it. The ring of guild wagons at the salt pans held too. Between them lay four hundred paces of empty shingle, then six hundred more. The fleet put a thousand people ashore there at its leisure while the coast was at the horns.\n\nThe chain went at the first push. It was lashed to a mooring stone, and the stone came with it. Red ships lie in the roads off Brinehithe with their sails furled. On the burnt horn they are already driving stakes.\n\nThey are not leaving. Nobody on the water thinks they are leaving."
+    },
+    "choices": [
+      {
+        "id": "invasion_turn_home",
+        "label": "Go back to Brinehithe on the ebb and see them go",
+        "preview": "The chain held. Go and stand behind it.",
+        "aftermath": "You go back in a boat that is lower in the water than when it came, and steered by a different hand. Nobody talks. From the mole you can already hear a pawl clacking. Torvald is slacking the chain off, a link at a time, as carefully as he raised it.",
+        "condition": "flags.invasion_fractured == false",
+        "outcomeSuccessNode": "event6_repelled",
+        "effects": {}
+      },
+      {
+        "id": "invasion_turn_stay",
+        "label": "Go back to Brinehithe on the ebb and see what is flying over it",
+        "preview": "Nobody came to the strand. Go and see what that cost.",
+        "aftermath": "You go back in a boat that is lower in the water than when it came, and steered by a different hand. Nobody talks. As you pass under the stern of the nearest red ship a sailor looks down at you from the rail, with a bucket in his hand. He is not hostile. He looks like a man seeing a neighbor in the street.",
+        "condition": "flags.invasion_fractured == true",
+        "outcomeSuccessNode": "event6_partial",
+        "effects": {}
+      }
+    ]
+  },
+  {
     "sceneId": "event6_repelled",
     "illustrationId": null,
-    "narrative": "The harbor chain holds. The strange fleet withdraws beyond the fog, leaving wreckage but no beachhead. Torvald counts timbers; Maren counts people. Both numbers are smaller than they should be.",
+    "narrative": "The harbor chain holds. By noon the strange fleet has withdrawn beyond the fog, leaving wreckage, and smoke, and no beachhead.\n\nBrinehithe comes down to the shingle to look at the place where the ships were. Nobody cheers. A few people sit down on the stones, quite suddenly, like puppets set aside.\n\nTorvald walks the tideline counting timbers. He turns each piece over with his boot, and now and then stoops to look at how a joint was made. Maren walks behind him counting people. She has her own list, and Hesper's, and the one the skippers keep. Both numbers are smaller than they should be. Neither of them says so. They only stop now and then, and stand, and go on.\n\nAmong the wreckage is a single plank of the wrong-way planking, red on one face. On the other face, the inner one, somebody has painted a line of careful letters in a script nobody here can read.\n\nSten Quill kneels on the wet shingle in his good trousers and copies them into his ledger, stroke for stroke, under the heading _Whence_.\n\n@Sten: I have a name, at least. I cannot tell you what it says. But she had one, and it was on the inside, where only her own people would see it. I think I should like to know why.\n\nSomeone puts a cup into Maren's hand. She thanks them, and holds it, and goes on counting.",
+    "narrativeVariants": {
+      "flags.dragon_debt_called == true": "The steam takes an hour to lift off the bay. When it does, the strange fleet is hull-down in the west and still rowing.\n\nShe did not land. She went round once more, high, with the dawn on her, and every bell on the bay rang by itself as her shadow crossed it. Then she turned inland along the line she had come by. The taste of iron went out of your mouth all at once, like a held note ending. Whatever was owed to you on Skell Ridge is paid. You can feel the place where it was.\n\nBrinehithe comes down to the shingle. Nobody cheers. The sea in front of the harbor mouth is full of boiled fish, belly up, silver to the horizon. The gulls will not touch them.\n\nTorvald walks the tideline counting timbers, and finds none. Maren counts people. For once her number comes out the same as it went in, and she counts it again, because she does not trust it.\n\n@Torvald: I should like it noted that nothing I built did this.\n\n@Maren: Noted.\n\nSten Quill has his ledger open. He has written the hour and the weather. Under _Vessel_ he has put nothing, and he sits looking at the column, on the wet shingle, in his good trousers.\n\nSomeone puts a cup into Maren's hand. She thanks them, and holds it."
+    },
     "choices": [
       {
         "id": "invasion_record_repelled",
-        "label": "Watch the coast begin to rebuild",
-        "outcomeSuccessNode": "event6_coda",
+        "label": "Walk the tideline with Torvald and Maren, and help them count",
+        "preview": "Timber and people. Somebody should check the sums.",
+        "aftermath": "You take the far end of the strand. You count as you were taught on this coast, touching each thing and saying what it is.\n\nAt the end the three of you meet by the mole and exchange numbers, quietly, like people settling a bill. Then Maren looks toward the horn that burned.\n\n@Maren: Come. There is one more to count, and I will not do that one from here.",
+        "outcomeSuccessNode": "event6_other_name",
         "effects": {
           "world_flags.foreign_invasion": "resolved",
           "world_flags.foreign_invasion_outcome": "repelled",
           "reputation.commonfolk": 2,
           "run_history": "Helped repel the Salt Sea invasion"
+        }
+      },
+      {
+        "id": "invasion_repelled_sten",
+        "label": "Tell Sten what they paint inside their hulls, and why",
+        "preview": "You carried water with their marshal. You know one thing he does not.",
+        "aftermath": "You tell him. A Mild Winter. Enough. Second Harvest. They name a ship for what they have not got.\n\nHe does not write for some time.\n\n@Sten: Then they were hungry.\n\nHe fills in the column. It is the first time in forty years you suspect he has written down something he was told rather than something he measured. He blots it with great care.\n\n@Sten: I wish I had not asked. No. That is not so. I wish it had been something else.",
+        "condition": "flags.invasion_parley_open == true",
+        "outcomeSuccessNode": "event6_other_name",
+        "effects": {
+          "world_flags.foreign_invasion": "resolved",
+          "world_flags.foreign_invasion_outcome": "repelled",
+          "world_flags.invasion_lore_known": true,
+          "reputation.commonfolk": 2,
+          "run_history": "Helped repel the Salt Sea invasion, and told the harbormaster what its ships were named for"
         }
       }
     ]
@@ -198,15 +1341,35 @@
   {
     "sceneId": "event6_partial",
     "illustrationId": null,
-    "narrative": "The invaders keep a strip of coast and abandon the rest. It is not peace; it is a map with a fresh wound on it. Reyva's ships hold position offshore, neither advancing nor leaving.",
+    "narrative": "The invaders keep a strip of coast and let the rest go. It is not peace. It is a map with a fresh wound on it.\n\nBy noon you can see how it will be. The burnt horn is theirs, and a mile of shore on either side of it. They are driving stakes along the line in the fitted, unhurried way they do everything. The red ships hold their place offshore, neither advancing nor leaving, and smoke rises from their galley fires at the hours when people eat.\n\nBrinehithe still has its roofs. It has the net loft and the bell. It also has a thousand strangers within sight of the mole. This morning's flood was rung three from the tower as always, and a moment later, from across the stakes, someone answered on a bone whistle. Three notes, rising. They have been listening for a month and have worked out what it means.\n\n@Torvald: I can build a boat a fortnight if I am let alone. I do not know who it is now that has to let me.\n\nMaren is on the shingle with three lists. Someone has given her a cup. She is looking at the line of stakes like someone looking at a new neighbor's fence.\n\n@Maren: Twice I came back to burned roofs. I said I wanted the roofs whole this time. I should have been more particular about what else.",
+    "narrativeVariants": {
+      "flags.invasion_terms == true": "The invaders keep a strip of coast and let the rest go. It is not peace. It is a map with a fresh wound on it, and you held one edge of the knife.\n\nIt went as she said it would. On one horn her people lost their way in strange lanes, and misheard a whistle, and arrived too late. On the other they did not. By dawn the burnt horn is hers, and a mile of shore either side. Stakes are going in along the line. The red ships hold their place offshore, neither advancing nor leaving.\n\nBrinehithe still has its roofs. The morning flood was rung three from the tower as always, and a moment later, from across the stakes, someone answered on a bone whistle. Three notes, rising.\n\nNobody has asked you what was said in the boat. Maren has not. She stood two hundred people in open boats for an hour on your word, and she has seen what came of it. She is working out what she thinks, and she will take as long over it as she takes over anything.\n\n@Torvald: A marshal who can be slow on purpose. I have known shipwrights like that. You get a worse boat and you are grateful.\n\n@Maren: One name. You brought me home one name, with nobody dead in getting it. I have had worse bargains from my own side.\n\nShe has a cup in her hand. She looks at the line of stakes.\n\n@Maren: I have not decided to thank you. I am telling you so you need not wait about for it."
+    },
     "choices": [
       {
         "id": "invasion_record_partial",
-        "label": "Leave the contested coast behind",
-        "outcomeSuccessNode": "event6_coda",
+        "label": "Walk down to the line of stakes and look at it properly",
+        "preview": "This is the coast now. See where it ends.",
+        "aftermath": "It is only wood. Peeled poles, shoulder high, every twenty paces, like the withies on the causeway. A sentry on the far side watches you come. He is young and his boots do not fit.\n\nYou stop at the line. He stays where he is. After a while he nods, as he might across a counter, and you nod back, and that is the whole of the first day.\n\nMaren calls you from the shingle. There is a thing she has to go and do, and she wants you with her.",
+        "outcomeSuccessNode": "event6_other_name",
         "effects": {
           "world_flags.foreign_invasion": "resolved",
           "world_flags.foreign_invasion_outcome": "partial_occupation",
+          "reputation.commonfolk": -1,
+          "run_history": "Saw the Salt Sea invasion leave the coast partially occupied"
+        }
+      },
+      {
+        "id": "invasion_partial_cord",
+        "label": "Go up to the crossroads and see whether anyone has left anything there",
+        "preview": "You know what to look for.",
+        "aftermath": "Six casks, in a row. A sack. Blue cord.\n\nAnd beside them, set down a little apart, something that was not there before: a flat grey stone, sea-worn, about the size of a loaf. It is not from this shore. The shingle here is all flint.\n\nOne for each, she said. From the home shore. She ran out in the fourth month.\n\nShe has found one more from somewhere. You do not know whose it is. You leave it where it lies, and go back down to Maren, who has a thing to do and wants you with her.",
+        "condition": "flags.invasion_parley_open == true",
+        "outcomeSuccessNode": "event6_other_name",
+        "effects": {
+          "world_flags.foreign_invasion": "resolved",
+          "world_flags.foreign_invasion_outcome": "partial_occupation",
+          "npc.reyva_ashkindle.trust": 1,
           "reputation.commonfolk": -1,
           "run_history": "Saw the Salt Sea invasion leave the coast partially occupied"
         }
@@ -216,12 +1379,14 @@
   {
     "sceneId": "event6_full",
     "illustrationId": null,
-    "narrative": "The beachhead becomes a port by nightfall. Regent-Marshal Halvern Cotte burns his contingency orders one page at a time so they cannot become prizes. The last page burns in his hand.\n\n@Halvern: Institutions are people remembering what they promised each other. Tell them that, if anyone is left to listen.",
+    "narrative": "The beachhead becomes a port by nightfall.\n\nThey are very good at it. Stakes, then a ditch, then a jetty of their own strange planking run out from the shingle in an afternoon. By dusk the red ships are coming alongside one at a time and putting people ashore who are not soldiers. You see a woman carried down a gangplank in a chair. You see goats.\n\nBrinehithe is emptying by the east road. The hay cart is at the top of the shingle again. It is the same axle.\n\nIn the harbor office, Regent-Marshal Halvern Cotte has lit the stove. Deputy Clerk Pask is feeding it the tariff ledgers. Halvern has his leather folder open on the desk, and he is burning Contingency Fourteen a page at a time so that it cannot become a prize. He reads the heading of each page aloud before it goes in, in the voice you use for a roll.\n\n@Halvern: Annex A. Disposition of the Vessair squadron. Annex B. Provisioning of displaced persons. Annex C.\n\nHe stops at that one a moment, and then it goes in with the rest.\n\nHe has put his forty pages in order, and his men on the east road, where they will hold the bridge until the carts are over the hill. He will be with them. He has not said so. He has only taken off his riding gloves and laid them on the desk, squared to the edge, as a man does who will not need them.\n\nThe last page is the one in different ink. He holds it until it burns down to his fingers.\n\n@Halvern: Institutions are people remembering what they promised each other. Tell them that, if anyone is left to listen.",
     "choices": [
       {
         "id": "invasion_record_full",
-        "label": "Leave the burning coast",
-        "outcomeSuccessNode": "event6_coda",
+        "label": "Leave with the carts, and carry what he said",
+        "preview": "Someone has to be on the far side of the hill to say it.",
+        "aftermath": "You go out past Pask, who is crying and will not stop feeding the stove.\n\nFrom the top of the east road, an hour later, you can see the bridge. There are forty men on it and a spare figure on foot among them, bareheaded. He has put his hands behind his back. He is looking at the people coming toward him, with his whole attention, like a man reading something he means to file.\n\nThe carts go over the hill. You do not see the rest. You hear it, for a little while, and then you hear only the axle.",
+        "outcomeSuccessNode": "event6_other_name",
         "effects": {
           "world_flags.foreign_invasion": "resolved",
           "world_flags.foreign_invasion_outcome": "full_invasion",
@@ -229,23 +1394,242 @@
           "reputation.commonfolk": -3,
           "run_history": "Saw the Salt Sea invasion overwhelm the coast and claim Halvern Cotte"
         }
+      },
+      {
+        "id": "invasion_full_ask",
+        "label": "\"Come with the carts. They will need someone who remembers how it was done.\"",
+        "preview": "Ask him. He will have a reason ready.",
+        "aftermath": "@Halvern: They will. That is why it is written down in nine other places, none of them here. I am thorough. It is my one gift.\n\nHe almost smiles.\n\n@Halvern: Page six said the coast would do as it was told. It did not. It did a good deal better than that, in boats I would not have signed for. I should like to hold a bridge for it. I have never held anything but a pen.\n\nHe shakes your hand, correctly, and holds the door. From the top of the east road, an hour later, you see forty men on the bridge and one bareheaded among them. Then the hill is in the way.",
+        "outcomeSuccessNode": "event6_other_name",
+        "effects": {
+          "world_flags.foreign_invasion": "resolved",
+          "world_flags.foreign_invasion_outcome": "full_invasion",
+          "npc.halvern_cotte.status": "dead",
+          "npc.halvern_cotte.trust": 2,
+          "reputation.commonfolk": -3,
+          "run_history": "Saw the Salt Sea invasion overwhelm the coast and claim Halvern Cotte"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_other_name",
+    "illustrationId": null,
+    "narrative": "There is no going to look. Both horns are behind the stakes now. What you have is what came away.\n\nOn the east road, in the hay cart, there is a cord of cork floats. Hesper strung each tag as its child went into a boat, so that the count would exist somewhere besides in her. Thirty-one. Maren has counted it enough times to wear the marks smooth. At the end of the cord, tied on last, is a float dark with age, burned with a small bird.\n\nTibb is on the cart. He has the end of the bell rope in his fists, the piece with the notch, burnt off short. He has not spoken since the bridge.\n\nLashed along the cart's side is a scorched board with white paint on it. SORRY, ABEL. It came in on the last tide Brinehithe had. The old man would not leave his quay. Someone asked him. He said he had his back to a stone wall and a net wanted finishing.\n\nFourteen boats got out of Northwatch. They are somewhere down the coast, with no cove to go home to, each one still called for a debt.\n\nMaren walks beside the cart with her hand on the tailboard. Nobody has told her to ride. Nobody would dare.\n\n@Maren: I asked for one name. I want that remembered. I did not ask for a miracle. I asked for one.",
+    "narrativeVariants": {
+      "flags.invasion_village_saved == 'both'": "You go to both, because you can.\n\nAt Cairnwake the causeway is dry and Hesper is counting sixty-three children back across it, touching each one, saying the mark. Fish. Three bars. Crooked cross. The thatch on the seaward lane is burnt and the bakehouse door has a spear-hole in it. The oven still does not shut. Tibb is at the tower chalking tomorrow's tides. He has left a gap in the column for last night, and written beside it, in careful letters, _rang all through_.\n\nAt Northwatch there are nine burnt hulls on the beach and fifty-one boats afloat. The smokehouses are breathing blue at the eaves. A lugger comes in through the gap as you watch, and the old man on the fish box looks up from his net and reads her bow.\n\n@Abel: So you should be.\n\nShe throws him the line.\n\nNobody on either horn knows what you spent. They know the sea caught fire. They will tell it for a hundred years and get it wrong. Maren knows it was you, and has not asked again. She has only looked at you once or twice as she might at a boat that came home with a hold full of something she cannot name.",
+      "flags.invasion_village_saved == 'cairnwake'": "You cross to Northwatch on the ebb with Maren, who has not been in a boat for pleasure in thirty years and sits in the stern like a sack of meal.\n\nThe cove is black. The boats burned to the waterline where they lay and then sank, still rafted, so that at low water they stand in rows in the mud like the cellars of a street. The smokehouses are four chimneys and a smell. That is the winter gone.\n\nEleven boats got out. Ineke Vane took SORRY, ABEL through the gap with three in tow, and went back for more, and went back again. The fourth time she put the lugger across the mouth of the breakwater, broadside, to keep the longboats off the ones behind her. She did not come out.\n\nAbel is on his fish box on the quay. The files went round him in the night, as water goes round a post. Someone has brought him a board that came in on the morning tide, and he has it across his knees where the net was. It is scorched at one end. The white paint is still good.\n\nSORRY, ABEL.\n\nHe reads it as he has read it every day for twenty years. You wait for the answer. He has had it ready all that time. His mouth shapes the first word of it and then closes.\n\nMaren gets out of the boat by herself and goes and stands beside him, on the bad knee, and does not say anything at all.",
+      "flags.invasion_village_saved == 'northwatch'": "You walk the causeway at low water with Maren. She stops at the first withy. She puts her hand on it. Then she walks on, the whole mile, for the first time in thirty years, and does not explain.\n\nCairnwake is forty burnt houses and a tower with no top. The bell lies in the lane where it fell, cracked from lip to crown. Fifty-eight children came off the rock in the village's own boats. Maren has the number in her hand. Hesper strung each cork tag on a cord as its child went down the seaward steps, so that the count would exist somewhere besides in her.\n\nFifty-eight floats. Fish. Three bars. Crooked cross.\n\nFive were still in the cellar when the lane fell in, and the baker went back for them. It was a good cellar. Maren said so twice.\n\nAt the end of the cord, tied on last, is a float dark with age. The mark burned into it is a small bird.\n\nTibb is sitting on the cracked bell. He rang until the rope burned through above his hands, and came off in the last boat with the end of it still in his fists, the piece with the notch. He has it now. He is watching a particular stone at the foot of the rock.\n\n@Tibb: It is nearly the turn. I do not know what I am to do at the turn."
+    },
+    "choices": [
+      {
+        "id": "invasion_on_both_spoon",
+        "label": "Give Tibb back his spoon",
+        "preview": "You have had it for nine days. He has been counting.",
+        "aftermath": "He checks the notch with his thumb before he will take it.\n\n@Tibb: You went to Northwatch with it. Did you eat theirs with my spoon?\n\nYou admit that Northwatch eats with its fingers. He is relieved, on the spoon's behalf.\n\n@Tibb: I rang all through. Did you hear? The third one got late. Grandda says it always does and you are to let it.",
+        "condition": "flags.invasion_village_saved == 'both'",
+        "outcomeSuccessNode": "event6_long_net",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "invasion_on_both_maren",
+        "label": "Tell Maren, plainly, what you spent",
+        "preview": "She asked on the mole. She has not asked since.",
+        "aftermath": "You tell her about the ridge, and the oath, and the taste of iron.\n\nShe hears it through as she would a tide table.\n\n@Maren: So it was a debt, and you called it in for us. For a rock and a cove you had known nine days.\n\n@Maren: We name boats for that, here. I have not got a boat. I will think of something.",
+        "condition": "flags.invasion_village_saved == 'both'",
+        "outcomeSuccessNode": "event6_long_net",
+        "effects": {
+          "npc.maren_wick.trust": 2
+        }
+      },
+      {
+        "id": "invasion_on_cairn_ebb",
+        "label": "Offer to stand with Abel at the ebb, when her name is said",
+        "preview": "He is the nearest kin. He will have to say it.",
+        "aftermath": "He cannot hear you. Maren says it into his good ear, low, and you see him take it in.\n\nAt low water you walk him out along the breakwater between you. He does not need the help. He lets you give it.\n\n@Abel: Ineke Vane.\n\nOnce. In an ordinary voice, as you would call someone in to supper. Then he stands there with the board under his arm.\n\n@Abel: Nothing to be sorry for. There. That is what I had. It was never the other.",
+        "condition": "flags.invasion_village_saved == 'cairnwake'",
+        "outcomeSuccessNode": "event6_long_net",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "world_flags.invasion_knows_abel": true,
+          "run_history": "Stood with Abel Vane when his daughter's name was said to the ebb"
+        }
+      },
+      {
+        "id": "invasion_on_cairn_promise",
+        "label": "Tell him you promised her the fleet, and then chose the rock",
+        "preview": "He cannot hear it. Say it anyway.",
+        "aftermath": "You say it to the side of his head. You do not know how much goes in.\n\nHe looks at you for a while. Then he pats your hand, twice, as he did on the quay.\n\n@Abel: She told me. Shouted it, so half the cove heard. She said, that one has promised, and will not be able to keep it, and I should not hold it against them. She said to tell you the loaves were short.\n\nHe goes back to looking at the board.",
+        "condition": "flags.invasion_village_saved == 'cairnwake' && flags.invasion_promised_fleet == true",
+        "outcomeSuccessNode": "event6_long_net",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Told Abel Vane of the promise broken to his daughter"
+        }
+      },
+      {
+        "id": "invasion_on_cairn_spoon",
+        "label": "Go home by way of the rock, and give Tibb back his spoon",
+        "preview": "One place is still standing. Go and look at it.",
+        "aftermath": "Cairnwake has its roofs, most of them. Hesper is counting children across the causeway. Tibb checks the notch with his thumb.\n\n@Tibb: Is it true about Northwatch?\n\nYou say it is. He looks into the copper, where the kettle is on, barley and cockles and sea-beet, and you watch him work out for himself where the herring came from.\n\n@Hesper: Eat it. She would be furious if it was wasted. She was furious about most things. Eat.",
+        "condition": "flags.invasion_village_saved == 'cairnwake'",
+        "outcomeSuccessNode": "event6_long_net",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "invasion_on_north_spoon",
+        "label": "Sit down on the bell beside Tibb, and give him back his spoon",
+        "preview": "It is the only thing he has that is his. Now it is one of two.",
+        "aftermath": "He takes it. He holds the spoon in one hand and the rope's end in the other, notch and notch.\n\n@Tibb: There is no pot.\n\nYou tell him there is one at Brinehithe, in the net loft, and that strangers eat from the edge. He nods. Then the water stands still against his stone. He looks at the bell he is sitting on, and at you, in a panic.\n\nYou pick up a roof slate and hand it to him. He hits the bell three times with it. It makes a sound like a dropped pan. It is the flood, said aloud, and across the bay somebody hears it and rings it on.",
+        "condition": "flags.invasion_village_saved == 'northwatch'",
+        "outcomeSuccessNode": "event6_long_net",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "run_history": "Sat with Tibb Harrow on the cracked bell of Cairnwake"
+        }
+      },
+      {
+        "id": "invasion_on_north_cord",
+        "label": "Ask Maren if you may carry the cord of floats back",
+        "preview": "Fifty-eight, and one more.",
+        "aftermath": "She gives it to you. It weighs nothing, being cork.\n\n@Maren: She was on my cart. I lifted her up onto the bench myself. I told her somebody would come.\n\n@Maren: I meant her mother. I did not know I meant me, and thirty years late.\n\nShe walks back across the causeway ahead of you without touching a single withy.",
+        "condition": "flags.invasion_village_saved == 'northwatch'",
+        "outcomeSuccessNode": "event6_long_net",
+        "effects": {
+          "npc.maren_wick.trust": 1,
+          "run_history": "Carried Hesper Dunnock's cord of cork tags back across the causeway"
+        }
+      },
+      {
+        "id": "invasion_on_neither_spoon",
+        "label": "Climb up on the cart and give Tibb back his spoon",
+        "preview": "You have nothing else to give anyone.",
+        "aftermath": "He takes it. He holds the spoon in one hand and the rope's end in the other, notch and notch.\n\nHe still does not speak. But a mile on, at about the hour the tide would be turning in a bay he can no longer see, he knocks the spoon three times against the cart rail. Maren hears it, and her head comes up.",
+        "condition": "flags.invasion_village_saved == 'neither'",
+        "outcomeSuccessNode": "event6_long_net",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "invasion_on_neither_walk",
+        "label": "Walk on the other side of the cart from Maren, and say nothing",
+        "preview": "You gave the answer. Carry it.",
+        "aftermath": "It is nine miles to the first inland village. She does not look at you for seven of them.\n\n@Maren: You wanted to save everyone. I have known a great many people who wanted that. It is the commonest thing in the world, and I have buried most of them.\n\n@Maren: Walk on this side. The knee is on that side and I will not have you watching it.",
+        "condition": "flags.invasion_village_saved == 'neither'",
+        "outcomeSuccessNode": "event6_long_net",
+        "effects": {}
+      },
+      {
+        "id": "invasion_on_stand",
+        "label": "Stay where you are until the bell rings the turn",
+        "preview": "There is nothing here that wants saying.",
+        "aftermath": "You stay. The tide does what it does. Somewhere a bell says so, or something stands in for a bell.\n\nWhen Maren turns for home you go with her. Neither of you has said a word, and she seems to count that in your favor.",
+        "outcomeSuccessNode": "event6_long_net",
+        "effects": {}
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_long_net",
+    "illustrationId": null,
+    "narrative": "That night the net loft is full, and nobody has brought a bowl.\n\nThere are meshes to tie. More than the loft has seen in thirty years. The kin sit along the wall in a row, waiting their turn with the needle, each with a length of new twine wound round a hand. Colm Ansty's wife is first, with the Ansty knot. She ties it and bites the twine. Then she says his name out loud, in the ordinary way, for the first time since the breakwater. Now he has it back.\n\nIt goes on like that. A knot, a name. A knot, a name. The new twine is the color of straw against the old. By the small hours there is a pale patch at the foot of the net the size of a door.\n\nBelow the beam, Torvald is nailing up boards. He does it as he does everything, measured, level, two nails each.\n\nMaren is in her chair under the hole. There is a cup on the floor beside her. When the last of the kin have gone down the stair, she holds a netting needle out to you, handle first, as a boy once held out a spoon.\n\n@Maren: There are some here with nobody left to tie them. On this coast that makes them yours. You mended one before. I remember the knot. It was dreadful.\n\n@Maren: Tie it anyway. A stranger's knot is still a knot.",
+    "narrativeVariants": {
+      "flags.foreign_invasion_outcome == 'full_invasion'": "They did not leave the Long Net.\n\nYou had not thought about it until you see it. It is rolled on a spar and lashed along the top of the hay cart, forty paces of it, every shade of twine from new straw to old bone. Torvald took it down himself in the last hour, rafter by rafter, while the stakes were going in. He left the name-boards. There was not room for both, and he made the decision alone and will not discuss it.\n\nThe first night inland they stop in a farmer's field. Nobody has been asked. A dozen people simply unroll the foot of the net across the cart's tail and sit down around it in the wet grass, with needles.\n\nThere are meshes to tie. Too many. The kin wait their turn with twine wound round a hand. A knot, a name said aloud. A knot, a name. There is no ebb to say them to first. Maren has ruled that the dew will do.\n\nWhen the last of the kin are done she holds a netting needle out to you, handle first, as a boy once held out a spoon. There is a cup in the grass beside her. A farmer's wife brought it, and it is still steaming.\n\n@Maren: There are some here with nobody left to tie them. On this coast that makes them yours.\n\nShe hears what she has said.\n\n@Maren: On this cart, then. Tie it anyway. A stranger's knot is still a knot."
+    },
+    "choices": [
+      {
+        "id": "invasion_net_ineke",
+        "label": "Hold the twine for Abel while he ties his daughter's mesh",
+        "preview": "He does it by feel. He needs someone to keep it taut.",
+        "aftermath": "You hold. A round turn, a hitch, and then his fingers stop.\n\nHe does not tie the Vane knot. He ties something else. It is lumpy and quick and it holds. You have seen it before, on the tow line of a lugger.\n\n@Abel: Hers. She never could do the other.\n\nHe says her name aloud, and has it back. Torvald nails the board above it. Then he takes the chalk from behind his ear and writes on the bare beam beside it, in a shipwright's square hand, _Hull 60_. He looks at that for a while, rubs out the number with his thumb, and writes beneath it: OWED TO INEKE.",
+        "condition": "flags.invasion_village_saved == 'cairnwake'",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "npc.torvald_enge.trust": 1,
+          "run_history": "Held the twine while Abel Vane tied his daughter into the Long Net"
+        }
+      },
+      {
+        "id": "invasion_net_hesper",
+        "label": "Tie Hesper's mesh. She had no family knot, so it will be yours",
+        "preview": "Dunnock was not her name. She had nobody to fetch her.",
+        "aftermath": "Maren holds the net taut for you. You tie it low, beside Pell, with a stranger's knot, too tight. You tie five small ones round it.\n\nThen you do not know what name to say.\n\n@Maren: Hesper. Say the one she answered to. The other is only a door.\n\nYou say it. Tibb, on the floor with his back against the wall, says it after you, and then says the house marks of all five, since he knows them and you do not. Maren takes the old cork float off the end of the cord and hangs it on the mesh by its string. Nobody has ever hung anything on the Long Net before. Nobody tells her to take it down.",
+        "condition": "flags.invasion_village_saved == 'northwatch'",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "npc.maren_wick.trust": 1,
+          "run_history": "Tied Hesper Dunnock into the Long Net with a stranger's knot"
+        }
+      },
+      {
+        "id": "invasion_net_osk",
+        "label": "\"I will hold it taut. If you want to close the hole.\"",
+        "preview": "You know whose it is. She knows you know.",
+        "aftermath": "She does not move for the length of a tide.\n\nThen she stands up, on the bad knee, and turns round to face it. You take the net in both hands on either side of the hole and pull it square.\n\nShe has not forgotten the knot. It is the Wick knot and she ties it as fast as you would sign your name. It takes six. When the hole is closed the new twine stands out against thirty years of old, like a scar.\n\n@Maren: Osk Wick.\n\nAloud. Once. You are the only one to hear it.\n\nShe sits down. She picks the cup up off the floor and drinks it, cold, to the bottom, and makes no face at all.",
+        "condition": "flags.invasion_osk_known == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "npc.maren_wick.trust": 3,
+          "reputation.honor": 1,
+          "run_history": "Held the Long Net while Maren Wick closed a gap thirty years old"
+        }
+      },
+      {
+        "id": "invasion_net_pell",
+        "label": "Find Pell's mesh, low on the wall, and mend it again",
+        "preview": "It is the only one here you have any claim on.",
+        "aftermath": "Your old knot has held. It is as ugly as you remember. You go over the mesh beside it, where the twine has gone soft, and this time your fingers know a little of what they are doing.\n\n@Maren: Better. You would be a mender in ten years. Twenty.\n\nIt is the nicest thing she has said to you. She seems to realise it, and adds that the tension is still wrong.",
+        "condition": "flags.invasion_mended_mesh == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "invasion_net_tie",
+        "label": "Take the needle, and tie the mesh she points to",
+        "preview": "A name you never knew, with a knot that is nobody's.",
+        "aftermath": "She tells you the name, and who they were. A carter's daughter on the capstan. A man who kept bees. A soldier of the levy, nineteen, whose own people are four days inland and will never see this wall.\n\nYou tie it. It is lumpy and too tight. You say the name aloud, as you have watched the others do, and it sounds wrong in your accent.\n\n@Maren: It will do. They are not particular. The sea is not, so we cannot be.\n\nShe looks at your knot a moment longer.\n\n@Maren: I shall know that one. When I am going along the wall in winter. I shall know which was yours.",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "run_history": "Tied a stranger's mesh into the Long Net"
+        }
       }
     ]
   },
   {
     "sceneId": "event6_coda",
     "illustrationId": null,
-    "narrative": "The coast is scarred, but the realm still has names for its losses. Then wells turn black inland, livestock refuse their feed, and a cold wind blows from no coast at all. Something has noticed how thin the realm has become.",
+    "narrative": "The coast is scarred, but it still has names for its losses, and a wall to put them on.\n\nWithin a week there is a line of peeled stakes across the shingle and a market at it. Driftwood Yannic set up the first stall. He sells herring one way and strange red cloth the other, and gives short weight in both directions with perfect fairness. Morning and evening the Brinehithe bell rings the tide, and a bone whistle answers. Children on both sides have started to wait for it.\n\nMaren has a cup of tea. She has had it for some time.\n\nReckon it as Sten Quill would, in columns. A road that rose against its masters. A war in the north. A crown with more than one hand on it. And now a coast. However each of them came out, each took something that was not put back afterward: soldiers, carts, a winter's grain, the habit of believing a dispatch. The realm has been mended and mended, and you can see the twine.\n\nThen the carters coming down from inland begin to bring odd news. A well gone black at a village with no sickness in it. Cattle that stand at a full manger and will not eat. A cold wind, they say, steady, for three days, out of the east, where there is no sea for it to come from.\n\nMaren listens to the third carter with her head on one side.\n\n@Maren: That is not weather. I know weather.\n\nSomething has noticed how thin the net has worn.",
     "narrativeVariants": {
-      "flags.foreign_invasion_outcome == 'repelled'": "The coast begins to rebuild. Even so, wells turn black inland, livestock refuse their feed, and a cold wind blows from no coast at all. Something has noticed the realm's wounds."
+      "flags.foreign_invasion_outcome == 'repelled'": "The coast begins to rebuild, and for once it has something to rebuild.\n\nTorvald lays a keel within the week. It is green oak, the wrong wood, and he says so to anyone who stops. He has chalked a number on the stem. By the next morning someone has written a name under it in charcoal, and he walks past it twice with the sleeve of his coat and leaves it. The ropewalk hands lay cable in the street with a hook in a doorpost. Deputy Clerk Pask has made out a bill for harbor dues, addressed to nobody, and it hangs framed in the office.\n\nMaren sits on the mole in the sun with a cup of tea. It is hot. You watch her drink all of it, slowly, to the bottom, while four separate people come up with questions and are sent away with a look. It takes her as long as a psalm. It is the only victory celebration the coast holds.\n\nReckon it as Sten Quill would, in columns. A road that rose against its masters. A war in the north. A crown with more than one hand on it. And now a coast. However each of them came out, each took something that was not put back afterward: soldiers, carts, a winter's grain, the habit of believing a dispatch. The realm has been mended and mended, and you can see the twine.\n\nThen the carters coming down from inland begin to bring odd news. A well gone black at a village with no sickness in it. Cattle that stand at a full manger and will not eat. A cold wind, they say, steady, for three days, out of the east, where there is no sea for it to come from.\n\nMaren listens to the third carter with her head on one side.\n\n@Maren: That is not weather. I know weather.\n\nSomething has noticed how thin the net has worn.",
+      "flags.foreign_invasion_outcome == 'full_invasion'": "The coast is gone. Say it plainly, as Maren does, to each village the carts pass through, so that nobody inland can claim they were not told.\n\nBehind you the red ships lie in Brinehithe roads and smoke rises from the net loft chimney for somebody else's supper. Ahead is a column of carts on a road that the war already emptied. The Long Net rides on the first of them. At every halt it is unrolled a little further, and there is a little more new twine in it.\n\nThe Regent-Marshal's nine copies have gone to nine places. Nobody yet knows whether there is anyone in them to read.\n\nSomebody hands Maren a cup at a crossroads. She looks at it, and gives it to Tibb.\n\nReckon it as Sten Quill would, in columns. A road that rose against its masters. A war in the north. A crown with more than one hand on it. And now a coast, lost outright. However each of them came out, each took something that was not put back afterward: soldiers, carts, a winter's grain, the habit of believing a dispatch. The realm has been mended and mended, and you can see the twine.\n\nThen the carters coming down from inland begin to bring odd news. A well gone black at a village with no sickness in it. Cattle that stand at a full manger and will not eat. A cold wind, they say, steady, for three days, out of the east, where there is no sea for it to come from.\n\nMaren listens to the third carter with her head on one side.\n\n@Maren: That is not weather. I know weather.\n\nSomething has noticed how thin the net has worn."
     },
     "choices": [
       {
         "id": "invasion_to_legion",
         "label": "Follow the omens inland",
+        "preview": "The east road, and whatever is breathing down it.",
+        "aftermath": "You take the east road with a carter going back empty. At the top of the hill you look round once. The bay is the color of a knife. On the mole, a narrow figure has a spyglass on the horizon, and a cup at his elbow.",
         "outcomeSuccessNode": "event7_omens",
         "effects": {
           "run_history": "Followed the inland omens after the Salt Sea invasion"
+        }
+      },
+      {
+        "id": "invasion_coda_bell",
+        "label": "Wait for slack water first, and hear the bell once more before you go",
+        "preview": "You know now what it says.",
+        "aftermath": "You stand on the shingle and watch a particular stone. The water comes up to it, and stands.\n\nThree strokes. Whoever has the rope rings with their whole weight, and the third one comes a little late.\n\nIt is not an alarm. It is only the tide coming in, said aloud, so that nobody is left standing on the causeway thinking it has been explained to everyone but them. You carry that inland with you, toward a place that has no bell.",
+        "outcomeSuccessNode": "event7_omens",
+        "effects": {
+          "run_history": "Heard the tide bell rung once more, and followed the inland omens"
         }
       }
     ]

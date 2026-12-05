@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lost_realm/data/enemies.dart';
 import 'package:lost_realm/data/scene_repository.dart';
 
 /// The story is data, so its bugs are data bugs: a scene file nobody
@@ -14,7 +15,7 @@ void main() {
   final conditionForms = [
     r"^flags\.\w+\s*==\s*(true|false)$",
     r"^flags\.\w+\s*==\s*'[^']*'$",
-    r"^inventory\.contains\('[^']*'\)$",
+    r"^inventory\.contains\('.*'\)$",
     r"^gold\s*(>=|<=|>|<|==)\s*-?\d+$",
     r"^attributes\.\w+\s*(>=|<=|>|<|==)\s*\d+$",
     r"^reputation\.\w+\s*(>=|<=|>|<|==)\s*-?\d+$",
@@ -22,17 +23,16 @@ void main() {
     r"^npc\.\w+\.status\s*(==|!=)\s*'[^']*'$",
     r"^origin\.\w+\s*==\s*(true|false)$",
   ].map(RegExp.new).toList();
-  bool readable(String c) => conditionForms.any((f) => f.hasMatch(c.trim()));
+  bool readable(String c) => c
+      .split('&&')
+      .every((part) => conditionForms.any((f) => f.hasMatch(part.trim())));
 
   test('every scene file is loaded, linked and readable', () {
     final onDisk = Directory('assets/scenes')
         .listSync()
         .map((f) => f.path.replaceAll(r'\', '/'))
         .where((p) => p.endsWith('.json'))
-        .toSet()
-      // 18 origin scenes written in v1.11 that nothing links to. Not loaded
-      // on purpose until someone decides whether to wire or delete them.
-      ..remove('assets/scenes/origin_prologues.json');
+        .toSet();
     expect(onDisk.difference(SceneRepository.sceneFiles.toSet()), isEmpty,
         reason: 'scene files on disk that SceneRepository never loads');
 
@@ -59,6 +59,9 @@ void main() {
         final condition = c['condition'] as String?;
         if (condition != null && !readable(condition)) {
           problems.add('$id: choice ${c['id']} condition "$condition"');
+        }
+        if (c['battle'] != null && !Enemies.all.containsKey(c['battle'])) {
+          problems.add('$id: choice ${c['id']} fights unknown "${c['battle']}"');
         }
         if (c['requiredAttribute'] != null && c['outcomeFailNode'] == null) {
           problems.add('$id: choice ${c['id']} has a check but no fail node');

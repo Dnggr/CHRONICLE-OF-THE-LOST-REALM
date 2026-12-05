@@ -67,10 +67,14 @@ void main() {
               .toList();
           expect(open, isNotEmpty,
               reason: 'soft lock at ${scene.sceneId} (seed $seed)');
-          final choice = open[random.nextInt(open.length)];
+          // Fatal choices say so on the button. Play like someone who
+          // reads: take one only when nothing else is offered.
+          final safe = open.where((c) => !c.isFatal).toList();
+          final pool = safe.isEmpty ? open : safe;
+          final choice = pool[random.nextInt(pool.length)];
           applyChoiceEffects(hero, world, choice.effects);
           if (choice.isFatal) {
-            ending = 'death:${choice.fatalCause}';
+            ending = 'death:fatal choice';
             break;
           }
           var next = choice.outcomeSuccessNode;
@@ -80,9 +84,16 @@ void main() {
               enemy: Enemies.all[choice.battle]!,
               random: random,
             );
-            while (!fight.over) {
-              [fight.strike, fight.strike, fight.guard, fight.flee][
-                  random.nextInt(4)]();
+            // A plain, sensible fighter: guard, then strike into the
+            // opening, and run when badly hurt.
+            for (var turn = 0; !fight.over; turn++) {
+              if (hero.healthCurrent < 20) {
+                fight.flee();
+              } else if (turn.isEven) {
+                fight.guard();
+              } else {
+                fight.strike();
+              }
             }
             if (fight.lost) {
               ending = 'death:battle';
@@ -98,16 +109,12 @@ void main() {
             if (!roll.success) next = choice.outcomeFailNode ?? next;
           }
           hero.currentSceneId = next;
-          if (hero.isDead) ending = 'death:${choice.fatalCause ?? 'wounds'}';
+          if (hero.isDead) ending = 'death:wounds at ${scene.sceneId.split('_').first}';
         }
         expect(ending, isNotNull,
             reason: 'no ending after 1500 choices, stuck near '
                 '${hero.currentSceneId} (seed $seed)');
-        final kind = ending!.startsWith('death:battle')
-            ? 'died in battle'
-            : ending.startsWith('death')
-                ? 'death'
-                : ending;
+        final kind = ending!;
         endings[kind] = (endings[kind] ?? 0) + 1;
       }
       // ignore: avoid_print

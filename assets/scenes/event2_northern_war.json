@@ -1713,9 +1713,10 @@
         "preview": "The wool road, the cough, and the smoke the carter spoke of.",
         "aftermath": "The men from the Hollow Reaches are being sent home by the wool road, in carts, because they cannot march. You go with them. On the second day the road begins to climb, and you find you are watching the sky to the south-west, where something heavy and grey with ash went over a camp one night, and nobody said the word.",
         "condition": "origin.royal == false",
-        "outcomeSuccessNode": "dragon_smoke",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
-          "run_history": "Followed reports of sickness from the northern camps"
+          "run_history": "Followed reports of sickness from the northern camps",
+          "world_flags.road_to": "dragon_smoke"
         }
       }
     ]
@@ -1771,9 +1772,10 @@
         "label": "Follow the returning soldiers toward the Hollow Reaches",
         "preview": "The wool road, the cough, and the smoke the carter spoke of.",
         "aftermath": "The men from the Hollow Reaches are going home by the wool road, in carts, because they cannot march. You go with them. On the second day the road begins to climb, and you find you are watching the sky to the south-west.",
-        "outcomeSuccessNode": "dragon_smoke",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
-          "run_history": "Followed reports of sickness from the northern camps"
+          "run_history": "Followed reports of sickness from the northern camps",
+          "world_flags.road_to": "dragon_smoke"
         }
       }
     ]

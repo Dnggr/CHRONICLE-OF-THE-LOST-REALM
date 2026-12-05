@@ -32,7 +32,7 @@ this game is data, and data bugs do not show up in a code review.
 
 ### 1. The story is far better than the game around it
 The player reads, taps, reads. Battles and the crossroads are a start,
-but for long stretches nothing the player owns (gold, items, health,
+and health now matters in every rewritten event, but nothing else the player owns (gold, items, health,
 reputation) is at stake. Reputation is recorded by hundreds of choices
 and read by very few.
 **Do:** pick two numbers and make them matter everywhere. I would pick
@@ -98,7 +98,14 @@ exploitable). The scroll-back log is not saved, so a resumed game shows
 only the current scene.
 **Do:** save the log. Accept the battle leniency; it is kind to players.
 
-### 10. Not tested on a phone
+### 10. Events 1 and 3 are now the thin ones
+Event 1 (Salt Road rebellion) is 552 words and Event 3 (Sun Temple) is
+346, next to neighbours of 16,000 to 20,000. Event 1 is the first world
+event every player meets.
+**Do:** rewrite Event 1 next. Event 3 only fires on a legacy flag and can
+wait.
+
+### 10b. Not tested on a phone
 No device or emulator was available in this session. The scripted
 play-through proves every origin reaches an ending 300 times out of 300
 with no soft lock. It proves nothing about thumbs, font sizes, scroll

@@ -437,6 +437,21 @@ summaries, not private or verbatim chat transcripts.
   phone or emulator was available; this replaced the phone play-through
   and does not test feel.
 - `docs/critique_and_recommendations.md` holds the critique.
-- Open follow-up: Events 5 and 7 rewrites still in progress at the time of
-  this entry; death rate under random play is high and needs a balance
-  pass; Event 3 not rewritten; third love route; outlaw consequences.
+- Events 5 and 7 were also rewritten later the same day (36 and 42
+  scenes). All of Events 2, 4, 5, 6, 7 and 8 are now at Dragon-event depth:
+  534 scenes and about 146,000 words in the whole game.
+- Invented canon in Event 5, not in the bible, awaiting the user's yes or
+  no: Maud Aldric, the King's elder half-sister, was the true heir, set
+  aside at 14 by Regent Elowen; Lady Ysolde Marrow is her daughter. The
+  King is the Royal Heir's father.
+- New tracked characters: `mara_dain`, `ioan_brek` (Event 2).
+- Battle balance, measured by the play-through test with a fighter who
+  guards, strikes and runs when badly hurt: 1-3% of runs die in battle,
+  about 3% of wounds. A reckless fighter dies far more often. Fatal
+  choices are always labelled on the button.
+- Open follow-up: phone play-through; Event 3 (346 words) and Event 1
+  (552 words) are now the thin ones; a love variant for the survival
+  ending; a third love route every run can reach; outlaw consequences at
+  the crossroads; weapons and origin moves in battle; many new flags set
+  by the rewrites are not read yet (listed in the writers' reports, not
+  yet in `docs/story_timeline.md` in full).

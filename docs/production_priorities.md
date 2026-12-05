@@ -23,6 +23,10 @@ mark a route complete because an NPC merely has a registry entry or one scene.
 - [x] Pixel-art UI kit (`lib/ui/pixel.dart`) applied to every screen; dark
   mode now reaches the reading screen.
 
+- 2026-12-05: Events 2, 4, 5, 6, 7 and 8 rewritten to Dragon-event depth;
+  battles, crossroads, two love routes, scripted play-through test. What
+  to do next is ranked in `docs/critique_and_recommendations.md`.
+
 ## Priority 1 — reading-first vertical slice
 
 Build these before adding more world events or combat systems.

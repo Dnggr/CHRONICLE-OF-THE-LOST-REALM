@@ -1617,9 +1617,10 @@
         "label": "Follow the omens inland",
         "preview": "The east road, and whatever is breathing down it.",
         "aftermath": "You take the east road with a carter going back empty. At the top of the hill you look round once. The bay is the color of a knife. On the mole, a narrow figure has a spyglass on the horizon, and a cup at his elbow.",
-        "outcomeSuccessNode": "event7_omens",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
-          "run_history": "Followed the inland omens after the Salt Sea invasion"
+          "run_history": "Followed the inland omens after the Salt Sea invasion",
+          "world_flags.road_to": "event7_omens"
         }
       },
       {
@@ -1627,9 +1628,10 @@
         "label": "Wait for slack water first, and hear the bell once more before you go",
         "preview": "You know now what it says.",
         "aftermath": "You stand on the shingle and watch a particular stone. The water comes up to it, and stands.\n\nThree strokes. Whoever has the rope rings with their whole weight, and the third one comes a little late.\n\nIt is not an alarm. It is only the tide coming in, said aloud, so that nobody is left standing on the causeway thinking it has been explained to everyone but them. You carry that inland with you, toward a place that has no bell.",
-        "outcomeSuccessNode": "event7_omens",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
-          "run_history": "Heard the tide bell rung once more, and followed the inland omens"
+          "run_history": "Heard the tide bell rung once more, and followed the inland omens",
+          "world_flags.road_to": "event7_omens"
         }
       }
     ]

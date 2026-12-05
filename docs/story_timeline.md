@@ -48,3 +48,36 @@ new content does not leave a coda with nowhere to go.
   went into the house; unset otherwise. `dragon_cairn`, `dragon_joss`,
   `dragon_ilse_vow`, `dragon_ilse_wall` record the smaller emotional choices
   and are read by the Tally return.
+
+## Between events: the crossroads
+
+Every exit into `dragon_smoke`, `event4_cough`, `event5_kings_health`,
+`event6_strange_sails` and `event7_omens` sets `road_to` to that scene id
+and goes to `road_crossroads` (`assets/scenes/crossroads.json`). New
+events must do the same. The stop offers rest, salve, wages, a bounty
+battle, a robbery battle and love scenes; its flags (`road_rested`,
+`road_salved`, `road_worked`, `road_fought`, `road_loved`,
+`road_stopped`) reset when the player leaves.
+
+## Flags added on 2026-12-05 that later content can read
+
+- Love: `love_mira`, `love_karr` (`begun`, `spoken`, `together`,
+  `friends`); `love_partner` (`mira`, `karr`).
+- Road: `road_outlaw` (robbed a wagon at least once).
+- Prologue: `prologue_left_offering`, `prologue_asked_stray`,
+  `prologue_cutpurse` (`kept`, `shared`).
+- Event 2: `northern_war_outcome` (also mirrored to
+  `war_with_northern_reach_outcome`), `war_jory_fate`, `war_hob_letter`,
+  `war_high_forests_burned`, `war_dragon_marked`, `war_fenn_letter`.
+- Event 4: `plague_dose`, `plague_fen`, `plague_corvin`, `plague_line`,
+  `plague_ansa_told` (`owed` is a hook for a visit to Millbeck).
+- Event 5: `event5_kings_word`, `event5_rolls`, `event5_corenna_spoke`,
+  `event5_marrow_withdrew`, `event5_dagna_pension` (hook for Lowfold).
+- Event 6: `invasion_village_saved` (now also `neither`),
+  `invasion_promised_fleet`, `invasion_saw_chained_dragon`.
+- Event 7: `legion_hendrik_doors`, `legion_door_warden`,
+  `legion_door_closed_by`.
+- Event 8: `demon_lord_outcome` (`door_closed`, `closed_from_within`,
+  `hero_taken`), `demon_with_<ally>`, `demon_counted_in_lowfold`,
+  `demon_paid_toll`, `demon_dragon_warmed`.
+

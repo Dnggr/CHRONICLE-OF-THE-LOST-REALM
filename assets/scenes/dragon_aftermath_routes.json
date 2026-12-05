@@ -464,10 +464,11 @@
         "condition": "origin.royal == false",
         "preview": "The house will expect you.",
         "aftermath": "You do not say goodbye, because in Lowfold you do not thank people and it seems to be the same rule. You raise one hand, not waving. From the wall, she raises hers.",
-        "outcomeSuccessNode": "event6_strange_sails",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "world_flags.dragon_tally_attended": true,
-          "run_history": "Returned to Lowfold for the Tally, and was counted"
+          "run_history": "Returned to Lowfold for the Tally, and was counted",
+          "world_flags.road_to": "event6_strange_sails"
         }
       }
     ]

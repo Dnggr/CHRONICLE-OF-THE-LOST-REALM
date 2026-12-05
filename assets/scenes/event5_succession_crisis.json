@@ -5,81 +5,1614 @@
     "arcTitle": "Arc VI · The Succession Crisis",
     "nodeType": "world",
     "illustrationId": null,
-    "narrative": "The King receives no visitors, but the palace windows glow all night. In the outer court, Lady Ysolde Marrow waits with the patience of someone who has already chosen the ending. Regent-Marshal Halvern Cotte checks a list of contingencies twice.\n\n@Halvern: The realm needs a lawful transition. It does not need another opinion shouted from a balcony.",
-    "narrativeVariants": {"flags.plague_hollow_reaches_outcome == 'spreads_to_capital'": "The King receives no visitors; plague lamps burn in the palace windows all night. In the outer court, Lady Ysolde Marrow waits with the patience of someone who has already chosen the ending. Regent-Marshal Halvern Cotte checks a list of contingencies twice.\n\n@Halvern: The realm needs a lawful transition. It does not need another opinion shouted from a balcony."},
+    "narrative": "The Capital is sewing its bells shut.\n\nYou see it from the Vael Gate: a woman on a ladder inside the open louvre of the gate-tower, a curved needle in her fist, stitching a jacket of black felt round a clapper the size of a ham. She bites the thread, slaps the bell like a horse's neck, and comes down. When the hour strikes a minute later it does not ring. It thuds, once, like a boot dropped upstairs.\n\nNobody in the street looks up. They have had nine days of it.\n\nThe palace receives no visitors, and so the outer court is full of them. Petitioners sit on their bundles. A pie-seller works the queue. On the one stone bench in the sun sits a lady in green with a book she is not reading, on a cushion she has plainly brought from home. One step behind her and to the left stands a young woman holding the cushion's twin.\n\nA grey man with a ledger crosses the court at a soldier's pace. He stops, looks at a brazier, and moves it two feet farther from a tapestry. Then he writes that down.\n\n@Pie-seller: The one on the bench is Lady Marrow. The one behind is her daughter. The one who moved the brazier is the Regent-Marshal, and if you've business it's with him, because His Grace upstairs isn't doing any.",
+    "narrativeVariants": {
+      "origin.royal == true": "The Capital is sewing its bells shut.\n\nYou see it from the Vael Gate: a woman on a ladder inside the open louvre of the gate-tower, a curved needle in her fist, stitching a jacket of black felt round a clapper the size of a ham. When the hour strikes a minute later it does not ring. It thuds, once, like a boot dropped upstairs.\n\nYou know what that means. You were taught it with your letters. They do it when the physicians give up.\n\nA sergeant at the gate looks at your face, then at your boots, then at your face again, and decides to salute the face.\n\nThe outer court is full of petitioners sitting on their bundles. On the one stone bench in the sun sits Lady Ysolde Marrow, in green, with a book she is not reading, on a cushion brought from home. One step behind her and to the left stands her daughter Corenna, holding the cushion's twin. She was nine when you last saw her, and not allowed to speak at table.\n\nHalvern Cotte crosses the court with a ledger, at a soldier's pace. He stops, looks at a brazier, and moves it two feet farther from a tapestry. Then he writes that down. He has been Regent-Marshal since before you could ride.\n\nYour father is upstairs. Nobody has said you may go up. It comes to you that nobody is going to say you may not, either, and that this is what it is to be the heir in a house that has stopped giving orders.",
+      "flags.plague_hollow_reaches_outcome == 'spreads_to_capital'": "The Capital is sewing its bells shut.\n\nYou see it from the Vael Gate, through the smoke of the vinegar pots: a woman on a ladder inside the open louvre of the gate-tower, a curved needle in her fist, stitching a jacket of black felt round a clapper the size of a ham. She bites the thread, slaps the bell like a horse's neck, and comes down. When the hour strikes a minute later it does not ring. It thuds, once, like a boot dropped upstairs.\n\nNobody in the street looks up. They have had nine days of it, and a whole season of plague lamps before that. The fever got into the palace in the end. It left again. It took the King's strength with it when it went.\n\nThe palace receives no visitors, and so the outer court is full of them. Petitioners sit on their bundles. A pie-seller works the queue. On the one stone bench in the sun sits a lady in green with a book she is not reading, on a cushion she has plainly brought from home. One step behind her and to the left stands a young woman holding the cushion's twin.\n\nA grey man with a ledger crosses the court at a soldier's pace. He stops, looks at a brazier, and moves it two feet farther from a tapestry. Then he writes that down.\n\n@Pie-seller: The one on the bench is Lady Marrow. The one behind is her daughter. The one who moved the brazier is the Regent-Marshal, and if you've business it's with him, because His Grace upstairs isn't doing any."
+    },
     "choices": [
-      {"id":"succession_dragon_quill","label":"First, answer the note from the Scriptorium house: 'Come at once. Bring nothing flammable. A.Q.'","condition":"flags.dragon_egg_fate == 'quill'","preview":"Brother Quill is in the Capital, and not alone.","outcomeSuccessNode":"dragon_court_quill","effects":{"run_history":"Answered Brother Quill's summons in the Capital"}},
-      {"id":"succession_dragon_karr","label":"First, follow the scarred woman you glimpsed going into the Lamplighters' Yard","condition":"flags.dragon_egg_fate == 'karr'","preview":"You know that neck. You know what she carried south.","outcomeSuccessNode":"dragon_court_karr","effects":{"run_history":"Found Captain Karr drinking in the Capital"}},
-      {"id":"succession_help_halvern","label":"Offer Halvern help keeping the army out of the court","outcomeSuccessNode":"event5_mourning","effects":{"npc.halvern_cotte.trust":2,"world_flags.succession_process":true,"run_history":"Helped Regent-Marshal Halvern Cotte protect the succession process"}},
-      {"id":"succession_speak_marrow","label":"Ask Lady Marrow what she actually intends","outcomeSuccessNode":"event5_marrow","effects":{"npc.lady_ysolde_marrow.trust":1,"run_history":"Asked Lady Ysolde Marrow to name her ambition openly"}},
-      {"id":"succession_watch","label":"Watch the palace gates change shifts","outcomeSuccessNode":"event5_mourning","effects":{"run_history":"Watched the Capital prepare for the King's death"}}
+      {
+        "id": "succession_dragon_quill",
+        "label": "First, answer the note from the Scriptorium house: 'Come at once. Bring nothing flammable. A.Q.'",
+        "condition": "flags.dragon_egg_fate == 'quill'",
+        "preview": "Brother Quill is in the Capital, and not alone.",
+        "outcomeSuccessNode": "dragon_court_quill",
+        "effects": {
+          "run_history": "Answered Brother Quill's summons in the Capital"
+        }
+      },
+      {
+        "id": "succession_dragon_karr",
+        "label": "First, follow the scarred woman you glimpsed going into the Lamplighters' Yard",
+        "condition": "flags.dragon_egg_fate == 'karr'",
+        "preview": "You know that neck. You know what she carried south.",
+        "outcomeSuccessNode": "dragon_court_karr",
+        "effects": {
+          "run_history": "Found Captain Karr drinking in the Capital"
+        }
+      },
+      {
+        "id": "succession_help_halvern",
+        "label": "Cross to the Regent-Marshal and ask what needs doing",
+        "preview": "A man with a list. Lists need hands.",
+        "outcomeSuccessNode": "event5_halvern_table",
+        "effects": {
+          "npc.halvern_cotte.trust": 2,
+          "world_flags.succession_process": true,
+          "run_history": "Helped Regent-Marshal Halvern Cotte protect the succession process"
+        }
+      },
+      {
+        "id": "succession_speak_marrow",
+        "label": "Go to the bench and ask Lady Marrow what she is waiting for",
+        "preview": "She has been waiting a long time. She may like to be asked.",
+        "outcomeSuccessNode": "event5_marrow",
+        "effects": {
+          "npc.lady_ysolde_marrow.trust": 1,
+          "run_history": "Asked Lady Ysolde Marrow to name her ambition openly"
+        }
+      },
+      {
+        "id": "succession_watch",
+        "label": "Stay under the gate arch and watch the watch change",
+        "preview": "Soldiers, keys, and the woman with the needle.",
+        "outcomeSuccessNode": "event5_belltower",
+        "effects": {
+          "run_history": "Watched the Capital prepare for the King's death"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_halvern_table",
+    "illustrationId": null,
+    "narrative": "The Regent-Marshal's room is over the guardhouse and has one table in it, eleven feet long. There are twelve folders on the table, squared to its edge, each numbered on the cover in the same small hand. Eleven lie face up. One lies face down.\n\n@Halvern: Sit. No. That chair is for the dispatches. The other.\n\nHe does not ask who you are. He asks whether you can read a duty rota, and when you say yes he gives you three.\n\n@Halvern: The Fourth Foot are Marrow tenants to a man. The Ninth are Aldric from the boots up. As of this morning the Fourth stand the east gate, which has Lady Marrow's town house inside it, and the Ninth stand the palace stair. I should like that the other way about by dusk. I should like nobody to notice it was done.\n\nHe cuts a pen while he talks, three strokes, and tests it on his thumbnail.\n\n@Halvern: One is the King's death, which is not a contingency, only a date. Two is fire. Three is plague in the barracks. Four through nine are people. Ten is flood.\n\n@Halvern: Eleven is myself. If I drop on the stair, somebody must know where the keys are. It is the shortest.",
+    "choices": [
+      {
+        "id": "succession_table_rotas",
+        "label": "Carry the rotas to the gate captains and see it done",
+        "preview": "Dull work. The kind that keeps a city from burning.",
+        "aftermath": "The captain of the Fourth reads his twice and asks who decided it. You say the rota did. He looks at you a long moment, laughs without kindness, and signs.\n\nBy dusk the Ninth are on the east gate, yawning at Lady Marrow's orange trees, and nobody has noticed anything except every soldier in the city. When you come back, Halvern has written your name in the margin of Folder Four. You cannot tell from his face whether that is thanks.",
+        "outcomeSuccessNode": "event5_king",
+        "effects": {
+          "npc.halvern_cotte.trust": 1,
+          "run_history": "Moved two regiments apart on the Regent-Marshal's rota"
+        }
+      },
+      {
+        "id": "succession_table_twelve",
+        "label": "Ask what is in the folder that lies face down",
+        "preview": "He numbered it. He did not want to look at it.",
+        "aftermath": "@Halvern: Twelve.\n\nHe squares it against the table edge, though it was square already.\n\n@Halvern: It is the one for when the other eleven have failed. I wrote it very carefully, and I hope to burn it unread.\n\nHe does not say what is in it. He lays the pen-knife on top, as you put a weight on something a draught might take.",
+        "outcomeSuccessNode": "event5_king",
+        "effects": {
+          "world_flags.event5_twelve_seen": true
+        }
+      },
+      {
+        "id": "succession_table_king",
+        "label": "Ask whether he likes the King",
+        "preview": "Thirty-one years is a long time to serve a man.",
+        "aftermath": "@Halvern: Thirty-one years. He asked me once whether I had children. I said two. He said, good. Then we looked at a map of the Thrushford road for an hour.\n\nHe considers it.\n\n@Halvern: I believe that was the conversation. I believe he thought so too. I have had worse masters who talked more.",
+        "outcomeSuccessNode": "event5_king",
+        "effects": {
+          "npc.halvern_cotte.trust": 1
+        }
+      }
     ]
   },
   {
     "sceneId": "event5_marrow",
     "illustrationId": null,
-    "narrative": "Lady Marrow does not deny wanting the throne. Her daughter Corenna stands one step behind her, trying not to look like a weapon being held in reserve.\n\n@Ysolde: The realm confuses inheritance with competence because inheritance is easier to recognize.\n@Corenna: Mother.\n@Ysolde: It is kinder that they hear it now.",
+    "narrative": "Lady Marrow watches you cross the whole court and closes her book only when you have arrived, so that you will know it was a decision.\n\n@Ysolde: You have walked a long way in those boots. I do admire people who don't mind being looked at.\n\nShe is perhaps fifty, small, exactly upright. Her daughter has her jaw and none of her stillness. Corenna Marrow shifts the spare cushion from one arm to the other and studies you as if she has been told what to think of you and is checking.\n\nYou ask what she is waiting for.\n\n@Ysolde: A door on the west gallery. It has let in a draught since I was a girl, and three Lord Chamberlains have promised me a carpenter. I intend to be in a position to send one myself.\n\n@Corenna: Mother means the throne.\n\n@Ysolde: I mean the door, Corenna. The throne is how one gets at the door.\n\nShe says it lightly. Nobody on the bench is smiling.\n\n@Ysolde: The realm confuses inheritance with competence, because inheritance is easier to recognise. I have kept the accounts of eleven manors for thirty years and not lost a tenant to the road. The gentleman upstairs has lost two harvests to indecision.\n\n@Corenna: Mother.\n\n@Ysolde: It is kinder that they hear it now. Corenna thinks I am indiscreet. She thinks a great many things, and tells me most of them afterwards, in the carriage.",
     "choices": [
-      {"id":"succession_marrow_respect","label":"Tell Corenna she deserves a voice separate from her mother","outcomeSuccessNode":"event5_mourning","effects":{"npc.corenna_marrow.trust":2,"npc.lady_ysolde_marrow.trust":1,"world_flags.marrow_channel_open":true,"run_history":"Recognized Corenna Marrow as more than her mother's instrument"}},
-      {"id":"succession_marrow_oppose","label":"Call Marrow's claim a coup in fine clothes","outcomeSuccessNode":"event5_mourning","effects":{"npc.lady_ysolde_marrow.trust":-2,"world_flags.marrow_opposed":true,"reputation.crown":1,"run_history":"Openly opposed Lady Marrow's claim"}}
+      {
+        "id": "succession_marrow_respect",
+        "label": "Ask Corenna what she thinks. Now, here, not in the carriage",
+        "preview": "Speak to the one nobody speaks to.",
+        "aftermath": "Corenna opens her mouth. Her mother does not turn her head, and that is somehow worse than if she had.\n\n@Corenna: I think the claim is good. I think it is better than she lets it sound. She makes it sound like housekeeping so that nobody will be frightened, and I think they ought to be told it is true.\n\nShe has gone red to the collar. You suspect it is the longest speech she has made in public.\n\n@Ysolde: Well. You have found her voice in under a minute. I have been looking for twenty-two years. Do come and see us.",
+        "outcomeSuccessNode": "event5_king",
+        "effects": {
+          "npc.corenna_marrow.trust": 2,
+          "npc.lady_ysolde_marrow.trust": 1,
+          "world_flags.marrow_channel_open": true,
+          "run_history": "Recognized Corenna Marrow as more than her mother's instrument"
+        }
+      },
+      {
+        "id": "succession_marrow_oppose",
+        "label": "Tell her a coup in fine clothes is still a coup",
+        "preview": "Say it to her face. She will remember.",
+        "aftermath": "@Ysolde: In fine clothes. How kind of you to notice. They were my mother's.\n\nShe opens her book again. You have been dismissed by someone who has not raised her voice in thirty years and sees no reason to start for you.\n\nCorenna looks at you over her mother's head as you go. Not angry. Curious, as if she had not known people were allowed to say that.",
+        "outcomeSuccessNode": "event5_king",
+        "effects": {
+          "npc.lady_ysolde_marrow.trust": -2,
+          "world_flags.marrow_opposed": true,
+          "reputation.crown": 1,
+          "run_history": "Openly opposed Lady Marrow's claim"
+        }
+      },
+      {
+        "id": "succession_marrow_carpenter",
+        "label": "Tell her you hope she gets her carpenter",
+        "preview": "Take her at her word. See what she does with that.",
+        "aftermath": "@Ysolde: Now that is the first civil thing anyone has said to me in this court since the frost.\n\nShe very nearly smiles. Then she looks you over again, slower, the way one looks at a tool found at the back of a drawer that might still have an edge on it.",
+        "outcomeSuccessNode": "event5_king",
+        "effects": {
+          "npc.lady_ysolde_marrow.trust": 1
+        }
+      },
+      {
+        "id": "succession_marrow_twelve",
+        "label": "Remind her that she asked you a question once, when you were twelve",
+        "condition": "origin.royal == true",
+        "preview": "A winter feast. Green velvet.",
+        "aftermath": "@Ysolde: At the winter feast. I remember how you answered. I remember your mother changing the subject afterwards, the way one mops a spill.\n\n@Ysolde: I was not being cruel. I was asking the only person at that table whose answer was going to matter. It has taken you a good many years and a good many roads to come back with it. I can wait until tomorrow.\n\nBehind her, Corenna is looking at you with open interest. Nobody ever asked her the question at all.",
+        "outcomeSuccessNode": "event5_king",
+        "effects": {
+          "npc.corenna_marrow.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_belltower",
+    "illustrationId": null,
+    "narrative": "The watch changes at the thud of four. You stand under the arch and see how it is done.\n\nThe outgoing sergeant hands over the gate key, a ring of nine. He gives the watchword in the incoming sergeant's ear. Then he says two more words aloud, which are in no drill-book.\n\n@Sergeant: Who's yours?\n\n@Second Sergeant: The gate's mine. Ask me Thursday.\n\nThey both laugh, and neither means it, and the key changes hands a little slower than it needs to.\n\nThe woman with the needle has come down from the tower. She is fifty or so, with a sailmaker's leather palm strapped to one hand and felt-dust grey to the elbows. She sits on the mounting-block, takes off a shoe, and shakes a bell-rivet out of it.\n\n@Nan: Nan Pellow. Bell-warden. Forty-one towers and I've done thirty-eight. You're standing in my light.\n\nYou ask her why the bells are in coats.\n\n@Nan: It's the Hush. When the physicians give up, we sew the bells shut. A bell's for calling a name. No name to call, no bell. They keep the hours in their coats, so the bakers know when to get up. But they don't sing till there's somebody to sing for.\n\n@Nan: Then I cut the coats off and we ring the new one's name in changes. Six letters rings sweet. I've been lucky in my kings.",
+    "choices": [
+      {
+        "id": "succession_bell_carry",
+        "label": "Carry her bolt of felt up the next tower",
+        "preview": "Two hundred steps, and a view of the palace windows.",
+        "aftermath": "The bolt weighs as much as a ewe. At the top she shows you the work: a jacket for the clapper, laced up the back like a child's stays, so that one pull of a knife will have it off.\n\n@Nan: Hear that one, down by the fish steps? Saint Orrin's. Duller than the rest. I double-felted it. The old man hated that bell. Fifty-two years he's been sending me notes about Saint Orrin's waking him at five.\n\nShe looks across at the lit windows.\n\n@Nan: He'll sleep through it now. I thought he ought to have the one thing.",
+        "outcomeSuccessNode": "event5_king",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "succession_bell_sergeant",
+        "label": "Ask the sergeant who his is",
+        "preview": "The question the soldiers are asking each other.",
+        "aftermath": "@Sergeant: Mine's whoever pays the Ninth on the first of the month, friend. Same as it was under him.\n\nHe jerks a thumb at the lit windows.\n\n@Sergeant: I'll tell you what frightens me. It isn't the lady and it isn't the nephew. It's the Marshal. I've seen his rotas. There's not a man in this city standing next to his own cousin tonight. A man who has thought of that has thought of the rest.",
+        "outcomeSuccessNode": "event5_king"
+      },
+      {
+        "id": "succession_bell_noname",
+        "label": "Ask Nan what she rings if there is no name",
+        "preview": "A practical question. She is a practical woman.",
+        "aftermath": "@Nan: A council, you mean. I've heard the talk.\n\nShe puts her shoe back on.\n\n@Nan: You can't ring a committee. I've tried it on paper. Seven names in changes is four hours and sounds like a cart going downstairs. Tell them that, if you get the chance. Tell them the bells have a view.",
+        "outcomeSuccessNode": "event5_king"
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_king",
+    "illustrationId": null,
+    "narrative": "A page finds you before the light goes. He is about eleven. He has been crying, and he is furious about it.\n\n@Page: His Grace wants somebody from outside. He said, not a lord, and not anybody who'll tell me I look better. You've got mud on you. Come on.\n\nThe King's chamber is too hot and smells of vinegar and oranges. A physician sleeps in a chair with his mouth open. The Regent-Marshal stands by the door with a writing-board, because somebody must witness what a king says, and he nods to you as to a clause he had expected.\n\nKing Aldric III is a small man in a nightcap. That is the first thing, and you cannot get past it. He has a road map spread over his knees, held flat by a prayer-book at one corner and a riding boot at the other.\n\n@King Aldric: You're from outside. Good. Sit. Not there, that's the physician's, he gets upset. What do onions cost?\n\nYou tell him.\n\n@King Aldric: Three coppers. They were one.\n\n@Halvern: When, Your Grace?\n\n@King Aldric: When I last bought one.\n\nHe thinks about it for some time.\n\n@King Aldric: I have never bought one. Somebody told me one. That's different, isn't it. I can see that's different.\n\nHe looks at you with pale, anxious, entirely sane eyes, like a clerk who has found the error in the ledger on the last day.\n\n@King Aldric: Tell me something else that's true. Anything. I have the afternoon.",
+    "narrativeVariants": {
+      "origin.royal == true": "A page finds you before the light goes. He is about eleven, and he bows to you badly, and then remembers who you are and does it again worse.\n\n@Page: He's asking for you. He asked yesterday too, only you weren't anywhere.\n\nYour father's chamber is too hot and smells of vinegar and oranges. A physician sleeps in a chair. Halvern Cotte stands by the door with a writing-board, and looks at the ceiling while you cross the room, which is the nearest he can come to leaving.\n\nThe King is a small man in a nightcap. You had not known he was small. He has a road map spread over his knees, held flat by a prayer-book and a riding boot.\n\n@King Aldric: You've got thin.\n\n@You: I've been walking.\n\n@King Aldric: Yes. They told me. The Salt Road. That's a good surface as far as Thrushford and then it isn't. I approved a culvert.\n\nHe smooths the map. His hands shake. Neither of you mentions it.\n\n@King Aldric: Your mother kept a book behind the nursery hearth. She thought I didn't know. I had that hearth swept round for nine years. Round, mind. Not behind.\n\nHe says it to the map. It is the most he has ever told you about himself, and he seems to feel he has gone too far.\n\n@King Aldric: What do onions cost? Out there. Halvern doesn't know. I've asked him.\n\nYou tell him. Three coppers. He says they were one, and then admits he has never bought one, and looks ashamed.\n\n@King Aldric: Tell me something else that's true. I have the afternoon. I'm told I have not much more than that."
+    },
+    "choices": [
+      {
+        "id": "succession_king_stew",
+        "label": "Tell him about a woman who counts three coppers twice before she buys one bowl of stew",
+        "preview": "Something small that you have seen.",
+        "aftermath": "@King Aldric: Twice.\n\nHe holds up two fingers and looks at them.\n\n@King Aldric: I was shown the tax rolls every quarter. Nobody ever put in how many times they counted. You'd want a column for that. Halvern.\n\n@Halvern: A column for counting twice. Yes, Your Grace.\n\nHe writes it. You watch him write it out in full at the bedside of a dying man, and you understand that Halvern Cotte will have that column ruled into next quarter's rolls. It is either the most absurd thing you have seen or the most faithful.",
+        "outcomeSuccessNode": "event5_king_maud"
+      },
+      {
+        "id": "succession_king_bells",
+        "label": "Tell him the truth: his bells sound terrible",
+        "preview": "Nobody has told him anything plain in years.",
+        "aftermath": "@King Aldric: Saint Orrin's. By the fish steps. Fifty-two years that bell has had me up at five. I wrote to the warden. I don't know how many times I wrote.\n\nHe listens. Far down the hill something thuds, soft as a fist in a pillow.\n\n@King Aldric: She's done it double. Hasn't she. That's double felt.\n\nHis face does something complicated.\n\n@King Aldric: Well, now I can't sleep for the quiet. You'd better tell her it's appreciated. Don't tell her the other part.",
+        "outcomeSuccessNode": "event5_king_maud"
+      },
+      {
+        "id": "succession_king_pension",
+        "label": "Tell him a one-armed warden at Lowfold has waited thirty years on a pension",
+        "condition": "npc.dagna_holt.trust >= 1",
+        "preview": "Dagna Holt wrote. The Capital answered: under review.",
+        "aftermath": "@King Aldric: Under review.\n\nHe shuts his eyes.\n\n@King Aldric: I signed those. I thought it meant somebody was reviewing it. Give me the board.\n\nIt takes him four tries to hold the pen. What he writes slopes off the page, and Halvern steadies the board without being asked. _Dagna Holt, Ridge-Warden, her arm, thirty years' arrears,_ and a last word that might be _sorry_ and might be _sorted_.\n\n@King Aldric: Is that enough? Does that do it?\n\n@Halvern: It is sealed when I seal it, Your Grace. I am sealing it now.",
+        "outcomeSuccessNode": "event5_king_maud",
+        "effects": {
+          "world_flags.event5_dagna_pension": true,
+          "npc.dagna_holt.trust": 2,
+          "reputation.commonfolk": 1,
+          "run_history": "Got Dagna Holt's pension signed by a dying King"
+        }
+      },
+      {
+        "id": "succession_king_dragon",
+        "label": "Tell him there was a dragon on Skell Ridge, and what a village did about it",
+        "condition": "flags.dragon_of_skell == 'resolved'",
+        "preview": "He was never told. Somebody should.",
+        "aftermath": "@King Aldric: A dragon.\n\nHe looks at Halvern.\n\n@Halvern: There were letters, Your Grace. From a Ridge-Warden. They were placed under review.\n\n@King Aldric: I see.\n\nHe is quiet for a long time.\n\n@King Aldric: I always thought that if there were a dragon somebody would come and tell me. Run in. You know. Shouting. I'd have liked that. I would have known what to do with shouting.",
+        "outcomeSuccessNode": "event5_king_maud"
+      },
+      {
+        "id": "succession_king_temple",
+        "label": "Tell him what stands where the Sun Temple stood",
+        "condition": "flags.sun_temple_destroyed == true",
+        "preview": "Empty ground, and the people who still climb to it.",
+        "aftermath": "You tell him. The bare ground. The people who still walk up at dawn, out of habit, and stand facing nothing.\n\n@King Aldric: Out of habit.\n\nHe nods slowly.\n\n@King Aldric: I was crowned out of habit. Nine years old. I wonder whether anybody has told them they may stop.\n\n@King Aldric: No. Don't tell them. I never liked being told.",
+        "outcomeSuccessNode": "event5_king_maud"
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_king_maud",
+    "illustrationId": null,
+    "narrative": "The light goes orange on the wall. The King has stopped looking at the map. He is looking at the window, and his hands have begun to move on the coverlet as if sorting something.\n\n@King Aldric: Can anybody here whistle?\n\nNobody can, or nobody will. The physician snores.\n\n@King Aldric: Through the teeth. Not the lips. She did it through the teeth, you could hear it in the stable yard. They said it wasn't. They said a girl who.\n\nThe poppy has him. The words come soft and run together like ink on a wet page. You catch a name. You catch _fourteen_. You hear the Regent-Marshal's pen, which has not stopped, and which is the only steady sound in the room.\n\n@King Aldric: Asked me. In front of all of them. And I said.\n\nHe is crying, without any fuss, the way an old man's eyes water in wind. He does not seem to know it. He turns his head on the pillow and looks straight at you. He is trying with everything he has left to hand you something, and his mouth will not carry it.",
+    "choices": [
+      {
+        "id": "succession_king_listen",
+        "label": "Lean close. Stop trying to hear words, and listen for what he means",
+        "preview": "He is nearly gone. This may be the only time he says it.",
+        "aftermath": "You stop listening to the words. You listen the way you would to a man talking in his sleep in the next bed, for the shape of it. And the shape comes clear all at once, like a face at a window.",
+        "aftermathFailure": "You lean in. His breath smells of oranges, and of something under the oranges. The words slide past you like fish. You are close enough to see that he knows you are not following, and that it is costing him.",
+        "requiredAttribute": "wisdom",
+        "difficultyClass": 10,
+        "outcomeSuccessNode": "event5_king_clear",
+        "outcomeFailNode": "event5_king_muddled",
+        "effects": {
+          "run_history": "Sat at the deathbed of King Aldric III"
+        }
+      },
+      {
+        "id": "succession_king_readback",
+        "label": "Ask the Regent-Marshal to read back what he has so far",
+        "preview": "There is a record. Use it.",
+        "aftermath": "@Halvern: _Maud. Teeth. Fourteen. They asked me. I said._\n\nHe looks up.\n\n@Halvern: I have recorded it as given.\n\nThe King makes a sound of pure frustration, the sound of a man hearing his own minutes read. He beats the coverlet once with the flat of his hand, and the boot slides half off the map.",
+        "outcomeSuccessNode": "event5_king_muddled",
+        "effects": {
+          "run_history": "Sat at the deathbed of King Aldric III"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_king_clear",
+    "illustrationId": null,
+    "narrative": "@King Aldric: Maud. My sister. She was fourteen and I was nine.\n\nIt comes out whole. Whatever he has been keeping it behind has given way.\n\n@King Aldric: Our father died in the spring. She was first-born. There were lords at Vael ford with four thousand men who said they would not kneel to a girl. My mother had a paper drawn. It said Maud was unfit, in her mind. She wasn't. She whistled at dinner and she wouldn't wear the shoes.\n\n@King Aldric: They stood me on a box in the Hall. They asked me, did I think my sister was well. I said I didn't know.\n\nHe shuts his eyes.\n\n@King Aldric: I did know. I was nine. I wanted them to stop looking at me. That's all it was. That is the whole of it.\n\n@King Aldric: They sent her to Marrow and married her to the house. Her girl has sat in my outer court for thirty years on her own cushion, and I've sent her out soup. Soup. Halvern, write it. It should have been Maud's. Write that I said so. Write that I always knew.\n\n@Halvern: It is written, Your Grace.\n\nThe King lets his breath go. He looks lighter, and worse.\n\n@King Aldric: Thank you for the onions.\n\nThen he asks whether somebody would please move the boot, it is on Thrushford. You move it. He is asleep before you have set it down.",
+    "choices": [
+      {
+        "id": "succession_king_leave_clear",
+        "label": "Follow the Regent-Marshal out, quietly",
+        "preview": "He has the page. You have the words.",
+        "outcomeSuccessNode": "event5_kings_word",
+        "effects": {
+          "world_flags.event5_heard_king": "clear",
+          "world_flags.event5_met_king": true,
+          "run_history": "Heard King Aldric III confess that the crown should have been his sister Maud's"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_king_muddled",
+    "illustrationId": null,
+    "narrative": "You get it in pieces, and you will be fitting the pieces together for days.\n\nA sister. Maud. A whistle through the teeth. A box he was stood on, in a hall, at nine years old, and a question put to him in front of grown men. _I said I didn't know._ He says that part three times, and the third time he says it clearly, the way you say a thing you have practised.\n\nThe rest goes into the pillow.\n\nThe Regent-Marshal's pen has not faltered. Halvern Cotte has stood by this bed nine nights running, and he can read this voice as a wife reads a husband's handwriting. Whatever the King said is on that board, complete, in a fair small hand. You are the one in the room who missed it.\n\n@King Aldric: Write it. Halvern. Write that I said.\n\n@Halvern: It is written, Your Grace.\n\nThe old man looks at you once more. He seems to see that you did not follow, and to forgive it, in the absent way he must have forgiven a great many people for not listening. He was never sure himself that he was worth it.\n\n@King Aldric: Thank you for the onions.\n\nHe is asleep before the physician wakes.",
+    "choices": [
+      {
+        "id": "succession_king_leave_muddled",
+        "label": "Follow the Regent-Marshal out, and ask what you missed",
+        "preview": "He has the page. You have fragments.",
+        "outcomeSuccessNode": "event5_kings_word",
+        "effects": {
+          "world_flags.event5_heard_king": "muddled",
+          "world_flags.event5_met_king": true,
+          "run_history": "Caught only pieces of King Aldric III's last confession"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_kings_word",
+    "illustrationId": null,
+    "narrative": "The antechamber is cold after that room. Six halberdiers stand outside the far door. Halvern sets the writing-board on a table beneath a candle, squares it, and lets you read.\n\nIt is all there. _It should have been Maud's. I always knew._ The date, the hour, the grains of poppy given. Below that is the King's mark, which is not a signature, only a line that wanders off toward the edge of the page.\n\n@Halvern: It is a true record. I will not insult either of us by saying otherwise.\n\n@Halvern: It is also unsealed, unwitnessed by the Herald, and spoken by a man on four grains of poppy. If I enter it in the rolls, it is law by breakfast. The Fourth Foot declare for Lady Marrow before noon and the Ninth are at their throats by supper. I have counted the dead of that afternoon. I have them to the nearest fifty.\n\nHe lifts the page by one corner and holds it a hand's breadth above the candle. He does not lower it.\n\n@Halvern: A man told the truth on his deathbed, and I mean to put it in the fire, because the realm cannot afford it this week. I know what that is. I have known what I am for thirty-one years.\n\n@Halvern: But you are a witness, and the form requires that a witness consent or dissent. So. I am asking.",
+    "choices": [
+      {
+        "id": "succession_word_burn",
+        "label": "\"Burn it. I heard an old man ask about onions.\"",
+        "preview": "Consent. Keep the peace, and keep the silence.",
+        "aftermath": "He lowers it. The page takes at the corner. He turns it with care so that it burns evenly, like a man who has burned papers before and dislikes waste even in this. When it is gone he presses the ash flat with the snuffer.\n\n@Halvern: Thank you. I shall remember that you were asked and that you answered. I do not expect to be thanked in my turn.\n\nDown the hill a bell thuds five. You find you have kept every word of it anyway. Paper burns. That is the trouble with being a witness.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.event5_kings_word": "burned",
+          "world_flags.succession_process": true,
+          "npc.halvern_cotte.trust": 2,
+          "run_history": "Consented to the burning of King Aldric III's last words"
+        }
+      },
+      {
+        "id": "succession_word_keep",
+        "label": "\"Give it to me. I will carry it, and answer for it.\"",
+        "preview": "Dissent. He will not forget it.",
+        "aftermath": "For a moment you think he will call the halberds. Then he lays the page on the table and takes his hand away.\n\n@Halvern: I have twelve folders. Not one of them is for an honest witness who dissents. An oversight.\n\nHe writes a line on a fresh sheet: that the record left the room, by whose hand, at what hour.\n\n@Halvern: I do not stop you. I note you. If that page is read in the street, the dead of that afternoon are yours, and I will have them counted and send you the figure.\n\nYou fold it into your coat. It weighs nothing at all.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.event5_kings_word": "kept",
+          "inventory_add": "The King's Last Page",
+          "npc.halvern_cotte.trust": -2,
+          "reputation.honor": 1,
+          "run_history": "Took King Aldric III's last words out of the Regent-Marshal's hands"
+        }
+      },
+      {
+        "id": "succession_word_seal",
+        "label": "\"Neither. Seal it, and lock it up until there is a sovereign to read it.\"",
+        "preview": "Not burned, not entered. Somebody else's problem, later.",
+        "aftermath": "@Halvern: A deferral.\n\nHe considers it as he would a bridge of doubtful age.\n\n@Halvern: It is not procedure. It is adjacent to procedure.\n\nHe folds the page, drips wax, and presses it with a ring he wears turned inward. Then he takes a key from round his neck, and in the next room you hear a drawer you will never see.\n\n@Halvern: You understand that whoever I hand it to may be the person it ruins. I should not take comfort from having postponed a thing.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.event5_kings_word": "sealed",
+          "npc.halvern_cotte.trust": 1,
+          "run_history": "Had King Aldric III's last words sealed for his successor"
+        }
+      },
+      {
+        "id": "succession_word_steel",
+        "label": "Draw steel and take the page from him by force",
+        "preview": "Six halberds stand outside that door, and he will call them. You will not leave this room alive.",
+        "aftermath": "You have the blade half out before he says one word, not loudly, and the word is _Guard_.\n\nHe does not step back. He holds the page over the candle and watches you with something near to sorrow while the door opens. You get as far as the table. The first halberd takes you under the arm, and the second you do not feel.\n\nThe last thing you see is Halvern Cotte kneeling to press the ash flat with his own thumb, and then reaching, steadily, for a fresh sheet. He will write this down too. He will get the hour right.\n\nOn the hill the bells thud six for a king who is still breathing, and not for you.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "run_history": "Drew steel on the Regent-Marshal over a dying King's words"
+        },
+        "isFatal": true,
+        "fatalCause": "Cut down by the palace halberdiers after drawing steel on the Regent-Marshal outside the dying King's chamber"
+      }
     ]
   },
   {
     "sceneId": "event5_mourning",
     "illustrationId": null,
-    "narrative": "King Aldric III dies before dawn. The court grieves because it must, and then because some of them mean it. Ser Aldous Fenn reads the eulogy without raising his voice.\n\n@Aldous: A crown is not a person. But a person bore it, and we should remember the weight before we fight over who takes it next.",
-    "narrativeVariants": {"npc.ser_aldous_fenn.status == 'dead'": "King Aldric III dies before dawn. The court grieves because it must, and then because some of them mean it. No one reads the eulogy. The absence where Ser Aldous Fenn would have stood is more honest than most speeches."},
+    "narrative": "King Aldric III dies as the lamps are being lit.\n\nThe city learns it from the bells. Not a peal. The Great Tom in the palace tower begins to strike in its coat of felt, one stroke a minute, one for every year of the reign. People stop where they are. A carter gets down and holds his horse's head. On the fish steps a woman gutting herring counts aloud with the knife still in her hand.\n\n@Fishwife: Nine. Ten. He was a boy at ten. They stood him on a box.\n\nFifty-two strokes takes most of an hour. Nobody goes indoors.\n\nAt the palace gate a grey-armed woman with a sailmaker's palm strapped to her hand is passing strips of black felt down from a basket: offcuts from the clappers of forty-one towers. That is the custom. You tie one on your left wrist and wear it until there is a new name to ring. Then you burn it. Or you keep it, if the dead one was ever good to you.\n\n@Nan: One each. Left wrist. Don't tell me you didn't know him, nobody knew him, take it.\n\nThrough the gate you can see them carrying him down to the chapel on a door, because the state bier will not go round the turn of the stair, and in fifty-two years nobody thought to measure. A riding boot has been laid on his chest beside the prayer-book. Somebody thought he would want it.",
     "choices": [
-      {"id":"succession_aldric_claim","label":"Support House Aldric's direct continuation","outcomeSuccessNode":"event5_claims","effects":{"world_flags.succession_lean":"aldric","reputation.crown":2,"run_history":"Supported House Aldric's direct succession"}},
-      {"id":"succession_marrow_claim","label":"Support Lady Marrow's claim to the throne","outcomeSuccessNode":"event5_claims","effects":{"world_flags.succession_lean":"marrow","npc.lady_ysolde_marrow.trust":2,"run_history":"Supported Lady Ysolde Marrow's claim to the throne"}},
-      {"id":"succession_council_claim","label":"Call for a regency council while claims are tested","outcomeSuccessNode":"event5_claims","effects":{"world_flags.succession_lean":"council","npc.halvern_cotte.trust":2,"reputation.honor":1,"run_history":"Called for a regency council during the succession crisis"}},
-      {"id":"succession_no_claim","label":"Refuse to lend your name to any claimant","outcomeSuccessNode":"event5_claims","effects":{"world_flags.succession_lean":"none","run_history":"Refused to back any claimant during the mourning"}}
+      {
+        "id": "succession_mourn_count",
+        "label": "Tie on a strip and stand in the street to the last stroke",
+        "preview": "Count the reign with the people who lived under it.",
+        "aftermath": "You count with the rest. At thirty-one the fishwife says, that was the bad winter, and several people nod. At forty she says, that was when they mended the steps, and pats the stone beside her.\n\nIt comes to you that this is the eulogy: a street of people who never saw his face, reckoning a man's life in what got mended and what did not.\n\nThe fifty-second stroke falls. The carter climbs back on his cart. Nobody says amen. Somebody says, well.",
+        "outcomeSuccessNode": "event5_eulogy",
+        "effects": {
+          "inventory_add": "Strip of Bell-Felt",
+          "reputation.commonfolk": 1,
+          "run_history": "Counted the fifty-two strokes for King Aldric III in the street"
+        }
+      },
+      {
+        "id": "succession_mourn_two",
+        "label": "Hold out your hand for two strips. One is for someone who cannot come",
+        "preview": "There is somebody you would have liked to tell about this.",
+        "aftermath": "@Nan: One each, I said.\n\nYou do not say who the second is for. She looks at your face and does not ask.\n\n@Nan: Go on, then. I've kept two myself, out of five kings. I'm in no place to be strict.\n\nYou tie one on. The other goes inside your coat, for whoever you were thinking of when you held out your hand. Somebody who should have lived to see a king carried out on a door, and would have had something to say about it.",
+        "outcomeSuccessNode": "event5_eulogy",
+        "effects": {
+          "inventory_add": "Strip of Bell-Felt",
+          "run_history": "Took a second mourning strip for someone absent"
+        }
+      },
+      {
+        "id": "succession_mourn_carry",
+        "label": "Put your shoulder under the door when a bearer falters at the gate",
+        "preview": "He is lighter than a king ought to be.",
+        "aftermath": "One of the four is an old groom with tears running into his collar, and his corner is dipping. You take it. Nobody objects. The weight is less than you would think.\n\nAt the chapel step the groom says, to no one, that His Grace never once rode the grey mare he paid forty crowns for. He came down every Sunday to give her an apple and ask if she was comfortable.\n\n@Groom: Thirty years of apples. I never knew what to tell him. She's a horse.\n\nNan Pellow ties the strip on your wrist herself when you come out, since your hands were full.",
+        "outcomeSuccessNode": "event5_eulogy",
+        "effects": {
+          "inventory_add": "Strip of Bell-Felt",
+          "reputation.crown": 1,
+          "run_history": "Helped carry King Aldric III to the chapel on a door"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_eulogy",
+    "illustrationId": null,
+    "narrative": "The palace chapel holds two hundred and tonight holds five hundred. The body lies before the memorial basin on its door, on trestles, with a candle at each corner.\n\nAn old knight in full harness reads the eulogy. He does not raise his voice, and he reads from no paper.\n\n@Aldous: I am Aldous Fenn. I served this man forty years, and his father before him, and I am asked to say what he was.\n\n@Aldous: He was not a great king. I have known the difference. He was a careful one. He approved eleven hundred and four bridges, fords and culverts, and he never saw one of them. They are standing. Some of you crossed one to come here.\n\n@Aldous: He could not decide. Men died of that, in the north and on the Salt Road. I will not stand by his body and pretend otherwise, because he would know.\n\nA long silence. The candles lean.\n\n@Aldous: A crown is not a person. But a person bore it, and we should remember the weight before we fight over who takes it next. He was frightened every day for fifty-two years, and he came down to breakfast anyway. I do not know a better thing to say of anyone.\n\nHe steps back. His jaw is working. He has not once looked at the body.\n\nA thin man with a staff and darned white gloves strikes the floor.\n\n@Herald: If any present would add a true word, the form allows one.",
+    "narrativeVariants": {
+      "npc.ser_aldous_fenn.status == 'dead'": "The palace chapel holds two hundred and tonight holds five hundred. The body lies before the memorial basin on its door, on trestles, with a candle at each corner.\n\nNobody reads the eulogy.\n\nThere is a place for it in the form. The Herald of the Old Rites, a thin man with a staff and darned white gloves, calls for the King's sworn knight to speak, as the rite requires. He calls three times. The third call goes up into the roof and stays there.\n\nSer Aldous Fenn would have stood at that lectern. He has been dead since the northern war, and nobody appointed another, because Aldric III did not like to replace people. So the court stands and looks at an empty lectern for as long as a eulogy would have taken.\n\nYou find that it says a good deal. It says he outlived the one man who would have told the truth about him, and had nobody left who knew how.\n\n@Herald: The form records that none spoke.\n\nHe writes it down. Somebody at the back is weeping, loudly and without grace. When you look it is a page of about eleven, and nobody has the heart to stop him.\n\n@Herald: If any present would add a true word, the form allows one.",
+      "origin.royal == true": "The palace chapel holds two hundred and tonight holds five hundred. Your father lies before the memorial basin on a door, on trestles, with a candle at each corner.\n\nAn old knight in full harness reads the eulogy. You have known that voice since it came from the far side of a nursery curtain.\n\n@Aldous: I am Aldous Fenn. I served this man forty years, and his father before him, and I am asked to say what he was.\n\n@Aldous: He was not a great king. I have known the difference. He was a careful one. He approved eleven hundred and four bridges, fords and culverts, and he never saw one of them. They are standing. Some of you crossed one to come here.\n\n@Aldous: He could not decide. Men died of that, in the north and on the Salt Road. I will not stand by his body and pretend otherwise, because he would know.\n\nA long silence. The candles lean.\n\n@Aldous: A crown is not a person. But a person bore it, and we should remember the weight before we fight over who takes it next. He was frightened every day for fifty-two years, and he came down to breakfast anyway. I do not know a better thing to say of anyone.\n\nHe steps back. Then, for the first time, he looks at you across your father's body, and you see what it has cost him to say a true thing about the King in front of the King's child. He is waiting to learn whether you will forgive it.\n\nA thin man with a staff and darned white gloves strikes the floor.\n\n@Herald: If any present would add a true word, the form allows one."
+    },
+    "choices": [
+      {
+        "id": "succession_eulogy_onions",
+        "label": "\"He asked me what onions cost. He was ashamed that he had not known.\"",
+        "condition": "flags.event5_met_king == true",
+        "preview": "A true word. Not a grand one.",
+        "aftermath": "It is not a thing one says in a chapel. It lies there on the stone among the candles.\n\nThen an old groom at the back laughs, one wet bark, and claps a hand over his mouth. Lady Marrow, of all people, inclines her head an inch, as one acknowledges a fair hit.\n\n@Herald: The form records that a true word was added.",
+        "outcomeSuccessNode": "event5_wake",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Added a true word at the King's funeral"
+        }
+      },
+      {
+        "id": "succession_eulogy_hearth",
+        "label": "\"My mother hid a book behind the nursery hearth. He knew for nine years, and had it swept round.\"",
+        "condition": "origin.royal == true",
+        "preview": "The only tender thing you know about him.",
+        "aftermath": "You had not planned to say it. Your voice does a thing in the middle that you had not planned either.\n\nNobody in the chapel knows what it means. It does not matter. It is entered in the form. It is the only tender thing that will ever be written in a roll about Aldric III, and you put it there.",
+        "outcomeSuccessNode": "event5_wake",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Spoke for your father at his funeral"
+        }
+      },
+      {
+        "id": "succession_eulogy_aldous",
+        "label": "Go to Ser Aldous at the basin and tell him it was well said",
+        "condition": "npc.ser_aldous_fenn.status != 'dead'",
+        "preview": "He looks like a man who has just put something down.",
+        "aftermath": "@Aldous: It was not well said. It was accurately said. He disliked the first and never got enough of the second.\n\nHe is washing his hands in the memorial basin, slowly, though they are clean.\n\n@Aldous: I thought him unfit. For forty years. I thought it every morning, and I buckled on the harness. I am not sure which of us that condemns.\n\nHe dries his hands on his cloak.\n\n@Aldous: Stand the night, if you mean to speak tomorrow. Bend your knees a little. Men who lock them fall.",
+        "outcomeSuccessNode": "event5_wake",
+        "effects": {
+          "npc.ser_aldous_fenn.trust": 1
+        }
+      },
+      {
+        "id": "succession_eulogy_kneel",
+        "label": "Add nothing. Kneel until the chapel empties",
+        "preview": "You have no word that is yours to give.",
+        "aftermath": "You kneel on a stone worn to a shallow dish by people who knelt for better kings and worse. One by one the court goes out. The candles shorten.\n\nWhen you get up, your knees crack in the silence. The Herald has not left. He nods, as if you had done it correctly.\n\n@Herald: The Standing begins at the ninth bell. Those who would have a voice in the Hall keep the night on their feet. I mention it. The form does not require that I mention it.",
+        "outcomeSuccessNode": "event5_wake"
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_wake",
+    "illustrationId": null,
+    "narrative": "At the ninth bell the Herald strikes the chapel floor with his staff, and the Standing begins.\n\n@Wexler: By the fourth binding of the river compact, whoso would speak for a crown shall first keep a night beside the one who wore it. On the feet. Not seated, not kneeling, nor leaning upon stone. Thus is standing got. I am Wexler Doone, Herald of the Old Rites, and I shall be watching your knees.\n\nSeven keep it. Lady Marrow, straight as a taper. Her daughter one pace behind, still holding the spare cushion, which is now a cushion nobody may use. The Regent-Marshal, who looks as if he stands every night anyway. Two lords you do not know. You.\n\nAnd beside you, arriving late and well dressed, a man of thirty with the Aldric nose and a mourning-strip tied in a neat bow.\n\n@Tobias: Tobias Aldric. Nephew. I'm the one they crown if nobody thinks of anything better, which is more or less the family motto.\n\nHe looks at the body on its door.\n\n@Tobias: Lovely turnout. He'd have hated it. He would have wanted to know who approved the candles.\n\nHe says it lightly, and his eyes are red, and he has placed himself where the candle will not show it.",
+    "narrativeVariants": {
+      "origin.royal == true": "At the ninth bell the Herald strikes the chapel floor with his staff, and the Standing begins.\n\n@Wexler: By the fourth binding of the river compact, whoso would speak for a crown shall first keep a night beside the one who wore it. On the feet. Not seated, not kneeling, nor leaning upon stone. Thus is standing got. I am Wexler Doone, Herald of the Old Rites, and I shall be watching your knees.\n\nSeven keep it. Lady Marrow, straight as a taper. Her daughter one pace behind, still holding the spare cushion, which is now a cushion nobody may use. The Regent-Marshal, who looks as if he stands every night anyway. Two lords you do not know. You.\n\nAnd beside you, arriving late and well dressed, your cousin Tobias, with a mourning-strip tied in a neat bow.\n\n@Tobias: Cousin. You came back. I had half composed your eulogy, you know. It was better than his. It had jokes.\n\nHe looks at the body on its door.\n\n@Tobias: They were going to crown me, if you had stayed lost. I'd bought a coat. I mention it so you will know what your return has cost the tailoring trade.\n\nHe says it lightly, and his eyes are red, and he has placed himself where the candle will not show it."
+    },
+    "choices": [
+      {
+        "id": "succession_wake_laugh",
+        "label": "Laugh, quietly. He is funny, and it is that or weep",
+        "preview": "Take the joke as it was meant.",
+        "aftermath": "It gets out of you before you can stop it, a breath through the nose. Wexler Doone's head turns like an owl's.\n\n@Tobias: Careful. The fourth binding is silent on laughing, but I'd not test him.\n\nHe is pleased, though. He is used to people laughing at the joke and then looking past him for whoever they came to see. You are still looking at him.\n\n@Tobias: He taught me chess, you know. Badly. He kept apologising for taking my pieces.",
+        "outcomeSuccessNode": "event5_wake_small_hours",
+        "effects": {
+          "npc.cousin_tobias.trust": 2
+        }
+      },
+      {
+        "id": "succession_wake_ask",
+        "label": "Ask him, plainly, whether he wants it",
+        "preview": "Nobody ever asks him a straight question.",
+        "aftermath": "@Tobias: The throne? What a thing to ask a man at a wake.\n\nHe holds the smile for three breaths. Then it tires, and he lets it down.\n\n@Tobias: I want them to think I could. I want one room, once, to look at me the way they look at that chair. I have never worked out what I'd do on the day after.\n\n@Tobias: Don't repeat that. I shall say you were delirious. It's a long night. People will believe it.",
+        "outcomeSuccessNode": "event5_wake_small_hours",
+        "effects": {
+          "npc.cousin_tobias.trust": 1
+        }
+      },
+      {
+        "id": "succession_wake_hush",
+        "label": "Tell him to be quiet. There is a dead man on the table",
+        "preview": "He will take it as it sounds.",
+        "aftermath": "@Tobias: There is. Well observed.\n\nThe lightness does not leave his face. It sets there, like wax cooling.\n\n@Tobias: Do you know, everyone in this family has told me to be quiet at one time or another, and he was the only one who ever said it as if he were sorry.\n\nHe moves two paces off, to stand nearer Lady Marrow. He does it casually. Lady Marrow, without turning her head, makes room.",
+        "outcomeSuccessNode": "event5_wake_small_hours",
+        "effects": {
+          "npc.cousin_tobias.trust": -2,
+          "world_flags.event5_tobias_dismissed": true
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_wake_small_hours",
+    "illustrationId": null,
+    "narrative": "By the third hour after midnight the chapel floor has come up through your boots.\n\nNobody speaks. One of the two lords went down an hour ago, quite gently, like a coat sliding off a peg, and was carried out with his standing gone. Wexler Doone made a mark in a small book.\n\nLady Marrow has not moved. You have begun to suspect she is asleep with her eyes open, a thing she might have taught herself for exactly this night. The Regent-Marshal is counting something on his fingers. Soldiers, probably.\n\nBehind her mother, Corenna Marrow is in trouble. Her knees are shaking so that the hem of her gown shivers. She has set the cushion down at last, and she is humming, almost without sound, four notes over and over, keeping time like someone on a long march. Her eyes are fixed on the candle nearest the King's left hand.\n\nYour own legs stopped being legs some time ago. They are two posts you are balanced on. There is a ringing in your ears that comes and goes with your pulse, and each candle has grown a second flame.\n\nThree hours to light. Wexler Doone is watching your knees.",
+    "choices": [
+      {
+        "id": "succession_stand_alone",
+        "label": "Stand it out alone",
+        "preview": "Three more hours on stone, on your own two legs.",
+        "aftermath": "You bend your knees a hair, shift your weight to the outsides of your feet, and choose one crack in the flagstones to hate. You hate it for three hours. It is enough.",
+        "aftermathFailure": "You lock your knees to stop the shaking. For a while it works. Then every candle leans the same way at once, and the floor comes up to see what the matter is.",
+        "requiredAttribute": "constitution",
+        "difficultyClass": 10,
+        "outcomeSuccessNode": "event5_wake_held",
+        "outcomeFailNode": "event5_wake_fell",
+        "effects": {
+          "run_history": "Kept the Standing beside the body of King Aldric III"
+        }
+      },
+      {
+        "id": "succession_stand_corenna",
+        "label": "Step back a pace and put your shoulder under Corenna's before she goes down",
+        "preview": "The rite forbids leaning on stone. It says nothing about people.",
+        "aftermath": "She stiffens. Then her weight comes onto you, a little, and then honestly.\n\n@Wexler: The form says, not leaning upon stone.\n\nHe studies the pair of you for a long moment.\n\n@Wexler: Neither party is stone. I find no fault.\n\nShe does not thank you. She goes on humming, and after a while you are breathing in time with it, four notes, four notes, and it does help. Lady Marrow has not turned her head. But she has stopped pretending to be asleep.",
+        "outcomeSuccessNode": "event5_wake_held",
+        "effects": {
+          "npc.corenna_marrow.trust": 2,
+          "world_flags.event5_stood_with_corenna": true,
+          "run_history": "Kept the Standing shoulder to shoulder with Corenna Marrow"
+        }
+      },
+      {
+        "id": "succession_stand_march",
+        "label": "Ask the Herald, formally, whether the rite forbids marching in place",
+        "preview": "He loves a point of order. Give him one.",
+        "aftermath": "@Wexler: Marching.\n\nHe opens the small book. He turns pages. Somewhere a lord groans.\n\n@Wexler: The fourth binding says, on the feet. It does not say the feet shall be still. I find it is permitted. Nobody has asked in two hundred years.\n\nSo you march, on the spot, at a wake, like a recruit being punished. Tobias Aldric makes a strangled noise and joins in. Then the remaining lord. By the fourth hour, four people with some pretension to the governance of the realm are marking time round a dead king, and the blood has come back into your feet.",
+        "outcomeSuccessNode": "event5_wake_held",
+        "effects": {
+          "run_history": "Marched in place through the King's wake, with the Herald's leave"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_wake_held",
+    "illustrationId": null,
+    "narrative": "Light comes into the east window the colour of dishwater. Wexler Doone lets it reach the King's hands before he strikes the floor.\n\n@Wexler: It is day. Those standing have standing.\n\n@Tobias: He doesn't know he has made a joke. I have watched him for years. He truly doesn't.\n\nYou walk out of the chapel like people getting off a ship. In the yard a kitchen boy is handing round hot small beer. Lady Marrow accepts hers, drinks it to the bottom, and goes to sleep sitting bolt upright on the mounting-block with the cup still in her hand.\n\nCorenna watches her do it. Then she comes across the yard to you with the stiff quick walk of someone who has decided a thing and is afraid of undeciding it.\n\n@Corenna: I have never bought anything. With a coin, out of my own hand. Things are sent for. I have been thinking about it since about the second hour. I don't know why.\n\n@Corenna: She will sleep till noon. There is a cookshop on the fish steps that the grooms talk about. I have a silver mark. Is that enough for breakfast? I truly don't know.",
+    "choices": [
+      {
+        "id": "succession_breakfast_forty",
+        "label": "Tell her it is enough for forty breakfasts, and go with her",
+        "preview": "She is asking a real question.",
+        "aftermath": "@Corenna: Forty.\n\nShe looks at the coin in her palm as if it had been lying to her.\n\n@Corenna: Then what have I been. Never mind. Show me. And don't let me be cheated. Or do, a little. I should like to know what it is like.",
+        "outcomeSuccessNode": "event5_cookshop",
+        "effects": {
+          "npc.corenna_marrow.trust": 1
+        }
+      },
+      {
+        "id": "succession_breakfast_coppers",
+        "label": "Tell her to change the mark for coppers first, and go with her",
+        "preview": "Teach her how it is actually done.",
+        "aftermath": "She has no coppers. She has never had a copper. In the end the kitchen boy changes her mark out of his own apron, short by a good deal, and she thanks him so gravely that he gives two back.\n\n@Corenna: Is that how it is done?\n\nIt is not, you tell her. It is how it is done to people who say thank you. She thinks about that all the way down the hill.",
+        "outcomeSuccessNode": "event5_cookshop",
+        "effects": {
+          "npc.corenna_marrow.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_wake_fell",
+    "illustrationId": null,
+    "narrative": "You do not remember going down. You remember the sound, which was your knee on the flagstones, and you remember thinking with great clearness that the body on the door looked more comfortable than you.\n\nHands under your arms. The Aldric nose, upside down.\n\n@Tobias: Up. Up, up, up. Before the owl sees. Oh, he's seen.\n\nWexler Doone is standing over you with his small book open.\n\n@Wexler: The fourth binding withholds standing from whoso does not stand till light.\n\n@Halvern: It says nothing of one who falls and rises. I have read it. I read it again last week.\n\n@Wexler: It does not. It is silent as to rising.\n\n@Halvern: Then the form is satisfied by the candidate being on the feet at dawn.\n\nIt is the Regent-Marshal who has your other arm. He sets you upright as he would right a fallen pike, checks you for plumb, and goes back to his place without a word. Your knee is the size of an apple. You stand on it two hours more. You learn what it is to be done a kindness by a man who would have done the same for a point of procedure and for no other reason, and to be unable to tell which it was.\n\nAt dawn Corenna Marrow, grey-faced, on her own feet, crosses the yard to you. She has never bought a thing with a coin from her own hand, she says. There is a cookshop on the fish steps. She has a silver mark. She thinks you had better sit down somewhere, and she would rather it were there.",
+    "choices": [
+      {
+        "id": "succession_fell_limp",
+        "label": "Limp down the hill with her",
+        "preview": "Your knee has opinions about the stairs.",
+        "aftermath": "She walks on your bad side without being asked, and slows when you slow, and says nothing about either. It is the fish steps before you understand that she has been taught all her life to match her pace to someone else's, and is very good at it.",
+        "outcomeSuccessNode": "event5_cookshop",
+        "effects": {
+          "health": -8,
+          "npc.corenna_marrow.trust": 1
+        }
+      },
+      {
+        "id": "succession_fell_thanks",
+        "label": "Thank the Regent-Marshal first. Then go",
+        "preview": "Find out which it was.",
+        "aftermath": "@Halvern: You are thanking me for reading a binding correctly.\n\n@You: I'm thanking you for picking me up.\n\n@Halvern: Those were the same act.\n\nHe looks at your knee, and then, briefly, at you.\n\n@Halvern: Put a cold cloth on it. That is not procedure. That is a knee.\n\nYou limp down the hill beside Corenna Marrow, no wiser, and oddly warmed.",
+        "outcomeSuccessNode": "event5_cookshop",
+        "effects": {
+          "health": -8,
+          "npc.halvern_cotte.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_cookshop",
+    "illustrationId": null,
+    "narrative": "The cookshop on the fish steps is a hatch in a wall, a bench, and a woman called Mother Hask, who has a strip of felt on her wrist and another on the handle of her ladle.\n\nCorenna asks for two of whatever is hot. It is pease pudding with a bacon end, in a bowl made of yesterday's loaf. She holds out the silver mark. Mother Hask looks at it, and at her, and at the court rings.\n\n@Mother Hask: I've not got change for that, my lady. Not if I sold the bench.\n\n@Corenna: Then keep it, and feed whoever comes next until it is gone.\n\n@Mother Hask: That'll be Thursday week.\n\nCorenna eats standing at first, from habit, one pace behind where you sit. Then she notices, and comes round, and sits. She eats the bowl too, when she sees you do it.\n\n@Corenna: I believe in my mother's claim. More than she does, I think. She treats it as a thing to be won. Votes, tenants, who owes whom. I think it is simply _true_. I have always thought so, and I don't know why, because she has never once told me the grounds. She says the grounds are not for use.\n\n@Corenna: I am twenty-two. I can keep the accounts of eleven manors. I stand where I am put. Last night you watched me hold a cushion for nine hours.\n\nShe wipes her fingers carefully on the felt at her wrist.\n\n@Corenna: If it were mine to do, I would say it aloud in the Hall and let them look at me while I did. It isn't mine to do. I only wanted one person to know I had thought of it.",
+    "choices": [
+      {
+        "id": "succession_cook_maud",
+        "label": "Tell her what the King said about his sister Maud",
+        "condition": "flags.event5_heard_king == 'clear'",
+        "preview": "She has never been told the grounds. You were.",
+        "aftermath": "You give it to her as he gave it to you. The box. The question. _I did know._\n\nShe has stopped eating.\n\n@Corenna: My grandmother. She died when I was six. She used to whistle to the dogs, through her teeth, and the housekeeper would shut the windows so the tenants should not hear. I was told she was unwell.\n\n@Corenna: Mother knew. All those years of votes and tenants, and she had _that_, and she kept it in a drawer.\n\nWhen she speaks again her voice is careful.\n\n@Corenna: I am not going to ask her why. Not yet. I am going to finish my breakfast first. I think that is the first thing I have ever decided on my own account.",
+        "outcomeSuccessNode": "event5_rolls",
+        "effects": {
+          "health": 12,
+          "npc.corenna_marrow.trust": 2,
+          "world_flags.event5_corenna_knows": true,
+          "run_history": "Told Corenna Marrow the truth about her grandmother Maud"
+        }
+      },
+      {
+        "id": "succession_cook_pieces",
+        "label": "Tell her the pieces you caught at the bedside: a sister, a whistle, a box",
+        "condition": "flags.event5_heard_king == 'muddled'",
+        "preview": "You did not follow it. She might.",
+        "aftermath": "She goes still at _whistle_.\n\n@Corenna: My grandmother whistled. Through her teeth, to the dogs. They used to shut the windows.\n\nShe puts it together slower than you would like and faster than is comfortable.\n\n@Corenna: There is a Roll of Heirs, under the Hall. Anyone with standing may consult it between the second bell and the third. I have standing. Since this morning.\n\nShe looks startled at having said it.\n\n@Corenna: I can't go. She would know by noon. But you could.",
+        "outcomeSuccessNode": "event5_rolls",
+        "effects": {
+          "health": 12,
+          "npc.corenna_marrow.trust": 1,
+          "world_flags.event5_corenna_knows": true
+        }
+      },
+      {
+        "id": "succession_cook_egg",
+        "label": "Ask her how the egg is",
+        "condition": "flags.dragon_egg_fate == 'marrow'",
+        "preview": "You left it in her keeping.",
+        "aftermath": "@Corenna: It pipped on Tuesday. A hole the size of a pea, and an eye behind it. It looked at me.\n\nShe says it to her bread.\n\n@Corenna: Mother says it must hear only her voice from now until it is out. I have been moved to the west rooms. The servants have been told I am not to hum.\n\n@Corenna: I turned it every hour for six weeks. I don't say that to be thanked. I say it because I had thought, stupidly, that there was one thing in that house being raised alongside me. Not instead.",
+        "outcomeSuccessNode": "event5_rolls",
+        "effects": {
+          "health": 12,
+          "npc.corenna_marrow.trust": 1
+        }
+      },
+      {
+        "id": "succession_cook_counted",
+        "label": "Ask whether her mother has counted the household yet",
+        "condition": "flags.dragon_egg_fate == 'freed'",
+        "preview": "She said she counted slowly.",
+        "aftermath": "@Corenna: She counted it herself. She stood in the winter garden a quarter of an hour looking at the empty cage. Then she asked the cook whether the kitchen stair had been swept. That was all.\n\n@Corenna: She has not asked me. That is how I know she knows.\n\nShe almost smiles.\n\n@Corenna: I counted to a hundred. I have never been so slow at anything. I got to sixty and started again from forty, twice. Is it on warm stone? Don't tell me where. Only that.",
+        "outcomeSuccessNode": "event5_rolls",
+        "effects": {
+          "health": 12,
+          "npc.corenna_marrow.trust": 1
+        }
+      },
+      {
+        "id": "succession_cook_first",
+        "label": "Ask what she would do first, if it were hers",
+        "preview": "Nobody has asked her.",
+        "aftermath": "@Corenna: First?\n\nYou watch her find that she has an answer ready, and has had for years.\n\n@Corenna: The Hollow road. There is a stretch below Vael where the carts go axle-deep every spring, and the petition has been under review since before I was born. I would send forty men with gravel. It isn't glorious. I should just like, once, to say a thing at breakfast and have it be so by supper.\n\nMother Hask, who has been listening without shame, puts a second bacon end in her bowl and does not charge for it.",
+        "outcomeSuccessNode": "event5_rolls",
+        "effects": {
+          "health": 12,
+          "npc.corenna_marrow.trust": 2
+        }
+      },
+      {
+        "id": "succession_cook_quiet",
+        "label": "Say nothing. Let her have one meal where nobody wants anything from her",
+        "preview": "Eat. Watch the boats.",
+        "aftermath": "You eat. She eats. A gull walks up and down the wall. Below, the fishing boats are going out with strips of felt tied to their stems, and one of them has a boy in the bow who waves at nobody.\n\nAfter a while she takes off her court rings, all but the smallest, and puts them in her pocket, and flexes her bare hand in the sun.\n\n@Corenna: Thank you. That was restful. I had no idea a person could just sit.",
+        "outcomeSuccessNode": "event5_rolls",
+        "effects": {
+          "health": 12,
+          "npc.corenna_marrow.trust": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_rolls",
+    "illustrationId": null,
+    "narrative": "Under the Hall of Claims is a room with no window and nine hundred years of paper in it. You have standing. The door-ward lets you down between the second bell and the third, as the form allows.\n\nWexler Doone is there before you. He has his staff across his knees and is working beeswax into it with his thumb. Beside him on the table lies a pair of white kid gloves, darned at every finger.\n\n@Wexler: The rite for tomorrow specifies gloves _without stain or mend_. These were my master's. I have petitioned for new ones at each of the last three reigns. I mention it because you look like a person who mentions things to people.\n\nHe does not care who wears the crown. You can see that at once. He cares that the staff strikes three times and not two, that the claimants enter by the north door, and that somebody, some day, buys him gloves.\n\n@Wexler: The Roll of Heirs. Third press, lowest shelf. You may consult. You may not remove, annotate, or breathe upon.\n\nThe Roll is a book as long as your arm. Each reign has its leaf: the heirs of the body, in order, in a herald's hand. You turn back to the old king's children, the leaf that should say who stood to follow him fifty-two years ago.\n\nIt is not there. There is a stub, a finger's width of vellum where a leaf was cut out with a sharp knife and a steady hand. On the stub, at the top, is half of a capital letter.",
+    "choices": [
+      {
+        "id": "succession_rolls_search",
+        "label": "Go through the binders' day-books for that year, and find where a cut leaf would be sent",
+        "preview": "One hour, nine hundred years of filing.",
+        "aftermath": "Heralds throw nothing away. They only file it where nobody will look. You pull the binders' day-books for the year the old king died and read down the columns: _re-sewn, re-backed, awaiting repair_. And there, in the spring, is a single line with no reign written beside it.",
+        "aftermathFailure": "You pull day-books until your eyes swim. Nine hundred years of _re-sewn_ and _re-backed_. If there is a line that matters, it is hiding among ten thousand that do not, and the third bell thuds overhead before you have finished one shelf.",
+        "requiredAttribute": "intelligence",
+        "difficultyClass": 12,
+        "outcomeSuccessNode": "event5_rolls_found",
+        "outcomeFailNode": "event5_rolls_stub",
+        "effects": {
+          "run_history": "Searched the Rolls beneath the Hall of Claims"
+        }
+      },
+      {
+        "id": "succession_rolls_page",
+        "label": "Lay the King's last page on the table in front of the Herald",
+        "condition": "flags.event5_kings_word == 'kept'",
+        "preview": "You carried it out for a reason.",
+        "aftermath": "Wexler Doone reads it standing. Then he sits down, which you suspect he has not done in front of another person for some years.\n\n@Wexler: Unsealed. Unwitnessed by this office. It has no force at all.\n\nHe takes off his spectacles.\n\n@Wexler: My master cut that leaf. He could not burn it. A herald does not burn a roll. He told me where he had put it on the day he died, and made me swear to wait until somebody asked in form. Fifty-two years, and nobody has asked. You are not asking in form either. But the King has, near enough.\n\nHe gets up and goes to the back of the room with a candle.",
+        "outcomeSuccessNode": "event5_rolls_found",
+        "effects": {
+          "run_history": "Showed the King's last words to the Herald of the Old Rites"
+        }
+      },
+      {
+        "id": "succession_rolls_ask",
+        "label": "Ask the Herald outright what was written on the missing leaf",
+        "preview": "He knows. Whether he may say is another matter.",
+        "aftermath": "@Wexler: A herald does not testify to what a page would have said.\n\n@Wexler: A herald may observe that a leaf is absent. He may observe that the letter on the stub is not an A. He may observe that it has been absent fifty-two years, in which time no person with standing has asked him, in form, to produce it.\n\nHe waxes the staff.\n\n@Wexler: You have not asked in form either. I regret that I am not permitted to tell you what the form is. That would be assisting.",
+        "outcomeSuccessNode": "event5_rolls_stub"
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_rolls_found",
+    "illustrationId": null,
+    "narrative": "It is in a flat box marked _Bindings, damaged, awaiting repair_, under forty years of other people's torn title-pages.\n\nOne leaf of vellum. The herald's hand is as clear as the day it dried. _Heirs of the body of Aldric the Second. First: Maud, a daughter. Second: Aldric, a son._\n\nPinned to it with a rusted pin is a slip in another hand. _Set aside by writ of the Lady Regent, for infirmity of mind._ And a date in the spring, fifty-two years gone.\n\nYou turn the leaf over. On the back, in the bottom corner, somebody has been practising. A child's round letters, pressed hard. _Aldric. Aldric. Aldric R. Aldric Rex._ Six times, getting neater. He was nine. They gave him something to lean on while he learned to sign his name, and what they gave him was his sister's page.\n\n@Wexler: The twelfth binding of the river compact. A setting-aside binds the body set aside, and not the issue of that body. The Lady Maud had issue. One daughter. She keeps a house on the east side, with a glass roof.\n\nHe holds his candle very steady.\n\n@Wexler: I do not say what follows from that. I say what the binding says. If I am asked for this leaf tomorrow, in the Hall, by one with standing, I shall produce it. I should prefer to be wearing proper gloves.",
+    "choices": [
+      {
+        "id": "succession_found_memorise",
+        "label": "Promise him nothing, and get every line by heart",
+        "preview": "It cannot leave the room. You can.",
+        "aftermath": "You read it until you could write it out blind. The child's signature most of all.\n\nWhen you look up, the Herald has put his spectacles back on and become furniture again. The third bell thuds. You go up into daylight carrying nothing, which is the heaviest way to carry a thing.",
+        "outcomeSuccessNode": "event5_winter_garden",
+        "effects": {
+          "world_flags.event5_rolls": "page",
+          "run_history": "Found the leaf cut from the Roll of Heirs: 'First: Maud, a daughter'"
+        }
+      },
+      {
+        "id": "succession_found_why",
+        "label": "Ask Wexler why he never produced it himself",
+        "preview": "Fifty-two years is a long time to keep a box shut.",
+        "aftermath": "@Wexler: Nobody asked.\n\nHe seems surprised that it needs saying.\n\n@Wexler: I am not a person, in that Hall. I am a staff and a pair of gloves. On the day a herald decides for himself which leaves the realm should see, you have no rolls, only a herald's opinions bound in calf.\n\n@Wexler: My master cut one page for a regent, and it ate him for thirty years. I have kept every rule since, so as never to learn what I would have done.",
+        "outcomeSuccessNode": "event5_winter_garden",
+        "effects": {
+          "world_flags.event5_rolls": "page",
+          "run_history": "Found the leaf cut from the Roll of Heirs: 'First: Maud, a daughter'"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_rolls_stub",
+    "illustrationId": null,
+    "narrative": "You have the stub, and that is all you have.\n\nYou look at it for a long time by the Herald's candle. Half a letter. Two strokes rising to a point, and the beginning of a third. Not an A. The knife that took the leaf went so clean that the facing page is not even scored.\n\nSomebody wanted a name out of the world, and was too well trained to tear.\n\n@Wexler: The third bell. Consultation is ended.\n\nHe takes the Roll from you, closes it, and carries it back to the third press in both arms, as you would carry a sleeping child you did not especially like. At the shelf he stops, with his back to you.\n\n@Wexler: The form allows any person with standing to call, in the Hall, for a leaf of the Roll to be produced. It does not allow me to say whether a given leaf can be. I remark upon the first of those things only.\n\nIt is as near as he can come, you understand, to shouting. And it is no use to you. You cannot call for a leaf when you do not know what is on it, in front of a Hall that will ask.\n\nYou climb the stair with half a letter in your head. M, you think. There are not so many names.",
+    "choices": [
+      {
+        "id": "succession_stub_keep",
+        "label": "Keep the half-letter to yourself",
+        "preview": "Half a fact is a poor weapon.",
+        "aftermath": "You say nothing to the door-ward. You say nothing in the yard. A thing half known is a poor weapon and a worse gift, and you have seen what this court does with whole ones.",
+        "outcomeSuccessNode": "event5_winter_garden",
+        "effects": {
+          "world_flags.event5_rolls": "stub",
+          "run_history": "Found a leaf cut from the Roll of Heirs, and only half a letter left"
+        }
+      },
+      {
+        "id": "succession_stub_say",
+        "label": "Say the letter aloud, once, and see what the room does",
+        "preview": "Test him.",
+        "aftermath": "@You: M.\n\nWexler Doone's shoulders rise a quarter of an inch and stay there. He does not turn round. He sets the Roll on its shelf, aligns it, and stands with his hand flat on the spine.\n\n@Wexler: I heard a person clear their throat. The form takes no notice of it.\n\nBut he is still standing there with his hand on the book when you reach the top of the stair.",
+        "outcomeSuccessNode": "event5_winter_garden",
+        "effects": {
+          "world_flags.event5_rolls": "stub",
+          "run_history": "Found a leaf cut from the Roll of Heirs, and only half a letter left"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_winter_garden",
+    "illustrationId": null,
+    "narrative": "A footman in Marrow green is waiting in the yard with a card. It says, in a small upright hand: _The east house. The winter garden. I shall not keep you long. I never do._\n\nThe winter garden is the warmest room in the Capital. Orange trees in painted tubs, a roof of four hundred panes, air so soft it beads on your skin.\n\nIn the middle is a small fountain, and beside it Lady Marrow, pouring tea herself because she has sent the servants out.\n\n@Ysolde: You stood all night on a stone floor for a man who gave you nothing. I do admire a capacity for unrewarded effort. I have relied on it in other people for thirty years.\n\nShe gives you a cup. It is very good tea.\n\n@Ysolde: You have standing, and nobody in that Hall knows yet what you will say with it. Tomorrow the Herald asks who speaks, and they will listen hardest to whoever they could not predict.\n\n@Ysolde: I should like it to be for me. I shan't insult you with money. I will tell you what I would do. The Hollow road gravelled by midsummer. The northern pensions paid, with arrears. A carpenter for the west gallery door. I have the costings. I have had them since I was thirty.\n\nHer daughter is not in the room. There is a second cup on the tray, unused, and a cushion on the other chair.",
+    "narrativeVariants": {
+      "flags.dragon_egg_fate == 'marrow'": "A footman in Marrow green is waiting in the yard with a card. It says, in a small upright hand: _The east house. The winter garden. I shall not keep you long. I never do._\n\nThe winter garden is the warmest room in the Capital. Orange trees in painted tubs, a roof of four hundred panes, air so soft it beads on your skin.\n\nIn the middle, where a fountain should be, is a bed of raked charcoal in a brass surround, and on it a cage of gilded bars. The egg inside is no longer whole. A piece the size of your palm lies on the charcoal. Through the gap, something grey and wet is breathing.\n\nLady Marrow is pouring tea herself, close enough to the cage that her sleeve nearly brushes it.\n\n@Ysolde: Don't hum. It is at an impressionable age.\n\nShe speaks to it, low, a word or two, as you would to a dog you intend to keep. A small hot eye comes to the gap and finds her. Then it finds you, and stays.\n\n@Ysolde: The gardener put his hand in on Tuesday. He was fortunate in his choice of glove.\n\n@Ysolde: You stood all night on a stone floor for a man who gave you nothing. I do admire a capacity for unrewarded effort. I have relied on it in other people for thirty years.\n\nShe gives you a cup. It is very good tea.\n\n@Ysolde: You have standing, and nobody in that Hall knows yet what you will say with it. Tomorrow the Herald asks who speaks, and they will listen hardest to whoever they could not predict.\n\n@Ysolde: I should like it to be for me. I could tell you about the Hollow road and the northern pensions. I have the costings. But you have seen what one of these does to a village when it is unhappy, so I will say the shorter thing. A throne can be argued with. In a year, nobody will be arguing with me. I would much rather have been chosen first.\n\nThe eye has not left you. Something inside the shell shifts its weight, and a thread of smoke comes out of the gap and hangs in the wet air.\n\nHer daughter is not in the room. There is a second cup on the tray, unused, and a cushion on the other chair.",
+      "flags.dragon_egg_fate == 'freed'": "A footman in Marrow green is waiting in the yard with a card. It says, in a small upright hand: _The east house. The winter garden. I shall not keep you long. I never do._\n\nThe winter garden is the warmest room in the Capital. Orange trees in painted tubs, a roof of four hundred panes, air so soft it beads on your skin.\n\nIn the middle, where a fountain should be, is a bed of raked charcoal gone cold in a brass surround, and on it a cage of gilded bars with its little door hanging open. Lady Marrow is pouring tea beside it. She has not had it taken away.\n\n@Ysolde: I keep it to look at. Somebody came up my kitchen stair and robbed me, and took nothing they could sell. A thief with principles. They are the worst kind. One cannot buy the thing back.\n\nShe watches you take the cup. She watches your hands.\n\n@Ysolde: I had the household counted. Then I stopped, because I found I did not want the answer, and I am too old to begin learning things about my own roof.\n\n@Ysolde: You stood all night on a stone floor for a man who gave you nothing. I do admire a capacity for unrewarded effort. I have relied on it in other people for thirty years.\n\nShe gives you a cup. It is very good tea.\n\n@Ysolde: You have standing, and nobody in that Hall knows yet what you will say with it. Tomorrow the Herald asks who speaks, and they will listen hardest to whoever they could not predict.\n\n@Ysolde: I should like it to be for me. I had meant to have something under this glass that would make the asking unnecessary. Now I must be chosen on the costings, like a bridge. The Hollow road gravelled by midsummer. The northern pensions, with arrears. A carpenter for the west gallery door. Perhaps the thief did me a kindness. I shan't say so twice.\n\nHer daughter is not in the room. There is a second cup on the tray, unused, and a cushion on the other chair.",
+      "flags.dragon_egg_fate == 'karr'": "A footman in Marrow green is waiting in the yard with a card. It says, in a small upright hand: _The east house. The winter garden. I shall not keep you long. I never do._\n\nThe winter garden is the warmest room in the Capital. Orange trees in painted tubs, a roof of four hundred panes, air so soft it beads on your skin.\n\nIn the middle, where a fountain should be, is a brass surround with a quilted cover over it, like the cover on a birdcage. The warmth of the room is coming from under that cloth. So is a sound, very small and regular, like a knuckle on a door.\n\nLady Marrow, pouring tea beside it, does not appear to hear.\n\n@Ysolde: You stood all night on a stone floor for a man who gave you nothing. I do admire a capacity for unrewarded effort. I have relied on it in other people for thirty years.\n\nShe gives you a cup. It is very good tea.\n\n@Ysolde: You have standing, and nobody in that Hall knows yet what you will say with it. Tomorrow the Herald asks who speaks, and they will listen hardest to whoever they could not predict.\n\n@Ysolde: I should like it to be for me. The Hollow road gravelled by midsummer. The northern pensions paid, with arrears. A carpenter for the west gallery door. I have the costings.\n\n@Ysolde: I have other arguments. One of them is not ready yet. I would rather be chosen before it is.\n\nThe knocking under the cloth has stopped. You have the distinct sense of being listened to.\n\nHer daughter is not in the room. There is a second cup on the tray, unused, and a cushion on the other chair."
+    },
+    "choices": [
+      {
+        "id": "succession_garden_hear",
+        "label": "Hear the costings through to the end",
+        "preview": "Find out whether she is as good as she thinks.",
+        "aftermath": "She has them by heart. So many loads of gravel at so much the load. Which quarries, which carters, which reeve at Vael takes a cut and how she would stop him.\n\nIt takes half an hour. At the end of it you know for certain that she would be good at this, as some people are good with horses, and the knowledge is not comfortable.\n\n@Ysolde: You listened to the end. The late King never got past the quarries. I shall remember that you can sit still.",
+        "outcomeSuccessNode": "event5_elowen",
+        "effects": {
+          "world_flags.marrow_channel_open": true,
+          "npc.lady_ysolde_marrow.trust": 1,
+          "run_history": "Heard Lady Marrow's plans for the realm to the last figure"
+        }
+      },
+      {
+        "id": "succession_garden_refuse",
+        "label": "Tell her no, in her own garden, to her face",
+        "preview": "She will not raise her voice. That is not the same as not minding.",
+        "aftermath": "@Ysolde: How refreshing. People generally send a note.\n\nShe finishes pouring her own cup. Her hand is perfectly steady.\n\n@Ysolde: I shan't hold it against you. I shall simply hold it. I have a great many things put by in that way, some of them thirty years, and they keep remarkably well.\n\nThe footman has your coat ready before you reach the door. You had not seen her signal him.",
+        "outcomeSuccessNode": "event5_elowen",
+        "effects": {
+          "world_flags.marrow_opposed": true,
+          "npc.lady_ysolde_marrow.trust": -2,
+          "reputation.crown": 1,
+          "run_history": "Refused Lady Marrow in her own winter garden"
+        }
+      },
+      {
+        "id": "succession_garden_corenna",
+        "label": "Ask where Corenna is, and what she gets out of tomorrow",
+        "preview": "There is a second cup on that tray.",
+        "aftermath": "@Ysolde: In the west rooms, doing the quarter accounts. She gets what I get. She is my daughter.\n\nYou say that is not an answer.\n\n@Ysolde: No.\n\nFor the first time she looks at the second cup.\n\n@Ysolde: I had a mother who was looked at, in every room she entered, for what was wrong with her. I have raised a daughter nobody looks at at all. I thought it the kinder way about. She is safe, she is capable, and she is furious, and I do not know when the last one happened.",
+        "outcomeSuccessNode": "event5_elowen",
+        "effects": {
+          "npc.corenna_marrow.trust": 1,
+          "run_history": "Asked Lady Marrow what her daughter was to gain"
+        }
+      },
+      {
+        "id": "succession_garden_maud",
+        "label": "Ask why she has never once used her mother's name",
+        "condition": "flags.event5_rolls == 'page'",
+        "preview": "First: Maud, a daughter.",
+        "aftermath": "The cup stops halfway. It is the only time you will ever see her surprised.\n\n@Ysolde: You have been in the Rolls. Doone must be losing his grip. Or finding it.\n\n@Ysolde: I grew up in a house where the servants had instructions about my mother. Windows to be shut. Guests to be warned. She was not mad. She whistled, and she said what she thought, and she was fourteen once in the wrong spring.\n\n@Ysolde: If I stand in that Hall and say _Maud_, the first question is whether she was mad, and the second is whether it runs in the blood. I will be chosen because I am the best they have, or I will not be chosen. I will not have her argued over by lawyers a second time.",
+        "outcomeSuccessNode": "event5_elowen",
+        "effects": {
+          "world_flags.marrow_channel_open": true,
+          "npc.lady_ysolde_marrow.trust": 2,
+          "run_history": "Learned why Lady Marrow buried her own mother's claim"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_elowen",
+    "illustrationId": null,
+    "narrative": "The Dowager Regent Elowen lives at the top of the old keep, in two rooms, with no servants after dusk. A note came, unsigned. _Doone tells me nothing. That is how I know you have been in the Rolls. Come up._\n\nShe is past eighty and sits very close to the fire, mending a glove with black thread. She does not look up until the stitch is finished.\n\n@Elowen: You have found the hole in the book. You will want to know who made it, and whether she is sorry. Everyone wants that of the old. They think we owe it.\n\n@Elowen: Her name was Maud. She was my husband's first-born, by his first wife, and I cut her out of the succession with one writ.\n\n@Elowen: The spring my husband died there were four thousand men at Vael ford, under lords who would not kneel to a girl of fourteen. They would kneel to a boy of nine with a regent behind him. I had one morning. I wrote _infirmity of mind_, because _inconvenience_ would not have survived being read aloud.\n\nShe bites the thread.\n\n@Elowen: She whistled at me when they put her in the carriage. Through her teeth. I hear it when the kettle goes. I have drunk a great deal of tea in fifty-two years, and I never let anyone else lift it off.\n\n@Elowen: No war. Fifty-two years of a careful, frightened king, and bridges. Sit there and tell an old woman what the right price was for four thousand men not fighting at a ford.\n\nShe holds the glove up to the fire to check the seam.\n\n@Elowen: Halvern Cotte is what I was at twenty-eight, with better handwriting. Watch what he does tomorrow if the Hall goes wrong. Then come back and tell me you are entitled to despise me.",
+    "narrativeVariants": {
+      "origin.royal == true": "The Dowager Regent Elowen lives at the top of the old keep, in two rooms, with no servants after dusk. She is past eighty and sits very close to the fire, mending a glove with black thread, as she was when you last climbed these stairs. She does not look up until the stitch is finished.\n\n@Elowen: Your mother said I would make you hard. Then you went off down the Salt Road to find out for yourself, which is not what hard children do. Sit.\n\n@Elowen: You have been in the Rolls. Doone tells me nothing, which is how I know. So you have found your great-aunt, or the hole where she was. Maud. I cut her out of this family with one writ, so that your father could be king at nine and not dead at ten.\n\n@Elowen: The spring my husband died there were four thousand men at Vael ford, under lords who would not kneel to a girl of fourteen. They would kneel to a boy of nine with a regent behind him. I had one morning. I wrote _infirmity of mind_, because _inconvenience_ would not have survived being read aloud.\n\nShe bites the thread.\n\n@Elowen: She whistled at me when they put her in the carriage. Through her teeth. I hear it when the kettle goes. I have drunk a great deal of tea in fifty-two years, and I never let anyone else lift it off.\n\n@Elowen: Every lesson I ever gave you was that morning, taught sideways. Mercy and order. People call either one a virtue once they have made it hurt somebody else. I told you that. I did not tell you I had someone particular in mind.\n\n@Elowen: Halvern Cotte is what I was at twenty-eight, with better handwriting. Watch him tomorrow. And tell me which of my lessons you kept. I am not asking fondly. I need to know what is walking into that Hall with my husband's name."
+    },
+    "choices": [
+      {
+        "id": "succession_elowen_wrong",
+        "label": "\"The sum is wrong. A wrong done cleanly is still a wrong.\"",
+        "preview": "Say it. She has asked for it.",
+        "aftermath": "@Elowen: Good. Somebody should say it. I have waited long enough for a person to say it who was not after anything.\n\nShe lays the glove in her lap.\n\n@Elowen: You are right, of course. And if you had stood in my shoes that morning, being right, there would have been four thousand men in the river by the end of the week, and you would have been right about that too, afterwards. That is all I learned in this life. You can be right, or you can be regent.",
+        "outcomeSuccessNode": "event5_eve",
+        "effects": {
+          "npc.dowager_regent_elowen.trust": -1,
+          "reputation.honor": 1,
+          "run_history": "Told the Dowager Regent that her old writ was a wrong"
+        }
+      },
+      {
+        "id": "succession_elowen_right",
+        "label": "\"The sum is right. I hate that it is.\"",
+        "preview": "Agree with her, and see what agreeing costs.",
+        "aftermath": "@Elowen: Yes.\n\nShe looks at you a long moment over the glove, and what is in her face is not gratitude. It is nearer to pity.\n\n@Elowen: Then you are one of us, and I am sorry for it. You will find the arithmetic comes easier every time. That is not a comfort. That is the warning. I had nobody to give it to me.",
+        "outcomeSuccessNode": "event5_eve",
+        "effects": {
+          "npc.dowager_regent_elowen.trust": 1,
+          "run_history": "Agreed with the Dowager Regent's arithmetic"
+        }
+      },
+      {
+        "id": "succession_elowen_hall",
+        "label": "Ask her to say it herself, tomorrow, aloud, in the Hall",
+        "preview": "She did it. She could undo it.",
+        "aftermath": "@Elowen: At eighty-one. Stand up and say I lied in a writ of state.\n\nShe laughs, once, like a stick breaking.\n\n@Elowen: They would nod, and pat my hand, and say the Dowager is not what she was. Infirmity of mind. I taught them the phrase. I can hardly complain that they learned it.\n\nShe picks up the needle again. Her hand is not quite steady.\n\n@Elowen: Fetch the kettle off, would you? Before it starts.",
+        "outcomeSuccessNode": "event5_eve",
+        "effects": {
+          "run_history": "Asked the Dowager Regent to confess in the Hall of Claims"
+        }
+      },
+      {
+        "id": "succession_elowen_stand",
+        "label": "\"I asked you to stand with me when the court gathered. Will you?\"",
+        "condition": "origin.royal == true",
+        "preview": "She promised honest counsel.",
+        "aftermath": "@Elowen: I said I would give you honest counsel. Here it is. If I stand beside you tomorrow, every lord in that Hall over sixty will remember who stood behind your father on his box. You would be claiming with my hand on your shoulder.\n\n@Elowen: I shall sit at the back, in the cold, where the draught comes under the west door. If you look round, I shall be there. Don't look round.",
+        "outcomeSuccessNode": "event5_eve",
+        "effects": {
+          "npc.dowager_regent_elowen.trust": 1,
+          "world_flags.event5_elowen_stands": true,
+          "run_history": "Asked the Dowager Regent Elowen to keep her promise"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_eve",
+    "illustrationId": null,
+    "narrative": "The lamp over the guardhouse is the last one burning on the hill. The Regent-Marshal's long table has twelve numbered folders on it, squared to the edge, and the twelfth lies open.\n\n@Halvern: I ask each person with standing the same question on the eve. What will you say when the Herald calls? I do not ask in order to dissuade. I ask so as to have the right folder ready.\n\nHe sees you looking.\n\n@Halvern: Twelve. _Should the Hall fail._ It is three lines. On my signal the Hall doors are barred from without. No person leaves until arms are grounded. The disorder is contained at its source, and the city does not burn.\n\n@You: And the people in the gallery?\n\n@Halvern: Are in the Hall.\n\nHe does not look away. He has plainly decided that if he is going to do this thing, he will not have it said that he hid it.\n\n@Halvern: The gallery holds two hundred. The Lower City holds sixty thousand, in timber houses, with one well to a street. I have done the sum many times and it has not once come out differently. I would be grateful to be spared the need. That part is more in your hands than in mine.\n\nHe uncaps the ink.\n\n@Halvern: So. What will you say?",
+    "choices": [
+      {
+        "id": "succession_aldric_claim",
+        "label": "\"Tobias Aldric. The nephew, the old rites, nothing new.\"",
+        "condition": "origin.royal == false",
+        "preview": "The safe answer. Safe for whom is another question.",
+        "aftermath": "@Halvern: Folder Four.\n\nHe opens it. There is a seating plan already drawn.\n\n@Halvern: He does not want it, you know. He wants to be thought able to want it. That may be the safest sort of king, or it may not. I have no precedent.\n\nHe writes for a while.\n\n@Halvern: Lady Marrow will bow. Watch how low. I have never been able to tell with her whether a bow is a surrender or a measurement.",
+        "outcomeSuccessNode": "event5_claims",
+        "effects": {
+          "world_flags.succession_lean": "aldric",
+          "reputation.crown": 2,
+          "run_history": "Supported House Aldric's direct succession"
+        }
+      },
+      {
+        "id": "succession_royal_claim",
+        "label": "\"My own name. I am his child, and I will say so.\"",
+        "condition": "origin.royal == true",
+        "preview": "Stop walking away from it.",
+        "aftermath": "@Halvern: Folder Three.\n\nIt is the thinnest on the table. He opens it, and you see your own name at the head in his small hand, and beneath it a date some years old.\n\n@Halvern: I opened this the week you took the Salt Road. I have kept it current. Height, I had to guess.\n\n@Halvern: I taught you to read a muster roll when you were ten. You held it upside down for some while, and I did not like to say. I should be glad to be useful to you. That is not a declaration. I do not make them.",
+        "outcomeSuccessNode": "event5_claims",
+        "effects": {
+          "world_flags.succession_lean": "aldric",
+          "reputation.crown": 2,
+          "npc.halvern_cotte.trust": 1,
+          "run_history": "Resolved to claim the crown of House Aldric in your own name"
+        }
+      },
+      {
+        "id": "succession_marrow_claim",
+        "label": "\"Lady Marrow. She has waited fifty years, and she is the best of them.\"",
+        "condition": "flags.marrow_opposed == false",
+        "preview": "A changed house. A capable hand.",
+        "aftermath": "@Halvern: Folder Five.\n\nHe does not open it at once.\n\n@Halvern: She would be good at it. I have read her manor accounts. I would not say so in the Hall, and I should deny it at supper.\n\n@Halvern: The Ninth will not like it. I shall have them on the river wall by first light, facing outward, with a reason. Men are quieter when they have been given a direction to look in.",
+        "outcomeSuccessNode": "event5_claims",
+        "effects": {
+          "world_flags.succession_lean": "marrow",
+          "npc.lady_ysolde_marrow.trust": 2,
+          "run_history": "Supported Lady Ysolde Marrow's claim to the throne"
+        }
+      },
+      {
+        "id": "succession_council_claim",
+        "label": "\"A council. Nobody wears it until the claims are properly tested.\"",
+        "preview": "The hardest thing to build. He has a folder for it.",
+        "aftermath": "The pen stops.\n\n@Halvern: Folder Nine. I wrote it for my own satisfaction. I did not expect to open it.\n\nSeven seats, drawn in a ring: crown, old houses, guilds, border, coast, temples, and outside the ring a stool for the army, without a vote. He has ruled a column for who may speak when.\n\n@Halvern: It only holds if every one of them believes the others were also robbed. You will have to make them believe that tomorrow, aloud. I cannot. I am a man who moves braziers.",
+        "outcomeSuccessNode": "event5_claims",
+        "effects": {
+          "world_flags.succession_lean": "council",
+          "npc.halvern_cotte.trust": 2,
+          "reputation.honor": 1,
+          "run_history": "Called for a regency council during the succession crisis"
+        }
+      },
+      {
+        "id": "succession_no_claim",
+        "label": "\"Nothing. I'll not lend my name to any of them.\"",
+        "preview": "Clean hands. An empty place where a voice was expected.",
+        "aftermath": "@Halvern: That is a position. It is not, I am afraid, a folder.\n\nHe caps the ink again, slowly.\n\n@Halvern: A hall full of armed claimants will wait for the voice it did not expect. If it does not come, they supply their own. I have seen it at two sieges and one wedding.\n\nHe draws Folder Twelve an inch nearer to his hand. He does not do it for effect. That is the worst of it.",
+        "outcomeSuccessNode": "event5_claims",
+        "effects": {
+          "world_flags.succession_lean": "none",
+          "run_history": "Refused to back any claimant during the mourning"
+        }
+      }
     ]
   },
   {
     "sceneId": "event5_claims",
     "illustrationId": null,
-    "narrative": "The Hall of Claims fills with banners and lawyers. Herald Wexler Doone recites rules older than the kingdom's current borders. A dockworker in the gallery compares you to a dead hero from another age, then apologizes as if legacy were not already in the room.\n\n@Wexler: By the twelfth binding of the river compact—\n@Halvern: Please state the relevant part.\n@Wexler: All of it is relevant.",
+    "narrative": "The Hall of Claims has not been used in fifty-two years, and smells of it. Banners hang from the hammerbeams. The floor is lawyers. In the timber gallery along the west wall, two hundred of the Lower City have paid the door-ward a copper each to watch their betters decide, and they have brought bread.\n\nWexler Doone enters by the north door in darned gloves and strikes the floor three times.\n\n@Wexler: By the twelfth binding of the river compact, sealed at the fords in the reign of\n\n@Halvern: Please state the relevant part.\n\n@Wexler: All of it is relevant.\n\nHe reads all of it. It takes an hour. Lady Marrow sits through it without moving, her daughter one pace behind and to the left. Tobias Aldric yawns behind his felt. The Fourth Foot line the east wall and the Ninth the west, under the gallery. Each has been told to ground arms, and each is watching to see whether the other has.\n\nUp in the gallery a dockworker leans over the rail and looks you up and down.\n\n@Dockworker: That one stood the night. I heard. There was one like that in my granddad's day, came up off the roads and spoke sense in here. They've a stone to him at the fish steps. Looked taller.\n\n@Second Voice: They always look taller.\n\n@Wexler: The Herald now calls upon those with standing. Who speaks?\n\nThe Hall turns. It is extraordinarily quiet. Somewhere above the banners, a bell in its coat thuds eleven.",
     "choices": [
-      {"id":"succession_confirm_aldric","label":"Use the old rites to confirm the Aldric heir","condition":"flags.succession_lean == 'aldric'","outcomeSuccessNode":"event5_aldric","effects":{"run_history":"Used the old rites to secure the Aldric succession"}},
-      {"id":"succession_confirm_marrow","label":"Use the old precedent to confirm Marrow's claim","condition":"flags.succession_lean == 'marrow'","outcomeSuccessNode":"event5_marrow_ascends","effects":{"run_history":"Used the old precedent to secure Marrow's claim"}},
-      {"id":"succession_confirm_council","label":"Bind the factions to a limited regency council (Charisma check)","condition":"flags.succession_lean == 'council'","requiredAttribute":"charisma","difficultyClass":16,"outcomeSuccessNode":"event5_council","outcomeFailNode":"event5_civil_war","effects":{"run_history":"Attempted to bind the claimants into a regency council"}},
-      {"id":"succession_stall","label":"Let the arguments continue until the guards choose sides","condition":"flags.succession_lean == 'none'","outcomeSuccessNode":"event5_civil_war","effects":{"run_history":"Let the succession crisis curdle into open conflict"}}
+      {
+        "id": "succession_confirm_aldric",
+        "label": "Stand, and name Tobias Aldric under the old rites",
+        "condition": "flags.succession_lean == 'aldric' && origin.royal == false",
+        "preview": "Say what you told the Regent-Marshal you would say.",
+        "aftermath": "You say it plainly. Nearest in blood, the rites as they stand, no leaf turned that was not turned yesterday. The Ninth straighten. Tobias Aldric looks round as if someone had called his name in a crowded street and he hoped it was another Tobias.",
+        "outcomeSuccessNode": "event5_aldric",
+        "effects": {
+          "run_history": "Used the old rites to secure the Aldric succession"
+        }
+      },
+      {
+        "id": "succession_confirm_royal",
+        "label": "Stand, and claim it in your own name",
+        "condition": "flags.succession_lean == 'aldric' && origin.royal == true",
+        "preview": "All of your names. Aloud.",
+        "aftermath": "@You: I am the child of Aldric the Third. I stood the night beside him. I claim what he bore.\n\nYour voice holds. In the gallery somebody says, that's the one who went off down the Salt Road, and somebody else says, hush.",
+        "outcomeSuccessNode": "event5_aldric",
+        "effects": {
+          "run_history": "Claimed the crown of House Aldric before the Hall of Claims"
+        }
+      },
+      {
+        "id": "succession_confirm_marrow",
+        "label": "Stand, and argue the old precedent for Lady Marrow yourself",
+        "condition": "flags.succession_lean == 'marrow'",
+        "preview": "Competence, and the oldest forms.",
+        "aftermath": "You speak of thirty years of manor accounts, and of the oldest forms, which never said a crown must pass by the shortest road. It is a good speech. Lady Marrow listens as one listens to a clerk reading back one's own letter. Behind her, Corenna looks at the floor.",
+        "outcomeSuccessNode": "event5_marrow_ascends",
+        "effects": {
+          "run_history": "Used the old precedent to secure Marrow's claim"
+        }
+      },
+      {
+        "id": "succession_confirm_corenna",
+        "label": "Call, in form, for the damaged leaf of the Roll, and ask that Corenna Marrow read it",
+        "condition": "flags.succession_lean == 'marrow' && flags.event5_rolls == 'page'",
+        "preview": "Not your voice. Hers.",
+        "aftermath": "@Wexler: A person with standing calls for a leaf. It shall be produced.\n\nHe has it in his sleeve. He has had it there since dawn.\n\nLady Marrow is on her feet. It is the first unplanned movement you have seen her make.\n\n@Ysolde: Corenna. Sit down.\n\nCorenna Marrow takes one step forward, and to the right, and holds out her hand for her grandmother's page.",
+        "outcomeSuccessNode": "event5_marrow_ascends",
+        "effects": {
+          "world_flags.event5_corenna_spoke": true,
+          "npc.corenna_marrow.trust": 3,
+          "reputation.honor": 1,
+          "run_history": "Called for the cut leaf of the Roll of Heirs and gave the reading to Corenna Marrow"
+        }
+      },
+      {
+        "id": "succession_confirm_council",
+        "label": "Stand, and try to bind every faction to a council of seven",
+        "condition": "flags.succession_lean == 'council'",
+        "preview": "One speech. If it lands wrong, there are crossbows on both walls.",
+        "aftermath": "You tell the Hall the truth, which is that every one of them has been robbed. Marrow of fifty years. Aldric of certainty. The gallery of a say. Then you tell them the only bench long enough to seat that many grievances is a round one. Somebody in the gallery laughs. It is the right kind of laugh.",
+        "aftermathFailure": "You tell the Hall that each of them must give something up. You watch the words go out and land wrong. Each faction hears only its own loss, and looks across the floor to see who gains by it. A captain of the Fourth shifts his grip. A captain of the Ninth sees him do it.",
+        "requiredAttribute": "charisma",
+        "difficultyClass": 13,
+        "outcomeSuccessNode": "event5_council",
+        "outcomeFailNode": "event5_civil_war",
+        "effects": {
+          "run_history": "Attempted to bind the claimants into a regency council"
+        }
+      },
+      {
+        "id": "succession_confirm_halvern",
+        "label": "Yield the floor to the Regent-Marshal, and Folder Nine",
+        "condition": "flags.succession_lean == 'council' && npc.halvern_cotte.trust >= 4",
+        "preview": "He trusts you enough to read it. Let him bore them into peace.",
+        "aftermath": "@Halvern: I have a document.\n\nA groan goes round the Hall like wind in a chimney. He reads Folder Nine from the first clause. Who sits. Who speaks when. Who may not vote, beginning with himself. It is so dull, and so complete, and so evidently fair, that by the fortieth clause the captains have grounded arms from sheer fatigue, and a lawyer for House Marrow is taking notes.",
+        "outcomeSuccessNode": "event5_council",
+        "effects": {
+          "run_history": "Let the Regent-Marshal read the regency council into being"
+        }
+      },
+      {
+        "id": "succession_stall",
+        "label": "Tell the Hall that none of them is fit, and sit down",
+        "condition": "flags.succession_lean == 'none'",
+        "preview": "True, perhaps. Every armed man in the room will hear it.",
+        "aftermath": "It is true, and you say it well, and it is the most dangerous thing said in that room in fifty-two years. A hall told that nobody is fit hears that anybody may try. The captain of the Fourth looks at the captain of the Ninth. Wexler Doone opens his mouth to call a recess.",
+        "outcomeSuccessNode": "event5_civil_war",
+        "effects": {
+          "run_history": "Let the succession crisis curdle into open conflict"
+        }
+      },
+      {
+        "id": "succession_silent",
+        "label": "When every face turns to you, say nothing at all",
+        "preview": "The Regent-Marshal told you what a silent hall does.",
+        "aftermath": "You had the words last night. They are not there now. The silence goes on past what is decent, and then past what is safe, and you feel the Hall stop waiting for you and begin to wait for something else. Halvern Cotte closes his eyes for the space of one breath. Wexler Doone opens his mouth to call a recess.",
+        "outcomeSuccessNode": "event5_civil_war",
+        "effects": {
+          "run_history": "Stood silent in the Hall of Claims when a voice was needed"
+        }
+      }
     ]
   },
   {
     "sceneId": "event5_aldric",
     "illustrationId": null,
-    "narrative": "The Aldric heir takes the crown under the old rites. It is a conservative answer to a dangerous question, and for now the army accepts it. Lady Marrow bows deeply enough that no one can tell whether it is surrender or calculation.",
-    "choices": [{"id":"succession_record_aldric","label":"Leave the new reign to its first quiet night","outcomeSuccessNode":"event5_coda","effects":{"world_flags.succession_crisis":"resolved","world_flags.succession_crisis_outcome":"aldric_continues","reputation.crown":2,"run_history":"Saw House Aldric continue after King Aldric III"}}]
+    "narrative": "Wexler Doone asks three times whether any with standing gainsays. The third time Lady Marrow rises, and the Hall stops breathing, and she says only that the form has been observed.\n\nThen she bows. It is a very deep bow, and it goes on a moment longer than a bow needs. Nobody in the room, not the Regent-Marshal, not her own daughter, can tell whether it is a surrender or a measurement.\n\nSo Tobias Aldric is acclaimed. The crowning itself waits a year and a day, on the old rites. Today there is only the staff struck nine times and a name called from the north door. He walks to the chair with a good imitation of ease. He sits. He puts his hands on the arms of it.\n\nYou are close enough to see his face when the Hall kneels. It is the face of a man who has wanted all his life to be asked to dance, and has just been handed the whole orchestra.\n\n@Tobias: Well. Here we all are.\n\nNobody laughs. He hears that nobody laughs, and for an instant he looks about him for his uncle, the way a man feels for a stair that is not there.\n\nThe Ninth cheer. The Fourth ground arms, properly this time. Halvern Cotte closes a folder. It is, by any reckoning, the safe answer, and the gallery goes home saying so, a little flatly, like people who came for a hanging and got a sermon.",
+    "narrativeVariants": {
+      "origin.royal == true": "Wexler Doone asks three times whether any with standing gainsays. The third time Lady Marrow rises, and the Hall stops breathing, and she says only that the form has been observed.\n\nThen she bows. It is a very deep bow, and it goes on a moment longer than a bow needs. Nobody in the room, not the Regent-Marshal, not her own daughter, can tell whether it is a surrender or a measurement.\n\nSo you are acclaimed. The crowning itself waits a year and a day, on the old rites. Today there is only the staff struck nine times and your name called from the north door. All of your names. You had forgotten there were so many.\n\nYou walk to the chair. It is smaller than it looked from the nursery gallery. The arms are worn pale where your father's hands lay. When you put your own hands there they fit the wear exactly, and that is the worst moment of the day.\n\n@Tobias: Long live, and so on. I shall want the coat paid for.\n\nHe kneels as he says it. He does it gracefully, and his eyes are bright, and you cannot tell whether he is relieved. Neither can he.\n\nThe Hall kneels. At the back, in the draught from the west door, a very old woman does not. She nods once, as to a sum that has come out.\n\nThe Ninth cheer. The Fourth ground arms, properly this time. Halvern Cotte closes a folder, the thinnest on his table."
+    },
+    "choices": [
+      {
+        "id": "succession_record_aldric",
+        "label": "Leave the new reign to its first quiet night",
+        "preview": "Someone is waiting for you on the stair.",
+        "outcomeSuccessNode": "event5_aldric_after",
+        "effects": {
+          "world_flags.succession_crisis": "resolved",
+          "world_flags.succession_crisis_outcome": "aldric_continues",
+          "reputation.crown": 2,
+          "run_history": "Saw House Aldric continue after King Aldric III"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_aldric_after",
+    "illustrationId": null,
+    "narrative": "She is waiting on the Hall stair, where the banners are already coming down. No cushion. No mother. Corenna Marrow has come to say something and has got it by heart, you can see, and it goes wrong on the first word.\n\n@Corenna: I am not angry that you chose against us. People may choose. I have read that they may.\n\n@Corenna: I am angry because for one night and one breakfast I thought somebody in this city was looking at _me_. Then you stood up in there and looked straight past, at the chair, like the rest of them. You were only better at seeming to.\n\nIt is not wholly fair. She knows it is not. She says it anyway, and you realise it may be the first unfair thing she has ever allowed herself to say to anyone, and that you are being trusted with it in the only way she has left.\n\n@Corenna: Mother says we lost nothing today that we had yesterday. She has gone home to do the quarter accounts. She will wait another thirty years if she must. I don't know that I can wait at all.\n\nShe takes the felt strip off her wrist, there on the stair, though no bell has rung yet. She holds it out to you. When you do not take it she lays it on the balustrade between you, squares it, and goes down the steps one at a time without looking back.",
+    "narrativeVariants": {
+      "flags.event5_rolls == 'page'": "She is waiting on the Hall stair, where the banners are already coming down. No cushion. No mother. Corenna Marrow has come to say something and has got it by heart, and she gets through all of it.\n\n@Corenna: You went down to the Rolls. The door-ward keeps a book. I looked. You held my grandmother's page in your hands. _First: Maud, a daughter._\n\n@Corenna: And this morning you stood up in there and did not call for it. You let them acclaim over a cut page, and you knew, and you were the only one with standing who did.\n\nYou could tell her about two regiments and a timber city. You find that in your own head you sound exactly like the Regent-Marshal.\n\n@Corenna: My mother would not use it because she was ashamed. What was your reason? No. Don't. I had rather not learn that it was a good one.\n\nShe takes the felt strip off her wrist, there on the stair, though no bell has rung yet. She holds it out to you. When you do not take it she lays it on the balustrade between you, squares it, and goes down the steps one at a time without looking back."
+    },
+    "choices": [
+      {
+        "id": "succession_stair_take",
+        "label": "Take her strip from the balustrade, and keep it for her",
+        "preview": "She left it. She did not throw it.",
+        "aftermath": "It is still warm from her wrist. You put it inside your coat. You do not know what you mean to do with it. Give it back one day, in some other year, if she will stand still long enough to be handed anything.\n\nFrom the foot of the stair she looks up once. She sees it is gone from the rail. Her face does not change, but she stops a moment before she walks on.",
+        "outcomeSuccessNode": "event5_unfelting",
+        "effects": {
+          "npc.corenna_marrow.trust": -2,
+          "npc.lady_ysolde_marrow.trust": -1,
+          "run_history": "Lost Corenna Marrow's good opinion on the Hall stair"
+        }
+      },
+      {
+        "id": "succession_stair_leave",
+        "label": "Let it lie. You have no right to it",
+        "preview": "Some things are not yours to pick up.",
+        "aftermath": "A wind comes up the stair from the yard and takes it off the rail. It goes down the steps after her, turning over, and catches on the boot-scraper at the bottom. A porter with an armful of banners treads on it and carries it out into the city on his heel.\n\nYou stand there until the stair is empty. Then you stand there a while longer.",
+        "outcomeSuccessNode": "event5_unfelting",
+        "effects": {
+          "npc.corenna_marrow.trust": -3,
+          "npc.lady_ysolde_marrow.trust": -1,
+          "run_history": "Lost Corenna Marrow's good opinion on the Hall stair"
+        }
+      }
+    ]
   },
   {
     "sceneId": "event5_marrow_ascends",
     "illustrationId": null,
-    "narrative": "Lady Ysolde Marrow accepts the crown without triumph. Corenna watches her mother become the thing she prepared for all her life, and looks briefly afraid of what that preparation cost. The court calls it lawful because the old precedent says it is.",
-    "choices": [{"id":"succession_record_marrow","label":"Leave Queen Marrow to her first decree","outcomeSuccessNode":"event5_coda","effects":{"world_flags.succession_crisis":"resolved","world_flags.succession_crisis_outcome":"marrow_ascends","reputation.crown":-1,"npc.lady_ysolde_marrow.trust":3,"run_history":"Saw Lady Ysolde Marrow lawfully ascend the throne"}}]
+    "narrative": "Wexler Doone asks three times whether any with standing gainsays. At the second asking Tobias Aldric gets half out of his seat, looks along the east wall at the Fourth Foot, and sits down again with a small shrug, as a man declines a second helping.\n\nSo Ysolde Marrow is acclaimed, on a precedent older than the borders, and walks to the chair without hurry. She does not look triumphant. She looks like someone arriving at a house she bought long ago from drawings, checking the rooms against the plan.\n\n@Ysolde: I thank the Hall. I shall be brief. I always am. There is a door on the west gallery that has let in a draught for forty years. A carpenter will attend to it this afternoon.\n\nA laugh goes round, uncertain. She lets it finish.\n\n@Ysolde: The Hollow road will be gravelled by midsummer. The northern pensions will be paid with arrears. I name no heir today. The realm has seen what comes of confusing inheritance with competence, and I do not mean to begin by doing it myself.\n\nCorenna, one pace behind and to the left, does not move. You watch the words go into her like a nail into green wood, without a sound.\n\n@Ysolde: And the Great Tom will ring once, before any peal. In its coat. For a lady who was never rung for. The warden will be given the name.\n\nAlmost nobody in the Hall knows what she means. At the back, in the draught, a very old woman closes her eyes.",
+    "narrativeVariants": {
+      "flags.event5_corenna_spoke == true": "Corenna Marrow reads it in a voice that shakes on the first line and not after.\n\n@Corenna: Heirs of the body of Aldric the Second. First: Maud, a daughter. Second: Aldric, a son. Set aside by writ of the Lady Regent, for infirmity of mind.\n\n@Corenna: She was my grandmother. She whistled to the dogs. She was not infirm. I knew her till I was six, and I say so in this Hall, where a boy of nine was once made to say he did not know.\n\n@Wexler: The twelfth binding. A setting-aside binds the body set aside, and not its issue. The Lady Maud had issue.\n\nThat is all it takes. Not a vote. A page, and a girl reading it. The Ninth look at their captain, and the captain looks at the floor. In the gallery the dockworker takes off his cap.\n\nLady Marrow has not sat down. She is looking at her daughter as at a stranger who has come into her house and laid the table correctly.\n\n@Ysolde: You were told the grounds were not for use.\n\n@Corenna: Yes, Mother.\n\n@Ysolde: You have disobeyed me. In public. For the first time in twenty-two years.\n\nA long breath.\n\n@Ysolde: I had begun to think I had raised a looking-glass. I name my daughter Corenna heir after me, and the Hall will note that she earned it this morning and did not inherit it. The Great Tom will ring once in its coat, for Maud, before any peal. Then somebody may send a carpenter to the west gallery door."
+    },
+    "choices": [
+      {
+        "id": "succession_record_marrow",
+        "label": "Leave Queen Marrow to her first decree",
+        "preview": "Somebody in the armoury court is taking off his harness.",
+        "outcomeSuccessNode": "event5_marrow_after",
+        "effects": {
+          "world_flags.succession_crisis": "resolved",
+          "world_flags.succession_crisis_outcome": "marrow_ascends",
+          "reputation.crown": -1,
+          "npc.lady_ysolde_marrow.trust": 3,
+          "run_history": "Saw Lady Ysolde Marrow lawfully ascend the throne"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_marrow_after",
+    "illustrationId": null,
+    "narrative": "Ser Aldous Fenn is in the armoury court, alone, taking off his harness. He does it without a squire, piece by piece, and sets each piece on the bench in the order it came off.\n\n@Aldous: I do not say you were wrong.\n\nHe works at a buckle. His fingers are old and it takes time, and you know better than to offer.\n\n@Aldous: She will rule better than he did. I thought him unfit every morning for forty years, and I have no right to be particular now about who replaces him. I know all of that. I have gone over it like a drill.\n\nThe breastplate comes off. Underneath he is a thin old man in a quilted jack, with a felt strip on his wrist that he has tied one-handed, and badly.\n\n@Aldous: But I swore to a house. Not to competence. There is no oath to competence. They would never get anyone to take it. I swore to a small frightened man and his blood, and I kept it when it was stupid to keep, and this morning you stood up and made it not matter.\n\n@Aldous: I shall serve the Crown. It has my harness. I find I cannot look at you while I do it. I had rather tell you so than have you wonder.\n\nHe lays the last piece down, and squares it.",
+    "narrativeVariants": {
+      "npc.ser_aldous_fenn.status == 'dead'": "Tobias Aldric is in the armoury court, alone, sitting on the bench where the knights disarm, with a coat across his knees. A very good coat. He bought it to be acclaimed in.\n\n@Tobias: I am not angry. I want that noted. I have no grounds. I never wanted the thing.\n\n@Tobias: I wanted to be asked. Do you see? I wanted one morning with every face in that Hall turned my way, wondering. Then I could have said no, graciously, and been remembered for it. You never even made them wonder. You stood up and went straight past me, like a man passing a door he knows to be a cupboard.\n\nHe smooths the coat.\n\n@Tobias: I am the last of a house of former kings. As of an hour ago. There is no rota for that. My uncle would have known what to say. He would have said it badly, and then sent soup.\n\n@Tobias: I shall be very amusing about this by Thursday. Don't come and see me before then. I had rather you remembered me amusing."
+    },
+    "choices": [
+      {
+        "id": "succession_aldous_buckle",
+        "label": "Help him with the last buckle, whether he wants it or not",
+        "condition": "npc.ser_aldous_fenn.status != 'dead'",
+        "preview": "He said he could not look at you. He did not say go.",
+        "aftermath": "He lets you. He does not look at you while you do it. That was the bargain. The strap comes free.\n\n@Aldous: Thank you.\n\nIt is said to the buckle. You carry the backplate to the bench and set it down in its place in the row. He corrects the angle of it by half an inch, and that is your farewell from the most loyal man in the realm.",
+        "outcomeSuccessNode": "event5_unfelting",
+        "effects": {
+          "npc.ser_aldous_fenn.trust": -2,
+          "run_history": "Lost Ser Aldous Fenn's regard by crowning a Marrow"
+        }
+      },
+      {
+        "id": "succession_aldous_oath",
+        "label": "Tell him an oath to a house was always an oath to the people under its roof",
+        "condition": "npc.ser_aldous_fenn.status != 'dead'",
+        "preview": "Argue it. He has heard arguments before.",
+        "aftermath": "@Aldous: That is well put. You should have it carved somewhere.\n\nHe is not mocking you. It is worse. He means it.\n\n@Aldous: I am too old to have my oath explained to me by its beneficiaries. Forgive me. I know what I swore. I was there.\n\nHe takes up his sword-belt, looks at it, and hangs it on the peg with the others, where the Crown's harness is kept. Then he walks out of the court in his quilted jack, like any old man going to see about his supper.",
+        "outcomeSuccessNode": "event5_unfelting",
+        "effects": {
+          "npc.ser_aldous_fenn.trust": -3,
+          "run_history": "Lost Ser Aldous Fenn's regard by crowning a Marrow"
+        }
+      },
+      {
+        "id": "succession_tobias_straight",
+        "label": "Tell him you would have wondered, if he had ever once asked for it straight",
+        "condition": "npc.ser_aldous_fenn.status == 'dead'",
+        "preview": "Give him the truth in place of the morning he wanted.",
+        "aftermath": "@Tobias: Straight.\n\nHe laughs, properly, the first honest one you have heard out of him.\n\n@Tobias: Nobody in my family has asked for a thing straight since the river compact. We approve culverts. We send soup.\n\nHe stands, and puts the coat on after all. It fits beautifully.\n\n@Tobias: There. Acclaimed by one. Thursday, then.",
+        "outcomeSuccessNode": "event5_unfelting",
+        "effects": {
+          "npc.cousin_tobias.trust": -2,
+          "run_history": "Passed over Tobias Aldric without making the Hall wonder"
+        }
+      },
+      {
+        "id": "succession_tobias_leave",
+        "label": "Leave him the court to himself",
+        "condition": "npc.ser_aldous_fenn.status == 'dead'",
+        "preview": "He asked not to be seen before Thursday.",
+        "aftermath": "You go. At the arch you look back. He has put the coat on, alone, in the empty court, and is standing very straight, practising a bow that begins as a king's and ends, halfway down, as a subject's.\n\nHe gets it right on the third try. Nobody sees but you, and you are not supposed to have.",
+        "outcomeSuccessNode": "event5_unfelting",
+        "effects": {
+          "npc.cousin_tobias.trust": -3,
+          "run_history": "Passed over Tobias Aldric without making the Hall wonder"
+        }
+      },
+      {
+        "id": "succession_glass_roof",
+        "label": "Say nothing. Go out by the east side, under the glass roof of the Marrow house",
+        "condition": "flags.dragon_egg_fate == 'marrow'",
+        "preview": "You know what is under that roof. You helped its keeper to a crown.",
+        "aftermath": "The afternoon sun is on the four hundred panes. Behind them, among the orange trees, something the size of a spring lamb is climbing a painted tub, clumsily, with its wings held out for balance. A figure in green stands watching it with her hands folded.\n\nIt falls off. It gets up. It looks toward the palace and opens its mouth, and a little flame comes out, the length of a finger, that you can see from the street.\n\nThe Queen has a carpenter, a gravelled road, and that. You helped her to two of them.",
+        "outcomeSuccessNode": "event5_unfelting",
+        "effects": {
+          "reputation.infamy": 1,
+          "run_history": "Saw a dragon hatchling under the new Queen's glass roof"
+        }
+      }
+    ]
   },
   {
     "sceneId": "event5_council",
     "illustrationId": null,
-    "narrative": "Halvern's council seats representatives from the crown, the guilds, the border, and the old houses. Nobody mistakes it for peace. Yet everyone must now argue in the same room, under the same roof, where witnesses can remember the words.",
-    "choices": [{"id":"succession_record_council","label":"Leave the council to its first impossible agenda","outcomeSuccessNode":"event5_coda","effects":{"world_flags.succession_crisis":"resolved","world_flags.succession_crisis_outcome":"regency_council","reputation.honor":2,"npc.halvern_cotte.trust":3,"run_history":"Helped establish a regency council for the realm"}}]
+    "narrative": "It takes until the lamps are lit. Clause by clause, seat by seat, with Wexler Doone finding a binding of the river compact for each one and the Regent-Marshal asking him each time to state the relevant part.\n\nSeven chairs, set in a ring where the single chair stood. The Crown's, kept for an Aldric, who may speak first and decides nothing alone. The old houses', which Lady Marrow takes as one takes a seat in a carriage that is not going where one wished. Guilds. Border. Coast. Temples. And an eighth place, a plain stool outside the ring, for the army, which may be asked and may not vote.\n\n@Halvern: I shall occupy the stool. I have always preferred it.\n\nNobody mistakes it for peace. The guildmaster and the border lord have already found a thing to disagree about, loudly. It is tariffs, and it is boring. In the gallery two hundred people who came to see a crown given away are watching their rulers argue about the duty on salt, in a room with witnesses.\n\n@Dockworker: Is that it, then? They just have to sit there and say it where we can hear?\n\n@Second Voice: Seems so.\n\n@Dockworker: Huh.\n\nHe sounds as if he has not decided whether he has been cheated. Then the guildmaster says a figure for salt that is plainly a lie, and the whole gallery groans at him as one, and he reddens and amends it. The dockworker sits back down and gets out his bread.",
+    "choices": [
+      {
+        "id": "succession_record_council",
+        "label": "Leave the council to its first impossible agenda",
+        "preview": "Not everyone in the ring is glad of her chair.",
+        "outcomeSuccessNode": "event5_council_after",
+        "effects": {
+          "world_flags.succession_crisis": "resolved",
+          "world_flags.succession_crisis_outcome": "regency_council",
+          "reputation.honor": 2,
+          "npc.halvern_cotte.trust": 3,
+          "run_history": "Helped establish a regency council for the realm"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_council_after",
+    "illustrationId": null,
+    "narrative": "Lady Marrow leaves by the north door, the claimants' door, though she is not a claimant now. She stops beside you only long enough to do up a glove.\n\n@Ysolde: Seven chairs. How thorough. You have taken the one thing I wanted and made it into furniture.\n\n@Ysolde: I congratulate you. I mean it. It is very difficult to defeat a person by giving them a seventh part of what they asked, because they cannot even say they were refused. I shall study how it was done.\n\nShe goes. She does not hurry. Her daughter does not follow at once.\n\nCorenna stands in front of you with her hands shut.\n\n@Corenna: I thought it would be one thing or the other. I had got ready for both. I had what I would say to you if she won, and what I would say if she lost.\n\n@Corenna: I have nothing for this. She will sit in that ring for the rest of her life, one voice in seven, being outvoted on salt. And I shall stand one pace behind the chair. You have not ended it. You have made it permanent, and called it fair.\n\n@Corenna: It is fair. I can see it is fair. I wish that helped.\n\nShe goes after her mother, one pace behind, and to the left. At the door she corrects it, deliberately, and walks out on the right.",
+    "choices": [
+      {
+        "id": "succession_council_seat",
+        "label": "Call after her that the old houses' seat need not always be her mother's",
+        "preview": "It is true. It may not be welcome.",
+        "aftermath": "She stops in the doorway. She does not turn.\n\n@Corenna: By the binding, the seat belongs to the house, and the house names who sits. I read the clauses. I was the only one in the gallery still reading by the thirtieth.\n\nA pause.\n\n@Corenna: She will never name me while she can stand. But she is fifty, and I can count. Thank you for thinking of it. Don't suppose it makes us friends.",
+        "outcomeSuccessNode": "event5_unfelting",
+        "effects": {
+          "npc.corenna_marrow.trust": -1,
+          "npc.lady_ysolde_marrow.trust": -2,
+          "run_history": "Lost the Marrows' regard by seating them at a council"
+        }
+      },
+      {
+        "id": "succession_council_nod",
+        "label": "Say nothing. She is right, and so are you",
+        "preview": "Let the door close.",
+        "aftermath": "The door closes. Behind you the guildmaster is being groaned at again. Halvern Cotte, on his stool, is ruling a fresh column in the council's first minute-book. He looks up at you across the ring of chairs and gives you one nod, exactly as he would acknowledge a wagon that had arrived on the day it was promised.\n\nIt is the highest thing he has. You find it is cold comfort, and that you would take it again.",
+        "outcomeSuccessNode": "event5_unfelting",
+        "effects": {
+          "npc.corenna_marrow.trust": -2,
+          "npc.lady_ysolde_marrow.trust": -2,
+          "run_history": "Lost the Marrows' regard by seating them at a council"
+        }
+      }
+    ]
   },
   {
     "sceneId": "event5_civil_war",
     "illustrationId": null,
-    "narrative": "The first arrow is fired before the herald finishes announcing recess. Banners become targets. In the confusion, Lady Marrow is found beneath the fallen gallery, and Corenna is left holding a claim she never wanted to inherit. The realm has chosen a war because no one chose an ending in time.",
-    "choices": [{"id":"succession_record_war","label":"Leave the Capital as its gates close","outcomeSuccessNode":"event5_coda","effects":{"world_flags.succession_crisis":"resolved","world_flags.succession_crisis_outcome":"civil_war","npc.lady_ysolde_marrow.status":"dead","reputation.commonfolk":-2,"run_history":"Saw the succession crisis collapse into civil war"}}]
+    "narrative": "@Wexler: The Herald declares a recess until the\n\nNobody ever learns who looses. A crossbow on the east wall, a man of the Fourth with a tired finger, or a man who wanted it to look that way.\n\nThe bolt goes through an Aldric banner and into the gallery rail, and stands there humming. For one breath it could still be nothing.\n\nThen the Ninth, under the gallery, see only that the Fourth have shot at them. The banners become targets. The lawyers go under the benches like water down a drain. Up in the gallery two hundred people with bread in their laps surge for the one stair, and the west wall groans.\n\nAt the north door the Regent-Marshal raises his right hand, and lets it fall.\n\nYou hear it over everything. Four doors, one after another, and the bar going down across each from outside. He has not left himself on the safe side of them. He stands with his back to the north door and his arms folded, inside, with the rest of you.\n\n@Halvern: Ground arms and the doors open. Not before. I have the afternoon.\n\nThe gallery's front rail goes. Then, with a noise like a ship taking the ground, the south end of the gallery itself tears from the wall and comes down across the benches where House Marrow was sitting. In front of the wreck, one of Lady Marrow's hired household men, a caravan guard off the Salt Road in borrowed green, has his sword out and is cutting at anyone who comes near.",
+    "narrativeVariants": {
+      "flags.event5_tobias_dismissed == true": "@Wexler: The Herald declares a recess until the\n\nNobody ever learns who looses. A crossbow on the east wall, a man of the Fourth with a tired finger, or a man who wanted it to look that way.\n\nThe bolt goes through an Aldric banner and through the man standing beneath it. Tobias Aldric, who moved two paces nearer to Lady Marrow at the wake and never moved back, sits down on the Marrow benches with a look of polite surprise. He puts a hand to his neat mourning-bow, and does not get up.\n\nThen the Ninth, under the gallery, see only that the Fourth have shot at them. The banners become targets. The lawyers go under the benches like water down a drain. Up in the gallery two hundred people with bread in their laps surge for the one stair, and the west wall groans.\n\nAt the north door the Regent-Marshal raises his right hand, and lets it fall.\n\nYou hear it over everything. Four doors, one after another, and the bar going down across each from outside. He has not left himself on the safe side of them. He stands with his back to the north door and his arms folded, inside, with the rest of you.\n\n@Halvern: Ground arms and the doors open. Not before. I have the afternoon.\n\nThe gallery's front rail goes. Then, with a noise like a ship taking the ground, the south end of the gallery itself tears from the wall and comes down across the benches where House Marrow was sitting. In front of the wreck, one of Lady Marrow's hired household men, a caravan guard off the Salt Road in borrowed green, has his sword out and is cutting at anyone who comes near."
+    },
+    "choices": [
+      {
+        "id": "succession_war_between",
+        "label": "Walk out between the two lines with your hands open, and dare them to loose",
+        "preview": "Forty frightened men with their fingers on the triggers. This will almost certainly kill you.",
+        "aftermath": "You walk out into the middle of the floor, into the space the bolts are crossing. You hold your hands away from your sides and you shout that it stops here.\n\nFor three steps it works. You see a boy of the Fourth lower his bow an inch. You see his sergeant's mouth open.\n\nThe bolt comes from the other side. You never learn whose. It turns you half round, and you sit down on the flagstones among the dropped papers and look at the fletching, which is grey goose, and quite well made.\n\nThe fighting flows round you and closes. Somewhere above, a bell in its coat thuds the half hour. You think: they will count it for me too, then, in felt. You think: left wrist. Then you are not thinking.",
+        "outcomeSuccessNode": "event5_war_gallery",
+        "effects": {
+          "world_flags.succession_crisis": "resolved",
+          "world_flags.succession_crisis_outcome": "civil_war",
+          "reputation.commonfolk": -2,
+          "run_history": "Walked between the crossbow lines in the Hall of Claims"
+        },
+        "isFatal": true,
+        "fatalCause": "Shot down between the Fourth Foot and the Ninth, trying to stop the killing in the Hall of Claims with open hands"
+      },
+      {
+        "id": "succession_war_stair",
+        "label": "Get the gallery people down the Herald's stair, the one door Wexler Doone has a key to",
+        "preview": "A door two feet wide, and bolts in the air. You will be hurt.",
+        "aftermath": "@Wexler: That stair is for the conveyance of rolls.\n\n@You: Then convey them.\n\nHe looks at the people. He looks at his key. Something older than the river compact wins.\n\nYou pass them down hand to hand through a door two feet wide. Bread, children, an old man who will not let go of his stool. A bolt opens your forearm to the elbow, and you do not notice until the dockworker ties it up with his felt. Sixty get out that way. It is not two hundred. Then the stair-head goes, and through the dust you see green velvet under a fallen beam.",
+        "outcomeSuccessNode": "event5_war_gallery",
+        "effects": {
+          "world_flags.succession_crisis": "resolved",
+          "world_flags.succession_crisis_outcome": "civil_war",
+          "reputation.commonfolk": 1,
+          "health": -10,
+          "reputation.honor": 1,
+          "run_history": "Passed sixty people out of the Hall of Claims by the Herald's stair"
+        }
+      },
+      {
+        "id": "succession_war_door",
+        "label": "Throw yourself at the north door and call Halvern Cotte by his first name",
+        "preview": "He told you he would do this. Make him hear what it is.",
+        "aftermath": "@You: Halvern! There are children in the gallery!\n\nHe is three paces from you with his back to the door. He has heard. You see that he heard it before you said it, days ago, at his table, with a pen in his hand.\n\n@Halvern: Yes.\n\nThat is all. He does not move. A bolt strikes the door a foot from his head and he does not move for that either. You could kill him where he stands and the bars would stay down, because the men outside have their orders in writing.\n\nYou turn back to the Hall. Through the dust you see green velvet under a fallen beam.",
+        "outcomeSuccessNode": "event5_war_gallery",
+        "effects": {
+          "world_flags.succession_crisis": "resolved",
+          "world_flags.succession_crisis_outcome": "civil_war",
+          "reputation.commonfolk": -2,
+          "npc.halvern_cotte.trust": -1,
+          "run_history": "Begged the Regent-Marshal to open the doors of the Hall of Claims"
+        }
+      },
+      {
+        "id": "succession_war_guard",
+        "label": "Draw, and go through the hired sword to reach the wreck",
+        "preview": "A real fight, with a man who is paid to win it. You can go round him instead.",
+        "battle": "caravan_guard",
+        "aftermath": "He is good, and he is frightened, and he is being paid by a woman who is lying under an oak beam behind him. That last part gets into his arm. You put him down against the benches and he stays there, holding his side, looking not at you but at the green velvet.\n\n@Guard: She hadn't paid me past Thursday anyway.\n\nYou step over his legs into the dust.",
+        "aftermathFailure": "He is better than you, or less tired, or more afraid. You give ground, and give it again, and then you go over the benches on your stomach like the lawyers and come at the wreck from the far side, bleeding, where he cannot see you for the dust.",
+        "outcomeSuccessNode": "event5_war_gallery",
+        "outcomeFailNode": "event5_war_gallery",
+        "effects": {
+          "world_flags.succession_crisis": "resolved",
+          "world_flags.succession_crisis_outcome": "civil_war",
+          "reputation.commonfolk": -2,
+          "run_history": "Fought a Marrow hired sword in the Hall of Claims"
+        }
+      },
+      {
+        "id": "succession_war_wreck",
+        "label": "Go round him, over the benches, to the fallen gallery. Somebody is under it",
+        "preview": "Someone is calling a name in there.",
+        "aftermath": "You go over the benches. A lawyer grabs at your ankle from underneath, and you tread on his hand and do not apologise. The dust is thick as flour. Somewhere in it a young woman's voice is saying _Mother, Mother, Mother,_ evenly, on four notes, like a count.",
+        "outcomeSuccessNode": "event5_war_gallery",
+        "effects": {
+          "world_flags.succession_crisis": "resolved",
+          "world_flags.succession_crisis_outcome": "civil_war",
+          "reputation.commonfolk": -2,
+          "run_history": "Went into the wreck of the gallery in the Hall of Claims"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_war_gallery",
+    "illustrationId": null,
+    "narrative": "The main beam of the gallery lies across Lady Marrow from hip to shoulder. It is oak, a foot square, and one end still hangs from the wall by a single iron strap that creaks each time the fighting shakes the floor. Above it the rest of the gallery sags, half torn, full of dust and somebody's dropped bread.\n\nCorenna has her hands under the beam. Court rings, bare knuckles, blood. She is lifting with everything she has, and it is not moving at all.\n\nLady Marrow is quite conscious. Her face is grey and composed.\n\n@Ysolde: You. Of course. You do have a talent for arriving.\n\n@Ysolde: Corenna, stop that. You will ruin your hands, and you will need them. There are the quarter accounts.\n\n@Corenna: Be quiet. Be quiet, be quiet. For once.\n\nIt may be the first order she has ever given her mother. Lady Marrow looks at her with frank interest, and obeys it.\n\nThen she looks at you. Whatever you have been to her these three days, she does not ask. She has never asked anyone for anything. She has arranged. There is nothing left to arrange with. She simply looks, and waits to see what you are.\n\nThe iron strap creaks. Forty feet away, men are still killing each other for her.",
+    "choices": [
+      {
+        "id": "succession_beam_lift",
+        "label": "Get your back under the low end of the beam, and lift",
+        "preview": "A foot of oak. The strap will not hold long.",
+        "aftermath": "You get under it where it meets the benches, back flat, legs bent, and you drive. Corenna sees what you are doing and hauls. For a moment, nothing. Then the oak comes up off her mother the width of a hand, and holds.",
+        "aftermathFailure": "You get under it, back flat, and you drive. It lifts. It lifts the width of two fingers. Then something in your shoulder goes with a sound like wet cloth, and the beam comes down again, harder.",
+        "requiredAttribute": "strength",
+        "difficultyClass": 12,
+        "outcomeSuccessNode": "event5_war_mercy",
+        "outcomeFailNode": "event5_war_death",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Tried to lift the gallery beam off Lady Ysolde Marrow"
+        }
+      },
+      {
+        "id": "succession_beam_under",
+        "label": "Crawl in under the hanging end and drag her out from below",
+        "preview": "One failing iron strap holds that end. If it goes while you are under it, you die.",
+        "aftermath": "It is the quick way. You go in on your belly under the high end, where there is room, and get both hands in the green velvet.\n\n@Ysolde: No. Not from there. Look up, you fool.\n\nYou look up. The strap has gone white along one edge. You have time to see that she was trying, at the last, to arrange one more thing, and that the thing was you, alive.\n\nYou shove. She slides a foot, clear of the beam. Corenna has her.\n\nThen the strap parts, and the oak comes down across your back. It is very quiet under there, and warm, and someone is humming four notes, a long way off, and coming no nearer.",
+        "outcomeSuccessNode": "event5_war_after",
+        "effects": {
+          "run_history": "Went under the hanging beam for Lady Ysolde Marrow"
+        },
+        "isFatal": true,
+        "fatalCause": "Crushed beneath the gallery beam in the Hall of Claims while dragging Lady Marrow clear"
+      },
+      {
+        "id": "succession_beam_leave",
+        "label": "Take Corenna by the shoulders and get her out. Her mother is past saving",
+        "preview": "Save the one who can be saved. She will not thank you.",
+        "aftermath": "She fights you. She is stronger than she looks, and she has never fought anyone, and she does it badly and with her whole heart. You get her as far as the Herald's stair.\n\n@Ysolde: Thank you. That is the one I should have chosen.\n\nShe says it clearly, across the dust, in the voice of a woman approving a costing. You do not know whether it is forgiveness or the last compliment she has that lands like a blow. You will not ever know. The strap goes while you are on the stair.",
+        "outcomeSuccessNode": "event5_war_after",
+        "effects": {
+          "npc.lady_ysolde_marrow.status": "dead",
+          "npc.corenna_marrow.trust": -3,
+          "run_history": "Dragged Corenna Marrow from the wreck and left her mother under it"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_war_mercy",
+    "illustrationId": null,
+    "narrative": "She comes out from under it an inch at a time, on her daughter's arms. Her left leg is wrong below the knee. She looks at it once, as at a bill, and then not again.\n\nYou let the beam down. Your hands will not close.\n\nRound you the fighting is running out, as fights do, from tiredness and from want of anyone left who is sure. A captain of the Ninth is shouting to ground arms. Somebody is hammering on the north door from inside with a bench.\n\nLady Marrow is propped against the wreck of her own bench with her head on Corenna's shoulder, because there is nowhere else to put it. She seems surprised by the arrangement.\n\n@Ysolde: There are people dead in this room for my door. I did the costings on everything. I never did that one.\n\n@Ysolde: Doone. Is Doone alive? Herald. I have standing, and I wish to be recorded.\n\nWexler Doone comes out of the dust with his staff and one glove.\n\n@Ysolde: Ysolde Marrow withdraws her claim, and all claim through her, for her lifetime. Write that it was not got from me by force. Write that somebody lifted a beam they had every reason to leave where it lay, and that I found I could not go on being the cause of the afternoon.\n\n@Wexler: It is recorded.\n\n@Ysolde: Corenna. I have not withdrawn yours. I could not if I wished. It is not mine. Do stop crying. It is a great deal to ask of a shoulder.",
+    "choices": [
+      {
+        "id": "succession_mercy_stay",
+        "label": "Stay with them until the doors open",
+        "preview": "There is nothing more to lift.",
+        "aftermath": "You sit down in the wreckage because your legs decide it. Corenna does not look at you. After a time she reaches across her mother, without a word, and takes hold of your sleeve, and keeps hold of it, the way a child holds the edge of a table in a strange house.\n\n@Ysolde: I shall want to know what you expect for this. People always expect something.\n\nYou tell her, nothing. She thinks that over with her eyes shut.\n\n@Ysolde: How very inconvenient. I have no column for that.",
+        "outcomeSuccessNode": "event5_war_after",
+        "effects": {
+          "npc.lady_ysolde_marrow.trust": 3,
+          "npc.corenna_marrow.trust": 3,
+          "reputation.honor": 2,
+          "world_flags.event5_marrow_withdrew": true,
+          "run_history": "Lifted the beam off Lady Ysolde Marrow, who withdrew her claim"
+        }
+      },
+      {
+        "id": "succession_mercy_claim",
+        "label": "Ask her, now, to say her mother's name for the record as well",
+        "preview": "She has standing, and a herald, and nothing left to lose.",
+        "aftermath": "She is silent so long you think she has fainted.\n\n@Ysolde: Herald. Further. My mother was Maud, first-born of Aldric the Second. She was set aside for infirmity of mind. She was not infirm. I have known it all my life and was ashamed to say it, which is a second wrong done her, and mine.\n\n@Wexler: It is recorded. I should say, madam, that I have a leaf in my sleeve which agrees with you.\n\n@Ysolde: Of course you have.\n\nCorenna has her face against her mother's hair. You cannot tell which of them is holding the other up.",
+        "outcomeSuccessNode": "event5_war_after",
+        "effects": {
+          "npc.lady_ysolde_marrow.trust": 2,
+          "npc.corenna_marrow.trust": 3,
+          "reputation.honor": 2,
+          "world_flags.event5_marrow_withdrew": true,
+          "world_flags.event5_maud_recorded": true,
+          "run_history": "Lifted the beam off Lady Ysolde Marrow, who withdrew her claim and named her mother"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_war_death",
+    "illustrationId": null,
+    "narrative": "The strap parts with a small bright sound, like a harness bell.\n\nThat is all. The high end of the beam drops the last two feet. The dust goes up and comes down. When it clears, Lady Ysolde Marrow is looking at the hammerbeams with an expression of mild attention, as if someone had begun to tell her something she already knew.\n\nCorenna does not scream. She kneels in the wreckage and straightens her mother's collar. She takes the book from the pocket of the green gown, the one that was never being read, and opens it, and it is not a book. It is a ledger. Columns, in a small upright hand. Loads of gravel for the Hollow road. Pensions, northern, with arrears.\n\n@Corenna: She had the costings with her. She brought them to the Hall. She thought she would be asked.\n\nRound you the fight is running out, from tiredness and from want of anyone left to fight for. The Fourth have seen the green velvet under the oak. One by one they ground arms.\n\nYour arm hangs wrong from the shoulder. You had not noticed.\n\nCorenna closes the ledger and holds it against her chest with both arms, the way she held the cushion.\n\n@Corenna: I have a claim now. I never wanted one that came like this. Tell me what I am supposed to do with it. No. Don't. Everyone always has.",
+    "choices": [
+      {
+        "id": "succession_death_kneel",
+        "label": "Kneel beside her, and say nothing about your shoulder",
+        "preview": "There is nothing to say that she has not heard.",
+        "aftermath": "You hold the arm against you with the other and get down on the boards. She does not look at you. After a time she shifts the ledger to one side and, without a word, takes off her felt strip and ties your wrist to your belt with it, to keep the shoulder still, in a neat flat knot.\n\nSomebody taught her to bind up accounts that way.",
+        "outcomeSuccessNode": "event5_war_after",
+        "effects": {
+          "health": -15,
+          "npc.lady_ysolde_marrow.status": "dead",
+          "npc.corenna_marrow.trust": 1,
+          "run_history": "Could not lift the beam that killed Lady Ysolde Marrow"
+        }
+      },
+      {
+        "id": "succession_death_truth",
+        "label": "Tell her the truth: you could not lift it",
+        "preview": "Say the plain thing.",
+        "aftermath": "@Corenna: I know. I was there. I had the other end.\n\nShe looks at your arm, hanging, and at her own hands, which are open across both palms.\n\n@Corenna: We neither of us could. I should like that written down somewhere. That two people tried, and it was too heavy, and that was all it was. Everything else that is said about her will be cleverer than that, and less true.",
+        "outcomeSuccessNode": "event5_war_after",
+        "effects": {
+          "health": -15,
+          "npc.lady_ysolde_marrow.status": "dead",
+          "npc.corenna_marrow.trust": 2,
+          "run_history": "Could not lift the beam that killed Lady Ysolde Marrow"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_war_after",
+    "illustrationId": null,
+    "narrative": "The doors open forty minutes after they closed. He has it timed.\n\nThey lay the dead out in the yard in rows, on doors taken off the Hall's own hinges, since there is nothing else flat enough. A clerk walks the rows with a slate. Nan Pellow comes down from her tower with a basket and goes along after him, laying a strip of felt on each chest, because nobody else has thought what to do.\n\nThe Regent-Marshal finds you at the pump. His sleeve is torn and there is somebody's blood on his collar. He stands to attention to say it.\n\n@Halvern: Thirty-one. Nineteen soldiers. Twelve from the gallery. Two of the twelve were under ten years old. The city did not burn. No fire was reported in any ward.\n\n@Halvern: I do not offer that as a defence. I offer it as the figure. You are entitled to it.\n\nHe has Folder Twelve under his arm. He holds it a moment, and then puts it in your hands.\n\n@Halvern: It is three lines. I should like one person who was inside to have read them. When there is a sovereign, or a court, I shall lay it before them myself, and I shall not plead. There is no form for what I ought to say to you. I have looked.\n\nHe waits. He is not asking to be forgiven. He is waiting, you realise, to be told what he is by someone with standing, so that it can be entered.",
+    "narrativeVariants": {
+      "flags.event5_tobias_dismissed == true": "The doors open forty minutes after they closed. He has it timed.\n\nThey lay the dead out in the yard in rows, on doors taken off the Hall's own hinges, since there is nothing else flat enough. A clerk walks the rows with a slate. Nan Pellow comes down from her tower with a basket and goes along after him, laying a strip of felt on each chest, because nobody else has thought what to do.\n\nIn the third row lies Tobias Aldric, with his neat mourning-bow still tied. Somebody has put a coat over him. A very good coat. You told him to be quiet at the wake, and he went and stood with the Marrows, and that is where the first bolt found him. He did not believe in her claim. He only wanted to be standing somewhere he was made room for.\n\nThe Regent-Marshal finds you at the pump. His sleeve is torn and there is somebody's blood on his collar. He stands to attention to say it.\n\n@Halvern: Thirty-one. Nineteen soldiers. Twelve from the gallery. Two of the twelve were under ten years old. The city did not burn. No fire was reported in any ward.\n\n@Halvern: I do not offer that as a defence. I offer it as the figure. You are entitled to it.\n\nHe has Folder Twelve under his arm. He holds it a moment, and then puts it in your hands.\n\n@Halvern: It is three lines. I should like one person who was inside to have read them. When there is a sovereign, or a court, I shall lay it before them myself, and I shall not plead. There is no form for what I ought to say to you. I have looked.\n\nHe waits. He is not asking to be forgiven. He is waiting, you realise, to be told what he is by someone with standing, so that it can be entered."
+    },
+    "choices": [
+      {
+        "id": "succession_after_both",
+        "label": "\"You are a murderer who kept the city standing. Enter both.\"",
+        "condition": "flags.event5_tobias_dismissed == false",
+        "preview": "Tell him what he is. All of it.",
+        "aftermath": "@Halvern: Both. Yes.\n\nHe takes out a pencil stub, there at the pump, and writes it on the cover of the folder in your hands, under the number. Both words, the hour, and your name as witness.\n\n@Halvern: Thank you. I had only been able to arrive at the second half by myself.\n\nHe salutes. Not you. The rows. Then he goes to help the clerk with the slate, since the clerk has got to the children and stopped.",
+        "outcomeSuccessNode": "event5_unfelting",
+        "effects": {
+          "npc.halvern_cotte.trust": -3,
+          "reputation.honor": 1,
+          "run_history": "Named the Regent-Marshal a murderer who saved the city"
+        }
+      },
+      {
+        "id": "succession_after_sum",
+        "label": "\"I would have done the sum the same. I could never have dropped my hand.\"",
+        "condition": "flags.event5_tobias_dismissed == false",
+        "preview": "The honest answer, and not a kind one to yourself.",
+        "aftermath": "@Halvern: No. Most would not.\n\nHe says it without pride.\n\n@Halvern: That is why there is a Regent-Marshal, and why he is not liked, and why he ought to be hanged from time to time to keep the office honest. I would put that in a folder if I could think where to file it.\n\nHe looks at the rows. For the first time since you met him his hands are not doing anything.\n\n@Halvern: An old woman in the keep told me once that I had better handwriting than she did. I did not understand her until today.",
+        "outcomeSuccessNode": "event5_unfelting",
+        "effects": {
+          "npc.halvern_cotte.trust": 1,
+          "reputation.infamy": 1,
+          "run_history": "Told the Regent-Marshal his arithmetic was right"
+        }
+      },
+      {
+        "id": "succession_after_both_t",
+        "label": "\"You are a murderer who kept the city standing. Enter both.\"",
+        "condition": "flags.event5_tobias_dismissed == true",
+        "preview": "Tell him what he is. All of it.",
+        "aftermath": "@Halvern: Both. Yes.\n\nHe takes out a pencil stub, there at the pump, and writes it on the cover of the folder in your hands, under the number. Both words, the hour, and your name as witness.\n\n@Halvern: Thank you. I had only been able to arrive at the second half by myself.\n\nHe salutes. Not you. The rows. Then he goes to help the clerk with the slate, since the clerk has got to the children and stopped.",
+        "outcomeSuccessNode": "event5_unfelting",
+        "effects": {
+          "npc.halvern_cotte.trust": -3,
+          "reputation.honor": 1,
+          "npc.cousin_tobias.status": "dead",
+          "run_history": "Named the Regent-Marshal a murderer who saved the city"
+        }
+      },
+      {
+        "id": "succession_after_sum_t",
+        "label": "\"I would have done the sum the same. I could never have dropped my hand.\"",
+        "condition": "flags.event5_tobias_dismissed == true",
+        "preview": "The honest answer, and not a kind one to yourself.",
+        "aftermath": "@Halvern: No. Most would not.\n\nHe says it without pride.\n\n@Halvern: That is why there is a Regent-Marshal, and why he is not liked, and why he ought to be hanged from time to time to keep the office honest. I would put that in a folder if I could think where to file it.\n\nHe looks at the rows. For the first time since you met him his hands are not doing anything.\n\n@Halvern: An old woman in the keep told me once that I had better handwriting than she did. I did not understand her until today.",
+        "outcomeSuccessNode": "event5_unfelting",
+        "effects": {
+          "npc.halvern_cotte.trust": 1,
+          "reputation.infamy": 1,
+          "npc.cousin_tobias.status": "dead",
+          "run_history": "Told the Regent-Marshal his arithmetic was right"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_unfelting",
+    "illustrationId": null,
+    "narrative": "By the old custom the bells come out of their coats at sundown on the day there is a name to ring.\n\nYou climb the palace tower because Nan Pellow, passing you in the yard with a knife in her belt, says she could use somebody to hold the lantern. Two hundred and eleven steps. The Great Tom hangs in the dark like a house.\n\n@Nan: Six letters. A, L, D, R, I, C. Same as the last. I'd have liked a change, between ourselves, for the practice. But it rings sweet.\n\nShe puts the knife to the lacing at the back of the clapper's coat and draws it down in one pull. The felt falls away into the dark and lands on the bell-chamber floor with a sound like a dropped glove.\n\nThen she lays her hand on the wheel and nods to her ringers, and the Great Tom speaks. Not a thud. A note, bronze and enormous, that you feel in your back teeth and in the stone under your feet. Below, tower after tower takes it up as the wardens cut the coats away, forty-one of them, the whole city opening its mouth.\n\nIn the streets people are untying their wrists.\n\n@Nan: Burn it or keep it. That's the rule. You'll know which.",
+    "narrativeVariants": {
+      "flags.succession_crisis_outcome == 'marrow_ascends'": "By the old custom the bells come out of their coats at sundown on the day there is a name to ring.\n\nYou climb the palace tower because Nan Pellow, passing you in the yard with a knife in her belt, says she could use somebody to hold the lantern. Two hundred and eleven steps. The Great Tom hangs in the dark like a house.\n\n@Nan: Six letters. M, A, R, R, O, W. Same count as the last, and two R's together, which is a pig to ring. But first I've an order from the chair. One stroke, in the coat. For a Maud.\n\n@Nan: I knew of a Maud. Everybody my age did. We weren't to say.\n\nShe lays her hand on the wheel and the Great Tom thuds once, soft, in its felt, over the whole city. Nobody below knows what it is for. A few old people on the fish steps stop walking.\n\nThen she puts the knife to the lacing at the back of the clapper's coat and draws it down in one pull. The felt falls away into the dark. And the Great Tom speaks. Not a thud. A note, bronze and enormous, that you feel in your back teeth and in the stone under your feet. Below, tower after tower takes it up, forty-one of them, the whole city opening its mouth.\n\nIn the streets people are untying their wrists.\n\n@Nan: Burn it or keep it. That's the rule. You'll know which.",
+      "flags.succession_crisis_outcome == 'regency_council'": "By the old custom the bells come out of their coats at sundown on the day there is a name to ring.\n\nYou climb the palace tower because Nan Pellow, passing you in the yard with a knife in her belt, says she could use somebody to hold the lantern. Two hundred and eleven steps. The Great Tom hangs in the dark like a house.\n\n@Nan: I told them you can't ring a committee. So the Herald went and found a binding. He would. One stroke for each chair, he says, and none for the stool. Seven.\n\nShe puts the knife to the lacing at the back of the clapper's coat and draws it down in one pull. The felt falls away into the dark.\n\nThe Great Tom speaks seven times. Not a thud. A note, bronze and enormous, that you feel in your back teeth. Between strokes there is a long gap, and in the gaps you can hear the city counting. At the seventh an argument starts on the fish steps about whether there ought to have been eight.\n\n@Nan: They'll be at that a week. Good. It's when they stop arguing about the count that I'd worry.\n\nBelow, tower after tower takes it up, forty-one of them, the whole city opening its mouth.\n\nIn the streets people are untying their wrists.\n\n@Nan: Burn it or keep it. That's the rule. You'll know which.",
+      "flags.succession_crisis_outcome == 'civil_war'": "Nobody gives the order to take the bells out of their coats. There is no name to ring.\n\nYou climb the palace tower anyway, at sundown, because Nan Pellow, passing you in the yard with an empty basket, says she could use somebody to hold the lantern. Two hundred and eleven steps. The Great Tom hangs in the dark like a house.\n\n@Nan: Thirty-one. I did the old man's fifty-two. I can do thirty-one.\n\nShe does not cut the felt. She lays her hand on the wheel and the bell begins to strike in its coat, one a minute, soft as a fist in a pillow. One for each of the doors in the yard. Below, in the dusk, you can see the gates being closed, the Fourth on one and the Ninth on another, and nobody in the streets at all.\n\n@Nan: You can't hear it past the walls, like this. That's the trouble with felt. The whole country is going to war over what happened in this town today, and not one of them will have heard us ring for it.\n\nAt thirty-one she takes her hand off the wheel.\n\n@Nan: The custom says burn the strip when there's a new name. There isn't one. Nobody has ever had to wear it this long. Burn it or keep it. You'll have to make your own rule."
+    },
+    "choices": [
+      {
+        "id": "succession_felt_burn",
+        "label": "Burn your strip at Nan's lantern",
+        "preview": "Whatever was owed is paid.",
+        "aftermath": "It does not flare. Felt smoulders, and stinks of sheep, and curls up on itself like a leaf. You hold it by the corner until it reaches your fingers, and then you let it go down the dark of the tower after the rest.\n\n@Nan: That's him done, then.\n\nWhatever you owed a small man in a nightcap, you have paid, or you have decided you owed him nothing. You go down the two hundred and eleven steps with a bare wrist. It feels cold for about a day.",
+        "outcomeSuccessNode": "event5_coda",
+        "effects": {
+          "run_history": "Burned the mourning strip for King Aldric III"
+        }
+      },
+      {
+        "id": "succession_felt_keep",
+        "label": "Keep it",
+        "preview": "If he was ever good to you. Or for some other reason.",
+        "aftermath": "You pull the knot tighter.\n\n@Nan: That's three I know of, then. Me, the old groom, and you.\n\nShe does not ask what he did for you. Perhaps he asked you the price of onions and was ashamed of the answer. Perhaps it is not for him at all. A strip of black felt does not say whose it is, and that is the use of it.\n\nYou will find it on your wrist weeks from now, on some road, greasy and frayed, and for a moment not know what it is.",
+        "outcomeSuccessNode": "event5_coda",
+        "effects": {
+          "world_flags.event5_felt_kept": true,
+          "run_history": "Kept the mourning strip for King Aldric III"
+        }
+      },
+      {
+        "id": "succession_felt_give",
+        "label": "Give it to Nan, for the next bell that needs a coat",
+        "preview": "There is always a next one.",
+        "aftermath": "@Nan: For the next one.\n\nShe turns it over in her leather palm.\n\n@Nan: There's always a next one. I've sewn five kings shut and I'll likely do a sixth. I come of long-lived people.\n\nShe tucks it in her basket. In some year not yet come, your strip of felt will be stitched into a clapper's coat in one of forty-one towers, and will keep a city quiet while somebody else's father dies. It is an odd thing to have a share in. You find you do not mind.",
+        "outcomeSuccessNode": "event5_coda",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "run_history": "Gave the mourning strip back to the bell-warden"
+        }
+      }
+    ]
   },
   {
     "sceneId": "event5_coda",
     "illustrationId": null,
-    "narrative": "The realm has a new balance of power, not peace. On the western horizon, ships from across the Salt Sea are reported where no trading fleet should be.",
-    "narrativeVariants": {"flags.succession_crisis_outcome == 'civil_war'": "The realm has a new balance of power, not peace. Its army is divided, its gates are closed, and ships from across the Salt Sea are reported where no trading fleet should be."},
+    "narrative": "The Capital goes back to work. That is what a safe answer buys: bakers up at the proper hour, by a bell that rings.\n\nThe balance, as the taverns tell it: an Aldric in the chair, still learning how to sit in it. A Lady Marrow who bowed and went home to her accounts and has not been seen to mind. An army in one piece, both regiments paid on the first of the month by the same clerk. The realm is as whole as it was a week ago. Nobody would call that strong.\n\nOn the third morning a rider comes in by the western gate on a horse that has been ridden too hard. By noon the fish steps have it. Sails, off the Salt Sea coast, where no trading fleet should be. Black ones. More than anyone stayed to count.\n\nThe bells ring the hour over it, clear, as if nothing were the matter.",
+    "narrativeVariants": {
+      "flags.succession_crisis_outcome == 'civil_war'": "The Capital does not go back to work. The gates are shut, the Fourth holding the east and the Ninth the palace, and each has sent riders to its own lords in the country. Thirty-one doors have been buried. Nobody has rehung the Hall.\n\nThe balance, such as it is: no sovereign. A Regent-Marshal under his own arrest, who still signs the bread ration because nobody else knows how. A Marrow claim and an Aldric claim, each with half an army, each waiting for the other to move first. The realm is in two pieces that have not yet agreed where the break runs.\n\nOn the third morning a rider comes to the western gate on a horse that has been ridden too hard, and has to shout his news up at the wall, because nobody will open to him. Sails, off the Salt Sea coast, where no trading fleet should be. Black ones. More than anyone stayed to count.\n\nOn the wall, two regiments hear it at the same moment and look at one another. In the towers the bells thud the hour, in their coats, for nobody.",
+      "flags.succession_crisis_outcome == 'marrow_ascends'": "The Capital goes back to work. There is a carpenter on a ladder at the west gallery door, and he has been there three days, because the frame turned out to be rotten all the way up.\n\nThe balance, as the taverns tell it: a Queen with her costings, obeyed quickly and not yet loved. An Aldric party with no Aldric willing to lead it. The Ninth on the river wall, facing outward, sullen and paid. Gravel carts are already going north on the Hollow road. The realm is in one piece. It has changed hands, and it is watching the new hands closely.\n\nOn the third morning a rider comes in by the western gate on a horse that has been ridden too hard. By noon the fish steps have it. Sails, off the Salt Sea coast, where no trading fleet should be. Black ones. More than anyone stayed to count.\n\nThe bells ring the hour over it, clear, as if nothing were the matter.",
+      "flags.succession_crisis_outcome == 'regency_council'": "The Capital goes back to work, and so, to general astonishment, does the council. It sits every morning with the gallery open. Bread is sold on the stair.\n\nThe balance, as the taverns tell it: seven chairs and a stool. Nobody satisfied and nobody shut out. Lady Marrow outvoted on salt and carrying the vote on gravel. An army paid by a clerk who answers to all seven and so, the sergeants say, to none. The realm has never been so nearly of one mind, nor so slow about saying what it is.\n\nOn the third morning a rider comes in by the western gate on a horse that has been ridden too hard. By noon the fish steps have it. Sails, off the Salt Sea coast, where no trading fleet should be. Black ones. More than anyone stayed to count.\n\nBy a quarter past noon the council has moved that the matter be debated. The bells ring the hour over it, clear, as if nothing were the matter."
+    },
     "choices": [
-      {"id":"succession_to_tally","label":"It is shearing-time in the hills. Go north first, to Lowfold, and hear the count","condition":"flags.dragon_of_skell == 'resolved'","preview":"A long way round. Somebody may be watching the road.","outcomeSuccessNode":"dragon_tally_road","effects":{"run_history":"Went north to Lowfold for the Tally before answering the realm"}},
-      {"id":"succession_royal_vigil","label":"Keep vigil with Aldous before the realm calls you away","condition":"origin.royal == true","outcomeSuccessNode":"royal_last_vigil","effects":{"run_history":"Kept a final Capital vigil with Ser Aldous"}},
-      {"id":"succession_to_invasion","label":"Travel west toward the strange sails","condition":"origin.royal == false","outcomeSuccessNode":"event6_strange_sails","effects":{"run_history":"Travelled west as strange ships gathered beyond the Salt Sea"}}
+      {
+        "id": "succession_to_tally",
+        "label": "It is shearing-time in the hills. Go north first, to Lowfold, and hear the count",
+        "condition": "flags.dragon_of_skell == 'resolved'",
+        "preview": "A long way round. Somebody may be watching the road.",
+        "outcomeSuccessNode": "dragon_tally_road",
+        "effects": {
+          "run_history": "Went north to Lowfold for the Tally before answering the realm"
+        }
+      },
+      {
+        "id": "succession_royal_vigil",
+        "label": "Keep vigil with Aldous before the realm calls you away",
+        "condition": "origin.royal == true",
+        "preview": "One more night in the palace chapel.",
+        "outcomeSuccessNode": "royal_last_vigil",
+        "effects": {
+          "run_history": "Kept a final Capital vigil with Ser Aldous"
+        }
+      },
+      {
+        "id": "succession_to_invasion",
+        "label": "Travel west toward the strange sails",
+        "condition": "origin.royal == false",
+        "preview": "Whatever the Capital decided, the sea has not been told.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Travelled west as strange ships gathered beyond the Salt Sea",
+          "world_flags.road_to": "event6_strange_sails"
+        }
+      }
     ]
   }
 ]

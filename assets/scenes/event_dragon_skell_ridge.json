@@ -1356,10 +1356,11 @@
         "label": "Tell him what happened on Skell Ridge, as it happened",
         "preview": "One true telling, before the story sets.",
         "aftermath": "He hears you out, reins slack in his hands. At the end he is quiet.\n\n@Carter: That's not how they're telling it in the taprooms.\n\nNo. But now there is one carter on one road who will tell it your way, and stories are counted like sheep: one at a time.",
-        "outcomeSuccessNode": "event4_cough",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "reputation.honor": 1,
-          "run_history": "Left Skell Ridge behind and came down into the Hollow Reaches"
+          "run_history": "Left Skell Ridge behind and came down into the Hollow Reaches",
+          "world_flags.road_to": "event4_cough"
         }
       },
       {
@@ -1367,9 +1368,10 @@
         "label": "Ask him about the cough instead",
         "preview": "The ridge is behind you. This is ahead.",
         "aftermath": "@Carter: Dry, at first. Then not. They say an old fellow who mends wheels is laid up with it at the inn on the causeway, and the elder there's no better.\n\nAn old man who mends wheels. You know one on these roads, and the thought goes into you like a splinter.",
-        "outcomeSuccessNode": "event4_cough",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
-          "run_history": "Left Skell Ridge behind and came down into the Hollow Reaches"
+          "run_history": "Left Skell Ridge behind and came down into the Hollow Reaches",
+          "world_flags.road_to": "event4_cough"
         }
       }
     ]

@@ -33,15 +33,16 @@ class Battle {
       attributeModifier(hero.attributes[attribute] ?? 10);
   int get _fighting => max(_mod('strength'), _mod('dexterity'));
 
-  /// Hit on d20 + the better of strength/dexterity. A guard taken last
+  /// Hit on d20 + 2 (the hero is armed and has done this before) + the
+  /// better of strength/dexterity. A guard taken last
   /// turn gives +4: you watched how they move.
   void strike() {
     if (over) return;
     final roll = _d(20);
-    final total = roll + _fighting + (_opening ? 4 : 0);
+    final total = roll + 2 + _fighting + (_opening ? 4 : 0);
     _opening = false;
     if (roll == 20 || total >= enemy.defense) {
-      var damage = max(1, _d(8) + _fighting);
+      var damage = max(1, _d(8) + 2 + _fighting);
       if (roll == 20) damage *= 2;
       enemyHp = max(0, enemyHp - damage);
       log.add(roll == 20
@@ -69,7 +70,7 @@ class Battle {
   /// Dexterity against the enemy's reach. Failing costs a free hit.
   void flee() {
     if (over) return;
-    if (_d(20) + _mod('dexterity') >= 8 + enemy.attack) {
+    if (_d(20) + _mod('dexterity') >= 5 + enemy.attack) {
       fled = true;
       log.add('You break away and run.');
     } else {
@@ -80,7 +81,7 @@ class Battle {
 
   void _enemyTurn() {
     final total = _d(20) + enemy.attack;
-    final defense = 10 + _mod('dexterity') + (_guarding ? 2 : 0);
+    final defense = 12 + _mod('dexterity') + (_guarding ? 3 : 0);
     if (total >= defense) {
       var damage =
           enemy.minDamage + _random.nextInt(enemy.maxDamage - enemy.minDamage + 1);

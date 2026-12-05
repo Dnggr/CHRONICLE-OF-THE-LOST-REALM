@@ -1648,9 +1648,10 @@
         "condition": "origin.royal == false",
         "preview": "Whatever is behind that curtain, the whole realm is about to stand outside it.",
         "aftermath": "You fall in behind the carriage's dust, a long way behind. There are others on the road doing the same: a notary on a mule, two priests, a woman selling mourning ribbon who has clearly made up her mind about how this ends.\n\nNobody is hurrying. Nobody wants to be the first to arrive at a door like that.",
-        "outcomeSuccessNode": "event5_kings_health",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
-          "run_history": "Travelled to the Capital as the succession crisis began"
+          "run_history": "Travelled to the Capital as the succession crisis began",
+          "world_flags.road_to": "event5_kings_health"
         }
       }
     ]

@@ -5,14 +5,14 @@
     "arcTitle": "Arc IV · The Sun Temple Schism",
     "nodeType": "world",
     "illustrationId": null,
-    "narrative": "The old precinct gate hangs by its top hinge. Somebody has propped the low corner on a brick so that it will still swing, and somebody sweeps the arc where it drags.\n\nBeyond it there is more sky than a city ought to have. The Sun Temple burned twenty years ago and nothing has been put up since. Forty-nine pillar stumps stand in seven rows of seven, black to the height of a man. Between them the flagstones are clean. Not tidy. Clean, the way a kitchen floor is clean, with the joints picked out.\n\nA woman is standing where the altar was. She came from the reading under the corn-hall arch, where no name was called for her and no letter came down off the pile. She has a horn spoon in her fist. At her feet, on the bare stone, small things lie in no order: a knot of thread, a clay marble, a child's shoe, a plain deal box tied with twine, a heel of bread. She looks at them for a long time. Then she stoops and sets the spoon down among them, and stays stooped, as if it might yet be taken back up.\n\nAn old man with a birch broom is working along the row toward her. When he reaches the small things he does not stop sweeping. He sweeps round each one, close, the way a barber goes round a mole.\n\nBehind him walks a thin figure in a coat the colour of a cold grate, talking in a voice like a rasp on a board.\n\n@Ash-Speaker: Three days, Bellik. Twenty years and a day. The clerks strike it off the roll whether we bury it or not.\n\n@Bellik: You don't bury a thing that was murdered. Not till somebody has answered for it. Any child knows that.\n\n@Ash-Speaker: I know it's dead. That's all a funeral asks.\n\nThe broom does not miss a stroke.",
+    "narrative": "The old precinct gate hangs by its top hinge, and somebody sweeps the arc where it drags.\n\nBeyond it there is more sky than a city ought to have. The Sun Temple burned twenty years ago and nothing has been put up since. Forty-nine pillar stumps stand in seven rows of seven, black to the height of a man. Between them the flagstones are swept clean, the joints picked out.\n\nA woman stands where the altar was. She came from the reading at the corn-hall, where no name was called for her. She has a horn spoon in her fist. At her feet small things lie in no order: a knot of thread, a clay marble, a child's shoe, a plain deal box tied with twine, a heel of bread. She stoops and sets the spoon down among them, and stays stooped, as if she might yet take it back.\n\nAn old man with a birch broom is working down the row toward her. He sweeps round each of the small things, close, the way a barber goes round a mole.\n\nBehind him walks a thin figure in a coat the colour of a cold grate.\n\n@Ash-Speaker: Three days, Bellik. Twenty years and a day, and the clerks strike it off the roll, buried or not.\n\n@Bellik: You don't bury a thing that was murdered. Not till somebody has answered for it. Any child knows that.\n\n@Ash-Speaker: I know it's dead. That's all a funeral asks.\n\nThe broom does not miss a stroke.",
     "narrativeVariants": {
-      "flags.sun_temple_destroyed == true": "The old precinct gate hangs by its top hinge. Somebody has propped the low corner on a brick so that it will still swing, and somebody sweeps the arc where it drags.\n\nBeyond it there is more sky than a city ought to have. The Sun Temple burned twenty years ago, and you have known who burned it since before you could read. Every child your age did. Nothing has been put up since. Forty-nine pillar stumps stand in seven rows of seven, black to the height of a man. Between them the flagstones are clean. Not tidy. Clean, the way a kitchen floor is clean, with the joints picked out.\n\nA woman is standing where the altar was. She came from the reading under the corn-hall arch, where no name was called for her and no letter came down off the pile. She has a horn spoon in her fist. At her feet, on the bare stone, small things lie in no order: a knot of thread, a clay marble, a child's shoe, a plain deal box tied with twine, a heel of bread. She looks at them for a long time. Then she stoops and sets the spoon down among them, and stays stooped, as if it might yet be taken back up.\n\nAn old man with a birch broom is working along the row toward her. When he reaches the small things he does not stop sweeping. He sweeps round each one, close, the way a barber goes round a mole.\n\nBehind him walks a thin figure in a coat the colour of a cold grate, talking in a voice like a rasp on a board.\n\n@Ash-Speaker: Three days, Bellik. Twenty years and a day. The clerks strike it off the roll whether we bury it or not.\n\n@Bellik: You don't bury a thing that was murdered. Not while it's unsettled who let him do it. Any child knows that.\n\n@Ash-Speaker: I know it's dead. That's all a funeral asks.\n\nThe broom does not miss a stroke. On the gatepost behind you, somebody has chalked six words in a careful hand, the same six a mason cut on the hill above your village: _here he knelt, before the end._ There is a wet rag over the old man's belt, grey with chalk. He has plainly wiped those words off before. Somebody plainly puts them back."
+      "flags.sun_temple_destroyed == true": "The old precinct gate hangs by its top hinge, and somebody sweeps the arc where it drags.\n\nBeyond it there is more sky than a city ought to have. The Sun Temple burned twenty years ago. You have known who burned it since before you could read. Forty-nine pillar stumps stand in seven rows of seven, black to the height of a man. Between them the flagstones are swept clean, the joints picked out.\n\nA woman stands where the altar was. She came from the reading at the corn-hall, where no name was called for her. She has a horn spoon in her fist. At her feet small things lie in no order: a knot of thread, a clay marble, a child's shoe, a plain deal box tied with twine, a heel of bread. She stoops and sets the spoon down among them, and stays stooped, as if she might yet take it back.\n\nAn old man with a birch broom is working down the row toward her. He sweeps round each of the small things, close, the way a barber goes round a mole.\n\nBehind him walks a thin figure in a coat the colour of a cold grate.\n\n@Ash-Speaker: Three days, Bellik. Twenty years and a day, and the clerks strike it off the roll, buried or not.\n\n@Bellik: You don't bury a thing that was murdered. Not while it's unsettled who let him do it.\n\n@Ash-Speaker: I know it's dead. That's all a funeral asks.\n\nThe broom does not miss a stroke. On the gatepost somebody has chalked six words, the same six a mason cut on the hill above your village: _here he knelt, before the end._ The old man's belt-rag is grey with chalk. He has wiped them off before. Somebody puts them back."
     },
     "choices": [
       {
         "id": "schism_hear_bellik",
-        "label": "A second broom is leaning on a pillar. Take it, and take the next row",
+        "label": "Take the second broom from the pillar, and take the next row",
         "preview": "Work first. He will talk or he will not.",
         "outcomeSuccessNode": "event3_sweeping",
         "effects": {
@@ -34,7 +34,7 @@
       },
       {
         "id": "schism_leave_ruin",
-        "label": "Leave the two of them to it. Go and stand near the woman with the spoon",
+        "label": "Leave the two of them to it. Stand near the woman with the spoon",
         "preview": "She looks as if nobody has told her how this is done.",
         "outcomeSuccessNode": "event3_offerings",
         "effects": {
@@ -131,7 +131,7 @@
     "choices": [
       {
         "id": "offer_tell_custom",
-        "label": "Tell her how it was done where you come from: you set it down, and you do not look back at it",
+        "label": "Tell her the custom at home: set it down, and do not look back",
         "preview": "It is the only rule you ever heard.",
         "aftermath": "@Ansa: Not look back.\n\nShe tries it. She gets four paces, and you watch her shoulders with the effort of it, and at the fifth she looks back.\n\n@Ansa: Well. I've never done as I was told. He gets that from me.\n\nShe has said _gets_, and heard herself, and for a moment is almost pleased. At the gate behind you both, iron-shod wheels come in over the cobbles.",
         "outcomeSuccessNode": "event3_coffin",
@@ -141,7 +141,7 @@
       },
       {
         "id": "offer_tell_own",
-        "label": "Tell her you left something once, on a hill like this. Nobody answered. It was still right",
+        "label": "Tell her you left something once, on a hill like this. It was right",
         "preview": "You know something about this, as it happens.",
         "aftermath": "@Ansa: Nobody answered.\n\n@Ansa: No. I don't suppose they do.\n\nShe thinks about it with her whole face.\n\n@Ansa: What did you leave?\n\nYou tell her. She nods slowly. It is the nod of someone told a price that is fair.\n\n@Ansa: The thing you could least spare. Yes. He'd no other spoon.\n\nAt the gate behind you both, iron-shod wheels come in over the cobbles.",
         "condition": "flags.prologue_left_offering == true",
@@ -265,7 +265,7 @@
       },
       {
         "id": "kitchen_elf",
-        "label": "Go down to the end of the wall and ask the elf woman what she is waiting for",
+        "label": "Ask the elf woman at the wall's end what she is waiting for",
         "preview": "She has been here longer than the soup.",
         "outcomeSuccessNode": "event3_lore",
         "effects": {
@@ -322,7 +322,7 @@
     "choices": [
       {
         "id": "vault_look",
-        "label": "Do not answer yet. Look at the shelves as Sorne looks at spoons, for what is not there",
+        "label": "Do not answer yet. Look at the shelves for what is not there",
         "preview": "A keeper counts. Count with them.",
         "aftermath": "You go along the tags. Clapper. Chain. Sandal. Psalter. Every shelf is full to its ends, each thing a hand apart from the next, and the dust lies even over all of it.\n\nNot quite even.",
         "aftermathFailure": "You go along the tags. Clapper. Chain. Sandal. Psalter. You look until your eyes ache with the lamp, and what you see is a great many burnt things on shelves, each with its string.\n\n@Sorne: Well? What have you found?\n\nYou say: nothing. Sorne picks the lamp up again.\n\n@Sorne: And was that an honest answer, or only a true one?",
@@ -358,7 +358,7 @@
     "choices": [
       {
         "id": "dust_tell_no_one",
-        "label": "\"I have seen a box that size. I have told nobody, and that is how many I will tell.\"",
+        "label": "\"I have seen a box that size. I have told nobody, and never will.\"",
         "preview": "Say what you know, and what you will do with it.",
         "aftermath": "Sorne says nothing for the space of a long breath.\n\n@Sorne: And what do you want for that?\n\nNothing, you say.\n\n@Sorne: Nothing. Do you know I have been offered a deanery? A pension? A beating, twice? And you come down my stair after one bowl of soup and offer me nothing, for nothing.\n\nThey turn away to the shelf and move the psalter an inch, so that it covers the clean place.\n\n@Sorne: Don't ask me what is in it. Can you do that? It's the only thing I'll ever ask of you, and I am asking.\n\nYou go up into a night that smells of onions and cold stone. You sleep on a bench in the Lamp Kitchen with the other people who have nowhere to be.",
         "outcomeSuccessNode": "event3_rane",
@@ -428,14 +428,14 @@
   {
     "sceneId": "event3_rane",
     "illustrationId": null,
-    "narrative": "In the morning a serjeant with a stave is standing over your bench. He is quite polite about it. Serjeant Coyle. The Inquisitor would be obliged.\n\nThe table by the gate has one leg standing on a folded paper, to level it. The man behind it does not get up. He wears one glove, on the left hand.\n\n@Rane: Sit. There is no charge. I say so at the beginning, because I find people sit more easily. You slept in the Lamp Kitchen. Before that you went down the Keeper's stair, and were there some while. I have the hour.\n\n@Rane: There are three kinds of fire. There is the fire that falls, and the fire that is set, and the fire that is let. I have had twenty years to consider which this was. The first I do not accept. I will show you why.\n\nHe opens the book at the front. The first leaf is older than the rest and has been wet. It is a list in a round, careful hand, a child's hand or a teacher's. Eleven names are struck through. The twelfth is not.\n\n@Rane: The novices' roll. Lamp-Mother Edda went back in for it, so that the dead could be counted properly. She passed it out to me through the vestry window. I was sixteen. I have been counting properly ever since.\n\n@Rane: Forty-one. A fire that falls belongs to nobody. Am I to write that against forty-one names? _Cause: none._ There is no such entry. I have looked.\n\nHe turns the book round again and squares it to the table's edge.\n\n@Rane: Now. The Sun's Face was carried out that night. It was seen. And a thing that is carried out was known to need carrying. So there was one in that house who had warning, and saved a plate, and did not save Edda. I should like to put that to the Keeper with the thing itself lying on this table between us. You have been down the stair. Where is it kept?",
+    "narrative": "In the morning a serjeant with a stave stands over your bench, quite politely. Serjeant Coyle. The Inquisitor would be obliged.\n\nThe table by the gate stands with one leg on a folded paper. The man behind it, one glove on his left hand, does not get up.\n\n@Rane: Sit. There is no charge. People sit more easily for knowing it. You slept in the Lamp Kitchen. Before that you were some while down the Keeper's stair. I have the hour.\n\n@Rane: There are three kinds of fire: the fire that falls, the fire that is set, and the fire that is let. I have had twenty years to consider which this was. The first I do not accept.\n\nHe opens a book. The first leaf is older than the rest, and water-stained: a list in a careful hand. Eleven names are struck through. The twelfth is not.\n\n@Rane: The novices' roll. Lamp-Mother Edda went back in for it, so the dead could be counted properly. She passed it to me through the vestry window. I was sixteen. I have counted properly ever since.\n\n@Rane: Forty-one. A fire that falls belongs to nobody. Am I to write that against forty-one names? _Cause: none._ There is no such entry. I have looked.\n\n@Rane: The Sun's Face was carried out that night. It was seen. And a thing carried out was known to need carrying. So there was one in that house who had warning, and saved a plate, and did not save Edda. I should like to put that to the Keeper with the thing itself on this table. You have been down the stair. Where is it kept?",
     "narrativeVariants": {
-      "flags.sun_temple_destroyed == true": "In the morning a serjeant with a stave is standing over your bench. He is quite polite about it. Serjeant Coyle. The Inquisitor would be obliged.\n\nThe table by the gate has one leg standing on a folded paper, to level it. The man behind it does not get up. He wears one glove, on the left hand.\n\n@Rane: Sit. There is no charge. I say so at the beginning, because I find people sit more easily. You slept in the Lamp Kitchen. Before that you went down the Keeper's stair, and were there some while. I have the hour.\n\n@Rane: There are three kinds of fire. There is the fire that falls, and the fire that is set, and the fire that is let. The second we know. His face was on ha'penny prints. He is beyond my office now, and I do not waste ink on him. It is the third that I have had twenty years to consider.\n\nHe opens the book at the front. The first leaf is older than the rest and has been wet. It is a list in a round, careful hand, a child's hand or a teacher's. Eleven names are struck through. The twelfth is not.\n\n@Rane: The novices' roll. Lamp-Mother Edda went back in for it, so that the dead could be counted properly. She passed it out to me through the vestry window. I was sixteen. I have been counting properly ever since.\n\n@Rane: Forty-one. And one man with a torch, who is gone where I cannot summon him. Am I to write that and close the book? _Cause: a hero._ A man does not burn a god's house by himself. Somebody told him it deserved it. Somebody drew a bolt.\n\nHe turns the book round again and squares it to the table's edge.\n\n@Rane: Now. The Sun's Face was carried out that night. It was seen. And a thing that is carried out was known to need carrying. So there was one in that house who had warning, and saved a plate, and did not save Edda. I should like to put that to the Keeper with the thing itself lying on this table between us. You have been down the stair. Where is it kept?"
+      "flags.sun_temple_destroyed == true": "In the morning a serjeant with a stave stands over your bench, quite politely. Serjeant Coyle. The Inquisitor would be obliged.\n\nThe table by the gate stands with one leg on a folded paper. The man behind it, one glove on his left hand, does not get up.\n\n@Rane: Sit. There is no charge. People sit more easily for knowing it. You slept in the Lamp Kitchen. Before that you were some while down the Keeper's stair. I have the hour.\n\n@Rane: There are three kinds of fire: the fire that falls, the fire that is set, and the fire that is let. The second we know. He is beyond my office now. The third I have had twenty years to consider.\n\nHe opens a book. The first leaf is older than the rest, and water-stained: a list in a careful hand. Eleven names are struck through. The twelfth is not.\n\n@Rane: The novices' roll. Lamp-Mother Edda went back in for it, so the dead could be counted properly. She passed it to me through the vestry window. I was sixteen. I have counted properly ever since.\n\n@Rane: Forty-one. And one man with a torch, gone where I cannot summon him. Am I to close the book on that? _Cause: a hero._ A man does not burn a god's house alone. Somebody told him it deserved it. Somebody drew a bolt.\n\n@Rane: The Sun's Face was carried out that night. It was seen. And a thing carried out was known to need carrying. So there was one in that house who had warning, and saved a plate, and did not save Edda. I should like to put that to the Keeper with the thing itself on this table. You have been down the stair. Where is it kept?"
     },
     "choices": [
       {
         "id": "rane_lie",
-        "label": "\"I was shown every shelf. Cracked bells and old oil. That keeper saved nothing worth a table.\"",
+        "label": "\"I was shown every shelf. Cracked bells and old oil. Nothing worth a table.\"",
         "preview": "Lie to an Inquisitor, for somebody who has not asked you to.",
         "aftermath": "You say it flatly, a little bored. You put in the sandal and the psalter that dried into a loaf, because a liar would not think of those.\n\nHe listens with the pen lifted. Then he writes one word beside your name. Upside down, it looks like _nothing._\n\n@Rane: Cracked bells. Yes. That is what a poor house keeps.\n\nHe does not sound convinced. But he sounds like a man who has been told the same thing by a great many people and has, for today, run out of other places to put the question.",
         "aftermathFailure": "You say it flatly, a little bored. You put in the sandal and the psalter that dried into a loaf. It is good. You are rather proud of it.\n\nHe listens with the pen lifted. He does not write.\n\n@Rane: When you said _nothing_ you looked past my shoulder, at the ground. Not at the stair. People look toward what they are keeping safe. It is a kindness in them. I have always found it useful.\n\nHe nods to somebody behind you.",
@@ -451,7 +451,7 @@
       },
       {
         "id": "rane_nobody",
-        "label": "\"And if it did fall? If you look for twenty more years and it was nobody?\"",
+        "label": "\"And if you look twenty more years and it was nobody?\"",
         "preview": "Ask him about the entry he says does not exist.",
         "aftermath": "The pen stops.\n\n@Rane: Then forty-one people died of nothing, and a woman went back into a burning house to fetch me a list of them.\n\nHe says it in the same measured voice as all the rest. But he has taken his gloved hand off the table and put it in his lap, where you cannot see it.\n\n@Rane: I do not say it is impossible. I say I will not write it. Those are different things, and I am quite aware of which one I am doing.\n\n@Rane: You may go. I should prefer that you did.",
         "outcomeSuccessNode": "event3_rane_dismissed",
@@ -473,7 +473,7 @@
       },
       {
         "id": "rane_vampire_fatal",
-        "label": "Tell him what you are, to his face, and ask him where his proof is that the night folk did it",
+        "label": "Tell him what you are, and ask his proof the night folk did it",
         "preview": "He has hunted your kind for twenty years. He has men with staves. This would be the end of you.",
         "aftermath": "You tell him. You do it quietly, in the old form, the way one of your house names itself to an equal.\n\nHe does not shout. He closes the book and sets his pen parallel to it. In twenty years of certainty he has never once had one of you in front of him, in daylight, asking for evidence. For the space of a breath you see him look for it. You see him find there is none. It is the most honest moment of his life and it lasts no longer than that.\n\n@Rane: Serjeant.\n\nThere are six of them, and it is morning, and the gate has only the one hinge but they do not need it shut. The last thing you see is the old wet leaf of the roll, and a gloved hand flat on top of it, trembling.",
         "condition": "origin.vampire == true",
@@ -493,7 +493,7 @@
     "choices": [
       {
         "id": "dismissed_warn",
-        "label": "Find Sorne and say that the Inquisitor means to make a case out of the Sun's Face",
+        "label": "Warn Sorne that the Inquisitor means to make a case of the Sun's Face",
         "preview": "A keeper ought to know who is watching the stair.",
         "aftermath": "Sorne is scouring the pot with sand.\n\n@Sorne: Did you think I didn't know whose table faces my stair?\n\nThey scour.\n\n@Sorne: Twenty years he has needed it to be somebody. Did he tell you about the window? He tells everyone about the window. Do you know she handed that roll out to him and he _took it_? He took the paper, and not her hand. He was sixteen. What else would a boy take, with a thing held out to him?\n\n@Sorne: Has he ever told you that part?\n\nHe has not. Sorne rinses the pot. Nothing more is said, but that night you are given the bench nearest the cellar stair, and a second blanket.",
         "outcomeSuccessNode": "event3_night_vault",
@@ -565,7 +565,7 @@
       },
       {
         "id": "night_grate",
-        "label": "Let him get to the bottom. Then drop the grate, and be waiting for the lantern when he turns",
+        "label": "Let him reach the bottom. Drop the grate, and wait for his lantern",
         "preview": "Quick hands in the dark. If you fumble it he will be on top of you.",
         "aftermath": "The grate comes down with a clang that brings half the benches upright. He spins. The lantern swings wide on its ring, and you are already there, and you have it by the bail before he has finished turning.\n\nWithout the light he is a man in a cellar with forty jars of oil and no notion where the walls are. He stands very still. Then he sits down on the bottom step and coughs until you think he will bring up a lung.",
         "aftermathFailure": "The grate comes down with a clang that brings half the benches upright. He spins. You go for the lantern and get his wrist instead, and he is a soldier. Something very hard meets the side of your head.\n\nWhen you can see again you are lying on the vault floor with your cheek on the cold. The lantern is going away up the stair. The grate is standing open.",
@@ -581,7 +581,7 @@
       },
       {
         "id": "night_door",
-        "label": "Go down behind him, get your back against the shelves, and do not move for anything",
+        "label": "Go down behind him, back to the shelves, and do not move",
         "preview": "No skill in it. Only how much you can take.",
         "aftermath": "He turns with the lantern and finds you standing in front of the shelves with your arms out, like someone keeping geese off a garden.\n\nHe hits you. He does it twice, in the body, with skill, and you fold a little and stay where you are. He looks at you. He looks at the stair. He is weighing a great deal against two shillings.\n\nThen the cough takes him. He sits down on the bottom step with the lantern between his boots, and that is the end of it.",
         "aftermathFailure": "He turns with the lantern and finds you standing in front of the shelves with your arms out, like someone keeping geese off a garden.\n\nHe hits you. He does it twice, in the body, with skill, and the second one takes your legs away. You go down among the tags and strings. He steps over you without unkindness, as you might step over a sleeper, and you hear him going along the shelves.",
@@ -623,7 +623,7 @@
       },
       {
         "id": "caught_decoy",
-        "label": "Point to the gilt lamp-cover on the top shelf. \"Give him that to take to the serjeant.\"",
+        "label": "Point to the gilt lamp-cover. \"Give him that for the serjeant.\"",
         "preview": "It is brass. It is round. In a bad light it is worth two shillings.",
         "aftermath": "@Sorne: Do you think the Inquisitor can't tell brass?\n\nYou say you think the serjeant cannot, and the serjeant is the one who pays.\n\nSorne takes it down. It is a lamp-cover a foot across with the gilding gone in patches. They strike its tag out of the ledger with one line and write beside it, and you read over their shoulder: _given, to a man with a cough._\n\n@Garrow: Why would you?\n\n@Sorne: Why would I want you hanged for a plate?\n\nHe takes it under his smock like a stolen loaf. When he has gone Sorne stands with the pen in their hand.\n\n@Sorne: That was crooked. Have you done much of that?\n\nThey do not seem to mind the answer either way. It is dawn before you get up the stair, and somebody is sweeping.",
         "outcomeSuccessNode": "event3_lodge",
@@ -634,7 +634,7 @@
       },
       {
         "id": "caught_watch",
-        "label": "\"He came armed onto Temple ground with a copied key. March him up to the watch-house.\"",
+        "label": "\"He came armed with a copied key. March him to the watch-house.\"",
         "preview": "The law is the law. He is on a book already.",
         "aftermath": "@Sorne: And will the watch ask whose key he had?\n\nThey will not. You both know it. Garrow gets up when he is told to. He goes ahead of you up the stair with his hands behind him, though nobody has tied them. Then across the open ground and under the hanging gate, past a folding table that has no one at it yet.\n\nThe watch serjeant looks at the pale place on his shoulder and does not need to look at anything else.\n\nWhen you come back Sorne is putting the shelves straight and does not turn round.\n\n@Sorne: Is the ground safer now, would you say?\n\nIt is dawn. Somebody is sweeping.",
         "outcomeSuccessNode": "event3_lodge",
@@ -664,7 +664,7 @@
       },
       {
         "id": "gone_hurt_shelves",
-        "label": "Never mind your head. Pick up the bell clapper and put it back where it goes",
+        "label": "Never mind your head. Put the bell clapper back where it goes",
         "preview": "It is the one useful thing left to do.",
         "aftermath": "It is heavier than it looks. You set it on its shelf under its tag, and the vault tilts, and you find you are holding on to the upright.\n\n@Sorne: A hand to the left.\n\nYou move it a hand to the left. Sorne looks at it, and at you, and something in the small grey face gives a little.\n\n@Sorne: Go up. Can you manage the stair? Somebody up there has a salve. He makes it with my oil and thinks I don't know.\n\nAt the top it is grey dawn, and somebody is sweeping.",
         "condition": "flags.schism_finder_struck == true",
@@ -698,9 +698,9 @@
   {
     "sceneId": "event3_lodge",
     "illustrationId": null,
-    "narrative": "The sweeping stops when he sees you.\n\n@Bellik: You've not slept. Don't tell me you have. Come here.\n\nHis lodge is a lean-to against the one length of the old vestry wall that still stands. There is a bed-shelf, a stool, a pail with a new broom-head soaking in it so the birch will not split. There is a second cup on the shelf, clean, and turned upside down.\n\nHe sits you on the bed. He has barley water on the hob, and a salve in a horn that smells of comfrey.\n\n@Bellik: It's Temple oil in that. Twenty year old. Sorne lets me have a jar and thinks I don't know they know. Best thing for a bruise there is. Never did find out what it was best for before.\n\nHe looks you over as he would a floor. Where there is a bruise he finds it. Where there is none he works the salve into your neck and shoulders anyway, as a man rubs down a horse that has only been frightened. His hands are hard as hoof and surprisingly exact. He talks while he works, to the wall.\n\n@Bellik: I had the lamps. That was the under-sexton's. Forty in the nave, last thing, with the long snuffer. I did them that night. I've done them every night since, lying where you're sat. And I get forty. Twenty years I've gone down that nave in my head and I get forty every time.\n\nHe puts the stopper back in the horn.\n\n@Bellik: So it wasn't a lamp. So somebody came over the east wall with fire. You see that. It has to be that. Because if nobody came over the wall.\n\nHe does not finish. He turns the clean cup right way up, and looks at it, and turns it over again.\n\nOutside, boots are coming in at the gate. The young men, early. One of them has a length of chain over his shoulder, new, still blue from the smith. For the gate, Master Thorne. To hang it right.\n\nHe does not go out to them yet.",
+    "narrative": "The sweeping stops when he sees you.\n\n@Bellik: You've not slept. Don't tell me you have. Come here.\n\nHis lodge is a lean-to against the last standing length of vestry wall. There is a broom-head soaking in a pail, and a second cup on the shelf, clean, and turned upside down.\n\nHe sits you on the bed and opens a horn of comfrey salve.\n\n@Bellik: Temple oil, that. Sorne lets me have a jar and thinks I don't know they know. Best thing for a bruise there is.\n\nHe looks you over as he would a floor, and works the salve in where there is a bruise and where there is none, as a man rubs down a frightened horse. He talks to the wall.\n\n@Bellik: I had the lamps. That was the under-sexton's. Forty in the nave, last thing, with the long snuffer. I did them that night. I've done them every night since, in my head, lying where you're sat. Twenty years, and I get forty every time.\n\n@Bellik: So it wasn't a lamp. So somebody came over the east wall with fire. You see that. It has to be that. Because if nobody came over the wall.\n\nHe does not finish. He turns the clean cup right way up, looks at it, and turns it over again.\n\nOutside, the young men are coming in, early. One has a chain over his shoulder, still blue from the smith. For the gate, Master Thorne. To hang it right.\n\nHe does not go out to them yet.",
     "narrativeVariants": {
-      "flags.sun_temple_destroyed == true": "The sweeping stops when he sees you.\n\n@Bellik: You've not slept. Don't tell me you have. Come here.\n\nHis lodge is a lean-to against the one length of the old vestry wall that still stands. There is a bed-shelf, a stool, a pail with a new broom-head soaking in it so the birch will not split. There is a second cup on the shelf, clean, and turned upside down.\n\nHe sits you on the bed. He has barley water on the hob, and a salve in a horn that smells of comfrey.\n\n@Bellik: It's Temple oil in that. Twenty year old. Sorne lets me have a jar and thinks I don't know they know. Best thing for a bruise there is. Never did find out what it was best for before.\n\nHe looks you over as he would a floor. Where there is a bruise he finds it. Where there is none he works the salve into your neck and shoulders anyway, as a man rubs down a horse that has only been frightened. His hands are hard as hoof and surprisingly exact. He talks while he works, to the wall.\n\n@Bellik: I had the gate. Under-sexton keeps the gate after dusk. He came at lamp-lighting, on foot, by himself. I knew him. Every child knew him. My own mother had his face on a ha'penny print over the hob. He asked me civilly. He said he had business with the house. So I drew the bolt for him, and I held the gate, and he thanked me.\n\nHe puts the stopper back in the horn.\n\n@Bellik: He did kneel. That's true, what they chalk up. I watched him. A long while, where the small-gifts are now. Then he got up and did it.\n\n@Bellik: So somebody had told him things. Lies, about this house. Somebody sent him. You see that. It has to be that. Because if nobody sent him, then a good man looked at this place, and knelt, and made up his own mind. And I opened the gate.\n\nHe does not go on. He turns the clean cup right way up, and looks at it, and turns it over again.\n\nOutside, boots are coming in at the gate. The young men, early. One of them has a length of chain over his shoulder, new, still blue from the smith. For the gate, Master Thorne. To hang it right.\n\nHe does not go out to them yet."
+      "flags.sun_temple_destroyed == true": "The sweeping stops when he sees you.\n\n@Bellik: You've not slept. Don't tell me you have. Come here.\n\nHis lodge is a lean-to against the last standing length of vestry wall. There is a broom-head soaking in a pail, and a second cup on the shelf, clean, and turned upside down.\n\nHe sits you on the bed and opens a horn of comfrey salve.\n\n@Bellik: Temple oil, that. Sorne lets me have a jar and thinks I don't know they know. Best thing for a bruise there is.\n\nHe looks you over as he would a floor, and works the salve in where there is a bruise and where there is none, as a man rubs down a frightened horse. He talks to the wall.\n\n@Bellik: I had the gate. Under-sexton's, after dusk. He came at lamp-lighting, alone. I knew him. My own mother had his face on a ha'penny print over the hob. He said, civil, he had business with the house. So I drew the bolt, and held the gate, and he thanked me.\n\n@Bellik: He did kneel. That's true, what they chalk up. A long while, where the small-gifts are now. Then he got up and did it.\n\n@Bellik: So somebody had told him lies about this house. Somebody sent him. It has to be that. If nobody sent him, then a good man looked at this place, and knelt, and made up his own mind. And I opened the gate.\n\nHe turns the clean cup right way up, looks at it, and turns it over again.\n\nOutside, the young men are coming in, early. One has a chain over his shoulder, still blue from the smith. For the gate, Master Thorne. To hang it right.\n\nHe does not go out to them yet."
     },
     "choices": [
       {
@@ -748,7 +748,7 @@
     "choices": [
       {
         "id": "ash_say_it",
-        "label": "\"Then say that. The roof is gone. Let them hear how short the truth is.\"",
+        "label": "\"Say that. The roof is gone. Let them hear how short the truth is.\"",
         "preview": "Tell them to trust the people holding the lamps.",
         "aftermath": "@Ash-Speaker: And when they leave? For the man with the neck?\n\nSome will, you say.\n\n@Ash-Speaker: Most will.\n\nThey look at their hands. Then, unexpectedly, they smile. It makes them look about nineteen.\n\n@Ash-Speaker: Well. I've never had a full house. I wouldn't know what to do with one.\n\nTansy comes back at a run with a paper twist. The Speaker takes a horehound drop and holds the twist out to you, and you take one too. It tastes like a hedge. You stand there sucking sweets behind a shed. One of you is the founder of a religion.",
         "outcomeSuccessNode": "event3_mourning",
@@ -759,7 +759,7 @@
       },
       {
         "id": "ash_three",
-        "label": "\"Break it in three. Stop on _us_, then on _us_ again. Nobody can mishear that.\"",
+        "label": "\"Break it in three. Stop on _us_, then on _us_ again.\"",
         "preview": "It is a carpentry problem. Treat it as one.",
         "aftermath": "They look at you. Then they try it.\n\n@Ash-Speaker: We lay this house down, which sheltered us.\n\nBreath.\n\n@Ash-Speaker: And did not save us.\n\nBreath.\n\n@Ash-Speaker: And which we loved.\n\nEach one goes through whole. The silence between them is where the weight sits, and it is in the right place now.\n\n@Ash-Speaker: Three days I've fought that. Tansy will be furious. She wanted to shout the end.\n\nTansy, back with the paper twist, hears it once and is furious for roughly the time it takes to eat a horehound drop.\n\n@Tansy: It's better. I hate it. Do it again.",
         "outcomeSuccessNode": "event3_mourning",
@@ -770,7 +770,7 @@
       },
       {
         "id": "ash_hands",
-        "label": "\"People cannot hold a hole in the ground. Give them something to do with their hands.\"",
+        "label": "\"People cannot hold a hole. Give them something to do with their hands.\"",
         "preview": "A creed that short needs a custom to stand on.",
         "aftermath": "@Ash-Speaker: The lamps.\n\nBreath.\n\n@Ash-Speaker: That's what the lamps are. Something to hold. Tansy's idea. I took the credit.\n\nThey rub their throat.\n\n@Ash-Speaker: And the old ones. The small-gifts. People did that before there was a me. Nobody taught them. A fire, and then a child's shoe on the floor. I didn't found anything. I only came along and gave it a name.\n\nTansy comes back with the paper twist and catches the last of it.\n\n@Tansy: You said that out loud? To a _stranger_?\n\n@Ash-Speaker: It's all right. They've an honest face. Nobody would believe them.",
         "outcomeSuccessNode": "event3_mourning",
@@ -783,14 +783,14 @@
   {
     "sceneId": "event3_mourning",
     "illustrationId": null,
-    "narrative": "By the night of the Sitting-Up, grief has acquired pamphlets.\n\nThere are two. The printer's boy has sold out of both. One is headed WHAT THE ASH REMEMBERS and is mostly white paper, nine words to a line.\n\nThe other is headed THE UNANSWERED. It is a list: the forty-one, in order, and under them a ruled space where a few names have already been pencilled in. These are people somebody thinks should be asked questions.\n\nThe coffin stands open on its trestles where the altar was. Beside it is a dish of ash scraped from the altar-place. Bellik scraped it himself. If it was to be done, he said, it would not be done by somebody who would gouge the stone.\n\nThe custom is older than either sheet of paper. At a sitting-up, whoever speaks of the dead puts a pinch into the box. For a person it would be earth.\n\nSo all evening they speak. The ropewalker speaks of the dawn bell, which could be heard at the weighbridge. A Sweeper's grandmother speaks of the honey cakes at the feast of first light, and how the lamp-mothers always pretended not to see you take two. Inquisitor Rane stands at the edge of each group in turn, hatless, and smiles at neither.\n\n@Ash-Speaker: A story can be a shelter.\n\n@Bellik: Or a weapon, if cowards are holding it.\n\nToward midnight the dish comes round to you. That is custom too. The stranger speaks last, and it is called the road's word, because a stranger has no reason to flatter the dead. Both tables have gone quiet. Ansa Pell is watching you like someone who is waiting to be told which way to go. Whatever you say, it will be said again tomorrow, at a grave, by people who have got it slightly wrong.\n\nAnd at your elbow, pleasantly, quite low, is Serjeant Coyle.\n\n@Coyle: Thirty silver. Not for the thing. Only for the place.",
+    "narrative": "By the night of the Sitting-Up, grief has acquired pamphlets.\n\nThere are two, both sold out. One is headed WHAT THE ASH REMEMBERS and is mostly white paper, nine words to a line.\n\nThe other is headed THE UNANSWERED. It lists the forty-one, and under them a ruled space where a few names are already pencilled in. These are people somebody thinks should be asked questions.\n\nThe coffin stands open where the altar was. Beside it is a dish of ash Bellik scraped from the altar-place himself, so nobody would gouge the stone.\n\nThe custom is older than either sheet. Whoever speaks of the dead puts a pinch into the box. For a person it would be earth.\n\nAll evening they speak. The ropewalker remembers the dawn bell, heard at the weighbridge. A Sweeper's grandmother remembers the honey cakes at the feast of first light, and lamp-mothers pretending not to see you take two. Inquisitor Rane stands at the edge of each group, hatless, and smiles at neither.\n\n@Ash-Speaker: A story can be a shelter.\n\n@Bellik: Or a weapon, if cowards are holding it.\n\nToward midnight the dish comes to you. By custom the stranger speaks last. It is called the road's word: a stranger has no reason to flatter the dead. Both tables have gone quiet. Ansa Pell watches you, waiting to be told which way. Whatever you say will be said again tomorrow, at a grave, by people who have it slightly wrong.\n\nAt your elbow, pleasantly, quite low, is Serjeant Coyle.\n\n@Coyle: Thirty silver. Not for the thing. Only for the place.",
     "narrativeVariants": {
-      "flags.sun_temple_destroyed == true": "By the night of the Sitting-Up, grief has acquired pamphlets.\n\nThere are two. The printer's boy has sold out of both. One is headed WHAT THE ASH REMEMBERS and is mostly white paper, nine words to a line.\n\nThe other is headed THE UNANSWERED. It is a list: the forty-one, in order, and under them a ruled space where a few names have already been pencilled in. These are people somebody thinks sent him, or let him in, or were glad.\n\nThe coffin stands open on its trestles where the altar was. Beside it is a dish of ash scraped from the altar-place. Bellik scraped it himself. If it was to be done, he said, it would not be done by somebody who would gouge the stone.\n\nThe custom is older than either sheet of paper. At a sitting-up, whoever speaks of the dead puts a pinch into the box. For a person it would be earth.\n\nSo all evening they speak. The ropewalker speaks of the dawn bell, which could be heard at the weighbridge. A Sweeper's grandmother speaks of the honey cakes at the feast of first light, and how the lamp-mothers always pretended not to see you take two. Inquisitor Rane stands at the edge of each group in turn, hatless, and smiles at neither.\n\n@Ash-Speaker: A story can be a shelter.\n\n@Bellik: Or a weapon, if cowards are holding it.\n\nToward midnight the dish comes round to you. That is custom too. The stranger speaks last, and it is called the road's word, because a stranger has no reason to flatter the dead. Both tables have gone quiet. Ansa Pell is watching you like someone who is waiting to be told which way to go. Whatever you say, it will be said again tomorrow, at a grave, by people who have got it slightly wrong.\n\nYou played at being him once, in a yard, with a stick. Whatever is said over this box tonight about what he was will be said, a little, about that child.\n\nAnd at your elbow, pleasantly, quite low, is Serjeant Coyle.\n\n@Coyle: Thirty silver. Not for the thing. Only for the place."
+      "flags.sun_temple_destroyed == true": "By the night of the Sitting-Up, grief has acquired pamphlets.\n\nThere are two, both sold out. One is headed WHAT THE ASH REMEMBERS and is mostly white paper, nine words to a line.\n\nThe other is headed THE UNANSWERED. It lists the forty-one, and under them a ruled space where a few names are already pencilled in. These are people somebody thinks sent him, or let him in, or were glad.\n\nThe coffin stands open where the altar was. Beside it is a dish of ash Bellik scraped from the altar-place himself, so nobody would gouge the stone.\n\nThe custom is older than either sheet. Whoever speaks of the dead puts a pinch into the box. For a person it would be earth.\n\nAll evening they speak. The ropewalker remembers the dawn bell, heard at the weighbridge. A Sweeper's grandmother remembers the honey cakes at the feast of first light, and lamp-mothers pretending not to see you take two. Inquisitor Rane stands at the edge of each group, hatless, and smiles at neither.\n\n@Ash-Speaker: A story can be a shelter.\n\n@Bellik: Or a weapon, if cowards are holding it.\n\nToward midnight the dish comes to you. By custom the stranger speaks last. It is called the road's word: a stranger has no reason to flatter the dead. Both tables have gone quiet. Ansa Pell watches you, waiting to be told which way. Whatever you say will be said again tomorrow, at a grave, by people who have it slightly wrong.\n\nYou played at being him once, in a yard, with a stick. Whatever is said over this box tonight about him will be said, a little, about that child.\n\nAt your elbow, pleasantly, quite low, is Serjeant Coyle.\n\n@Coyle: Thirty silver. Not for the thing. Only for the place."
     },
     "choices": [
       {
         "id": "schism_shared_grief",
-        "label": "\"It was all of ours. Nobody here has clean hands, and nobody has guilty ones. Put that in the box.\"",
+        "label": "\"It was all of ours. No clean hands, no guilty ones. Put that in.\"",
         "preview": "An account with everyone's loss in it, and no neck.",
         "aftermath": "You do not say it well. You say that the lamp-mothers pretended not to see you take two. You say that an old man has swept round a dyer's thread for a year without being asked. You say that whatever was lost here was lost by the people who used it, and that a loss does not have to have an owner on the other side.\n\nYou drop the pinch into the box. It makes no sound on the elm.\n\nFor a moment nobody speaks. Then somebody does, from the wrong table.",
         "outcomeSuccessNode": "event3_wake_after",
@@ -803,7 +803,7 @@
       },
       {
         "id": "schism_blame_outsiders",
-        "label": "\"A house like this does not fall by itself. Somebody outside these walls wanted it gone.\"",
+        "label": "\"A house like this does not fall by itself. Somebody outside wanted it gone.\"",
         "preview": "The account with a culprit in it. It will travel fastest.",
         "aftermath": "It is easy to say. That is the first thing you notice. The words come out whole, and they have a shape people's hands already know how to hold.\n\nYou drop the pinch into the box. It makes no sound on the elm.\n\nThere is a noise from the table by the door. It is not a cheer. It is quieter than that, and worse. Forty people have let out a breath they have been holding for twenty years.",
         "outcomeSuccessNode": "event3_wake_after",
@@ -816,7 +816,7 @@
       },
       {
         "id": "schism_sell_relic",
-        "label": "Pass the dish on unspoken. Lean toward Coyle, and tell him the one place on this ground where nobody is allowed to look",
+        "label": "Pass the dish on unspoken. Tell Coyle where nobody is allowed to look",
         "preview": "Thirty silver. And something you will not get back.",
         "aftermath": "You say it in five words. He does not react at all. He is good at his work. He says _obliged_ and is gone from your elbow, and a little later a purse is put into your hand in the dark by somebody you never see.\n\nIt is heavier than thirty of anything ought to be.\n\nAcross the open coffin, by the kitchen door, the small grey keeper is standing with a cloth in their hands. They were not looking at Coyle. They were looking at you. They had been for some time before you leaned.",
         "outcomeSuccessNode": "event3_heap_searched",
@@ -830,7 +830,7 @@
       },
       {
         "id": "mourn_outsider_elf",
-        "label": "Speak as what you are: an elf, one of the outsiders that second sheet is ruling a space for",
+        "label": "Speak as an elf, one of the outsiders that second sheet means",
         "preview": "They have been talking about you all evening without knowing it.",
         "aftermath": "You say what you are. Not all of them had looked.\n\nYou say that you did not burn their house. You say you have sat up three nights with it now, which is more than some whose names are not on any list. You say that if they want a stranger to hang it on, here is one, conveniently, with ash on their fingers.\n\nNobody moves. You drop the pinch into the box. It makes no sound on the elm.\n\nA young man with a broom, who shared a bench with you two nights ago, looks down at the sheet in his hand. He folds it in half, and in half again, and puts it in his boot.",
         "condition": "origin.elf == true",
@@ -844,7 +844,7 @@
       },
       {
         "id": "mourn_outsider_orc",
-        "label": "Speak as what you are: an orc, one of the outsiders that second sheet is ruling a space for",
+        "label": "Speak as an orc, one of the outsiders that second sheet means",
         "preview": "They have been talking about you all evening without knowing it.",
         "aftermath": "You say what you are. Not all of them had looked.\n\nYou say that you did not burn their house. You say you have sat up three nights with it now, which is more than some whose names are not on any list. You say that if they want a stranger to hang it on, here is one, conveniently, with ash on their fingers.\n\nNobody moves. You drop the pinch into the box. It makes no sound on the elm.\n\nA young man with a broom, who shared a bench with you two nights ago, looks down at the sheet in his hand. He folds it in half, and in half again, and puts it in his boot.",
         "condition": "origin.orc == true",
@@ -858,7 +858,7 @@
       },
       {
         "id": "mourn_outsider_demon",
-        "label": "Speak as what you are: demon-blooded, one of the outsiders that second sheet is ruling a space for",
+        "label": "Speak as demon-blooded, one of the outsiders that second sheet means",
         "preview": "They have been talking about you all evening without knowing it.",
         "aftermath": "You say what you are. Not all of them had looked.\n\nYou say that you did not burn their house. You say you have sat up three nights with it now, which is more than some whose names are not on any list. You say that if they want a stranger to hang it on, here is one, conveniently, with ash on their fingers.\n\nNobody moves. You drop the pinch into the box. It makes no sound on the elm.\n\nA young man with a broom, who shared a bench with you two nights ago, looks down at the sheet in his hand. He folds it in half, and in half again, and puts it in his boot.",
         "condition": "origin.demon == true",
@@ -872,7 +872,7 @@
       },
       {
         "id": "mourn_pass",
-        "label": "\"It is not my dead. I will not put words in its box.\" Pass the dish on",
+        "label": "\"It is not my dead. I will not put words in its box.\"",
         "preview": "The road's word can be no word.",
         "aftermath": "You hold the dish out to your left. For a moment nobody takes it. A stranger who refuses the road's word is a thing the custom has no line for.\n\nThen a hand takes it out of yours. It is not a hand from either table.",
         "outcomeSuccessNode": "event3_wake_after",
@@ -916,11 +916,11 @@
   {
     "sceneId": "event3_heap_searched",
     "illustrationId": null,
-    "narrative": "They do it within the hour, with a lantern and a stick.\n\nThere are two of them, and they are not cruel. They are thorough. One holds the light and the other turns the small-gifts over with the end of the stick, one at a time. The knot of thread. The clay marble, which rolls. The child's shoe is tipped up and shaken. A boot heel comes down on a horn spoon in the dark. It is not meant. The sound is very small, and everyone on the ground hears it.\n\nThey find the pale ring where a deal box stood for a week. There is no box in it.\n\nThen Bellik is there. He does not shout. He takes the stick out of the man's hand and breaks it across his knee, and stands over the small-gifts with the two halves, breathing, an old man in his shirt.\n\n@Rane: Master Thorne. An inquiry disturbs. It is the nature of an inquiry.\n\nThe Inquisitor has come across the ground without his hat. He stoops. He picks up the horn spoon, cracked across the bowl, and sets it back in its ring exactly as it lay. He does the same for the shoe, and the marble. He has a perfect memory for where things were. Bellik watches the gloved hand do his work for him, and his face is something you will not forget.\n\nA voice speaks at your shoulder, so quietly you might have thought it.\n\n@Sorne: What did thirty buy?\n\nThey have a soup pot on their hip, with the lid on.\n\n@Sorne: Did you suppose I had only the one place? Or that I would not see who you stood beside?\n\n@Sorne: I had begun to think I might not have to carry it by myself. Isn't that funny? At my age.\n\nThey shift the pot to the other hip. It is plainly heavier than soup.\n\n@Sorne: Do you know how long a person can carry a box?",
+    "narrative": "They do it within the hour, with a lantern and a stick.\n\nThere are two of them, not cruel, only thorough. One holds the light. The other turns the small-gifts over with the stick, one at a time. The knot of thread. The clay marble, which rolls. The child's shoe is tipped up and shaken. A boot heel comes down on a horn spoon in the dark. It is not meant. The sound is very small, and everyone on the ground hears it.\n\nThey find the pale ring where a deal box stood for a week, and no box.\n\nThen Bellik is there. He does not shout. He takes the stick out of the man's hand and breaks it across his knee, and stands over the small-gifts, breathing, an old man in his shirt.\n\n@Rane: Master Thorne. An inquiry disturbs. It is the nature of an inquiry.\n\nThe Inquisitor has come across the ground, hatless. He picks up the horn spoon, cracked across the bowl, and sets it back in its ring exactly as it lay. He does the same for the shoe, and the marble. Bellik watches the gloved hand do his work for him, and you will not forget his face.\n\nA voice at your shoulder, so quiet you might have thought it.\n\n@Sorne: What did thirty buy?\n\nThey have a soup pot on their hip, lid on.\n\n@Sorne: Did you suppose I had only the one place? Or that I would not see who you stood beside?\n\n@Sorne: I had begun to think I might not have to carry it by myself. Isn't that funny? At my age.\n\nThey shift the pot to the other hip. It is heavier than soup.\n\n@Sorne: Do you know how long a person can carry a box?",
     "choices": [
       {
         "id": "sold_tell_pell",
-        "label": "Go to Ansa Pell, who is kneeling by the spoon, and tell her whose doing it was",
+        "label": "Go to Ansa Pell by the spoon, and tell her whose doing it was",
         "preview": "She does not know. Nobody does but Sorne.",
         "aftermath": "She listens. She has the spoon in her lap, the two halves of the bowl held together between finger and thumb, as if it might knit.\n\n@Ansa: Thirty.\n\nShe looks at you without hatred, which you could have borne better.\n\n@Ansa: Was it enough? I only ask because I never had thirty of anything. I'd like to know what it's like.\n\nShe begs a length of thread from the dyer's girl and binds the bowl round and round. She sets it back in its ring herself. Then she moves it, an inch, away from where you are standing.",
         "outcomeSuccessNode": "event3_procession",
@@ -962,7 +962,7 @@
     "choices": [
       {
         "id": "gather_rite",
-        "label": "Step out and raise a point of rite, loudly: by old custom, who may lift a small-gift? The giver? The keeper of the floor? Nobody?",
+        "label": "Raise a point of rite, loudly: by old custom, who may lift a small-gift?",
         "preview": "Every eye on the ground, on a question nobody can answer. If you pitch it right.",
         "aftermath": "It is the right question, because nobody knows. The custom is twenty years old and has never needed a rule.\n\nBellik turns. The Speaker turns. The dyer's girl says _the giver, surely,_ and a Sweeper says _the floor's the sexton's,_ and the Inquisitor crosses the ground toward you, because he has never in his life been able to walk past a point of rite. Where the Inquisitor looks, Coyle looks.\n\nA small grey person with a soup pot goes by behind all of them, and stoops with a grunt, as if for a dropped ladle.",
         "aftermathFailure": "It is a good question. You ask it a shade too loudly, like someone who has a reason.\n\nBellik turns. The Speaker turns. The Inquisitor looks at you. Then, with interest, he looks at the place you are not looking at. Coyle follows his master's eyes, as he always does.\n\nA small grey person with a soup pot has just stooped among the small-gifts, with a grunt, as if for a dropped ladle.",
@@ -977,7 +977,7 @@
       },
       {
         "id": "gather_own",
-        "label": "Walk out beside the dyer's girl. \"I left one too. I'll lift mine if she may lift hers.\"",
+        "label": "Walk out beside the dyer's girl. \"I left one too. I'll lift mine.\"",
         "preview": "You have a right on that floor. Use it.",
         "aftermath": "You go and stand over the thing you set down three days ago. It has a pale ring of its own already.\n\nEveryone watches. A stranger's small-gift is a new thing. Bellik looks from you to the girl. You can see him finding out that a rule he never wrote has two sides. The Inquisitor draws near to hear how it will fall, and Coyle draws near with him.\n\n@Bellik: The giver. The giver may. Nobody else.\n\nBehind all of them, a small grey person with a soup pot stoops among the small-gifts, with a grunt, as if for a dropped ladle.",
         "condition": "flags.schism_left_offering == true",
@@ -1037,7 +1037,7 @@
   {
     "sceneId": "event3_box_seen",
     "illustrationId": null,
-    "narrative": "@Coyle: Keeper. A word. What's in the pot?\n\n@Sorne: What is usually in a pot?\n\nHe lifts the lid with the end of his stave. Dregs. A ladle. A plain deal box, tied with twine.\n\nThe whole ground goes quiet. Even the quarrel stops. Forty brooms and forty lamps turn toward a soup pot. The Inquisitor walks across with his gloved hand folded under the other. Coyle cuts the twine.\n\nThere is dry moss. On the moss lies a disk of dark metal about the size of a palm, with no mark on it. It is not gold. It is not a yard across.\n\n@Coyle: It's a pot-lid.\n\n@Sweeper: It's a stove-plate. My nan's got one.\n\nSomebody laughs, high and nervous, and then a good many do. The Inquisitor does not. He lifts the thing out in his gloved hand and frowns at it, as a man frowns at a weight that is not what the scale says.\n\n@Rane: Why does a person keep a stove-plate in a box, Keeper?\n\n@Sorne: Why does a person keep a list, Inquisitor?\n\nFor a moment he almost has it. You can see him almost have it. Then a Sweeper shouts _so where's the Face, then?_ and forty voices take it up. Halvard Rane has spent twenty years looking for one particular thing, and he cannot see any other. He sets the disk back in its moss, square, and hands the box to Sorne.\n\n@Rane: My apologies for the twine.\n\nSorne takes it. Their hands are shaking so that the lid rattles.\n\nThe quarrel ends the only way it can. Each giver may lift their own, or leave it. What has no giver present stays on the floor. Bellik gives the ruling as though it had always been the rule, and the Speaker has the sense to let him.",
+    "narrative": "@Coyle: Keeper. A word. What's in the pot?\n\n@Sorne: What is usually in a pot?\n\nHe lifts the lid with the end of his stave. Dregs. A ladle. A plain deal box, tied with twine.\n\nThe whole ground goes quiet. Forty brooms and forty lamps turn toward a soup pot. The Inquisitor walks across with his gloved hand folded under the other. Coyle cuts the twine.\n\nThere is dry moss. On the moss lies a disk of dark metal about the size of a palm, with no mark on it. It is not gold. It is not a yard across.\n\n@Coyle: It's a pot-lid.\n\n@Sweeper: It's a stove-plate. My nan's got one.\n\nSomebody laughs, high and nervous, and then a good many do. The Inquisitor does not. He lifts the thing out in his gloved hand and frowns at it, as a man frowns at a weight that is not what the scale says.\n\n@Rane: Why does a person keep a stove-plate in a box, Keeper?\n\n@Sorne: Why does a person keep a list, Inquisitor?\n\nFor a moment he almost has it. Then a Sweeper shouts _so where's the Face, then?_ and forty voices take it up. Halvard Rane has spent twenty years looking for one particular thing, and he cannot see any other. He sets the disk back in its moss, square, and hands the box to Sorne.\n\n@Rane: My apologies for the twine.\n\nSorne takes it. Their hands are shaking so that the lid rattles.\n\nThe quarrel ends the only way it can. Each giver may lift their own, or leave it. What has no giver present stays on the floor. Bellik gives the ruling as though it had always been the rule, and the Speaker has the sense to let him.",
     "choices": [
       {
         "id": "seen_laugh",
@@ -1051,7 +1051,7 @@
       },
       {
         "id": "seen_take",
-        "label": "Step in. Take the box from between them and put it into Sorne's hands yourself",
+        "label": "Step in. Take the box and put it into Sorne's hands yourself",
         "preview": "Coyle has a stave, and does not like being crowded.",
         "aftermath": "You are a half-step too close to a serjeant's master, and the stave comes down across your forearm before he has thought about it. He looks almost sorry.\n\nBut you have the box. You put it into the keeper's shaking hands and close their fingers on it, as you would for a child with a hot cup.\n\n@Sorne: Did I ask you?\n\nNo, you say, through your teeth.\n\n@Sorne: No.\n\nThey hold it against their chest. Your arm is going to be several colours.\n\n@Sorne: I shall have to carry it now. Do you know how long a person can carry a box?\n\nOn the ground, the givers are stooping to their gifts.",
         "outcomeSuccessNode": "event3_procession",
@@ -1084,7 +1084,7 @@
       },
       {
         "id": "proc_bury",
-        "label": "\"Put it in. Waiting is a grave too, and this one at least has a lid.\"",
+        "label": "\"Put it in. Waiting is a grave too, and this one has a lid.\"",
         "preview": "Tell her to stop.",
         "aftermath": "She nods several times, quickly, like someone agreeing in order to get it over.\n\nShe lays the spoon in the box, next to the thread. She arranges it. She moves it to the other side, away from the foot, and you understand that she is putting a boy to bed.\n\n@Ansa: There. He'll not be on his own.\n\nDunmow sets the lid on. He drives the six screws slowly, looking at her before each one. Then you are at the sixth corner. The coffin comes up onto six shoulders, and it weighs almost nothing, and you all stagger a little.",
         "outcomeSuccessNode": "event3_split",
@@ -1096,7 +1096,7 @@
       },
       {
         "id": "proc_corner",
-        "label": "Go and take the sixth corner. This is one she has to carry by herself",
+        "label": "Take the sixth corner. She has to carry this one by herself",
         "preview": "You are not her priest. You are a pair of shoulders.",
         "aftermath": "You do not see what she does. You are bent under the foot of an elm box with a ropewalker's elbow in your ear.\n\nWhen the coffin is up and you can turn your head, the spoon is not on the floor. You could not swear that it is in the box. Ansa Pell is walking behind with the rest. One hand is in her apron pocket, and it is closed on something.\n\nThe coffin weighs almost nothing. You all stagger a little. Nobody was ready for that.",
         "outcomeSuccessNode": "event3_split",
@@ -1110,11 +1110,11 @@
   {
     "sceneId": "event3_split",
     "illustrationId": null,
-    "narrative": "You carry it round the nave. Seven rows, down one and up the next, past every one of the forty-nine stumps, because that is how a body left this house when it had a door. Bellik walks in front, sweeping. Nobody asked him to. A coffin does not go over a dirty floor.\n\nThe grave is by the east wall, where the flags stop and the grass begins. He would not have a flagstone lifted. It has been dug square and deep by people who do it for a living, and the ropes are laid out ready.\n\nThe two tables have come this far together. They cannot go on.\n\nThe lamp-bearers light their lamps. They light all of them, now, at the graveside, before the box is down. You do not light a lamp in a dead house, and they are saying it is not a house any longer. There are forty small flames, and you can hardly see them in the daylight.\n\nThe Sweepers have brought the chain. It is new, blue from the smith, and was bought for the gate. Two of them walk it across the mouth of the grave and stand on the ends.\n\n@Bellik: Not till it's answered for. I've said. I've said all along. I'll carry it, I'll sweep for it, I'll not see it put under while.\n\nHe is shaking.\n\n@Bellik: You don't get to be done. None of us gets to be done.\n\nThe Speaker opens their mouth, and nothing comes. Tansy shouts for them and is drowned. Through all of it comes the Inquisitor's level voice. He is reading from a paper with a seal.\n\n@Rane: By the Office of Inquiry. This ground is placed under watch until the matter of its burning is answered. All persons assembling upon it shall give their names. The keeping of the gate is vested in such faithful persons as the Office shall appoint.\n\nIt makes fear sound like order. He is looking at Bellik as he reads the last line. Bellik has not yet understood that he is being offered something.\n\nThe box is on your shoulder. Six carried it, and you are the one who belongs to neither table. They are waiting for the road's word.",
+    "narrative": "You carry it round the nave, down one row and up the next, past all forty-nine stumps, because that is how a body left this house when it had a door. Bellik walks in front, sweeping. A coffin does not go over a dirty floor.\n\nThe grave is by the east wall, where the flags stop and the grass begins. The ropes are laid out ready.\n\nThe two tables have come this far together, and no further.\n\nThe lamp-bearers light all their lamps before the box is down. You do not light a lamp in a dead house, so they are saying it is not a house any longer. Forty small flames, hardly seen in daylight.\n\nThe Sweepers have brought the gate chain. Two of them lay it across the grave and stand on the ends.\n\n@Bellik: Not till it's answered for. I've said all along. I'll carry it, I'll sweep for it, I'll not see it put under while.\n\nHe is shaking.\n\n@Bellik: You don't get to be done. None of us gets to be done.\n\nThe Speaker opens their mouth, and nothing comes. Tansy shouts for them and is drowned. Through it comes the Inquisitor's level voice, reading from a sealed paper.\n\n@Rane: By the Office of Inquiry. This ground is placed under watch until the matter of its burning is answered. All persons assembling upon it shall give their names. The keeping of the gate is vested in such faithful persons as the Office shall appoint.\n\nIt makes fear sound like order. He looks at Bellik on the last line. Bellik has not yet understood he is being offered something.\n\nThe box is on your shoulder. Six carried it, and you are the one who belongs to neither table. They are waiting for the road's word.",
     "choices": [
       {
         "id": "schism_found_order",
-        "label": "Set your corner down on the lamp side. \"Bury it. Then build something with no lock on it.\"",
+        "label": "Set your corner on the lamp side. \"Bury it. Build something with no lock.\"",
         "preview": "Stand with the Ash-Speaker and found a new order.",
         "outcomeSuccessNode": "event3_ash_stand",
         "effects": {
@@ -1125,7 +1125,7 @@
       },
       {
         "id": "schism_back_zealots",
-        "label": "\"Leave the chain. He has kept this ground for twenty years. Let him keep it.\"",
+        "label": "\"Leave the chain. He has kept this ground twenty years. Let him keep it.\"",
         "preview": "Give Bellik's side the authority it is being offered.",
         "outcomeSuccessNode": "event3_chains",
         "effects": {
@@ -1137,7 +1137,7 @@
       },
       {
         "id": "schism_unify",
-        "label": "Speak to both of them at once. No chain, no lock, no roof. A grave nobody owns",
+        "label": "Speak to both. No chain, no lock, no roof. A grave nobody owns",
         "preview": "Very hard. If it fails, it fails in front of eighty frightened people.",
         "aftermath": "You do not make a speech. You ask the old man who it was that went round a dyer's thread for a year, for a girl he had never spoken to. You ask the Speaker who they have been buying lamp oil for.\n\nYou say that a chain across a grave and a lamp lit over it are the same thing. They are two ways of saying _mine._ You say that the small-gifts never needed a keeper or a creed. They needed a floor, and somebody to go round.\n\n@You: Bury it. And leave the question open. Leave the gate open. Sweep it and light it, both. Nobody has to be done.\n\nThe wind moves forty small flames all one way.",
         "aftermathFailure": "You say the right things. You are almost sure of that afterwards. A grave nobody owns. A gate left open. The small-gifts, which never needed a keeper or a creed.\n\nBut it is long, and you are a stranger. Somewhere in the middle a voice at the back says _and who's this, to tell us?_ You hear your own voice go thin, and stop, in exactly the place the Speaker's does.\n\nNobody has an answer ready for that silence. Then something goes through the air.",
@@ -1151,7 +1151,7 @@
       },
       {
         "id": "schism_walk",
-        "label": "Set your corner down and step back. \"I will not help anyone make an institution out of a wound.\"",
+        "label": "Step back. \"I will not make an institution out of a wound.\"",
         "preview": "Refuse the road's word. Let it be nobody's.",
         "aftermath": "You lower your corner to the grass. The other five have to follow or drop it. The box settles beside its hole, on its ropes, between the chain and the lamps.\n\nNobody speaks. They had each been sure of you. You can see it. Both tables had counted the stranger as theirs, privately, for three days.\n\n@Bellik: Then what did you carry it for?\n\nYou have no answer that he could use. You walk back up the nave, past forty-nine stumps, and behind you the argument starts up again. It sounds tired.",
         "outcomeSuccessNode": "event3_abandoned",
@@ -1181,7 +1181,7 @@
       },
       {
         "id": "stand_broom",
-        "label": "Leave the grave to them. Bellik's broom is leaning on a stump. Take it to him",
+        "label": "Leave the grave to them. Take Bellik's broom to him",
         "preview": "He has never left it anywhere before.",
         "aftermath": "He is in the lodge doorway. He takes it from you without looking, and feels along the head with his thumb for splits.\n\n@Bellik: Did they do it decent?\n\nYes, you say.\n\n@Bellik: Did the voice hold?\n\nNear enough, you say. The child finished it.\n\nHe nods at the wall for some time.\n\n@Bellik: Tell them the east side drains bad. They'll want to bank that grave before the wet, or it'll sink by spring and look like nobody cared. Tell them that. Don't say who said.",
         "outcomeSuccessNode": "event3_new_orthodoxy",
@@ -1230,7 +1230,7 @@
     "choices": [
       {
         "id": "broke_shield",
-        "label": "Walk out into the open and stand in front of the Speaker and the child. Take what is thrown",
+        "label": "Stand in front of the Speaker and the child. Take what is thrown",
         "preview": "Forty men are throwing rubble, and you would be standing still. You would not walk away from this.",
         "aftermath": "The first takes you in the shoulder and turns you half round. You turn back.\n\nYou are surprised how long you stay up. You have time to feel Tansy's fist knotted in the back of your coat. You have time to see the old man coming straight into it with his broom held out crosswise in both hands, roaring. The stones stop then. Nobody on that ground will throw at him.\n\nIt is a few seconds late, and it does not matter for you.\n\nThe last thing you see is flagstone, very close. It is clean, and the joints are picked out. Somebody will have to sweep round you, and you know who it will be.",
         "outcomeSuccessNode": "event3_abandoned",
@@ -1242,7 +1242,7 @@
       },
       {
         "id": "broke_drag",
-        "label": "Go in low. Get an arm round both of them and bring them down behind the fallen coffin",
+        "label": "Go in low and drag both of them behind the fallen coffin",
         "preview": "You will be hit. Elm will take the rest.",
         "aftermath": "Something catches you over the ear as you go, and something else in the ribs. Then you have a thin grey coat in one arm and a furious child in the other, and all three of you are down behind six foot of elm.\n\nStones knock on it. It sounds like someone at a door.\n\n@Tansy: They're stoning the _coffin._ They're stoning their own\n\nThe Speaker has a hand on the split wood. They are not hurt. They are looking at the box that was the size of what was lost. It is the only shelter on the ground.\n\nThen the old man is in the middle of it with his broom held crosswise, roaring, and it stops. Nobody here will throw at him.",
         "outcomeSuccessNode": "event3_abandoned",
@@ -1275,7 +1275,7 @@
     "choices": [
       {
         "id": "chains_stand",
-        "label": "Stay in the doorway. Tell forty men with chain that they will have to come through you",
+        "label": "Stay in the doorway. Tell forty men they will have to come through you",
         "preview": "Alone, unarmed, against forty. They will come through you.",
         "aftermath": "They do not want to. That is what you keep hold of, at the end. The ropewalker asks you twice to step aside. The second time he says _please._\n\nThen somebody at the back, who cannot see your face, swings. After the first one the rest is only weight.\n\nYou go down in the doorway of the one whole roof on the ground, with your cheek against the sill. You hear them step over you. They are careful about it. One of them says he is sorry. From inside, in a voice with no breath behind it, comes _let them in, Tansy, it's all right._ That is nine words.\n\nIn the morning an old man with a captain's paper in his pocket finds you there. He stands a long time. Then he fetches the broom.",
         "outcomeSuccessNode": "event3_zealots",
@@ -1287,7 +1287,7 @@
       },
       {
         "id": "chains_stair",
-        "label": "Go in ahead of them and try to get the Speaker out by the cellar stair",
+        "label": "Go in ahead of them. Get the Speaker out by the cellar stair",
         "preview": "There is a grate, and a vault, and a keeper who knows about hiding things.",
         "aftermath": "The Speaker is sitting on the end of a bench with their hands folded. They have heard all of it.\n\n@Ash-Speaker: No. If I run, the ash lied.\n\nBreath.\n\n@Ash-Speaker: Take her.\n\nTansy fights you the whole length of the kitchen. She has sharp heels and you will carry the marks. At the head of the stair a small grey hand is already holding the grate up. It takes her from you by the collar and you hear a child being told, very low, to count the jars.\n\nWhen you turn round, the door has opened. The Speaker has stood up to meet them. They look as if it were any evening and these were only people who had come for soup.",
         "outcomeSuccessNode": "event3_zealots",
@@ -1333,7 +1333,7 @@
       },
       {
         "id": "new_sit_empty",
-        "label": "Go in. Sit for one evening in the seat kept for those who believe none of it",
+        "label": "Sit one evening in the seat kept for those who believe none of it",
         "preview": "It is the only seat in the house that fits.",
         "aftermath": "Nobody blesses you. Nobody asks. The ropewalker's brother-in-law looks you over from the next empty seat and gives you the nod of one unbeliever to another.\n\nSorne puts a bowl down in front of you and a spoon beside it. That seems to be the whole of the rite. The Speaker says nine words. You do not remember them afterwards. You remember that the soup was hot, and that the door was open the entire time and nobody got up to shut it.",
         "outcomeSuccessNode": "event3_last_sweep",
@@ -1350,7 +1350,7 @@
   {
     "sceneId": "event3_zealots",
     "illustrationId": null,
-    "narrative": "By noon the Ash-Speaker is dead.\n\nIt was not Bellik's hand, and it was not by any order. They asked their question all night, and did not get a neck out of it. In the morning it was done on the west step, where the sermons were, by people who a week ago held lamps and called them teacher. Those people needed to be sure of something, and this was the next thing offered. Insufficiently pure, somebody says. Nobody can tell you who said it first.\n\nIt did not take long. They could not call out. They had nine words, and there is no telling what they spent them on.\n\nTansy is sitting on the top step. Nobody touched her. She has a paper twist of horehound drops in her fist. She is holding it out a little, as you hold a thing for somebody who has only stepped away.\n\nBellik comes across the ground with the new badge on his coat. He sees. He stands there. Then he takes the coat off, badge and all, and spreads it over what is on the step, and kneels to tuck it.\n\n@Bellik: I said answered for. I never said this. I never once.\n\n@Bellik: They'll be laid out decent. In this ground. By me. And whoever did it will be found, and by every lamp that ever burned in this house I will see them.\n\nHe stops. He has heard it. He looks at his own two hands on the coat.\n\n@Bellik: That's how it goes. Isn't it. That's how it went.\n\nOn the gatepost the Inquisitor's paper hangs dead straight, in a square with no wind. He is at his table, writing. He has a death, at last, with a cause he can enter. In the queue in front of him Ansa Pell is giving her name. Then she gives another name, to be written under it.",
+    "narrative": "By noon the Ash-Speaker is dead.\n\nIt was not Bellik's hand, and not by any order. They asked their question all night, and did not get a neck out of it. In the morning it was done on the west step, where the sermons were, by people who a week ago held lamps and called them teacher. They needed to be sure of something, and this was the next thing offered. Insufficiently pure, somebody says. Nobody can tell you who said it first.\n\nIt did not take long. They could not call out. They had nine words, and there is no telling what they spent them on.\n\nTansy is sitting on the top step. Nobody touched her. She has a paper twist of horehound drops in her fist, held out a little, as for somebody who has only stepped away.\n\nBellik comes across the ground with the new badge on his coat. He stands there. Then he takes the coat off, badge and all, spreads it over what is on the step, and kneels to tuck it.\n\n@Bellik: I said answered for. I never said this. I never once.\n\n@Bellik: They'll be laid out decent. In this ground. By me. And whoever did it will be found, and by every lamp that ever burned in this house I will see them.\n\nHe stops. He has heard it. He looks at his two hands on the coat.\n\n@Bellik: That's how it goes. Isn't it. That's how it went.\n\nOn the gatepost the Inquisitor's paper hangs dead straight. He is at his table, writing. He has a death, at last, with a cause he can enter. In the queue in front of him Ansa Pell is giving her name. Then she gives another name, to be written under it.",
     "choices": [
       {
         "id": "schism_record_zealots",
@@ -1454,7 +1454,7 @@
       },
       {
         "id": "last_sorne",
-        "label": "Go by the kitchen door, where Sorne is sitting with a plain deal box on their knees",
+        "label": "Go by the kitchen door, where Sorne sits with a deal box",
         "preview": "A keeper with nothing left to keep but one thing.",
         "aftermath": "@Sorne: Have you somewhere to be?\n\nNorth, you say.\n\n@Sorne: And after that?\n\nYou do not know.\n\n@Sorne: Then how am I to find you, when it's wanted?\n\nYou begin to answer. They lift one dry hand.\n\n@Sorne: No. Don't tell me. I found a place nobody looked in for twenty years. Do you suppose I can't find one person?\n\nThey settle both hands flat on the lid again.\n\n@Sorne: It is lighter than it was. Would you say that was a good sign?\n\nIt is the only question of theirs that sounds as if it wanted an answer. You do not have one. You think they are a little comforted that you did not make one up.",
         "condition": "npc.sorne.trust >= 1",
@@ -1466,7 +1466,7 @@
       },
       {
         "id": "last_sorne_sold",
-        "label": "Go by the kitchen door. Sorne is sitting there with a box on their knees, and does not look up",
+        "label": "Go by the kitchen door. Sorne has a box, and does not look up",
         "preview": "You could say something. It would not be for their sake.",
         "aftermath": "You stand there. They let you stand.\n\n@Sorne: Was there something you wanted to know?\n\nNo, you say. Something you wanted to say.\n\n@Sorne: Is it for me, or for you?\n\nYou think about it honestly, which takes a while. Sorne waits. They have both hands flat on the lid.\n\nFor you, you say.\n\n@Sorne: Then keep it. Carry it a while. See how long a person can.\n\nThey do not say it cruelly. You go, and they do not watch you go. They are looking at the ground and the stumps and the swept stone, like someone learning the look of a place they will have to leave.",
         "condition": "flags.schism_relic_exploited == true",

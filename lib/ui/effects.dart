@@ -10,7 +10,8 @@ import 'pixel.dart';
 /// without moving it, and stands still when the device asks for
 /// reduced motion.
 
-bool motionOff(BuildContext context) => MediaQuery.of(context).disableAnimations;
+bool motionOff(BuildContext context) =>
+    MediaQuery.of(context).disableAnimations;
 
 /// Slow square motes drifting over a whole screen: dust in a quiet room,
 /// embers near fire, ash, snow or rain. Drawn on the pixel grid so it
@@ -229,8 +230,7 @@ class _ImpactState extends State<Impact> with TickerProviderStateMixin {
         final hurt = _delta < 0;
         // Bigger wounds shake harder, up to a point.
         final force = hurt ? min(10.0, 3 + _delta.abs() / 4) : 0.0;
-        final shake =
-            live && hurt ? sin(t * pi * 9) * force * (1 - t) : 0.0;
+        final shake = live && hurt ? sin(t * pi * 9) * force * (1 - t) : 0.0;
         final wash = live ? (1 - t) * (hurt ? 0.55 : 0.35) : 0.0;
         final beat = widget.danger ? 0.07 + 0.13 * _pulse.value : 0.0;
         final edge = max(wash, beat);
@@ -319,9 +319,8 @@ class _PopInState extends State<PopIn> with SingleTickerProviderStateMixin {
       child: widget.child,
       builder: (context, child) {
         final fade = Curves.easeOut.transform(_c.value);
-        final move =
-            (widget.bounce ? Curves.easeOutBack : Curves.easeOutCubic)
-                .transform(_c.value);
+        final move = (widget.bounce ? Curves.easeOutBack : Curves.easeOutCubic)
+            .transform(_c.value);
         return Opacity(
           opacity: fade.clamp(0.0, 1.0),
           child: Transform.translate(
@@ -378,17 +377,18 @@ class _GlintState extends State<Glint> with SingleTickerProviderStateMixin {
       child: widget.child,
       builder: (context, child) {
         // The band crosses in the first third of the loop, then rests.
+        // Always the same widgets: swapping the mask in and out would
+        // rebuild the child and replay anything animating inside it.
         final sweep = (_c.value * 3).clamp(0.0, 1.0);
-        if (sweep >= 1) return child!;
-        final at = (sweep * 12).floor() / 12 * 1.6 - 0.3;
+        final at = sweep >= 1 ? -1.0 : (sweep * 12).floor() / 12 * 1.6 - 0.3;
         return ShaderMask(
           blendMode: BlendMode.srcATop,
           shaderCallback: (rect) => LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: const [
+            colors: [
               Colors.transparent,
-              Color(0xCCFFF6D6),
+              sweep >= 1 ? Colors.transparent : const Color(0xCCFFF6D6),
               Colors.transparent,
             ],
             stops: [
@@ -436,8 +436,7 @@ class SparkPainter extends CustomPainter {
       final y = origin.dy + sin(angle) * d + t * t * 26;
       paint.color = (i % 3 == 0 ? Px.vellum : color).withOpacity(1 - t);
       canvas.drawRect(
-        Rect.fromLTWH(
-            (x / px).floor() * px, (y / px).floor() * px, px, px),
+        Rect.fromLTWH((x / px).floor() * px, (y / px).floor() * px, px, px),
         paint,
       );
     }
@@ -479,8 +478,7 @@ class SlashPainter extends CustomPainter {
       paint.color = color.withOpacity((1 - t) * 0.95);
       final thick = (f > 0.25 && f < 0.8) ? 2 * px : px;
       canvas.drawRect(
-        Rect.fromLTWH(
-            (x / px).floor() * px, (y / px).floor() * px, thick, px),
+        Rect.fromLTWH((x / px).floor() * px, (y / px).floor() * px, thick, px),
         paint,
       );
     }

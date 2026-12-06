@@ -756,3 +756,20 @@ summaries, not private or verbatim chat transcripts.
   not list today's flags; nothing was checked on a phone. Today's
   story was written by sub-agents and checked by the scene-graph and
   play-through tests, not read end to end.
+
+## 2026-12-06 — Living main menu
+
+- User asked for effects on the main screen (playing on a phone).
+  `lib/ui/screens/main_menu_screen.dart` is now a living scene: six
+  night pictures from the story pan slowly across the top of the
+  screen and clear into one another block by block, each with its own
+  weather and a caption naming the place. Twinkling stars and a
+  shooting star, two bands of drifting fog, a title that drops in
+  letter by letter and flickers like firelight, sparks wherever a
+  finger lands, a breathing glow on the main button, and a light
+  haptic tap on every button. All still under reduced motion.
+- To change the pictures or captions, edit `_slides` in that file.
+- Lesson: a wrapper that is added and removed on a timer (a shader
+  mask, a clip) rebuilds everything inside it and replays its entrance
+  animations. Keep such wrappers in the tree and make them do nothing
+  instead (fixed in `Glint` and the menu's block reveal).

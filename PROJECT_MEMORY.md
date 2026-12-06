@@ -773,3 +773,8 @@ summaries, not private or verbatim chat transcripts.
   mask, a clip) rebuilds everything inside it and replays its entrance
   animations. Keep such wrappers in the tree and make them do nothing
   instead (fixed in `Glint` and the menu's block reveal).
+- Fonts are now bundled (`assets/google_fonts/`, Pixelify Sans and
+  Silkscreen, OFL licences beside them and registered in the app's
+  licence page) and runtime font fetching is off. Closes critique
+  point 8. The menu was checked in a browser build with every outside
+  request blocked.

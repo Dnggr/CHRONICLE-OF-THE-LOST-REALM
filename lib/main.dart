@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import 'data/scene_repository.dart';
@@ -12,6 +15,17 @@ import 'ui/screens/scene_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // The two pixel fonts ship in assets/google_fonts. Never reach for
+  // the network: with no signal that showed fallback fonts.
+  GoogleFonts.config.allowRuntimeFetching = false;
+  for (final font in ['PixelifySans', 'Silkscreen']) {
+    LicenseRegistry.addLicense(() async* {
+      yield LicenseEntryWithLineBreaks(
+        [font],
+        await rootBundle.loadString('assets/google_fonts/OFL-$font.txt'),
+      );
+    });
+  }
   await SaveManager.init();
   runApp(const LostRealmApp());
 }

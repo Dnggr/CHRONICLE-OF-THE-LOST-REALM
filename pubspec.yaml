@@ -27,3 +27,6 @@ flutter:
     - assets/scenes/
     - assets/images/illustrations/
     - assets/images/portraits/
+    # Bundled so text is right on first launch with no signal; the
+    # google_fonts package finds them by file name.
+    - assets/google_fonts/

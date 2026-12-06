@@ -27,6 +27,15 @@ mark a route complete because an NPC merely has a registry entry or one scene.
   battles, crossroads, two love routes, scripted play-through test. What
   to do next is ranked in `docs/critique_and_recommendations.md`.
 
+- 2026-12-06: Romance layer turned into a harem story
+  (`assets/scenes/harem_routes.json`, 26 scenes): new heroines Sister
+  Vesper Ashdown and Rhosyn Vale with three-stage routes, a lighter
+  Corenna Marrow route, jealousy scenes, five crossroads ensemble scenes,
+  and a household ending in Event 8. Love is no longer exclusive. Open:
+  add the three new keepsakes to `lib/data/items.dart`; portraits
+  `vesper.png` and `rhosyn.png`; only five crossroads stops, so the
+  routes compete for visits; nothing after Event 8 reads `lantern_for`.
+
 ## Priority 1 — reading-first vertical slice
 
 Build these before adding more world events or combat systems.

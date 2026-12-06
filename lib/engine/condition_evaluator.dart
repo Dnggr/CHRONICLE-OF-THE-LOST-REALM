@@ -7,6 +7,9 @@ import '../models/world_history.dart';
 ///   flags.<key> == true
 ///   flags.<key> == false
 ///   flags.<key> == 'someString'
+///   flags.<key> >= 2                  (also <=, >, <, ==) numeric counter
+///                                      set by the world_add.<key> effect;
+///                                      unset counts as 0
 ///   inventory.contains('itemName')     (the name may contain apostrophes)
 ///   <any> && <any> && ...              every part must be true
 ///   gold >= 15                         (also <=, >, <, ==)
@@ -63,6 +66,19 @@ class ConditionEvaluator {
       final key = flagString.group(1)!;
       final expected = flagString.group(2)!;
       return world.worldFlags[key] == expected;
+    }
+
+    // Numeric world flags: counters kept by the `world_add.<key>` effect,
+    // e.g. how many heroines the hero is "together" with. A flag that is
+    // unset, or not a number, counts as 0.
+    final flagCompare = RegExp(
+      r"^flags\.(\w+)\s*(>=|<=|>|<|==)\s*(-?\d+)$",
+    ).firstMatch(expr);
+    if (flagCompare != null) {
+      final raw = world.worldFlags[flagCompare.group(1)!];
+      final actual = raw is num ? raw.toInt() : 0;
+      return _compareInt(
+          actual, flagCompare.group(2)!, int.parse(flagCompare.group(3)!));
     }
 
     final invContains = RegExp(

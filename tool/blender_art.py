@@ -19,9 +19,13 @@ def reset(seed):
     s = bpy.context.scene
     s.render.engine = 'CYCLES'
     s.cycles.device = 'CPU'
-    s.cycles.samples = 96
+    s.cycles.samples = 64
     s.cycles.use_denoising = True
-    s.render.resolution_x, s.render.resolution_y = 480, 270
+    s.render.resolution_x, s.render.resolution_y = 768, 432
+    # The sky is painted afterwards by tool/pixelate.py: render it clear.
+    s.render.film_transparent = True
+    INFO.clear()
+    INFO.update(hour='day', interior=False, lights=[])
     s.view_settings.view_transform = 'Standard'
     s.view_settings.look = 'None'
     return s
@@ -158,6 +162,8 @@ def lamp(loc, color, watts, radius=0.3):
 
 def sky(scene, top, low=None, strength=1.0):
     """A sky that runs from [low] at the bottom of the frame to [top]."""
+    if max(top) < 0.01:
+        INFO['interior'] = True  # a black sky means a room
     w = bpy.data.worlds.new('w')
     w.use_nodes = True
     nt = w.node_tree
@@ -189,14 +195,64 @@ def haze(density, color=(1, 1, 1), size=80):
     v.inputs['Density'].default_value = density
     nt.links.new(v.outputs[0], nt.nodes['Material Output'].inputs['Volume'])
     o.data.materials.append(m)
+    o['haze'] = True
+
+
+INFO = {}
+SHOT = ['eye']
+
+
+def reframe(loc, look, lens, shot):
+    """The sets were all built for one eye-level camera. A shot moves
+    that camera: 'low' crouches in the grass and looks up, 'high' climbs
+    and looks down at three-quarters, 'left'/'right' swing round the
+    subject, 'wide' steps back and drops the horizon so the sky takes
+    the frame, 'dutch' tilts it, 'close' pushes in."""
+    L, T = Vector(loc), Vector(look)
+    roll = 0.0
+    d = T - L
+    flat = Vector((d.x, d.y, 0)).normalized()
+    side = Vector((flat.y, -flat.x, 0))
+    if shot == 'low':
+        L = L + flat * 3.0 + side * 1.2
+        L.z = max(0.75, L.z * 0.3) if L.z < 6 else L.z * 0.55
+        T = T + Vector((0, 0, 2.2))
+        lens, roll = 20, -2.5
+    elif shot == 'high':
+        L = L - flat * 3 + side * 5 + Vector((0, 0, 7))
+        T = T - Vector((0, 0, 1.4))
+        lens = 24
+    elif shot in ('left', 'right'):
+        k = 1 if shot == 'right' else -1
+        L = L + flat * 3.5 + side * (7.5 * k) + Vector((0, 0, 0.6))
+        T = T - side * (1.5 * k)
+        lens = 24
+    elif shot == 'wide':
+        L = L - flat * 3 + Vector((0, 0, -0.6 if L.z > 2 else 0))
+        T = T + Vector((0, 0, 3.4))
+        lens = 18
+    elif shot == 'dutch':
+        L = L + side * 2 + flat * 1.5
+        T = T + Vector((0, 0, 0.8))
+        lens, roll = 22, 7.0
+    elif shot == 'close':
+        L = L + flat * 4 + Vector((0, 0, -0.4))
+        lens = 34
+    return L, T, lens, roll
 
 
 def camera(scene, loc, look, lens=32):
-    bpy.ops.object.camera_add(location=loc)
+    L, T, lens, roll = reframe(loc, look, lens, SHOT[0])
+    bpy.ops.object.camera_add(location=L)
     cam = bpy.context.object
     cam.data.lens = lens
-    d = Vector(look) - Vector(loc)
-    cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    d = T - L
+    q = d.to_track_quat('-Z', 'Y')
+    cam.rotation_euler = q.to_euler()
+    if roll:
+        cam.rotation_mode = 'QUATERNION'
+        from mathutils import Quaternion
+        cam.rotation_quaternion = q @ Quaternion((0, 0, 1), math.radians(roll))
     scene.camera = cam
 
 
@@ -292,9 +348,12 @@ def water(y0, y1, color, level=0.0, width=200):
 
 
 def disk(loc, r, color, emit):
-    """Sun or moon."""
+    """Sun or moon. Painted by pixelate.py; here it only lights."""
     bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc)
-    bpy.context.object.data.materials.append(mat(color, emit=emit))
+    o = bpy.context.object
+    o.data.materials.append(mat(color, emit=emit))
+    o.visible_camera = False
+    INFO['lights'].append(list(loc))
 
 
 def stars(n, emit=6):
@@ -305,7 +364,8 @@ def stars(n, emit=6):
         k = len(verts)
         verts += [(x - s, 300, z - s), (x + s, 300, z - s), (x + s, 300, z + s), (x - s, 300, z + s)]
         faces.append((k, k + 1, k + 2, k + 3))
-    mesh(verts, faces, m)
+    mesh(verts, faces, m).visible_camera = False  # painted instead
+    INFO['stars'] = True
 
 
 def cloud(x, y, z, size, color, emit=0.0):
@@ -315,6 +375,7 @@ def cloud(x, y, z, size, color, emit=0.0):
                  size * random.uniform(0.6, 1.2), m, squash=0.45)
         o.scale.x = 2.2
         o.visible_shadow = False  # or the whole land sits in cloud shadow
+        o.visible_camera = False  # clouds are painted by pixelate.py
 
 
 def window(x, y, z, w=0.35, h=0.5, glow=10, color=(1.0, 0.7, 0.3)):
@@ -661,6 +722,7 @@ def countryside(s, hour='day'):
         'last': ((0.1, 0.07, 0.18), (0.6, 0.2, 0.14), 0.6, (1.0, 0.4, 0.3), 1.0, 10),
     }
     top, low, strength, light, power, height = tones[hour]
+    INFO['hour'] = hour
     sky(s, top, low, strength)
     sun((math.radians(90 - height), 0, math.radians(-40)), light, power)
     far = [c * 0.5 + l * 0.5 for c, l in zip((0.2, 0.35, 0.3), low)]
@@ -1661,6 +1723,7 @@ def last_walk(s):
 def room(s, w, d, h, walls, floor, y0=-12):
     """An interior: floor, three walls and a ceiling under a black sky."""
     sky(s, (0.003, 0.003, 0.006))
+    INFO['interior'] = True
     box((0, (y0 + d) / 2, -0.1), (w, d - y0, 0.2), floor, bevel=0)
     box((0, d, h / 2), (w, 0.4, h), walls, bevel=0)
     for sx in (-1, 1):
@@ -2338,15 +2401,80 @@ SETS = {
     'salt_road_petra_roof': rooftop,
 }
 
+SHOTS = {
+    'prologue_ruin_visit': 'low', 'prologue_start': 'low', 'chapter1_harvest_intro': 'wide',
+    'event1_toll_trouble': 'left', 'event2_envoy': 'high', 'event3_empty_ground': 'low',
+    'dragon_smoke': 'wide', 'event4_cough': 'right', 'event5_kings_health': 'low',
+    'event6_strange_sails': 'wide', 'event7_omens': 'low', 'event8_revealed': 'low',
+    'event8_survived': 'wide', 'event7_survival_coda': 'high', 'road_crossroads': 'high',
+    'arena_road': 'wide', 'arena_wild': 'wide', 'arena_coast': 'wide', 'arena_night': 'wide',
+    'prologue_village': 'low', 'prologue_roadside_camp': 'right', 'chapter1_harvest_event': 'left',
+    'event1_barricade': 'dutch', 'event2_march': 'high', 'event2_burning': 'low',
+    'event2_mara_grave': 'close', 'event3_vault': 'dutch', 'dragon_lowfold': 'high',
+    'dragon_night_raid': 'low', 'dragon_climb': 'high', 'dragon_truth': 'low',
+    'dragon_reckoning': 'low', 'event4_pit': 'high', 'event4_hendrik_passing': 'close',
+    'event5_mourning': 'high', 'event6_beachhead': 'right', 'event6_tide_turns': 'wide',
+    'event7_first_knock': 'dutch', 'event7_bridge': 'left', 'event8_barn': 'low',
+    'event8_walk': 'wide', 'event1_carrier_table': 'low', 'event1_uprising': 'right',
+    'event3_preacher': 'low', 'event3_lodge': 'left', 'event5_winter_garden': 'right',
+    'event5_claims': 'low', 'wanderer_intro_07': 'high', 'corwin_river_crossing': 'wide',
+    'corwin_bakery_found': 'left', 'wanderer_tollkeeper_approach': 'low', 'civilian_intro_07': 'right',
+    'civilian_return_home_01': 'high', 'royal_birthright': 'wide', 'royal_salt_road_tavern': 'close',
+    'royal_last_vigil': 'low', 'origin_elf_boundary': 'low', 'origin_dwarf_forge': 'right',
+    'origin_orc_border': 'left', 'origin_demon_name': 'dutch', 'origin_civilian_table': 'close',
+    'mira_return_home': 'right', 'salt_road_petra_roof': 'eye',
+}
+
+import json
+from bpy_extras.object_utils import world_to_camera_view
+
+def depth_pass(scene, path):
+    """Distance from the camera as grey (white = 150 m or more), so the
+    painter can fade far hills into the sky's colour."""
+    m = bpy.data.materials.new('depth')
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes['Principled BSDF'])
+    cam = nt.nodes.new('ShaderNodeCameraData')
+    div = nt.nodes.new('ShaderNodeMath')
+    div.operation = 'DIVIDE'
+    div.use_clamp = True
+    div.inputs[1].default_value = 150.0
+    em = nt.nodes.new('ShaderNodeEmission')
+    nt.links.new(cam.outputs['View Distance'], div.inputs[0])
+    nt.links.new(div.outputs[0], em.inputs['Strength'])
+    nt.links.new(em.outputs[0], nt.nodes['Material Output'].inputs['Surface'])
+    for o in bpy.data.objects:
+        if o.get('haze'):
+            o.hide_render = True
+        if o.type == 'LIGHT':
+            o.hide_render = True
+    bpy.context.view_layer.material_override = m
+    scene.cycles.samples = 1
+    scene.cycles.use_denoising = False
+    scene.view_settings.view_transform = 'Raw'
+    scene.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+
+
 for i, name in enumerate(NAMES or SETS):
+    shot = name.split(':')[1] if ':' in name else SHOTS.get(name, 'eye')
+    name = name.split(':')[0]
+    SHOT[0] = shot
     scene = reset(sum(map(ord, name)))
     GROUND_BUMPS[0] = 0.35
     SETS[name](scene)
     scene.render.filepath = f'{RAW}/{name}.png'
     bpy.ops.render.render(write_still=True)
+    # What the painter needs: the hour, and where the sun or moon sits.
+    suns = [list(world_to_camera_view(scene, scene.camera, Vector(p)))[:2] for p in INFO['lights']]
+    with open(f'{RAW}/{name}.json', 'w') as f:
+        json.dump({'hour': INFO['hour'], 'interior': INFO['interior'], 'stars': INFO.get('stars', False),
+                   'suns': suns, 'shot': shot}, f)
     lights = [o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type == 'POINT']
     if lights:  # a second frame with the fires and windows guttering
         for o in lights:
             o.data.energy *= random.uniform(0.5, 0.8)
         scene.render.filepath = f'{RAW}/{name}_b.png'
         bpy.ops.render.render(write_still=True)
+    depth_pass(scene, f'{RAW}/{name}_z.png')

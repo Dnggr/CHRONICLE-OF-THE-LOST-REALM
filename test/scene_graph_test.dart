@@ -17,6 +17,7 @@ void main() {
   final conditionForms = [
     r"^flags\.\w+\s*==\s*(true|false)$",
     r"^flags\.\w+\s*==\s*'[^']*'$",
+    r"^flags\.\w+\s*(>=|<=|>|<|==)\s*-?\d+$",
     r"^inventory\.contains\('.*'\)$",
     r"^gold\s*(>=|<=|>|<|==)\s*-?\d+$",
     r"^attributes\.\w+\s*(>=|<=|>|<|==)\s*\d+$",

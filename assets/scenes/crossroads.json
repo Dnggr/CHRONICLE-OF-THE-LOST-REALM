@@ -212,7 +212,7 @@
       {
         "id": "road_love_mira_3",
         "label": "Go home to Talbot farm",
-        "condition": "flags.love_mira == 'spoken' && flags.love_partner == false && flags.road_loved == false",
+        "condition": "flags.love_mira == 'spoken' && flags.road_loved == false",
         "preview": "You have started calling it that. You noticed a week ago.",
         "outcomeSuccessNode": "love_mira_3",
         "effects": {
@@ -245,7 +245,7 @@
       {
         "id": "road_love_karr_3",
         "label": "Go to Isolde's tent, and do not pretend you were passing",
-        "condition": "flags.love_karr == 'spoken' && flags.love_partner == false && flags.road_loved == false",
+        "condition": "flags.love_karr == 'spoken' && flags.road_loved == false",
         "preview": "Neither of you is passing. That is the difficulty.",
         "outcomeSuccessNode": "love_karr_3",
         "effects": {
@@ -492,6 +492,16 @@
         }
       },
       {
+        "id": "road_meet_rhosyn",
+        "label": "See who is shouting at the innkeeper from the top of his roof",
+        "condition": "flags.rhosyn_met == false",
+        "preview": "Red hair, a hornets' nest, and an argument about money.",
+        "outcomeSuccessNode": "harem_rhosyn_meet",
+        "effects": {
+          "world_flags.road_stopped": true
+        }
+      },
+      {
         "id": "road_rep_dispute_return",
         "label": "Go over to the carters' fire. Somebody there knows you from the barley wagon",
         "condition": "npc.jessamy_crane.status == 'judged' && flags.road_disputed == false",
@@ -558,6 +568,154 @@
         }
       },
       {
+        "id": "road_meet_vesper",
+        "label": "Go and see who is watering the carters' horses in a battle-sister's habit",
+        "condition": "flags.vesper_met == false",
+        "preview": "The Sun Temple's grey. You had thought nobody wore it any more.",
+        "outcomeSuccessNode": "harem_vesper_meet",
+        "effects": {
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_meet_corenna",
+        "label": "Go and see who is losing a fight with the inn's well",
+        "condition": "npc.corenna_marrow.trust >= 4 && flags.corenna_met == false",
+        "preview": "There is a carriage in the yard with the Marrow arms on the door.",
+        "outcomeSuccessNode": "harem_corenna_meet",
+        "effects": {
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_love_rhosyn_2",
+        "label": "Answer Rhosyn. She is coming up the road with a rope and a face like a summons",
+        "condition": "flags.love_rhosyn == 'begun' && flags.road_loved == false",
+        "preview": "A two-person job, she says. She would ask someone else.",
+        "outcomeSuccessNode": "love_rhosyn_2",
+        "effects": {
+          "world_flags.road_stopped": true,
+          "world_flags.road_loved": true
+        }
+      },
+      {
+        "id": "road_love_rhosyn_3",
+        "label": "Climb to the small fire on the hill that gives off no smoke",
+        "condition": "flags.love_rhosyn == 'spoken' && flags.road_loved == false",
+        "preview": "You know whose fire it is before you are halfway up.",
+        "outcomeSuccessNode": "love_rhosyn_3",
+        "effects": {
+          "world_flags.road_stopped": true,
+          "world_flags.road_loved": true
+        }
+      },
+      {
+        "id": "road_love_vesper_2",
+        "label": "Look behind the inn, where a shuttered lantern is lit",
+        "condition": "flags.love_vesper == 'begun' && flags.road_loved == false",
+        "preview": "She reads at night. It is the only time she can.",
+        "outcomeSuccessNode": "love_vesper_2",
+        "effects": {
+          "world_flags.road_stopped": true,
+          "world_flags.road_loved": true
+        }
+      },
+      {
+        "id": "road_love_vesper_3",
+        "label": "Go to the wayside shrine at dawn, as Vesper asked",
+        "condition": "flags.love_vesper == 'spoken' && flags.road_loved == false",
+        "preview": "Not an hour she likes. She asked for it anyway.",
+        "outcomeSuccessNode": "love_vesper_3",
+        "effects": {
+          "world_flags.road_stopped": true,
+          "world_flags.road_loved": true
+        }
+      },
+      {
+        "id": "road_love_corenna_2",
+        "label": "Go and rescue Corenna from her horse",
+        "condition": "flags.love_corenna == 'begun' && flags.road_loved == false",
+        "preview": "She has bought it herself. You can tell.",
+        "outcomeSuccessNode": "love_corenna_2",
+        "effects": {
+          "world_flags.road_stopped": true,
+          "world_flags.road_loved": true
+        }
+      },
+      {
+        "id": "road_love_corenna_3",
+        "label": "Go to the inn's back parlour. Corenna has taken it for the afternoon",
+        "condition": "flags.love_corenna == 'spoken' && flags.road_loved == false",
+        "preview": "She has paid for it out of her own purse. That means something.",
+        "outcomeSuccessNode": "love_corenna_3",
+        "effects": {
+          "world_flags.road_stopped": true,
+          "world_flags.road_loved": true
+        }
+      },
+      {
+        "id": "road_ens_kitchen",
+        "label": "Go and see why the inn kitchen smells of thyme, char and a quarrel",
+        "condition": "flags.hearts >= 2 && flags.road_gathered == false && flags.ens_kitchen == false && flags.heart_mira == true && flags.heart_rhosyn == true",
+        "preview": "Two suppers. One judge. Guess who.",
+        "outcomeSuccessNode": "harem_kitchen",
+        "effects": {
+          "world_flags.road_stopped": true,
+          "world_flags.road_gathered": true,
+          "world_flags.ens_kitchen": true
+        }
+      },
+      {
+        "id": "road_ens_dice",
+        "label": "Follow the sound of Isolde swearing behind the inn",
+        "condition": "flags.hearts >= 2 && flags.road_gathered == false && flags.ens_dice == false && flags.heart_karr == true && flags.heart_vesper == true",
+        "preview": "A captain, a battle-sister, and a pair of dice.",
+        "outcomeSuccessNode": "harem_dice",
+        "effects": {
+          "world_flags.road_stopped": true,
+          "world_flags.road_gathered": true,
+          "world_flags.ens_dice": true
+        }
+      },
+      {
+        "id": "road_ens_bath",
+        "label": "Take your paid hour in the inn's bath-house",
+        "condition": "flags.hearts >= 2 && flags.road_gathered == false && flags.ens_bath == false && gold >= 1",
+        "preview": "One silver. Hot water. A whole hour. The rota says so.",
+        "outcomeSuccessNode": "harem_bath",
+        "effects": {
+          "world_flags.road_stopped": true,
+          "world_flags.road_gathered": true,
+          "world_flags.ens_bath": true,
+          "gold": -1
+        }
+      },
+      {
+        "id": "road_ens_watch",
+        "label": "Make camp on the grass with the others, round one fire",
+        "condition": "flags.hearts >= 2 && flags.road_gathered == false && flags.ens_watch == false",
+        "preview": "They will take the first watch. You will sleep. That is the plan.",
+        "outcomeSuccessNode": "harem_watch",
+        "effects": {
+          "world_flags.road_stopped": true,
+          "world_flags.road_gathered": true,
+          "world_flags.ens_watch": true
+        }
+      },
+      {
+        "id": "road_ens_lanterns",
+        "label": "Buy a penny lantern from the pedlar at the well. It is Lantern Night",
+        "condition": "flags.hearts >= 2 && flags.road_gathered == false && flags.ens_lanterns == false && gold >= 1",
+        "preview": "One lantern. You hang it for the one you would walk home with.",
+        "outcomeSuccessNode": "harem_lanterns",
+        "effects": {
+          "world_flags.road_stopped": true,
+          "world_flags.road_gathered": true,
+          "world_flags.ens_lanterns": true,
+          "gold": -1
+        }
+      },
+      {
         "id": "road_on_dragon_smoke",
         "label": "Shoulder your pack and take the hill road north",
         "condition": "flags.road_to == 'dragon_smoke'",
@@ -574,7 +732,8 @@
           "world_flags.road_noticed": false,
           "world_flags.road_supped": false,
           "world_flags.road_listened": false,
-          "world_flags.road_disputed": false
+          "world_flags.road_disputed": false,
+          "world_flags.road_gathered": false
         }
       },
       {
@@ -594,7 +753,8 @@
           "world_flags.road_noticed": false,
           "world_flags.road_supped": false,
           "world_flags.road_listened": false,
-          "world_flags.road_disputed": false
+          "world_flags.road_disputed": false,
+          "world_flags.road_gathered": false
         }
       },
       {
@@ -614,7 +774,8 @@
           "world_flags.road_noticed": false,
           "world_flags.road_supped": false,
           "world_flags.road_listened": false,
-          "world_flags.road_disputed": false
+          "world_flags.road_disputed": false,
+          "world_flags.road_gathered": false
         }
       },
       {
@@ -634,7 +795,8 @@
           "world_flags.road_noticed": false,
           "world_flags.road_supped": false,
           "world_flags.road_listened": false,
-          "world_flags.road_disputed": false
+          "world_flags.road_disputed": false,
+          "world_flags.road_gathered": false
         }
       },
       {
@@ -654,7 +816,8 @@
           "world_flags.road_noticed": false,
           "world_flags.road_supped": false,
           "world_flags.road_listened": false,
-          "world_flags.road_disputed": false
+          "world_flags.road_disputed": false,
+          "world_flags.road_gathered": false
         }
       }
     ]
@@ -785,7 +948,9 @@
         "effects": {
           "npc.mira_talbot.trust": 2,
           "world_flags.love_mira": "spoken",
-          "run_history": "Told Mira Talbot the truth in a barn in the rain"
+          "run_history": "Told Mira Talbot the truth in a barn in the rain",
+          "world_flags.heart_mira": true,
+          "world_add.hearts": 1
         }
       },
       {
@@ -797,7 +962,9 @@
         "effects": {
           "npc.mira_talbot.trust": 2,
           "world_flags.love_mira": "spoken",
-          "run_history": "Sorted seed potatoes with Mira Talbot"
+          "run_history": "Sorted seed potatoes with Mira Talbot",
+          "world_flags.heart_mira": true,
+          "world_add.hearts": 1
         }
       }
     ]
@@ -819,8 +986,19 @@
           "npc.mira_talbot.trust": 3,
           "world_flags.love_mira": "together",
           "world_flags.love_partner": "mira",
-          "run_history": "Promised Mira Talbot a homecoming, under the pear tree"
-        }
+          "run_history": "Promised Mira Talbot a homecoming, under the pear tree",
+          "world_add.household": 1
+        },
+        "condition": "flags.household == 0"
+      },
+      {
+        "id": "mira3_yes_rival",
+        "label": "\"Yes. Here. Keep the bowl out.\"",
+        "condition": "flags.household >= 1",
+        "preview": "Yes. But there is someone else, and she knows it.",
+        "aftermath": "She hears it. She does not move to hold you.\n\n@Mira: Wait. Don't. Not yet.",
+        "outcomeSuccessNode": "harem_jealous_mira",
+        "effects": {}
       },
       {
         "id": "mira3_no",
@@ -832,7 +1010,9 @@
           "npc.mira_talbot.trust": 1,
           "reputation.honor": 1,
           "world_flags.love_mira": "friends",
-          "run_history": "Told Mira Talbot the truth, and stayed her friend"
+          "run_history": "Told Mira Talbot the truth, and stayed her friend",
+          "world_flags.heart_mira": false,
+          "world_add.hearts": -1
         }
       }
     ]
@@ -884,7 +1064,9 @@
         "effects": {
           "npc.isolde_karr.trust": 2,
           "world_flags.love_karr": "spoken",
-          "run_history": "Sat late by Isolde Karr's fire"
+          "run_history": "Sat late by Isolde Karr's fire",
+          "world_flags.heart_karr": true,
+          "world_add.hearts": 1
         }
       },
       {
@@ -896,7 +1078,9 @@
         "effects": {
           "npc.isolde_karr.trust": 2,
           "world_flags.love_karr": "spoken",
-          "run_history": "Sat late by Isolde Karr's fire"
+          "run_history": "Sat late by Isolde Karr's fire",
+          "world_flags.heart_karr": true,
+          "world_add.hearts": 1
         }
       }
     ]
@@ -919,8 +1103,19 @@
           "inventory_add": "Half a Drawing of a Vineyard",
           "world_flags.love_karr": "together",
           "world_flags.love_partner": "karr",
-          "run_history": "Was asked to a vineyard by Isolde Karr, and said yes"
-        }
+          "run_history": "Was asked to a vineyard by Isolde Karr, and said yes",
+          "world_add.household": 1
+        },
+        "condition": "flags.household == 0"
+      },
+      {
+        "id": "karr3_yes_rival",
+        "label": "Take the pencil, and draw a second dog",
+        "condition": "flags.household >= 1",
+        "preview": "Yes. But there is someone else, and she knows it.",
+        "aftermath": "You reach for the pencil. She keeps her hand on it.\n\n@Karr: Hold. Before you draw anything on my hill.",
+        "outcomeSuccessNode": "harem_jealous_karr",
+        "effects": {}
       },
       {
         "id": "karr3_no",
@@ -932,7 +1127,9 @@
           "npc.isolde_karr.trust": 1,
           "reputation.honor": 1,
           "world_flags.love_karr": "friends",
-          "run_history": "Turned down Isolde Karr, and kept her friendship"
+          "run_history": "Turned down Isolde Karr, and kept her friendship",
+          "world_flags.heart_karr": false,
+          "world_add.hearts": -1
         }
       }
     ]

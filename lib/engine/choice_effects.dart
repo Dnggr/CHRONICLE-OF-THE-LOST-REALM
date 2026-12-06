@@ -14,6 +14,13 @@ void applyChoiceEffects(
     if (key.startsWith('world_flags.')) {
       final flagKey = key.substring('world_flags.'.length);
       LegacyEngine.applyFlagEffect(world, flagKey, value);
+    } else if (key.startsWith('world_add.')) {
+      // A DELTA on a numeric world flag (a counter), e.g.
+      // { "world_add.household": 1 }. Unset or non-numeric counts as 0.
+      final flagKey = key.substring('world_add.'.length);
+      final current = world.worldFlags[flagKey];
+      world.worldFlags[flagKey] =
+          (current is num ? current.toInt() : 0) + (value as num).toInt();
     } else if (key == 'run_history') {
       character.runHistory.add(value as String);
     } else if (key.startsWith('reputation.')) {

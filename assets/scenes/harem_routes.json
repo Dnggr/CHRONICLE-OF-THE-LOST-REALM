@@ -1,0 +1,2028 @@
+[
+  {
+    "sceneId": "harem_rhosyn_meet",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "There is a woman on the roof of the hedge-inn, and she is losing an argument with it.\n\nRed hair, tied up out of the way with a bootlace and coming down anyway. A leather apron scorched in a pattern like a map. She stands astride the ridge of the thatch, and under the eaves at her feet hangs a hornets' nest the size of a beer cask, grey and papery, humming like a struck pot.\n\nDown in the yard the innkeeper has his arms folded.\n\n@Innkeeper: Three silver. That was the word.\n\n@Rhosyn: That was _your_ word. My word was twelve, and you made a noise like a goose, and I took it for yes.\n\n@Innkeeper: Twelve silver to light a match!\n\n@Rhosyn: Twelve silver to light a match under your roof and leave you a roof. Any fool can burn a nest. Burning one out of dry thatch without burning the thatch is a craft. I have it. You don't. That's what the other nine are for.\n\nShe looks down and sees you watching. Her eyes are red. Not bloodshot: red all through, like a coal seen through a horn lantern.\n\n@Rhosyn: And what are you looking at? Hold a ladder or hold your tongue.\n\nA hornet the length of your thumb drifts down past your ear, considers you, and goes back up.",
+    "choices": [
+      {
+        "id": "rhosyn_meet_ladder",
+        "label": "Hold the ladder and the wet sacks, and keep the hornets off her back",
+        "requiredAttribute": "dexterity",
+        "difficultyClass": 11,
+        "preview": "Fire, thatch, hornets, and a temper. Steady hands wanted.",
+        "aftermath": "You soak sacks at the trough and pass them up one at a time, and she packs them round the nest the way a midwife packs linen. Then she lays her bare palm flat against the paper.\n\nThere is no flame. There is a sound like a breath drawn in, and the nest goes black from the inside out, and the humming stops. Not one straw of the thatch so much as browns.\n\n@Rhosyn: There. Twelve silver of nothing happening. Pay the woman.",
+        "aftermathFailure": "You soak the sacks and pass them up, and at the third one the ladder twists under you. You hold it. You hold it with your face in the eaves, a foot and a half from the nest, at the exact moment the nest finds out about the fire.\n\nThe nest goes black. A good many of its tenants leave first, and they leave through you.",
+        "outcomeSuccessNode": "harem_rhosyn_supper",
+        "outcomeFailNode": "harem_rhosyn_stung",
+        "effects": {
+          "world_flags.rhosyn_met": true,
+          "world_flags.rhosyn_how": "ladder"
+        }
+      },
+      {
+        "id": "rhosyn_meet_fee",
+        "label": "Tell the innkeeper she is cheap at twelve. You have seen it done badly",
+        "preview": "Fight her fight for her. She may not thank you.",
+        "aftermath": "@Innkeeper: Seen it done badly where?\n\nYou tell him about a mill two valleys back where a man with a torch had a wasps' nest out, and the mill with it, and the miller's winter. You are not entirely sure it is true. He is not entirely sure it isn't.\n\nHe pays twelve. Up on the roof the fire-witch watches the coins go into her apron, and then looks at you as if you had stolen something from her. In a sense you have. It was her argument.",
+        "outcomeSuccessNode": "harem_rhosyn_supper",
+        "effects": {
+          "world_flags.rhosyn_met": true,
+          "world_flags.rhosyn_how": "fee"
+        }
+      },
+      {
+        "id": "rhosyn_meet_leave",
+        "label": "Leave her to it. It is not your roof",
+        "preview": "Not your nest, not your quarrel.",
+        "aftermath": "You are at the well when it happens: a sound like a sheet shaken out, a shriek of pure triumph, and a smell of burnt paper over the whole crossroads. When you look round the nest is a black husk, the thatch is whole, and the fire-witch stands on the ridge with both fists in the air, alone.\n\nShe is gone by morning. The innkeeper says she took nine silver and a pie, and left a scorch on the bench the exact shape of somebody sitting down hard. Nobody knows which road she took. You find you would have liked to.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.rhosyn_met": true
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_rhosyn_stung",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "You come to on a bench in the inn's back kitchen with one eye shut and a hand the size of a mitten. The fire-witch is sitting astride the bench opposite, pulling stings out of you with a pair of tweezers and a complete absence of tenderness.\n\n@Rhosyn: Eleven. Hold still. Twelve. One for every silver, you'll notice. The gods have a sense of humour and it's mine.\n\nShe dabs on something that smells of vinegar and woodsmoke. Her hands are very warm, warmer than hands should be. It is like being doctored by a hearthstone.\n\n@Rhosyn: You held, I'll say that. Ladder went over and you held it with your face. Nobody's ever. It was very stupid. Thirteen.\n\nShe does not look up. Her ears have gone the colour of her hair.",
+    "choices": [
+      {
+        "id": "rhosyn_stung_thank",
+        "label": "Thank her for the doctoring",
+        "preview": "She will deny it. Say it anyway.",
+        "aftermath": "@Rhosyn: I'm not doctoring you. I'm getting my stings back. They're evidence.\n\nShe tips them into a twist of paper, all thirteen, and puts the paper in her apron. You have never seen anyone keep a thing so carefully while pretending so hard that it was rubbish.",
+        "outcomeSuccessNode": "harem_rhosyn_supper",
+        "effects": {
+          "world_flags.rhosyn_how": "stung",
+          "npc.rhosyn_vale.trust": 1
+        }
+      },
+      {
+        "id": "rhosyn_stung_joke",
+        "label": "Ask whether she charges extra for the vinegar",
+        "preview": "You are in no state to be charming. Try.",
+        "aftermath": "@Rhosyn: Twelve silver. I've decided it's twelve silver for everything. It saves arguing.\n\nShe slaps the last dab on harder than it needs. But she laughs, a short surprised bark, as if she had not meant to, and has to turn it into a cough.",
+        "outcomeSuccessNode": "harem_rhosyn_supper",
+        "effects": {
+          "world_flags.rhosyn_how": "stung",
+          "health": -2
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_rhosyn_supper",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "The innkeeper, having paid twelve silver for a hornets' nest, feeds her supper as well, because a crowd has gathered and he would rather be seen to be generous than be seen to be had.\n\nShe carries her bowl to the end of the long table, where you are, and sits down opposite without asking.\n\n@Rhosyn: Don't think it means anything. It's the only end without a draught.\n\nClose to, she is younger than her voice. Twenty-four, she says, when you ask, in the tone of someone daring you to make something of it. Rhosyn Vale. Fire-caller, hedge-witch, burner of nests and stumps and blighted ricks, and, she adds, the only one between here and the coast who can do it without taking the barn as well.\n\n@Rhosyn: Which is why they pay me in pies and call me a witch to my face. People only want fire when it's somebody else's. Then they want it gone.\n\nShe eats like someone who has been hungry recently and expects to be again. Every time she glances up and catches you looking, the candle between you leans toward her as if in a draught, and gutters, and recovers.",
+    "narrativeVariants": {
+      "flags.rhosyn_how == 'stung'": "The innkeeper, who has now paid twelve silver for a hornets' nest and a guest's face, feeds you both, out of guilt or out of a wish to be seen not to have caused it.\n\nThe fire-witch takes the end of the long table, opposite you, and pushes a cold wet cloth across for your hand.\n\n@Rhosyn: Don't think it means anything. It's the only end without a draught.\n\nTwenty-four, she says, when you ask, in the tone of someone daring you to make something of it. Rhosyn Vale. Fire-caller, hedge-witch, burner of nests and stumps and blighted ricks, and the only one between here and the coast who can do it without taking the barn as well.\n\n@Rhosyn: Usually without taking the help as well. You were unlucky. You were also in the way.\n\nShe eats like someone who has been hungry recently and expects to be again. Every time she glances at your swollen face she looks away fast, and the candle between you gutters as if someone had sighed on it.",
+      "flags.rhosyn_how == 'fee'": "She comes in from the yard and puts twelve silver down on the table in front of you, one coin at a time, hard.\n\n@Rhosyn: Don't you ever fight my fights for me. I had him. I'd have had him in another minute.\n\nThen she sits down opposite, because it is the only end without a draught, she says, and because the innkeeper is feeding her and she is not going to miss a meal on your account.\n\nTwenty-four, she says, when you ask, in the tone of someone daring you to make something of it. Rhosyn Vale. Fire-caller, hedge-witch, burner of nests and stumps and blighted ricks.\n\n@Rhosyn: And nobody's ever told a man I was worth what I asked. Not once. I didn't like it. Don't do it again.\n\nShe takes the twelve silver back. Every time she catches you looking, the candle between you leans toward her as if in a draught, and gutters, and recovers."
+    },
+    "choices": [
+      {
+        "id": "rhosyn_supper_craft",
+        "label": "\"You didn't singe one straw. I've never seen anything like it.\"",
+        "preview": "Praise the craft, not the woman. She may not survive the other.",
+        "aftermath": "It is plainly the thing nobody has ever said to her. She opens her mouth to be rude about it and nothing comes.\n\nThe candle between you flares up a hand's breadth, bright as a lamp, and she slaps her palm down over it without thinking and puts it out. Smoke curls between her fingers.\n\n@Rhosyn: That's the draught. Shut up. It's the draught.\n\nShe is gone before you can say anything else. On the doorpost, at the height of a hand, there is a fresh brown palm-print that the innkeeper will spend a week failing to scrub off. By your bowl she has left three silver, with a pie on top. You cannot tell if it is a thank-you or an insult. With her, you suspect, it is usually both.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "gold": 3,
+          "npc.rhosyn_vale.trust": 1,
+          "world_flags.love_rhosyn": "begun",
+          "run_history": "Met Rhosyn Vale, fire-caller, over a hornets' nest"
+        }
+      },
+      {
+        "id": "rhosyn_supper_eyes",
+        "label": "Ask about her eyes",
+        "preview": "Everybody notices. Only the bold ones ask.",
+        "aftermath": "@Rhosyn: They're red. You noticed. Everybody notices. The bold ones ask.\n\nShe turns her spoon over.\n\n@Rhosyn: I was nine. My father's barn, with the whole harvest in it, and the cow. It came up out of me like being sick, and when it was out the barn was gone, and my eyes were this. My mother took me to the hedge-woman at Carrow End the next week and didn't come back for me.\n\n@Rhosyn: There. Now you've had the sad story. That'll be twelve silver.\n\nBut she stays until the candle is a stub, telling you about stumps and blighted ricks and a haunted chimney at Fell that turned out to be jackdaws. When she goes she says _see you,_ as if it were a thing already arranged.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.rhosyn_vale.trust": 1,
+          "world_flags.love_rhosyn": "begun",
+          "run_history": "Met Rhosyn Vale, fire-caller, over a hornets' nest"
+        }
+      },
+      {
+        "id": "rhosyn_supper_lesson",
+        "label": "Ask her to teach you to light a fire without a flint",
+        "preview": "You lost your tinderbox two roads ago. That is nearly true.",
+        "aftermath": "@Rhosyn: You can't. It isn't taught. It's. You're laughing at me.\n\nYou are not, you tell her. You lost your tinderbox two roads ago.\n\nSo she takes your hand, briskly, turns it palm up, and holds her own a finger's width above it. For a moment nothing. Then warmth, real warmth, like sun on a wall, and in the hollow of your palm a single small flame stands up, burns blue, and goes out.\n\n@Rhosyn: That was me, not you. Don't get ideas.\n\nShe lets go of your hand a little late. You both notice.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.rhosyn_vale.trust": 1,
+          "world_flags.love_rhosyn": "begun",
+          "run_history": "Met Rhosyn Vale, fire-caller, over a hornets' nest"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_rhosyn_2",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "Rhosyn finds you, not the other way about. She comes up the road at a stamp with a coil of rope over her shoulder and a face like a summons.\n\n@Rhosyn: You. Good. There's a field at Harrowby, eight acres of barley gone to black-ear, and the reeve wants it burned before it spreads. It's a two-person job. I'd ask someone else, but they're cowards or dead.\n\nSo you spend the afternoon walking a firebreak with a wet sack, and the evening watching eight acres of sickness go up in a wall of fire that does exactly as she tells it, and stops at the ditch as at a garden gate.\n\nAfter, the field is a black sheet breathing smoke, and the two of you sit on the ditch bank with your boots in the water. Her hands are shaking. They always shake after, she says. It isn't fright. It's holding.\n\n@Rhosyn: You want to know a thing? You won't. I'll tell you anyway.\n\n@Rhosyn: When I'm angry, it comes out. When I'm frightened. When I'm anything, much. So I don't. I've not been anything much in fifteen years. Burned one barn. Wasn't going to burn another.\n\nShe is looking very hard at the field.\n\n@Rhosyn: My hands go hot when you're near. I noticed at the inn. That's not a compliment, before you start. It's a hazard. I'm telling you as a hazard.",
+    "choices": [
+      {
+        "id": "rhosyn2_hands",
+        "label": "Take her hands anyway",
+        "preview": "She has told you they are dangerous. She has not told you not to.",
+        "aftermath": "They are hot. Not burning: hot, like a loaf just out, like a cat that has lain all day in the sun. You hold them. She lets you, and stares at your fingers on hers as if waiting for them to blister.\n\nThey don't.\n\n@Rhosyn: Oh.\n\nThat is all she says for a long time. Behind you the field ticks and settles. A blackbird starts up, as if nothing had happened, and her shoulders come down from round her ears an inch at a time.\n\n@Rhosyn: If you tell anyone about this I'll set your boots on fire. While you're in them.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.rhosyn_vale.trust": 2,
+          "world_flags.love_rhosyn": "spoken",
+          "world_flags.heart_rhosyn": true,
+          "world_add.hearts": 1,
+          "run_history": "Burned a blighted field with Rhosyn Vale, and held her hands after"
+        }
+      },
+      {
+        "id": "rhosyn2_upwind",
+        "label": "\"Then I'll stand upwind.\"",
+        "preview": "Make the joke nobody has ever dared to make.",
+        "aftermath": "@Rhosyn: You!\n\nThe ditch water round her ankles hisses and sends up a little cloud of steam. She hears it, looks down at it, appalled, and you are both laughing before she can decide to be furious: the helpless kind, the kind that hurts.\n\n@Rhosyn: You're a pig. You're a pig. Nobody's ever once made a joke about it.\n\nShe leans on your shoulder to stop herself going in the ditch, and then, having leaned, does not lean back. Her hair smells of barley smoke. Your shoulder gets very warm.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.rhosyn_vale.trust": 2,
+          "world_flags.love_rhosyn": "spoken",
+          "world_flags.heart_rhosyn": true,
+          "world_add.hearts": 1,
+          "run_history": "Burned a blighted field with Rhosyn Vale, and made her laugh"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_rhosyn_3",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "There is a fire on the hill above the crossroads, small and smokeless, and you know whose it is before you are halfway up.\n\nRhosyn sits beside it with her knees drawn up and a clay pot in her lap: an ugly brown thing the size of two fists, with a lid and a wire handle, warm enough that she has wrapped it in her apron.\n\n@Rhosyn: Sit. No. Not there. There. Fine, there.\n\nShe lifts the lid. Inside, on a bed of ash, one coal glows, steady as an eye.\n\n@Rhosyn: That's from the barn. My father's barn. I scraped it up when I was nine, because I thought if I kept it, it was still mine and not a thing I'd done. Fifteen years I've fed it, every night. It's never once gone out.\n\n@Rhosyn: Nobody knows that. Not the hedge-woman. Nobody.\n\nShe takes iron tongs from her belt and splits the coal, carefully, in two, and lays the half of it in a second pot, a new one, still pale from the kiln.\n\n@Rhosyn: This isn't a proposal. I want that clear. It's a test of competence. You carry it. You feed it. If it goes out, I'll know, and I'll know you've stopped, and that'll be fine, I'll be fine, I'm.\n\nThe fire beside you jumps up waist-high. She says a word you have not heard her use, and pushes it back down with both hands.\n\n@Rhosyn: Will you carry it or won't you.",
+    "choices": [
+      {
+        "id": "rhosyn3_yes",
+        "label": "Take the pot, lift the lid, and blow on the coal until it glows",
+        "condition": "flags.household == 0",
+        "preview": "Yes. Say it with your breath.",
+        "aftermath": "The coal brightens under your breath, red to orange to the yellow of a cat's eye.\n\nRhosyn watches it. Then she makes a sound you will spend some time afterward trying to describe, and puts her face in your coat, and for once every fire on the hill goes down instead of up, low and quiet, as if the hillside were holding its breath.\n\n@Rhosyn: It's not a proposal.\n\nYou tell her you know.\n\n@Rhosyn: Good. Because if it was, the answer would've been yes. Obviously. I'm only saying. Hypothetically.\n\nShe kisses you as she does everything, too hard and too fast, and then, finding that it does not burn, again, slowly, like someone learning a craft.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "health": 15,
+          "npc.rhosyn_vale.trust": 3,
+          "world_flags.love_rhosyn": "together",
+          "world_flags.love_partner": "rhosyn",
+          "world_add.household": 1,
+          "inventory_add": "Ember of the Vale Barn",
+          "run_history": "Took half of Rhosyn Vale's oldest fire, and promised to keep it lit"
+        }
+      },
+      {
+        "id": "rhosyn3_yes_rival",
+        "label": "Reach for the pot",
+        "condition": "flags.household >= 1",
+        "preview": "Yes. But there is someone else, and she knows it.",
+        "aftermath": "You reach for it. She does not let go.\n\n@Rhosyn: Wait. No. Before you do. There's a thing I want said first, and I want it said by you, so I don't have to.",
+        "outcomeSuccessNode": "harem_jealous_rhosyn",
+        "effects": {}
+      },
+      {
+        "id": "rhosyn3_no",
+        "label": "\"Rhosyn. Don't give half of it to someone walking where I'm walking.\"",
+        "preview": "Refuse her. She will say she is fine. Watch the fire, not her face.",
+        "aftermath": "She looks at the pale new pot for a long moment. Then she tips the half-coal back in with its other half, where it flares, and settles, and is one again.\n\n@Rhosyn: Right. No. That's sense. You're right.\n\nThe fire beside you does not jump at all. That is how you know.\n\n@Rhosyn: I'll still burn your nests. At cost. Don't look at me like that. I'm fine. I've been fine for fifteen years. I'm extremely good at it.\n\nShe walks you to the bottom of the hill, punches you on the arm, hard, and goes back up alone.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.rhosyn_vale.trust": 1,
+          "reputation.honor": 1,
+          "world_flags.love_rhosyn": "friends",
+          "world_flags.heart_rhosyn": false,
+          "world_add.hearts": -1,
+          "run_history": "Turned down Rhosyn Vale's fire, and kept her friendship"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_vesper_meet",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "There is a battle-sister at the well.\n\nYou know what she is by the grey wool, washed nearly white, which is the habit of the Sun Temple's lay orders, though you have not seen one worn in years. She is short and very broad in the shoulder. Black hair, cropped at the jaw, held back by a band of white linen. On her nose sits a pair of spectacles with lenses of smoked amber glass, so dark that you cannot see her eyes at all, only two small brown reflections of yourself. Her right hand and forearm are cased to the elbow in a gauntlet of black iron, old and dented and plainly heavy, and she carries it as you would carry a cat.\n\nShe is drawing water for the carters' horses, a bucket at a time. It is not her work and nobody asked her. She does it with a terrible steady patience, as if the horses were a penance.\n\nA carter's child is watching her from under a wagon. She turns her head. The child shrieks and vanishes.\n\n@Vesper: They think the spectacles are a curse. I let them. It is cheaper than explaining.\n\nShe has noticed you noticing. She sets down the bucket.\n\n@Vesper: Sister Vesper Ashdown, of the battle-sisters of the Sun Temple. Of whom I am, at present, all. I walk the roads collecting names for the roll of the fire. Twenty years, and nobody has finished it. I thought somebody ought to.\n\nAs she straightens, something slides out of the breast of her habit and lands at your feet: a slim book bound in black, with a gilt sun stamped on the cover. A psalter. It falls open.\n\nThe cover is a psalter's. The pages inside are not. They are cheap grey print, with a woodcut of a man in a sash and an open shirt and a lady swooning at a ship's rail, and a heading: _THE CORSAIR'S CAPTIVE HEART, or, Love upon the Salt Sea. Part the Fourth._\n\nVesper looks at it. Then at you. Her face does not change at all.",
+    "narrativeVariants": {
+      "flags.vesper_at_gate == true": "Someone has been following you for three streets.\n\nNot well. Whoever it is walks like a door being carried, heavy and square, with a knock of iron on every fourth step. When you stop at the corner of the Lamp Kitchen lane, the steps stop. When you turn, a woman is standing in the middle of the street making no attempt to look like anything but a woman who has been following you.\n\nShe is short and very broad in the shoulder, in the grey wool of the Sun Temple's lay orders, washed nearly white. Black hair, cropped at the jaw, held back by a band of white linen. On her nose sits a pair of spectacles with lenses of smoked amber glass, so dark that you cannot see her eyes, only two small brown reflections of yourself. Her right hand and forearm are cased to the elbow in a gauntlet of black iron, old and dented, and she carries it as you would carry a cat.\n\n@Vesper: You swept round the small things. At the precinct. I watched you do it.\n\n@Vesper: Sister Vesper Ashdown, of the battle-sisters of the Sun Temple. Of whom I am, at present, all.\n\nShe says it flatly, like the price of bread.\n\n@Vesper: I wished to see what sort of person sweeps round the small things. I have now seen. I can go, if you like. I am told I am unrestful company.\n\nAs she straightens, something slides out of the breast of her habit and lands at your feet: a slim book bound in black, with a gilt sun stamped on the cover. A psalter. It falls open.\n\nThe cover is a psalter's. The pages inside are not. They are cheap grey print, with a woodcut of a man in a sash and an open shirt and a lady swooning at a ship's rail, and a heading: _THE CORSAIR'S CAPTIVE HEART, or, Love upon the Salt Sea. Part the Fourth._\n\nVesper looks at it. Then at you. Her face does not change at all."
+    },
+    "choices": [
+      {
+        "id": "vesper_meet_return",
+        "label": "Pick it up, close it, and hand it back without a word",
+        "preview": "Some things a person should be allowed to drop.",
+        "aftermath": "She takes it in the iron hand, very gently, and puts it back where it came from.\n\n@Vesper: Thank you. It is a devotional work.\n\nYou say you are sure it is.\n\n@Vesper: Part the Fourth is very devotional. There is a shipwreck.\n\nShe walks with you a while, one iron step in four, without being asked and without explaining. Where your ways part she says, as if finishing a sermon, _the corsair is not truly a corsair, he is a disinherited earl,_ and goes. It is some miles before you understand she has given you the ending as a present.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.vesper_met": true,
+          "world_flags.love_vesper": "begun",
+          "npc.vesper_ashdown.trust": 1,
+          "run_history": "Met Sister Vesper Ashdown, the last battle-sister of the Sun"
+        }
+      },
+      {
+        "id": "vesper_meet_title",
+        "label": "Read the title aloud",
+        "preview": "She has the face of a woman who can bear anything. Test it.",
+        "aftermath": "@Vesper: _The Corsair's Captive Heart._ Yes.\n\nThere is a pause in which a less composed person would have died.\n\n@Vesper: It was confiscated from a novice in the year of the fire. I have kept it for her for twenty years, out of duty. I have also kept Parts One to Three, and Part Five, which she would have confiscated from her own novices had she lived, and which I bought myself at a fair, in a disguise.\n\n@Vesper: The Sun sees everything. I do not, as you will have gathered. I have made my peace with the Sun about the corsair. I have not yet made it with you. Do you intend to be a problem?\n\nYou ask to borrow Part One. Her mouth does something at one corner that in a less devout woman might be a smile.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.vesper_met": true,
+          "world_flags.love_vesper": "begun",
+          "npc.vesper_ashdown.trust": 1,
+          "run_history": "Met Sister Vesper Ashdown, and found out about the corsair"
+        }
+      },
+      {
+        "id": "vesper_meet_eyes",
+        "label": "Leave the book where it lies, and ask about the spectacles instead",
+        "preview": "Give her a way out of the book. She may not take it.",
+        "aftermath": "@Vesper: You are kind. You are trying to give me a way out of the book. I do not want one. But I will answer.\n\n@Vesper: I was seven, in the Temple orphan-house, the night it burned. A battle-sister called Agathe carried me out under her arm across the Sun Court while the roof came in. This was her hand.\n\nShe lifts the iron gauntlet an inch.\n\n@Vesper: She held it over my face. It was not enough. My eyes looked at the fire too long, and now they will look at nothing bright. Lamps. Sun on water. In daylight, without these, I am as blind as a shut box.\n\n@Vesper: Everyone they carried out that night was given the name Ashdown. There were eleven of us. I am the one who kept it.\n\nShe stoops for the book herself at last, and tucks it away.\n\n@Vesper: That one is a devotional work.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.vesper_met": true,
+          "world_flags.love_vesper": "begun",
+          "npc.vesper_ashdown.trust": 2,
+          "run_history": "Met Sister Vesper Ashdown, who was carried out of the Temple fire"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_vesper_2",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "Vesper reads at night. It is the only time she can.\n\nYou find her behind the hedge-inn, sitting on an upturned trough with a shuttered lantern at her feet, opened a crack so that one blade of light lies across the page. She holds the book four inches from her spectacles. She is on Part the Fifth. Her lips move.\n\n@Vesper: Sit, if you are going to stand there. You are blocking the moon. I do not need the moon. It is the principle.\n\nYou sit. After a while, without looking up:\n\n@Vesper: It takes me an hour a page. The print is very small. Sister Agathe used to read them to me, in the infirmary, the year after, when I could not see at all. She did the voices. Her corsair was a disgrace. She did him from Harrowgate, with a cold.\n\nShe turns a page with the iron hand, delicately, as if it were gold leaf.\n\n@Vesper: I was taught that the Sun sees everything. I have not seen anything properly since I was seven years old. I liked to think that one of us, at least, was looking.\n\n@Vesper: Lately I have been thinking it might be pleasant to be looked at by someone who is not a star.\n\nShe goes on reading. Below the white band, her ears have gone faintly pink.",
+    "choices": [
+      {
+        "id": "vesper2_read",
+        "label": "Hold out your hand for the book, and read her the next chapter. Do the corsair from Harrowgate, with a cold",
+        "preview": "Badly. It has to be badly.",
+        "aftermath": "You do the corsair from Harrowgate, with a cold. It is a disgrace. Somewhere around _unhand her, you dog of the Admiralty_ Vesper Ashdown makes a noise like a kettle, presses the back of the iron gauntlet to her mouth, and shakes, silently, for some time.\n\n@Vesper: Again. From _unhand._\n\nYou read until the lantern gutters. When it does she does not relight it. She sits beside you in the dark, where she sees as well as anyone, and lays her head on your shoulder with the solemnity of a woman setting down a relic.\n\n@Vesper: That was the most devotional evening I have spent in twenty years. I wish it noted.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.vesper_ashdown.trust": 2,
+          "world_flags.love_vesper": "spoken",
+          "world_flags.heart_vesper": true,
+          "world_add.hearts": 1,
+          "run_history": "Read Sister Vesper a chapter of a corsair novel, very badly"
+        }
+      },
+      {
+        "id": "vesper2_lamp",
+        "label": "Say nothing. Turn the lantern so the light falls on the page and not on her face",
+        "preview": "A small thing. She notices small things.",
+        "aftermath": "She notices. Of course she notices. She notices light the way other people notice a knife.\n\nShe stops reading. For a long moment she sits with the book open on her knee and the light where you put it, and her face turned toward you, though you cannot see her eyes and never will.\n\n@Vesper: Agathe used to do that.\n\n@Vesper: No one has done it since. Not once. I have stood in a great many rooms with the lamp in my face, being polite.\n\nShe closes the book on one finger to keep the place.\n\n@Vesper: You should know that I am a woman of a great deal of discipline. And that it is at present being tested. That is all. You may go on sitting there.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.vesper_ashdown.trust": 2,
+          "world_flags.love_vesper": "spoken",
+          "world_flags.heart_vesper": true,
+          "world_add.hearts": 1,
+          "run_history": "Turned a lamp away from Sister Vesper's eyes"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_vesper_3",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "She asks you to come at dawn, which is not an hour she likes, and she is there before you: at the little wayside shrine of the Sun by the milestone, a stone niche with a black scorch on its roof that nobody has cleaned in twenty years. Somebody has cleaned it now. There is a candle in it, unlit, and a sprig of hawthorn, and tied to the milestone by a halter, looking put upon, is the innkeeper's mule.\n\n@Vesper: He is the witness. The rite requires a witness of the order. There is nobody left in the order. He has a very steady character.\n\nShe is in full habit, washed and pressed, the white band new. The iron hand is polished. She stands with her feet apart, as if braced for a charge.\n\n@Vesper: A battle-sister takes no vow of marriage. We were forbidden. We were allowed one thing: to name one person to our hearth. To say, before the Sun at its rising, _here is where my fire is kept, and I will stand in the door of it._ Agathe named the cook. They had a room above the bakehouse. It was considered a scandal and a very good arrangement.\n\nThe sun comes up over the hedge. She does not turn from it as she always does. She turns her face full into it, behind the smoked glass, and you understand that it hurts her, and that she has decided to bear it.\n\n@Vesper: I have read thirty-one novels on the subject of this moment. In all of them the lady is beautiful and the other party is a disinherited earl. I am not the one. You are not, I think, the other.\n\n@Vesper: Will you stand at my hearth.",
+    "choices": [
+      {
+        "id": "vesper3_yes",
+        "label": "\"Yes. Light the candle.\"",
+        "condition": "flags.household == 0",
+        "preview": "The mule is waiting.",
+        "aftermath": "She lights it with a sulphur match, the iron hand perfectly steady, and says the words of the rite in the old temple tongue, which you do not know, and then translates them, flatly, line by line, including the part about the hearth-ash and the part about the lamp in the window not being blown out.\n\nThe mule bears witness by eating the hawthorn.\n\nThen she takes from her habit a slim new chapbook in a grey paper cover, its pages still uncut. _Part the Sixth._\n\n@Vesper: I bought it at Fell, in a disguise. I have not read it. I intend that we read it together, when this is done, in a room with a shuttered lamp. You are to keep it until then. It is a sacred trust.\n\nShe kisses you gravely and carefully, with a great deal of discipline. The discipline does not last. The mule looks away.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "health": 15,
+          "npc.vesper_ashdown.trust": 3,
+          "world_flags.love_vesper": "together",
+          "world_flags.love_partner": "vesper",
+          "world_add.household": 1,
+          "inventory_add": "The Corsair's Captive Heart, Part the Sixth",
+          "run_history": "Was named to Sister Vesper Ashdown's hearth at sunrise, before a mule"
+        }
+      },
+      {
+        "id": "vesper3_yes_rival",
+        "label": "Open your mouth to say yes",
+        "condition": "flags.household >= 1",
+        "preview": "Yes. But there is someone else, and she knows it.",
+        "aftermath": "She holds up the iron hand, flat, like a sister stopping a cart at a gate.\n\n@Vesper: One moment. The rite requires that nothing false be said before the Sun. I have read a great many novels. I know how they go when something has not been said.",
+        "outcomeSuccessNode": "harem_jealous_vesper",
+        "effects": {}
+      },
+      {
+        "id": "vesper3_no",
+        "label": "\"Vesper, I can't promise you a door to stand in. I don't know I'll have one.\"",
+        "preview": "Nothing false before the Sun. That includes this.",
+        "aftermath": "She is quiet for as long as it takes the sun to clear the hedge.\n\n@Vesper: That is honest. The rite requires that nothing false be said before the Sun, so I suppose the rite has worked.\n\nShe takes the candle out of the niche, unlit, and puts it in her habit with the book.\n\n@Vesper: I will keep this. Not for anything. For the principle. You will always be welcome at any door I have. That is permitted without a rite.\n\nShe unties the mule and leads it back to the inn, one iron step in four, and does not look round, and you do not see her face. That may be as well.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.vesper_ashdown.trust": 1,
+          "reputation.honor": 1,
+          "world_flags.love_vesper": "friends",
+          "world_flags.heart_vesper": false,
+          "world_add.hearts": -1,
+          "run_history": "Declined Sister Vesper's hearth, and kept her friendship"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_corenna_meet",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "There is a carriage in the inn yard with the Marrow arms on the door, two outriders, and a team being changed in a hurry. And at the well, alone, in a travelling cloak that cost more than the inn, is Corenna Marrow, trying to work the windlass.\n\nShe is doing it wrong. She has wound the rope off the drum the wrong way, the bucket hangs crooked and half under, and she is frowning at it as she frowned at the candles in the chapel.\n\nShe sees you. The colour comes up from her collar.\n\n@Corenna: Don't help. Please. I've told the outriders I'm stretching my legs. I've told my maid I'm being sick behind the hedge. I have eleven minutes, and I am going to draw a bucket of water out of a well with my own hands, and I would very much like them to be my own hands.\n\nShe is twenty-two years old, and she says it as if it were a charge laid against her: twenty-two, and she has never once drawn her own water. She is wearing gloves. She takes them off, puts them in her pocket, and looks at her palms as if they belonged to someone else.\n\n@Corenna: How hard can it be. People do it every day. Lots of them. Small children.",
+    "choices": [
+      {
+        "id": "corenna_meet_teach",
+        "label": "Don't help. Tell her how, and keep your hands in your pockets",
+        "preview": "Unhook, rewind, lower, wind. Let her do every part.",
+        "aftermath": "You tell her: unhook, rewind, lower, let it fill, wind with your weight on the down-stroke. She does each thing after you say it, slowly, biting her lip. The bucket comes up the last foot slopping over, and she grabs it with both hands and soaks her cloak to the knee.\n\n@Corenna: I've done it. Look. That's water. I did that.\n\nShe drinks from the rim like a carter and gets it down her front, and laughs, and you watch her decide that she does not care.\n\nA horn sounds from the inn yard. Her face changes, and settles.\n\n@Corenna: Nine minutes. I shall think about this for a year. Thank you for not helping. Nobody has ever not helped me before.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.corenna_met": true,
+          "world_flags.love_corenna": "begun",
+          "npc.corenna_marrow.trust": 1,
+          "run_history": "Taught Corenna Marrow to draw water at a crossroads well"
+        }
+      },
+      {
+        "id": "corenna_meet_help",
+        "label": "Help her anyway. Take the handle",
+        "preview": "Eleven minutes is not long. You could save her ten of them.",
+        "aftermath": "@Corenna: Oh.\n\nYou have the bucket up in a dozen turns. She watches your hands on the windlass with a perfectly polite face, and you realise, too late, that it is the face she keeps for her mother's guests.\n\n@Corenna: Thank you. That was very kind. Everyone is always very kind.\n\nShe takes the bucket, pours it back down the well, all of it, and starts again. By the time the horn sounds from the yard she has got it up herself, crooked and slopping and soaking her cloak, and she gives you a look over the rim, flushed and fierce, that has nothing of her mother in it at all.\n\n@Corenna: _That_ one was mine.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.corenna_met": true,
+          "world_flags.love_corenna": "begun",
+          "run_history": "Met Corenna Marrow at a crossroads well"
+        }
+      },
+      {
+        "id": "corenna_meet_send",
+        "label": "Tell her to go back before her mother misses her",
+        "preview": "Sensible. She has had a great deal of sensible.",
+        "aftermath": "She looks at you for a moment as she looked at the bucket.\n\n@Corenna: Yes. You're quite right. Of course.\n\nShe puts her gloves back on, finger by finger, walks back to the carriage without hurrying, and gets in. The door shuts. The Marrow arms go away down the King's Road at a smart trot.\n\nThe bucket is still hanging crooked in the well. You wind it up and drink. It is very cold, and tastes of iron, and of somebody's eleven minutes.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.corenna_met": true
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_corenna_2",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "Corenna Marrow arrives at the crossroads on a horse.\n\nIt is her own horse. You can tell, because nobody who was anybody's servant would have let her buy it: a long-backed bay mare with a white eye and opinions, who stops at the well, drinks, and will not be moved by any argument Corenna learned at court.\n\n@Corenna: I bought her. At Vael fair, out of my own purse, from a man who said she was a lady's horse. I think he meant one particular lady, and that she is dead. Her name is Patience. That was his joke, I think. I've kept it.\n\nShe gets down, falls down mostly, and stands holding the reins in both hands.\n\n@Corenna: The steward thinks I'm at my aunt's. My aunt thinks I'm at home. I have three days in which nobody in the world knows where I am. I spent one of them on Patience. I should like to spend the second here.\n\nLater, at the end of the long table, with Patience complaining through the window, she takes a packet tied with ribbon out of her saddlebag. Letters. A good many.\n\n@Corenna: To you. I didn't send them. A Marrow puts nothing in ink she might have to deny. It's the first thing one is taught.\n\n@Corenna: Everyone who has ever wanted me has wanted a Marrow. A marriage, a vote, a seat. I've been offered for since I was eighteen. Not once has anybody met me first.\n\nShe sets the packet between you, and takes her hand away with an effort, as if it were hot.\n\n@Corenna: You've seen me fall down in a chapel. That's the person I should like to be wanted as. I don't know how to ask. I've only ever been asked for.",
+    "choices": [
+      {
+        "id": "corenna2_read",
+        "label": "Untie the ribbon, and read the first letter in front of her",
+        "preview": "She did not say not to. She will wish she had.",
+        "aftermath": "@Corenna: Oh, no, not in front of.\n\nToo late. The first is dated the day after the Standing and begins _Dear,_ then a blot, then a second and more careful _Dear,_ and then four pages about breakfast, and a cookshop, and how she had not known that one was allowed to eat with one's hands. In the last line, very small: _I think I should like to know you for a long time, if that is a thing people say._\n\nShe has her face in both hands. Patience, at the window, whinnies.\n\n@Corenna: That one is the worst. They improve. I'm told I have a good prose style. Please stop smiling.\n\nYou do not stop. After a while, through her fingers, neither does she.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.corenna_marrow.trust": 2,
+          "world_flags.love_corenna": "spoken",
+          "world_flags.heart_corenna": true,
+          "world_add.hearts": 1,
+          "run_history": "Read one of Corenna Marrow's unsent letters, in front of her"
+        }
+      },
+      {
+        "id": "corenna2_write",
+        "label": "Leave the ribbon tied. Borrow the innkeeper's paper, write her one back, now, and push it across",
+        "preview": "Something in ink. Something you could not deny.",
+        "aftermath": "She watches you write it upside down, which she can plainly read, which you ought to have expected. She has read it twice before you finish and is pretending she hasn't.\n\nWhen you push it across she folds it in four with great precision and puts it inside her bodice, against her heart, where a Marrow keeps nothing she might have to deny.\n\n@Corenna: That's in ink. You do know that. That's evidence.\n\n@Corenna: I shall keep it for ever. I shall be buried with it and confound the heralds.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.corenna_marrow.trust": 2,
+          "world_flags.love_corenna": "spoken",
+          "world_flags.heart_corenna": true,
+          "world_add.hearts": 1,
+          "run_history": "Wrote Corenna Marrow a letter, in ink, at a crossroads inn"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "love_corenna_3",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "She has taken the inn's back parlour for the afternoon, paid for it out of her own purse, and laid out on the table, squared to the edge, four copies of a document in a fine clerk's hand.\n\n@Corenna: Sit down. No, opposite. It ought to be done properly.\n\nThe heading reads _ARTICLES OF HOUSEHOLD, between Corenna Marrow, of the first part, and._ Then a space for your name.\n\n@Corenna: Mother's lawyer drew up my marriage articles for a duke's second son when I was eighteen. I read them. I've used them as a model, with improvements.\n\nYou read. Clause the third: _the party of the second part shall not be required to attend court._ Clause the fifth: _supper shall be eaten with the hands when the parties so choose._ Clause the seventh, in full: _Patience._ Clause the ninth: _neither party shall be the instrument of anyone, including the other._\n\n@Corenna: I know it's absurd. I know people don't. But I've never been allowed to want a thing without someone drafting it. So I drafted it. At least this time I held the pen.\n\nHer hands are flat on the table. They are trembling, very slightly, in the way they trembled in the chapel at the third hour.\n\n@Corenna: Will you. I don't know the ending. Mother's lawyer had a form of words. I've left it out.",
+    "choices": [
+      {
+        "id": "corenna3_sign",
+        "label": "Sign it. All four copies",
+        "condition": "flags.household == 0",
+        "preview": "Every clause. Even the seventh.",
+        "aftermath": "You sign the first. She watches the pen as if it might change its mind. You sign the second, and the third, and on the fourth she makes a small noise and puts her hand over yours, so that the last signature goes down with both your hands on the pen, and is crooked, and is the best of the four.\n\n@Corenna: That one's the original. The others are copies. I'm keeping that one.\n\nShe sands it, and blots it, and folds it, and gives you a copy, very formally. Then she comes round the table and kisses you, not formally at all, and knocks the sand-pot onto the floor, and does not care.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "health": 15,
+          "npc.corenna_marrow.trust": 3,
+          "world_flags.love_corenna": "together",
+          "world_flags.love_partner": "corenna",
+          "world_add.household": 1,
+          "inventory_add": "Articles of Household, Signed",
+          "run_history": "Signed Articles of Household with Corenna Marrow"
+        }
+      },
+      {
+        "id": "corenna3_ask",
+        "label": "Put down the pen, and ask her yourself, without a single clause",
+        "condition": "flags.household == 0",
+        "preview": "Nobody has ever asked her for herself. Be the first.",
+        "aftermath": "You put the pen down and ask her. Plainly. No articles, no parts, no form of words.\n\nCorenna Marrow, who has stood eight hours in a chapel without falling, sits down on the floor of the back parlour, quite suddenly, because her knees have stopped working.\n\n@Corenna: Yes. Yes. I've drafted four copies of this and I didn't. I didn't think anybody would. Yes.\n\nYou sit down on the floor with her. After a while she signs all four copies anyway, lying on her stomach, with her chin on her fist, and makes you sign them too. She says it is for Patience's sake.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "health": 15,
+          "npc.corenna_marrow.trust": 3,
+          "world_flags.love_corenna": "together",
+          "world_flags.love_partner": "corenna",
+          "world_add.household": 1,
+          "inventory_add": "Articles of Household, Signed",
+          "run_history": "Asked Corenna Marrow, without any articles at all"
+        }
+      },
+      {
+        "id": "corenna3_yes_rival",
+        "label": "Pick up the pen",
+        "condition": "flags.household >= 1",
+        "preview": "Yes. But there is someone else, and she knows it.",
+        "aftermath": "She puts her hand over the paper.\n\n@Corenna: Wait. There is a clause I left blank. The eleventh. I left it blank because I don't know what goes in it. I think you do.",
+        "outcomeSuccessNode": "harem_jealous_corenna",
+        "effects": {}
+      },
+      {
+        "id": "corenna3_no",
+        "label": "\"Corenna, I can't sign anything I mightn't live to keep.\"",
+        "preview": "A Marrow should understand. That is the trouble.",
+        "aftermath": "@Corenna: No. No, of course. That's. That is the proper answer. Mother's lawyer would approve.\n\nShe gathers the four copies together, taps them square on the table, and tears them across, once, very neatly.\n\n@Corenna: I am going to be a friend to you. I have decided. It's the first thing I've ever decided without a draft, and I am going to be extremely good at it.\n\nShe means it. She is. It takes her the rest of the afternoon before she can look at you, and she buys you supper with her own coin to prove that she can.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.corenna_marrow.trust": 1,
+          "reputation.honor": 1,
+          "world_flags.love_corenna": "friends",
+          "world_flags.heart_corenna": false,
+          "world_add.hearts": -1,
+          "run_history": "Declined Corenna Marrow's articles, and kept her friendship"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_jealous_mira",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "She has the bark splinter in her fingers again, and she has stopped turning it.\n\n@Mira: Before you say yes. Tovin says there's someone else. Tovin is nine, and he listens at doors, and he's not been wrong yet.\n\n@Mira: I'm not angry. I'm a farmer. I want to know what's in the field before I put seed in it. So tell me what's in it.",
+    "narrativeVariants": {
+      "flags.household >= 2": "She has the bark splinter in her fingers again, and she has stopped turning it.\n\n@Mira: Before you say yes. I've counted. I'm good at counting, it's farming. There's at least two of them, and they've each come up my lane at one time or another, asking after you, very polite, and each of them looked at that bowl.\n\n@Mira: You've a household already, near enough. And you walked up my lane anyway. So I'm asking. Is there room at that table, or is this you being kind?",
+      "flags.love_partner == 'karr'": "She has the bark splinter in her fingers again, and she has stopped turning it.\n\n@Mira: Before you say yes. The captain. Scar, sixty horses. She came through the valley buying oats, and paid in advance, and asked after you by name, and I've never in my life been so annoyed by good manners.\n\n@Mira: She touched her shirt when she said your name. Here. I know that. I do it with this bark.\n\n@Mira: I'm not angry. I want to know what's in the field before I plant.",
+      "flags.love_partner == 'vesper'": "She has the bark splinter in her fingers again, and she has stopped turning it.\n\n@Mira: Before you say yes. The temple-sister, with the black glasses. She came by collecting names for her roll, and Tovin gave her every hen we've ever buried, and she wrote them all down, every one, very serious.\n\n@Mira: Then she asked after you, and her ears went pink. I know pink ears. I've got them.\n\n@Mira: I'm not angry. I want to know what's in the field before I plant.",
+      "flags.love_partner == 'rhosyn'": "She has the bark splinter in her fingers again, and she has stopped turning it.\n\n@Mira: Before you say yes. The fire-witch. Red hair. She burned out our three stumps at cost and wouldn't take a penny over, and when she left she said, _tell that one I said nothing._\n\n@Mira: Which is how I know she said a great deal.\n\n@Mira: I'm not angry. I want to know what's in the field before I plant."
+    },
+    "choices": [
+      {
+        "id": "jealous_mira_honest",
+        "label": "Tell her the truth: there is someone else, you love them both, and you are ashamed of neither",
+        "preview": "The truth. All of it. She asked for that.",
+        "aftermath": "@Mira: Ashamed of neither.\n\nShe turns it over like a stone from a furrow.\n\n@Mira: No. You wouldn't be. You tell me the bad parts. It's why I let you up the lane.\n\nShe is quiet a long time. The valley lights go out one by one below you.\n\n@Mira: There's four bowls on that table. I can count past four. Bring them to supper and I'll see what I think. If I don't like them, you'll know it. If I do, they'll know it, and gods help them.\n\nShe kisses you under the pear tree anyway, briskly, and then not briskly at all.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.mira_talbot.trust": 2,
+          "world_flags.love_mira": "together",
+          "world_add.household": 1,
+          "world_flags.harem": "household",
+          "health": 10,
+          "run_history": "Kept more than one hearth, and told Mira so"
+        }
+      },
+      {
+        "id": "jealous_mira_choose_karr",
+        "label": "Choose Mira. Then go and tell Isolde yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'karr'",
+        "preview": "A choice. Isolde will pay for it, and so will you.",
+        "aftermath": "You go to the Gilt Lances' fire to tell Isolde yourself. She hears you out on her bucket and pours two cups with a perfectly steady hand.\n\n@Karr: Arithmetic. I told you it would come to arithmetic.\n\nShe does not ask for the half-drawing back. She says you would only lose it, and that you may keep the dog. It is the kindest thing she could have done, and she knows to the farthing what it costs you both.\n\nWhen you come back down the lane, Mira has the fourth bowl out. She doesn't ask how it went. She puts more in it than usual, and sits closer than usual, and that is how Mira says she knows what it cost.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.mira_talbot.trust": 3,
+          "world_flags.love_mira": "together",
+          "world_flags.love_partner": "mira",
+          "npc.isolde_karr.trust": -2,
+          "world_flags.love_karr": "friends",
+          "world_flags.heart_karr": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Mira over Isolde, and told Isolde to her face"
+        }
+      },
+      {
+        "id": "jealous_mira_neither_karr",
+        "label": "Tell her you will not choose between her and Isolde, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'karr'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Mira: You'll not choose, so you'll not keep either.\n\nShe nods, slowly, several times.\n\n@Mira: That's the trouble with you. Friend of this house, then. I mean it.\n\nThen you go to the Gilt Lances' fire and tell Isolde the same.\n\n@Karr: Neither. Ha. That's a sum I've never seen done. Everybody loses and the books balance.\n\nShe pours two cups. Friendship, she says, is a contract she has honoured for twenty years, and she is good for it. Her hand is steady. That is how you know.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_mira": "friends",
+          "world_flags.heart_mira": false,
+          "world_flags.love_karr": "friends",
+          "world_flags.heart_karr": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Mira and Isolde go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_mira_choose_vesper",
+        "label": "Choose Mira. Then go and tell Vesper yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'vesper'",
+        "preview": "A choice. Vesper will pay for it, and so will you.",
+        "aftermath": "You find Vesper at the shrine by the milestone to tell her yourself. She listens with her face turned to the niche.\n\n@Vesper: I have read this chapter. It is the one where the earl marries the admiral's daughter. It is a very good chapter. I always skip it.\n\nShe does not ask for Part the Sixth back. She says it would be unseemly to read it alone, and that she will wait for Part the Seventh, which may be some time.\n\nWhen you come back down the lane, Mira has the fourth bowl out. She doesn't ask how it went. She puts more in it than usual, and sits closer than usual, and that is how Mira says she knows what it cost.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.mira_talbot.trust": 3,
+          "world_flags.love_mira": "together",
+          "world_flags.love_partner": "mira",
+          "npc.vesper_ashdown.trust": -2,
+          "world_flags.love_vesper": "friends",
+          "world_flags.heart_vesper": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Mira over Vesper, and told Vesper to her face"
+        }
+      },
+      {
+        "id": "jealous_mira_neither_vesper",
+        "label": "Tell her you will not choose between her and Vesper, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'vesper'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Mira: You'll not choose, so you'll not keep either.\n\nShe nods, slowly, several times.\n\n@Mira: That's the trouble with you. Friend of this house, then. I mean it.\n\nThen you go to the shrine and tell Vesper the same.\n\n@Vesper: You have chosen the convent ending. It is the least popular ending. I respect it enormously.\n\nShe keeps the candle in the niche. For the principle, she says. She lights it, now and then, at dawn.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_mira": "friends",
+          "world_flags.heart_mira": false,
+          "world_flags.love_vesper": "friends",
+          "world_flags.heart_vesper": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Mira and Vesper go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_mira_choose_rhosyn",
+        "label": "Choose Mira. Then go and tell Rhosyn yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'rhosyn'",
+        "preview": "A choice. Rhosyn will pay for it, and so will you.",
+        "aftermath": "You climb the hill to tell Rhosyn yourself. She hears you out without a word, and nothing on the hill catches fire, nothing at all, and that is how you know.\n\n@Rhosyn: Fine. That's fine. Keep the coal lit anyway. I'm not having it go out on my account.\n\nShe gets to the bottom of the hill before the gorse behind her goes up in a sheet. She stamps it out alone and will not let you help.\n\nWhen you come back down the lane, Mira has the fourth bowl out. She doesn't ask how it went. She puts more in it than usual, and sits closer than usual, and that is how Mira says she knows what it cost.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.mira_talbot.trust": 3,
+          "world_flags.love_mira": "together",
+          "world_flags.love_partner": "mira",
+          "npc.rhosyn_vale.trust": -2,
+          "world_flags.love_rhosyn": "friends",
+          "world_flags.heart_rhosyn": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Mira over Rhosyn, and told Rhosyn to her face"
+        }
+      },
+      {
+        "id": "jealous_mira_neither_rhosyn",
+        "label": "Tell her you will not choose between her and Rhosyn, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'rhosyn'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Mira: You'll not choose, so you'll not keep either.\n\nShe nods, slowly, several times.\n\n@Mira: That's the trouble with you. Friend of this house, then. I mean it.\n\nThen you climb the hill and tell Rhosyn the same.\n\n@Rhosyn: Neither? You're letting us both go so nobody gets hurt? You absolute. You complete.\n\nShe does not finish. She tips the half-coal back into her own pot and sits with it, and the next week she is at the crossroads anyway, burning out somebody's nest at cost, and she does not mention it, and neither do you.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_mira": "friends",
+          "world_flags.heart_mira": false,
+          "world_flags.love_rhosyn": "friends",
+          "world_flags.heart_rhosyn": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Mira and Rhosyn go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_mira_stepback",
+        "label": "Tell her the house is already full, and she deserves a door that's only hers",
+        "condition": "flags.household >= 2",
+        "preview": "Kind, and final. She will hear both.",
+        "aftermath": "@Mira: That's the stupidest kind thing anyone's ever said to me.\n\nShe pushes the bark into your hand and folds your fingers over it.\n\n@Mira: But it's true, and you said it, so. Friend of this house. Supper when you pass. Three bowls.\n\nShe does not cry. She goes in and you hear her, through the window, telling Tovin to get to bed in a voice that would stop a bull.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.mira_talbot.trust": 1,
+          "world_flags.love_mira": "friends",
+          "world_flags.heart_mira": false,
+          "world_add.hearts": -1,
+          "run_history": "Told Mira the household was too full to be fair to her"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_jealous_karr",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "She has not let go of the pencil.\n\n@Karr: Before you answer. I'm a captain. I know how to read a camp. There's someone else. You've a look about you of a person who's been fed somewhere.\n\n@Karr: I don't mind sharing a fire. I mind not being told whose it is. So tell me. I pay in advance. I'd like to be paid the same courtesy.",
+    "narrativeVariants": {
+      "flags.household >= 2": "She has not let go of the pencil.\n\n@Karr: Before you answer. I keep a roll. I can't help it. And by my count there are at least two people at this crossroads who light up like a picket line when you walk past, and you light up back.\n\n@Karr: I don't mind a crowded tent. I've slept twelve to a tent in the snow. I mind not being told the headcount. So. What's the headcount, and is there a bunk.",
+      "flags.love_partner == 'mira'": "She has not let go of the pencil.\n\n@Karr: Before you answer. The farmer. Talbot. I went through her valley buying oats. She sold me the worst oats I've ever bought, at the best price, and stood in the yard with her arms folded watching me count it out. I've been inspected by generals with less attention.\n\n@Karr: She knew who I was. She's a fourth bowl on her table, I hear. I'm not a fool.\n\n@Karr: I don't mind sharing. I mind not being told. Tell me.",
+      "flags.love_partner == 'vesper'": "She has not let go of the pencil.\n\n@Karr: Before you answer. The battle-sister. Iron hand, black glasses. She came to my lines asking for the names of my dead for her roll, and I gave her all forty-one, and she wrote them down, and then she asked whether you were well, and Ruddock nearly swallowed his pipe.\n\n@Karr: I'm not a fool. Nobody asks after a person like that unless they've been read to.\n\n@Karr: I don't mind sharing. I mind not being told. Tell me.",
+      "flags.love_partner == 'rhosyn'": "She has not let go of the pencil.\n\n@Karr: Before you answer. The fire-witch. Red hair, temper like a lit fuse. She burned out a wasp-nest in our forage store and charged me twelve silver, and when I asked whether she'd seen you she set fire to the bill.\n\n@Karr: I'm not a fool. I've seen recruits do that over sweethearts. Not the fire. The rest of it.\n\n@Karr: I don't mind sharing. I mind not being told. Tell me."
+    },
+    "choices": [
+      {
+        "id": "jealous_karr_honest",
+        "label": "Tell her the truth: there is someone else, and you love them both, and you are not going to lie about the sum",
+        "preview": "The truth. All of it. She asked for that.",
+        "aftermath": "@Karr: Both.\n\nShe looks at the drawing. She looks at the bench for two.\n\n@Karr: Well. That's a bad bench, then.\n\nShe rubs it out, and draws it again, longer, very carefully, with a ruler. A bench for more than two. She draws a third dog, worse than the other two, and does not explain it.\n\n@Karr: I pay in advance. I'll pay for the longer bench. Don't make me regret the timber.\n\nAnd then she pulls you down onto the cot by your coat, and the Gilt Lances manage without their captain for some while.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.isolde_karr.trust": 2,
+          "world_flags.love_karr": "together",
+          "world_add.household": 1,
+          "world_flags.harem": "household",
+          "health": 10,
+          "run_history": "Kept more than one hearth, and told Isolde so"
+        }
+      },
+      {
+        "id": "jealous_karr_choose_mira",
+        "label": "Choose Isolde. Then go and tell Mira yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'mira'",
+        "preview": "A choice. Mira will pay for it, and so will you.",
+        "aftermath": "You walk up Talbot lane to tell Mira yourself. She hears it at the gate with a hen under one arm, and does not put the hen down.\n\n@Mira: Right. Well. I said I'd not be small about it, and I won't be.\n\nShe takes the fourth bowl off the table on her way in. She does not break it. She puts it on the high shelf, where you can see it from the door, which is worse.\n\nWhen you come back, Isolde has the drawing out. She doesn't add anything to it. She looks at you a long time, like someone checking a sum she does not trust, and then pulls you down by your coat.\n\n@Karr: You went and told her yourself. Good. I'd have thought less of a letter. I know what it cost. I'll not forget it was paid.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.isolde_karr.trust": 3,
+          "world_flags.love_karr": "together",
+          "world_flags.love_partner": "karr",
+          "npc.mira_talbot.trust": -2,
+          "world_flags.love_mira": "friends",
+          "world_flags.heart_mira": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Isolde over Mira, and told Mira to her face"
+        }
+      },
+      {
+        "id": "jealous_karr_neither_mira",
+        "label": "Tell her you will not choose between her and Mira, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'mira'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Karr: Neither of us. Hm.\n\nShe folds the drawing and puts it back in her jerkin, with the widows' roll.\n\n@Karr: That's honest arithmetic. I hate it. Come and drink the good bottle whenever you like.\n\nThen you go up Talbot lane and tell Mira the same. She takes it at the gate, arms folded.\n\n@Mira: Neither. You'd sooner have nobody than be unfair to somebody. That's the most _you_ thing I ever heard.\n\nThe fourth bowl goes back on the dresser. Not on the table. Not gone, either.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_karr": "friends",
+          "world_flags.heart_karr": false,
+          "world_flags.love_mira": "friends",
+          "world_flags.heart_mira": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Isolde and Mira go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_karr_choose_vesper",
+        "label": "Choose Isolde. Then go and tell Vesper yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'vesper'",
+        "preview": "A choice. Vesper will pay for it, and so will you.",
+        "aftermath": "You find Vesper at the shrine by the milestone to tell her yourself. She listens with her face turned to the niche.\n\n@Vesper: I have read this chapter. It is the one where the earl marries the admiral's daughter. It is a very good chapter. I always skip it.\n\nShe does not ask for Part the Sixth back. She says it would be unseemly to read it alone, and that she will wait for Part the Seventh, which may be some time.\n\nWhen you come back, Isolde has the drawing out. She doesn't add anything to it. She looks at you a long time, like someone checking a sum she does not trust, and then pulls you down by your coat.\n\n@Karr: You went and told her yourself. Good. I'd have thought less of a letter. I know what it cost. I'll not forget it was paid.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.isolde_karr.trust": 3,
+          "world_flags.love_karr": "together",
+          "world_flags.love_partner": "karr",
+          "npc.vesper_ashdown.trust": -2,
+          "world_flags.love_vesper": "friends",
+          "world_flags.heart_vesper": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Isolde over Vesper, and told Vesper to her face"
+        }
+      },
+      {
+        "id": "jealous_karr_neither_vesper",
+        "label": "Tell her you will not choose between her and Vesper, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'vesper'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Karr: Neither of us. Hm.\n\nShe folds the drawing and puts it back in her jerkin, with the widows' roll.\n\n@Karr: That's honest arithmetic. I hate it. Come and drink the good bottle whenever you like.\n\nThen you go to the shrine and tell Vesper the same.\n\n@Vesper: You have chosen the convent ending. It is the least popular ending. I respect it enormously.\n\nShe keeps the candle in the niche. For the principle, she says. She lights it, now and then, at dawn.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_karr": "friends",
+          "world_flags.heart_karr": false,
+          "world_flags.love_vesper": "friends",
+          "world_flags.heart_vesper": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Isolde and Vesper go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_karr_choose_rhosyn",
+        "label": "Choose Isolde. Then go and tell Rhosyn yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'rhosyn'",
+        "preview": "A choice. Rhosyn will pay for it, and so will you.",
+        "aftermath": "You climb the hill to tell Rhosyn yourself. She hears you out without a word, and nothing on the hill catches fire, nothing at all, and that is how you know.\n\n@Rhosyn: Fine. That's fine. Keep the coal lit anyway. I'm not having it go out on my account.\n\nShe gets to the bottom of the hill before the gorse behind her goes up in a sheet. She stamps it out alone and will not let you help.\n\nWhen you come back, Isolde has the drawing out. She doesn't add anything to it. She looks at you a long time, like someone checking a sum she does not trust, and then pulls you down by your coat.\n\n@Karr: You went and told her yourself. Good. I'd have thought less of a letter. I know what it cost. I'll not forget it was paid.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.isolde_karr.trust": 3,
+          "world_flags.love_karr": "together",
+          "world_flags.love_partner": "karr",
+          "npc.rhosyn_vale.trust": -2,
+          "world_flags.love_rhosyn": "friends",
+          "world_flags.heart_rhosyn": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Isolde over Rhosyn, and told Rhosyn to her face"
+        }
+      },
+      {
+        "id": "jealous_karr_neither_rhosyn",
+        "label": "Tell her you will not choose between her and Rhosyn, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'rhosyn'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Karr: Neither of us. Hm.\n\nShe folds the drawing and puts it back in her jerkin, with the widows' roll.\n\n@Karr: That's honest arithmetic. I hate it. Come and drink the good bottle whenever you like.\n\nThen you climb the hill and tell Rhosyn the same.\n\n@Rhosyn: Neither? You're letting us both go so nobody gets hurt? You absolute. You complete.\n\nShe does not finish. She tips the half-coal back into her own pot and sits with it, and the next week she is at the crossroads anyway, burning out somebody's nest at cost, and she does not mention it, and neither do you.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_karr": "friends",
+          "world_flags.heart_karr": false,
+          "world_flags.love_rhosyn": "friends",
+          "world_flags.heart_rhosyn": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Isolde and Rhosyn go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_karr_stepback",
+        "label": "Tell her the tent is already too full to be fair to her",
+        "condition": "flags.household >= 2",
+        "preview": "Kind, and final. She will hear both.",
+        "aftermath": "@Karr: Fair.\n\nShe says it as if tasting a wine she had not ordered.\n\n@Karr: You're probably right. You usually are, about other people.\n\nShe does not rub out the bench. She pours two cups from the good bottle and pushes one over, and her hand is perfectly steady, which is how you know.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.isolde_karr.trust": 1,
+          "world_flags.love_karr": "friends",
+          "world_flags.heart_karr": false,
+          "world_add.hearts": -1,
+          "run_history": "Told Isolde the household was too full to be fair to her"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_jealous_vesper",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "She does not lower the iron hand.\n\n@Vesper: There is someone else. I am almost blind, but I am not stupid, and I have read a great many novels. There is always someone else in Part the Fifth.\n\n@Vesper: The rite requires that nothing false be said before the Sun. So I would like you to say the true thing, and then I would like to decide what I think of it, in that order.",
+    "narrativeVariants": {
+      "flags.household >= 2": "She does not lower the iron hand.\n\n@Vesper: There are others. Plural. I have made enquiries. I am a battle-sister; I am trained to count the enemy, and they are not the enemy, which has made the counting very confusing.\n\n@Vesper: The rite allows one person to be named to a hearth. It says nothing about how many hearths that person may already stand in. I have checked. I sat up all night and checked.\n\n@Vesper: Tell me the truth, before the Sun. Is there room.",
+      "flags.love_partner == 'mira'": "She does not lower the iron hand.\n\n@Vesper: The farmer. Talbot. I collected the names of her dead hens for the roll. She gave me supper and watched me eat it with a face like a magistrate.\n\n@Vesper: There was a fourth bowl. Brown, chipped. She saw me see it. Nobody said anything for the whole of the meal. It was the most dangerous supper I have eaten since the Temple.\n\n@Vesper: The rite requires that nothing false be said before the Sun. Say the true thing.",
+      "flags.love_partner == 'karr'": "She does not lower the iron hand.\n\n@Vesper: The captain. She gave me the names of her forty-one dead without my asking twice, which nobody does. Then she asked me whether I knew you. I said yes. She said _ah,_ and went to see to a horse.\n\n@Vesper: In the novels, when a captain says _ah_ and goes to see to a horse, it is chapter nine and there is about to be a duel.\n\n@Vesper: The rite requires that nothing false be said before the Sun. Say the true thing.",
+      "flags.love_partner == 'rhosyn'": "She does not lower the iron hand.\n\n@Vesper: The fire-caller. Vale. She came to the shrine last night and told me she did not care what you did, at some length, while setting the hawthorn alight with her eyes. I put it out with the gauntlet. We have not been introduced. We are now, I believe, enemies, which I have never had. It is very stimulating.\n\n@Vesper: The rite requires that nothing false be said before the Sun. Say the true thing."
+    },
+    "choices": [
+      {
+        "id": "jealous_vesper_honest",
+        "label": "Tell her the truth before the Sun: there is someone else, and you love them both",
+        "preview": "The truth. All of it. She asked for that.",
+        "aftermath": "@Vesper: Both.\n\nShe turns her face back into the sunrise. It must hurt. She holds it there.\n\n@Vesper: The rite does not forbid it. I checked. Agathe named the cook, and the cook had a sister, and the sister lived above the bakehouse too, and nobody ever explained the arrangement to me and I now think I understand it.\n\nShe lights the candle.\n\n@Vesper: Very well. I name you to my hearth, and whoever else is at yours may come and sit by it, provided they do not touch my books.\n\nThe mule bears witness by eating the hawthorn. She kisses you, with a great deal of discipline, and none at all.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.vesper_ashdown.trust": 2,
+          "world_flags.love_vesper": "together",
+          "world_add.household": 1,
+          "world_flags.harem": "household",
+          "health": 10,
+          "run_history": "Kept more than one hearth, and told Vesper so"
+        }
+      },
+      {
+        "id": "jealous_vesper_choose_mira",
+        "label": "Choose Vesper. Then go and tell Mira yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'mira'",
+        "preview": "A choice. Mira will pay for it, and so will you.",
+        "aftermath": "You walk up Talbot lane to tell Mira yourself. She hears it at the gate with a hen under one arm, and does not put the hen down.\n\n@Mira: Right. Well. I said I'd not be small about it, and I won't be.\n\nShe takes the fourth bowl off the table on her way in. She does not break it. She puts it on the high shelf, where you can see it from the door, which is worse.\n\nWhen you come back to the shrine, Vesper has the candle lit already.\n\n@Vesper: I have read that chapter too. The one where the happiness costs someone else. The heroine never thinks of it again. I shall think of it. That is my penance, and my thanks.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.vesper_ashdown.trust": 3,
+          "world_flags.love_vesper": "together",
+          "world_flags.love_partner": "vesper",
+          "npc.mira_talbot.trust": -2,
+          "world_flags.love_mira": "friends",
+          "world_flags.heart_mira": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Vesper over Mira, and told Mira to her face"
+        }
+      },
+      {
+        "id": "jealous_vesper_neither_mira",
+        "label": "Tell her you will not choose between her and Mira, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'mira'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Vesper: Neither. Before the Sun.\n\nShe is still for a long time.\n\n@Vesper: It is the ending where everyone takes the veil. I always found it very moving. I did not expect to be in it.\n\nThen you go up Talbot lane and tell Mira the same. She takes it at the gate, arms folded.\n\n@Mira: Neither. You'd sooner have nobody than be unfair to somebody. That's the most _you_ thing I ever heard.\n\nThe fourth bowl goes back on the dresser. Not on the table. Not gone, either.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_vesper": "friends",
+          "world_flags.heart_vesper": false,
+          "world_flags.love_mira": "friends",
+          "world_flags.heart_mira": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Vesper and Mira go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_vesper_choose_karr",
+        "label": "Choose Vesper. Then go and tell Isolde yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'karr'",
+        "preview": "A choice. Isolde will pay for it, and so will you.",
+        "aftermath": "You go to the Gilt Lances' fire to tell Isolde yourself. She hears you out on her bucket and pours two cups with a perfectly steady hand.\n\n@Karr: Arithmetic. I told you it would come to arithmetic.\n\nShe does not ask for the half-drawing back. She says you would only lose it, and that you may keep the dog. It is the kindest thing she could have done, and she knows to the farthing what it costs you both.\n\nWhen you come back to the shrine, Vesper has the candle lit already.\n\n@Vesper: I have read that chapter too. The one where the happiness costs someone else. The heroine never thinks of it again. I shall think of it. That is my penance, and my thanks.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.vesper_ashdown.trust": 3,
+          "world_flags.love_vesper": "together",
+          "world_flags.love_partner": "vesper",
+          "npc.isolde_karr.trust": -2,
+          "world_flags.love_karr": "friends",
+          "world_flags.heart_karr": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Vesper over Isolde, and told Isolde to her face"
+        }
+      },
+      {
+        "id": "jealous_vesper_neither_karr",
+        "label": "Tell her you will not choose between her and Isolde, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'karr'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Vesper: Neither. Before the Sun.\n\nShe is still for a long time.\n\n@Vesper: It is the ending where everyone takes the veil. I always found it very moving. I did not expect to be in it.\n\nThen you go to the Gilt Lances' fire and tell Isolde the same.\n\n@Karr: Neither. Ha. That's a sum I've never seen done. Everybody loses and the books balance.\n\nShe pours two cups. Friendship, she says, is a contract she has honoured for twenty years, and she is good for it. Her hand is steady. That is how you know.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_vesper": "friends",
+          "world_flags.heart_vesper": false,
+          "world_flags.love_karr": "friends",
+          "world_flags.heart_karr": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Vesper and Isolde go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_vesper_choose_rhosyn",
+        "label": "Choose Vesper. Then go and tell Rhosyn yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'rhosyn'",
+        "preview": "A choice. Rhosyn will pay for it, and so will you.",
+        "aftermath": "You climb the hill to tell Rhosyn yourself. She hears you out without a word, and nothing on the hill catches fire, nothing at all, and that is how you know.\n\n@Rhosyn: Fine. That's fine. Keep the coal lit anyway. I'm not having it go out on my account.\n\nShe gets to the bottom of the hill before the gorse behind her goes up in a sheet. She stamps it out alone and will not let you help.\n\nWhen you come back to the shrine, Vesper has the candle lit already.\n\n@Vesper: I have read that chapter too. The one where the happiness costs someone else. The heroine never thinks of it again. I shall think of it. That is my penance, and my thanks.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.vesper_ashdown.trust": 3,
+          "world_flags.love_vesper": "together",
+          "world_flags.love_partner": "vesper",
+          "npc.rhosyn_vale.trust": -2,
+          "world_flags.love_rhosyn": "friends",
+          "world_flags.heart_rhosyn": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Vesper over Rhosyn, and told Rhosyn to her face"
+        }
+      },
+      {
+        "id": "jealous_vesper_neither_rhosyn",
+        "label": "Tell her you will not choose between her and Rhosyn, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'rhosyn'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Vesper: Neither. Before the Sun.\n\nShe is still for a long time.\n\n@Vesper: It is the ending where everyone takes the veil. I always found it very moving. I did not expect to be in it.\n\nThen you climb the hill and tell Rhosyn the same.\n\n@Rhosyn: Neither? You're letting us both go so nobody gets hurt? You absolute. You complete.\n\nShe does not finish. She tips the half-coal back into her own pot and sits with it, and the next week she is at the crossroads anyway, burning out somebody's nest at cost, and she does not mention it, and neither do you.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_vesper": "friends",
+          "world_flags.heart_vesper": false,
+          "world_flags.love_rhosyn": "friends",
+          "world_flags.heart_rhosyn": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Vesper and Rhosyn go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_vesper_stepback",
+        "label": "Tell her your hearth is already too crowded to be fair to her",
+        "condition": "flags.household >= 2",
+        "preview": "Kind, and final. She will hear both.",
+        "aftermath": "@Vesper: That is true. Nothing false before the Sun.\n\nShe takes the candle from the niche, unlit, and puts it in her habit.\n\n@Vesper: I shall keep it. For the principle. You may still borrow Part One.\n\nShe leads the mule back to the inn. The iron step comes every fourth pace, exactly, all the way. She does not miss one.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.vesper_ashdown.trust": 1,
+          "world_flags.love_vesper": "friends",
+          "world_flags.heart_vesper": false,
+          "world_add.hearts": -1,
+          "run_history": "Told Vesper the household was too full to be fair to her"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_jealous_rhosyn",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "She is gripping the pot with both hands now.\n\n@Rhosyn: There's someone else. Don't. I'm not stupid, I can smell another hearth on you, I've a nose for smoke, it's my whole trade.\n\n@Rhosyn: I'm not jealous. I want that very clear. I'm not. I just want to know who I'm. Who it is. So I know who to set fire to. As a joke. Mostly.\n\nThe fire beside you is standing very still, the way a dog stands still.",
+    "narrativeVariants": {
+      "flags.household >= 2": "She is gripping the pot with both hands now.\n\n@Rhosyn: There's more than one. Isn't there. Two at least. They keep turning up at the crossroads, being nice to me. I hate it. I can't set fire to people who are nice to me, it's not right, I've tried.\n\n@Rhosyn: So tell me straight. Is there room by the fire for one more, or am I making a fool of myself with a clay pot.\n\nThe fire beside you is standing very still, the way a dog stands still.",
+      "flags.love_partner == 'mira'": "She is gripping the pot with both hands now.\n\n@Rhosyn: The farmer. I burned her stumps. She fed me after. She watched me eat like she was pricing me, and then she said, _you're the one, then,_ and I said _the one what,_ and she just looked at me and gave me more stew.\n\n@Rhosyn: I've never been so frightened of a bowl of stew in my life.\n\n@Rhosyn: I'm not jealous. I'm not. Tell me straight.",
+      "flags.love_partner == 'karr'": "She is gripping the pot with both hands now.\n\n@Rhosyn: The captain. The scarred one. She hired me for a wasp-nest and paid in advance, which nobody does, and then she said, _so you're the fire one,_ and I set the bill on fire.\n\n@Rhosyn: She laughed. She laughed at me. I've never been laughed at by a person I couldn't hate.\n\n@Rhosyn: I'm not jealous. I'm not. Tell me straight.",
+      "flags.love_partner == 'vesper'": "She is gripping the pot with both hands now.\n\n@Rhosyn: The nun. The iron-handed one with the glasses. She put out my hawthorn with her fist. With her fist. And then she said, _we have not been introduced,_ like a duchess.\n\n@Rhosyn: She reads you books. Doesn't she. Romance books. I could tell. She looks at you like a woman who reads romance books.\n\n@Rhosyn: I'm not jealous. I'm not. Tell me straight."
+    },
+    "choices": [
+      {
+        "id": "jealous_rhosyn_honest",
+        "label": "Tell her the truth: there is someone else, and you love them both, and you want the coal anyway",
+        "preview": "The truth. All of it. She asked for that.",
+        "aftermath": "@Rhosyn: Both.\n\nThe fire jumps. She does not push it down. She lets it go up, and up, a column of clean yellow higher than either of you, and then it sinks back, slowly, on its own.\n\n@Rhosyn: Fine. Fine! Take it, then. Take the pot. If there's a crowd round your hearth I'll just have to be the best fire in it.\n\nShe shoves the pot at you. She is crying, and furious about it, and kissing you, all at once, and her hair is smouldering very slightly at the ends and neither of you does anything about it.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.rhosyn_vale.trust": 2,
+          "world_flags.love_rhosyn": "together",
+          "world_add.household": 1,
+          "world_flags.harem": "household",
+          "health": 10,
+          "run_history": "Kept more than one hearth, and told Rhosyn so"
+        }
+      },
+      {
+        "id": "jealous_rhosyn_choose_mira",
+        "label": "Choose Rhosyn. Then go and tell Mira yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'mira'",
+        "preview": "A choice. Mira will pay for it, and so will you.",
+        "aftermath": "You walk up Talbot lane to tell Mira yourself. She hears it at the gate with a hen under one arm, and does not put the hen down.\n\n@Mira: Right. Well. I said I'd not be small about it, and I won't be.\n\nShe takes the fourth bowl off the table on her way in. She does not break it. She puts it on the high shelf, where you can see it from the door, which is worse.\n\nWhen you come back up the hill, Rhosyn has the pot on her knee and will not look at you.\n\n@Rhosyn: You went and told her yourself. You didn't send a letter. You walked there.\n\nThe coal flares as you sit down beside her. She does not say anything else. She does not have to.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.rhosyn_vale.trust": 3,
+          "world_flags.love_rhosyn": "together",
+          "world_flags.love_partner": "rhosyn",
+          "npc.mira_talbot.trust": -2,
+          "world_flags.love_mira": "friends",
+          "world_flags.heart_mira": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Rhosyn over Mira, and told Mira to her face"
+        }
+      },
+      {
+        "id": "jealous_rhosyn_neither_mira",
+        "label": "Tell her you will not choose between her and Mira, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'mira'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Rhosyn: Neither of us? So nobody gets hurt?\n\n@Rhosyn: Everybody gets hurt. That's how you've done it. You've hurt everybody exactly the same amount. That's the stupidest fair thing I ever heard.\n\nShe tips the coal back together. It flares, and is one again.\n\nThen you go up Talbot lane and tell Mira the same. She takes it at the gate, arms folded.\n\n@Mira: Neither. You'd sooner have nobody than be unfair to somebody. That's the most _you_ thing I ever heard.\n\nThe fourth bowl goes back on the dresser. Not on the table. Not gone, either.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_rhosyn": "friends",
+          "world_flags.heart_rhosyn": false,
+          "world_flags.love_mira": "friends",
+          "world_flags.heart_mira": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Rhosyn and Mira go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_rhosyn_choose_karr",
+        "label": "Choose Rhosyn. Then go and tell Isolde yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'karr'",
+        "preview": "A choice. Isolde will pay for it, and so will you.",
+        "aftermath": "You go to the Gilt Lances' fire to tell Isolde yourself. She hears you out on her bucket and pours two cups with a perfectly steady hand.\n\n@Karr: Arithmetic. I told you it would come to arithmetic.\n\nShe does not ask for the half-drawing back. She says you would only lose it, and that you may keep the dog. It is the kindest thing she could have done, and she knows to the farthing what it costs you both.\n\nWhen you come back up the hill, Rhosyn has the pot on her knee and will not look at you.\n\n@Rhosyn: You went and told her yourself. You didn't send a letter. You walked there.\n\nThe coal flares as you sit down beside her. She does not say anything else. She does not have to.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.rhosyn_vale.trust": 3,
+          "world_flags.love_rhosyn": "together",
+          "world_flags.love_partner": "rhosyn",
+          "npc.isolde_karr.trust": -2,
+          "world_flags.love_karr": "friends",
+          "world_flags.heart_karr": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Rhosyn over Isolde, and told Isolde to her face"
+        }
+      },
+      {
+        "id": "jealous_rhosyn_neither_karr",
+        "label": "Tell her you will not choose between her and Isolde, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'karr'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Rhosyn: Neither of us? So nobody gets hurt?\n\n@Rhosyn: Everybody gets hurt. That's how you've done it. You've hurt everybody exactly the same amount. That's the stupidest fair thing I ever heard.\n\nShe tips the coal back together. It flares, and is one again.\n\nThen you go to the Gilt Lances' fire and tell Isolde the same.\n\n@Karr: Neither. Ha. That's a sum I've never seen done. Everybody loses and the books balance.\n\nShe pours two cups. Friendship, she says, is a contract she has honoured for twenty years, and she is good for it. Her hand is steady. That is how you know.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_rhosyn": "friends",
+          "world_flags.heart_rhosyn": false,
+          "world_flags.love_karr": "friends",
+          "world_flags.heart_karr": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Rhosyn and Isolde go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_rhosyn_choose_vesper",
+        "label": "Choose Rhosyn. Then go and tell Vesper yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'vesper'",
+        "preview": "A choice. Vesper will pay for it, and so will you.",
+        "aftermath": "You find Vesper at the shrine by the milestone to tell her yourself. She listens with her face turned to the niche.\n\n@Vesper: I have read this chapter. It is the one where the earl marries the admiral's daughter. It is a very good chapter. I always skip it.\n\nShe does not ask for Part the Sixth back. She says it would be unseemly to read it alone, and that she will wait for Part the Seventh, which may be some time.\n\nWhen you come back up the hill, Rhosyn has the pot on her knee and will not look at you.\n\n@Rhosyn: You went and told her yourself. You didn't send a letter. You walked there.\n\nThe coal flares as you sit down beside her. She does not say anything else. She does not have to.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.rhosyn_vale.trust": 3,
+          "world_flags.love_rhosyn": "together",
+          "world_flags.love_partner": "rhosyn",
+          "npc.vesper_ashdown.trust": -2,
+          "world_flags.love_vesper": "friends",
+          "world_flags.heart_vesper": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Rhosyn over Vesper, and told Vesper to her face"
+        }
+      },
+      {
+        "id": "jealous_rhosyn_neither_vesper",
+        "label": "Tell her you will not choose between her and Vesper, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'vesper'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Rhosyn: Neither of us? So nobody gets hurt?\n\n@Rhosyn: Everybody gets hurt. That's how you've done it. You've hurt everybody exactly the same amount. That's the stupidest fair thing I ever heard.\n\nShe tips the coal back together. It flares, and is one again.\n\nThen you go to the shrine and tell Vesper the same.\n\n@Vesper: You have chosen the convent ending. It is the least popular ending. I respect it enormously.\n\nShe keeps the candle in the niche. For the principle, she says. She lights it, now and then, at dawn.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_rhosyn": "friends",
+          "world_flags.heart_rhosyn": false,
+          "world_flags.love_vesper": "friends",
+          "world_flags.heart_vesper": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Rhosyn and Vesper go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_rhosyn_stepback",
+        "label": "Tell her the house is already full, and that she should not have to share a hearth to keep a fire",
+        "condition": "flags.household >= 2",
+        "preview": "Kind, and final. She will hear both.",
+        "aftermath": "@Rhosyn: Oh, that's. That's noble. I hate noble.\n\nShe tips the half-coal back in with its other half, where it flares, and settles, and is one again.\n\n@Rhosyn: I'll still burn your nests. At cost.\n\nThe fire on the hill does not jump at all.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.rhosyn_vale.trust": 1,
+          "world_flags.love_rhosyn": "friends",
+          "world_flags.heart_rhosyn": false,
+          "world_add.hearts": -1,
+          "run_history": "Told Rhosyn the household was too full to be fair to her"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_jealous_corenna",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "She keeps her hand flat on the eleventh clause.\n\n@Corenna: I know there is somebody else. I was brought up at court; I can tell when a person has been kissed recently by somebody who is not me, it's the first thing one learns after the fish forks.\n\n@Corenna: I am not going to make a scene. I've never made a scene. I should simply like to know what goes in the eleventh clause.",
+    "narrativeVariants": {
+      "flags.household >= 2": "She keeps her hand flat on the eleventh clause.\n\n@Corenna: I know there are others. I have made a list. I make lists. There are at least two names on it and I have been unable, after considerable effort, to dislike either of them.\n\n@Corenna: I am not going to make a scene. I should simply like to know whether the eleventh clause reads _the household is closed,_ or _the household is open,_ because I have drafted both, and I need to know which to burn.",
+      "flags.love_partner == 'mira'": "She keeps her hand flat on the eleventh clause.\n\n@Corenna: The farmer. Mistress Talbot. I rode Patience out to her valley because I wanted to see the farm you talk about as if it were a person. She sold me a cabbage. She said, _so you're the lady,_ and I said _I'm afraid so,_ and she laughed and gave me a second cabbage.\n\n@Corenna: I've never been so thoroughly judged by somebody I liked. I should like to know what goes in the eleventh clause.",
+      "flags.love_partner == 'karr'": "She keeps her hand flat on the eleventh clause.\n\n@Corenna: The captain. Karr. She came to the town house to settle a debt with our steward, and she looked at me across the hall, and she said, _you'll be the one with the ledger,_ and I said _I beg your pardon,_ and she bowed. Properly. Like a man at a feast.\n\n@Corenna: I think I have been outflanked by someone who rather approves of me. I should like to know what goes in the eleventh clause.",
+      "flags.love_partner == 'vesper'": "She keeps her hand flat on the eleventh clause.\n\n@Corenna: The battle-sister. Ashdown. She came to the town house for the names of our dead, for the Temple roll. The steward gave her the servants' names and not the family's, and Sister Ashdown wrote them down and then said, _and the family,_ and waited. Nobody has ever made our steward wait. I didn't know it could be done.\n\n@Corenna: Afterward she asked whether I read novels. I think it was a declaration of war. I should like to know what goes in the eleventh clause.",
+      "flags.love_partner == 'rhosyn'": "She keeps her hand flat on the eleventh clause.\n\n@Corenna: The fire-caller. Mistress Vale. She burned a rick on one of our manors and I paid her myself, and she looked at the coin, and at me, and said, _oh, you're the posh one,_ and the coin went warm in her hand.\n\n@Corenna: I've been called many things. Never that, to my face. I liked her enormously. It's very inconvenient. I should like to know what goes in the eleventh clause."
+    },
+    "choices": [
+      {
+        "id": "jealous_corenna_honest",
+        "label": "Tell her the truth, and tell her what goes in the eleventh clause: there is someone else, and you love them both",
+        "preview": "The truth. All of it. She asked for that.",
+        "aftermath": "@Corenna: Then it's open.\n\nShe takes a fresh sheet and writes, in her fine clerk's hand, _Clause the eleventh: the household is open, and no party shall be the instrument of another's jealousy, including the party of the first part, who is going to find that very difficult._\n\nShe sands it. Her hands have stopped trembling.\n\n@Corenna: I've never shared anything. Things are sent for, and they are mine. I think I should like to learn. I think it is the first thing I have ever wanted to learn that was not in a book.\n\nShe signs. You sign. She kisses you across the table, and knocks the sand-pot over, and laughs.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.corenna_marrow.trust": 2,
+          "world_flags.love_corenna": "together",
+          "world_add.household": 1,
+          "world_flags.harem": "household",
+          "health": 10,
+          "run_history": "Kept more than one hearth, and told Corenna so"
+        }
+      },
+      {
+        "id": "jealous_corenna_choose_mira",
+        "label": "Choose Corenna. Then go and tell Mira yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'mira'",
+        "preview": "A choice. Mira will pay for it, and so will you.",
+        "aftermath": "You walk up Talbot lane to tell Mira yourself. She hears it at the gate with a hen under one arm, and does not put the hen down.\n\n@Mira: Right. Well. I said I'd not be small about it, and I won't be.\n\nShe takes the fourth bowl off the table on her way in. She does not break it. She puts it on the high shelf, where you can see it from the door, which is worse.\n\nWhen you come back, Corenna has a pen ready and her face very composed.\n\n@Corenna: Clause the eleventh. I've filled it in. _The party of the second part chose, and it cost them, and the party of the first part shall not forget that it was paid for._ Sign there.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.corenna_marrow.trust": 3,
+          "world_flags.love_corenna": "together",
+          "world_flags.love_partner": "corenna",
+          "npc.mira_talbot.trust": -2,
+          "world_flags.love_mira": "friends",
+          "world_flags.heart_mira": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Corenna over Mira, and told Mira to her face"
+        }
+      },
+      {
+        "id": "jealous_corenna_neither_mira",
+        "label": "Tell her you will not choose between her and Mira, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'mira'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Corenna: Neither. That is a very honourable clause.\n\nShe tears the articles across, neatly.\n\n@Corenna: I hate it. I shall be your friend anyway. I'm told I'm very good at doing things I hate.\n\nThen you go up Talbot lane and tell Mira the same. She takes it at the gate, arms folded.\n\n@Mira: Neither. You'd sooner have nobody than be unfair to somebody. That's the most _you_ thing I ever heard.\n\nThe fourth bowl goes back on the dresser. Not on the table. Not gone, either.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_corenna": "friends",
+          "world_flags.heart_corenna": false,
+          "world_flags.love_mira": "friends",
+          "world_flags.heart_mira": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Corenna and Mira go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_corenna_choose_karr",
+        "label": "Choose Corenna. Then go and tell Isolde yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'karr'",
+        "preview": "A choice. Isolde will pay for it, and so will you.",
+        "aftermath": "You go to the Gilt Lances' fire to tell Isolde yourself. She hears you out on her bucket and pours two cups with a perfectly steady hand.\n\n@Karr: Arithmetic. I told you it would come to arithmetic.\n\nShe does not ask for the half-drawing back. She says you would only lose it, and that you may keep the dog. It is the kindest thing she could have done, and she knows to the farthing what it costs you both.\n\nWhen you come back, Corenna has a pen ready and her face very composed.\n\n@Corenna: Clause the eleventh. I've filled it in. _The party of the second part chose, and it cost them, and the party of the first part shall not forget that it was paid for._ Sign there.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.corenna_marrow.trust": 3,
+          "world_flags.love_corenna": "together",
+          "world_flags.love_partner": "corenna",
+          "npc.isolde_karr.trust": -2,
+          "world_flags.love_karr": "friends",
+          "world_flags.heart_karr": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Corenna over Isolde, and told Isolde to her face"
+        }
+      },
+      {
+        "id": "jealous_corenna_neither_karr",
+        "label": "Tell her you will not choose between her and Isolde, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'karr'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Corenna: Neither. That is a very honourable clause.\n\nShe tears the articles across, neatly.\n\n@Corenna: I hate it. I shall be your friend anyway. I'm told I'm very good at doing things I hate.\n\nThen you go to the Gilt Lances' fire and tell Isolde the same.\n\n@Karr: Neither. Ha. That's a sum I've never seen done. Everybody loses and the books balance.\n\nShe pours two cups. Friendship, she says, is a contract she has honoured for twenty years, and she is good for it. Her hand is steady. That is how you know.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_corenna": "friends",
+          "world_flags.heart_corenna": false,
+          "world_flags.love_karr": "friends",
+          "world_flags.heart_karr": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Corenna and Isolde go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_corenna_choose_vesper",
+        "label": "Choose Corenna. Then go and tell Vesper yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'vesper'",
+        "preview": "A choice. Vesper will pay for it, and so will you.",
+        "aftermath": "You find Vesper at the shrine by the milestone to tell her yourself. She listens with her face turned to the niche.\n\n@Vesper: I have read this chapter. It is the one where the earl marries the admiral's daughter. It is a very good chapter. I always skip it.\n\nShe does not ask for Part the Sixth back. She says it would be unseemly to read it alone, and that she will wait for Part the Seventh, which may be some time.\n\nWhen you come back, Corenna has a pen ready and her face very composed.\n\n@Corenna: Clause the eleventh. I've filled it in. _The party of the second part chose, and it cost them, and the party of the first part shall not forget that it was paid for._ Sign there.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.corenna_marrow.trust": 3,
+          "world_flags.love_corenna": "together",
+          "world_flags.love_partner": "corenna",
+          "npc.vesper_ashdown.trust": -2,
+          "world_flags.love_vesper": "friends",
+          "world_flags.heart_vesper": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Corenna over Vesper, and told Vesper to her face"
+        }
+      },
+      {
+        "id": "jealous_corenna_neither_vesper",
+        "label": "Tell her you will not choose between her and Vesper, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'vesper'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Corenna: Neither. That is a very honourable clause.\n\nShe tears the articles across, neatly.\n\n@Corenna: I hate it. I shall be your friend anyway. I'm told I'm very good at doing things I hate.\n\nThen you go to the shrine and tell Vesper the same.\n\n@Vesper: You have chosen the convent ending. It is the least popular ending. I respect it enormously.\n\nShe keeps the candle in the niche. For the principle, she says. She lights it, now and then, at dawn.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_corenna": "friends",
+          "world_flags.heart_corenna": false,
+          "world_flags.love_vesper": "friends",
+          "world_flags.heart_vesper": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Corenna and Vesper go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_corenna_choose_rhosyn",
+        "label": "Choose Corenna. Then go and tell Rhosyn yourself, tonight",
+        "condition": "flags.household == 1 && flags.love_partner == 'rhosyn'",
+        "preview": "A choice. Rhosyn will pay for it, and so will you.",
+        "aftermath": "You climb the hill to tell Rhosyn yourself. She hears you out without a word, and nothing on the hill catches fire, nothing at all, and that is how you know.\n\n@Rhosyn: Fine. That's fine. Keep the coal lit anyway. I'm not having it go out on my account.\n\nShe gets to the bottom of the hill before the gorse behind her goes up in a sheet. She stamps it out alone and will not let you help.\n\nWhen you come back, Corenna has a pen ready and her face very composed.\n\n@Corenna: Clause the eleventh. I've filled it in. _The party of the second part chose, and it cost them, and the party of the first part shall not forget that it was paid for._ Sign there.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.corenna_marrow.trust": 3,
+          "world_flags.love_corenna": "together",
+          "world_flags.love_partner": "corenna",
+          "npc.rhosyn_vale.trust": -2,
+          "world_flags.love_rhosyn": "friends",
+          "world_flags.heart_rhosyn": false,
+          "world_add.hearts": -1,
+          "run_history": "Chose Corenna over Rhosyn, and told Rhosyn to her face"
+        }
+      },
+      {
+        "id": "jealous_corenna_neither_rhosyn",
+        "label": "Tell her you will not choose between her and Rhosyn, and so cannot keep either",
+        "condition": "flags.household == 1 && flags.love_partner == 'rhosyn'",
+        "preview": "Fair to both. Kind to neither.",
+        "aftermath": "@Corenna: Neither. That is a very honourable clause.\n\nShe tears the articles across, neatly.\n\n@Corenna: I hate it. I shall be your friend anyway. I'm told I'm very good at doing things I hate.\n\nThen you climb the hill and tell Rhosyn the same.\n\n@Rhosyn: Neither? You're letting us both go so nobody gets hurt? You absolute. You complete.\n\nShe does not finish. She tips the half-coal back into her own pot and sits with it, and the next week she is at the crossroads anyway, burning out somebody's nest at cost, and she does not mention it, and neither do you.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.love_corenna": "friends",
+          "world_flags.heart_corenna": false,
+          "world_flags.love_rhosyn": "friends",
+          "world_flags.heart_rhosyn": false,
+          "world_add.hearts": -2,
+          "world_add.household": -1,
+          "world_flags.love_partner": false,
+          "reputation.honor": 1,
+          "run_history": "Let both Corenna and Rhosyn go rather than choose"
+        }
+      },
+      {
+        "id": "jealous_corenna_stepback",
+        "label": "Tell her the eleventh clause should read that she deserves a house that is only hers",
+        "condition": "flags.household >= 2",
+        "preview": "Kind, and final. She will hear both.",
+        "aftermath": "@Corenna: That's. A Marrow would call that sound drafting.\n\nShe tears all four copies across, very neatly, and squares the halves.\n\n@Corenna: I shall be a friend to you. I have decided. It is the first thing I ever decided without a draft.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.corenna_marrow.trust": 1,
+          "world_flags.love_corenna": "friends",
+          "world_flags.heart_corenna": false,
+          "world_add.hearts": -1,
+          "run_history": "Told Corenna the household was too full to be fair to her"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_kitchen",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "It starts, as these things do, with a remark about a stew.\n\nMira Talbot has been at the inn's hearth since noon with a pot of mutton and barley, because the cook has a fever and somebody has to, and because, she says, she has seen what passes for food on that road and you look thin. At four Rhosyn Vale comes in with a brace of wood-pigeons, sniffs the pot, and remarks to nobody that some people boil things because they're frightened of fire.\n\nBy five there are two suppers going. Mira's, in the pot, slow, smelling of thyme and patience. Rhosyn's, on a griddle she is heating with her bare hand, fast, smelling of char and pride, and of one pigeon that has gone up entirely and is being denied.\n\nBy six the whole inn is watching. The innkeeper has been appointed judge, by nobody, and has fled to the cellar.\n\n@Mira: You'll have to do it, then.\n\n@Rhosyn: Yes. You. Go on. Taste. Be honest. I want honesty. Unless it's for her.",
+    "narrativeVariants": {
+      "flags.heart_karr == true": "It starts, as these things do, with a remark about a stew.\n\nMira Talbot has been at the inn's hearth since noon with a pot of mutton and barley, because the cook has a fever and somebody has to, and because, she says, she has seen what passes for food on that road and you look thin. At four Rhosyn Vale comes in with a brace of wood-pigeons, sniffs the pot, and remarks to nobody that some people boil things because they're frightened of fire.\n\nBy five there are two suppers going. Mira's, in the pot, slow, smelling of thyme and patience. Rhosyn's, on a griddle she is heating with her bare hand, fast, smelling of char and pride, and of one pigeon that has gone up entirely and is being denied.\n\nBy six the whole inn is watching. Captain Isolde Karr has taken a barrel by the door with a cup of wine and the air of someone who has paid for the seat.\n\n@Mira: You'll have to do it, then.\n\n@Rhosyn: Yes. You. Go on. Taste. Be honest. I want honesty. Unless it's for her.",
+      "flags.heart_vesper == true": "It starts, as these things do, with a remark about a stew.\n\nMira Talbot has been at the inn's hearth since noon with a pot of mutton and barley, because the cook has a fever and somebody has to, and because, she says, she has seen what passes for food on that road and you look thin. At four Rhosyn Vale comes in with a brace of wood-pigeons, sniffs the pot, and remarks to nobody that some people boil things because they're frightened of fire.\n\nBy five there are two suppers going. Mira's, in the pot, slow, smelling of thyme and patience. Rhosyn's, on a griddle she is heating with her bare hand, fast, smelling of char and pride, and of one pigeon that has gone up entirely and is being denied.\n\nBy six the whole inn is watching. Sister Vesper Ashdown sits in the corner with a book held four inches from her spectacles, and has not turned a page in an hour.\n\n@Mira: You'll have to do it, then.\n\n@Rhosyn: Yes. You. Go on. Taste. Be honest. I want honesty. Unless it's for her.",
+      "flags.heart_corenna == true": "It starts, as these things do, with a remark about a stew.\n\nMira Talbot has been at the inn's hearth since noon with a pot of mutton and barley, because the cook has a fever and somebody has to, and because, she says, she has seen what passes for food on that road and you look thin. At four Rhosyn Vale comes in with a brace of wood-pigeons, sniffs the pot, and remarks to nobody that some people boil things because they're frightened of fire.\n\nBy five there are two suppers going. Mira's, in the pot, slow, smelling of thyme and patience. Rhosyn's, on a griddle she is heating with her bare hand, fast, smelling of char and pride, and of one pigeon that has gone up entirely and is being denied.\n\nBy six the whole inn is watching. Corenna Marrow, who has never cooked anything in her life, is drawing up a scoring card at the end of the table, with a ruler.\n\n@Mira: You'll have to do it, then.\n\n@Rhosyn: Yes. You. Go on. Taste. Be honest. I want honesty. Unless it's for her."
+    },
+    "choices": [
+      {
+        "id": "kitchen_mira",
+        "label": "Declare for Mira's stew",
+        "preview": "Slow, plain, and made for you. Rhosyn will take it badly.",
+        "aftermath": "Mira does not cheer. She nods once, as at a fair price, and ladles you a second bowl you did not ask for.\n\nRhosyn goes very still. Then the griddle goes white and the last pigeon goes up like a torch.\n\n@Rhosyn: Fine. Fine! Boiled. You like boiled. You'd marry a pot if it'd have you.\n\nShe eats three bowls of Mira's stew that evening. Mira watches her do it with an expression of terrible quiet triumph, and gives her a fourth.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.mira_talbot.trust": 1,
+          "npc.rhosyn_vale.trust": -1,
+          "run_history": "Judged a cooking contest at the crossroads for Mira Talbot"
+        }
+      },
+      {
+        "id": "kitchen_rhosyn",
+        "label": "Declare for Rhosyn's pigeons",
+        "preview": "Fast, charred, and made to win. Mira will not shout. That is worse.",
+        "aftermath": "Rhosyn freezes with the spatula raised. She had not expected to win. She has no idea what to do with her face, and the griddle under her hand begins, slowly, to glow cherry-red.\n\n@Rhosyn: Well. Obviously. Obviously it's better. Fire's better. I've always said.\n\nMira lifts the pot off the hook and sets it on the table with a click.\n\n@Mira: Charred outside and raw at the bone. You'll be sick by midnight. I'll leave a bucket by your bed.\n\nYou are not sick by midnight. But you find the bucket all the same, set very precisely by your bed, and beside it a heel of bread and a cup of stew, in case.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.rhosyn_vale.trust": 1,
+          "npc.mira_talbot.trust": -1,
+          "run_history": "Judged a cooking contest at the crossroads for Rhosyn Vale"
+        }
+      },
+      {
+        "id": "kitchen_tie",
+        "label": "Declare a tie, and make a speech about it",
+        "requiredAttribute": "charisma",
+        "difficultyClass": 13,
+        "preview": "Diplomacy. Over food. Between those two.",
+        "aftermath": "You make a speech. It has the word _complementary_ in it. By the end both of them are looking at you, and then at each other, with the same expression.\n\n@Mira: Coward.\n\n@Rhosyn: Coward.\n\nThey say it together. They both hear that they said it together. And then, terribly, they are laughing, at you, leaning on the same table, Rhosyn helping herself to the stew and Mira eating pigeon off the griddle with her fingers. You have made them friends. They will never forgive you for it.",
+        "aftermathFailure": "You make a speech. It has the word _complementary_ in it. It does not go well. Somewhere around the second _on the other hand,_ neither of them is looking at you at all.\n\nYou eat supper alone at the end of the long table, from two bowls, in a silence you could stand a spoon in. Behind you at the hearth the two of them talk in low voices, and once, unmistakably, they both laugh.",
+        "outcomeSuccessNode": "road_crossroads",
+        "outcomeFailNode": "road_crossroads",
+        "effects": {
+          "run_history": "Declared a cooking contest a tie, and was called a coward twice"
+        }
+      },
+      {
+        "id": "kitchen_mix",
+        "label": "Tip the pigeons into the stew, and eat it",
+        "preview": "A solution. Of a kind.",
+        "aftermath": "There is a sound in the inn like forty people drawing breath at once. Then Mira and Rhosyn say, together, in exactly the same tone, a word that cannot be written down.\n\nIt is, unfortunately, delicious. You say so. This does not help. It is a week before either of them will cook for you again, and when they do, it is together, with their backs to you, and you are not allowed in the kitchen.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Mixed two rival suppers in one bowl, and lived"
+        }
+      },
+      {
+        "id": "kitchen_karr",
+        "label": "Hand the spoon to Isolde. She has been laughing at you from a barrel",
+        "condition": "flags.heart_karr == true",
+        "preview": "A mercenary judge. She will want paying.",
+        "aftermath": "@Karr: Me? I don't judge. I get paid.\n\nBut she tastes both, slowly, like a quartermaster.\n\n@Karr: The stew's for a winter siege. The birds are for a forced march. I'd hire both cooks and pay neither, because they'd be fighting over who fed the captain.\n\nBoth cooks turn on her. Isolde Karr, who has held a ford against four hundred, retreats to the stable with considerable speed and her wine.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.isolde_karr.trust": 1,
+          "run_history": "Let Isolde Karr judge a cooking contest, briefly"
+        }
+      },
+      {
+        "id": "kitchen_vesper",
+        "label": "Ask Vesper. She has been sitting in the corner with a book, very still",
+        "condition": "flags.heart_vesper == true",
+        "preview": "Religious authority. Of a sort.",
+        "aftermath": "Vesper tastes both with great care. She says a grace over each that lasts nine minutes. By the second the stew has gone cold and the pigeons have gone hard.\n\n@Vesper: The Sun forbids me to rank the works of creation.\n\n@Vesper: Privately, the stew. Publicly, I have said nothing, and I shall be leaving.\n\nRhosyn sets fire to the corner of her book on the way out. Vesper puts it out with the gauntlet without breaking stride.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.vesper_ashdown.trust": 1,
+          "run_history": "Let Sister Vesper judge a cooking contest, theologically"
+        }
+      },
+      {
+        "id": "kitchen_corenna",
+        "label": "Give Corenna the spoon. She has drawn up a scoring card",
+        "condition": "flags.heart_corenna == true",
+        "preview": "Seven headings. She has thought about it.",
+        "aftermath": "She has seven headings: aroma, appearance, seasoning, texture, warmth, sincerity, and a seventh she has crossed out. She gets as far as aroma before she sees both cooks' faces.\n\nShe lays the card down very gently.\n\n@Corenna: I find I have urgent business with my horse.\n\nLater you find the card. Under the crossed-out seventh heading, very small, she has written: _who it was made for._ She has given both of them full marks.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.corenna_marrow.trust": 1,
+          "run_history": "Let Corenna Marrow score a cooking contest"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_dice",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "Captain Isolde Karr is teaching Sister Vesper Ashdown to play hazard. This was a mistake, and it was Isolde's.\n\nThey are on an upturned cask behind the inn, by lantern-light, which suits Vesper. She has won eleven throws of twelve. Isolde is down her week's wine-money and a good pair of riding gloves, and Ruddock is taking side bets.\n\n@Karr: She can't see the dice. She cannot see the dice. I watched her walk into a door this morning.\n\n@Vesper: I pray before each throw.\n\n@Karr: So do I! Every soldier living prays before a throw!\n\n@Vesper: Then perhaps you are praying to the wrong person.",
+    "narrativeVariants": {
+      "flags.heart_rhosyn == true": "Captain Isolde Karr is teaching Sister Vesper Ashdown to play hazard. This was a mistake, and it was Isolde's.\n\nThey are on an upturned cask behind the inn, by lantern-light, which suits Vesper. She has won eleven throws of twelve. Isolde is down her week's wine-money and a good pair of riding gloves, and Ruddock is taking side bets.\n\n@Karr: She can't see the dice. She cannot see the dice. I watched her walk into a door this morning.\n\n@Vesper: I pray before each throw.\n\n@Karr: So do I! Every soldier living prays before a throw!\n\n@Vesper: Then perhaps you are praying to the wrong person.\n\nOn the woodpile above them sits Rhosyn Vale, eating an apple and heckling both sides impartially.",
+      "flags.heart_mira == true": "Captain Isolde Karr is teaching Sister Vesper Ashdown to play hazard. This was a mistake, and it was Isolde's.\n\nThey are on an upturned cask behind the inn, by lantern-light, which suits Vesper. She has won eleven throws of twelve. Isolde is down her week's wine-money and a good pair of riding gloves, and Ruddock is taking side bets.\n\n@Karr: She can't see the dice. She cannot see the dice. I watched her walk into a door this morning.\n\n@Vesper: I pray before each throw.\n\n@Karr: So do I! Every soldier living prays before a throw!\n\n@Vesper: Then perhaps you are praying to the wrong person.\n\nMira Talbot stands by the cask with her arms folded, watching the money and not the dice, like a woman watching a fox watch hens.",
+      "flags.heart_corenna == true": "Captain Isolde Karr is teaching Sister Vesper Ashdown to play hazard. This was a mistake, and it was Isolde's.\n\nThey are on an upturned cask behind the inn, by lantern-light, which suits Vesper. She has won eleven throws of twelve. Isolde is down her week's wine-money and a good pair of riding gloves, and Ruddock is taking side bets.\n\n@Karr: She can't see the dice. She cannot see the dice. I watched her walk into a door this morning.\n\n@Vesper: I pray before each throw.\n\n@Karr: So do I! Every soldier living prays before a throw!\n\n@Vesper: Then perhaps you are praying to the wrong person.\n\nCorenna Marrow sits on the step with a pencil and a little book, keeping a tally nobody asked for, and has been frowning at it for an hour."
+    },
+    "choices": [
+      {
+        "id": "dice_vesper",
+        "label": "Put your coin on Vesper",
+        "preview": "Back the winning streak.",
+        "aftermath": "Vesper throws. She does not look at the dice. She looks at the sky, where the Sun would be if it were day, and says something short in the temple tongue.\n\nSeven. Again.\n\n@Karr: That's it. That's the gloves. That's my good gloves.\n\nVesper accepts the gloves and puts them on over the gauntlet, which they do not fit, and sits there with one enormous gloved iron hand, perfectly composed. Isolde looks at it for a long moment and then laughs until Ruddock has to thump her on the back.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "gold": 3,
+          "npc.vesper_ashdown.trust": 1,
+          "run_history": "Won a bet on Sister Vesper at hazard"
+        }
+      },
+      {
+        "id": "dice_karr",
+        "label": "Put your coin on Isolde. Somebody has to",
+        "preview": "Loyalty. It will cost you.",
+        "aftermath": "Isolde looks at your coin on her side of the cask. Something in her face goes soft and then is put away.\n\n@Karr: You know I'm going to lose.\n\nYou say you know.\n\nShe throws. She loses. She loses the next one as well, and your coin with it, and she does not seem to mind at all.\n\n@Karr: That's the first time anybody's backed me knowing I'd lose. I'll pay you back. With interest. You'll not know when.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "gold": -3,
+          "npc.isolde_karr.trust": 1,
+          "run_history": "Lost a bet on Isolde Karr at hazard, on purpose"
+        }
+      },
+      {
+        "id": "dice_watch",
+        "label": "Watch the throws closely. Somebody here is cheating",
+        "requiredAttribute": "wisdom",
+        "difficultyClass": 12,
+        "preview": "Eleven in twelve is not luck. Find out what it is.",
+        "aftermath": "You watch. It takes six throws. Then you see it: it is not Vesper. It is Isolde's dice. Loaded, both of them, very skilfully, toward the sevens. They are the dice she has played with for twenty years.\n\nWhich means that Sister Vesper Ashdown has been winning eleven throws in twelve against loaded dice.\n\nYou say so. There is a silence behind the inn.\n\n@Karr: I. Those were my father's.\n\n@Vesper: Then your father was also praying to the wrong person.\n\nIsolde stares at the dice, and at Vesper, and then puts them in her pocket and never uses them again. She says she knows when she has been outgunned.",
+        "aftermathFailure": "You watch. You see her lips move before each throw. You see the spectacles. You draw a conclusion, and you say it out loud.\n\n@Vesper: You think I am cheating.\n\nThe temperature behind the inn drops by some degrees.\n\n@Vesper: I have never cheated at anything in my life except the Fast, once, with a pear, when I was nine, and I confessed it.\n\nIt takes most of the evening, a public apology, and Isolde laughing so hard she has to lie down on the cobbles, before you are forgiven. You are fairly sure that Isolde's dice are loaded. You are not, now, going to be the one to say so.",
+        "outcomeSuccessNode": "road_crossroads",
+        "outcomeFailNode": "road_crossroads",
+        "effects": {
+          "run_history": "Watched a game of hazard between a captain and a battle-sister"
+        }
+      },
+      {
+        "id": "dice_rhosyn",
+        "label": "Let Rhosyn have a throw. She has been heckling from the woodpile",
+        "condition": "flags.heart_rhosyn == true",
+        "preview": "She has been itching to. Literally.",
+        "aftermath": "@Rhosyn: Give them here. It's dice. How hard can it be.\n\nShe shakes them in her fist for a long time, glaring at Vesper. When she throws, the dice come out soft at the corners and faintly smoking, and roll in a way that dice should not roll, and settle on double six.\n\n@Karr: That's not. Those are melted.\n\n@Rhosyn: I won. Pay me.\n\n@Vesper: I will allow it. It was a sincere prayer.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.rhosyn_vale.trust": 1,
+          "run_history": "Watched Rhosyn Vale win at hazard with melted dice"
+        }
+      },
+      {
+        "id": "dice_mira",
+        "label": "Ask Mira to hold the stakes. She has been watching the money, not the dice",
+        "condition": "flags.heart_mira == true",
+        "preview": "She will hold them. That is the trouble.",
+        "aftermath": "Mira holds the stakes. Mira holds them very firmly. At the end of the evening, when the captain and the sister have argued themselves to a standstill over who is owed what, they turn to her for the purse.\n\n@Mira: Seed barley. Two sacks. It's what it was always going to be. You were only going to drink it.\n\nNeither of them can find an answer. They walk her back to the inn between them, arguing about it, and somewhere along the way they are on the same side.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.mira_talbot.trust": 1,
+          "run_history": "Watched Mira Talbot turn a dice purse into seed barley"
+        }
+      },
+      {
+        "id": "dice_corenna",
+        "label": "Ask Corenna to keep the tally. She has had a pencil out for an hour",
+        "condition": "flags.heart_corenna == true",
+        "preview": "Numbers. She was raised on them.",
+        "aftermath": "She has been keeping it already. She reads it out.\n\n@Corenna: Sister Ashdown's luck, so far, is one chance in about four thousand. Captain Karr's dice, if one weights the throws, are loaded toward seven. So the sister is not merely lucky. She is lucky against the house. I've never seen a number like it. I don't think the Exchequer has.\n\nIsolde puts her dice away very slowly. Vesper inclines her head to Corenna, the way one knight acknowledges another. Corenna goes pink to the hair.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.corenna_marrow.trust": 1,
+          "run_history": "Watched Corenna Marrow audit a dice game"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_bath",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "The hedge-inn has a bath-house: a lean-to of cedar boards against the kitchen chimney, one great tub, a stone stove, and on the door a slate with a rota in chalk. Each guest gets an hour. You have paid a silver for yours, and you have been looking forward to it since the last river you had to wade.\n\nYou check the slate. Your name. Your hour. You go in.\n\nThe steam inside is so thick you cannot see your own hand. Somewhere in the white there is a splash, and a voice you know says, very calmly:\n\n_This is my hour._\n\nAnd from the other end of the tub, another voice you know:\n\n_It's on the slate. It's my hour._\n\nThe steam is too thick for anyone to see anything at all. This is, for everyone concerned, a mercy. Outside, faintly, you can hear the innkeeper whistling, in the manner of a man who rubbed out a slate this afternoon to fit in a paying carter.",
+    "narrativeVariants": {
+      "flags.hearts >= 3": "The hedge-inn has a bath-house: a lean-to of cedar boards against the kitchen chimney, one great tub, a stone stove, and on the door a slate with a rota in chalk. Each guest gets an hour. You have paid a silver for yours, and you have been looking forward to it since the last river you had to wade.\n\nYou check the slate. Your name. Your hour. You go in.\n\nThe steam inside is so thick you cannot see your own hand. Somewhere in the white there is a splash, and a voice you know says, very calmly:\n\n_This is my hour._\n\nAnd from the other end of the tub, another voice you know:\n\n_It's on the slate. It's my hour._\n\nAnd from somewhere near the stove, a third voice you know, very quietly, in the tone of someone who had hoped not to be noticed:\n\n_I only came in to get warm._\n\nThe steam is too thick for anyone to see anything at all. This is, for everyone concerned, a mercy. Outside, faintly, you can hear the innkeeper whistling, in the manner of a man who rubbed out a slate this afternoon to fit in a paying carter."
+    },
+    "choices": [
+      {
+        "id": "bath_mira",
+        "label": "Say \"Mira?\" into the steam",
+        "condition": "flags.heart_mira == true",
+        "preview": "She knows a farmer's arm when it throws.",
+        "aftermath": "@Mira: Out. _Out._ I've three minutes of hot water left in this life and I'm having them.\n\nA wet sponge, thrown with a farmer's arm, finds you unerringly through the steam. Then, after a pause, in a different voice:\n\n@Mira: Wait. Is that your hour? Was it on the slate? Oh, for. Sit on the bench. Face the door. Don't you dare laugh.\n\nWhat follows is between you, the steam and the rota, and the chronicle draws a curtain across it.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.mira_talbot.trust": 1,
+          "run_history": "Shared a bath-house hour with Mira by accident, in thick steam"
+        }
+      },
+      {
+        "id": "bath_karr",
+        "label": "Say \"Isolde?\" into the steam",
+        "condition": "flags.heart_karr == true",
+        "preview": "She has shared worse billets.",
+        "aftermath": "@Karr: Ah. Well. I've shared a bath-house with sixty horsemen and a goat. Sit on the bench, face the wall, and don't flatter yourself. You're better company than the goat. Marginally.\n\nYou face the wall. You talk, for an hour, about vineyards, and about the goat. It is, oddly, one of the best hours of the whole road.\n\nWhat follows is between you, the steam and the rota, and the chronicle draws a curtain across it.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.isolde_karr.trust": 1,
+          "run_history": "Shared a bath-house hour with Isolde by accident, in thick steam"
+        }
+      },
+      {
+        "id": "bath_vesper",
+        "label": "Say \"Vesper?\" into the steam",
+        "condition": "flags.heart_vesper == true",
+        "preview": "Nobody in here can see. She, least of all.",
+        "aftermath": "@Vesper: I cannot see you. You cannot see me. The Sun cannot see any of us. I consider this theologically neutral ground.\n\nA pause.\n\n@Vesper: My spectacles are on the bench outside the door. Would you fetch them. Without. Looking. At anything.\n\nYou fetch them. You do not look. She thanks you in a voice with rather a lot of chapter nine in it.\n\nWhat follows is between you, the steam and the rota, and the chronicle draws a curtain across it.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.vesper_ashdown.trust": 1,
+          "run_history": "Shared a bath-house hour with Vesper by accident, in thick steam"
+        }
+      },
+      {
+        "id": "bath_rhosyn",
+        "label": "Say \"Rhosyn?\" into the steam",
+        "condition": "flags.heart_rhosyn == true",
+        "preview": "Is the water getting warmer? The water is getting warmer.",
+        "aftermath": "The water at one end of the tub begins, audibly, to boil.\n\n@Rhosyn: GET. OUT.\n\nYou get out. Behind you there is a whoosh, and the bath-house fills with so much steam that it pours out of the chimney like a signal, and the carters in the yard give a cheer, thinking it is part of some festival. Later, Rhosyn will not meet your eye for a full day. On the second day she asks, very offhand, whether you could see anything. You say no. She looks, briefly, almost disappointed, and then furious with herself for it.\n\nWhat follows is between you, the steam and the rota, and the chronicle draws a curtain across it.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.rhosyn_vale.trust": 1,
+          "run_history": "Shared a bath-house hour with Rhosyn by accident, in thick steam"
+        }
+      },
+      {
+        "id": "bath_corenna",
+        "label": "Say \"Corenna?\" into the steam",
+        "condition": "flags.heart_corenna == true",
+        "preview": "A Marrow has never been in a shared bath-house in her life.",
+        "aftermath": "@Corenna: Is that. Oh, gods. Oh, no. Please tell me you can't see anything. Please tell me nobody can see anything.\n\nYou tell her nobody can see anything.\n\n@Corenna: Right. Right. I am going to draft a rota. A proper one. With clauses. And a lock.\n\nWhat follows is between you, the steam and the rota, and the chronicle draws a curtain across it.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.corenna_marrow.trust": 1,
+          "run_history": "Shared a bath-house hour with Corenna by accident, in thick steam"
+        }
+      },
+      {
+        "id": "bath_back",
+        "label": "Back out without a word, and shut the door",
+        "preview": "Nobody need ever know. Somebody will.",
+        "aftermath": "You back out without a sound and shut the door very quietly behind you, and go and sit in the yard for an hour feeling that you have got away with something.\n\nAt supper nobody looks at anybody. Somebody has rewritten the rota on the slate in two different hands, crossing each other out. Under it, in a third hand, someone has drawn a small, smug dog.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Walked into the wrong bath-house hour and walked straight out again"
+        }
+      },
+      {
+        "id": "bath_innkeeper",
+        "label": "Pretend to be the innkeeper, come to stoke the stove",
+        "requiredAttribute": "charisma",
+        "difficultyClass": 12,
+        "preview": "You have heard him grumble all week. You could do the grumble.",
+        "aftermath": "You do the grumble. _Stove's wanting wood. Don't mind me._ You put two logs on, by feel, and go out again muttering about carters.\n\n@Voice: Thank you!\n\n@Other voice: Thank you!\n\nNobody ever knows. You will carry it to your grave, and on bad nights, in a cold camp, it will keep you warm.",
+        "aftermathFailure": "You do the grumble. _Stove's wanting wood. Don't mind me._\n\nThere is a pause in the steam. Then, in perfect unison, two voices you know:\n\n_We know it's you._\n\nYou flee. Something wet and heavy hits the door behind you, and then, unmistakably, the two of them are laughing together at your expense, which is perhaps the best outcome anybody could have hoped for.",
+        "outcomeSuccessNode": "road_crossroads",
+        "outcomeFailNode": "road_crossroads",
+        "effects": {
+          "run_history": "Impersonated an innkeeper in a bath-house, for reasons"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_watch",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "The inn is full of drovers, so you camp on the trodden grass with the others, round one fire, the way people do who have stopped pretending they will camp apart.\n\nThey take the first watch together and let you sleep. You lie with your back to the fire and your eyes shut, and somewhere between waking and sleeping you hear them start to talk, low, in the voices of people who believe the one they are talking about is asleep.\n\nYou are not asleep. You could say so. You do not.",
+    "narrativeVariants": {
+      "flags.watch_heard == true": "You keep still. The fire settles. Someone pokes it, and someone else tells her to leave it be, and for a while nobody says anything at all, and you think it is over.\n\nThen someone clears her throat."
+    },
+    "choices": [
+      {
+        "id": "watch_mira",
+        "label": "Keep your eyes shut, and listen to Mira",
+        "condition": "flags.heart_mira == true && flags.watch_heard_mira == false",
+        "preview": "You should not be hearing this.",
+        "aftermath": "@Mira: Snores. Did you know? Not loud. Like a cat with a cold. I didn't mind it. That's how I knew I was in trouble. I minded my own father's snoring for nineteen years.\n\n@Mira: I'm twenty-six. I'd a list, once, of what I wanted in a person. Steady. Quiet. Good with a spade. That one's none of it. Can't dig to save their life. I tore the list up and used it to light the stove.\n\nAcross the fire, somebody laughs under her breath. Somebody else says, very softly, _yes._",
+        "outcomeSuccessNode": "harem_watch",
+        "effects": {
+          "world_flags.watch_heard_mira": true,
+          "world_flags.watch_heard": true
+        }
+      },
+      {
+        "id": "watch_karr",
+        "label": "Keep your eyes shut, and listen to Isolde",
+        "condition": "flags.heart_karr == true && flags.watch_heard_karr == false",
+        "preview": "You should not be hearing this.",
+        "aftermath": "@Karr: You want to know when I knew? The dog. Twenty years. Generals, princes, a bishop. They all wanted the hill and the price. That one asked me what the dog was called.\n\n@Karr: I've been in debt ever since. I hate being in debt. I've never once been late on a debt, and I've no idea how to pay this one, so I suppose I'll just have to keep turning up.\n\nSomebody across the fire says, _that's what it is, though, isn't it._ Nobody answers. Nobody needs to.",
+        "outcomeSuccessNode": "harem_watch",
+        "effects": {
+          "world_flags.watch_heard_karr": true,
+          "world_flags.watch_heard": true
+        }
+      },
+      {
+        "id": "watch_vesper",
+        "label": "Keep your eyes shut, and listen to Vesper",
+        "condition": "flags.heart_vesper == true && flags.watch_heard_vesper == false",
+        "preview": "You should not be hearing this.",
+        "aftermath": "@Vesper: In the novels, the lady always knows at once. The first look across a ballroom. I never trusted it.\n\n@Vesper: I knew on the third occasion. They moved a lamp so that it would not hurt me, and did not mention it. That is all. If I had been a novel I would have been very disappointed in myself. I was not a novel. I went behind the inn and wept for some time, in a disciplined manner.\n\nThere is a silence round the fire, of a kind that is not empty.",
+        "outcomeSuccessNode": "harem_watch",
+        "effects": {
+          "world_flags.watch_heard_vesper": true,
+          "world_flags.watch_heard": true
+        }
+      },
+      {
+        "id": "watch_rhosyn",
+        "label": "Keep your eyes shut, and listen to Rhosyn",
+        "condition": "flags.heart_rhosyn == true && flags.watch_heard_rhosyn == false",
+        "preview": "You should not be hearing this.",
+        "aftermath": "@Rhosyn: I'm not. I don't. Fine. _Fine._ They held a ladder with their face. Who does that?\n\n@Rhosyn: And they never once flinched off my hands. Everybody flinches. My own mother flinched. That one just held on, like it was. Like it was hands.\n\n@Rhosyn: If any of you tells them I said this I'll burn your tents. All your tents. Every tent you will ever own.\n\nSomebody across the fire says, very gravely, that they would not dream of it. The fire goes up a hand's breadth, and is pushed back down.",
+        "outcomeSuccessNode": "harem_watch",
+        "effects": {
+          "world_flags.watch_heard_rhosyn": true,
+          "world_flags.watch_heard": true
+        }
+      },
+      {
+        "id": "watch_corenna",
+        "label": "Keep your eyes shut, and listen to Corenna",
+        "condition": "flags.heart_corenna == true && flags.watch_heard_corenna == false",
+        "preview": "You should not be hearing this.",
+        "aftermath": "@Corenna: I keep a list of moments. I've always kept lists. It's at eleven now. Number one is a well. Number four is a letter. Number eight is when they laughed at me in front of our steward and I found I didn't mind being laughed at.\n\n@Corenna: I don't know what number it stops at. I don't think it does. I think that might be the point.\n\nNobody laughs at her. Someone passes her the blanket.",
+        "outcomeSuccessNode": "harem_watch",
+        "effects": {
+          "world_flags.watch_heard_corenna": true,
+          "world_flags.watch_heard": true
+        }
+      },
+      {
+        "id": "watch_wake",
+        "label": "Open your eyes, sit up, and say good night",
+        "preview": "Let them know. They will survive it. Probably.",
+        "aftermath": "You sit up and say good night.\n\nThere is a silence round the fire of a quality you have only ever heard once before, on a battlefield, in the moment after a horn.\n\nThen everybody is talking at once, and nobody is making any sense, and somebody throws a boot at you, and somebody else's hair is smouldering, and it is a long time before anybody sleeps, and nobody, at any point, says they did not mean it.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "health": 5,
+          "run_history": "Was caught listening on a night watch, and nobody took it back"
+        }
+      },
+      {
+        "id": "watch_sleep",
+        "label": "Let yourself fall asleep for real. You have heard enough to be warm for a month",
+        "preview": "Keep it. Never tell them.",
+        "aftermath": "You let go. The last thing you hear is their voices going on, low, round the fire, and the last thing you feel is somebody tucking the edge of a blanket under your shoulder, carefully, so as not to wake you.\n\nIn the morning nobody mentions anything. Everybody is unusually kind to everybody else at breakfast. You keep it, all of it, like a coal in a pot.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "health": 15,
+          "run_history": "Slept on a night watch, among people who love you"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_lanterns",
+    "arcId": "road_crossroads",
+    "illustrationId": null,
+    "narrative": "It is Lantern Night at the crossroads.\n\nIt is a carters' custom, older than anyone can explain: on the night the season turns, a pedlar sets up at the well selling paper lanterns on willow sticks, a penny each, and you light one and hang it on the door-post, or tent-pole, or cart-shaft, of the one you would walk home with. That is all. Nobody says anything. That is the point.\n\nBy dusk every cart in the camp has lanterns on it, red and yellow and the cheap blue that goes green. There is a fiddle. There is cider. There is a great deal of very loud not-looking.\n\nYou have bought one lantern. You are holding it. You become aware, slowly, that you are being watched, from several directions, by people who are each, separately, pretending not to.",
+    "choices": [
+      {
+        "id": "lantern_mira",
+        "label": "Hang your lantern on the shaft of Mira's cart",
+        "condition": "flags.heart_mira == true",
+        "preview": "One lantern. Everybody will see where it goes.",
+        "aftermath": "She sees you do it. She is pretending to sort a sack of onions, and she goes on sorting them, very fast, and puts a good one with the bad.\n\n@Mira: Well. That's. Well.\n\nShe does not say anything else all evening. But later, when the fiddle is playing something slow, she comes and stands by you without a word and leans, just slightly, the way a fence-post leans on the one beside it.\n\nAround the camp, several other lanterns are being watched with great attention by people who say they are only looking at the fiddler.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.mira_talbot.trust": 2,
+          "world_flags.lantern_for": "mira",
+          "run_history": "Hung a Lantern Night lantern for Mira"
+        }
+      },
+      {
+        "id": "lantern_karr",
+        "label": "Hang your lantern on the pole of Isolde's tent",
+        "condition": "flags.heart_karr == true",
+        "preview": "One lantern. Everybody will see where it goes.",
+        "aftermath": "Sixty Gilt Lances see you do it. There is a cheer from the picket line that could be heard in the next county.\n\n@Karr: Ruddock, if you don't stop that noise I'll have you shoeing horses till midsummer.\n\nBut she comes out of the tent and looks up at the lantern for a long time, with her arms folded, like a captain inspecting a fortification she had not ordered and cannot fault.\n\n@Karr: That's a penny lantern. You're a cheap date. I like that in a person.\n\nAround the camp, several other lanterns are being watched with great attention by people who say they are only looking at the fiddler.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.isolde_karr.trust": 2,
+          "world_flags.lantern_for": "karr",
+          "run_history": "Hung a Lantern Night lantern for Isolde"
+        }
+      },
+      {
+        "id": "lantern_vesper",
+        "label": "Hang your lantern by Vesper's bedroll, and turn the paper so the light falls away from her",
+        "condition": "flags.heart_vesper == true",
+        "preview": "One lantern. Everybody will see where it goes.",
+        "aftermath": "She cannot see it clearly. She can see that it is there, and that the light of it falls on the grass and not on her face.\n\nShe sits down beside it, very slowly, and folds her hands, the iron one over the other.\n\n@Vesper: In Part the Third there is a lantern. The corsair hangs it in the rigging. I always thought it was a foolish detail.\n\n@Vesper: I was wrong. I wish that noted.\n\nAround the camp, several other lanterns are being watched with great attention by people who say they are only looking at the fiddler.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.vesper_ashdown.trust": 2,
+          "world_flags.lantern_for": "vesper",
+          "run_history": "Hung a Lantern Night lantern for Vesper"
+        }
+      },
+      {
+        "id": "lantern_rhosyn",
+        "label": "Hang your lantern on the post nearest Rhosyn, and don't light it",
+        "condition": "flags.heart_rhosyn == true",
+        "preview": "One lantern. Everybody will see where it goes.",
+        "aftermath": "She looks at the dark lantern, and at you, and at the dark lantern.\n\n@Rhosyn: You didn't light it.\n\nYou tell her you thought she might.\n\nShe stares at you. Then she reaches up, not quite touching the paper, and the candle inside catches, all at once, and burns a clean, steady, astonishing gold, brighter than every other lantern in the camp.\n\n@Rhosyn: Don't make anything of it. It's a candle. I light candles. It's my trade.\n\nAround the camp, several other lanterns are being watched with great attention by people who say they are only looking at the fiddler.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.rhosyn_vale.trust": 2,
+          "world_flags.lantern_for": "rhosyn",
+          "run_history": "Hung a Lantern Night lantern for Rhosyn"
+        }
+      },
+      {
+        "id": "lantern_corenna",
+        "label": "Hang your lantern on the saddle-bow of Corenna's horse",
+        "condition": "flags.heart_corenna == true",
+        "preview": "One lantern. Everybody will see where it goes.",
+        "aftermath": "Patience tries to eat it. Corenna saves it, at some cost to her sleeve, and holds it up, breathless, burning slightly at one corner, like something she has rescued from a fire.\n\n@Corenna: Nobody has ever given me anything that cost a penny. Everything I've ever been given cost a manor.\n\n@Corenna: I like this better. I'm going to keep it. I'm going to keep the stick.\n\nAround the camp, several other lanterns are being watched with great attention by people who say they are only looking at the fiddler.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.corenna_marrow.trust": 2,
+          "world_flags.lantern_for": "corenna",
+          "run_history": "Hung a Lantern Night lantern for Corenna"
+        }
+      },
+      {
+        "id": "lantern_all",
+        "label": "Go back to the pedlar and buy one for every one of them",
+        "condition": "gold >= 6",
+        "preview": "Six silver. The pedlar will be delighted. They may not be.",
+        "aftermath": "The pedlar sells you every lantern he has left. You go round the camp hanging them, one on each post, cart and tent-pole, with the whole camp watching and the fiddler, gradually, stopping.\n\nWhen you are done there is a silence. Then someone, somewhere, laughs, a helpless honk, and then all of them are laughing, at you, together, from their separate lanterns.\n\nLater, much later, you find they have taken all the lanterns down and hung them in one place, together, on the inn's porch, where they make a single great light that can be seen from the road. Nobody will say whose idea that was.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "gold": -6,
+          "world_flags.lantern_for": "all",
+          "run_history": "Hung a lantern for every one of them on Lantern Night"
+        }
+      },
+      {
+        "id": "lantern_names",
+        "label": "Hang it on the notice post instead, for the names you carry",
+        "preview": "Lantern Night is also for the ones who cannot be walked home.",
+        "aftermath": "You hang it on the notice post, among the bounties and the lost dogs, and light it for everyone you have buried on the road, and say their names under your breath.\n\nNobody comes to bother you. After a while somebody stands beside you. Then somebody else, on your other side. Then more. They do not ask whose names. They simply stand there with you, in the light of one penny lantern, until it gutters out.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "reputation.honor": 1,
+          "world_flags.lantern_for": "the_dead",
+          "run_history": "Hung a Lantern Night lantern for the dead"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_ally_vesper",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "There is a sentry at the barn door, and she has not moved since dusk.\n\nSister Vesper Ashdown stands square in the gap between the doors with her feet apart and the iron gauntlet hanging at her side, facing out into a night she cannot see. The smoked spectacles reflect two small fires. People going in and out step round her as round a gatepost.\n\n@Vesper: You. Good. I was told you were alive. I have been told a great many things this week and I had stopped believing most of them.\n\nShe has a book under her other arm. Not a chapbook. A long, narrow ledger, much mended, the roll of the fire.\n\n@Vesper: Eleven hundred and four names. The Temple dead. I have carried it for twenty years and added to it on every road. Three nights ago I opened it to read, as I do, holding it close to the lamp.\n\n@Vesper: There are pages that are only paper now. Not burned. Not torn. Only paper, as if nobody had ever written on them. I cannot see well enough to know how many. I have been afraid to ask anyone to count.\n\nShe does not take her face from the dark.\n\n@Vesper: The Sun sees everything. I was taught that. I should like very much for it to be true tonight.",
+    "choices": [
+      {
+        "id": "demon_vesper_love",
+        "label": "Take Part the Sixth out of your pack. The pages are still uncut",
+        "condition": "flags.love_vesper == 'together'",
+        "preview": "A sacred trust. You kept it.",
+        "aftermath": "She hears the paper before she sees it. Her head turns.\n\n@Vesper: You kept it.\n\nShe takes it in the iron hand, the way she took the corsair the first day, very gently, and holds it four inches from the spectacles, and reads the title, and her mouth does the thing at one corner.\n\n@Vesper: Uncut. You did not read ahead. I would have read ahead.\n\nShe gives it back and closes your fingers on it with the iron ones.\n\n@Vesper: After. We said after. I intend to be extremely annoying about after. Stand behind me tomorrow. Nothing is coming through a door I am standing in.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_vesper": true,
+          "world_flags.demon_ally_any": true,
+          "npc.vesper_ashdown.trust": 3,
+          "health": 10
+        }
+      },
+      {
+        "id": "demon_vesper_roll",
+        "label": "\"Give me the roll. We'll count the blank pages together, and put every name you still have into the Chronicle tonight.\"",
+        "preview": "Count it with her. She should not have to do it alone.",
+        "aftermath": "There are forty-one blank pages. You count them aloud, and she flinches at each number, and does not stop you.\n\nThen she reads you the rest. Every name, page by page, with the book against her nose and her voice perfectly level, and a page-boy writes them into the back of the great book, and when she comes to the end of a page she says _amen_ in the temple tongue and turns it with the iron hand.\n\nAt the end she sits down on the barn floor, all at once, with the roll in her lap.\n\n@Vesper: Agathe is in there. I checked her first. She is still there.\n\n@Vesper: I will be at the door tomorrow. A battle-sister understands doors.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_vesper": true,
+          "world_flags.demon_ally_any": true,
+          "npc.vesper_ashdown.trust": 2,
+          "reputation.honor": 1
+        }
+      },
+      {
+        "id": "demon_vesper_door",
+        "label": "\"Stand at the reader's back tomorrow. You and the gauntlet.\"",
+        "preview": "Give her a thing a battle-sister can do.",
+        "aftermath": "@Vesper: At the reader's back.\n\nShe considers it, professionally, the way she considers everything.\n\n@Vesper: The battle-sisters were made to hold the Sun Court gate while the old and the children were got out. That is what we were for. We failed at it once. I was one of the children.\n\n@Vesper: I should like to finish the job.\n\nShe settles the gauntlet on her arm, and goes back to her post in the doorway, and stands there all night, facing a dark she cannot see, so that nobody inside has to.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_vesper": true,
+          "world_flags.demon_ally_any": true,
+          "npc.vesper_ashdown.trust": 2
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_ally_rhosyn",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "The fires in this barn do not smoke.\n\nYou noticed it when you came in and did not think about it. Now you do. A thousand people on a threshing floor in the dead of winter, a hundred small fires, and the air is clean, and every flame stands up straight and steady as a candle in a church.\n\nRhosyn Vale is going from one fire to the next. She does not stop. She crouches at each, lays her palm an inch above it, and moves on. Her hair has come down entirely. Her face is grey. Her hands, when she sees you and straightens, are shaking so hard that she puts them under her arms.\n\n@Rhosyn: Don't. Don't say anything. They were burning wet straw and choking, and the children were coughing, and I can do it, so I'm doing it.\n\n@Rhosyn: It's a hundred and twelve fires. I've counted. It's fine. It's only holding. I'm very good at holding.\n\nBehind her one of the fires gutters, as if it had heard something, and she turns on it without a word and it stands up straight again.",
+    "choices": [
+      {
+        "id": "demon_rhosyn_love",
+        "label": "Open the clay pot at your belt. The coal is still alight",
+        "condition": "flags.love_rhosyn == 'together'",
+        "preview": "You fed it every night. Show her.",
+        "aftermath": "She looks at the coal. It is glowing, small and steady, the yellow of a cat's eye.\n\n@Rhosyn: You kept it lit.\n\n@Rhosyn: All this way. Through all of it. You kept it _lit._\n\nHer hands stop shaking. Not slowly: all at once, as if someone had taken a weight off them. Around the barn a hundred and twelve fires go up an inch, together, bright and clean, and a child somewhere says _oh._\n\n@Rhosyn: It's not a proposal. It never was. Shut up. Hold the pot. I'm going to lean on you for a minute and if you tell anybody I'll.\n\nShe does not finish. She leans.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_rhosyn": true,
+          "world_flags.demon_ally_any": true,
+          "npc.rhosyn_vale.trust": 3,
+          "health": 10
+        }
+      },
+      {
+        "id": "demon_rhosyn_rest",
+        "label": "Take her hands, so they stop shaking, and make her sit down and eat",
+        "preview": "She will fight you. Let her lose.",
+        "aftermath": "@Rhosyn: I can't sit down. If I sit down they'll.\n\nThey won't, you tell her. You have her hands. Hot, like a loaf, like a cat in the sun. You hold them until the shaking runs out of them, and then you sit her on a sack and put a bowl in her lap.\n\nThe fires gutter, all at once, and then steady. Not as straight as before. Ordinary fires, smoking a little. Nobody chokes.\n\n@Rhosyn: Oh.\n\nShe eats. She falls asleep with the spoon in her hand, sitting up, against your shoulder, and the fires keep burning on their own, a little smoky, a little crooked, like everybody else's.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_rhosyn": true,
+          "world_flags.demon_ally_any": true,
+          "npc.rhosyn_vale.trust": 2,
+          "health": 5
+        }
+      },
+      {
+        "id": "demon_rhosyn_light",
+        "label": "\"Tomorrow, light the square. Every lamp. I want the names read in light.\"",
+        "preview": "Give her a fire that is wanted.",
+        "aftermath": "She stares at you.\n\n@Rhosyn: You want fire. In a city. On purpose.\n\n@Rhosyn: Nobody's ever wanted my fire. They want it gone. Burn the nest, burn the rick, go away.\n\nShe pushes her hair out of her face with the back of one wrist.\n\n@Rhosyn: Every lamp in the square. I can do that. I can do that standing on my head. You'll be able to read the small print.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_rhosyn": true,
+          "world_flags.demon_ally_any": true,
+          "npc.rhosyn_vale.trust": 2,
+          "reputation.commonfolk": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_ally_corenna",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "A mud-splashed bay mare with a white eye is trying to eat a goose. The goose is winning. Holding the mare's bridle in one hand and a ledger in the other, in a travelling cloak that has been rained on for a week, is Corenna Marrow.\n\n@Corenna: Patience, no. Patience. That goose is a refugee.\n\nShe sees you. She does not drop either the bridle or the ledger. She has learned a great deal.\n\n@Corenna: I came on my own. I left the household a note, in ink, which the steward will regard as a declaration of war.\n\nShe opens the ledger. It is a rent-roll, and it is not: column after column of names, in her fine clerk's hand.\n\n@Corenna: Every tenant on eleven Marrow manors. Every child born to them, every death, for three generations, out of the steward's books. I copied them out on the road. I thought, if it is taking names, it may as well have to get through a Marrow first.\n\n@Corenna: It has taken some already. There are gaps in the steward's books I can't account for. I can't remember who should be there. I am very good at remembering. It's the one thing Mother ever praised.",
+    "choices": [
+      {
+        "id": "demon_corenna_love",
+        "label": "Take your copy of the Articles out, and show her clause the seventh",
+        "condition": "flags.love_corenna == 'together'",
+        "preview": "Patience.",
+        "aftermath": "She reads it. _Clause the seventh: Patience._\n\nThe mare, hearing her name, lets go of the goose and puts her nose over Corenna's shoulder.\n\n@Corenna: It's still there. All of it. I've been afraid to look at mine.\n\nShe takes hers out. It is folded very small and has been kept, you can tell, against her heart. Every clause is still there. Every signature.\n\n@Corenna: Good. Then it can't have us. I've a contract. Mother's lawyer says nothing on earth breaks a properly witnessed contract, and Patience witnessed it.\n\nShe kisses you, ledger and bridle and all, in front of a goose.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_corenna": true,
+          "world_flags.demon_ally_any": true,
+          "npc.corenna_marrow.trust": 3,
+          "health": 10
+        }
+      },
+      {
+        "id": "demon_corenna_ledger",
+        "label": "\"Read them into the Chronicle tonight. All eleven manors.\"",
+        "preview": "Make the names hers to give.",
+        "aftermath": "It takes her until the small hours. She reads every name, standing, the way she stood in the chapel, and a page-girl writes, and halfway through the eighth manor the page-girl's hand gives out and Corenna takes the pen herself.\n\nAt the gaps she stops, and says _somebody, here, who kept bees,_ or _somebody, a child, who died in the cold year,_ and writes that.\n\n@Corenna: That's not nothing. Is it. It isn't nothing.\n\nYou tell her it is not nothing.\n\n@Corenna: I've never given anyone anything that was mine. These are mine. I copied every one.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_corenna": true,
+          "world_flags.demon_ally_any": true,
+          "npc.corenna_marrow.trust": 2,
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "demon_corenna_mother_lost",
+        "label": "Ask whether her mother would have come",
+        "condition": "npc.lady_ysolde_marrow.status == 'dead'",
+        "preview": "Her mother died under a beam in the war gallery.",
+        "aftermath": "She is quiet a while.\n\n@Corenna: No. She'd have sent someone. She'd have sent me.\n\n@Corenna: Which I suppose she has.\n\nShe closes the ledger on her finger to keep the place, the way her mother closed books, so that you would know it was a decision.\n\n@Corenna: I'll be at the reading. I'll stand where she'd have stood. Somebody ought to.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_corenna": true,
+          "world_flags.demon_ally_any": true,
+          "npc.corenna_marrow.trust": 2
+        }
+      },
+      {
+        "id": "demon_corenna_mother",
+        "label": "Ask what her mother will do when she finds the note",
+        "condition": "npc.lady_ysolde_marrow.status != 'dead'",
+        "preview": "A Marrow does not leave notes.",
+        "aftermath": "@Corenna: I left her one too. She'll admire it, I expect. Privately. And then disinherit me, publicly, which she can't, quite, there's an entail.\n\nShe laughs, a short high nervous laugh, and then a real one.\n\n@Corenna: I've never once disobeyed her. I'm twenty-two. I've done it four times this month. I'm told it gets easier. It doesn't. It gets more interesting.\n\n@Corenna: I'll be at the reading. I'll stand where she'd stand. Somebody ought to.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_with_corenna": true,
+          "world_flags.demon_ally_any": true,
+          "npc.corenna_marrow.trust": 2
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_end_square",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, in a square full of soldiers who an hour ago were the enemy and are now mostly young men trying to remember the way home. A lamplighter, out of habit, goes round and lights the lamps, though it is broad day.\n\nYou sit down on the step of the Chronicle's cart because your legs have stopped. You have a name. You can feel it, the way you can feel your own teeth.\n\nAnd then they find you.\n\nNot all at once. One at a time, through the crowd, each from a different side of the square, each having been told by somebody that you were here and alive. Each of them sees the others coming. Each of them, separately, decides not to mind.",
+    "narrativeVariants": {
+      "flags.household <= 0": "They are all here now.\n\nNobody has said anything clever. Nobody needs to. You are sitting on the step of a cart in a ruined square in the broad day, with the lamps lit, and you are surrounded, and for the first time in a very long while you are not keeping watch.",
+      "flags.end_greeted == true": "The lamplighter has reached the far side of the square. Someone has found bread.\n\nThere is still someone coming through the crowd toward you."
+    },
+    "choices": [
+      {
+        "id": "end_greet_mira",
+        "label": "Mira, with something wrapped in a flour sack",
+        "condition": "flags.love_mira == 'together' && flags.end_greeted_mira == false",
+        "preview": "She came.",
+        "aftermath": "She has flour to the elbows and a cut over one eye, and she does not say anything. She unwraps the sack. Brown. A chip out of the rim.\n\n@Mira: I've counted. There's more of us than bowls. I'll get more bowls.\n\nShe sits down on the step next to you, squarely, like a farmer sitting on a gate she owns.",
+        "outcomeSuccessNode": "harem_end_square",
+        "effects": {
+          "world_flags.end_greeted_mira": true,
+          "world_add.household": -1,
+          "world_flags.end_greeted": true
+        }
+      },
+      {
+        "id": "end_greet_karr",
+        "label": "Isolde, with her half of the drawing already out",
+        "condition": "flags.love_karr == 'together' && flags.end_greeted_karr == false",
+        "preview": "She came.",
+        "aftermath": "She holds it up. You take out yours. They meet along the tear: the house, the bench, the bad dogs.\n\n@Karr: I measured the bench again last night. It's still not long enough. I've ordered more timber.\n\nShe does not sit. She stands at your shoulder, facing out, as she has stood at a great many shoulders, and this time puts her hand on yours.",
+        "outcomeSuccessNode": "harem_end_square",
+        "effects": {
+          "world_flags.end_greeted_karr": true,
+          "world_add.household": -1,
+          "world_flags.end_greeted": true
+        }
+      },
+      {
+        "id": "end_greet_vesper",
+        "label": "Vesper, walking slowly, with one hand on the cart rail to find her way",
+        "condition": "flags.love_vesper == 'together' && flags.end_greeted_vesper == false",
+        "preview": "She came.",
+        "aftermath": "She cannot see you in the bright square. She finds you anyway, by the rail, by your voice.\n\n@Vesper: Part the Sixth. Still uncut?\n\nYou say yes.\n\n@Vesper: Good. There is going to be a great deal of noise wherever we live. I shall require a shuttered lamp and an hour of quiet every evening, and you are to read to me in the corsair's voice, badly. That is my only condition. I have written it down.",
+        "outcomeSuccessNode": "harem_end_square",
+        "effects": {
+          "world_flags.end_greeted_vesper": true,
+          "world_add.household": -1,
+          "world_flags.end_greeted": true
+        }
+      },
+      {
+        "id": "end_greet_rhosyn",
+        "label": "Rhosyn, with every lamp in the square leaning toward her as she passes",
+        "condition": "flags.love_rhosyn == 'together' && flags.end_greeted_rhosyn == false",
+        "preview": "She came.",
+        "aftermath": "She stops in front of you and looks at the pot at your belt.\n\n@Rhosyn: Still lit?\n\nIt is.\n\n@Rhosyn: Course it is. You're competent. I said you would be.\n\nThen she sits down hard on the cobbles at your feet with her back against your knees, as if she has been walking for a week, which she has, and all the lamps in the square settle, and burn steady.",
+        "outcomeSuccessNode": "harem_end_square",
+        "effects": {
+          "world_flags.end_greeted_rhosyn": true,
+          "world_add.household": -1,
+          "world_flags.end_greeted": true
+        }
+      },
+      {
+        "id": "end_greet_corenna",
+        "label": "Corenna, leading a bay mare who is still trying to eat a goose",
+        "condition": "flags.love_corenna == 'together' && flags.end_greeted_corenna == false",
+        "preview": "She came.",
+        "aftermath": "@Corenna: I've drafted a new clause. The twelfth. _The household shall have one table long enough for everybody, and the party of the first part shall pay for it out of her own purse, because she can._\n\nShe hands it to you. It is witnessed by a lamplighter and, from the look of the hoof-print in the corner, by Patience.\n\n@Corenna: I don't know where we're going to put it. I don't care. I'll buy a bigger room.",
+        "outcomeSuccessNode": "harem_end_square",
+        "effects": {
+          "world_flags.end_greeted_corenna": true,
+          "world_add.household": -1,
+          "world_flags.end_greeted": true
+        }
+      },
+      {
+        "id": "end_go_home",
+        "label": "Get up. Somebody has to decide where home is",
+        "condition": "flags.household <= 0",
+        "preview": "It is going to be an argument. It is going to be a good one.",
+        "aftermath": "You stand up. All of them stand up with you, at once, without a word, as if it had been rehearsed. It has not. That is the best part.",
+        "outcomeSuccessNode": "harem_end_home",
+        "effects": {
+          "world_flags.demon_lord": "closed_household",
+          "run_history": "Came home from the end of the world to more than one hearth"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "harem_end_home",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": null,
+    "narrative": "Where you go afterward is argued over for eleven days, on the road, at every fire, by people who each have a very clear idea of home and have never once had to share one.\n\nIt is settled the way these things are settled. First by whoever is most stubborn, which is a draw. Then by whoever is most tired, which is you. Then by a vote, which is lost, and recounted, and lost again. And at last by somebody simply walking on ahead, and the rest following, complaining, which is how most homes are found.\n\nThe house, when you get to it, wants a roof. Nobody knows how to share a kitchen, and everybody learns, loudly. There are more people than chairs that first winter, and a rota for the washing-water on the door in four different hands, crossed out and rewritten, and under it, always, someone draws a small dog.\n\nOn the longest night you set the table on trestles because nothing else is long enough, and every chair is taken, and someone is sitting on a sack, and someone is sitting on the floor, and someone is reading aloud in a terrible voice, and somebody else is keeping the fire, and nobody, for one whole evening, is keeping watch.\n\nEvery year, in that house, you say the names. All of them. Yours too, and theirs, aloud, round the table. So that it cannot be dropped by accident.\n\nThis is the end of this Chronicle.",
+    "narrativeVariants": {
+      "flags.love_mira == 'together' && flags.love_karr == 'together'": "Where you go afterward is argued over for eleven days, on the road, at every fire.\n\nMira wants the farm. There is nothing at Talbot farm but a chimney, a black square and a length of whitewashed fence, but the well is sound and the ground is hers. Isolde wants the hill in the south, the one next to the one in the drawing. They argue it like two generals over a map, with great courtesy and no quarter, while everyone else eats.\n\nIn the end Mira says: _vines want rain and good drainage._ And Isolde says: _so does barley._ And they look at each other, and something is settled that nobody else at the fire is told about.\n\nIt is the farm, the first year. There is a pear tree, scorched on one side and in bud on the other, and by the fence, where nothing grew, a row of vine-cuttings in the stony corner that only ever grew thistles. There is a bench by the door, very long, before there are beds. There are more people than chairs, and more bowls than either, one of them brown, with a chip out of the rim.\n\nBy the first autumn there are three dogs, who argue, and a household, which also does.\n\nEvery year, at that table, you say the names. All of them. Yours too, and theirs, aloud. So that it cannot be dropped by accident.\n\nThis is the end of this Chronicle."
+    },
+    "choices": []
+  }
+]

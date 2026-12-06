@@ -1494,6 +1494,18 @@
           "run_history": "Left the Sun Temple's aftermath for the Hollow Reaches",
           "world_flags.road_to": "dragon_smoke"
         }
+      },
+      {
+        "id": "schism_vesper_follows",
+        "label": "Turn round, and see who has been following you since the precinct",
+        "outcomeSuccessNode": "harem_vesper_meet",
+        "effects": {
+          "run_history": "Left the Sun Temple's aftermath for the Hollow Reaches",
+          "world_flags.road_to": "dragon_smoke",
+          "world_flags.vesper_at_gate": true
+        },
+        "condition": "flags.vesper_met == false",
+        "preview": "Heavy steps, square, with a knock of iron on every fourth one."
       }
     ]
   }

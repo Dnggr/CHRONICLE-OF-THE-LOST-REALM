@@ -199,6 +199,36 @@
         }
       },
       {
+        "id": "demon_find_vesper",
+        "label": "The square grey figure at the barn door, standing sentry with one iron hand",
+        "condition": "npc.vesper_ashdown.trust >= 2 && flags.demon_with_vesper == false",
+        "preview": "The last battle-sister of the Sun came.",
+        "outcomeSuccessNode": "event8_ally_vesper",
+        "effects": {
+          "world_flags.demon_gathering_begun": true
+        }
+      },
+      {
+        "id": "demon_find_rhosyn",
+        "label": "The fires that give off no smoke, and the red-haired woman going from one to the next",
+        "condition": "npc.rhosyn_vale.trust >= 2 && flags.demon_with_rhosyn == false",
+        "preview": "Somebody is keeping a hundred fires at once.",
+        "outcomeSuccessNode": "event8_ally_rhosyn",
+        "effects": {
+          "world_flags.demon_gathering_begun": true
+        }
+      },
+      {
+        "id": "demon_find_corenna",
+        "label": "The young woman with a ledger, and a bay mare trying to eat a goose",
+        "condition": "flags.corenna_met == true && npc.corenna_marrow.trust >= 3 && flags.demon_with_corenna == false",
+        "preview": "A Marrow came, on her own.",
+        "outcomeSuccessNode": "event8_ally_corenna",
+        "effects": {
+          "world_flags.demon_gathering_begun": true
+        }
+      },
+      {
         "id": "demon_last_names",
         "label": "Go to the trough, and open the Chronicle",
         "preview": "The reading of the names. There is no more night than this.",
@@ -255,7 +285,7 @@
       {
         "id": "demon_mira_love",
         "label": "\"Is the bowl still out?\"",
-        "condition": "flags.love_partner == 'mira'",
+        "condition": "flags.love_mira == 'together'",
         "preview": "The farm is ash. Ask anyway.",
         "aftermath": "She stops with the tarpaulin rope in her hands.\n\n@Mira: The bowl.\n\nShe goes to the lead cart and digs under the seat, among the seed, and comes up with a thing wrapped in a flour sack. Brown. A chip out of the rim.\n\n@Mira: The house was alight. I'd Tovin by the one hand. I went back in for a bowl. Don't you ever tell anyone.\n\nShe puts it in your hands and closes her own round them, hard.\n\n@Mira: That's where you're coming. I don't care if it's a field with nothing on it. You said _here_, and here's wherever this is.\n\nShe kisses you, in front of nine carts and forty farmers and a mule, and nobody says a word, except Tovin, who says _finally._",
         "outcomeSuccessNode": "event8_gathering",
@@ -371,7 +401,7 @@
       {
         "id": "demon_karr_love",
         "label": "Take the half-drawing out of your shirt, and hold it up to hers",
-        "condition": "flags.love_partner == 'karr'",
+        "condition": "flags.love_karr == 'together'",
         "preview": "A house, a bench, two bad dogs.",
         "aftermath": "She has her half out before you have finished unfolding yours. They go together along the tear: a house, a bench, two dogs.\n\n@Karr: Still got it. I'd money on you losing it.\n\nHer voice is not quite right. She clears her throat.\n\n@Karr: I checked it every night, same as the roll. In case that thing took the bench. It's taken three of my dead. It's not had the bench.\n\nShe folds both halves together and puts them inside your shirt, and leaves her hand there, flat, over them.\n\n@Karr: You carry it. I'm standing in front of you tomorrow and I don't want it cut. Tell me where you want sixty lances.",
         "outcomeSuccessNode": "event8_gathering",
@@ -816,7 +846,21 @@
           "world_flags.demon_lord_outcome": "door_closed",
           "reputation.honor": 2,
           "reputation.commonfolk": 2
-        }
+        },
+        "condition": "flags.household < 2"
+      },
+      {
+        "id": "demon_chorus_done_household",
+        "label": "Close the Chronicle. It takes both arms now",
+        "preview": "It weighs what it should.",
+        "outcomeSuccessNode": "harem_end_square",
+        "effects": {
+          "world_flags.demon_lord": "resolved",
+          "world_flags.demon_lord_outcome": "door_closed",
+          "reputation.honor": 2,
+          "reputation.commonfolk": 2
+        },
+        "condition": "flags.household >= 2"
       }
     ]
   },
@@ -836,7 +880,21 @@
           "world_flags.demon_lord_outcome": "door_closed",
           "reputation.honor": 2,
           "health": -10
-        }
+        },
+        "condition": "flags.household < 2"
+      },
+      {
+        "id": "demon_closing_done_household",
+        "label": "Sit down on the paving, because your legs have decided",
+        "preview": "It is over.",
+        "outcomeSuccessNode": "harem_end_square",
+        "effects": {
+          "world_flags.demon_lord": "resolved",
+          "world_flags.demon_lord_outcome": "door_closed",
+          "reputation.honor": 2,
+          "health": -10
+        },
+        "condition": "flags.household >= 2"
       }
     ]
   },
@@ -857,7 +915,22 @@
           "world_flags.demon_lord_outcome": "door_closed",
           "world_flags.demon_dragon_warmed": true,
           "reputation.honor": 3
-        }
+        },
+        "condition": "flags.household < 2"
+      },
+      {
+        "id": "demon_dragon_done_household",
+        "label": "Read until the room is full, and then pull the door to",
+        "preview": "It closes like any door, on a room that is lived in.",
+        "aftermath": "It takes until noon. The realm reads with you, in shifts, passing the book along. When the last page is turned the doorway is full of a kind of crowded quiet, like a house at night with everyone home, and you put your hand on the edge of it and draw it shut.\n\nIt latches. It is only wood and iron.\n\nThe dragon lowers her head an inch. The short bow, between equals. Then she opens her wings and goes north, to a ridge with sheep on it.",
+        "outcomeSuccessNode": "harem_end_square",
+        "effects": {
+          "world_flags.demon_lord": "resolved",
+          "world_flags.demon_lord_outcome": "door_closed",
+          "world_flags.demon_dragon_warmed": true,
+          "reputation.honor": 3
+        },
+        "condition": "flags.household >= 2"
       }
     ]
   },
@@ -879,7 +952,23 @@
           "world_flags.demon_lord": "resolved",
           "world_flags.demon_lord_outcome": "closed_from_within",
           "run_history": "Closed the Demon Lord's door from the inside, and saved what was left"
-        }
+        },
+        "condition": "flags.household < 2"
+      },
+      {
+        "id": "demon_inside_end_household",
+        "label": "Let the Chronicle keep your name",
+        "preview": "Tilde has the pen. She watched you properly.",
+        "aftermath": "The door is shut. On the palace steps there is nothing, and morning.\n\nA girl kneels on the paving with a book too heavy for her and writes on the last ruled line, pressing so hard the nib splays. She writes the name. She writes the year. Then, because she was asked to choose and has never chosen anything so carefully, she writes the one line.\n\nBehind her, two hundred people say it aloud. Every tower on the Salt Road takes it up. They will say it every year, in a yard, at shearing, whether anyone wants to or not.\n\nThis is the end of this Chronicle.",
+        "outcomeSuccessNode": "harem_end_square",
+        "isFatal": true,
+        "fatalCause": "Walked through the open door and closed it from the far side",
+        "effects": {
+          "world_flags.demon_lord": "resolved",
+          "world_flags.demon_lord_outcome": "closed_from_within",
+          "run_history": "Closed the Demon Lord's door from the inside, and saved what was left"
+        },
+        "condition": "flags.household >= 2"
       }
     ]
   },
@@ -944,7 +1033,22 @@
           "world_flags.demon_lord_outcome": "door_closed",
           "world_flags.demon_paid_toll": true,
           "reputation.honor": 2
-        }
+        },
+        "condition": "flags.household < 2"
+      },
+      {
+        "id": "demon_counted_shut_household",
+        "label": "Put your shoulder to it",
+        "preview": "Somebody still has to push.",
+        "aftermath": "It is heavy. It is exactly as heavy as a thousand years of people. You push, and your boots skid, and then there are hands on your back, and more hands on theirs, the whole square behind you leaning in like a village raising a roof.\n\nIt shuts with a small sound. A latch. Wood and iron.",
+        "outcomeSuccessNode": "harem_end_square",
+        "effects": {
+          "world_flags.demon_lord": "resolved",
+          "world_flags.demon_lord_outcome": "door_closed",
+          "world_flags.demon_paid_toll": true,
+          "reputation.honor": 2
+        },
+        "condition": "flags.household >= 2"
       }
     ]
   },
@@ -956,6 +1060,10 @@
     "narrativeVariants": {
       "flags.love_partner == 'mira'": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now young men trying to remember the way home. A lamplighter, out of habit, lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; and when you come to one whose name you never learned, describe them.\n\nThen you go home. It takes eleven days, at the pace of a mule with opinions.\n\nThere is nothing at Talbot farm but a chimney, a black square on the ground, and a length of whitewashed fence, standing by itself as if it had been told to. And a pear tree, scorched down one side, in bud on the other.\n\nMira stands in the yard and looks at it for a long time. Then she takes off her coat.\n\n@Mira: Well. The well's sound. Tovin, find me where the kitchen was.\n\nYou set the table that night on a door laid across two barrels, under the tree, with the valley dark below and here and there, already, a light. Four bowls. One is brown, with a chip out of the rim.\n\nIn the spring there will be forty farms' worth of seed in the ground, with a name chalked on every sack. You know where yours is.\n\nThis is the end of this Chronicle.",
       "flags.love_partner == 'karr'": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now young men trying to remember the way home. A lamplighter, out of habit, lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; and when you come to one whose name you never learned, describe them.\n\nThe Gilt Lances are paid off in the square, out of a captain's own purse, to the last farthing and the last widow. It takes her a morning. Ruddock cries, and denies it.\n\nThen Isolde Karr takes off the gilt gorget she has worn for twenty years and hangs it on the palace railings, like a woman leaving a key.\n\n@Karr: I don't know who I am sitting down. I told you that.\n\nYou tell her you will find out together. It is the worst reasoning she has ever heard, and she says so.\n\nThe hill is in the south, eleven days off, and it is not the one in the drawing. It is the one next to it. The house wants a roof. The vines have been let go for ten years, and neither of you knows the first thing about them.\n\nThere is a bench by the door before there is a bed. By the first autumn there are two dogs, who argue.\n\nThis is the end of this Chronicle.",
+      "flags.love_partner == 'corenna' && npc.lady_ysolde_marrow.status == 'dead'": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now young men trying to remember the way home. A lamplighter, out of habit, lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; and when you come to one whose name you never learned, describe them.\n\nTheCorenna Marrow reads the eleven manors into the Chronicle a second time, aloud, in the square, so that the tenants who came can hear their own names in a Marrow voice. Some of them weep. One of them, a very old man, bows to her, and she does not know what to do, and then bows back.\n\nShe reads her mother's name last, in the same voice as all the others, no louder.\n\nYou take a small manor in the end, the one with the worst roads and the best orchard, and Corenna runs it out of her own head and her own purse, and the first thing she does is mend the stretch of the Hollow road where the carts go axle-deep every spring. There is a copy of the Articles framed over the hearth. Clause the ninth is underlined. Patience is retired to the orchard, where she eats the windfalls and bites the steward.\n\nThis is the end of this Chronicle.",
+      "flags.love_partner == 'vesper'": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now young men trying to remember the way home. A lamplighter, out of habit, lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; and when you come to one whose name you never learned, describe them.\n\nTheVesper Ashdown stands at the reader's back until the last of the crowd has gone, as she said she would. Then she sits down on the step of the cart, and takes off the iron gauntlet, which you have never once seen her do, and puts it on the cobbles beside her like a woman setting down a pail.\n\n@Vesper: Agathe's hand. I have carried it long enough. I think she would like it to rest.\n\nYou find a room in the end with a shuttered lamp and a window that faces west, away from the morning. There is a candle in the window that is never blown out. There is a shelf of grey chapbooks, and on the first evening you cut the pages of Part the Sixth with a kitchen knife and read it aloud, in the corsair's voice, badly, from Harrowgate, with a cold.\n\nThe corsair is not truly a corsair. He is a disinherited earl. You knew that. She tells you anyway, and laughs, the first time you have heard her laugh out loud, and it is not disciplined at all.\n\nThis is the end of this Chronicle.",
+      "flags.love_partner == 'rhosyn'": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now young men trying to remember the way home. A lamplighter, out of habit, lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; and when you come to one whose name you never learned, describe them.\n\nTheRhosyn lit every lamp in the square for the reading, and she is still lighting them when the crowd begins to go home, out of habit, because nobody has told her to stop. You tell her to stop. She sits down on the cobbles with her back against your legs, grey and shaking and grinning like a fool.\n\n@Rhosyn: They wanted it. The fire. They _wanted_ it. Nobody ever.\n\nYou take the clay pot from your belt and give it to her. She opens it. The coal is lit.\n\nYou go west, in the end, to a valley she will not name until you are in it, and there, at the end of a lane, is a burned square on the ground where a barn stood once. Nobody has built on it in fifteen years. Rhosyn stands looking at it for a long time with the pot in her hands.\n\nThen you build a house there, the two of you, with a great wide hearth, and she lights it with both halves of the coal, and it never once goes out.\n\nThis is the end of this Chronicle.",
+      "flags.love_partner == 'corenna'": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now young men trying to remember the way home. A lamplighter, out of habit, lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; and when you come to one whose name you never learned, describe them.\n\nTheCorenna Marrow reads the eleven manors into the Chronicle a second time, aloud, in the square, so that the tenants who came can hear their own names in a Marrow voice. Some of them weep. One of them, a very old man, bows to her, and she does not know what to do, and then bows back.\n\nHer mother is waiting at the town house, very upright, with a book she is not reading. She looks at the two of you for a long time.\n\n@Ysolde: Articles of household. I've seen a copy. Your clause nine is very well drafted. I should never have thought of it.\n\nIt is, Corenna says afterward, the nearest thing to a blessing that has ever been given in her family.\n\nYou take a small manor in the end, the one with the worst roads and the best orchard, and Corenna runs it out of her own head and her own purse, and the first thing she does is mend the stretch of the Hollow road where the carts go axle-deep every spring. Patience is retired to the orchard, where she eats the windfalls and bites the steward.\n\nThis is the end of this Chronicle.",
       "flags.love_partner == 'orin'": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now young men trying to remember the way home. A lamplighter, out of habit, lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; and when you come to one whose name you never learned, describe them.\n\nOrin Vasse does not come to the square. Forty on his floor do not know yet that it is over, and he tells them one at a time.\n\nYou find him washing to the elbow.\n\n@Orin: An eleventh reply. Restored to the medical train, with arrears. I have asked for linen.\n\nHe does not take up the warrant. He takes a cart, the door and the two barrels to the tithe barn at Sallow Ford, where three roads meet. By the first frost there is a white band over the gate, so people know they need no chit.\n\nHe goes on keeping the book. There are no fives in it now, only names, where they are from, and who is to be told. It takes twice as long, he complains.\n\nYou have your own road still. But a book says where you are to be sent for, your coat has a name in the lining, and in a barn by a ford one cup is set down each night with its handle toward the door.\n\nThis is the end of this Chronicle.",
       "flags.demon_paid_toll == true": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now young men trying to remember the way home. A lamplighter, out of habit, lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nYou are not what you were. There is a year of your childhood you will never get back, and a song, and the colour of a door. In the weeks that follow, people who love you learn to tell you things about yourself, gently, as you would tell a guest where the cups are kept. _You don't like the skin on milk. You were born at harvest. You laughed, the first time you met me._\n\nYou find you do not mind it. You had always carried all of that alone. Now it is kept in a dozen places, and none of them is you, and it cannot all be lost at once.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody. And when you come to one whose name you never learned, describe them.\n\nYou walk out by the east gate on a morning with frost in it. Somebody walks with you, to remind you of the way.\n\nThis is the end of this Chronicle.",
       "flags.demon_counted_in_lowfold == true": "The door is closed. Not for ever, perhaps. But for long enough that a child born this year can grow up thinking a door is only wood and iron.\n\nNobody cheers. They sit down where they are, among soldiers who an hour ago were the enemy and are now young men trying to remember the way home. A lamplighter, out of habit, lights the lamps, though it is broad day.\n\nThe Chronicle is carried back on its cart. It takes four to lift.\n\nThey ask what should be done. You tell them: every year, in every yard, say who they were, aloud, to somebody; write it down; and when you come to one whose name you never learned, describe them.\n\n@Dagna: So, a Tally. You've invented the Tally. We've had it nine hundred years, but do go on.\n\nThere is a great deal to rebuild. There are nine carts of seed, and two hundred and nine shepherds who would like to be home for the evening feed.\n\nYou go north with them. You had not decided to. It is only that when Lowfold turned for the wool road you were walking beside a tall girl in her father's coat, with a small boy riding on your shoulders telling you about a ewe called Table, and nobody seemed to think you were going anywhere else.\n\nYou are in the book, after all. Somebody would notice.\n\nAt the second wall there is a house with four chairs, and rowan on one of them. A sprig will do for two, if the two are not fussy.\n\nThis is the end of this Chronicle.",

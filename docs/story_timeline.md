@@ -55,14 +55,61 @@ Every exit into `dragon_smoke`, `event4_cough`, `event5_kings_health`,
 `event6_strange_sails` and `event7_omens` sets `road_to` to that scene id
 and goes to `road_crossroads` (`assets/scenes/crossroads.json`). New
 events must do the same. The stop offers rest, salve, wages, a bounty
-battle, a robbery battle and love scenes; its flags (`road_rested`,
-`road_salved`, `road_worked`, `road_fought`, `road_loved`,
-`road_stopped`) reset when the player leaves.
+battle, a robbery battle, love scenes and ensemble scenes; its flags
+(`road_rested`, `road_salved`, `road_worked`, `road_fought`, `road_loved`,
+`road_gathered`, `road_stopped`) reset when the player leaves.
+
+## The romance layer (harem routes, 2026-12-06)
+
+`assets/scenes/harem_routes.json`, entered from `road_crossroads`,
+`event3_coda` and `event8_gathering`. One hero, five heroines, all adults:
+Mira Talbot (26), Captain Isolde Karr (about forty), Sister Vesper Ashdown
+(27), Rhosyn Vale (24), Corenna Marrow (22). Love is no longer exclusive.
+Wren Calloway (16) is never written into a romantic scene.
+
+- Pacing: one love visit per crossroads stop (`road_loved`) and one
+  ensemble scene per stop (`road_gathered`); both reset on leaving. There
+  are five stops, so a player cannot finish every route in one run.
+- Meetings do not use the love visit: `rhosyn_met` (crossroads, any
+  stop), `vesper_met` (`event3_coda`, sets `vesper_at_gate`, or the
+  crossroads), `corenna_met` (crossroads once `corenna_marrow` trust is 4+,
+  i.e. after Event 5).
+- `love_<name>` for `mira`, `karr`, `vesper`, `rhosyn`, `corenna`:
+  `begun` (met warmly), `spoken` (stage 2), `together` (stage 3, yes),
+  `friends` (said no, or lost a jealousy scene).
+- `heart_<name>`: true while she is `spoken` or `together`; false once
+  `friends`. Read by the ensemble scenes to see who is present.
+- Numeric counters (engine: `world_add.<key>` adds, `flags.<key> >= N`
+  reads, unset counts as 0):
+  - `hearts`: how many `heart_<name>` are true. Ensembles need 2+.
+  - `household`: how many heroines are `together`. Stage-3 "yes" goes
+    straight to `together` only when it is 0; otherwise it opens
+    `harem_jealous_<name>` (honest: both stay; choose her: the first
+    partner becomes `friends`; neither: both become `friends`; with 2+
+    already, "step back" instead of choose). The finale's roll call
+    counts it back down to 0.
+- `love_partner`: the first heroine `together` (now also `vesper`,
+  `rhosyn`, `corenna`); reset to false by "neither"; changed by "choose
+  her". `harem`: `household` once a second heroine stays.
+- Ensembles, once each (`ens_kitchen`, `ens_dice`, `ens_bath`,
+  `ens_watch`, `ens_lanterns`): kitchen needs Mira and Rhosyn, dice needs
+  Karr and Vesper, the others any two. `watch_heard_<name>`,
+  `lantern_for` (`<name>`, `all`, `the_dead`) record what happened.
+- Finale: Mira's and Karr's love choices now read `love_<name> ==
+  'together'`. New allies `demon_with_vesper`, `demon_with_rhosyn`,
+  `demon_with_corenna`. With `household >= 2` the five exits that went to
+  `event8_survived` go to `harem_end_square` (a roll call, one greeting per
+  heroine, `end_greeted_<name>`) and then `harem_end_home`; otherwise
+  `event8_survived` has single-partner endings for all five.
+- Item rewards: `Ember of the Vale Barn`, `The Corsair's Captive Heart,
+  Part the Sixth`, `Articles of Household, Signed` (not yet in
+  `lib/data/items.dart`, so they are common keepsakes).
 
 ## Flags added on 2026-12-05 that later content can read
 
 - Love: `love_mira`, `love_karr` (`begun`, `spoken`, `together`,
-  `friends`); `love_partner` (`mira`, `karr`).
+  `friends`); `love_partner` (`mira`, `karr`). Superseded by the harem
+  layer below; the values still mean the same.
 - Road: `road_outlaw` (robbed a wagon at least once).
 - Prologue: `prologue_left_offering`, `prologue_asked_stray`,
   `prologue_cutpurse` (`kept`, `shared`).

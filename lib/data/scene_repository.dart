@@ -72,6 +72,12 @@ class SceneRepository {
     'assets/scenes/event7_dark_legion.json',
     'assets/scenes/event8_demon_lord.json',
     'assets/scenes/epilogue_survival.json',
+    // The romance layer, played as a harem story: Rhosyn, Vesper and
+    // Corenna's routes, the jealousy scenes, the crossroads ensemble
+    // scenes, and the finale's household ending. Entered from
+    // road_crossroads, event3_coda and event8; counted with the numeric
+    // flags `hearts` and `household` (see docs/story_timeline.md).
+    'assets/scenes/harem_routes.json',
   ];
 
   Future<void> loadAll() async {

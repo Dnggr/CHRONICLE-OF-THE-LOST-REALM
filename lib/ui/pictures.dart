@@ -74,6 +74,8 @@ class Portrait extends StatefulWidget {
     'Halvern',
     'Ysolde',
     'Corenna',
+    'Vesper',
+    'Rhosyn',
     'King Aldric',
     'Elowen',
     'Tobias',

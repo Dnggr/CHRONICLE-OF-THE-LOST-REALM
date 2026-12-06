@@ -778,3 +778,34 @@ summaries, not private or verbatim chat transcripts.
   licence page) and runtime font fetching is off. Closes critique
   point 8. The menu was checked in a browser build with every outside
   request blocked.
+
+## 2026-12-06 — Story tightened for phone reading
+
+- User asked to "optimize the story" (they play on a phone). Read as:
+  shorter choice buttons and scene bodies, no lost story.
+- Limits now held across `assets/scenes/`: choice labels 14 words or
+  fewer (was 241 over, now 0); scene bodies and variants 300 words or
+  fewer (was 151 over, now 6, all only slightly over: `event1_crushed`
+  307, `event5_winter_garden` 342/315, `event5_elowen` 315,
+  `event5_claims` 338, `event5_war_after` 308); aftermaths 220 or fewer.
+  About 14,900 words cut from what the player reads (337k to 322k).
+  The worst case, `event7_survival_coda`, went from ~590 words a variant
+  to 300; `event4_quarantine` from 576 to 299.
+- Only text fields changed (`narrative`, `narrativeVariants` values,
+  `label`, `preview`, `aftermath`, `aftermathFailure`); ids, conditions,
+  effects and targets were checked unchanged against git. Details that
+  later scenes call back to were kept (e.g. Orin at the ford before the
+  first cart, the cup at Sten's elbow, Rane's folded paper, the broom-head
+  in the pail, Ansa's wedding wheel).
+- Small details dropped that nothing else referenced: the Old Watch
+  pension and pear tree in the survival coda; Orin's "twelfth form"
+  letter line in the last leaf; a few clauses on the epilogue's roll of
+  the dead (every name kept).
+- The toll-gate carrier in Event 1 is now Tull, not Joss: three people
+  were called Joss, and he was drawn with the home friend's portrait.
+  Joss Harrow (Skell Ridge shepherd) and Joss (civilian home friend)
+  remain; the "Jory Pell" collision noted earlier no longer exists in
+  the scenes.
+- Open: the six slightly long variants above; civilian, wanderer and
+  Event 6 files use American spelling while the rest is British;
+  `world_flags.reckoner` and `orin_inquiry` are still set and unread.

@@ -109,7 +109,7 @@
       },
       {
         "id": "inn_crock",
-        "label": "Tell her to keep her stew, and put four silver in the widows' crock all the same",
+        "label": "Leave her stew. Put four silver in the widows' crock instead",
         "condition": "gold >= 4",
         "preview": "Pay the debt she named, and not the one she is selling.",
         "aftermath": "@Innkeeper: What's that for?\n\n@You: For whoever paid.\n\nShe looks at the coin a good while. She does not let you in.\n\nBut after dark a bowl appears on the step, with a cloth over it, and nobody carrying it that you can see.",
@@ -122,7 +122,7 @@
       },
       {
         "id": "inn_lean",
-        "label": "Put your hand flat on her door, and wait until she remembers what the paper says you are",
+        "label": "Put your hand flat on her door, and let her remember the paper",
         "preview": "You will eat. It will cost more than silver.",
         "aftermath": "You say nothing. You do not need to.\n\nShe fills a bowl with her mouth shut tight, and sets it on the sill, and the ladle shakes. She does not ask for the four. Nobody in the room looks up until you have gone.\n\nIt is the same stew. You find that you cannot taste it.",
         "outcomeSuccessNode": "road_crossroads",
@@ -160,7 +160,7 @@
       },
       {
         "id": "inn_welcome_pay",
-        "label": "Eat, and leave three silver under the bowl where she will find it too late to argue",
+        "label": "Eat, and leave three silver under the bowl before she can argue",
         "condition": "gold >= 3",
         "preview": "Three silver. You were not brought up to eat free.",
         "aftermath": "You are at the well when the potboy catches up with you, out of breath, with three silver in his fist.\n\n@Potboy: She says you're to take it back. And if you won't, it goes in the widows' crock with your name said over it. She says that's worse.\n\nIt goes in the crock. You suspect that it was always going to.",
@@ -204,7 +204,7 @@
       },
       {
         "id": "dispute_need",
-        "label": "\"Nobody can owe for help they never asked for. The seed goes to Oxley whole.\"",
+        "label": "\"Nobody owes for help unasked. The seed goes to Oxley whole.\"",
         "preview": "Thirteen households against one ox.",
         "aftermath": "@Jessamy: So next time I see a wagon going under, I'm to stand on the bank and ask for it in writing.\n\nNobody answers. It is a fair question, and the whole camp knows it.\n\nHobb Tarrant puts his cap back on. He does not thank you. He goes round to the ox, and looks at its shoulder for a long time, and says nothing to her that you can hear.",
         "outcomeSuccessNode": "road_crossroads",
@@ -218,7 +218,7 @@
       },
       {
         "id": "dispute_third_way",
-        "label": "\"Neither. Sit down, the pair of you. There is a third way, and it will take until dark.\"",
+        "label": "\"Neither. Sit down, the pair of you. There is a third way.\"",
         "requiredAttribute": "wisdom",
         "difficultyClass": 10,
         "preview": "A judgement both can live with is harder than one that is right.",
@@ -528,7 +528,7 @@
     "choices": [
       {
         "id": "plague_true",
-        "label": "\"I was in the Reaches. I will tell you what was done with that flask.\"",
+        "label": "\"I was in the Reaches. I'll tell you what was done with that flask.\"",
         "preview": "Put it right. It will not make it better.",
         "aftermath": "You tell it straight, with the names in. The pedlar hears you out with the patience of a man whose stock has been called shoddy.\n\n@Pedlar: And you'd know.\n\n@You: I would.\n\nHe looks at your hands, then. They are still cracked to the wrist from lye. He shuts his tray, and for the rest of the evening he sells only ribbons.",
         "outcomeSuccessNode": "road_crossroads",
@@ -642,7 +642,7 @@
       },
       {
         "id": "coast_gild",
-        "label": "Tell the ring that it was worse than she says, and that the coast held regardless",
+        "label": "Tell the ring it was worse than she says. The coast held regardless",
         "preview": "A story is a coat. These people are cold.",
         "aftermath": "You give them more ships than there were, and a line that did not break. The carters sit a little straighter. It is what they need tonight, with the east road empty behind them.\n\nThe net-mender looks at you across the well. She was there. She knows how many ships there were. She says nothing, and picks up her net, and you understand that she has just let you lie to frightened people out of something very like mercy.",
         "outcomeSuccessNode": "road_crossroads",
@@ -1283,7 +1283,7 @@
       },
       {
         "id": "table_h_word",
-        "label": "\"Hold the writ unserved. I give you my word that I will answer it when you call.\"",
+        "label": "\"Hold the writ unserved. I will answer it when you call. My word.\"",
         "condition": "reputation.infamy >= 6 && reputation.honor >= 10",
         "preview": "Parole. It is worth exactly what she has read.",
         "aftermath": "She does not answer at once. She opens the ledger instead.",
@@ -1294,7 +1294,7 @@
       },
       {
         "id": "table_h_arle",
-        "label": "\"What is it sworn on? One witness and a likeness. Tobias Arle had more than that against him.\"",
+        "label": "\"Sworn on one witness and a likeness? Tobias Arle had more against him.\"",
         "condition": "reputation.infamy >= 6 && npc.halla_wend.status == 'reckoning_arle'",
         "requiredAttribute": "intelligence",
         "difficultyClass": 9,
@@ -1307,7 +1307,7 @@
       },
       {
         "id": "table_h_audit",
-        "label": "\"Break it, then. But tell me first what it is sworn on, and by how many.\"",
+        "label": "\"Break it, then. First, what is it sworn on, and by how many?\"",
         "condition": "reputation.infamy >= 6 && npc.halla_wend.status == 'reckoning'",
         "requiredAttribute": "intelligence",
         "difficultyClass": 13,
@@ -1389,7 +1389,7 @@
       },
       {
         "id": "table_c_turn",
-        "label": "\"You cannot find the word because you are reading the wrong book. Whose page is it that you cannot close?\"",
+        "label": "\"You are reading the wrong book. Whose page is it that you cannot close?\"",
         "condition": "reputation.infamy < 6 && reputation.honor < 10",
         "requiredAttribute": "intelligence",
         "difficultyClass": 12,

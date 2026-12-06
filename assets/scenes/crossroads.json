@@ -255,7 +255,7 @@
       },
       {
         "id": "road_love_orin_1",
-        "label": "Follow the smell of vinegar and hot iron to the wagon tilt down the lane",
+        "label": "Follow the smell of vinegar and hot iron down the lane",
         "condition": "flags.northern_war == 'resolved' && flags.love_orin == false && flags.road_loved == false",
         "preview": "A field-medic you know from the Lathe has pitched where the carts come in. He will not have time for you.",
         "aftermath": "There is a line of carters at the flap, holding thumbs and elbows and one small boy. Nobody in it is talking. You go to the end of it, and then, because you know how this tent works, round the side.",
@@ -267,7 +267,7 @@
       },
       {
         "id": "road_love_orin_2",
-        "label": "Go down the lane and see whether Orin Vasse is where he said he would be",
+        "label": "See whether Orin Vasse is where he said he would be",
         "condition": "flags.love_orin == 'begun' && flags.orin_reckoned == false && flags.road_loved == false",
         "preview": "He said the next crossroads. He does not say things for the pleasure of saying them.",
         "aftermath": "You find you have been walking faster than the road required for the last mile. You notice it at the top of the lane, and do not slow down.",
@@ -291,7 +291,7 @@
       },
       {
         "id": "road_love_orin_4",
-        "label": "Go to Orin. He will have decided something, and will tell you in the order he decided it",
+        "label": "Go to Orin. He will tell you in the order he decided it",
         "condition": "flags.love_orin == 'spoken' && flags.love_partner == false && flags.road_loved == false",
         "preview": "He said he would have got used to it, or would tell you that he had not.",
         "aftermath": "There is no line at the flap today. That is the first thing you see, and you do not like it.",
@@ -303,7 +303,7 @@
       },
       {
         "id": "road_love_orin_friend_mira",
-        "label": "Go down the lane to Orin Vasse's tilt. He ought to hear it from you",
+        "label": "Go to Orin Vasse's tilt. He ought to hear it from you",
         "condition": "flags.love_partner == 'mira' && flags.orin_reckoned == true && flags.orin_settled == false && flags.road_loved == false",
         "preview": "You are promised elsewhere. He will know before you have sat down.",
         "aftermath": "You rehearse it down the length of the lane. It is wasted effort, and you know that it is. Nobody has ever yet told that man a thing about themselves.",
@@ -315,7 +315,7 @@
       },
       {
         "id": "road_love_orin_friend_karr",
-        "label": "Go down the lane to Orin Vasse's tilt. He ought to hear it from you",
+        "label": "Go to Orin Vasse's tilt. He ought to hear it from you",
         "condition": "flags.love_partner == 'karr' && flags.orin_reckoned == true && flags.orin_settled == false && flags.road_loved == false",
         "preview": "You are promised elsewhere. He will know before you have sat down.",
         "aftermath": "You rehearse it down the length of the lane. It is wasted effort, and you know that it is. Nobody has ever yet told that man a thing about themselves.",
@@ -327,7 +327,7 @@
       },
       {
         "id": "road_halla_1",
-        "label": "Go to the well, where a woman with a ledger has been paying people for news of you",
+        "label": "Go to the well, where a woman with a ledger buys news of you",
         "condition": "npc.halla_wend.status == 'alive' && flags.road_reckoned == false",
         "preview": "She has been writing since before you arrived.",
         "outcomeSuccessNode": "halla_first",
@@ -395,7 +395,7 @@
       },
       {
         "id": "road_halla_last_owed",
-        "label": "Answer Halla Wend. She is at the well, with your writ in front of her",
+        "label": "Answer Halla Wend. She is at the well, with your writ",
         "condition": "flags.road_to == 'event7_omens' && npc.halla_wend.status == 'owed' && flags.road_reckoned == false",
         "preview": "She said that she would call it in once.",
         "outcomeSuccessNode": "halla_last_owed",
@@ -439,7 +439,7 @@
       },
       {
         "id": "road_halla_last_dead",
-        "label": "Go round by the back of the inn, where the reckoner's mule is still tethered",
+        "label": "Go behind the inn, where the reckoner's mule is still tethered",
         "condition": "flags.road_to == 'event7_omens' && npc.halla_wend.status == 'dead' && flags.road_reckoned == false",
         "preview": "Somebody has been feeding it.",
         "outcomeSuccessNode": "halla_last_slain",
@@ -483,7 +483,7 @@
       },
       {
         "id": "road_rep_dispute",
-        "label": "Go over to the two carters who keep looking your way from beside the barley wagon",
+        "label": "Go over to the two carters watching you from the barley wagon",
         "condition": "reputation.honor >= 10 && reputation.infamy < 6 && npc.jessamy_crane.status == 'alive'",
         "preview": "They want a judge. They have heard that you are fair.",
         "outcomeSuccessNode": "rep_dispute",
@@ -778,7 +778,7 @@
     "choices": [
       {
         "id": "mira2_honest",
-        "label": "\"I can't promise to come back. I can promise that I'll want to, every time.\"",
+        "label": "\"I can't promise to come back. Only that I'll want to, every time.\"",
         "preview": "News worth hearing. Not promises.",
         "aftermath": "She does look at you then.\n\n@Mira: That's the first true thing a person on a horse ever said to me.\n\nShe puts her hand, earthy from the potatoes, flat against the side of your face. She leaves it there a moment, as if testing whether a thing is warm.\n\n@Mira: All right. I'll risk that. Gods know I've planted on worse.",
         "outcomeSuccessNode": "road_crossroads",
@@ -790,7 +790,7 @@
       },
       {
         "id": "mira2_hand",
-        "label": "Say nothing. Take the doubtful potato back out of the pile, and put it with the good",
+        "label": "Say nothing. Put the doubtful potato in with the good",
         "preview": "She will understand that better than a speech.",
         "aftermath": "She stares at the potato. Then she laughs, a real one, sudden and too loud, and has to wipe her eyes with her wrist.\n\n@Mira: You great fool. It's got blight.\n\nBut she leaves it where you put it. It is still there, on its own shelf, the next time you come.",
         "outcomeSuccessNode": "road_crossroads",
@@ -824,7 +824,7 @@
       },
       {
         "id": "mira3_no",
-        "label": "\"I don't know where I'm coming. I won't lie to you under your own tree.\"",
+        "label": "\"I don't know where I'm coming. I won't lie to you here.\"",
         "preview": "It is the truth. It will cost you the bowl.",
         "aftermath": "She nods, slowly, several times.\n\n@Mira: No. You wouldn't. That's the trouble with you.\n\nShe presses the bit of bark into your hand and folds your fingers over it.\n\n@Mira: Then you're a friend of this house, and there's supper when you pass. I mean it. I'll not be small about it.\n\nShe is not small about it. But the next time you come, there are three bowls.",
         "outcomeSuccessNode": "road_crossroads",

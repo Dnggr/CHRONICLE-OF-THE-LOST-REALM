@@ -238,7 +238,7 @@
     "choices": [
       {
         "id": "orc_offer_witness",
-        "label": "Offer your name as witness for the wagon and ask the captain to inspect the cargo",
+        "label": "Offer your name as witness and ask the captain to inspect the cargo",
         "preview": "You meet suspicion with a public promise he can hold you to.",
         "aftermath": "The captain searches the wagon, finds only salt and hard bread, and has to return it in front of his own soldiers.",
         "outcomeSuccessNode": "prologue_roadside_camp",

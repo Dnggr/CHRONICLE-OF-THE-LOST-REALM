@@ -65,7 +65,7 @@
       },
       {
         "id": "dragon_court_snatch",
-        "label": "The lock is the size of a thumbnail. Break it and go, while she is still deciding what you are",
+        "label": "Break the thumbnail lock and go, while she is still deciding what you are",
         "preview": "Do not make it her choice.",
         "requiredAttribute": "dexterity",
         "difficultyClass": 13,
@@ -79,7 +79,7 @@
       },
       {
         "id": "dragon_court_leave_it",
-        "label": "Look at the two of them, the caged thing and the girl turning it, and go back down the stair",
+        "label": "Look at the caged thing and the girl, and go back down the stair",
         "preview": "It is warm here, and tended. That may be all it can have.",
         "aftermath": "@Corenna: You came all this way to look?\n\nYou tell her you came to see whether it was alone. It is not.\n\nShe does not answer. As you reach the stair the humming begins again behind you, low and tuneless, and under it, very faint, a knocking in time.",
         "outcomeSuccessNode": "event5_mourning",
@@ -174,7 +174,7 @@
       },
       {
         "id": "dragon_court_quill_why",
-        "label": "\"Ansel. Why have you brought a dragon to the one city that will want to use it?\"",
+        "label": "\"Ansel. Why bring a dragon to the one city that will use it?\"",
         "preview": "Somebody has to ask him.",
         "aftermath": "@Quill: Because I am a clerk, and when a clerk is frightened he goes to get a piece of paper.\n\nHe laughs, a little wildly.\n\n@Quill: A Crown warrant of protection. I thought, if it is written down that this creature is under the King's peace, then nobody can cage it or sell it or point an engine at it. And I have been here nine days, and the King is dying, and three separate lords have sent men to ask how large it will grow and whether it can be taught to burn ships.",
         "outcomeSuccessNode": "dragon_court_footnote",
@@ -192,7 +192,7 @@
     "choices": [
       {
         "id": "dragon_footnote_lowfold",
-        "label": "\"Lowfold. Take it to Wren Calloway. She knows how to raise a thing that's lost its dam.\"",
+        "label": "\"Lowfold. Wren Calloway knows how to raise a thing that's lost its dam.\"",
         "preview": "Give it to the shepherds.",
         "aftermath": "@Quill: An orphan lamb goes to whoever has milk and patience. Yes. They have a word for it: a _cade_. A cade lamb follows the one who feeds it for the rest of its life.\n\nHe is nodding, faster and faster.\n\n@Quill: A village that grows up with a dragon in the fold. Children who are never taught the other word for her. Thirty years on, when somebody asks why it is happening again, it won't be.\n\nHe takes the hatchling back. It grumbles, and resettles, and puts its nose in his burnt sleeve.\n\n@Quill: I shall stay a season. To see it settled. Possibly two. They'll need someone to write it down.",
         "outcomeSuccessNode": "event5_mourning",
@@ -205,7 +205,7 @@
       },
       {
         "id": "dragon_footnote_ridge",
-        "label": "\"The old forge. Its own hearth, on warm stone. It should grow up knowing what it is.\"",
+        "label": "\"The old forge, on its own warm hearth. Let it know what it is.\"",
         "preview": "Give it back to the hill.",
         "aftermath": "@Quill: Alone, though. Up there. With the wind.\n\nNot alone, you say. He has been firm about not naming it. He has not been firm about anything else.\n\nHe is quiet. Then he looks down at his own scorched chest, and at the creature, and you watch a clerk from Vael understand that he is going to live in a ruined dwarf-forge on top of a mountain.\n\n@Quill: I shall need a great deal more paper.\n\nHe says it bravely. The hatchling, back in his arms, hiccups a spark into his beard, and he puts it out with his thumb without seeming to notice he has learned how.",
         "outcomeSuccessNode": "event5_mourning",
@@ -250,7 +250,7 @@
       },
       {
         "id": "dragon_tally_wool",
-        "label": "Take the twist of wool out of the pocket over your heart, and show her you still have it",
+        "label": "Take the twist of wool from the pocket over your heart, and show her",
         "preview": "Yan, tan, tethera.",
         "aftermath": "It has gone dark with handling, and the red thread has frayed. She looks at it lying in your palm, and at the pocket it came from.\n\n@Wren: You kept it there. The whole time.\n\nThe whole time.\n\nShe closes your fingers back over it with both her hands, hard, and cannot speak, and does not try to.",
         "outcomeSuccessNode": "dragon_tally_house",
@@ -315,7 +315,7 @@
     "choices": [
       {
         "id": "dragon_tally_pip_story",
-        "label": "\"You say: I was seven, the roof came down, and I held on to my dog and didn't let go.\"",
+        "label": "\"Say: I was seven, the roof fell, and I held on to my dog.\"",
         "preview": "Give him the true telling. He has earned one.",
         "aftermath": "@Pip: I _did_ hold on to her.\n\nHe says it wonderingly, as if you had found something in his own pocket.\n\n@Pip: I did. I had both arms round her. I didn't know that was a thing you could say.\n\nHe says it over under his breath, twice, getting the weight of it. Then he slides down off the wall and goes off toward the lane where the other boys are, not running, with his sleeve still rolled.",
         "outcomeSuccessNode": "dragon_tally_count",
@@ -379,7 +379,7 @@
       },
       {
         "id": "dragon_tally_buy",
-        "label": "Step out to the Guild drover at the back of the yard and buy three ewes, now (-15 Gold)",
+        "label": "Step out to the Guild drover and buy three ewes, now (-15 Gold)",
         "condition": "gold >= 15",
         "preview": "Make up the number before the pen comes down.",
         "aftermath": "The drover has never sold three sheep so fast or been glared at by so many people while doing it. You walk them to the step on a halter of your own belt.\n\nWren's face goes white, then red.\n\n@Wren: I said I'd not take a number I hadn't —\n\nNot given, you say. Lent. You expect lambs.\n\nShe stares at you. Behind her, Harl clears his throat and announces that now he thinks of it he lent three as well, Tuesday, and then the whole yard is at it, one and two and one, and Dagna is writing as fast as the pen will go.\n\n@Dagna: Calloway. Forty-seven. Lent, not given.\n\n@Wren: You'll get your lambs. Every one of you. And _you_, three of the best, if I have to carry them to wherever you are.\n\nCounted, says Lowfold.",
@@ -393,7 +393,7 @@
       },
       {
         "id": "dragon_tally_speak",
-        "label": "\"Warden. I'd like Tam Calloway's count spoken. One stone, thrown, with his daughter behind him.\"",
+        "label": "\"Warden, I'd like Tam Calloway's count spoken. One stone, thrown, his daughter behind him.\"",
         "preview": "Nobody has said his name in this yard.",
         "aftermath": "It is not in any grazing law. Dagna Holt looks at you for a long moment over the book.\n\n@Dagna: Calloway, Tam. One soul. Head of household, nineteen Tallies. Died on Long Intake between a dragon and his child.\n\nShe writes it. In the Tally book, in ink, where it will be read out every year that Lowfold stands.\n\n@Dagna: Counted out.\n\nThe yard says it. Ilse says it. Wren, on the step in his coat, says it last, and it is the first time she has said goodbye to him in front of anyone.\n\nThen Harl coughs, and mentions three ewes he lent on Tuesday and forgot, and it goes round the yard, one and two and one, until Dagna's pen stops at forty-four.\n\n@Dagna: Lent, not given. Counted.",
         "outcomeSuccessNode": "dragon_tally_ridge",

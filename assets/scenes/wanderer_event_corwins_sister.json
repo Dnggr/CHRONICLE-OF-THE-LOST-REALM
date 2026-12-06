@@ -242,7 +242,7 @@
       },
       {
         "id": "travel_hard_questions",
-        "label": "Ask him plainly if he has any idea why she'd have hidden from him specifically",
+        "label": "Ask him plainly if he knows why she'd hide from him specifically",
         "outcomeSuccessNode": "corwin_millhaven_arrival",
         "effects": {
           "world_flags.corwin_support": "pressed",
@@ -412,7 +412,7 @@
     "choices": [
       {
         "id": "elsa_choice_let_decide",
-        "label": "Tell her the truth is hers to act on, not yours - go tell Corwin she'll decide",
+        "label": "Tell her the truth is hers to act on - tell Corwin she'll decide",
         "outcomeSuccessNode": "ending_reunion_earned",
         "effects": {
           "npc.corwin_ashe.trust": 2,
@@ -499,7 +499,7 @@
     "choices": [
       {
         "id": "reunion_support_corwin",
-        "label": "Step in on Corwin's side - he's spent years searching out of love, not control",
+        "label": "Take Corwin's side - he searched for years out of love, not control",
         "outcomeSuccessNode": "ending_reunion_messy",
         "effects": {
           "npc.corwin_ashe.trust": 2,
@@ -582,7 +582,7 @@
     "choices": [
       {
         "id": "watch_decide_tell",
-        "label": "Tell him he should at least let her know he stopped looking, gently, from a distance",
+        "label": "Tell him to let her know he stopped looking - gently, from a distance",
         "outcomeSuccessNode": "ending_watched_told",
         "effects": {
           "npc.corwin_ashe.trust": 1,

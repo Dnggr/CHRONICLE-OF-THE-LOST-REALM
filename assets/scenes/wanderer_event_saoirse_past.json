@@ -238,7 +238,7 @@
     "choices": [
       {
         "id": "aftermath_kill",
-        "label": "End it here - a loose end reporting back is a danger neither of you can afford",
+        "label": "End it here - a loose end reporting back endangers you both",
         "outcomeSuccessNode": "wanderer_saoirse_full_truth",
         "effects": {
           "reputation.infamy": 3,
@@ -591,7 +591,7 @@
     "choices": [
       {
         "id": "disappear_prep_sure",
-        "label": "Tell her plainly you're sure - her safety matters more than your access to her",
+        "label": "Tell her plainly you're sure - her safety matters more than your access",
         "outcomeSuccessNode": "ending_saoirse_disappeared",
         "effects": {
           "reputation.honor": 1,

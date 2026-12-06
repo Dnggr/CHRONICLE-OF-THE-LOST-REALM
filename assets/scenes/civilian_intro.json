@@ -93,7 +93,7 @@
       },
       {
         "id": "nessa_tease_light",
-        "label": "Tease her the way you always do, to keep the morning from getting too heavy",
+        "label": "Tease her the way you always do, to keep the morning light",
         "outcomeSuccessNode": "civilian_intro_04",
         "effects": {
           "run_history": "Kept the goodbye light by teasing your sister Nessa"
@@ -280,7 +280,7 @@
     "choices": [
       {
         "id": "boundary_touch_custom",
-        "label": "Touch the stone the way the old farmers do, for luck on a first journey",
+        "label": "Touch the stone for luck, the way old farmers do before a first journey",
         "outcomeSuccessNode": "civilian_intro_09",
         "effects": {
           "run_history": "Touched the boundary stone for luck, as Aldenmoor's farmers do"
@@ -434,7 +434,7 @@
     "choices": [
       {
         "id": "family_help_direct",
-        "label": "Stop and help directly - this is exactly the kind of trouble you know how to fix",
+        "label": "Stop and help - this is trouble you know how to fix",
         "outcomeSuccessNode": "civilian_intro_13",
         "effects": {
           "reputation.commonfolk": 2,
@@ -476,7 +476,7 @@
       },
       {
         "id": "truth_keep_walking",
-        "label": "Keep walking - Aldenmoor never prepared you for a world with places like this in it",
+        "label": "Keep walking - Aldenmoor never prepared you for places like this",
         "outcomeSuccessNode": "civilian_intro_14",
         "effects": {
           "run_history": "Walked past the burned mill without asking questions"
@@ -500,7 +500,7 @@
     "choices": [
       {
         "id": "town_present_farmer",
-        "label": "Walk in as exactly what you are - a farmer's child, no pretense about it",
+        "label": "Walk in as exactly what you are - a farmer's child, no pretense",
         "outcomeSuccessNode": "civilian_intro_15",
         "effects": {
           "reputation.commonfolk": 1,
@@ -532,7 +532,7 @@
     "choices": [
       {
         "id": "reflection_write_home",
-        "label": "Start a letter home, even if you're not sure yet what to say in it",
+        "label": "Start a letter home, even if you're not sure what to say",
         "outcomeSuccessNode": "civilian_intro_messenger",
         "effects": {
           "run_history": "Began writing a letter home from the first town"

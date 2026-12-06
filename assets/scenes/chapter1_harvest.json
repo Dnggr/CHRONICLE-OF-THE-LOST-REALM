@@ -44,7 +44,7 @@
       },
       {
         "id": "ask_whats_wrong",
-        "label": "Ask her what's really wrong - the fence isn't why the fields look like that",
+        "label": "Ask what's really wrong - the fence isn't why the fields look like that",
         "outcomeSuccessNode": "chapter1_harvest_mira_secret",
         "effects": {
           "npc.mira_talbot.trust": 1
@@ -186,7 +186,7 @@
       },
       {
         "id": "harvest_elf_route",
-        "label": "Read the blight in the soil and teach the farmers a warding rite (Wisdom check)",
+        "label": "Read the blight in the soil and teach a warding rite (Wisdom check)",
         "condition": "origin.elf == true",
         "requiredAttribute": "wisdom",
         "difficultyClass": 11,

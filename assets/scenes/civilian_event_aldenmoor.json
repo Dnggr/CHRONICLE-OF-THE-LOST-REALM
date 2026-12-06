@@ -152,7 +152,7 @@
     "choices": [
       {
         "id": "convergence_organize_valley",
-        "label": "Organize the whole valley the way you would any shared crisis - fair shares, shared labor",
+        "label": "Organize the valley like any shared crisis - fair shares, shared labor",
         "outcomeSuccessNode": "civilian_aldenmoor_organize",
         "effects": {
           "run_history": "Organized Aldenmoor's response to the blight collectively"
@@ -169,7 +169,7 @@
       },
       {
         "id": "convergence_honest_uncertain",
-        "label": "Be honest with Nessa - you don't know yet, but you're not leaving until you do",
+        "label": "Be honest with Nessa - you don't know yet, but you're staying",
         "outcomeSuccessNode": "civilian_aldenmoor_honest",
         "effects": {
           "reputation.honor": 2,

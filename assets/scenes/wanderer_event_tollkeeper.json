@@ -186,7 +186,7 @@
     "choices": [
       {
         "id": "negotiate_win_continue",
-        "label": "Help him find a way out of this that isn't a cell or a grave",
+        "label": "Help him find a way out that isn't a cell or a grave",
         "outcomeSuccessNode": "wanderer_tollkeeper_grievance",
         "effects": {
           "npc.the_tollkeeper.status": "surrendered",
@@ -564,7 +564,7 @@
     "choices": [
       {
         "id": "standoff_moment_calm_voice",
-        "label": "Use your voice, not your weapon - one calm, clear instruction, aimed at everyone at once",
+        "label": "Use your voice, not your weapon - one calm instruction, aimed at everyone",
         "outcomeSuccessNode": "wanderer_tollkeeper_hostages_freed",
         "effects": {
           "npc.the_tollkeeper.status": "surrendered",
@@ -667,7 +667,7 @@
     "choices": [
       {
         "id": "redeemed_where_guild",
-        "label": "Suggest he try the trade guilds along the Salt Road - they value numbers over reputations",
+        "label": "Suggest the Salt Road trade guilds - they value numbers over reputations",
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {
           "world_flags.tollkeeper_redeemed_path": "guild",

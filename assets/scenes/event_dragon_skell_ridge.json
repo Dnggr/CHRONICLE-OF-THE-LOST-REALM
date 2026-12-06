@@ -94,7 +94,7 @@
     "choices": [
       {
         "id": "dragon_supper_right",
-        "label": "\"He told you to run because it was the only order that would save anything.\"",
+        "label": "\"He told you to run. No other order would have saved anything.\"",
         "preview": "Give her the answer you believe.",
         "aftermath": "@Wren: That's what Mam says.\n\nShe turns it over. It is clearly not the first time she has heard it, but it may be the first time from someone with no reason to be gentle with her.\n\n@Wren: It sounds different from a stranger. Like it might just be true, instead of kind.",
         "outcomeSuccessNode": "dragon_quill",
@@ -382,7 +382,7 @@
       },
       {
         "id": "dragon_fire_wrong",
-        "label": "\"You were wrong about the wyvern because the Guild lied to you. What have they told you this time?\"",
+        "label": "\"The Guild lied to you about the wyvern. What are they telling you now?\"",
         "preview": "Turn her own story around.",
         "aftermath": "The knife stops.\n\n@Karr: That it's one beast.\n\nShe starts whittling again, harder. She does not thank you for the thought. But she does not send you away either, and when you leave she is still looking at the fire as if it had said something.",
         "outcomeSuccessNode": "dragon_night_raid",
@@ -608,7 +608,7 @@
     "choices": [
       {
         "id": "dragon_burial_truth",
-        "label": "\"She ran nine steps. She was making for the water trough. She was trying to live, right to the end.\"",
+        "label": "\"She ran nine steps, making for the water trough. She was trying to live.\"",
         "preview": "Tell him what you counted.",
         "aftermath": "He takes it like a blow he had braced for. His whole body goes rigid, and then, slowly, something in his shoulders comes down.\n\n@Joss: Nine. Toward the trough.\n\n@Joss: That's her. That's exactly her. She'd have been cursing the whole way.\n\nHe is crying, and almost smiling, and he grips your arm above the elbow once, hard, and lets go. You gave him something true to carry instead of something soft. It is heavier, but it has a handle.",
         "outcomeSuccessNode": "dragon_ilse_ask",
@@ -661,7 +661,7 @@
       },
       {
         "id": "dragon_ilse_honest",
-        "label": "\"I can't promise what the mountain decides. I can promise I'll come back and tell you all of it.\"",
+        "label": "\"Not what the mountain decides. But I'll come back and tell you all.\"",
         "preview": "Refuse the vow. Offer a smaller, truer one.",
         "aftermath": "@Ilse: All of it. Not the mended version.\n\nAll of it, you say.\n\n@Ilse: Nobody told me about Tam. Not properly. They said _it was quick_ and looked at their boots.\n\nShe nods slowly, and you see that you have, by accident, offered her the one thing she has wanted for six weeks and not known how to ask for.\n\n@Ilse: That'll do. That's worth more than the other, likely.",
         "outcomeSuccessNode": "dragon_climb",
@@ -750,7 +750,7 @@
       },
       {
         "id": "dragon_cairn_throw",
-        "label": "Pick up a stone yourself, and throw it as hard as you can at the empty sky",
+        "label": "Pick up a stone yourself and throw it hard at the empty sky",
         "preview": "Show her it is allowed.",
         "aftermath": "It goes a pitiful distance and clatters down the scree.\n\nShe stares at you. Then she draws her arm back and throws hers, with a sound torn out of her that is not a word, and then another, and another, stone after stone, at the ridge, at the sky, at nothing, until her arm will not lift.\n\nShe sits down in the ash with the dog pressed against her and howls like a much younger child. You sit near, not touching, until it is finished.\n\n@Wren: I've been so _tidy_ about it. For Mam. For Pip.\n\nShe breathes.\n\n@Wren: It's not tidy. He's dead and it's not tidy at all.",
         "outcomeSuccessNode": "dragon_old_forge",
@@ -811,7 +811,7 @@
       },
       {
         "id": "dragon_forge_door",
-        "label": "Put your hand on the hammer-lintel and look for the door your kin would have hidden",
+        "label": "Put your hand on the hammer-lintel and look for your kin's hidden door",
         "condition": "origin.dwarf == true",
         "preview": "No forge was ever cut with only one way in.",
         "outcomeSuccessNode": "dragon_tunnels",
@@ -1063,7 +1063,7 @@
     "choices": [
       {
         "id": "dragon_eve_is_one",
-        "label": "\"She is one, Pip. There were eggs up there. That's what all this has been.\"",
+        "label": "\"She is one, Pip. There were eggs up there. That's what this has been.\"",
         "preview": "Tell a child the truth, in front of the village.",
         "aftermath": "The cellar goes so still that you can hear the candles.\n\n@Pip: Oh.\n\nHe thinks about it with his whole face.\n\n@Pip: Then she's not bad. She's _looking_. Mam looked for me like that, when I got in the beck.\n\nIlse Calloway makes a sound and puts her hand over her mouth. Across the cellar an old shearer swears very softly, in the tone of a man revising something. And Dagna Holt reaches up at last and takes the mattock off its pegs, and holds it, and you cannot tell from her face what she means to do with it.",
         "outcomeSuccessNode": "dragon_reckoning",
@@ -1085,7 +1085,7 @@
       },
       {
         "id": "dragon_eve_mattock",
-        "label": "Ask Dagna, quietly, what she would do with that mattock if she had the day again",
+        "label": "Ask Dagna quietly what she'd do with that mattock, given the day again",
         "preview": "Thirty years is long enough to have an answer.",
         "aftermath": "@Dagna: I was nineteen. The serjeant said _clutch_, and I thought it meant a nest of something like rats. Then I saw them. They were warm. One of them moved when my shadow went over it.\n\nShe is speaking very low, so the children will not hear.\n\n@Dagna: I swung anyway. That's the part. I'd seen, and I swung, because the man next to me was swinging and I didn't want to be the one who stopped.\n\n@Dagna: If I had the day again I'd put the mattock down and take whatever they did to me for it. I've known that since the walk home. It's not a hard question. It was only ever hard to say out loud.\n\nShe looks at the cellar door, and the dusk beyond it.\n\n@Dagna: Seems I may get to answer it twice. Most don't.",
         "outcomeSuccessNode": "dragon_reckoning",

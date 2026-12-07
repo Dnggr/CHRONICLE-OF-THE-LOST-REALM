@@ -3,6 +3,9 @@
     "sceneId": "prologue_start",
     "illustrationId": null,
     "narrative": "Nobody sets out to be written down.\n\nThere is a book in the Capital, bound in black oak, as thick as a man's forearm. It holds a thousand years of who lived in the Realm and how they ended: a name, a year, and one line apiece. _Held the ford at Cray. Was kind to horses. Ruled through fear, not law._ The clerks call it the Chronicle. Most people will never see it. All of them are going into it.\n\nYour line is not written yet.\n\nIt begins as everyone's does, somewhere small, on an ordinary morning, with a reason to leave. A field going yellow in the wrong month. A door you could not stay behind. Someone who asked you for something, or failed to.\n\nBefore the Salt Road, before the first stranger asks what you will give up for them, there is the life that taught you how to answer.",
+    "narrativeVariants": {
+      "legacy.heroes >= 1": "Nobody sets out to be written down.\n\nThere is a book in the Capital, bound in black oak, as thick as a man's forearm. It holds a thousand years of who lived in the Realm and how they ended: a name, a year, and one line apiece. _Held the ford at Cray. Was kind to horses. Ruled through fear, not law._ The clerks call it the Chronicle. Most people will never see it. All of them are going into it.\n\nThe newest line in it is barely dry. _{last_hero}, {last_hero_title}. Year {last_year}._ Under the name the clerk has written _{last_fate}_, and then, because there was room, where they lie: {last_grave}. The page has been left open to let the ink set. Nobody has turned it yet.\n\nYour line is not written yet.\n\nIt begins as everyone's does, somewhere small, on an ordinary morning, with a reason to leave. A field going yellow in the wrong month. A door you could not stay behind. Someone who asked you for something, or failed to.\n\nBefore the Salt Road, before the first stranger asks what you will give up for them, there is the life that taught you how to answer."
+    },
     "choices": [
       {
         "id": "begin_wanderer",
@@ -116,6 +119,18 @@
         "outcomeSuccessNode": "prologue_ruin_visit",
         "preview": "It is not your wagon.",
         "aftermath": "You go up through wet bracken. The shouting follows you for a long way, and then a rise of ground cuts it off, all at once, like a door closing."
+      },
+      {
+        "id": "read_marker_name",
+        "label": "Stop at the marker stone. There is a newer cutting under the two worn names",
+        "condition": "legacy.heroes >= 1 && flags.prologue_read_marker == false",
+        "preview": "Somebody has been this way before you, and somebody else made sure it was written down.",
+        "aftermath": "The newest cutting is shallow, done with a knife and patience. _{last_hero}. {last_year}._ Under it, in another hand, somebody has added _{last_fate}_. Under that, in a third, there is a tally mark for every carter who stopped to read it. There are a great many.\n\nYou add one. It seems only fair.\n\nThe shouting on the cart road has not stopped. It does not seem to have needed you yet.",
+        "outcomeSuccessNode": "prologue_village",
+        "effects": {
+          "world_flags.prologue_read_marker": true,
+          "run_history": "Read the name of the hero before you, cut into the Salt Road marker"
+        }
       }
     ]
   },
@@ -257,6 +272,10 @@
     "sceneId": "prologue_civilian_intro",
     "illustrationId": null,
     "narrative": "Your hands remember seed grain, wet earth, and the terrible arithmetic of a pantry in late winter. You did not leave home because ordinary life was beneath you. You left because ordinary people deserve someone who comes back when trouble starts.\n\nThe messenger's boots leave small crescents of mud across your floor. They apologize for it twice. You remember doing the same thing when you were young and afraid that making a mess was worse than bringing bad news.\n\nA messenger brings word of sick fields on the next road over. You are already packing before the sentence ends.",
+    "narrativeVariants": {
+      "legacy.succession_crisis_outcome == 'civil_war' && legacy.heroes >= 1": "Your hands remember seed grain, wet earth, and the terrible arithmetic of a pantry in late winter. You did not leave home because ordinary life was beneath you. You left because ordinary people deserve someone who comes back when trouble starts.\n\nThe messenger's boots leave small crescents of mud across your floor. They apologize for it twice. You remember doing the same thing when you were young and afraid that making a mess was worse than bringing bad news.\n\nThe road past your door has carried levies ever since the crown was fought over. Three badges, going three ways, all of them hungry. Everyone on the lane has learned which badge to cheer for, depending.\n\nThere is a name people in the next valley still say when they shut a gate properly: {last_hero}. A stranger who came through the bad year asking after sick fields. You heard later how it ended for them, _{last_fate}_, and your mother says that is what comes of answering. She says it while packing you bread.\n\nA messenger brings word of sick fields on the next road over. You are already packing before the sentence ends.",
+      "legacy.heroes >= 1": "Your hands remember seed grain, wet earth, and the terrible arithmetic of a pantry in late winter. You did not leave home because ordinary life was beneath you. You left because ordinary people deserve someone who comes back when trouble starts.\n\nThe messenger's boots leave small crescents of mud across your floor. They apologize for it twice. You remember doing the same thing when you were young and afraid that making a mess was worse than bringing bad news.\n\nThere is a name people in the next valley still say when they shut a gate properly: {last_hero}. A stranger who came through the bad year asking after sick fields. You heard later how it ended for them, _{last_fate}_, and your mother says that is what comes of answering. She says it while packing you bread.\n\nA messenger brings word of sick fields on the next road over. You are already packing before the sentence ends."
+    },
     "choices": [
       {
         "id": "civilian_answer_call",
@@ -272,6 +291,9 @@
     "sceneId": "prologue_royal_intro",
     "illustrationId": null,
     "narrative": "At court, people kneel in perfect rows and call obedience peace. You watched your father receive a petition from hungry farmers without ever meeting their eyes. Later, a servant gathered the dropped wax seals as though the petition had been a spill.\n\nThat night, you take the kitchen stair instead of the grand door. A scullery girl recognizes you and says nothing. You leave a silver coin beside her bucket; she leaves it there until you are gone.\n\nYou ride out in a plain cloak with your signet hidden against your palm. If House Aldric is worth defending, you decide, it must survive the truth of its own roads.",
+    "narrativeVariants": {
+      "legacy.heroes >= 1": "At court, people kneel in perfect rows and call obedience peace. You watched your father receive a petition from hungry farmers without ever meeting their eyes. Later, a servant gathered the dropped wax seals as though the petition had been a spill.\n\nThat night, you take the kitchen stair instead of the grand door. A scullery girl recognizes you and says nothing. You leave a silver coin beside her bucket; she leaves it there until you are gone.\n\nThere is a name the court does not say at table: {last_hero}. The stewards say it below stairs, the way people speak of weather that has passed. You looked up the line in the Chronicle on purpose, by candle, so nobody would see you do it. _{last_fate}._ Nobody at court thought it worth a bell.\n\nYou ride out in a plain cloak with your signet hidden against your palm. If House Aldric is worth defending, you decide, it must survive the truth of its own roads."
+    },
     "choices": [
       {
         "id": "royal_leave_court",
@@ -287,6 +309,10 @@
     "sceneId": "prologue_elf_intro",
     "illustrationId": null,
     "narrative": "You have watched kingdoms call their disasters unprecedented, then repeat the same old mistake with newer banners. The wind from the Hollow Reaches carries a dry, wrong taste, the memory of a blight your people named long before Aldric's line.\n\nAt the boundary stone, a young human couple has tied red thread around a dead branch for luck. You do not tell them the old name for the sickness. Some knowledge is a blade; some is only weight.\n\nYou take your bow from its case. Old knowledge is only wisdom if it is used before the graveyard fills.",
+    "narrativeVariants": {
+      "legacy.plague_hollow_reaches_outcome == 'spreads_to_capital' && legacy.heroes >= 1": "You have watched kingdoms call their disasters unprecedented, then repeat the same old mistake with newer banners. The wind from the Hollow Reaches carries a dry, wrong taste, the memory of a blight your people named long before Aldric's line.\n\nAt the boundary stone, a young human couple has tied red thread around a dead branch for luck. You do not tell them the old name for the sickness. Some knowledge is a blade; some is only weight.\n\nLast time, the sickness got as far as the Capital before it stopped. The humans have already started calling that a story.\n\nThe last time the wind tasted like this, a short-lived stranger named {last_hero} went down into the lowlands to do something about it. You watched them go. Their grave is {last_grave}. It is on the list of places you mean to visit, and for an elf such lists are never in a hurry.\n\nYou take your bow from its case. Old knowledge is only wisdom if it is used before the graveyard fills.",
+      "legacy.heroes >= 1": "You have watched kingdoms call their disasters unprecedented, then repeat the same old mistake with newer banners. The wind from the Hollow Reaches carries a dry, wrong taste, the memory of a blight your people named long before Aldric's line.\n\nAt the boundary stone, a young human couple has tied red thread around a dead branch for luck. You do not tell them the old name for the sickness. Some knowledge is a blade; some is only weight.\n\nThe last time the wind tasted like this, a short-lived stranger named {last_hero} went down into the lowlands to do something about it. You watched them go. Their grave is {last_grave}. It is on the list of places you mean to visit, and for an elf such lists are never in a hurry.\n\nYou take your bow from its case. Old knowledge is only wisdom if it is used before the graveyard fills."
+    },
     "choices": [
       {
         "id": "elf_follow_blight",
@@ -302,6 +328,9 @@
     "sceneId": "prologue_dwarf_intro",
     "illustrationId": null,
     "narrative": "The mountain taught you that a crack ignored becomes a collapse. When a Salt Road miller sends for iron braces and says the grain is spoiling before it can be ground, you hear the crack beneath his words.\n\nBefore leaving, you tap the lintel of your workshop three times. Your mother taught you the habit, then spent forty years pretending it was not a superstition. The stone is cold beneath your knuckles.\n\nYou shoulder your tools. Stone, wood, and people all fail faster when no one bothers to shore them up.",
+    "narrativeVariants": {
+      "legacy.heroes >= 1": "The mountain taught you that a crack ignored becomes a collapse. When a Salt Road miller sends for iron braces and says the grain is spoiling before it can be ground, you hear the crack beneath his words.\n\nBefore leaving, you tap the lintel of your workshop three times. Your mother taught you the habit, then spent forty years pretending it was not a superstition. The stone is cold beneath your knuckles.\n\nThe miller adds, in a postscript, that he has asked for help before. A stranger called {last_hero} answered once. He does not say how that ended, which is how you know.\n\nYou shoulder your tools. Stone, wood, and people all fail faster when no one bothers to shore them up."
+    },
     "choices": [
       {
         "id": "dwarf_answer_miller",
@@ -317,6 +346,9 @@
     "sceneId": "prologue_vampire_intro",
     "illustrationId": null,
     "narrative": "A hundred years ago, you watched a king call famine a regrettable necessity. Tonight the same fear beats through a roadside inn: too many people counting too few sacks of grain.\n\nA child at the next table is saving the soft middle of a roll for a sibling who is not present. You look away before anyone notices you have noticed. Some hungers make witnesses feel like thieves.\n\nHunger recognizes hunger. You pull your hood lower and leave before the first frightened heart can decide what you are.",
+    "narrativeVariants": {
+      "legacy.heroes >= 1": "A hundred years ago, you watched a king call famine a regrettable necessity. Tonight the same fear beats through a roadside inn: too many people counting too few sacks of grain.\n\nA child at the next table is saving the soft middle of a roll for a sibling who is not present. You look away before anyone notices you have noticed. Some hungers make witnesses feel like thieves.\n\nAt the counter two drovers are arguing about {last_hero}. One says they were a saint. The other says they owed him four silver. Each is buying the other a drink to make the point. You have heard a hundred names argued over like that. You find you would have liked to know this one.\n\nHunger recognizes hunger. You pull your hood lower and leave before the first frightened heart can decide what you are."
+    },
     "choices": [
       {
         "id": "vampire_leave_inn",
@@ -332,6 +364,10 @@
     "sceneId": "prologue_mercenary_intro",
     "illustrationId": null,
     "narrative": "Your old company taught you to read an ambush from a bent bird and a silent hedge. They also taught you what happens when officers count rations before names.\n\nYou still wake expecting the cook's ladle to hit the iron pot three times: once for breakfast, once for orders, once for whoever would not eat. No pot rings here. Your body hears it anyway.\n\nWhen you hear that a village granary is nearly empty, you turn toward it. Maybe you can keep one hungry crowd from becoming the kind of job your old captain would take for coin.",
+    "narrativeVariants": {
+      "legacy.war_with_northern_reach_outcome == 'northern_victory' && legacy.heroes >= 1": "Your old company taught you to read an ambush from a bent bird and a silent hedge. They also taught you what happens when officers count rations before names.\n\nYou still wake expecting the cook's ladle to hit the iron pot three times: once for breakfast, once for orders, once for whoever would not eat. No pot rings here. Your body hears it anyway.\n\nThe Reach won its war, the last time round. Half your old company came back from the north without boots. The other half did not come back.\n\nThere was a name in the company's mouth this winter: {last_hero}. Your old captain wanted them on the roll and never got them. Now nobody will. The Chronicle has them down as _{last_fate}_, and the company drank to it, which they only do for people they could not buy.\n\nWhen you hear that a village granary is nearly empty, you turn toward it. Maybe you can keep one hungry crowd from becoming the kind of job your old captain would take for coin.",
+      "legacy.heroes >= 1": "Your old company taught you to read an ambush from a bent bird and a silent hedge. They also taught you what happens when officers count rations before names.\n\nYou still wake expecting the cook's ladle to hit the iron pot three times: once for breakfast, once for orders, once for whoever would not eat. No pot rings here. Your body hears it anyway.\n\nThere was a name in the company's mouth this winter: {last_hero}. Your old captain wanted them on the roll and never got them. Now nobody will. The Chronicle has them down as _{last_fate}_, and the company drank to it, which they only do for people they could not buy.\n\nWhen you hear that a village granary is nearly empty, you turn toward it. Maybe you can keep one hungry crowd from becoming the kind of job your old captain would take for coin."
+    },
     "choices": [
       {
         "id": "mercenary_take_contract",
@@ -347,6 +383,10 @@
     "sceneId": "prologue_roadside_camp",
     "illustrationId": null,
     "narrative": "Rain comes at dusk and turns the Salt Road into a ribbon of black mud. Beneath the awning of a shuttered smithy, an old man is feeding kindling into a fire too small for the weather. A patched cart waits beside him, one wheel wrapped in rope.\n\nHe notices you noticing it.\n\n@Hendrik: Don't stare at the wheel like that. It's held on through two winters and one wedding. That's more than I can say for most promises. Hendrik, by the way. The wheel hasn't got a name.\n\nHe offers you the dry half of the awning without asking yours.",
+    "narrativeVariants": {
+      "regard.old_hendrik >= 3": "Rain comes at dusk and turns the Salt Road into a ribbon of black mud. Beneath the awning of a shuttered smithy, an old man is feeding kindling into a fire too small for the weather. A patched cart waits beside him, one wheel wrapped in rope.\n\nHe notices you noticing it.\n\n@Hendrik: Don't stare at the wheel like that. It's held on through two winters and one wedding. That's more than I can say for most promises. Hendrik, by the way. The wheel hasn't got a name.\n\nHe offers you the dry half of the awning without asking yours.\n\nHe looks at you longer than a stranger needs looking at.\n\n@Hendrik: You sit like somebody I shared this awning with once. {last_hero}. Good company. Terrible at knots. Go on, sit. I'll not hold it against you.",
+      "regard.old_hendrik <= -3": "Rain comes at dusk and turns the Salt Road into a ribbon of black mud. Beneath the awning of a shuttered smithy, an old man is feeding kindling into a fire too small for the weather. A patched cart waits beside him, one wheel wrapped in rope.\n\nHe notices you noticing it.\n\n@Hendrik: Don't stare at the wheel like that. It's held on through two winters and one wedding. That's more than I can say for most promises. Hendrik, by the way. The wheel hasn't got a name.\n\nHe offers you the dry half of the awning without asking yours.\n\n@Hendrik: Had a stranger at this fire once called {last_hero}. Took the dry half and a good deal else besides. I'm offering anyway, mind. I'm only saying I'll be counting the spoons."
+    },
     "choices": [
       {
         "id": "sit_with_hendrik",

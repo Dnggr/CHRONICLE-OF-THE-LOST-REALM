@@ -142,6 +142,20 @@
         }
       },
       {
+        "id": "road_ask_last_stranger",
+        "label": "Ask the carters at the fire after the last stranger who came this way",
+        "condition": "legacy.heroes >= 1 && flags.legacy_asked_carters == false",
+        "preview": "Road people remember road people. Usually with a grievance.",
+        "aftermath": "The carters pass a pipe and a name round the fire. {last_hero}. One of them had a lift off them once, in the rain, and never paid it back. Another says that is a lie, it was the other way about. They argue it, happily, for the best part of an hour. Somebody knows where they lie: {last_grave}. Somebody else knows how: _{last_fate}_. Nobody says anything for a bit after that.\n\nWhen you get up, the first carter presses two silver into your palm.\n\n@Carter: For the lift. One of you will do. They'd want it gone round.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "gold": 2,
+          "world_flags.legacy_asked_carters": true,
+          "world_flags.road_stopped": true,
+          "run_history": "Heard the carters at a crossroads tell stories of the hero before you"
+        }
+      },
+      {
         "id": "road_scale_edge",
         "label": "Take the dragon's scale to the smith under the hedge (-15 Silver)",
         "condition": "flags.dragon_of_skell == 'resolved' && flags.got_scale_edge == false && gold >= 15",

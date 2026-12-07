@@ -1197,3 +1197,44 @@ fonts. Top fixes:
 Also: "Parchment" wraps at 120% text; READ ON does nothing via the
 accessibility tree; "Honour" vs "Honor" and "Common folk" vs
 "Commonfolk"; the Ranger's sprite holds a sword.
+
+## 2026-12-07 — Playtest 3 bugs fixed; the legacy engine made real
+
+The user asked for all 16 bugs from playtest 3 and for the legacy engine
+to "work properly" and be interactive.
+- Bugs: all 16 fixed (see commit 0773397). Moods are frozen per log
+  entry (`SceneLogEntry.moods` / `aftermathMoods`). Notice chips need
+  the name to have been heard. 33 `@Speaker:` lines are now their own
+  paragraphs. New flags: `met_ferrick`, `bread_in_pot`,
+  `event1_bell_quiet`.
+- Legacy, before: every new life cleared all world flags, so nothing a
+  hero did reached the next one except the Chronicle list.
+- Legacy, now (`lib/engine/legacy_engine.dart`, `WorldHistory.legacy`,
+  `.regard`, `.relicsTaken`):
+  - Canon flags (every `*_outcome`, plus the King's word, Farrant's
+    fate, the last bell, the dragon egg, the love partner, the saved
+    villages, the plague dose) are copied into `legacy` at death; later
+    heroes overwrite them.
+  - The succession sets `monarchInPower`.
+  - `regard` holds |trust| >= 3 from the last hero. The next hero starts
+    with ±1 trust with those people, and they speak once (the new
+    `Notice.missed` / `Notice.blamed` lines, nine temperaments).
+  - Graves are named for where the hero fell (`graveFor`). A new life
+    opens with a grave card offering up to four of the last hero's
+    relics; one can be taken, once ever.
+  - The Chronicle lists "What the realm remembers" and what is still
+    at each grave or was carried on. The death screen lists what the
+    hero leaves the realm.
+  - Scenes: `legacy.<key>`, `legacy.heroes >= N`, `regard.<npc_id>`,
+    and placeholders {last_hero} {last_hero_title} {last_grave}
+    {last_fate} {last_year} in narrative and aftermath text (not
+    labels).
+  - 71 legacy variants across 13 scene files (every origin start, every
+    event opening, first meetings with Mira, Hendrik, Ferrick, the
+    tollkeeper, Saoirse and Corwin), plus three choices that only appear
+    once a hero has fallen.
+- Tests: test/legacy_test.dart; scene_graph_test accepts the new
+  conditions.
+- Open: the great events still replay in full each life (the dragon can
+  be "slain" again); only the framing text changes. Making a resolved
+  event skip or change course would be the next, larger step.

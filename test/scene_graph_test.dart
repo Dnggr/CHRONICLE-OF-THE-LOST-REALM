@@ -16,6 +16,10 @@ import 'package:lost_realm/ui/pictures.dart';
 void main() {
   final conditionForms = [
     r"^flags\.\w+\s*==\s*(true|false)$",
+    r"^legacy\.heroes\s*(>=|<=|>|<|==)\s*\d+$",
+    r"^legacy\.\w+\s*==\s*(true|false)$",
+    r"^legacy\.\w+\s*(==|!=)\s*'[^']*'$",
+    r"^regard\.\w+\s*(>=|<=|>|<|==)\s*-?\d+$",
     r"^flags\.\w+\s*==\s*'[^']*'$",
     r"^flags\.\w+\s*(>=|<=|>|<|==)\s*-?\d+$",
     r"^inventory\.contains\('.*'\)$",

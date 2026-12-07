@@ -206,8 +206,68 @@ Map<String, Color> _pelt(String fur, String dark, String eye) => {
     };
 
 class Fighters {
+  /// The default hero, for anything without a character to read.
   static final hero = _person
       .recolor(_dress(helm: 'o', coat: 'g', trim: 'y', legs: 'B', blade: 'w'));
+
+  /// What a weapon is drawn as, from its name.
+  static String weaponKind(String? weapon) {
+    final w = (weapon ?? '').toLowerCase();
+    if (w.isEmpty) return 'fist';
+    if (w.contains('bow')) return 'bow';
+    if (w.contains('wand') || w.contains('staff')) return 'staff';
+    if (w.contains('dagger') || w.contains('knife')) return 'dagger';
+    if (w.contains('spear') || w.contains('halberd') || w.contains('pike')) {
+      return 'spear';
+    }
+    if (w.contains('axe') || w.contains('billhook')) return 'axe';
+    if (w.contains('cudgel') || w.contains('club') || w.contains('mace')) {
+      return 'club';
+    }
+    return 'sword';
+  }
+
+  /// Each origin's look: headgear and colours.
+  static const _origins = <String, (String?, Map<String, String>)>{
+    'wanderer': ('hood', {'helm': 'o', 'coat': 'g', 'trim': 'y', 'legs': 'B'}),
+    'civilian': (null, {'helm': 'o', 'coat': 'o', 'trim': 's', 'legs': 'O'}),
+    'royal_heir': (
+      'crown',
+      {'helm': 'Y', 'coat': 'B', 'trim': 'y', 'legs': 'K'}
+    ),
+    'elf': ('hood', {'helm': 'G', 'coat': 'G', 'trim': 'Y', 'legs': 'O'}),
+    'dwarf': ('helm', {'helm': 'e', 'coat': 'r', 'trim': 'y', 'legs': 'O'}),
+    'vampire': (
+      null,
+      {'helm': 'K', 'coat': 'K', 'trim': 'r', 'legs': 'B', 'skin': 'E'}
+    ),
+    'mercenary': ('helm', {'helm': 'E', 'coat': 'e', 'trim': 'r', 'legs': 'K'}),
+    'orc': (
+      null,
+      {'helm': 'K', 'coat': 'o', 'trim': 'O', 'legs': 'O', 'skin': 'g'}
+    ),
+    'demon': (
+      'horns',
+      {'helm': 'K', 'coat': 'K', 'trim': 'f', 'legs': 'm', 'skin': 'R'}
+    ),
+  };
+
+  /// The hero as they are: their origin's look, holding what they hold.
+  static Fighter forHero(List<String> originTags, String? weapon) {
+    final origin =
+        _origins.keys.firstWhere(originTags.contains, orElse: () => 'wanderer');
+    final (gear, d) = _origins[origin]!;
+    final kind = weaponKind(weapon);
+    final body = _heroBodies['$kind|${gear ?? 'bare'}']!;
+    return body.recolor(_dress(
+      helm: d['helm']!,
+      coat: d['coat']!,
+      trim: d['trim']!,
+      legs: d['legs']!,
+      skin: d['skin'] ?? 'p',
+      blade: kind == 'bow' ? 'E' : 'w',
+    ));
+  }
 
   static final byEnemy = <String, Fighter>{
     'cutpurse': _dagger.recolor(

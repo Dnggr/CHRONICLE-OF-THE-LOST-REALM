@@ -1,6 +1,9 @@
 import 'dart:math';
 
+import 'dart:async';
+
 import 'package:flutter/material.dart' hide Intent;
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../engine/battle.dart';
@@ -26,8 +29,9 @@ class _BattleScreenState extends State<BattleScreen>
     with TickerProviderStateMixin {
   /// One exchange: the hero's move plays in the first half, the enemy's
   /// answer in the second.
-  late final _exchange = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 760), value: 1);
+  late final _exchange =
+      AnimationController(vsync: this, duration: _exchangeTime, value: 1);
+  static const _exchangeTime = Duration(milliseconds: 900);
   late final _breath = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 1400));
   int _shownTurn = 0;
@@ -45,8 +49,23 @@ class _BattleScreenState extends State<BattleScreen>
   /// Sounds land on the exchange's beats (760ms): the hero's blade
   /// connects about a sixth of the way in, the enemy's answer past half.
   void _soundExchange(Battle battle) {
-    const heroBeat = Duration(milliseconds: 120);
-    const foeBeat = Duration(milliseconds: 460);
+    final heroBeat = _beat(battle, 0.17);
+    final foeBeat = _beat(battle, 0.62);
+    // The phone kicks as the blows land.
+    if ((battle.lastDealt ?? 0) > 0) {
+      Timer(
+          heroBeat,
+          battle.lastCrit
+              ? HapticFeedback.heavyImpact
+              : HapticFeedback.mediumImpact);
+    }
+    if ((battle.lastTaken ?? 0) > 0) {
+      Timer(
+          foeBeat,
+          battle.lastIntent == Intent.heavy
+              ? HapticFeedback.heavyImpact
+              : HapticFeedback.lightImpact);
+    }
     final dealt = battle.lastDealt;
     final taken = battle.lastTaken;
     if (battle.fled) {
@@ -79,6 +98,38 @@ class _BattleScreenState extends State<BattleScreen>
     }
   }
 
+  /// Real time at which the exchange reaches moment [at] of its own.
+  Duration _beat(Battle battle, double at) {
+    final stops = _stops(battle);
+    final total = stops.fold(0.0, (n, s) => n + s.$2);
+    final before = stops.where((s) => s.$1 < at).fold(0.0, (n, s) => n + s.$2);
+    return _exchangeTime * ((at + before) / (1 + total));
+  }
+
+  /// Hit-stop: the picture holds for a beat where a blow lands, longer
+  /// for a critical or a heavy one, so it is felt and not just seen.
+  static List<(double, double)> _stops(Battle b) => [
+        if ((b.lastDealt ?? 0) > 0) (0.17, b.lastCrit ? 0.14 : 0.07),
+        if ((b.lastTaken ?? 0) > 0)
+          (0.62, b.lastIntent == Intent.heavy ? 0.11 : 0.06),
+      ];
+
+  /// The exchange's own moment for real progress [t], held at each stop.
+  static double _held(double t, Battle b) {
+    final stops = _stops(b);
+    if (stops.isEmpty) return t;
+    var r = t * (1 + stops.fold(0.0, (n, s) => n + s.$2));
+    var last = 0.0;
+    for (final (at, len) in stops) {
+      if (r <= at - last) return last + r;
+      r -= at - last;
+      if (r <= len) return at;
+      r -= len;
+      last = at;
+    }
+    return min(1, last + r);
+  }
+
   @override
   void dispose() {
     _exchange.dispose();
@@ -92,8 +143,8 @@ class _BattleScreenState extends State<BattleScreen>
     final c = Px.of(context);
     final controller = context.read<GameController>();
     final hero = battle.hero;
-    final lines = battle.log.length > 4
-        ? battle.log.sublist(battle.log.length - 4)
+    final lines = battle.log.length > 3
+        ? battle.log.sublist(battle.log.length - 3)
         : battle.log;
 
     if (battle.turn != _shownTurn) {
@@ -111,7 +162,7 @@ class _BattleScreenState extends State<BattleScreen>
           builder: (context, child) {
             // The whole screen jolts when the hero is hit, harder for a
             // heavy blow, and flashes white on a perfect strike.
-            final t = _exchange.value;
+            final t = _held(_exchange.value, battle);
             final hit = (battle.lastTaken ?? 0) > 0 && t > 0.55 && t < 0.8;
             final heavy = battle.lastIntent == Intent.heavy;
             final crit = battle.lastCrit && t > 0.16 && t < 0.3;
@@ -170,18 +221,21 @@ class _BattleScreenState extends State<BattleScreen>
                   ),
                 ),
                 const SizedBox(height: 12),
-                PxBox(
-                  fill: c.panel,
-                  border: c.text,
-                  padding: EdgeInsets.zero,
-                  child: SizedBox(
-                    height: 150,
-                    child: AnimatedBuilder(
-                      animation: Listenable.merge([_exchange, _breath]),
-                      builder: (context, _) => _Arena(
-                        battle: battle,
-                        t: _exchange.value,
-                        breath: _breath.value,
+                // The arena takes whatever height the phone has to spare,
+                // and the fighters grow to fill it.
+                Expanded(
+                  child: PxBox(
+                    fill: c.panel,
+                    border: c.text,
+                    padding: EdgeInsets.zero,
+                    child: SizedBox.expand(
+                      child: AnimatedBuilder(
+                        animation: Listenable.merge([_exchange, _breath]),
+                        builder: (context, _) => _Arena(
+                          battle: battle,
+                          t: _held(_exchange.value, battle),
+                          breath: _breath.value,
+                        ),
                       ),
                     ),
                   ),
@@ -194,32 +248,30 @@ class _BattleScreenState extends State<BattleScreen>
                     breath: _breath,
                   ),
                 const SizedBox(height: 10),
-                Expanded(
-                  child: PxBox(
-                    fill: c.panel,
-                    border: c.text,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        for (final (i, line) in lines.indexed)
-                          Flexible(
-                            child: Padding(
-                              padding: const EdgeInsets.only(top: 6),
-                              child: Text(
-                                line,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: Px.body(
-                                  15,
-                                  i == lines.length - 1 ? c.text : c.muted,
-                                  height: 1.35,
-                                ),
-                              ),
+                // The last few lines of the fight, only as tall as they are.
+                PxBox(
+                  fill: c.panel,
+                  border: c.text,
+                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final (i, line) in lines.indexed)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(
+                            line,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Px.body(
+                              i == lines.length - 1 ? 15 : 13,
+                              i == lines.length - 1 ? c.text : c.muted,
+                              height: 1.3,
                             ),
                           ),
-                      ],
-                    ),
+                        ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -315,12 +367,16 @@ class _Arena extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const pixel = 3.5;
-    final hero = Fighters.hero;
+    final weapon = battle.hero.equipped['weapon'];
+    final hero = Fighters.forHero(battle.hero.originTags, weapon);
+    // A bow or a wand is loosed from where the hero stands.
+    final ranged = const {'bow', 'staff'}.contains(Fighters.weaponKind(weapon));
     final foe = Fighters.byEnemy[battle.enemy.id] ?? Fighters.hero;
     final dealt = battle.lastDealt;
     final taken = battle.lastTaken;
-    final heroMove = dealt == null ? 0.0 : _pulse(0, 0.4);
+    final swing = dealt == null ? 0.0 : _pulse(0, 0.4);
+    final heroMove = ranged ? 0.0 : swing;
+    final heroPose = ranged ? (dealt != null && t < 0.32 ? 1.0 : 0.0) : swing;
     final foeMove = taken == null ? 0.0 : _pulse(0.45, 0.85);
     final foeHurt = (dealt ?? 0) > 0 && t > 0.15 && t < 0.4;
     final heroHurt = (taken ?? 0) > 0 && t > 0.6 && t < 0.85;
@@ -346,7 +402,15 @@ class _Arena extends StatelessWidget {
     final foeKnock = foeHurt && !still ? 10 * (1 - (t - 0.15) / 0.25) : 0.0;
 
     return LayoutBuilder(builder: (context, box) {
-      final floor = box.maxHeight - 14;
+      // Fighters are 32 pixels tall: as large as the arena allows, and
+      // never so wide that the two of them crowd each other.
+      final pixel = min((box.maxHeight - 26) / 34, box.maxWidth / 92)
+          .clamp(3.0, 7.0)
+          .floorToDouble();
+      final floor = box.maxHeight - pixel * 3;
+      final critZoom = battle.lastCrit && t > 0.15 && t < 0.4 && !still
+          ? 1 + 0.06 * sin((t - 0.15) / 0.25 * pi)
+          : 1.0;
       final heroX =
           box.maxWidth * 0.14 + heroMove * box.maxWidth * 0.3 + heroKnock;
       final foeW = foe.stand.width * pixel;
@@ -355,145 +419,202 @@ class _Arena extends StatelessWidget {
       // A beaten enemy sinks out of the arena; a beaten hero lies down.
       final sunk = battle.won ? t * 30 : 0.0;
 
+      final heroHand = Offset(heroX + 22 * pixel, floor - 18 * pixel);
+      final foeMid = Offset(
+          box.maxWidth * 0.86 - foeW / 2, floor - foe.stand.height * pixel / 2);
       return Transform.translate(
         offset: shake,
-        child: Stack(
-          clipBehavior: Clip.hardEdge,
-          children: [
-            Positioned.fill(
-              child: PixelPicture(
-                'arena_${_backdrop[battle.enemy.id] ?? 'road'}',
-                framed: false,
-              ),
-            ),
-            Positioned(
-              left: heroX,
-              top: floor - hero.stand.height * pixel,
-              child: Opacity(
-                opacity: battle.fled ? (1 - t).clamp(0.0, 1.0) : 1,
-                child: Transform.rotate(
-                  angle: battle.lost ? -pi / 2 * t : 0,
-                  alignment: Alignment.bottomCenter,
-                  child: SpriteView(
-                    hero.frame(
-                      move: heroMove,
-                      breath: battle.lost ? 0 : breath,
-                      hurtNow: heroHurt || battle.lost,
-                    ),
-                    pixel: pixel,
-                    flash: heroHurt && t < 0.68 ? Px.vellum : null,
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              left: foeX + (foeHurt ? sin(t * 120) * 4 : 0) + windup + sway,
-              top: floor - foe.stand.height * pixel + sunk + crouch,
-              child: Opacity(
-                opacity: battle.won ? (1 - t).clamp(0.0, 1.0) : 1,
-                child: SpriteView(
-                  // A heavy blow coming shows as the wind-up on each breath.
-                  next == Intent.heavy && foeMove == 0 && breath > 0.5
-                      ? foe.windup
-                      : foe.frame(
-                          move: foeMove,
-                          breath: breath,
-                          hurtNow: foeHurt || battle.won,
-                        ),
-                  pixel: pixel,
-                  flip: true,
-                  flash: foeHurt && t < 0.26
-                      ? Px.vellum
-                      : battle.frenzied && breath > 0.8
-                          ? Px.oxblood
-                          : null,
-                ),
-              ),
-            ),
-            // The cut and what flies off it.
-            if ((dealt ?? 0) > 0)
+        child: Transform.scale(
+          scale: critZoom,
+          alignment: const Alignment(0.6, 0.2),
+          child: Stack(
+            clipBehavior: Clip.hardEdge,
+            children: [
               Positioned.fill(
-                child: CustomPaint(
-                  painter: SlashPainter(
-                    t: ((t - 0.12) / 0.3).clamp(0.0, 1.0),
-                    center: Offset(box.maxWidth * 0.86 - foeW / 2,
-                        floor - foe.stand.height * pixel / 2),
-                    leftward: false,
-                    color: battle.lastCrit ? Px.gold : Px.vellum,
-                  ),
+                child: PixelPicture(
+                  'arena_${_backdrop[battle.enemy.id] ?? 'road'}',
+                  framed: false,
                 ),
               ),
-            if ((dealt ?? 0) > 0)
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: SparkPainter(
-                    t: ((t - 0.16) / 0.5).clamp(0.0, 1.0),
-                    origin: Offset(box.maxWidth * 0.86 - foeW / 2,
-                        floor - foe.stand.height * pixel / 2),
-                    color: battle.lastCrit ? Px.gold : const Color(0xFFE07B2E),
-                    count: battle.lastCrit ? 22 : 10,
-                    seed: battle.turn,
-                    reach: battle.lastCrit ? 70 : 44,
-                  ),
-                ),
-              ),
-            if ((taken ?? 0) > 0)
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: SlashPainter(
-                    t: ((t - 0.56) / 0.3).clamp(0.0, 1.0),
-                    center: Offset(
-                        box.maxWidth * 0.14 + hero.stand.width * pixel / 2,
-                        floor - hero.stand.height * pixel / 2),
-                    leftward: true,
-                    color: Px.oxblood,
-                  ),
-                ),
-              ),
-            if ((taken ?? 0) > 0)
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: SparkPainter(
-                    t: ((t - 0.6) / 0.4).clamp(0.0, 1.0),
-                    origin: Offset(
-                        box.maxWidth * 0.14 + hero.stand.width * pixel / 2,
-                        floor - hero.stand.height * pixel / 2),
-                    color: Px.oxblood,
-                    count: battle.lastIntent == Intent.heavy ? 18 : 9,
-                    seed: battle.turn + 50,
-                  ),
-                ),
-              ),
-            // A set guard throws a strike back with a dull flash.
-            if (dealt == 0 && battle.lastIntent == Intent.brace && t < 0.4)
               Positioned(
-                left: foeX - 10,
-                top: floor - foe.stand.height * pixel,
-                child: Container(
-                  width: 6,
-                  height: foe.stand.height * pixel,
-                  color: Px.vellum.withValues(alpha: 1 - t / 0.4),
+                left: heroX,
+                top: floor - hero.stand.height * pixel,
+                child: Opacity(
+                  opacity: battle.fled ? (1 - t).clamp(0.0, 1.0) : 1,
+                  child: Transform.rotate(
+                    angle: battle.lost ? -pi / 2 * t : 0,
+                    alignment: Alignment.bottomCenter,
+                    child: SpriteView(
+                      hero.frame(
+                        move: heroPose,
+                        breath: battle.lost ? 0 : breath,
+                        hurtNow: heroHurt || battle.lost,
+                      ),
+                      pixel: pixel,
+                      flash: heroHurt && t < 0.68 ? Px.vellum : null,
+                    ),
+                  ),
                 ),
               ),
-            if (dealt != null && t < 0.6)
-              _Float(
-                text: dealt == 0
-                    ? 'miss'
-                    : battle.lastCrit
-                        ? '-$dealt!'
-                        : '-$dealt',
-                x: box.maxWidth * 0.72,
-                progress: (t / 0.6).clamp(0.0, 1.0),
-                color: dealt == 0 ? Px.of(context).muted : Px.gold,
+              Positioned(
+                left: foeX + (foeHurt ? sin(t * 120) * 4 : 0) + windup + sway,
+                top: floor - foe.stand.height * pixel + sunk + crouch,
+                child: Opacity(
+                  opacity: battle.won ? (1 - t).clamp(0.0, 1.0) : 1,
+                  child: SpriteView(
+                    // A heavy blow coming shows as the wind-up on each breath.
+                    next == Intent.heavy && foeMove == 0 && breath > 0.5
+                        ? foe.windup
+                        : foe.frame(
+                            move: foeMove,
+                            breath: breath,
+                            hurtNow: foeHurt || battle.won,
+                          ),
+                    pixel: pixel,
+                    flip: true,
+                    flash: foeHurt && t < 0.26
+                        ? Px.vellum
+                        : battle.frenzied && breath > 0.8
+                            ? Px.oxblood
+                            : null,
+                  ),
+                ),
               ),
-            if (taken != null && t > 0.5)
-              _Float(
-                text: taken == 0 ? 'blocked' : '-$taken',
-                x: box.maxWidth * 0.16,
-                progress: ((t - 0.5) / 0.5).clamp(0.0, 1.0),
-                color: taken == 0 ? Px.of(context).muted : Px.oxblood,
-              ),
-          ],
+              // An arrow or a bolt of light, loosed and flying home.
+              if (ranged && dealt != null && t > 0.03 && t < 0.19)
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: _Shot(
+                      from: heroHand,
+                      to: dealt == 0
+                          ? foeMid.translate(0, -foeW * 0.7)
+                          : foeMid,
+                      t: (t - 0.03) / 0.16,
+                      bolt: Fighters.weaponKind(weapon) == 'staff',
+                      pixel: pixel,
+                    ),
+                  ),
+                ),
+              // The cut and what flies off it.
+              if ((dealt ?? 0) > 0 && !ranged)
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: SlashPainter(
+                      t: ((t - 0.12) / 0.3).clamp(0.0, 1.0),
+                      center: Offset(box.maxWidth * 0.86 - foeW / 2,
+                          floor - foe.stand.height * pixel / 2),
+                      leftward: false,
+                      color: battle.lastCrit ? Px.gold : Px.vellum,
+                    ),
+                  ),
+                ),
+              if ((dealt ?? 0) > 0)
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: SparkPainter(
+                      t: ((t - 0.16) / 0.5).clamp(0.0, 1.0),
+                      origin: Offset(box.maxWidth * 0.86 - foeW / 2,
+                          floor - foe.stand.height * pixel / 2),
+                      color:
+                          battle.lastCrit ? Px.gold : const Color(0xFFE07B2E),
+                      count: battle.lastCrit ? 22 : 10,
+                      seed: battle.turn,
+                      reach: battle.lastCrit ? 70 : 44,
+                    ),
+                  ),
+                ),
+              if ((taken ?? 0) > 0)
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: SlashPainter(
+                      t: ((t - 0.56) / 0.3).clamp(0.0, 1.0),
+                      center: Offset(
+                          box.maxWidth * 0.14 + hero.stand.width * pixel / 2,
+                          floor - hero.stand.height * pixel / 2),
+                      leftward: true,
+                      color: Px.oxblood,
+                    ),
+                  ),
+                ),
+              if ((taken ?? 0) > 0)
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: SparkPainter(
+                      t: ((t - 0.6) / 0.4).clamp(0.0, 1.0),
+                      origin: Offset(
+                          box.maxWidth * 0.14 + hero.stand.width * pixel / 2,
+                          floor - hero.stand.height * pixel / 2),
+                      color: Px.oxblood,
+                      count: battle.lastIntent == Intent.heavy ? 18 : 9,
+                      seed: battle.turn + 50,
+                    ),
+                  ),
+                ),
+              // A set guard throws a strike back with a dull flash.
+              if (dealt == 0 && battle.lastIntent == Intent.brace && t < 0.4)
+                Positioned(
+                  left: foeX - 10,
+                  top: floor - foe.stand.height * pixel,
+                  child: Container(
+                    width: 6,
+                    height: foe.stand.height * pixel,
+                    color: Px.vellum.withValues(alpha: 1 - t / 0.4),
+                  ),
+                ),
+              if (dealt != null && t < 0.6)
+                _Float(
+                  big: battle.lastCrit,
+                  top: floor - 36 * pixel,
+                  text: dealt == 0
+                      ? 'miss'
+                      : battle.lastCrit
+                          ? '-$dealt!'
+                          : '-$dealt',
+                  x: box.maxWidth * 0.72,
+                  progress: (t / 0.6).clamp(0.0, 1.0),
+                  color: dealt == 0 ? Px.of(context).muted : Px.gold,
+                ),
+              if (taken != null && t > 0.5)
+                _Float(
+                  big: battle.lastIntent == Intent.heavy && taken > 0,
+                  top: floor - 36 * pixel,
+                  text: taken == 0 ? 'blocked' : '-$taken',
+                  x: box.maxWidth * 0.16,
+                  progress: ((t - 0.5) / 0.5).clamp(0.0, 1.0),
+                  color: taken == 0 ? Px.of(context).muted : Px.oxblood,
+                ),
+              // How it ended, stamped across the arena.
+              if (battle.over && t > 0.82)
+                Center(
+                  child: PopIn(
+                    from: 2.2,
+                    rise: 0,
+                    bounce: true,
+                    duration: const Duration(milliseconds: 420),
+                    child: Text(
+                      battle.won
+                          ? 'VICTORY'
+                          : battle.lost
+                              ? 'FALLEN'
+                              : 'ESCAPED',
+                      style: Px.title(
+                        34,
+                        battle.won
+                            ? Px.gold
+                            : battle.lost
+                                ? const Color(0xFFD9756B)
+                                : Px.vellum,
+                      ).copyWith(shadows: const [
+                        Shadow(color: Px.ink, offset: Offset(3, 3)),
+                        Shadow(color: Px.ink, offset: Offset(-2, -2)),
+                        Shadow(color: Px.ink, offset: Offset(2, -2)),
+                        Shadow(color: Px.ink, offset: Offset(-2, 2)),
+                      ]),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
       );
     });
@@ -504,33 +625,94 @@ class _Arena extends StatelessWidget {
 class _Float extends StatelessWidget {
   final String text;
   final double x;
+  final double top;
   final double progress;
   final Color color;
+  final bool big;
   const _Float({
     required this.text,
     required this.x,
+    required this.top,
     required this.progress,
     required this.color,
+    this.big = false,
   });
 
   @override
   Widget build(BuildContext context) => Positioned(
         left: x,
-        top: 34 - progress * 26,
+        top: top - progress * 30,
         child: Opacity(
           opacity: progress >= 1 ? 0 : (1 - progress * progress),
-          // Hard ink shadow so the number reads on sky and on ground.
-          child: Text(
-            text,
-            style: Px.title(16, color).copyWith(
-              shadows: const [
-                Shadow(color: Px.ink, offset: Offset(2, 2)),
-                Shadow(color: Px.ink, offset: Offset(-1, -1)),
-              ],
+          // It lands big and settles: a stamp, not a label.
+          child: Transform.scale(
+            scale: progress < 0.18 ? 1.9 - progress / 0.18 * 0.9 : 1,
+            alignment: Alignment.bottomLeft,
+            // Hard ink shadow so the number reads on sky and on ground.
+            child: Text(
+              text,
+              style: Px.title(big ? 28 : 21, color).copyWith(
+                shadows: const [
+                  Shadow(color: Px.ink, offset: Offset(2, 2)),
+                  Shadow(color: Px.ink, offset: Offset(-1, -1)),
+                ],
+              ),
             ),
           ),
         ),
       );
+}
+
+/// An arrow, or a wand's bolt of light, from the hero's hand to the foe.
+class _Shot extends CustomPainter {
+  final Offset from;
+  final Offset to;
+  final double t;
+  final bool bolt;
+  final double pixel;
+  _Shot({
+    required this.from,
+    required this.to,
+    required this.t,
+    required this.bolt,
+    required this.pixel,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Offset.lerp(from, to, t.clamp(0.0, 1.0))!;
+    final dir = (to - from) / (to - from).distance;
+    final paint = Paint()..isAntiAlias = false;
+    if (bolt) {
+      for (var i = 4; i >= 0; i--) {
+        final at = p - dir * (i * pixel * 2.2);
+        final r = pixel * (i == 0 ? 1.6 : 1.1 - i * 0.15);
+        paint.color = (i == 0 ? Px.vellum : Px.gold)
+            .withValues(alpha: i == 0 ? 1 : 0.85 - i * 0.16);
+        canvas.drawRect(
+            Rect.fromCenter(center: at, width: r * 2, height: r * 2), paint);
+      }
+      return;
+    }
+    paint
+      ..color = Px.vellum
+      ..strokeWidth = pixel * 0.7;
+    canvas.drawLine(p - dir * pixel * 7, p, paint);
+    paint.color = const Color(0xFF8C8791);
+    canvas.drawRect(
+        Rect.fromCenter(center: p, width: pixel * 1.6, height: pixel * 1.6),
+        paint);
+    paint.color = Px.oxblood;
+    canvas.drawRect(
+        Rect.fromCenter(
+            center: p - dir * pixel * 6.5,
+            width: pixel * 1.2,
+            height: pixel * 1.8),
+        paint);
+  }
+
+  @override
+  bool shouldRepaint(_Shot old) => old.t != t || old.from != from;
 }
 
 class _Action extends StatelessWidget {

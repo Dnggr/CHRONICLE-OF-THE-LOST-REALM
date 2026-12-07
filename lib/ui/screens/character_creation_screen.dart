@@ -11,6 +11,7 @@ import '../../data/traits.dart';
 import '../../engine/game_controller.dart';
 import '../pictures.dart';
 import '../pixel.dart';
+import '../pixel_icons.dart';
 
 /// Making a hero, in four short steps: where you come from, who you are,
 /// what shaped you, and what you are good at. It was one long form of
@@ -85,10 +86,32 @@ const _suggested = <String, (String, String, String)>{
 /// Names for a hero left unnamed. None of them belongs to anyone in the
 /// story, so the hero is never mistaken for an NPC on the page.
 const _names = [
-  'Kestrel', 'Rowan', 'Wynn', 'Sabine', 'Ysolt', 'Linnet', 'Briony',
-  'Tobin', 'Mareth', 'Lark', 'Doran', 'Elspeth', 'Wilmot', 'Gideon',
-  'Hester', 'Rook', 'Cressida', 'Alder', 'Juniper', 'Ottilie', 'Ambrose',
-  'Merrit', 'Ivo', 'Rosamund', 'Bastian', 'Oriel',
+  'Kestrel',
+  'Rowan',
+  'Wynn',
+  'Sabine',
+  'Ysolt',
+  'Linnet',
+  'Briony',
+  'Tobin',
+  'Mareth',
+  'Lark',
+  'Doran',
+  'Elspeth',
+  'Wilmot',
+  'Gideon',
+  'Hester',
+  'Rook',
+  'Cressida',
+  'Alder',
+  'Juniper',
+  'Ottilie',
+  'Ambrose',
+  'Merrit',
+  'Ivo',
+  'Rosamund',
+  'Bastian',
+  'Oriel',
 ];
 
 const _steps = ['Origin', 'Who', 'Past', 'Strengths'];
@@ -329,7 +352,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                 fill: c.page,
                 border: c.text,
                 padding: const EdgeInsets.all(12),
-                child: Icon(Icons.casino_outlined, color: c.text, size: 22),
+                child: PxIcon(PxGlyph.die, color: c.text, size: 20),
               ),
             ),
           ],
@@ -480,7 +503,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
             child: Text(_what[s]!,
                 style: Px.body(12, c.muted, height: 1.2), maxLines: 2),
           ),
-          _Step(icon: Icons.remove, onTap: () => _nudge(s, -1)),
+          _Step(icon: PxGlyph.minus, onTap: () => _nudge(s, -1)),
           SizedBox(
             width: 58,
             child: Column(
@@ -500,7 +523,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
               ],
             ),
           ),
-          _Step(icon: Icons.add, onTap: () => _nudge(s, 1)),
+          _Step(icon: PxGlyph.plus, onTap: () => _nudge(s, 1)),
         ],
       ),
     );
@@ -531,7 +554,7 @@ class _Header extends StatelessWidget {
           Row(
             children: [
               IconButton(
-                icon: Icon(Icons.arrow_back, color: c.text),
+                icon: PxIcon(PxGlyph.back, size: 18, color: c.text),
                 tooltip: step == 0 ? 'Back to menu' : 'Back',
                 onPressed: onBack,
               ),
@@ -666,7 +689,7 @@ class _Pick extends StatelessWidget {
                         Expanded(
                             child: Text(title, style: Px.title(15, c.text))),
                         if (selected)
-                          Icon(Icons.check, size: 18, color: c.text),
+                          PxIcon(PxGlyph.check, size: 16, color: c.text),
                       ],
                     ),
                     const SizedBox(height: 2),
@@ -720,7 +743,7 @@ class _Chip extends StatelessWidget {
 }
 
 class _Step extends StatelessWidget {
-  final IconData icon;
+  final PxGlyph icon;
   final VoidCallback onTap;
   const _Step({required this.icon, required this.onTap});
 
@@ -728,13 +751,13 @@ class _Step extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Px.of(context);
     return Semantics(
-      label: icon == Icons.add ? 'Raise' : 'Lower',
+      label: icon == PxGlyph.plus ? 'Raise' : 'Lower',
       child: PxButton(
         onTap: onTap,
         fill: c.page,
         border: c.text,
         padding: const EdgeInsets.all(6),
-        child: Icon(icon, size: 18, color: c.text),
+        child: PxIcon(icon, size: 14, color: c.text),
       ),
     );
   }

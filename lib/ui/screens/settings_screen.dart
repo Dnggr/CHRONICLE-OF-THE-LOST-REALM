@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../engine/game_controller.dart';
 import '../../engine/settings_controller.dart';
 import '../pixel.dart';
+import '../pixel_icons.dart';
 
 /// Preferences, in the game's own look: page colour shown as two swatches,
 /// text size with a live sample of story text, sound, and a reset that
@@ -83,7 +84,7 @@ class SettingsScreen extends StatelessWidget {
             children: [
               _SliderRow(
                 label: 'Music',
-                icon: Icons.music_note_outlined,
+                icon: PxGlyph.note,
                 value: settings.musicVolume,
                 divisions: 10,
                 shown: _volume(settings.musicVolume),
@@ -92,7 +93,7 @@ class SettingsScreen extends StatelessWidget {
               const SizedBox(height: 10),
               _SliderRow(
                 label: 'Effects',
-                icon: Icons.volume_up_outlined,
+                icon: PxGlyph.speaker,
                 value: settings.sfxVolume,
                 divisions: 10,
                 shown: _volume(settings.sfxVolume),
@@ -316,7 +317,7 @@ class _Swatch extends StatelessWidget {
                     style: Px.body(15, ink, weight: FontWeight.w600)),
               ),
             ),
-            if (selected) Icon(Icons.check, size: 18, color: ink),
+            if (selected) PxIcon(PxGlyph.check, size: 16, color: ink),
           ],
         ),
       ),
@@ -326,7 +327,7 @@ class _Swatch extends StatelessWidget {
 
 class _SliderRow extends StatelessWidget {
   final String label;
-  final IconData? icon;
+  final PxGlyph? icon;
   final double value;
   final double min;
   final double max;
@@ -354,7 +355,7 @@ class _SliderRow extends StatelessWidget {
         Row(
           children: [
             if (icon != null) ...[
-              Icon(icon, size: 18, color: c.text),
+              PxIcon(icon!, size: 16, color: c.text),
               const SizedBox(width: 6),
             ],
             Text(label, style: Px.body(15, c.text, weight: FontWeight.w600)),

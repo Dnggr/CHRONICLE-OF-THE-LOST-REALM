@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../engine/audio.dart';
+import 'pixel_icons.dart';
 
 /// The whole pixel-art look lives here: one palette, two fonts, one
 /// hard-edged box, one button. Screens compose these instead of each
@@ -111,6 +112,11 @@ class Px {
     final edge = Border.all(color: text, width: unit);
     const square = RoundedRectangleBorder();
     return base.copyWith(
+      // The app bar's back arrow is drawn in pixels like everything else.
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) =>
+            PxIcon(PxGlyph.back, size: 18, color: text),
+      ),
       textTheme: GoogleFonts.alegreyaTextTheme(base.textTheme),
       appBarTheme: AppBarTheme(
         backgroundColor: panel,

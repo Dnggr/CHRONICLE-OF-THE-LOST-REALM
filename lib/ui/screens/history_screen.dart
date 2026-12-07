@@ -5,6 +5,7 @@ import '../../engine/game_controller.dart';
 import '../../engine/legacy_engine.dart';
 import '../../models/world_history.dart';
 import '../pixel.dart';
+import '../pixel_icons.dart';
 
 /// The Chronicle, reached from the main menu: what the world has become,
 /// then every hero who has fallen in it, newest first, as gravestones
@@ -76,7 +77,7 @@ class HistoryScreen extends StatelessWidget {
               padding: const EdgeInsets.all(20),
               child: Column(
                 children: [
-                  Icon(Icons.auto_stories_outlined, color: c.muted, size: 32),
+                  PxIcon(PxGlyph.book, color: c.muted, size: 32),
                   const SizedBox(height: 10),
                   Text(
                     'No hero has fallen yet. When one does, their name, '
@@ -244,7 +245,7 @@ class _GraveState extends State<_Grave> {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(top: 2, right: 10),
-                  child: Icon(Icons.church_outlined, size: 22, color: c.muted),
+                  child: PxIcon(PxGlyph.grave, size: 20, color: c.muted),
                 ),
                 Expanded(
                   child: Column(
@@ -265,8 +266,8 @@ class _GraveState extends State<_Grave> {
                     ],
                   ),
                 ),
-                Icon(_open ? Icons.expand_less : Icons.expand_more,
-                    color: c.muted),
+                PxIcon(_open ? PxGlyph.up : PxGlyph.down,
+                    size: 14, color: c.muted),
               ],
             ),
             if (_open) ...[

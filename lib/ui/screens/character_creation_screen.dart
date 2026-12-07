@@ -82,31 +82,13 @@ const _suggested = <String, (String, String, String)>{
   'demon': ('Silver-tongued', 'wizard', 'p_demon'),
 };
 
+/// Names for a hero left unnamed. None of them belongs to anyone in the
+/// story, so the hero is never mistaken for an NPC on the page.
 const _names = [
-  'Bren',
-  'Kestrel',
-  'Isolde',
-  'Rowan',
-  'Tamsin',
-  'Corin',
-  'Maud',
-  'Edric',
-  'Wynn',
-  'Sabine',
-  'Osric',
-  'Hale',
-  'Ysolt',
-  'Garrow',
-  'Linnet',
-  'Ansel',
-  'Briony',
-  'Tobin',
-  'Mareth',
-  'Fenn',
-  'Agathe',
-  'Lark',
-  'Doran',
-  'Elspeth',
+  'Kestrel', 'Rowan', 'Wynn', 'Sabine', 'Ysolt', 'Linnet', 'Briony',
+  'Tobin', 'Mareth', 'Lark', 'Doran', 'Elspeth', 'Wilmot', 'Gideon',
+  'Hester', 'Rook', 'Cressida', 'Alder', 'Juniper', 'Ottilie', 'Ambrose',
+  'Merrit', 'Ivo', 'Rosamund', 'Bastian', 'Oriel',
 ];
 
 const _steps = ['Origin', 'Who', 'Past', 'Strengths'];

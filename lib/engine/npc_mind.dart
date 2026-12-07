@@ -264,23 +264,23 @@ class NpcMind {
       Notice.honoured:
           '{name} smiles before she means to.|A carter told me a story about a stranger who kept a promise. He had your walk exactly.',
       Notice.peoples:
-          '{name} nods at the door, where somebody has left a loaf and not waited for thanks.|That is for you. They would not say who from. That is how you know it is meant.',
+          '{name} presses a heel of bread into your hand, still in its cloth.|Somebody left that for you. They would not say who from. That is how you know it is meant.',
       Notice.legendary:
           '{name}\'s eyes go to the {legend} and stay there.|That is not a thing a person just has. One day you will tell me what it cost.',
       Notice.rich:
           '{name} hears your purse before she sees it.|You have done well, or somebody has done badly. I will not ask which today.',
       Notice.poor:
-          '{name} puts a bowl in front of you without being asked.|Eat. You can owe me when the world is kinder. It is not a debt, it is a bowl.',
+          '{name} finds something to eat in a pocket and puts it in your hand without being asked.|Eat. You can owe me when the world is kinder. It is not a debt, it is bread.',
       Notice.trusts:
           '{name} is quiet a moment, as if deciding to say it.|I have stopped checking the road after you leave. I thought you should know that I used to.',
       Notice.distrusts:
-          '{name} keeps the table between you.|I am still speaking to you. Do not mistake that for the way it was.',
+          '{name} keeps an arm\'s length between you.|I am still speaking to you. Do not mistake that for the way it was.',
       Notice.longRoad:
           '{name} looks at you for longer than is polite.|You have been gone long enough that I started telling it as a thing that happened once.',
     },
     Temper.gruff: {
       Notice.wounded:
-          '{name} looks at you the way a farmer looks at a lame horse.|You are bleeding on my floor, or near enough. Sit. I have seen what happens to the ones who stand.',
+          '{name} looks at you the way a farmer looks at a lame horse.|You are bleeding where I can see it. Sit, on anything. I have seen what happens to the ones who stand.',
       Notice.worse:
           '{name} grunts.|You had more blood in you last time. Whatever took it, do not go back for the rest.',
       Notice.mended:
@@ -292,15 +292,15 @@ class NpcMind {
       Notice.honoured:
           '{name} scratches a jaw that has not been shaved for it.|Folk say you do what you said you would. Rare. Do not let it go to your head, it is only the least a person can do.',
       Notice.peoples:
-          '{name} jerks a thumb at the lane.|Three households have asked if you are eating. I told them to mind their pots. They sent food anyway.',
+          '{name} jerks a thumb back the way you came.|Three households have asked if you are eating. I told them to mind their pots. They sent food anyway.',
       Notice.legendary:
           '{name} looks at the {legend} and then, hard, at you.|My grandmother had a word for people who carry things like that. It was not a kind word and she was mostly right.',
       Notice.rich:
           '{name} eyes your purse.|Coin like that has a smell. Spend it or bury it. Do not carry it past men who are hungry.',
       Notice.poor:
-          '{name} shoves the end of a loaf across at you without looking.|Do not thank me. Thanking takes longer than eating.',
+          '{name} fishes the end of a loaf out of a coat and shoves it at you without looking.|Do not thank me. Thanking takes longer than eating.',
       Notice.trusts:
-          '{name} says it to the wall, not to you.|I would leave you alone in my house. I have not said that about many and two of those were dogs.',
+          '{name} says it to the ground, not to you.|I would leave you alone in my house. I have not said that about many and two of those were dogs.',
       Notice.distrusts:
           '{name} does not stop what they are doing.|I know what you did. I am too old to pretend I do not, and too busy to make a speech of it.',
       Notice.longRoad:
@@ -308,7 +308,7 @@ class NpcMind {
     },
     Temper.formal: {
       Notice.wounded:
-          '{name}\'s gaze rests on you a moment longer than courtesy allows.|You are injured. I will not embarrass you by sending for someone. I will merely mention that a chair exists.',
+          '{name}\'s gaze rests on you a moment longer than courtesy allows.|You are injured. I will not embarrass you by sending for someone. I will merely mention that sitting down exists.',
       Notice.worse:
           '{name} takes in the change in you without remark, and then remarks.|You have been spent since we last spoke. One hopes it was on something that will be remembered correctly.',
       Notice.infamous:
@@ -366,7 +366,7 @@ class NpcMind {
       Notice.honoured:
           '{name} looks at you squarely.|Your word is good. I have had that from people who had no reason to flatter you. I will plan on it.',
       Notice.peoples:
-          '{name} watches the street make room for you.|They would follow you. Understand what that means before you let them.',
+          '{name} watches people make room for you.|They would follow you. Understand what that means before you let them.',
       Notice.legendary:
           '{name}\'s attention fixes on the {legend}.|That is no common arm. Carry it like you know what it is, or put it away. Half measures get noticed.',
       Notice.trusts:
@@ -414,7 +414,7 @@ class NpcMind {
       Notice.rich:
           '{name} blinks at the sound your purse makes.|You have a great deal of money. I only mention it because paper is costly and I have a list.',
       Notice.trusts:
-          '{name} says it to the shelf.|I have begun leaving the real notes out when you visit. It was not a decision. I noticed I was doing it.',
+          '{name} says it without looking up.|I have begun leaving the real notes out when you visit. It was not a decision. I noticed I was doing it.',
       Notice.distrusts:
           '{name} closes the book in front of them, gently, before you can read it.|I answer questions with questions as a rule. With you I have started to answer them with nothing.',
       Notice.longRoad:
@@ -432,7 +432,7 @@ class NpcMind {
       Notice.honoured:
           '{name} glances up, briefly.|People I have stitched speak well of you. The dying do not bother to flatter. I weigh it accordingly.',
       Notice.peoples:
-          '{name} nods toward the door.|Half of those waiting asked for you before they asked for me. Try to deserve it. I have to work in this town.',
+          '{name} nods toward the people waiting.|Half of them asked for you before they asked for me. Try to deserve it. I have to work in this town.',
       Notice.poor:
           '{name} waves off the purse you were not reaching for.|There is no charge. There was not going to be one. Stop looking at the floor.',
       Notice.trusts:
@@ -466,7 +466,7 @@ class NpcMind {
       Notice.wounded:
           'Mira has stopped listening. She is looking at your side, where the cloth has gone dark.|That wants washing and you want a chair. I have raised a brother and a harvest. Do not argue with me about either.',
       Notice.infamous:
-          'Mira turns a cup round and round on the table.|A man came through selling ribbons and told a story about you to the whole yard. Tovin asked me if it was true. I said I would ask you. I am asking.',
+          'Mira turns something over and over in her hands.|A man came through selling ribbons and told a story about you to the whole yard. Tovin asked me if it was true. I said I would ask you. I am asking.',
     },
     'Hendrik': {
       Notice.legacy:

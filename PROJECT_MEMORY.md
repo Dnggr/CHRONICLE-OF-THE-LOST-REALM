@@ -1041,3 +1041,14 @@ summaries, not private or verbatim chat transcripts.
   clicked); interface effects lowered under the combat sounds, the tap
   quietest. Levels live in `LOUDNESS`/`SFX_GAIN` in
   `tool/make_audio.py`. The user still has to judge the music by ear.
+
+## 2026-12-07 — Remarks fit any setting; name-field report closed
+
+- Twelve NPC remarks described props that might not be in the scene
+  (Mira "puts a bowl in front of you" while mending a fence; a door,
+  table, shelf, lane, street, chair). Their actions now work anywhere
+  (`lib/engine/npc_mind.dart`); the spoken lines are unchanged in spirit.
+- Closed, not a bug: the "first letter of the name dropped" report came
+  from browser automation (first keypress focused the field); the name
+  field is a plain TextField and the background playtest typed a full
+  name fine.

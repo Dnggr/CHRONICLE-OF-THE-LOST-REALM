@@ -1170,3 +1170,30 @@ The user asked for it.
   `event3_zealots`. On a win the crowd goes home and the Ash-Speaker
   walks out to them at dawn on their own, so the next scene holds true.
 - Losing either fight kills the hero with the old death cause.
+
+## 2026-12-07 — Playtest review 3 (build 938d726): open work
+
+Score 7/10, up from 6.5. Works: questions answered, dice before
+outcome, silver everywhere, nail and whetstone, the new screens and
+fonts. Top fixes:
+1. Raw `@Elder:` / `@Boy:` markup shows mid-paragraph (a speaker line
+   not at the start of a paragraph). Yeva Solt's speech is in the
+   monospace "scholar" voice.
+2. Combat rules: the "Now." riposte can still miss, and the enemy can
+   counter-hit. Striking into a heavy blow beats guarding it. "Halve a
+   blow" often blocks everything. The optional fights cost 0 HP, and
+   the pikemen 13.
+3. Mood tags are computed live, so old lines change ("devoted" on
+   Mira's early line). Freeze the mood per log entry. "Dessa noticed."
+   still appears on the pikemen fight.
+4. Origin and past-action tracking: Arc II gives the same toll line for
+   fought and detoured; a Dwarf is told about "your own village" and
+   Ferrick's cousin; Reyes dines with a hero who cut down his patrol;
+   the auditor ignores the exposed weights; "ten silver still in your
+   purse" when it is 0; the wolf bread after the bread went in the pot.
+5. A few choices still have no outcome text ("Take the hand, and the
+   loss…", "Watch him go…", "This isn't your field…", "Head down toward
+   the village"). HP never recovers between days.
+Also: "Parchment" wraps at 120% text; READ ON does nothing via the
+accessibility tree; "Honour" vs "Honor" and "Common folk" vs
+"Commonfolk"; the Ranger's sprite holds a sword.

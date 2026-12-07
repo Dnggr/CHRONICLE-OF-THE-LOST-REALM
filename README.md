@@ -13,7 +13,7 @@ through the aftermath of the events they settled.
 
 ## Download
 
-**[⬇ Download the APK (v1.12.0, 59 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.12.0.apk)**
+**[⬇ Download the APK (v1.13.0, 59 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.13.0.apk)**
 
 1. Open the link on your Android phone and download the file.
 2. Open it. If Android asks, allow installing apps from your browser or
@@ -24,7 +24,7 @@ The APK is signed with a debug key, so Android or Play Protect may warn
 that the app is from an unknown developer. That is expected for a
 build that is not on the Play Store.
 
-SHA-256: `a2a21a427f5a11cfff5f3f63ebb5cc5b653b7cdb63e9cc8be9ef18400ce41d3c`
+SHA-256: `ef20ffc2c198b921a1bebbc6f6eecb8675ad9d52a472c42e394083e0e8b854a7`
 
 Only the latest version is published. Older builds are not kept.
 

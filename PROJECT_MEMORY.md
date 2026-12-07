@@ -1329,8 +1329,7 @@ versions were offered; they chose only the current one) and pictures.
   slowly for suspense. A tap mid-fade finishes the paragraph. No arrow
   cue (user asked to remove it). The old 7-paragraph pages are gone.
 - Open: not yet tried on a phone; reading speed (45 ms/word) may want a
-  setting; README screenshots predate these changes; the APK in
-  `releases/` is still v1.12.0.
+  setting; README screenshots predate these changes.
 - Same day, speaker effects (`narrative_text.dart` `_Speaker`, `Portrait.talkFor`):
   the face slides in, its frame glows in the speaker's colour while
   talking, the mouth moves exactly as long as the words take, the head
@@ -1340,3 +1339,5 @@ versions were offered; they chose only the current one) and pictures.
   are shown. `Pictures.warmUp` now preloads every scene picture and speaker
   portrait when the reading screen opens, and `PixelPicture` draws a dusk
   panel under the image, so a frame is never empty.
+- APK v1.13.0 (build 13) replaces v1.12.0 in `releases/`; README link
+  and SHA-256 updated. README screenshots are still from v1.12.0.

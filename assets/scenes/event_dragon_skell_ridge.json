@@ -266,7 +266,7 @@
     "sceneId": "dragon_gilt_lances",
     "arcId": "arc_dragon_skell_ridge",
     "illustrationId": null,
-    "narrative": "The Gilt Lances ride into Lowfold at a walk, two abreast, lance-heads wrapped in oilcloth against the damp. The gilding is only on the pennons. Everything else about them is the dull colour of equipment that gets used.\n\nBehind the riders come three wagons. Two carry a ballista broken down into its timbers. The third is covered, lashed tight, and has a guard sitting on the tailboard who is not riding with the others and is not looking at the village.\n\nTheir captain swings down outside the Tally tower. She is younger than you expected and has a burn scar that climbs her neck from the collar like ivy on a wall.\n\n@Karr: Captain Isolde Karr. The Guild's paid for a dead dragon and the Guild will have one. In the meantime we'll want stabling, hot water, and somebody who knows the ground.\n\nHer eye finds you, the one face in the lane that is not from here.\n\n@Karr: You. You've got the look of someone who's walked a long way without being told where. Ten gold to scout the lower folds with my outriders tomorrow. I pay in advance. It's bad luck to owe the dead.",
+    "narrative": "The Gilt Lances ride into Lowfold at a walk, two abreast, lance-heads wrapped in oilcloth against the damp. The gilding is only on the pennons. Everything else about them is the dull colour of equipment that gets used.\n\nBehind the riders come three wagons. Two carry a ballista broken down into its timbers. The third is covered, lashed tight, and has a guard sitting on the tailboard who is not riding with the others and is not looking at the village.\n\nTheir captain swings down outside the Tally tower. She is younger than you expected and has a burn scar that climbs her neck from the collar like ivy on a wall.\n\n@Karr: Captain Isolde Karr. The Guild's paid for a dead dragon and the Guild will have one. In the meantime we'll want stabling, hot water, and somebody who knows the ground.\n\nHer eye finds you, the one face in the lane that is not from here.\n\n@Karr: You. You've got the look of someone who's walked a long way without being told where. Ten silver to scout the lower folds with my outriders tomorrow. I pay in advance. It's bad luck to owe the dead.",
     "choices": [
       {
         "id": "dragon_karr_accept",
@@ -301,7 +301,9 @@
         "difficultyClass": 12,
         "outcomeSuccessNode": "dragon_wagon_seen",
         "outcomeFailNode": "dragon_wagon_rebuffed",
-        "effects": {}
+        "effects": {
+          "run_history_fail": "Tried to get a look inside the Gilt Lances' covered wagon, and was warned off by its guard"
+        }
       }
     ]
   },
@@ -409,7 +411,8 @@
         "outcomeFailNode": "dragon_raid_pip_burned",
         "effects": {
           "world_flags.dragon_of_skell": "livestock_raids",
-          "run_history": "Went into a burning house in Lowfold for a child"
+          "run_history": "Went into a burning house in Lowfold for a child",
+          "run_history_fail": "Went into a burning house in Lowfold for a child, and was caught by the falling roof"
         }
       },
       {
@@ -436,7 +439,8 @@
           "world_flags.dragon_of_skell": "livestock_raids",
           "world_flags.dragon_pip": "burned",
           "npc.isolde_karr.trust": 1,
-          "run_history": "Stood with the Gilt Lances against the Grey Dam"
+          "run_history": "Stood with the Gilt Lances against the Grey Dam",
+          "run_history_fail": "Stood with the Gilt Lances against the Grey Dam, but the ballista cord got away from the crew"
         }
       }
     ]
@@ -798,8 +802,10 @@
         "outcomeSuccessNode": "dragon_truth",
         "outcomeFailNode": "dragon_nest_fail",
         "aftermath": "The ash keeps a record. Her prints, vast, everywhere. And under them, older, crisp at the edges where they were made in haste: boots. Hobnailed, a military pattern, six or seven pair. A drag-mark between them, as of something heavy carried in a sling. They came while she was hunting. They knew to come then.",
-        "aftermathFailure": "You are on your knees in the ash, trying to make sense of a churn of marks that might be anything, when Wren's dog begins to whine. You should have been listening. You were looking instead.",
-        "effects": {}
+        "aftermathFailure": "You are on your knees in the ash, trying to make sense of a churn of marks that might be anything, when Wren's dog begins to whine. The ash has been trodden over too many times to read, and it has taken all your attention for nothing.",
+        "effects": {
+          "run_history_fail": "Searched the dragon's nest in the old forge, but the ash was too trampled to read"
+        }
       },
       {
         "id": "dragon_forge_wards",
@@ -935,7 +941,8 @@
         "outcomeFailNode": "dragon_karr_refuses",
         "effects": {
           "world_flags.dragon_egg_known": true,
-          "run_history": "Confronted Captain Karr over the stolen egg"
+          "run_history": "Confronted Captain Karr over the stolen egg",
+          "run_history_fail": "Confronted Captain Karr over the stolen egg, in front of her people, and she would not admit it"
         }
       },
       {
@@ -948,7 +955,8 @@
         "outcomeFailNode": "dragon_egg_caught",
         "effects": {
           "world_flags.dragon_egg_known": true,
-          "run_history": "Tried to steal the dragon's egg back from the Gilt Lances"
+          "run_history": "Tried to steal the dragon's egg back from the Gilt Lances",
+          "run_history_fail": "Tried to steal the dragon's egg back from the Gilt Lances, and was caught at the wagon"
         }
       }
     ]
@@ -1207,6 +1215,7 @@
         "id": "dragon_bound_on_egg",
         "label": "Bow, the short bow, between equals",
         "preview": "It is what the stones say to do.",
+        "aftermath": "You give her the short bow, the one cut on the stones: a dip of the head and no lower. She does not bow back. She half spreads her wings and folds them again, and the frost goes off every roof in the yard.\n\nThen she takes the egg up in her mouth as carefully as a cat lifts a kitten, and goes back up the ridge with it, low and slow. Nobody in Lowfold speaks until she is over the third wall. Quill is writing on his own sleeve.",
         "outcomeSuccessNode": "dragon_wren_farewell",
         "effects": {
           "npc.wren_calloway.trust": 2,
@@ -1220,6 +1229,7 @@
         "id": "dragon_bound_on_noegg",
         "label": "Bow, the short bow, between equals",
         "preview": "It is what the stones say to do.",
+        "aftermath": "You give her the short bow, the one cut on the stones: a dip of the head and no lower. She watches you do it with the clouded eye, and you have the feeling she is checking it against something.\n\nThen she goes up off the yard and back to the ridge, unhurried, and settles on the crown where the forge-mouths breathe. She does not look at the village again. Quill tells you afterwards that the bow was correct. He sounds almost disappointed that there was nothing to fix.",
         "outcomeSuccessNode": "dragon_wren_farewell",
         "effects": {
           "npc.wren_calloway.trust": 2,
@@ -1244,6 +1254,7 @@
         "id": "dragon_fled_on_egg",
         "label": "Help Lowfold put out what is still burning",
         "preview": "The part of the work that is left.",
+        "aftermath": "The thatch on the Tally barn is still going, and the hay inside it. You take a place in the bucket line between Dagna Holt and a boy of ten, and pass what you are given until your arms stop belonging to you.\n\nEvery so often you look across at the bakehouse, where Quill is crouched at the oven door, checking on the egg the way you would check on a sleeping child. By dark the fires are out. Dagna, one-handed, has passed as many buckets as you.",
         "outcomeSuccessNode": "dragon_wren_farewell",
         "effects": {
           "npc.dagna_holt.trust": 2,
@@ -1257,6 +1268,7 @@
         "id": "dragon_fled_on_noegg",
         "label": "Help Lowfold put out what is still burning",
         "preview": "The part of the work that is left.",
+        "aftermath": "The thatch on the Tally barn is still going, and the hay inside it. You take a place in the bucket line between Dagna Holt and a boy of ten, and pass what you are given until your arms stop belonging to you.\n\nNobody talks about the wagon. Somebody saw it go, and nobody stopped it, because there was a fire. By dark the fires are out. Dagna, one-handed, has passed as many buckets as you, and she sits down on the well-step and says the Lances can whistle for their stabling.",
         "outcomeSuccessNode": "dragon_wren_farewell",
         "effects": {
           "npc.dagna_holt.trust": 2,
@@ -1281,6 +1293,7 @@
         "id": "dragon_slain_on_egg",
         "label": "Stay in the ring with the villagers until the stones go cold",
         "preview": "Somebody ought to.",
+        "aftermath": "You stand in the ring with the rest of Lowfold. Quill stands beside you with the egg buttoned inside his coat. Nobody sends the children in.\n\nIt takes until the next evening for the stones to cool. People come and go, bring bread, take turns, the way they would at a wake. Karr stays too, a little apart, and when someone offers her bread she takes it. Once in the night Quill opens his coat to look at the egg, and closes it again, and nods to you.",
         "outcomeSuccessNode": "dragon_wren_farewell",
         "effects": {
           "npc.isolde_karr.trust": 1,
@@ -1294,6 +1307,7 @@
         "id": "dragon_slain_on_noegg",
         "label": "Stay in the ring with the villagers until the stones go cold",
         "preview": "Somebody ought to.",
+        "aftermath": "You stand in the ring with the rest of Lowfold. Nobody sends the children in, and nobody goes in themselves. People bring bread and take turns, the way they would at a wake.\n\nKarr stays by the stable wall all night. Toward morning two of her riders carry something out of the stable wrapped in blankets and load it on the covered wagon, and she does not watch them do it. By the time the stones are cold the wagon has gone south.",
         "outcomeSuccessNode": "dragon_wren_farewell",
         "effects": {
           "npc.isolde_karr.trust": 1,

@@ -329,7 +329,10 @@
         "requiredAttribute": "wisdom",
         "difficultyClass": 10,
         "outcomeSuccessNode": "event3_vault_dust",
-        "outcomeFailNode": "event3_vault_shown_out"
+        "outcomeFailNode": "event3_vault_shown_out",
+        "effects": {
+          "run_history_fail": "Searched Sorne's vault for what was missing, and found nothing to go on"
+        }
       },
       {
         "id": "vault_ask_face",
@@ -446,7 +449,8 @@
         "effects": {
           "npc.sorne.trust": 1,
           "world_flags.schism_lied_for_sorne": true,
-          "run_history": "Lied to Inquisitor Rane on Relic-Keeper Sorne's behalf"
+          "run_history": "Lied to Inquisitor Rane on Relic-Keeper Sorne's behalf",
+          "run_history_fail": "Lied to Inquisitor Rane on Relic-Keeper Sorne's behalf, and he did not believe it"
         }
       },
       {
@@ -576,14 +580,15 @@
         "effects": {
           "npc.sorne.trust": 1,
           "world_flags.schism_finder_struck": true,
-          "run_history": "Tried to trap a hired searcher in the Sun Temple's oil vault"
+          "run_history": "Tried to trap a hired searcher in the Sun Temple's oil vault",
+          "run_history_fail": "Tried to trap a hired searcher in the Sun Temple's oil vault, and was knocked down"
         }
       },
       {
         "id": "night_door",
         "label": "Go down behind him, back to the shelves, and do not move",
         "preview": "No skill in it. Only how much you can take.",
-        "aftermath": "He turns with the lantern and finds you standing in front of the shelves with your arms out, like someone keeping geese off a garden.\n\nHe hits you. He does it twice, in the body, with skill, and you fold a little and stay where you are. He looks at you. He looks at the stair. He is weighing a great deal against two shillings.\n\nThen the cough takes him. He sits down on the bottom step with the lantern between his boots, and that is the end of it.",
+        "aftermath": "He turns with the lantern and finds you standing in front of the shelves with your arms out, like someone keeping geese off a garden.\n\nHe hits you. He does it twice, in the body, with skill, and you fold a little and stay where you are. He looks at you. He looks at the stair. He is weighing a great deal against two silver.\n\nThen the cough takes him. He sits down on the bottom step with the lantern between his boots, and that is the end of it.",
         "aftermathFailure": "He turns with the lantern and finds you standing in front of the shelves with your arms out, like someone keeping geese off a garden.\n\nHe hits you. He does it twice, in the body, with skill, and the second one takes your legs away. You go down among the tags and strings. He steps over you without unkindness, as you might step over a sleeper, and you hear him going along the shelves.",
         "requiredAttribute": "constitution",
         "difficultyClass": 10,
@@ -592,7 +597,8 @@
         "effects": {
           "npc.sorne.trust": 1,
           "world_flags.schism_finder_struck": true,
-          "run_history": "Stood between a hired searcher and the relics of the Sun Temple"
+          "run_history": "Stood between a hired searcher and the relics of the Sun Temple",
+          "run_history_fail": "Stood between a hired searcher and the relics of the Sun Temple, and was beaten aside"
         }
       },
       {
@@ -607,7 +613,7 @@
   {
     "sceneId": "event3_finder_caught",
     "illustrationId": null,
-    "narrative": "Sorne comes down the stair in a nightshirt and a carter's coat, with a lamp, and looks first at the shelves. They look for some time. Then they look at the man on the bottom step.\n\nHe is perhaps twenty-five. Sitting down, with the fight gone out of him, he is mostly elbows.\n\n@Sorne: What were you told it looked like?\n\n@Soldier: Gold. Round. A yard across. Serjeant said two shillings, and my name off the book.\n\n@Sorne: Which book?\n\n@Soldier: There's one for them as came home early.\n\nHe says it to his boots. His name is Nol Garrow, he says. He was at the fords. He does not say he ran. He says he walked, a long way, in the wrong direction, and when he stopped walking he was at the north gate.\n\nSorne goes to the slope desk and turns the ledger toward him and holds the lamp over one line.\n\n@Sorne: Can you read?\n\n@Garrow: Some.\n\n@Sorne: Then what does that say?\n\nHis lips move. _Item, gold, run, one lump. Sold, for barley. Eleven winters._\n\n@Sorne: Have you eaten in my kitchen?\n\n@Garrow: Yesterday. And the day before.\n\n@Sorne: Then you have had your share of the Sun's Face, haven't you? Was it worth two shillings?\n\nHe stares at the line. He begins, horribly, to laugh, and it turns into the cough, and Sorne holds the lamp and waits for him to finish. They look at you over his bent head, to see what you will do with a person once he is beaten.",
+    "narrative": "Sorne comes down the stair in a nightshirt and a carter's coat, with a lamp, and looks first at the shelves. They look for some time. Then they look at the man on the bottom step.\n\nHe is perhaps twenty-five. Sitting down, with the fight gone out of him, he is mostly elbows.\n\n@Sorne: What were you told it looked like?\n\n@Soldier: Gold. Round. A yard across. Serjeant said two silver, and my name off the book.\n\n@Sorne: Which book?\n\n@Soldier: There's one for them as came home early.\n\nHe says it to his boots. His name is Nol Garrow, he says. He was at the fords. He does not say he ran. He says he walked, a long way, in the wrong direction, and when he stopped walking he was at the north gate.\n\nSorne goes to the slope desk and turns the ledger toward him and holds the lamp over one line.\n\n@Sorne: Can you read?\n\n@Garrow: Some.\n\n@Sorne: Then what does that say?\n\nHis lips move. _Item, gold, run, one lump. Sold, for barley. Eleven winters._\n\n@Sorne: Have you eaten in my kitchen?\n\n@Garrow: Yesterday. And the day before.\n\n@Sorne: Then you have had your share of the Sun's Face, haven't you? Was it worth two silver?\n\nHe stares at the line. He begins, horribly, to laugh, and it turns into the cough, and Sorne holds the lamp and waits for him to finish. They look at you over his bent head, to see what you will do with a person once he is beaten.",
     "choices": [
       {
         "id": "caught_soup",
@@ -624,7 +630,7 @@
       {
         "id": "caught_decoy",
         "label": "Point to the gilt lamp-cover. \"Give him that for the serjeant.\"",
-        "preview": "It is brass. It is round. In a bad light it is worth two shillings.",
+        "preview": "It is brass. It is round. In a bad light it is worth two silver.",
         "aftermath": "@Sorne: Do you think the Inquisitor can't tell brass?\n\nYou say you think the serjeant cannot, and the serjeant is the one who pays.\n\nSorne takes it down. It is a lamp-cover a foot across with the gilding gone in patches. They strike its tag out of the ledger with one line and write beside it, and you read over their shoulder: _given, to a man with a cough._\n\n@Garrow: Why would you?\n\n@Sorne: Why would I want you hanged for a plate?\n\nHe takes it under his smock like a stolen loaf. When he has gone Sorne stands with the pen in their hand.\n\n@Sorne: That was crooked. Have you done much of that?\n\nThey do not seem to mind the answer either way. It is dawn before you get up the stair, and somebody is sweeping.",
         "outcomeSuccessNode": "event3_lodge",
         "effects": {
@@ -686,7 +692,7 @@
         "id": "gone_ask",
         "label": "\"You let him take it. You wanted him to find something.\"",
         "preview": "There was a moment when Sorne could have hurried.",
-        "aftermath": "@Sorne: Did I?\n\nThey straighten the last tag.\n\n@Sorne: Suppose a man is sent to fetch gold, and comes back with empty hands. What happens to him? And suppose he comes back with a plate that shines. What happens then?\n\nHe gets his two shillings, you say.\n\n@Sorne: Is that such a bad use for a lamp-cover?\n\nIt is, you see, the nearest thing to warmth the keeper has. They will arrange for a stranger to be paid and then deny having done it. At the top of the stair it is grey dawn, and somebody is sweeping.",
+        "aftermath": "@Sorne: Did I?\n\nThey straighten the last tag.\n\n@Sorne: Suppose a man is sent to fetch gold, and comes back with empty hands. What happens to him? And suppose he comes back with a plate that shines. What happens then?\n\nHe gets his two silver, you say.\n\n@Sorne: Is that such a bad use for a lamp-cover?\n\nIt is, you see, the nearest thing to warmth the keeper has. They will arrange for a stranger to be paid and then deny having done it. At the top of the stair it is grey dawn, and somebody is sweeping.",
         "condition": "flags.schism_finder_struck == false",
         "outcomeSuccessNode": "event3_lodge",
         "effects": {
@@ -700,7 +706,7 @@
     "illustrationId": null,
     "narrative": "The sweeping stops when he sees you.\n\n@Bellik: You've not slept. Don't tell me you have. Come here.\n\nHis lodge is a lean-to against the last standing length of vestry wall. There is a broom-head soaking in a pail, and a second cup on the shelf, clean, and turned upside down.\n\nHe sits you on the bed and opens a horn of comfrey salve.\n\n@Bellik: Temple oil, that. Sorne lets me have a jar and thinks I don't know they know. Best thing for a bruise there is.\n\nHe looks you over as he would a floor, and works the salve in where there is a bruise and where there is none, as a man rubs down a frightened horse. He talks to the wall.\n\n@Bellik: I had the lamps. That was the under-sexton's. Forty in the nave, last thing, with the long snuffer. I did them that night. I've done them every night since, in my head, lying where you're sat. Twenty years, and I get forty every time.\n\n@Bellik: So it wasn't a lamp. So somebody came over the east wall with fire. You see that. It has to be that. Because if nobody came over the wall.\n\nHe does not finish. He turns the clean cup right way up, looks at it, and turns it over again.\n\nOutside, the young men are coming in, early. One has a chain over his shoulder, still blue from the smith. For the gate, Master Thorne. To hang it right.\n\nHe does not go out to them yet.",
     "narrativeVariants": {
-      "flags.sun_temple_destroyed == true": "The sweeping stops when he sees you.\n\n@Bellik: You've not slept. Don't tell me you have. Come here.\n\nHis lodge is a lean-to against the last standing length of vestry wall. There is a broom-head soaking in a pail, and a second cup on the shelf, clean, and turned upside down.\n\nHe sits you on the bed and opens a horn of comfrey salve.\n\n@Bellik: Temple oil, that. Sorne lets me have a jar and thinks I don't know they know. Best thing for a bruise there is.\n\nHe looks you over as he would a floor, and works the salve in where there is a bruise and where there is none, as a man rubs down a frightened horse. He talks to the wall.\n\n@Bellik: I had the gate. Under-sexton's, after dusk. He came at lamp-lighting, alone. I knew him. My own mother had his face on a ha'penny print over the hob. He said, civil, he had business with the house. So I drew the bolt, and held the gate, and he thanked me.\n\n@Bellik: He did kneel. That's true, what they chalk up. A long while, where the small-gifts are now. Then he got up and did it.\n\n@Bellik: So somebody had told him lies about this house. Somebody sent him. It has to be that. If nobody sent him, then a good man looked at this place, and knelt, and made up his own mind. And I opened the gate.\n\nHe turns the clean cup right way up, looks at it, and turns it over again.\n\nOutside, the young men are coming in, early. One has a chain over his shoulder, still blue from the smith. For the gate, Master Thorne. To hang it right.\n\nHe does not go out to them yet."
+      "flags.sun_temple_destroyed == true": "The sweeping stops when he sees you.\n\n@Bellik: You've not slept. Don't tell me you have. Come here.\n\nHis lodge is a lean-to against the last standing length of vestry wall. There is a broom-head soaking in a pail, and a second cup on the shelf, clean, and turned upside down.\n\nHe sits you on the bed and opens a horn of comfrey salve.\n\n@Bellik: Temple oil, that. Sorne lets me have a jar and thinks I don't know they know. Best thing for a bruise there is.\n\nHe looks you over as he would a floor, and works the salve in where there is a bruise and where there is none, as a man rubs down a frightened horse. He talks to the wall.\n\n@Bellik: I had the gate. Under-sexton's, after dusk. He came at lamp-lighting, alone. I knew him. My own mother had his face on a cheap print over the hob. He said, civil, he had business with the house. So I drew the bolt, and held the gate, and he thanked me.\n\n@Bellik: He did kneel. That's true, what they chalk up. A long while, where the small-gifts are now. Then he got up and did it.\n\n@Bellik: So somebody had told him lies about this house. Somebody sent him. It has to be that. If nobody sent him, then a good man looked at this place, and knelt, and made up his own mind. And I opened the gate.\n\nHe turns the clean cup right way up, looks at it, and turns it over again.\n\nOutside, the young men are coming in, early. One has a chain over his shoulder, still blue from the smith. For the gate, Master Thorne. To hang it right.\n\nHe does not go out to them yet."
     },
     "choices": [
       {
@@ -932,9 +938,9 @@
       },
       {
         "id": "sold_give_kitchen",
-        "label": "Hold the purse out to Sorne. All thirty",
+        "label": "Hold the purse out to Sorne. All thirty (-30 Silver)",
         "preview": "It will not buy anything back. Give it anyway.",
-        "aftermath": "@Sorne: And what would I do with it? Buy another hiding place?\n\nThey look at the purse and not at you.\n\n@Sorne: The kitchen takes coin. I don't.\n\nThere is a crock by the pot where people put a copper when they have one. You empty the purse into it. It takes a long time, in the quiet, thirty separate sounds. When you look up the keeper has gone, and the cellar grate is locked. You think there is nothing behind it now that anybody wants.\n\nThere will be meat in the soup for a month. Nobody will know why.",
+        "aftermath": "@Sorne: And what would I do with it? Buy another hiding place?\n\nThey look at the purse and not at you.\n\n@Sorne: The kitchen takes coin. I don't.\n\nThere is a crock by the pot where people put a silver bit when they have one. You empty the purse into it. It takes a long time, in the quiet, thirty separate sounds. When you look up the keeper has gone, and the cellar grate is locked. You think there is nothing behind it now that anybody wants.\n\nThere will be meat in the soup for a month. Nobody will know why.",
         "condition": "gold >= 30",
         "outcomeSuccessNode": "event3_procession",
         "effects": {
@@ -965,14 +971,15 @@
         "label": "Raise a point of rite, loudly: by old custom, who may lift a small-gift?",
         "preview": "Every eye on the ground, on a question nobody can answer. If you pitch it right.",
         "aftermath": "It is the right question, because nobody knows. The custom is twenty years old and has never needed a rule.\n\nBellik turns. The Speaker turns. The dyer's girl says _the giver, surely,_ and a Sweeper says _the floor's the sexton's,_ and the Inquisitor crosses the ground toward you, because he has never in his life been able to walk past a point of rite. Where the Inquisitor looks, Coyle looks.\n\nA small grey person with a soup pot goes by behind all of them, and stoops with a grunt, as if for a dropped ladle.",
-        "aftermathFailure": "It is a good question. You ask it a shade too loudly, like someone who has a reason.\n\nBellik turns. The Speaker turns. The Inquisitor looks at you. Then, with interest, he looks at the place you are not looking at. Coyle follows his master's eyes, as he always does.\n\nA small grey person with a soup pot has just stooped among the small-gifts, with a grunt, as if for a dropped ladle.",
+        "aftermathFailure": "It is a good question. But the hall goes quiet at the wrong moment, and it carries further than you meant, like a question somebody had a reason to ask.\n\nBellik turns. The Speaker turns. The Inquisitor looks at you. Then, with interest, he looks at the place you are not looking at. Coyle follows his master's eyes, as he always does.\n\nA small grey person with a soup pot has just stooped among the small-gifts, with a grunt, as if for a dropped ladle.",
         "requiredAttribute": "intelligence",
         "difficultyClass": 10,
         "outcomeSuccessNode": "event3_box_clear",
         "outcomeFailNode": "event3_box_seen",
         "effects": {
           "npc.sorne.trust": 1,
-          "run_history": "Raised a point of rite at the Sun Temple to draw eyes off Relic-Keeper Sorne"
+          "run_history": "Raised a point of rite at the Sun Temple to draw eyes off Relic-Keeper Sorne",
+          "run_history_fail": "Raised a point of rite at the Sun Temple, but drew the Inquisitor's eye to Sorne instead"
         }
       },
       {
@@ -1146,7 +1153,8 @@
         "outcomeSuccessNode": "event3_unify_held",
         "outcomeFailNode": "event3_unify_broke",
         "effects": {
-          "run_history": "Attempted to keep the Sun Temple ruin open to every mourner"
+          "run_history": "Attempted to keep the Sun Temple ruin open to every mourner",
+          "run_history_fail": "Tried to keep the Sun Temple ruin open to every mourner, but the crowd broke apart"
         }
       },
       {
@@ -1402,7 +1410,7 @@
         "effects": {
           "world_flags.sun_temple_schism": "resolved",
           "world_flags.sun_temple_schism_outcome": "faith_abandoned",
-          "run_history": "Let the Sun Temple's grief fade without a new institution"
+          "run_history": "Walked the empty nave of the Sun Temple one last time"
         }
       },
       {
@@ -1415,7 +1423,7 @@
           "world_flags.sun_temple_schism": "resolved",
           "world_flags.sun_temple_schism_outcome": "faith_abandoned",
           "reputation.crown": 1,
-          "run_history": "Let the Sun Temple's grief fade without a new institution"
+          "run_history": "Watched the Sun Temple struck off the tithe roll at the corn-hall"
         }
       }
     ]

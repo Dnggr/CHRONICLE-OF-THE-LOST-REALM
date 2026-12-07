@@ -33,6 +33,11 @@ class Battle {
   bool routed = false;
   bool _guarding = false;
   bool _opening = false;
+
+  /// A heavy blow parried or missed leaves the enemy off balance for one
+  /// turn: it cannot set a guard, so the riposte the parry earned lands.
+  /// A predicting enemy used to brace at once and waste it.
+  bool staggered = false;
   final List<String> log = [];
 
   /// What the last action looked like, for the screen to animate:
@@ -79,9 +84,11 @@ class Battle {
   /// Enemy damage in data is written on a small scale; heroes have 100
   /// health. At 1x a bandit landing every blow took a fifth of it, so no
   /// early fight could threaten anyone. Tuned by simulating 3000 fights
-  /// per enemy: at 2x a bandit costs about a fifth of a hero's blood, a
-  /// guard a third, and the Legion can kill.
-  static double damageScale = 2.0;
+  /// per enemy. At 2x a playtester came out of a bandit fight 6 health
+  /// down; at 2.5x a bandit costs a careful fighter about 15 and a
+  /// swinger 25, a deserter a third of their blood, and the Legion or a
+  /// gate patrol kills one in five who fight them well.
+  static double damageScale = 2.5;
 
   int _d(int sides) => _random.nextInt(sides) + 1;
   int _mod(String attribute) =>
@@ -112,8 +119,9 @@ class Battle {
       // A riposte: the hero watched the last blow come and knows where
       // the gap is. It hits harder, not only more surely.
       final riposte = opened ? 3 : 0;
-      var damage =
-          max(1, _d(8) + 2 + _fighting + hero.gear((i) => i.damage) + riposte);
+      final honed = hero.inventory.any((i) => i.endsWith('Whetstone')) ? 1 : 0;
+      var damage = max(1,
+          _d(8) + 2 + _fighting + hero.gear((i) => i.damage) + riposte + honed);
       if (roll == 20) damage *= 2;
       lastCrit = roll == 20;
       enemyHp = max(0, enemyHp - damage);
@@ -237,6 +245,7 @@ class Battle {
               move == Intent.heavy ? (damage / 4).ceil() : (damage / 2).ceil();
         }
         damage = max(1, damage);
+        if (guarded && move == Intent.heavy) staggered = true;
         hero.healthCurrent = max(0, hero.healthCurrent - damage);
         lastTaken = damage;
         log.add(switch (move) {
@@ -252,8 +261,11 @@ class Battle {
         log.add(move == Intent.heavy
             ? 'The big blow goes past you and takes $_foe with it.'
             : '$_foe attacks and you turn it aside.');
-        // A missed heavy blow leaves the enemy open.
-        if (move == Intent.heavy) _opening = true;
+        // A missed heavy blow leaves the enemy open and off balance.
+        if (move == Intent.heavy) {
+          _opening = true;
+          staggered = true;
+        }
       }
     }
     _guarding = false;
@@ -306,6 +318,14 @@ class Battle {
   /// Chooses the coming turn's move and what the hero can read of it.
   void _plan() {
     _guess = null;
+    if (staggered) {
+      // Recovering from its own swing: it can only lash out.
+      staggered = false;
+      intent = Intent.strike;
+      intentRead = true;
+      tell = _staggerTell;
+      return;
+    }
     if (frenzied) {
       intent = _d(4) == 1 ? Intent.heavy : Intent.strike;
     } else {
@@ -340,6 +360,9 @@ class Battle {
         ? (enemy.tells[intent] ?? _defaultTells[intent]!)
         : (enemy.blankTell ?? 'You cannot read what comes next.');
   }
+
+  static const _staggerTell =
+      'Off balance from that swing, guard wide open. Now.';
 
   static const _defaultTells = {
     Intent.strike: 'Weight forward. A plain attack is coming.',

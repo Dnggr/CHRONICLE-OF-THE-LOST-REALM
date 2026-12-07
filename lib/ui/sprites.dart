@@ -214,6 +214,15 @@ class Fighters {
         _dress(helm: 'O', coat: 's', trim: 'o', legs: 'o', blade: 'e')),
     'bandit': _axe.recolor(
         _dress(helm: 'K', coat: 'o', trim: 'r', legs: 'O', blade: 'E')),
+    // Big and plain: a brown coat, no helm, a club.
+    'toll_bruiser': _axe.recolor(
+        _dress(helm: 'o', coat: 'O', trim: 'K', legs: 'K', blade: 'O')),
+    // A farmer in a levy coat gone to rags.
+    'hungry_levyman': _axe.recolor(
+        _dress(helm: 'O', coat: 'e', trim: 'o', legs: 'o', blade: 'E')),
+    // Crown red over mail.
+    'gate_patrol': _spear.recolor(
+        _dress(helm: 'e', coat: 'r', trim: 'y', legs: 'K', blade: 'w')),
     'caravan_guard': _spear.recolor(
         _dress(helm: 'e', coat: 'b', trim: 'y', legs: 'B', blade: 'w')),
     'deserter': _helmed.recolor(

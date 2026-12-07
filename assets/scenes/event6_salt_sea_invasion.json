@@ -101,7 +101,7 @@
   {
     "sceneId": "event6_harbour_office",
     "illustrationId": null,
-    "narrative": "The harbor office is the only building in Brinehithe with glass in every window. Inside, a young man in a clerk's collar is ruling lines in a ledger with enormous care, so that he will not have to look at the sea.\n\n@Clerk: Deputy Clerk of Tolls. Pask. If it is about the sails, there has been a dispatch.\n\nHe has it ready. It is from the capital, eleven days old, and it has clearly been read many times, since the folds have gone soft.\n\n_Unidentified sail off the western littoral is to be entered as mercantile traffic pending tariff assessment. Local officers will refrain from alarm._\n\n@Pask: So I have entered them. Cargo declared, none. Port of origin, not stated. If they are merchants, they owe harbor dues from the moment they cross the bar.\n\nHe turns the ledger round. He has made out the bill. It is correct to the half-penny.\n\nThrough the good glass you can see the top of the shingle, where an old woman is loading children into a hay cart. The bell over the town rings twice and stops.\n\n@Pask: The elder does not wait for dispatches. She says the last one arrived the week after the second evacuation and congratulated the coast on the first.\n\nHis pen has stopped. A blot is spreading on the bill, and he watches it spread.",
+    "narrative": "The harbor office is the only building in Brinehithe with glass in every window. Inside, a young man in a clerk's collar is ruling lines in a ledger with enormous care, so that he will not have to look at the sea.\n\n@Clerk: Deputy Clerk of Tolls. Pask. If it is about the sails, there has been a dispatch.\n\nHe has it ready. It is from the capital, eleven days old, and it has clearly been read many times, since the folds have gone soft.\n\n_Unidentified sail off the western littoral is to be entered as mercantile traffic pending tariff assessment. Local officers will refrain from alarm._\n\n@Pask: So I have entered them. Cargo declared, none. Port of origin, not stated. If they are merchants, they owe harbor dues from the moment they cross the bar.\n\nHe turns the ledger round. He has made out the bill. It is correct to the last silver bit.\n\nThrough the good glass you can see the top of the shingle, where an old woman is loading children into a hay cart. The bell over the town rings twice and stops.\n\n@Pask: The elder does not wait for dispatches. She says the last one arrived the week after the second evacuation and congratulated the coast on the first.\n\nHis pen has stopped. A blot is spreading on the bill, and he watches it spread.",
     "choices": [
       {
         "id": "invasion_office_pask_beaten",
@@ -342,7 +342,8 @@
         "outcomeSuccessNode": "event6_one_plan",
         "outcomeFailNode": "event6_council_breaks",
         "effects": {
-          "run_history": "Argued the coast's factions toward a single defense"
+          "run_history": "Argued the coast's factions toward a single defense",
+          "run_history_fail": "Argued for a single defense of the coast, and the council came apart anyway"
         }
       },
       {
@@ -583,7 +584,8 @@
         "outcomeSuccessNode": "event6_blue_cord",
         "outcomeFailNode": "event6_cord_caught",
         "effects": {
-          "run_history": "Followed the blue cord to the one who left water for the coast"
+          "run_history": "Followed the blue cord to the one who left water for the coast",
+          "run_history_fail": "Followed the blue cord in the dark, until a dry tussock snapped underfoot"
         }
       },
       {
@@ -610,7 +612,8 @@
         "outcomeFailNode": "event6_chain_hurt",
         "effects": {
           "reputation.commonfolk": 1,
-          "run_history": "Helped Torvald's crews raise the harbor chain during the raids"
+          "run_history": "Helped Torvald's crews raise the harbor chain during the raids",
+          "run_history_fail": "Put a back into the harbor chain's north capstan, until the pawl slipped"
         }
       },
       {
@@ -630,7 +633,7 @@
   {
     "sceneId": "event6_yannic_map",
     "illustrationId": null,
-    "narrative": "He counts your gold twice, bites one piece from habit, and unrolls the chart on his handcart with a flourish.\n\nIt is beautiful. That is the first, unwelcome thing. It is drawn on something finer than vellum, in three inks, and every sounding in the bay is on it. The bar. The causeway, with the hours it dries written beside it in a script you cannot read but can count. Whoever made this sat off this coast for a month with a lead-line and a great deal of patience.\n\nThere are two marks on it in red. One is on the south horn. One is on the north. They are the same mark.\n\n@Yannic: You see why the telling was half price. It is not which village. It is both. Nobody likes that, so I discount it.\n\nHe begins loading his cart again. Among the salvage you notice a bundle of the raiders' own short spears, tied with a crown quartermaster's tally-tag.\n\n@Yannic: Do not look at me like that. The crown has no spears. I have spears. Where I got them is a matter between me and the tide.\n\n@Yannic: I intend to be the one soul on this coast who is richer in spring than he was in autumn. Somebody ought to be. It gives the rest of you something to look forward to.\n\nBehind him the bone whistle sounds three falling notes. The longboats pull off. The big ships, finding the town already burnt, stand out to sea again, and the chain comes up dripping across an empty harbor mouth, an hour late.",
+    "narrative": "He counts your silver twice, bites one piece from habit, and unrolls the chart on his handcart with a flourish.\n\nIt is beautiful. That is the first, unwelcome thing. It is drawn on something finer than vellum, in three inks, and every sounding in the bay is on it. The bar. The causeway, with the hours it dries written beside it in a script you cannot read but can count. Whoever made this sat off this coast for a month with a lead-line and a great deal of patience.\n\nThere are two marks on it in red. One is on the south horn. One is on the north. They are the same mark.\n\n@Yannic: You see why the telling was half price. It is not which village. It is both. Nobody likes that, so I discount it.\n\nHe begins loading his cart again. Among the salvage you notice a bundle of the raiders' own short spears, tied with a crown quartermaster's tally-tag.\n\n@Yannic: Do not look at me like that. The crown has no spears. I have spears. Where I got them is a matter between me and the tide.\n\n@Yannic: I intend to be the one soul on this coast who is richer in spring than he was in autumn. Somebody ought to be. It gives the rest of you something to look forward to.\n\nBehind him the bone whistle sounds three falling notes. The longboats pull off. The big ships, finding the town already burnt, stand out to sea again, and the chain comes up dripping across an empty harbor mouth, an hour late.",
     "choices": [
       {
         "id": "invasion_map_maren",
@@ -792,7 +795,7 @@
         "id": "invasion_north_eat",
         "label": "Eat standing, with the rest of them, and watch the harbor mouth",
         "preview": "Sixty boats in. One not.",
-        "aftermath": "The herring is the color of an old penny and comes apart in your fingers. You eat it looking seaward, because everyone is.\n\nIneke eats two and puts a third in her pocket.\n\n@Ineke: Colm Ansty. That is who is out. He owes me for a sail. I have told his wife I shall want it by Friday, so that she will think I expect him.\n\nThe light goes. Nobody sits.",
+        "aftermath": "The herring is the color of old brass and comes apart in your fingers. You eat it looking seaward, because everyone is.\n\nIneke eats two and puts a third in her pocket.\n\n@Ineke: Colm Ansty. That is who is out. He owes me for a sail. I have told his wife I shall want it by Friday, so that she will think I expect him.\n\nThe light goes. Nobody sits.",
         "outcomeSuccessNode": "event6_ebb",
         "effects": {
           "reputation.commonfolk": 1,
@@ -989,7 +992,7 @@
         "effects": {
           "health": 5,
           "reputation.commonfolk": 1,
-          "run_history": "Had counsel and chestnuts from Mara Dain by way of the coast levy"
+          "run_history": "Had counsel and chestnuts from Wenna Dain by way of the coast levy"
         }
       },
       {
@@ -1141,7 +1144,8 @@
         "outcomeFailNode": "event6_under",
         "effects": {
           "reputation.commonfolk": 2,
-          "run_history": "Stood in the surf at Cairnwake and handed sixty-three children into the boats"
+          "run_history": "Stood in the surf at Cairnwake and handed sixty-three children into the boats",
+          "run_history_fail": "Handed children up into the boats at Cairnwake, until a big sea came in"
         }
       },
       {
@@ -1201,7 +1205,8 @@
         "outcomeFailNode": "event6_under",
         "effects": {
           "reputation.commonfolk": 2,
-          "run_history": "Swam the tow line across burning water to drag the Northwatch fleet clear"
+          "run_history": "Swam the tow line across burning water to drag the Northwatch fleet clear",
+          "run_history_fail": "Swam the tow line out across burning water at Northwatch, and came up under the fire"
         }
       },
       {

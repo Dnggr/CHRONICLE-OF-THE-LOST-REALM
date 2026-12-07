@@ -25,10 +25,10 @@
   {
     "sceneId": "chapter1_harvest_meet_mira",
     "illustrationId": null,
-    "narrative": "A woman is fighting a losing battle with a fence post, swearing at it like it can be shamed into standing straight. She looks up when your shadow crosses her, sizes you up in about a second, and goes back to the post.\n\n@Mira: You're not from around here. Good. Means you probably don't owe anybody money in this village yet.\n\nShe nods at the post. _It's not going to hold itself._",
+    "narrative": "A woman is fighting a losing battle with a fence post, swearing at it like it can be shamed into standing straight. She looks up when your shadow crosses her, sizes you up in about a second, and goes back to the post.\n\n@Mira: You're not from around here. Good. Means you probably don't owe anybody money in this village yet. I'm Mira Talbot, and this is my fence, for now.\n\nShe nods at the post. _It's not going to hold itself._",
     "narrativeVariants": {
-      "origin.civilian == true": "A woman is fighting a losing battle with a fence post, swearing at it like it can be shamed into standing straight. She looks up when your shadow crosses her - and something in your bearing makes her relax half a step.\n\n@Mira: You've got farm hands. I can tell. Good - means you probably know a stubborn post when you see one.\n\nShe nods at it. _It's not going to hold itself._",
-      "origin.royal == true": "A woman is fighting a losing battle with a fence post, swearing at it like it can be shamed into standing straight. She catches sight of the signet at your hand and her whole posture changes - wary, not impressed.\n\n@Mira: A lord's get, out here? Don't tell me House Aldric's come to collect taxes on a fence post.\n\nShe doesn't smile. _It's not going to hold itself, in case you were only here to watch._"
+      "origin.civilian == true": "A woman is fighting a losing battle with a fence post, swearing at it like it can be shamed into standing straight. She looks up when your shadow crosses her - and something in your bearing makes her relax half a step.\n\n@Mira: You've got farm hands. I can tell. Good - means you probably know a stubborn post when you see one. Mira Talbot. Grab the other side.\n\nShe nods at it. _It's not going to hold itself._",
+      "origin.royal == true": "A woman is fighting a losing battle with a fence post, swearing at it like it can be shamed into standing straight. She catches sight of the signet at your hand and her whole posture changes - wary, not impressed.\n\n@Mira: A lord's get, out here? Don't tell me House Aldric's come to collect taxes on a fence post. I'm Mira Talbot, if you're writing it down.\n\nShe doesn't smile. _It's not going to hold itself, in case you were only here to watch._"
     },
     "choices": [
       {
@@ -39,7 +39,8 @@
         "outcomeSuccessNode": "chapter1_harvest_fence_fixed",
         "outcomeFailNode": "chapter1_harvest_fence_failed",
         "effects": {
-          "run_history": "Helped Mira Talbot mend a fence"
+          "run_history": "Properly mended Mira Talbot's fence",
+          "run_history_fail": "Made Mira Talbot's fence worse trying to help"
         }
       },
       {
@@ -56,22 +57,23 @@
     "sceneId": "chapter1_harvest_fence_fixed",
     "illustrationId": null,
     "narrative": "Between the two of you, the post goes in clean on the second heave, packed earth tamped tight around its base. Mira tests it with a shove that would have dropped it an hour ago. It doesn't move.\n\nShe doesn't thank you in words. She just stops fighting the fence and looks at you properly for the first time - like the post was never really the thing she needed help with, and you passing this small test means she can stop pretending it was.\n\n@Mira: Huh. All right. You can stay long enough to hear the actual problem, then.",
-    "choices": [{"id":"fence_fixed_continue","label":"Ask her what the actual problem is","outcomeSuccessNode":"chapter1_harvest_mira_secret","effects":{"npc.mira_talbot.trust":2,"run_history":"Properly mended Mira Talbot's fence"}}]
+    "choices": [{"id":"fence_fixed_continue","label":"Ask her what the actual problem is","outcomeSuccessNode":"chapter1_harvest_mira_secret","effects":{"npc.mira_talbot.trust":2}}]
   },
   {
     "sceneId": "chapter1_harvest_fence_failed",
     "illustrationId": null,
     "narrative": "The post slips sideways on your second heave and lands harder than either of you meant, taking a chunk of the rail with it. Mira watches it fall with the flat expression of someone recalculating how much worse her afternoon just got.\n\n@Mira: Right. Not a farm hand, then. Fine. Sit down before you break something that costs more than a fence.\n\nShe doesn't say it unkindly. She also doesn't offer to try again.",
-    "choices": [{"id":"fence_failed_continue","label":"Sit, and ask her what's really wrong","outcomeSuccessNode":"chapter1_harvest_mira_secret","effects":{"run_history":"Made Mira Talbot's fence worse trying to help"}}]
+    "choices": [{"id":"fence_failed_continue","label":"Sit, and ask her what's really wrong","outcomeSuccessNode":"chapter1_harvest_mira_secret","effects":{}}]
   },
   {
     "sceneId": "chapter1_harvest_mira_secret",
     "illustrationId": null,
-    "narrative": "Mira wipes her hands on her trousers and finally stops pretending the fence is the problem.\n\n@Mira: Fields have been bad since spring. Not the kind of bad you fix with better weather. And I've been - \n\nShe stops herself.\n\n@Mira: I've been taking grain from Old Ferrick's cousin's store. Small amounts. Nobody's noticed. I tell myself nobody's noticed.\n\nShe won't look at you now.\n\n@Mira: I don't need a lecture. I need to know what you're going to do about it.",
+    "narrative": "Mira wipes her hands on her trousers and finally stops pretending the fence is the problem. Perhaps it is easier to say to a stranger who will be gone by market day than to anyone who will still be here.\n\n@Mira: Fields have been bad since spring. Not the kind of bad you fix with better weather. And I've been - \n\nShe stops herself.\n\n@Mira: I've been taking grain from Old Ferrick's cousin's store. Small amounts. Nobody's noticed. I tell myself nobody's noticed.\n\nShe won't look at you now.\n\n@Mira: I don't need a lecture. I need to know what you're going to do about it.",
     "choices": [
       {
         "id": "help_confess",
         "label": "Help her confess and make it right with the neighbor",
+        "aftermath": "You go with her. She asks you to, which costs her more than the grain did.\n\nThe cousin is a heavy, slow man, and he hears the whole of it standing in his own doorway with his arms folded. When she has finished he is quiet for a long time.\n\n@The cousin: You could've asked.\n\n@Mira: I know.\n\nThey settle it on the step: she'll work it off at his harvest, sack for sack. It isn't forgiveness yet. It's the start of the arithmetic for it.",
         "outcomeSuccessNode": "chapter1_harvest_time_passes",
         "effects": {
           "npc.mira_talbot.trust": 3,
@@ -83,6 +85,7 @@
       {
         "id": "help_cover_up",
         "label": "Help her cover her tracks instead - no one needs to know",
+        "aftermath": "You help her shift the sacks to the back of her own loft, under old hay, and rake the path between the two stores so it doesn't show a trodden line. She works fast and doesn't talk.\n\nWhen it's done she thanks you, quietly, and doesn't quite look at you while she does it. Neither of you mentions that a secret kept by two people is a different thing from a secret kept by one.",
         "outcomeSuccessNode": "chapter1_harvest_time_passes",
         "effects": {
           "npc.mira_talbot.trust": 2,
@@ -94,6 +97,7 @@
       {
         "id": "report_her",
         "label": "Tell her this needs to go to the Bailiff",
+        "aftermath": "@You: This has to go to the Bailiff.\n\nShe doesn't argue. That's the worst of it. She just nods, as though you've confirmed something about strangers she always suspected, and goes back to the fence.\n\nBailiff Reyes comes out two days later, reads the charge in his flat voice, and sets a fine she can't pay for grain she has already eaten. You are thanked for your diligence. Nobody else in the village thanks you for anything.",
         "outcomeSuccessNode": "chapter1_harvest_time_passes",
         "effects": {
           "npc.mira_talbot.trust": -5,
@@ -128,7 +132,8 @@
     "choices": [
       {
         "id": "give_gold_to_village",
-        "label": "Give what gold you can spare to the village stores (-15 Silver)",
+        "label": "Give what silver you can spare to the village stores (-15 Silver)",
+        "aftermath": "You find the granary-keeper and press the coins into his hand before you can think better of it. It doesn't fill a granary. It buys two sacks of meal from the next valley, and a day's grace, and a line that moves a little faster.\n\nYou ask him to keep it quiet. He promises. He doesn't.",
         "condition": "gold >= 15",
         "outcomeSuccessNode": "chapter1_harvest_mira_check",
         "effects": {
@@ -136,12 +141,13 @@
           "world_flags.harvest_response": "gold",
           "reputation.commonfolk": 3,
           "reputation.honor": 1,
-          "run_history": "Gave gold to the village during the Harvest Failure"
+          "run_history": "Gave silver to the village during the Harvest Failure"
         }
       },
       {
         "id": "walk_past",
         "label": "This isn't your fight - walk on",
+        "aftermath": "You look at the line, and the open doors, and the empty bins behind them, and keep walking. Nobody calls after you. A child at the back of the line watches you go the whole way to the end of the street.",
         "outcomeSuccessNode": "chapter1_harvest_mira_check",
         "effects": {
           "world_flags.harvest_response": "ignored",
@@ -152,6 +158,7 @@
       {
         "id": "harvest_wanderer_route",
         "label": "Map a safer road for families seeking food elsewhere",
+        "aftermath": "You spend the evening with a stub of charcoal and the back of a feed sack, drawing what you know: the drovers' road over the hill, the farms that still had grain when you passed, the river crossings that are safe in this weather and the ones that only look it. Three families take copies before dark. One woman makes you draw it twice, slower, so she can learn it by heart.",
         "condition": "origin.wanderer == true",
         "outcomeSuccessNode": "chapter1_harvest_mira_check",
         "effects": {
@@ -163,6 +170,7 @@
       {
         "id": "harvest_civilian_route",
         "label": "Organize the households into a fair shared ration",
+        "aftermath": "You stand on an upturned crate and do the dull thing: count the households, count the sacks, and do the sum out loud where everyone can hear it. Nobody likes the answer. But it is the same answer for everyone, and you chalk each family's share on the granary door where the whole line can see it.",
         "condition": "origin.civilian == true",
         "outcomeSuccessNode": "chapter1_harvest_mira_check",
         "effects": {
@@ -175,6 +183,7 @@
       {
         "id": "harvest_royal_route",
         "label": "Use House Aldric's seal to requisition emergency grain",
+        "aftermath": "You write the order in your own hand, seal it with the signet you have kept hidden since court, and send a boy running with it to the crown storehouse at the crossroads. The granary-keeper turns the wax toward the light and goes very quiet. He has never seen that seal anywhere but on a coin.",
         "condition": "origin.royal == true",
         "outcomeSuccessNode": "chapter1_harvest_mira_check",
         "effects": {
@@ -193,7 +202,8 @@
         "outcomeSuccessNode": "chapter1_harvest_elf_ward_success",
         "outcomeFailNode": "chapter1_harvest_elf_ward_fail",
         "effects": {
-          "run_history": "Attempted an old ward against the valley blight"
+          "run_history": "Successfully warded the village fields against the blight",
+          "run_history_fail": "Failed to ward the village fields against the blight"
         }
       },
       {
@@ -205,7 +215,8 @@
         "outcomeSuccessNode": "chapter1_harvest_dwarf_mill_success",
         "outcomeFailNode": "chapter1_harvest_dwarf_mill_fail",
         "effects": {
-          "run_history": "Repaired the village mill during the Harvest Failure"
+          "run_history": "Successfully repaired the village mill",
+          "run_history_fail": "Broke the village mill further while trying to repair it"
         }
       },
       {
@@ -217,12 +228,14 @@
         "outcomeSuccessNode": "chapter1_harvest_vampire_compel_success",
         "outcomeFailNode": "chapter1_harvest_vampire_compel_fail",
         "effects": {
-          "run_history": "Attempted to compel a grain hoarder to open his stores"
+          "run_history": "Compelled a hoarder into opening his private grain stores",
+          "run_history_fail": "Failed to compel a hoarder and was recognized for what you are"
         }
       },
       {
         "id": "harvest_mercenary_route",
         "label": "Guard the granary through the night against desperate raiders",
+        "aftermath": "You take the night watch at the granary door with a lantern, a stool, and your sword across your knees where everybody can see it. Twice, shapes come down the lane in the dark. Twice they see the lantern, and you, and think better of it. In the morning your back aches and the bins are as full as they were, which is not very.",
         "condition": "origin.mercenary == true",
         "outcomeSuccessNode": "chapter1_harvest_mira_check",
         "effects": {
@@ -238,46 +251,46 @@
     "sceneId": "chapter1_harvest_elf_ward_success",
     "illustrationId": null,
     "narrative": "The old rite comes back to you like a half-remembered song - you draw the ward-lines your people used a hundred blights ago, and the soil beneath them cools, visibly, like a fever breaking under a cold cloth. The farmers watching don't fully understand what they've seen. They understand enough to go quiet.\n\nAn old woman touches the warded earth with two fingers, then touches her own chest, an old gesture you haven't seen a human make in decades.",
-    "choices": [{"id":"elf_ward_success_continue","label":"Leave the ward to hold what it can","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"elf_ward_success","reputation.commonfolk":2,"run_history":"Successfully warded the village fields against the blight"}}]
+    "choices": [{"id":"elf_ward_success_continue","label":"Leave the ward to hold what it can","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"elf_ward_success","reputation.commonfolk":2}}]
   },
   {
     "sceneId": "chapter1_harvest_elf_ward_fail",
     "illustrationId": null,
     "narrative": "The rite resists you - too many centuries between the last time it was taught properly and this attempt, patched together from fragments. The ward-lines flare once, weakly, and fade before they finish forming. The soil stays exactly as sick as it was.\n\nA farmer who'd been watching with real hope looks away first, embarrassed for you both. You've cost them nothing but time, but time is the one thing this valley doesn't have to spare.",
-    "choices": [{"id":"elf_ward_fail_continue","label":"Leave before the failed ritual becomes the story they tell","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"elf_ward_fail","run_history":"Failed to ward the village fields against the blight"}}]
+    "choices": [{"id":"elf_ward_fail_continue","label":"Leave before the failed ritual becomes the story they tell","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"elf_ward_fail"}}]
   },
   {
     "sceneId": "chapter1_harvest_dwarf_mill_success",
     "illustrationId": null,
     "narrative": "The crack in the mill's grinding wheel is old and stubborn, but so are you. It takes an hour of careful work with tools that weren't quite meant for this stone, and then the wheel turns true again, grinding what little grain remains without wasting a scrap of it to the crack's uneven bite.\n\nThe miller runs his palm along the repaired seam like he's checking it's real. @Miller: That's a season's worth of spoilage, stopped. I don't know how to thank a stranger for that kind of thing.",
-    "choices": [{"id":"dwarf_mill_success_continue","label":"Tell him the thanks isn't necessary","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"dwarf_mill_success","reputation.commonfolk":2,"run_history":"Successfully repaired the village mill"}}]
+    "choices": [{"id":"dwarf_mill_success_continue","label":"Tell him the thanks isn't necessary","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"dwarf_mill_success","reputation.commonfolk":2}}]
   },
   {
     "sceneId": "chapter1_harvest_dwarf_mill_fail",
     "illustrationId": null,
     "narrative": "The crack runs deeper than it looked, and your third strike splits it clean through instead of closing it. The wheel judders to a stop, worse off than when you started. The miller doesn't shout. He just sits down heavily on an overturned bucket and stares at what's left of his livelihood.\n\n@Miller: Well. Guess we grind what we can by hand, then. Guess we find out how much that even is.",
-    "choices": [{"id":"dwarf_mill_fail_continue","label":"Leave the miller to the wreckage you made worse","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"dwarf_mill_fail","reputation.commonfolk":-1,"run_history":"Broke the village mill further while trying to repair it"}}]
+    "choices": [{"id":"dwarf_mill_fail_continue","label":"Leave the miller to the wreckage you made worse","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"dwarf_mill_fail","reputation.commonfolk":-1}}]
   },
   {
     "sceneId": "chapter1_harvest_vampire_compel_success",
     "illustrationId": null,
     "narrative": "The hoarder's eyes go distant and pliable the moment you catch them, and hold. He unlocks his private stores himself, hands steady, voice flat, and doesn't remember afterward that he ever wanted to keep them locked. By the time the compulsion fades, the grain is already being carried out in sacks, and there's no version of events left for him to object to.\n\nNo one in the village will ever know exactly what happened in that storeroom. You will.",
-    "choices": [{"id":"vampire_compel_success_continue","label":"Let the grain move without your name attached to it","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"vampire_compel_success","reputation.commonfolk":1,"reputation.infamy":1,"run_history":"Compelled a hoarder into opening his private grain stores"}}]
+    "choices": [{"id":"vampire_compel_success_continue","label":"Let the grain move without your name attached to it","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"vampire_compel_success","reputation.commonfolk":1,"reputation.infamy":1}}]
   },
   {
     "sceneId": "chapter1_harvest_vampire_compel_fail",
     "illustrationId": null,
     "narrative": "He shakes off the pull faster than you expected - some people just do, for reasons that have nothing to do with willpower and everything to do with luck - and what's left in his eyes when the moment passes isn't confusion. It's recognition. He knows exactly what you just tried to do to him.\n\n@Hoarder: Get out of my sight before I tell every soul in this village what you are.\n\nHe doesn't open the stores. He barricades them further, and he remembers your face.",
-    "choices": [{"id":"vampire_compel_fail_continue","label":"Leave before he makes good on the threat","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"vampire_compel_fail","reputation.infamy":2,"run_history":"Failed to compel a hoarder and was recognized for what you are"}}]
+    "choices": [{"id":"vampire_compel_fail_continue","label":"Leave before he makes good on the threat","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"vampire_compel_fail","reputation.infamy":2}}]
   },
   {
     "sceneId": "chapter1_harvest_mira_check",
     "illustrationId": null,
     "narrative": "Word moves fast in a village this size - about the granary, about you, about who showed up and who didn't.",
     "narrativeVariants": {
-      "flags.harvest_response == 'gold'": "Word moves fast in a village this size, and it moves fastest about coin. By evening, three separate people have thanked you for gold you gave privately - the granary-keeper wasn't quiet about where the extra came from, whatever you intended.",
+      "flags.harvest_response == 'gold'": "Word moves fast in a village this size, and it moves fastest about coin. By evening, three separate people have thanked you for silver you gave privately - the granary-keeper wasn't quiet about where the extra came from, whatever you intended.",
       "flags.harvest_response == 'ignored'": "You don't stay to watch the line at the granary. Somewhere behind you, it's still moving, still quiet, still counting on more than there is. Word moves fast in a village this size - and what it says about the stranger who walked past is not kind, and not wrong.",
-      "flags.harvest_response == 'wanderer_road'": "The families you rerouted are already gone by evening, following the safer path you marked, carrying what little they could. Word moves fast in a village this size - not about you specifically, since you're already three roads gone yourself, but about the stranger who left a map instead of a lecture.",
+      "flags.harvest_response == 'wanderer_road'": "The families you rerouted are already gone by evening, following the safer path you marked, carrying what little they could. Word moves fast in a village this size - not about you by name, since you were out on the far fields marking the way until dark, but about the stranger who left a map instead of a lecture.",
       "flags.harvest_response == 'civilian_ration'": "The ration you organized holds through the evening without a single fight over portions - a small miracle, in a village this frightened. Word moves fast in a village this size, and what it says is that someone finally treated the hunger like a problem to solve together, not alone.",
       "flags.harvest_response == 'royal_seal'": "The crown grain arrives by cart before nightfall, requisitioned on your word alone. Word moves fast in a village this size, and it carries two different reactions at once - relief at full sacks, and a wariness at exactly how easily a stranger commanded them to arrive.",
       "flags.harvest_response == 'elf_ward_success'": "The warded fields are the only ones in the valley that don't look worse by evening. Word moves fast in a village this size, and what it says is careful, half-frightened, half-grateful - the old stories about your people were apparently not only stories.",
@@ -305,11 +318,12 @@
   {
     "sceneId": "chapter1_harvest_mira_intervention",
     "illustrationId": null,
-    "narrative": "Mira finds you before you can find her. No fence post to fight this time - just her, and the particular stillness of someone who's already decided to ask for something and hates that it's come to this.\n\n@Mira: I wouldn't ask if I had anyone else to ask. The farm doesn't make it through the season without help. Real help, not gold I'll owe back double.\n\nShe waits. _She's trying very hard not to look like she's waiting._",
+    "narrative": "Mira finds you before you can find her. No fence post to fight this time - just her, and the particular stillness of someone who's already decided to ask for something and hates that it's come to this.\n\n@Mira: I wouldn't ask if I had anyone else to ask. The farm doesn't make it through the season without help. Real help, not silver I'll owe back double.\n\nShe waits. _She's trying very hard not to look like she's waiting._",
     "choices": [
       {
         "id": "personally_intervene",
         "label": "Give her what she needs, no strings attached (-20 Silver)",
+        "aftermath": "You count it out into her cupped hands, and she watches every coin land as if it might bite.\n\n@Mira: I'll pay it back.\n\n@You: You won't. That's the point.\n\nShe opens her mouth to argue, shuts it again, and knots the coins into a corner of her shawl. Seed grain, a sack of meal, a month's grace on the rent. She doesn't say thank you. She squeezes your wrist once, hard, which you understand is the same thing.",
         "condition": "gold >= 20",
         "outcomeSuccessNode": "chapter1_harvest_end",
         "effects": {
@@ -336,6 +350,7 @@
       {
         "id": "cant_afford_it",
         "label": "Tell her honestly you can't afford to help further",
+        "aftermath": "@You: I'd help if I could. I can't. Not with money.\n\nShe takes it better than you expected, and worse than she lets on.\n\n@Mira: Honest, at least. That's rarer than silver round here.\n\nYou hear later that she got through the winter on one meal a day and a debt to the miller, and that she doesn't talk about it.",
         "outcomeSuccessNode": "chapter1_harvest_end",
         "effects": {
           "npc.mira_talbot.trust": 1,

@@ -85,8 +85,10 @@ class SceneLogEntry {
   /// state the hero is in (see NpcMind). Scene markup.
   final String? observation;
 
-  /// The dice, if the player got here by a stat check.
-  final StatCheckResult? check;
+  /// The dice rolled for [chosenLabel], if it was a stat check. Kept on
+  /// the answered entry so the roll reads before its outcome; it used to
+  /// sit atop the next scene, after the success or failure text.
+  StatCheckResult? check;
 
   SceneLogEntry({
     required this.sceneId,
@@ -96,6 +98,5 @@ class SceneLogEntry {
     this.chosenLabel,
     this.chosenAftermath,
     this.observation,
-    this.check,
   });
 }

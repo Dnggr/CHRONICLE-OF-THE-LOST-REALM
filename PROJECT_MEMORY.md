@@ -1116,3 +1116,46 @@ Fixes, by impact:
    across lives, Journal lines are duplicated, promised items never
    arrive (Hendrik's nail).
 Done since: random hero names no longer match NPC names.
+
+## 2026-12-07 — Playtest review 2: all five fixes done
+
+The user asked for all five fixes.
+1. Outcomes: about 205 choices that converged on a shared next scene
+   gained their own `aftermath`, written in the house voice; questions
+   are answered. Dice now show under the chosen answer, before its
+   outcome (`SceneLogEntry.check` lives on the answered entry).
+   Failure text blames circumstance, never the hero for trying, and
+   about 60 stat checks gained a written `run_history_fail`.
+2. Parry: a heavy blow parried or missed staggers the enemy
+   (`Battle.staggered`), so its next move is a plain strike with the
+   tell "Off balance…"; the riposte lands about 80% of the time.
+3. Combat: `Battle.damageScale` raised from 2.0 to 2.5 (simulated: a
+   bandit costs a careful fighter about 15, a swinger about 25). New
+   enemies in `lib/data/enemies.dart`: `toll_bruiser` (refusing the
+   toll is now a fight), `hungry_levyman` (the grain-thief fight, night
+   backdrop), `gate_patrol` (the six pikemen, no longer an instant
+   death). An optional wolf fight sits in `wanderer_intro_10`.
+4. Money: all prose says silver; gold/copper left only as metal or a
+   pot. Unpriced purchase labels gained "(-N Silver)".
+5. Continuity:
+   - Toll flags: `paid_toll` / `passed_toll_free` (plus `toll_fought`,
+     `toll_detoured`) drive event1 and the tollkeeper event's variants.
+     Going around the toll is now a real detour (DEX 11).
+   - Casswell addresses an enlisted hero as a recruit
+     (`war_joined_crown`).
+   - The chestnut seller Mara Dain is now Wenna Dain (NPC id
+     `mara_dain` kept, portrait `wenna.png`); the dead Mara is unchanged.
+   - Speaker tags are descriptive until a character is named. Mood tags
+     show only for someone met in an earlier scene, once per passage.
+     "X noticed." needs the name to have been heard.
+   - Duplicate Journal lines were removed.
+   - New keepsakes: Hendrik's Iron Nail, Mira's Bark Splinter,
+     Corenna's Twelfth Clause, Iron-Shod Cudgel (loot). A carried
+     whetstone adds 1 damage.
+Still open:
+- Instant deaths a player might expect to be fights: `event5_kings_word`
+  (draw steel for the page), `event3_chains` (hold the doorway). Left
+  as written; `barricade_banner` and `between_stand` stay deaths by
+  design.
+- An HP drop of 10 shown as -5 health in Arc II was not found in the
+  data.

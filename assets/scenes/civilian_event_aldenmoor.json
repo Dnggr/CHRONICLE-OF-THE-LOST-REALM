@@ -2,7 +2,7 @@
   {
     "sceneId": "civilian_aldenmoor_news",
     "illustrationId": null,
-    "narrative": "The letter you started at the inn never quite got finished before news overtakes it - a carter fresh off the Aldenmoor road, recognizing your face from a market day years back, stops you outright.\n\n@Carter: Same blight that's got the fields sick everywhere this season - it's reached your valley too. Heard it from your Elder Maren's own courier, matter of fact. Didn't want to be the one telling you, but better from me than not at all.",
+    "narrative": "Whatever you meant to tell Aldenmoor in a letter, news gets there first, from the other direction - a carter fresh off the Aldenmoor road, recognizing your face from a market day years back, stops you outright.\n\n@Carter: Same blight that's got the fields sick everywhere this season - it's reached your valley too. Heard it from your Elder Maren's own courier, matter of fact. Didn't want to be the one telling you, but better from me than not at all.",
     "choices": [
       {
         "id": "aldenmoor_news_alarmed",
@@ -10,7 +10,8 @@
         "outcomeSuccessNode": "civilian_aldenmoor_dilemma",
         "effects": {
           "run_history": "Reacted with immediate alarm to news of blight reaching Aldenmoor"
-        }
+        },
+        "aftermath": "Your stomach drops before your mind has caught up. Nessa in the east field. Your mother counting what's left in the pantry.\n\n@You: How bad? When?\n\n@Carter: Bad enough that Maren's sending couriers. That's all I know. I'm sorry.\n\nHe means it. It doesn't help."
       },
       {
         "id": "aldenmoor_news_measured",
@@ -18,7 +19,8 @@
         "outcomeSuccessNode": "civilian_aldenmoor_dilemma",
         "effects": {
           "run_history": "Asked measured questions about the blight reaching Aldenmoor"
-        }
+        },
+        "aftermath": "You make yourself ask it properly. Which fields, since when, how far it's spread.\n\n@Carter: East side first, the courier said. Low ground. Yellowing at the root, same as everywhere. Maren's got folk pulling the worst of it, but they're short of hands.\n\nIt's not good news. It's at least news you can think with."
       },
       {
         "id": "aldenmoor_news_guilty",
@@ -27,7 +29,8 @@
         "effects": {
           "reputation.honor": 1,
           "run_history": "Felt guilt for having left Aldenmoor before this news arrived"
-        }
+        },
+        "aftermath": "Under the worry there's something smaller and meaner: you left, and the trouble came anyway, as if it had been waiting for the door to close.\n\nIt makes no sense. You know it makes no sense. The carter sees something in your face and looks away to give you a moment, which is kind of him."
       }
     ]
   },
@@ -56,7 +59,7 @@
       },
       {
         "id": "dilemma_send_word",
-        "label": "Send word and coin ahead to Aldenmoor, and continue on yourself",
+        "label": "Send word and coin ahead to Aldenmoor, and continue on yourself (-10 Silver)",
         "outcomeSuccessNode": "civilian_send_word_01",
         "effects": {
           "gold": -10,
@@ -76,17 +79,13 @@
         "id": "return_go_aveline_first",
         "label": "Go straight to your mother's house first",
         "outcomeSuccessNode": "civilian_return_aveline",
-        "effects": {
-          "run_history": "Went straight to Aveline's house upon returning to Aldenmoor"
-        }
+        "effects": {}
       },
       {
         "id": "return_go_maren_first",
         "label": "Find Elder Maren first - she'll know the actual scope of the trouble",
         "outcomeSuccessNode": "civilian_return_maren",
-        "effects": {
-          "run_history": "Sought out Elder Maren first upon returning to Aldenmoor"
-        }
+        "effects": {}
       },
       {
         "id": "return_walk_fields_first",
@@ -139,9 +138,7 @@
         "id": "fields_continue",
         "label": "Go find your family, the scope of it now painfully clear",
         "outcomeSuccessNode": "civilian_return_convergence",
-        "effects": {
-          "run_history": "Personally assessed the damage to Aldenmoor's fields"
-        }
+        "effects": {}
       }
     ]
   },
@@ -154,18 +151,14 @@
         "id": "convergence_organize_valley",
         "label": "Organize the valley like any shared crisis - fair shares, shared labor",
         "outcomeSuccessNode": "civilian_aldenmoor_organize",
-        "effects": {
-          "run_history": "Organized Aldenmoor's response to the blight collectively"
-        }
+        "effects": {}
       },
       {
         "id": "convergence_use_road_knowledge",
         "label": "Use what you've already learned on the road about this exact blight",
         "condition": "flags.harvest_cause_known == true",
         "outcomeSuccessNode": "civilian_aldenmoor_knowledge",
-        "effects": {
-          "run_history": "Applied road-learned knowledge of the blight to help Aldenmoor"
-        }
+        "effects": {}
       },
       {
         "id": "convergence_honest_uncertain",
@@ -223,8 +216,7 @@
         "label": "Stay, and figure it out together, one honest step at a time",
         "outcomeSuccessNode": "civilian_aldenmoor_joss_visit",
         "effects": {
-          "reputation.honor": 2,
-          "run_history": "Chose honesty with Nessa over false comfort"
+          "reputation.honor": 2
         }
       }
     ]
@@ -240,7 +232,8 @@
         "outcomeSuccessNode": "civilian_aldenmoor_resolution",
         "effects": {
           "run_history": "Worked alongside Joss without needing to say anything"
-        }
+        },
+        "aftermath": "You take the shovel. Joss takes the other one. You dig drainage along the low rows for the rest of the afternoon without a word, in a rhythm you learned together at twelve and apparently never forgot.\n\nWhen the light goes, he knocks his shovel against yours, once. That's the whole conversation, and it's plenty."
       },
       {
         "id": "joss_visit_acknowledge",
@@ -248,7 +241,8 @@
         "outcomeSuccessNode": "civilian_aldenmoor_resolution",
         "effects": {
           "run_history": "Openly acknowledged Joss's gladness that you'd returned"
-        }
+        },
+        "aftermath": "@You: You're glad I'm back. Say it.\n\n@Joss: I am not saying it.\n\n@You: You missed me.\n\n@Joss: I missed having someone to blame for things.\n\nHis ears go red anyway. He shoves the shovel at you, and you both dig, and he hums the whole afternoon, which he only does when he's happy."
       }
     ]
   },
@@ -283,7 +277,8 @@
         "effects": {
           "reputation.honor": 1,
           "run_history": "Chose to trust Aldenmoor's own strength over your presence"
-        }
+        },
+        "aftermath": "You think about Maren, who has seen the valley through floods and a fever winter without once raising her voice. About your mother, who has stretched worse winters than this.\n\nAldenmoor was standing before you were born. You decide, on purpose, to believe it can stand a season without you. It holds, mostly."
       },
       {
         "id": "continue_road_guilt",
@@ -291,7 +286,8 @@
         "outcomeSuccessNode": "civilian_continue_road_02",
         "effects": {
           "run_history": "Carried unresolved guilt forward after choosing not to return home"
-        }
+        },
+        "aftermath": "You don't argue with it. The guilt rides along like a stone in your boot, and you walk on it anyway.\n\nSome nights it's loud. Some mornings you forget it for an hour. You let it be there. It seems more honest than pretending it isn't."
       },
       {
         "id": "continue_road_justify",
@@ -299,7 +295,8 @@
         "outcomeSuccessNode": "civilian_continue_road_02",
         "effects": {
           "run_history": "Focused on the stranger's fields to justify not returning home"
-        }
+        },
+        "aftermath": "Someone else's sister is kneeling in someone else's yellowed field. Someone else's mother is counting a pantry.\n\nYou tell yourself that until it stops sounding like an excuse and starts sounding like a reason. It takes most of a day. By evening you almost believe it, and that's enough to keep walking."
       }
     ]
   },
@@ -328,9 +325,8 @@
         "id": "send_word_continue_immediately",
         "label": "Continue on immediately - the gesture has to be enough for now",
         "outcomeSuccessNode": "civilian_send_word_02",
-        "effects": {
-          "run_history": "Continued on immediately after sending word and coin home"
-        }
+        "effects": {},
+        "aftermath": "You watch the rider out of sight, then shoulder your pack and turn the other way. Standing there longer wouldn't make the coin travel faster.\n\nIt feels like too little. It's what you had. You walk until it's too dark to see, so you don't have to think about the difference."
       },
       {
         "id": "send_word_wait_reply",
@@ -338,7 +334,8 @@
         "outcomeSuccessNode": "civilian_send_word_02",
         "effects": {
           "run_history": "Waited briefly for a reply before continuing on"
-        }
+        },
+        "aftermath": "You take a cot at the inn and wait. You check the road at noon, again at dusk, again at first light. No reply comes. Aldenmoor is too far for one day, and you knew that before you sat down.\n\nOn the second morning you leave a note with the innkeeper saying where you've gone, and walk on."
       }
     ]
   },

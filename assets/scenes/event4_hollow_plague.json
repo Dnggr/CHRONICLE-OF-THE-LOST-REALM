@@ -192,7 +192,7 @@
   {
     "sceneId": "event4_market",
     "illustrationId": null,
-    "narrative": "There is a queue outside the apothecary's. In Withy End there has never been a queue for anything but the ferry.\n\nNella Vey serves through the half-door, one customer at a time, and chalks each new price on the lintel as it changes. Feverbark was four pence the twist on Monday. You can see Monday's price, struck through, and Tuesday's above it, struck through. A man ahead of you asks for six twists and is told he may have two.\n\n@Nella: Two. Because there are forty houses and I am able to count. And it is \"may I have,\" Master Pryce. Not \"can I get.\"\n\nThe man is a wool factor by his coat, with two loaded wagons on the causeway that should have gone south yesterday. A small boy sits on the first, wrapped in a horse blanket, holding the reins of horses that are not going anywhere. The factor pays with a coin that would buy twenty, and does not wait for his change.\n\nWhen your turn comes she looks at your purse before your face.\n\n@Nella: I have bark loose, and bark in sealed tins. Loose keeps a fortnight. A tin keeps a year and is priced accordingly. Healer Coombe wants a case of twelve for the stable. She has not the money, and has not asked.\n\nHer sleeve goes up across her mouth. It comes down.\n\n@Nella: Or I can put a single tin by with a name on it. People do, for their old ones. Understand what you would be buying. Bark must be in the body some days before the fever comes, or it is merely an expensive tea.\n\nShe chalks a new price on the lintel while she waits for you to decide.",
+    "narrative": "There is a queue outside the apothecary's. In Withy End there has never been a queue for anything but the ferry.\n\nNella Vey serves through the half-door, one customer at a time, and chalks each new price on the lintel as it changes. Feverbark was a silver bit the twist on Monday. You can see Monday's price, struck through, and Tuesday's above it, struck through. A man ahead of you asks for six twists and is told he may have two.\n\n@Nella: Two. Because there are forty houses and I am able to count. And it is \"may I have,\" Master Pryce. Not \"can I get.\"\n\nThe man is a wool factor by his coat, with two loaded wagons on the causeway that should have gone south yesterday. A small boy sits on the first, wrapped in a horse blanket, holding the reins of horses that are not going anywhere. The factor pays with a coin that would buy twenty, and does not wait for his change.\n\nWhen your turn comes she looks at your purse before your face.\n\n@Nella: I have bark loose, and bark in sealed tins. Loose keeps a fortnight. A tin keeps a year and is priced accordingly. Healer Coombe wants a case of twelve for the stable. She has not the money, and has not asked.\n\nHer sleeve goes up across her mouth. It comes down.\n\n@Nella: Or I can put a single tin by with a name on it. People do, for their old ones. Understand what you would be buying. Bark must be in the body some days before the fever comes, or it is merely an expensive tea.\n\nShe chalks a new price on the lintel while she waits for you to decide.",
     "choices": [
       {
         "id": "plague_market_case",
@@ -227,7 +227,7 @@
         "label": "Buy the case for the stable, and a tin for Hendrik besides (-35 Silver)",
         "condition": "gold >= 35",
         "preview": "Nearly everything you have.",
-        "aftermath": "@Nella: That is thirteen tins. I have nineteen. I mention it so that you know what you have done to my shelf.\n\nShe makes out two labels: one for the stable, one that reads HENDRIK, WHEELWRIGHT. Then she gives you back four pence that you did not expect.\n\n@Nella: You overpaid. I do not round up.\n\nYssa counts the twelve. Hendrik says his tastes of fence. Your purse weighs nothing at all going back down the causeway, and you find you do not much miss it.",
+        "aftermath": "@Nella: That is thirteen tins. I have nineteen. I mention it so that you know what you have done to my shelf.\n\nShe makes out two labels: one for the stable, one that reads HENDRIK, WHEELWRIGHT. Then she gives you back a silver bit that you did not expect.\n\n@Nella: You overpaid. I do not round up.\n\nYssa counts the twelve. Hendrik says his tastes of fence. Your purse weighs nothing at all going back down the causeway, and you find you do not much miss it.",
         "outcomeSuccessNode": "event4_eve",
         "effects": {
           "gold": -35,
@@ -253,7 +253,7 @@
   {
     "sceneId": "event4_water",
     "illustrationId": null,
-    "narrative": "It is two hundred and twelve paces from the sweet well to the stable. By the sixth trip you have stopped checking Fen's arithmetic.\n\nHe walks ahead with the leaking bucket held out from his leg, and tells you the doors as you pass them. He does not lower his voice. Nobody in Withy End seems to expect him to.\n\n@Fen: Widow Carse, that's the dry cough, four days. Next one's empty, they went to her brother's before the gate shut. That one with the blue step, that's two of them wet already and they've not sent for Yssa because they owe her from the summer.\n\nHe nods down the causeway toward the low end, where the houses crowd onto a wharf of black timber.\n\n@Fen: The Staithe's worst. Hob Marsh is down there mending traps and he's got it, and Dorrie doesn't know yet because he shouts up that he's fine. You can't hear a cough if a man shouts.\n\nHe is saving, he tells you, for a carter. His mother and his two sisters, to an aunt at Sallow Ferry. Nine shillings for the three of them, and he has four. He says it as he says everything, like a measurement.\n\n@Fen: Da won't be going. I've looked at him. I know what they look like when they're not going.\n\nThere is a knife on his belt. It is a good one, with a horn handle and a silver collar, a far better knife than a gravedigger's boy should own. He sees you see it, and does not move his hand to cover it.\n\nAt the stable the big water butts stand open, and the level in them has hardly risen at all.",
+    "narrative": "It is two hundred and twelve paces from the sweet well to the stable. By the sixth trip you have stopped checking Fen's arithmetic.\n\nHe walks ahead with the leaking bucket held out from his leg, and tells you the doors as you pass them. He does not lower his voice. Nobody in Withy End seems to expect him to.\n\n@Fen: Widow Carse, that's the dry cough, four days. Next one's empty, they went to her brother's before the gate shut. That one with the blue step, that's two of them wet already and they've not sent for Yssa because they owe her from the summer.\n\nHe nods down the causeway toward the low end, where the houses crowd onto a wharf of black timber.\n\n@Fen: The Staithe's worst. Hob Marsh is down there mending traps and he's got it, and Dorrie doesn't know yet because he shouts up that he's fine. You can't hear a cough if a man shouts.\n\nHe is saving, he tells you, for a carter. His mother and his two sisters, to an aunt at Sallow Ferry. Nine silver for the three of them, and he has four. He says it as he says everything, like a measurement.\n\n@Fen: Da won't be going. I've looked at him. I know what they look like when they're not going.\n\nThere is a knife on his belt. It is a good one, with a horn handle and a silver collar, a far better knife than a gravedigger's boy should own. He sees you see it, and does not move his hand to cover it.\n\nAt the stable the big water butts stand open, and the level in them has hardly risen at all.",
     "choices": [
       {
         "id": "plague_water_carry",
@@ -283,10 +283,10 @@
       },
       {
         "id": "plague_water_carter",
-        "label": "Put five shillings in his hand for the carter (-5 Silver)",
+        "label": "Put five silver in his hand for the carter (-5 Silver)",
         "condition": "gold >= 5",
         "preview": "He has four. He needs nine.",
-        "aftermath": "He looks at the coins for some time before he closes his hand.\n\n@Fen: That's the nine.\n\nHe does not say thank you. He puts down the leaking bucket, walks to the stable wall, and stands facing it with his forehead against the boards for about as long as it takes to say a short prayer. Then he comes back and picks up the bucket.\n\n@Fen: Gate's shut now, though. So it's nine shillings and nowhere to spend it. But I've got it. That's different from not.",
+        "aftermath": "He looks at the coins for some time before he closes his hand.\n\n@Fen: That's the nine.\n\nHe does not say thank you. He puts down the leaking bucket, walks to the stable wall, and stands facing it with his forehead against the boards for about as long as it takes to say a short prayer. Then he comes back and picks up the bucket.\n\n@Fen: Gate's shut now, though. So it's nine silver and nowhere to spend it. But I've got it. That's different from not.",
         "outcomeSuccessNode": "event4_eve",
         "effects": {
           "gold": -5,
@@ -313,7 +313,8 @@
         "outcomeSuccessNode": "event4_ruin_ok",
         "outcomeFailNode": "event4_ruin_bad",
         "effects": {
-          "run_history": "Entered the Drowned Chapel beyond the Withy End Staithe"
+          "run_history": "Studied the carved hands in the Drowned Chapel before touching anything",
+          "run_history_fail": "Studied the carved hands in the Drowned Chapel, and could make nothing of them"
         }
       },
       {
@@ -377,7 +378,7 @@
         "id": "plague_ruin_moss_and_jar",
         "label": "Carry the moss to Nella. And put the cracked jar in your pack first",
         "preview": "The moss for the village. The jar for you.",
-        "aftermath": "Nella weighs the moss twice and tells you it makes her batch certain, with one measure over that will only take in a body already full of bark. She locks it in a drawer.\n\nThe jar you sell that evening to Factor Pryce's carter, wrapped in your spare shirt. He gives you ten shillings and does not ask. When you unwrap it for him the crazed seal has let go a little fine dust, the colour of flour, into the folds of the linen.\n\nYou burn the shirt. It seems a small precaution, and a late one.",
+        "aftermath": "Nella weighs the moss twice and tells you it makes her batch certain, with one measure over that will only take in a body already full of bark. She locks it in a drawer.\n\nThe jar you sell that evening to Factor Pryce's carter, wrapped in your spare shirt. He gives you ten silver and does not ask. When you unwrap it for him the crazed seal has let go a little fine dust, the colour of flour, into the folds of the linen.\n\nYou burn the shirt. It seems a small precaution, and a late one.",
         "outcomeSuccessNode": "event4_eve",
         "effects": {
           "world_flags.plague_moss_gathered": true,
@@ -500,7 +501,8 @@
         "outcomeFailNode": "event4_corvin_wall",
         "effects": {
           "world_flags.plague_hollow_reaches": "outbreak",
-          "run_history": "Heard Corvin Ashby's theology of the plague"
+          "run_history": "Heard Corvin Ashby's theology of the plague",
+          "run_history_fail": "Watched Corvin Ashby preach, and could not see past the sermon"
         }
       },
       {
@@ -761,7 +763,7 @@
   {
     "sceneId": "event4_pit",
     "illustrationId": null,
-    "narrative": "The churchyard at the dry end was full by the second day, so Fen has cut a trench in the field behind it, straight and square. It is six foot deep: he is standing in it, and you cannot see his cap.\n\nThe handcart stands at the lip, its wheel still squealing as it settles. Four under the sailcloth this morning. The nearest is a big man, and Fen has put him at the end, alone, with a little more room.\n\nHe goes through pockets, without hurry. He draws off a pair of boots, good ones, and stands them on the grass. A ring comes off a knuckle with a little spit and goes into a flour sack at his belt, onto other things.\n\nThen the part nobody watches. A woman has stiffened with her arms up. Fen takes her by the wrist and the elbow, sets his knee, and does what has to be done, and it makes a sound. He folds her hands. He straightens her cap.\n\n@Fen: Da showed me that. You do it quick and you don't say sorry, because you're not, you're helping.\n\nOver the big man he tips the lime slowly, from the feet up, and stops a while before the face.\n\n@Fen: Boots don't rot for nobody. That's nine shillings, those, at Sallow Ferry. You going to say something about the sack?\n\nAt the far end there are prints in the lime, a dog's, but too big, and set too wide. Beyond the field wall something grey stands in the reeds, ribs showing. It was a drover's dog once. It watches the cart.\n\n@Fen: Blight hound. They come in off the Reaches when there's a pit. Da's bill-hook is by the wall, if you're the sort. I just dig deeper.",
+    "narrative": "The churchyard at the dry end was full by the second day, so Fen has cut a trench in the field behind it, straight and square. It is six foot deep: he is standing in it, and you cannot see his cap.\n\nThe handcart stands at the lip, its wheel still squealing as it settles. Four under the sailcloth this morning. The nearest is a big man, and Fen has put him at the end, alone, with a little more room.\n\nHe goes through pockets, without hurry. He draws off a pair of boots, good ones, and stands them on the grass. A ring comes off a knuckle with a little spit and goes into a flour sack at his belt, onto other things.\n\nThen the part nobody watches. A woman has stiffened with her arms up. Fen takes her by the wrist and the elbow, sets his knee, and does what has to be done, and it makes a sound. He folds her hands. He straightens her cap.\n\n@Fen: Da showed me that. You do it quick and you don't say sorry, because you're not, you're helping.\n\nOver the big man he tips the lime slowly, from the feet up, and stops a while before the face.\n\n@Fen: Boots don't rot for nobody. That's nine silver, those, at Sallow Ferry. You going to say something about the sack?\n\nAt the far end there are prints in the lime, a dog's, but too big, and set too wide. Beyond the field wall something grey stands in the reeds, ribs showing. It was a drover's dog once. It watches the cart.\n\n@Fen: Blight hound. They come in off the Reaches when there's a pit. Da's bill-hook is by the wall, if you're the sort. I just dig deeper.",
     "choices": [
       {
         "id": "plague_pit_hound",
@@ -850,7 +852,8 @@
         "outcomeFailNode": "event4_line_broke",
         "effects": {
           "world_flags.plague_hollow_reaches": "quarantine",
-          "run_history": "Stood at the quarantine rope across Withy End"
+          "run_history": "Stood at the quarantine rope across Withy End",
+          "run_history_fail": "Stood at the quarantine rope across Withy End"
         }
       },
       {
@@ -897,7 +900,7 @@
   {
     "sceneId": "event4_line_held",
     "illustrationId": null,
-    "narrative": "So Dorrie stays above the rope. She and Hob shout at each other across forty feet of causeway about whether he is eating, and where he has put the good gutting knife, and he says he is well, and she says she knows he is. It is the most private conversation you have ever overheard, and half of Withy End is standing in it.\n\nThe basket goes down on the peel. Tob chalks it up.\n\nBettina Grask watches all of it with her ledger shut against her chest. When the crowd has thinned she speaks, to the rope.\n\n@Bettina: I was on the line at Sallow Ferry, eight years back. My sister was below it and her little girl above. She asked me. Just to the door, she said. Just to see her through the window.\n\nHer thumb is going back and forth along the ledger's edge.\n\n@Bettina: I lifted the rope. I held it up for her, with this hand. Eleven doors, after that. I counted them. I have never told the Reeve, and I've recited article four every day since like a woman paying off a debt a penny at a time.\n\nShe looks at you then.\n\n@Bettina: You did with your mouth what I couldn't do with a rope. I'll tell you something for it. Vey finishes the physic tonight. One household's worth. Coombe is going to ask you to choose who gets it, because you'll be gone by spring and she has to live here.",
+    "narrative": "So Dorrie stays above the rope. She and Hob shout at each other across forty feet of causeway about whether he is eating, and where he has put the good gutting knife, and he says he is well, and she says she knows he is. It is the most private conversation you have ever overheard, and half of Withy End is standing in it.\n\nThe basket goes down on the peel. Tob chalks it up.\n\nBettina Grask watches all of it with her ledger shut against her chest. When the crowd has thinned she speaks, to the rope.\n\n@Bettina: I was on the line at Sallow Ferry, eight years back. My sister was below it and her little girl above. She asked me. Just to the door, she said. Just to see her through the window.\n\nHer thumb is going back and forth along the ledger's edge.\n\n@Bettina: I lifted the rope. I held it up for her, with this hand. Eleven doors, after that. I counted them. I have never told the Reeve, and I've recited article four every day since like a woman paying off a debt a coin at a time.\n\nShe looks at you then.\n\n@Bettina: You did with your mouth what I couldn't do with a rope. I'll tell you something for it. Vey finishes the physic tonight. One household's worth. Coombe is going to ask you to choose who gets it, because you'll be gone by spring and she has to live here.",
     "choices": [
       {
         "id": "plague_line_held_absolve",
@@ -1082,7 +1085,7 @@
       {
         "id": "plague_medicine_merchant",
         "label": "Take the factor's purse, and give the flask to his wagon (+35 Silver)",
-        "preview": "A sick child, a clean bill, and thirty-five in gold.",
+        "preview": "A sick child, a clean bill, and thirty-five silver.",
         "aftermath": "Pryce counts it out on the tailboard, by lantern, into your hand. He counts it honestly. Bettina writes it. _One flask. Pryce, factor. Consideration, thirty-five._ She writes the last three words very small.\n\n@Pryce: I'd do it again. I want you to know that. Any man would who had it to give.\n\nHis boy takes the first dose and makes a face at the taste. Yssa has already walked away. Nella stands a moment longer, looking at the purse, and then she too goes, and neither of them has said a word.",
         "outcomeSuccessNode": "event4_hendrik_passing",
         "effects": {
@@ -1140,7 +1143,8 @@
         "outcomeSuccessNode": "event4_crisis_turn",
         "outcomeFailNode": "event4_crisis_slip",
         "effects": {
-          "run_history": "Sat the third night of the fever with Old Hendrik"
+          "run_history": "Sat the third night of the fever with Old Hendrik",
+          "run_history_fail": "Sat the third night of the fever with Old Hendrik, and was overcome by sleep"
         }
       },
       {
@@ -1150,8 +1154,7 @@
         "aftermath": "She comes the first time, and rolls him, and goes. She comes the second time and says nothing at all, which is worse.\n\nThe third time she is at the far end of the row with both hands on a child's chest, and she looks up at you down the length of the stable and shakes her head, once.\n\nYou run back. It is forty pallets. When you get there, he is very quiet.",
         "outcomeSuccessNode": "event4_crisis_slip",
         "effects": {
-          "npc.yssa_coombe.trust": -1,
-          "run_history": "Left Old Hendrik's third night to the healer"
+          "npc.yssa_coombe.trust": -1
         }
       }
     ]
@@ -1274,7 +1277,7 @@
         "aftermath": "The gate has had a chain on it since the second day. Bettina Grask takes it off with her own hands, link by link, and lays it in the mud.\n\nThe first wagon goes through. The boy is on the seat again, pink in the face, holding the reins. He waves at you.\n\nBehind you, all down the causeway, doors are opening. Forty houses are watching a shut gate open, and you can hear them working out what it cost.",
         "outcomeSuccessNode": "event4_spreads",
         "effects": {
-          "run_history": "Sat with Old Hendrik when he died of the Hollow cough, with the factor's gold in hand"
+          "run_history": "Sat with Old Hendrik when he died of the Hollow cough, with the factor's silver in hand"
         }
       },
       {
@@ -1333,13 +1336,13 @@
   {
     "sceneId": "event4_spreads",
     "illustrationId": null,
-    "narrative": "A gate that has opened once for thirty-five in gold is not a gate any longer. It is a price.\n\nNobody says so. Nobody needs to. That night the _Patient Anne_ slips her mooring without a light and goes down the cut through the reeds, with five aboard, or four, coughing. By morning there are three handcarts gone from the dry end, pushed out along the marsh track at low water where there is no gate at all. The rope on the Staithe has been cut. Not untied. Cut, with a gutting knife, and the two ends left lying.\n\nBettina Grask stands at the gate with her ledger. She writes down each one as she learns of it: the name, the hour, the road. When she has filled the page she reads it over. Then she tears it out, and folds it in four, and puts it inside her coat.\n\n@Bettina: The Reeve will want a count. I'll give him a count. But I'll not hand him forty names to hang it on. They saw a gate open. I opened it. I signed the bill.\n\nSomebody has tied a twist of black cloth to the tailboard of the last cart. You can see it for a long way down the Capital road, getting smaller. It may have been meant as a warning to whoever meets them. It may only have been that the cloth was on the latch when they took the door for firewood.\n\nYssa Coombe does not come out to watch. She has thirty-one still on pallets, and those have not gone anywhere.\n\n@Yssa: South. That's every town between here and the Capital. Somebody ought to ride ahead and tell them.\n\nShe looks at you over the rag, and does not say who.",
+    "narrative": "A gate that has opened once for thirty-five silver is not a gate any longer. It is a price.\n\nNobody says so. Nobody needs to. That night the _Patient Anne_ slips her mooring without a light and goes down the cut through the reeds, with five aboard, or four, coughing. By morning there are three handcarts gone from the dry end, pushed out along the marsh track at low water where there is no gate at all. The rope on the Staithe has been cut. Not untied. Cut, with a gutting knife, and the two ends left lying.\n\nBettina Grask stands at the gate with her ledger. She writes down each one as she learns of it: the name, the hour, the road. When she has filled the page she reads it over. Then she tears it out, and folds it in four, and puts it inside her coat.\n\n@Bettina: The Reeve will want a count. I'll give him a count. But I'll not hand him forty names to hang it on. They saw a gate open. I opened it. I signed the bill.\n\nSomebody has tied a twist of black cloth to the tailboard of the last cart. You can see it for a long way down the Capital road, getting smaller. It may have been meant as a warning to whoever meets them. It may only have been that the cloth was on the latch when they took the door for firewood.\n\nYssa Coombe does not come out to watch. She has thirty-one still on pallets, and those have not gone anywhere.\n\n@Yssa: South. That's every town between here and the Capital. Somebody ought to ride ahead and tell them.\n\nShe looks at you over the rag, and does not say who.",
     "choices": [
       {
         "id": "plague_record_spreads",
         "label": "Watch the road, and the black cloth on it, turn south",
         "preview": "It is out. You can only see where it goes.",
-        "aftermath": "You watch until the cloth is too small to see. It takes a long while. The Hollow Reaches are very flat, and there is nothing on that road to hide a cart.\n\nIn your coat, thirty-five gold pieces sit against your ribs, and are exactly as heavy as they were.",
+        "aftermath": "You watch until the cloth is too small to see. It takes a long while. The Hollow Reaches are very flat, and there is nothing on that road to hide a cart.\n\nIn your coat, thirty-five silver pieces sit against your ribs, and are exactly as heavy as they were.",
         "outcomeSuccessNode": "event4_hendrik_aftermath",
         "effects": {
           "world_flags.plague_hollow_reaches": "resolved",
@@ -1617,7 +1620,7 @@
           "npc.mira_talbot.trust": 3,
           "world_flags.mira_coop_saved": true,
           "reputation.commonfolk": 2,
-          "run_history": "Sent gold to save a Talbot valley farmer from foreclosure"
+          "run_history": "Sent silver to save a Talbot valley farmer from foreclosure"
         }
       },
       {

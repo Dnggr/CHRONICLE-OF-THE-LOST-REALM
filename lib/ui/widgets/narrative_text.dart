@@ -67,6 +67,7 @@ class NarrativeText extends StatelessWidget {
       children: [
         ...(() {
           final widgets = <Widget>[];
+          final moodShown = <String>{};
           var revealIndex = 0;
           Widget reveal(Widget child) {
             final index = revealIndex++;
@@ -101,7 +102,11 @@ class NarrativeText extends StatelessWidget {
               widgets.add(reveal(_DialogueLine(
                 speaker: dialogueMatch.group(1)!.trim(),
                 line: dialogueMatch.group(2)!.trim(),
-                mood: moodOf?.call(dialogueMatch.group(1)!.trim()),
+                // Once per speaker per block: a mood on every line of a
+                // shouting match read as a stuck label.
+                mood: moodShown.add(dialogueMatch.group(1)!.trim())
+                    ? moodOf?.call(dialogueMatch.group(1)!.trim())
+                    : null,
                 speaking: animate,
               )));
             } else if (trimmed.isEmpty) {

@@ -324,8 +324,6 @@ class _LogEntryViewState extends State<_LogEntryView> {
               duration: const Duration(milliseconds: 520),
               child: Glint(child: _ArcTitleCard(title: arcTitle!)),
             ),
-          if (showRollBanner && entry.check != null)
-            _CheckResultBanner(result: entry.check!, animate: animateNarrative),
           if (Pictures.all[entry.sceneId] case final weather? when showPicture)
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
@@ -398,6 +396,13 @@ class _LogEntryViewState extends State<_LogEntryView> {
                         stagger: animateNarrative,
                       ),
           ),
+          // The dice first, then what they decided.
+          if (showingRecap && showRollBanner && entry.check != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child:
+                  _CheckResultBanner(result: entry.check!, animate: !isLatest),
+            ),
           if (showingRecap && entry.consequences.isNotEmpty)
             _Consequences(entry.consequences, animate: !isLatest),
           // The aftermath line only appears once the block has actually

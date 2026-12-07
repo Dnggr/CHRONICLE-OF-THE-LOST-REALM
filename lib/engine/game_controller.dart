@@ -182,7 +182,6 @@ class GameController extends ChangeNotifier {
       observation: arriving
           ? NpcMind.observe(character!, world, scene, narrative)
           : null,
-      check: arriving ? lastCheckResult : null,
       illustrationId: scene.illustrationId,
       // Frozen the instant this entry is created - see the PROBLEM/
       // SOLUTION note on SceneLogEntry.choices for why this can't just
@@ -385,6 +384,7 @@ class GameController extends ChangeNotifier {
       // filler ("The choice settles into the room...") appeared under
       // most choices and read as the story skipping; silence is honest.
       if (sceneLog.isNotEmpty) {
+        sceneLog.last.check = lastCheckResult;
         sceneLog.last.chosenAftermath = lastCheckResult?.success == false
             ? (choice.aftermathFailure ?? choice.aftermath)
             : choice.aftermath;
@@ -628,6 +628,9 @@ class _Snapshot {
         'Prince',
         'Princess'
       };
+      // Someone the hero has not yet heard named stays unnamed: "Dessa
+      // noticed." used to appear before she gave her name.
+      if (speaker != null && !hero.npcMemory.containsKey(speaker)) return;
       final name = speaker ??
           (words.length > 1 && !titles.contains(words.first)
               ? words.first

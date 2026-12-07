@@ -180,7 +180,8 @@
           "world_flags.orin_inquiry": "argued",
           "world_flags.orin_reckoned": true,
           "npc.orin_vasse.trust": 2,
-          "run_history": "Faced a crown inquiry on behalf of Field-Medic Orin Vasse"
+          "run_history": "Faced a crown inquiry on behalf of Field-Medic Orin Vasse",
+          "run_history_fail": "Argued Orin Vasse's case before a crown clerk, and the figures cut against him."
         }
       },
       {

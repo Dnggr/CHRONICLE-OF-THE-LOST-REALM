@@ -25,6 +25,7 @@
       {
         "id": "saoirse_ask_wrong",
         "label": "Ask her directly what's got her watching the road like that",
+        "aftermath": "You ask her straight out what she is watching the road for.\n\nShe doesn't pretend not to understand. She takes your elbow and steers you round behind the waymarker, where the treeline can't see either of you.\n\n@Saoirse: Not out there. Here. I'll tell you.",
         "outcomeSuccessNode": "wanderer_saoirse_explains",
         "effects": {
           "world_flags.saoirse_approach": "direct",
@@ -34,6 +35,7 @@
       {
         "id": "saoirse_offer_blind",
         "label": "Offer to help with whatever it is, before she's even said what it is",
+        "aftermath": "You tell her that whatever it is, you'll help.\n\n@Saoirse: You don't know what you're offering.\n\n@You: No.\n\n@Saoirse: That's either the best or the stupidest thing anyone has said to me this year. I'll let you know which.\n\nShe almost smiles. Then she checks the road behind you again.",
         "outcomeSuccessNode": "wanderer_saoirse_explains",
         "effects": {
           "world_flags.saoirse_approach": "blind_offer",
@@ -44,6 +46,7 @@
       {
         "id": "saoirse_hang_back",
         "label": "Hang back a moment and just watch what she's watching for",
+        "aftermath": "You say nothing. You stand beside her and look where she is looking: the treeline, the bend, the far ridge, back to the treeline. After a minute you start to see the order she does it in.",
         "outcomeSuccessNode": "wanderer_saoirse_explains",
         "effects": {
           "world_flags.saoirse_approach": "observed",
@@ -63,6 +66,7 @@
       {
         "id": "saoirse_press_details",
         "label": "Press her for exactly who, and why it matters this much",
+        "aftermath": "@You: Who, exactly? And why does it matter this much?\n\n@Saoirse: Who is a name I'd rather not say on an open road. Why is that I saw something once, at court, and the other people who saw it aren't at court any more. Aren't anywhere, that I can find.\n\nShe holds up a hand before you can ask the next one.",
         "outcomeSuccessNode": "wanderer_saoirse_trust_test",
         "effects": {
           "run_history": "Pressed Saoirse for details about who was hunting her"
@@ -71,6 +75,7 @@
       {
         "id": "saoirse_let_her_tell",
         "label": "Let her tell it in whatever order she needs to",
+        "aftermath": "You don't push. You sit down on the waymarker's step and wait, and she paces, and starts three times in three different places.\n\n@Saoirse: Sorry. I've never told it in order. Never told it at all, if I'm honest.\n\nYou wait some more. It seems to help.",
         "outcomeSuccessNode": "wanderer_saoirse_trust_test",
         "effects": {
           "npc.saoirse_bellwether.trust": 1,
@@ -80,6 +85,7 @@
       {
         "id": "saoirse_ask_fight_or_run",
         "label": "Ask plainly - does she want to run from this, or finally face it",
+        "aftermath": "@Saoirse: Run. I always run. I'm good at it.\n\nShe says it too quickly, and hears herself say it.\n\n@Saoirse: Ask me again in an hour. I might have a different answer, and I'd like to know which one is true.",
         "outcomeSuccessNode": "wanderer_saoirse_trust_test",
         "effects": {
           "run_history": "Asked Saoirse whether she wanted to run or face her past"
@@ -95,6 +101,7 @@
       {
         "id": "history_take_seriously",
         "label": "Take the weight of that seriously - this is bigger than a personal grudge",
+        "aftermath": "@You: This isn't a grudge. Someone changed an heir's mind in a closed room, and you were the one holding the door.\n\nSaoirse goes very still.\n\n@Saoirse: Yes. That's the part I've spent three years not saying out loud. If you can see that, you can see why she'd pay to find me.",
         "outcomeSuccessNode": "wanderer_saoirse_court_lore",
         "effects": {
           "world_flags.lore_ysolde_marrow_known": true,
@@ -104,6 +111,7 @@
       {
         "id": "history_focus_present",
         "label": "Focus on the present danger first - politics can wait",
+        "aftermath": "@You: The politics can wait. Who is out there now, and how close?\n\n@Saoirse: Close enough to find the house. Not close enough to come in. Yet.\n\nShe looks almost grateful to be asked something with an answer. Then, because she can't help it, she starts explaining how a court works anyway.",
         "outcomeSuccessNode": "wanderer_saoirse_court_lore",
         "effects": {
           "run_history": "Focused on the immediate threat rather than Saoirse's political history"
@@ -112,6 +120,7 @@
       {
         "id": "history_ask_regret",
         "label": "Ask if she regrets leaving, knowing what it's cost her since",
+        "aftermath": "@Saoirse: Every day. Not the leaving. The not knowing. Whatever Marrow said in that room, I'm the one who let her in to say it.\n\nShe pulls a loose thread on her cuff until it snaps.\n\n@Saoirse: I don't regret walking out. I regret that walking out was the only thing I could think of to do.",
         "outcomeSuccessNode": "wanderer_saoirse_court_lore",
         "effects": {
           "npc.saoirse_bellwether.trust": 2,
@@ -123,7 +132,7 @@
   {
     "sceneId": "wanderer_saoirse_watcher",
     "illustrationId": null,
-    "narrative": "You see him before Saoirse does, for once - a figure too still at the treeline's edge, watching the camp with the particular patience of someone paid well enough to be patient. Saoirse follows your line of sight and goes rigid.\n\n@Saoirse: That's one of Marrow's. I'd know that stillness anywhere - they train it into you like a discipline. He won't move until he's certain, and he won't be certain until he's sure I'm alone enough not to have help.",
+    "narrative": "Saoirse has him now too. She doesn't look straight at him, but she goes rigid all the same, the way a hare goes rigid in a field.\n\n@Saoirse: That's one of Marrow's. I'd know that stillness anywhere - they train it into you like a discipline. He won't move until he's certain, and he won't be certain until he's sure I'm alone enough not to have help.",
     "choices": [
       {
         "id": "watcher_confront_now",
@@ -133,7 +142,8 @@
         "outcomeSuccessNode": "wanderer_saoirse_confront_won",
         "outcomeFailNode": "wanderer_saoirse_confront_hurt",
         "effects": {
-          "run_history": "Confronted Ysolde Marrow's watcher directly"
+          "run_history": "Confronted Ysolde Marrow's watcher directly",
+          "run_history_fail": "Went straight at Ysolde Marrow's watcher and took a cut bringing him down"
         }
       },
       {
@@ -144,7 +154,8 @@
         "outcomeSuccessNode": "wanderer_saoirse_trap_won",
         "outcomeFailNode": "wanderer_saoirse_confront_hurt",
         "effects": {
-          "run_history": "Set a trap for Ysolde Marrow's watcher"
+          "run_history": "Set a trap for Ysolde Marrow's watcher",
+          "run_history_fail": "Set a trap for Ysolde Marrow's watcher; he saw it in time, and it came to blades"
         }
       },
       {
@@ -197,6 +208,7 @@
       {
         "id": "confront_hurt_press_own",
         "label": "Push through the pain and press him for answers yourself",
+        "aftermath": "You get a knee on his chest before Saoirse can, blood running into your sleeve, and ask him who sent him.\n\n@Watcher: You're bleeding on me.\n\n@You: Then answer quickly.\n\nSaoirse crouches beside you and, without a word, presses a fold of cloth hard against your arm.",
         "outcomeSuccessNode": "wanderer_saoirse_watcher_person",
         "effects": {
           "health": -12,
@@ -207,6 +219,7 @@
       {
         "id": "confront_hurt_let_saoirse",
         "label": "Let Saoirse take the lead - you've done enough for one fight",
+        "aftermath": "You sit down against a tree and let her have him. She binds his wrists with his own belt, then comes back and binds your arm with a strip off her shirt, tighter than it needs to be.\n\n@Saoirse: You did enough. Sit there and look frightening.",
         "outcomeSuccessNode": "wanderer_saoirse_watcher_person",
         "effects": {
           "health": -12,
@@ -239,6 +252,7 @@
       {
         "id": "aftermath_kill",
         "label": "End it here - a loose end reporting back endangers you both",
+        "aftermath": "It is quick, and it is not clean, because nothing like that is. Saoirse doesn't look away.\n\nAfterwards she covers his face with his own cloak and sits by the fire a long while without speaking. When she does speak, it isn't about him.",
         "outcomeSuccessNode": "wanderer_saoirse_full_truth",
         "effects": {
           "reputation.infamy": 3,
@@ -260,6 +274,7 @@
       {
         "id": "aftermath_hand_authorities",
         "label": "Bind him and hand him to the nearest crown authority",
+        "aftermath": "It takes most of a day to walk him to the reeve's post at the crossroads. The reeve reads the signet, goes a little pale, and signs for him like a parcel he would rather not open.\n\n@Saoirse: He'll be out in a month. Her reach goes through doors like that. But it's a month she has to spend getting him out.\n\nThat night, by the fire, she starts talking.",
         "outcomeSuccessNode": "wanderer_saoirse_full_truth",
         "effects": {
           "reputation.crown": 1,
@@ -280,6 +295,7 @@
       {
         "id": "full_truth_gentle",
         "label": "Tell her gently that testing people and needing them aren't opposites",
+        "aftermath": "@You: Testing people and needing them aren't opposites. Most people do both.\n\nShe looks at the fire a long time.\n\n@Saoirse: That's a very generous way of describing what I do.\n\nShe doesn't argue with it, though. She shifts, so her shoulder is against yours.",
         "outcomeSuccessNode": "wanderer_saoirse_camp_night",
         "effects": {
           "npc.saoirse_bellwether.trust": 3,
@@ -290,6 +306,7 @@
       {
         "id": "full_truth_practical",
         "label": "Keep it practical - ask what she actually wants to do now, feelings aside",
+        "aftermath": "@You: All right. Feelings aside. What do you actually want to do now?\n\n@Saoirse: Feelings aside? Sleep. Then decide.\n\nShe almost manages to sound annoyed with you for making it that simple. You can tell it helped.",
         "outcomeSuccessNode": "wanderer_saoirse_camp_night",
         "effects": {
           "run_history": "Kept the conversation practical rather than emotional with Saoirse"
@@ -298,6 +315,7 @@
       {
         "id": "full_truth_share_own",
         "label": "Share something honest of your own in return, unprompted",
+        "aftermath": "You tell her something you have never said out loud either. It comes out clumsy and in the wrong order. She listens to all of it and doesn't try to fix any of it.\n\n@Saoirse: Well. Now we're even. I hate being even. It means neither of us gets to leave first.",
         "outcomeSuccessNode": "wanderer_saoirse_camp_night",
         "effects": {
           "npc.saoirse_bellwether.trust": 2,
@@ -398,6 +416,7 @@
       {
         "id": "approach_call_out",
         "label": "Call out to her openly, no attempt to hide you've seen her",
+        "aftermath": "You call her name across the open ground. Her hand is on her blade before the second syllable, and it stays there until she has looked at your face, your hands and the road behind you, in that order.\n\nThen it drops.\n\n@Saoirse: Don't do that. Not this season. Come here, though.",
         "outcomeSuccessNode": "wanderer_saoirse_return",
         "effects": {
           "run_history": "Approached Saoirse openly, calling out from a distance"
@@ -406,6 +425,7 @@
       {
         "id": "approach_circle_wide",
         "label": "Circle wide and approach from an angle she can see clearly, hands visible",
+        "aftermath": "You swing wide and come at her slowly, from where she can see you the whole way, hands loose and empty at your sides.\n\nShe watches you do it. By the time you reach her, one corner of her mouth has gone up.\n\n@Saoirse: Hands where I can see them. Somebody listened, once.",
         "outcomeSuccessNode": "wanderer_saoirse_return",
         "effects": {
           "world_flags.saoirse_approach_read_danger": true,
@@ -422,6 +442,7 @@
       {
         "id": "trust_test_accept_risk",
         "label": "Tell her plainly you understand, and want to know anyway",
+        "aftermath": "@You: I understand. Tell me anyway.\n\nShe nods once, as if you had passed something she hadn't told you was a test, and sits down on the bank to tell it properly.",
         "outcomeSuccessNode": "wanderer_saoirse_history",
         "effects": {
           "npc.saoirse_bellwether.trust": 1,
@@ -431,6 +452,7 @@
       {
         "id": "trust_test_ask_why_you",
         "label": "Ask why she's choosing to trust you with it at all",
+        "aftermath": "@Saoirse: Because you came back. The ones I test don't, usually. Either they learn the lesson and stop needing me, or they don't and stop walking. You did neither.\n\nShe shrugs.\n\n@Saoirse: And because I'm tired of being the only one who knows.",
         "outcomeSuccessNode": "wanderer_saoirse_history",
         "effects": {
           "run_history": "Asked Saoirse why she was choosing to trust you specifically"
@@ -446,6 +468,7 @@
       {
         "id": "court_lore_ask_favorite",
         "label": "Ask what she misses about it, if anything",
+        "aftermath": "@Saoirse: The hour before the hall wakes. Ten guards and nobody pretending. We used to dice for the good chair.\n\nShe smiles, properly, for the first time today.\n\n@Saoirse: And being good at something that mattered. That most of all.",
         "outcomeSuccessNode": "wanderer_saoirse_marrow_methods",
         "effects": {
           "npc.saoirse_bellwether.trust": 1,
@@ -455,6 +478,7 @@
       {
         "id": "court_lore_ask_worst",
         "label": "Ask what she doesn't miss at all",
+        "aftermath": "@Saoirse: The smiling. Everyone smiling at everyone, and you standing behind your charge knowing who had paid for whose wine. And the boots. Court boots are made for floors.\n\nShe looks down at her road boots, scuffed to grey, with real affection.",
         "outcomeSuccessNode": "wanderer_saoirse_marrow_methods",
         "effects": {
           "run_history": "Asked Saoirse what she didn't miss about her old life"
@@ -470,6 +494,7 @@
       {
         "id": "marrow_methods_take_note",
         "label": "File that away carefully - this won't be the last you hear her name",
+        "aftermath": "You turn the name over and put it somewhere you won't lose it. Ysolde Marrow. Patient. Never in a hurry.\n\nSaoirse sees you do it.\n\n@Saoirse: Good. Most people only learn her name once it's too late to use it.",
         "outcomeSuccessNode": "wanderer_saoirse_prep_tactics",
         "effects": {
           "world_flags.lore_ysolde_marrow_known": true,
@@ -479,6 +504,7 @@
       {
         "id": "marrow_methods_reassure",
         "label": "Reassure Saoirse that patient or not, she's not facing this alone now",
+        "aftermath": "@You: Patient or not, you're not facing her alone now.\n\n@Saoirse: Don't say that because it's kind. Say it because you mean to be here when it's inconvenient.\n\n@You: I mean it.\n\nShe doesn't say thank you. She moves her pack so it sits beside yours, and that seems to be the answer.",
         "outcomeSuccessNode": "wanderer_saoirse_prep_tactics",
         "effects": {
           "npc.saoirse_bellwether.trust": 2,
@@ -495,6 +521,7 @@
       {
         "id": "prep_signal_saoirse",
         "label": "Signal Saoirse quietly rather than react visibly yourself",
+        "aftermath": "You don't turn your head. You say her name, low, the way you'd mention the weather, and tip two fingers toward the trees.\n\nShe doesn't look either. She reaches for the kettle, which happens to put the treeline in the corner of her eye.",
         "outcomeSuccessNode": "wanderer_saoirse_watcher",
         "effects": {
           "run_history": "Quietly alerted Saoirse to the watcher without giving anything away"
@@ -503,6 +530,7 @@
       {
         "id": "prep_act_immediately",
         "label": "Trust your own read and start moving before you've even confirmed it with her",
+        "aftermath": "You are already moving, a slow drift that puts the fire between you and the trees, one hand near your belt.\n\nSaoirse sees what you are doing before she sees why. Then she sees why.",
         "outcomeSuccessNode": "wanderer_saoirse_watcher",
         "effects": {
           "run_history": "Acted on your own read of the watcher before consulting Saoirse"
@@ -518,6 +546,7 @@
       {
         "id": "flee_texture_reassure",
         "label": "Tell her plainly that surviving isn't the same as losing",
+        "aftermath": "@You: Surviving isn't losing. It's just not winning yet.\n\nShe laughs, short, surprised by it.\n\n@Saoirse: Write that down somewhere. I'll want it back at three in the morning.",
         "outcomeSuccessNode": "wanderer_saoirse_full_truth",
         "effects": {
           "npc.saoirse_bellwether.trust": 1,
@@ -527,6 +556,7 @@
       {
         "id": "flee_texture_practical",
         "label": "Ask what comes next, practically, now that you're both clear",
+        "aftermath": "@Saoirse: Next? A town big enough to be nobody in. A week of sleeping in the same bed twice. Then...\n\nShe stops.\n\n@Saoirse: I don't know what then. I've never got as far as then.",
         "outcomeSuccessNode": "wanderer_saoirse_full_truth",
         "effects": {
           "run_history": "Focused Saoirse on practical next steps after fleeing"
@@ -542,6 +572,7 @@
       {
         "id": "interrogation_lore_release_true",
         "label": "Let him go, exactly as promised, and let the information sit heavy",
+        "aftermath": "You cut the rope and point him down the road. He walks, and then he runs.\n\nSaoirse watches him out of sight.\n\n@Saoirse: A list. Of course there's a list.\n\nShe doesn't say anything else for an hour.",
         "outcomeSuccessNode": "wanderer_saoirse_full_truth",
         "effects": {
           "world_flags.lore_marrow_succession_plot": true,
@@ -551,6 +582,7 @@
       {
         "id": "interrogation_lore_extra_warning",
         "label": "Let him go, but make sure he understands this was a mercy, not weakness",
+        "aftermath": "Before you cut the rope you tell him exactly what happens if you see him on this road again. Slowly, so he can repeat it to whoever asks. He nods at every word.\n\nThen he goes, fast, without looking back.\n\n@Saoirse: He'll remember that longer than anything I could have told him.",
         "outcomeSuccessNode": "wanderer_saoirse_full_truth",
         "effects": {
           "world_flags.lore_marrow_succession_plot": true,
@@ -568,6 +600,7 @@
       {
         "id": "camp_night_no_clean_math",
         "label": "Tell her some decisions were never going to have clean math",
+        "aftermath": "@You: Some decisions were never going to have clean maths. You pick the mess you can live with.\n\n@Saoirse: That's the worst advice I've ever heard.\n\nShe sets the strap down.\n\n@Saoirse: It's also right. I hate that.",
         "outcomeSuccessNode": "wanderer_saoirse_decision",
         "effects": {
           "npc.saoirse_bellwether.trust": 1,
@@ -577,6 +610,7 @@
       {
         "id": "camp_night_ask_gut",
         "label": "Ask her, past all the calculation, what her gut actually wants",
+        "aftermath": "@Saoirse: My gut.\n\nShe is quiet so long you think she won't answer.\n\n@Saoirse: My gut wants to stop being afraid of a woman I haven't seen in three years. It has no idea how.\n\nThen she lays the choices out, one by one, as if saying them in order might make one of them louder.",
         "outcomeSuccessNode": "wanderer_saoirse_decision",
         "effects": {
           "run_history": "Asked Saoirse what she wanted past the calculation"
@@ -592,6 +626,7 @@
       {
         "id": "disappear_prep_sure",
         "label": "Tell her plainly you're sure - her safety matters more than your access",
+        "aftermath": "@You: I'm sure. You being safe matters more than me knowing where you are.\n\nShe holds your eyes a moment longer, then nods.\n\n@Saoirse: Right. Then we start by burning that cloak. I liked that cloak.",
         "outcomeSuccessNode": "ending_saoirse_disappeared",
         "effects": {
           "reputation.honor": 1,
@@ -601,6 +636,7 @@
       {
         "id": "disappear_prep_ask_letter",
         "label": "Ask if she'll at least leave a way to know she's alive, even indirectly",
+        "aftermath": "@Saoirse: Indirect.\n\nShe thinks about it.\n\n@Saoirse: Every midwinter, a waymarker somewhere on your road will have a blue thread tied round it. Find one, and I'm alive. Don't, and I'm being careful. Assume careful.",
         "outcomeSuccessNode": "ending_saoirse_disappeared",
         "effects": {
           "npc.saoirse_bellwether.trust": 1,
@@ -618,6 +654,7 @@
       {
         "id": "stays_terms_agree",
         "label": "Agree to her terms without trying to talk her out of any of them",
+        "aftermath": "@You: Agreed. All of it.\n\nShe had plainly braced for an argument, and looks almost cheated out of one.\n\n@Saoirse: Just like that?\n\n@You: Just like that.",
         "outcomeSuccessNode": "ending_saoirse_stays",
         "effects": {
           "npc.saoirse_bellwether.trust": 1,
@@ -627,6 +664,7 @@
       {
         "id": "stays_terms_push_back",
         "label": "Push back gently on the last one - you'd rather face that risk together",
+        "aftermath": "@You: The last one. If it gets dangerous, we decide together. I don't want you leaving to protect me.\n\n@Saoirse: That's the one term that actually matters.\n\nShe glares at you. You don't look away.\n\n@Saoirse: Together, then. But I keep the right to say I told you so.",
         "outcomeSuccessNode": "ending_saoirse_stays",
         "effects": {
           "npc.saoirse_bellwether.trust": 2,
@@ -643,6 +681,7 @@
       {
         "id": "watcher_person_soften",
         "label": "Let his fear soften how this goes, at least a little",
+        "aftermath": "You crouch down to his level and tell him nobody here is going to hurt him if he keeps his hands still.\n\nSomething in his shoulders gives. Saoirse gives you a look that says she would have done it differently. Then she loosens his bonds a notch herself.",
         "outcomeSuccessNode": "wanderer_saoirse_aftermath",
         "effects": {
           "reputation.honor": 1,
@@ -652,6 +691,7 @@
       {
         "id": "watcher_person_unmoved",
         "label": "Stay unmoved - sympathy doesn't change what he came here to do",
+        "aftermath": "@You: Your mother can think what she likes. You came here to watch someone die.\n\nHe stops talking. Saoirse doesn't argue, and doesn't agree either. She reaches over and turns down his collar to see what he is wearing under it.",
         "outcomeSuccessNode": "wanderer_saoirse_aftermath",
         "effects": {
           "run_history": "Stayed unmoved by the watcher's fear and personal life"

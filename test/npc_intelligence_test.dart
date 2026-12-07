@@ -184,6 +184,10 @@ void main() {
       final hero = CharacterState(name: 'Hero');
       expect(NpcMind.mood(hero, 'Mira'), isNull);
       hero.npcTrust['mira_talbot'] = 6;
+      // Not before she has been met in an earlier scene.
+      hero.npcMemory['Mira'] = {'met': 1};
+      expect(NpcMind.mood(hero, 'Mira'), isNull);
+      hero.npcMemory['Mira'] = {'met': 2};
       expect(NpcMind.mood(hero, 'Mira'), 'devoted');
       hero.npcTrust['mira_talbot'] = -3;
       expect(NpcMind.mood(hero, 'Mira'), 'wary');

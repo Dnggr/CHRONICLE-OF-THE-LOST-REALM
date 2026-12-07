@@ -204,6 +204,7 @@
         "id": "search_ruin",
         "label": "Go toward it, slowly, with your hands where it can see them",
         "preview": "Whatever lives here has been left alone a long time.",
+        "aftermath": "You go slowly, palms open, the way you would walk up to a strange dog. The thing in the corner lets you come. It doesn't run, and it doesn't come to meet you. It waits, the way the hill waits.",
         "outcomeSuccessNode": "prologue_ruin_encounter"
       },
       {
@@ -268,7 +269,7 @@
   {
     "sceneId": "prologue_royal_intro",
     "illustrationId": null,
-    "narrative": "At court, people kneel in perfect rows and call obedience peace. You watched your father receive a petition from hungry farmers without ever meeting their eyes. Later, a servant gathered the dropped wax seals as though the petition had been a spill.\n\nThat night, you take the kitchen stair instead of the grand door. A scullery girl recognizes you and says nothing. You leave a silver crown beside her bucket; she leaves it there until you are gone.\n\nYou ride out in a plain cloak with your signet hidden against your palm. If House Aldric is worth defending, you decide, it must survive the truth of its own roads.",
+    "narrative": "At court, people kneel in perfect rows and call obedience peace. You watched your father receive a petition from hungry farmers without ever meeting their eyes. Later, a servant gathered the dropped wax seals as though the petition had been a spill.\n\nThat night, you take the kitchen stair instead of the grand door. A scullery girl recognizes you and says nothing. You leave a silver coin beside her bucket; she leaves it there until you are gone.\n\nYou ride out in a plain cloak with your signet hidden against your palm. If House Aldric is worth defending, you decide, it must survive the truth of its own roads.",
     "choices": [
       {
         "id": "royal_leave_court",
@@ -343,7 +344,7 @@
   {
     "sceneId": "prologue_roadside_camp",
     "illustrationId": null,
-    "narrative": "Rain comes at dusk and turns the Salt Road into a ribbon of black mud. Beneath the awning of a shuttered smithy, an old man is feeding kindling into a fire too small for the weather. A patched cart waits beside him, one wheel wrapped in rope.\n\nHe notices you noticing it.\n\n@Hendrik: Don't stare at the wheel like that. It's held on through two winters and one wedding. That's more than I can say for most promises.\n\nHe offers you the dry half of the awning without asking your name.",
+    "narrative": "Rain comes at dusk and turns the Salt Road into a ribbon of black mud. Beneath the awning of a shuttered smithy, an old man is feeding kindling into a fire too small for the weather. A patched cart waits beside him, one wheel wrapped in rope.\n\nHe notices you noticing it.\n\n@Hendrik: Don't stare at the wheel like that. It's held on through two winters and one wedding. That's more than I can say for most promises. Hendrik, by the way. The wheel hasn't got a name.\n\nHe offers you the dry half of the awning without asking yours.",
     "choices": [
       {
         "id": "sit_with_hendrik",
@@ -362,7 +363,8 @@
         "outcomeSuccessNode": "prologue_hendrik_wheel_fixed",
         "outcomeFailNode": "prologue_hendrik_wheel_failed",
         "effects": {
-          "run_history": "Tried to repair Old Hendrik's cart wheel in the rain"
+          "run_history": "Properly repaired Old Hendrik's cart wheel",
+          "run_history_fail": "Failed to repair Old Hendrik's cart wheel"
         }
       },
       {
@@ -385,8 +387,7 @@
         "label": "Sit with him, wheel mended",
         "outcomeSuccessNode": "prologue_hendrik_story",
         "effects": {
-          "npc.old_hendrik.trust": 2,
-          "run_history": "Properly repaired Old Hendrik's cart wheel"
+          "npc.old_hendrik.trust": 2
         }
       }
     ]
@@ -401,8 +402,7 @@
         "label": "Sit with him, wheel still crooked",
         "outcomeSuccessNode": "prologue_hendrik_story",
         "effects": {
-          "npc.old_hendrik.trust": 1,
-          "run_history": "Failed to repair Old Hendrik's cart wheel"
+          "npc.old_hendrik.trust": 1
         }
       }
     ]
@@ -443,7 +443,8 @@
         "outcomeSuccessNode": "prologue_village",
         "effects": {
           "npc.old_hendrik.trust": 1,
-          "run_history": "Carried Old Hendrik's warning toward the Talbot farm"
+          "inventory_add": "Hendrik's Iron Nail",
+          "run_history": "Took Old Hendrik's iron nail, for luck or for mending"
         }
       }
     ]

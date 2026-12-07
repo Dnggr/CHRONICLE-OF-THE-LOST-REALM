@@ -7,6 +7,7 @@
       {
         "id": "osric_touch_button",
         "label": "Touch the button for luck, like you always do",
+        "aftermath": "Your thumb finds the button without being told. Smooth, cold, the same as always. It has never once brought you luck you could prove, and you have never once skipped it.",
         "outcomeSuccessNode": "wanderer_intro_02",
         "effects": {
           "world_flags.osric_memory": "touch_button",
@@ -16,6 +17,7 @@
       {
         "id": "osric_push_away",
         "label": "Push the memory down - the past doesn't walk with you",
+        "aftermath": "You tuck the button back under your collar and make yourself look at the road instead. It works for about as long as it usually does, which is long enough to get walking.",
         "outcomeSuccessNode": "wanderer_intro_02",
         "effects": {
           "world_flags.osric_memory": "push_away",
@@ -25,6 +27,7 @@
       {
         "id": "osric_wonder",
         "label": "Wonder, not for the first time, if Osric would recognize who you've become",
+        "aftermath": "You turn it over and try to picture his face. You get the coat, and the way he walked, and the laugh, but not the face. You are not sure which of you that says more about.",
         "outcomeSuccessNode": "wanderer_intro_02",
         "effects": {
           "world_flags.osric_memory": "wonder",
@@ -36,11 +39,11 @@
   {
     "sceneId": "wanderer_intro_02",
     "illustrationId": null,
-    "narrative": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why.\n\n@Denn: Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following.",
+    "narrative": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why.\n\n@Denn: Denn Halloway, fastest legs this side of the river! Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following.",
     "narrativeVariants": {
-      "flags.osric_memory == 'touch_button'": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why. Your hand is still half-raised from touching the button at your collar.\n\n@Denn: Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following.",
-      "flags.osric_memory == 'push_away'": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why - a welcome enough interruption to whatever you were trying not to think about.\n\n@Denn: Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following.",
-      "flags.osric_memory == 'wonder'": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why, scattering the question you'd been turning over before you'd finished turning it.\n\n@Denn: Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following."
+      "flags.osric_memory == 'touch_button'": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why. Your hand is still half-raised from touching the button at your collar.\n\n@Denn: Denn Halloway, fastest legs this side of the river! Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following.",
+      "flags.osric_memory == 'push_away'": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why - a welcome enough interruption to whatever you were trying not to think about.\n\n@Denn: Denn Halloway, fastest legs this side of the river! Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following.",
+      "flags.osric_memory == 'wonder'": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why, scattering the question you'd been turning over before you'd finished turning it.\n\n@Denn: Denn Halloway, fastest legs this side of the river! Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following."
     },
     "choices": [
       {
@@ -51,7 +54,8 @@
         "outcomeSuccessNode": "wanderer_denn_race_won",
         "outcomeFailNode": "wanderer_denn_race_lost",
         "effects": {
-          "run_history": "Raced Denn Halloway to the market well"
+          "run_history": "Beat Denn Halloway in a footrace",
+          "run_history_fail": "Lost a footrace to Denn Halloway, graciously"
         }
       },
       {
@@ -82,8 +86,7 @@
         "label": "Give him your name, and brace for the revenge",
         "outcomeSuccessNode": "wanderer_intro_03",
         "effects": {
-          "npc.denn_halloway.trust": 2,
-          "run_history": "Beat Denn Halloway in a footrace"
+          "npc.denn_halloway.trust": 2
         }
       }
     ]
@@ -98,8 +101,7 @@
         "label": "Take the hand, and the loss, with good humor",
         "outcomeSuccessNode": "wanderer_intro_03",
         "effects": {
-          "npc.denn_halloway.trust": 1,
-          "run_history": "Lost a footrace to Denn Halloway, graciously"
+          "npc.denn_halloway.trust": 1
         }
       }
     ]
@@ -128,9 +130,7 @@
         "id": "denn_ignored_continue",
         "label": "Continue toward the village at your own pace",
         "outcomeSuccessNode": "wanderer_intro_03",
-        "effects": {
-          "run_history": "Ignored Denn Halloway's challenge entirely"
-        }
+        "effects": {}
       }
     ]
   },
@@ -147,7 +147,8 @@
         "outcomeSuccessNode": "wanderer_field_read_success",
         "outcomeFailNode": "wanderer_field_read_fail",
         "effects": {
-          "run_history": "Tried to read the cause of the failing field"
+          "run_history": "Correctly read the cause of the failing field",
+          "run_history_fail": "Failed to determine why the field was failing"
         }
       },
       {
@@ -170,8 +171,7 @@
         "label": "Straighten up, and carry the knowledge with you into the village",
         "outcomeSuccessNode": "wanderer_intro_04",
         "effects": {
-          "world_flags.harvest_cause_known": true,
-          "run_history": "Correctly read the cause of the failing field"
+          "world_flags.harvest_cause_known": true
         }
       }
     ]
@@ -185,9 +185,7 @@
         "id": "field_read_fail_continue",
         "label": "Wipe your hands and continue toward the village",
         "outcomeSuccessNode": "wanderer_intro_04",
-        "effects": {
-          "run_history": "Failed to determine why the field was failing"
-        }
+        "effects": {}
       }
     ]
   },
@@ -199,6 +197,7 @@
       {
         "id": "fool_ask_direct",
         "label": "Ask him directly what he means",
+        "aftermath": "@You: What does that mean? The first thing it carried?\n\n@Piebald Fool: Means what it says. A road starts because somebody needed to get somewhere. Then it carries whatever's cheapest to move. Soldiers. Tax men. Bad news. Ask a road where it was going and it'll tell you the truth. Ask it what it's carrying now and it'll lie to your face.\n\nHe taps the side of his nose, as if that settled it, and turns back to a crow that isn't there.",
         "outcomeSuccessNode": "wanderer_intro_05",
         "effects": {
           "world_flags.fool_encounter": "asked",
@@ -208,6 +207,7 @@
       {
         "id": "fool_let_talk",
         "label": "Let him keep talking without interrupting",
+        "aftermath": "You let him run. He covers crows, the price of salt, a king who was never crowned and a road that remembers its first cart, all without drawing breath. None of it is quite addressed to you. All of it seems to expect you to remember it.\n\nWhen he finally stops, he nods, satisfied, as if you had passed something.",
         "outcomeSuccessNode": "wanderer_intro_05",
         "effects": {
           "world_flags.fool_encounter": "listened",
@@ -217,6 +217,7 @@
       {
         "id": "fool_walk_past",
         "label": "Walk past without engaging at all",
+        "aftermath": "You walk past without slowing. He doesn't call after you. He just keeps talking, a little louder, to whoever is left, and you have the uncomfortable feeling that the sentence was finished for your benefit anyway.",
         "outcomeSuccessNode": "wanderer_intro_05",
         "effects": {
           "world_flags.fool_encounter": "avoided",
@@ -238,6 +239,7 @@
       {
         "id": "market_help_vendor",
         "label": "Help the vendor wrestle the awning pole upright",
+        "aftermath": "You get a shoulder under the pole while she hauls on the guy-rope, and between you the awning comes up and stays up, more or less.\n\n@Vendor: That's a kindness. Not many stop. They look, mind. They all look.\n\nShe wipes her hands on her apron and nods at you as if filing your face somewhere useful.",
         "outcomeSuccessNode": "wanderer_intro_06",
         "effects": {
           "reputation.commonfolk": 1,
@@ -247,6 +249,7 @@
       {
         "id": "market_trade_gossip",
         "label": "Trade road news for local gossip with the old women",
+        "aftermath": "You give them the road: a bridge out at Hollin, salt dearer at every inn, soldiers on the north road. They give you the village in return, both talking at once. The field by the road has been failing since spring and the reeve won't hear of it. The miller's lad is courting above himself. And the old man with the overloaded cart at the edge of the square:\n\n@Old Woman: Buy from him if you like. Just don't hand him anything you want back.",
         "outcomeSuccessNode": "wanderer_intro_06",
         "effects": {
           "world_flags.village_gossip_known": true,
@@ -256,6 +259,7 @@
       {
         "id": "market_observe",
         "label": "Keep to yourself and just watch the square",
+        "aftermath": "You find a wall to lean on and let the square happen around you. The awning comes down twice. The old women never once agree. A boy steals a turnip, thinks better of it, and puts it back. Nobody here will remember you were in it, which was more or less the point.",
         "outcomeSuccessNode": "wanderer_intro_06",
         "effects": {
           "run_history": "Observed the village market without engaging"
@@ -266,7 +270,7 @@
   {
     "sceneId": "wanderer_intro_06",
     "illustrationId": null,
-    "narrative": "A cart loaded with more goods than should physically fit sits pulled off at the square's edge. A wiry old man perches on the tailgate, watching you approach with the frank appraisal of someone doing math.\n\n@Ferrick: That's a few days of dust on you. Costs nothing to look. Costs a story or a coin to leave with something.\n\nHe pats the tailgate beside him. _Everything on this cart has a price. Some of it isn't coin._",
+    "narrative": "A cart loaded with more goods than should physically fit sits pulled off at the square's edge. A wiry old man perches on the tailgate, watching you approach with the frank appraisal of someone doing math.\n\n@Ferrick: Ferrick. Old Ferrick, to anyone who's bought from me twice. That's a few days of dust on you. Costs nothing to look. Costs a story or a coin to leave with something.\n\nHe pats the tailgate beside him. _Everything on this cart has a price. Some of it isn't coin._",
     "choices": [
       {
         "id": "ferrick_buy",
@@ -301,8 +305,7 @@
         "outcomeSuccessNode": "wanderer_intro_07",
         "effects": {
           "inventory_add": "Traveler's Whetstone",
-          "npc.old_ferrick.trust": 1,
-          "run_history": "Made an honest trade with Old Ferrick"
+          "npc.old_ferrick.trust": 1
         }
       }
     ]
@@ -348,6 +351,7 @@
       {
         "id": "road_share_food",
         "label": "Add what little you have to the pot, scarce as it is",
+        "aftermath": "You tip in what you have: half a heel of bread and an onion that has seen better weeks. It doesn't make the pot much better. It does make it partly yours, and the woman with the ladle gives you a fuller bowl than your share without saying so.",
         "outcomeSuccessNode": "wanderer_intro_08",
         "effects": {
           "world_flags.road_law_response": "shared",
@@ -358,6 +362,7 @@
       {
         "id": "road_keep_rations",
         "label": "Keep your rations to yourself - you don't know these people",
+        "aftermath": "You eat your own bread at the edge of the light. Nobody says anything about it. Nobody needs to. The gap they left for you on the log closes, quietly, by about a hand's width.",
         "outcomeSuccessNode": "wanderer_intro_08",
         "effects": {
           "world_flags.road_law_response": "kept",
@@ -367,6 +372,7 @@
       {
         "id": "road_trade_story",
         "label": "Trade a story for a share of the meal instead of coin or food",
+        "aftermath": "You tell them about the winter Osric got the two of you lost in a bog for three days, and lie only about the parts that matter least. By the end even the sour one at the back is laughing, and a bowl arrives in your hands without anyone being asked to fetch it.",
         "outcomeSuccessNode": "wanderer_intro_08",
         "effects": {
           "world_flags.road_law_response": "story",
@@ -388,6 +394,7 @@
       {
         "id": "toll_ask_details",
         "label": "Ask exactly what he charges, and what happens if you refuse",
+        "aftermath": "A carter with a burnt hand answers you.\n\n@Carter: Ten silver a head. Calls himself a tollkeeper and talks like a magistrate. Refuse him and he sighs, ever so sorry about it, and the big lad sat on the stump behind him gets up. Big lad's got a cudgel. A drover I know argued with him. He walks with a stick now.\n\n@You: And if you go round?\n\n@Carter: Sheep track through the gorse, west of the trees. Sheep manage it.",
         "outcomeSuccessNode": "wanderer_intro_09",
         "effects": {
           "world_flags.toll_forewarned": true,
@@ -397,6 +404,7 @@
       {
         "id": "toll_dismiss",
         "label": "Dismiss it as exaggerated road talk",
+        "aftermath": "@You: Every road's got a tollkeeper in the stories. Usually he's a troll.\n\nA few of them laugh. The carter with the burnt hand doesn't.\n\n@Carter: A troll'd be cheaper. Suit yourself.",
         "outcomeSuccessNode": "wanderer_intro_09",
         "effects": {
           "run_history": "Dismissed warnings about the road toll"
@@ -405,7 +413,8 @@
       {
         "id": "toll_reroute",
         "label": "Quietly decide to find a way around it instead",
-        "outcomeSuccessNode": "wanderer_intro_09",
+        "aftermath": "You say nothing about it. But you ask, idly, about the lie of the land west of the trees, and a shepherd's widow tells you there's a sheep track through the gorse, if you don't mind your boots.",
+        "outcomeSuccessNode": "wanderer_toll_detour",
         "effects": {
           "world_flags.toll_avoid_planned": true,
           "run_history": "Planned to avoid the toll road entirely"
@@ -416,9 +425,9 @@
   {
     "sceneId": "wanderer_intro_09",
     "illustrationId": null,
-    "narrative": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out - dressed too well for a bandit, speaking too formally to be anything else.\n\n@Tollkeeper: You are, I regret to inform you, standing upon a toll road. Passage is ten silver. Refusal is also an option, of course. Every option is an option, until it isn't.",
+    "narrative": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out - dressed too well for a bandit, speaking too formally to be anything else.\n\n@Tollkeeper: You are, I regret to inform you, standing upon a toll road. Passage is ten silver. Refusal is also an option, of course. Every option is an option, until it isn't.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day.",
     "narrativeVariants": {
-      "origin.royal == true": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out - and something in his expression shifts the moment he sees your bearing, recognition curdling into something colder.\n\n@Tollkeeper: House Aldric. Of course. I once collected taxes in your father's name, you know, before your father's court decided my methods were beneath the crown's dignity. How amusing, to collect from you instead now. Passage is ten silver. Or something more interesting than silver, given who you are."
+      "origin.royal == true": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out - and something in his expression shifts the moment he sees your bearing, recognition curdling into something colder.\n\n@Tollkeeper: House Aldric. Of course. I once collected taxes in your father's name, you know, before your father's court decided my methods were beneath the crown's dignity. How amusing, to collect from you instead now. Passage is ten silver. Or something more interesting than silver, given who you are.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day."
     },
     "choices": [
       {
@@ -439,15 +448,21 @@
         "outcomeSuccessNode": "wanderer_toll_talked",
         "outcomeFailNode": "wanderer_toll_refused_tense",
         "effects": {
-          "run_history": "Tried to talk the Tollkeeper out of his toll"
+          "run_history": "Talked the Tollkeeper into waiving his toll",
+          "run_history_fail": "Failed to talk the Tollkeeper out of his toll"
         }
       },
       {
         "id": "toll_refuse",
         "label": "Refuse outright and stand your ground",
-        "outcomeSuccessNode": "wanderer_toll_refused_tense",
+        "preview": "He has a big man with a cudgel for exactly this. You can die here.",
+        "aftermath": "The Tollkeeper sighs and says, _If you would_, and the big man gets up off his stump with the air of someone starting a long shift.\n\nHe is slow, and he is strong, and he has done this a great many times to people who were afraid of him. You are, a bit. Not enough. When it ends he is sitting in the road holding his jaw, and the cudgel is not in his hand any more.",
+        "aftermathFailure": "The Tollkeeper sighs and says, _If you would_, and the big man gets up off his stump with the air of someone starting a long shift.\n\nThe first blow you block. The second goes through your guard as if it isn't there and puts you on one knee in the road, and you get up running, which is the cleverest thing you do all morning. Nobody follows. Nobody needs to.",
+        "battle": "toll_bruiser",
+        "outcomeSuccessNode": "wanderer_toll_forced",
+        "outcomeFailNode": "wanderer_toll_backed_off",
         "effects": {
-          "run_history": "Refused the Tollkeeper's demand outright"
+          "run_history": "Fought the Tollkeeper's man rather than pay the toll"
         }
       }
     ]
@@ -461,7 +476,9 @@
         "id": "toll_paid_continue",
         "label": "Continue past him, ten silver lighter",
         "outcomeSuccessNode": "wanderer_intro_10",
-        "effects": {}
+        "effects": {
+          "world_flags.paid_toll": true
+        }
       }
     ]
   },
@@ -476,7 +493,7 @@
         "outcomeSuccessNode": "wanderer_intro_10",
         "effects": {
           "reputation.honor": 1,
-          "run_history": "Talked the Tollkeeper into waiving his toll"
+          "world_flags.passed_toll_free": true
         }
       }
     ]
@@ -484,16 +501,127 @@
   {
     "sceneId": "wanderer_toll_refused_tense",
     "illustrationId": null,
-    "narrative": "He doesn't draw a weapon. He doesn't need to - he simply doesn't move, and the road behind him stays exactly as blocked as it was, and the two of you stand there long enough for the standoff itself to become the whole conversation.\n\n@Tollkeeper: You can stand there as long as you like. I have considerably more patience for this than you do. I recommend making your peace with that before the light goes.\n\nEventually, it's you who breaks first - not from fear, just from the plain arithmetic of a road you actually need to be on.",
+    "narrative": "Whatever you say, it doesn't land. He hears you out with every sign of courtesy, and then simply doesn't move, and the road behind him stays exactly as blocked as it was.\n\n@Tollkeeper: Beautifully put. Still ten silver. I have considerably more patience for this than you do. I also have him.\n\nHe tilts his head at the big man on the stump, who lifts the cudgel an inch off his knees, as a sort of greeting.",
     "choices": [
       {
         "id": "toll_refused_continue",
-        "label": "Pay what he wants after all, and remember his face",
-        "outcomeSuccessNode": "wanderer_intro_10",
+        "label": "Pay what he wants after all, and remember his face (-10 Silver)",
+        "condition": "gold >= 10",
+        "outcomeSuccessNode": "wanderer_toll_paid",
         "effects": {
           "gold": -10,
-          "reputation.infamy": 1,
-          "run_history": "Was forced to pay the Tollkeeper after refusing him first"
+          "run_history": "Paid the Tollkeeper after failing to talk him round"
+        }
+      },
+      {
+        "id": "toll_refused_fight",
+        "label": "Refuse, and find out what the big man is for",
+        "preview": "He gets up off the stump for people like you. You can die here.",
+        "aftermath": "The Tollkeeper sighs and says, _If you would_, and the big man gets up off his stump with the air of someone starting a long shift.\n\nHe is slow, and he is strong, and he has done this a great many times to people who were afraid of him. You are, a bit. Not enough. When it ends he is sitting in the road holding his jaw, and the cudgel is not in his hand any more.",
+        "aftermathFailure": "The Tollkeeper sighs and says, _If you would_, and the big man gets up off his stump with the air of someone starting a long shift.\n\nThe first blow you block. The second goes through your guard as if it isn't there and puts you on one knee in the road, and you get up running, which is the cleverest thing you do all morning. Nobody follows. Nobody needs to.",
+        "battle": "toll_bruiser",
+        "outcomeSuccessNode": "wanderer_toll_forced",
+        "outcomeFailNode": "wanderer_toll_backed_off",
+        "effects": {
+          "run_history": "Fought the Tollkeeper's man rather than pay the toll"
+        }
+      },
+      {
+        "id": "toll_refused_walk",
+        "label": "Walk away, and look for some other way past",
+        "aftermath": "You turn round. Behind you the Tollkeeper says something gracious about the virtue of reconsidering, and you don't stop to hear the end of it.",
+        "outcomeSuccessNode": "wanderer_toll_backed_off",
+        "effects": {}
+      }
+    ]
+  },
+  {
+    "sceneId": "wanderer_toll_forced",
+    "illustrationId": null,
+    "narrative": "The Tollkeeper looks at his man, sitting in the road and feeling his jaw, and then at you, and arrives at a decision with visible distaste.\n\n@Tollkeeper: Well. It appears the road is free today. I shall make a note. I make a great many notes.\n\nHe steps aside, exactly far enough and not an inch further. As you pass he doesn't look at you. He looks at the road you're taking, as if he means to remember where it goes.",
+    "choices": [
+      {
+        "id": "toll_forced_continue",
+        "label": "Walk through without paying, and don't look back",
+        "outcomeSuccessNode": "wanderer_intro_10",
+        "effects": {
+          "world_flags.passed_toll_free": true,
+          "world_flags.toll_fought": true
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "wanderer_toll_backed_off",
+    "illustrationId": null,
+    "narrative": "A furlong back down the road, out of sight of the trees, you stop and take stock. You still need to be on the far side of that toll. He knows it. You know he knows it.\n\nThere is a stream here, running west through the alders toward a ford the carts stopped using when the road was made. It looks cold. It looks long.",
+    "choices": [
+      {
+        "id": "toll_backed_pay",
+        "label": "Go back and pay him, and remember his face (-10 Silver)",
+        "condition": "gold >= 10",
+        "outcomeSuccessNode": "wanderer_toll_paid",
+        "effects": {
+          "gold": -10,
+          "run_history": "Backed off from the Tollkeeper, then paid him after all"
+        }
+      },
+      {
+        "id": "toll_backed_ford",
+        "label": "Take the long way round, down the stream and over the old ford",
+        "preview": "It will cost you the morning, and probably a boot.",
+        "aftermath": "It costs you the rest of the morning. The alder roots trip you, the ford is waist-deep and colder than it looked, and you come out on the far bank with your teeth going and one boot full of river.\n\nBut you come out past the trees, on the road, with nobody standing on it. Your silver is wet. It is still yours.",
+        "outcomeSuccessNode": "wanderer_intro_10",
+        "effects": {
+          "health": -3,
+          "world_flags.passed_toll_free": true,
+          "run_history": "Went the long way round the toll, through the old ford"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "wanderer_toll_detour",
+    "illustrationId": null,
+    "narrative": "Next morning you leave the road a quarter mile short of the treeline, where the shepherd's widow said, and find the sheep track exactly where she promised: a pale scratch through the gorse, climbing west round the shoulder of the hill and out of sight of the road.\n\nIt is a track for sheep. Sheep are lighter than you, and don't carry packs, and are never in a hurry. Somewhere below, through the trees, a man is whistling the same four notes over and over, the way a bored man does when he is paid by the day.",
+    "choices": [
+      {
+        "id": "detour_scramble",
+        "label": "Pick your way along it, through the gorse and over the scree (Dexterity check)",
+        "preview": "Quiet, or you'll come down in front of them.",
+        "aftermath": "It takes the best part of an hour. The gorse has opinions about your sleeves and the scree has opinions about your ankles, and twice you lie flat while the whistling below stops and starts again.",
+        "aftermathFailure": "The track gives out at a slab of wet scree, and so does your footing. You go down it on your back in a rattle of stones and fetch up in the bracken at the edge of the road, twenty yards short of the treeline, in plain view.\n\nSomeone among the trees claps, slowly.",
+        "requiredAttribute": "dexterity",
+        "difficultyClass": 11,
+        "outcomeSuccessNode": "wanderer_toll_detour_through",
+        "outcomeFailNode": "wanderer_intro_09",
+        "effects": {
+          "health": -2,
+          "run_history": "Went round the toll on a sheep track through the gorse",
+          "run_history_fail": "Tried to sneak round the toll and slid down onto the road in front of it"
+        }
+      },
+      {
+        "id": "detour_give_up",
+        "label": "Think better of it, and take the road like everybody else",
+        "aftermath": "You look at the gorse, and the scree, and your boots, and go back down to the road. Whatever is waiting in the trees, at least it will be waiting on flat ground.",
+        "outcomeSuccessNode": "wanderer_intro_09",
+        "effects": {}
+      }
+    ]
+  },
+  {
+    "sceneId": "wanderer_toll_detour_through",
+    "illustrationId": null,
+    "narrative": "The track drops down through a stand of birch and puts you back on the road beyond the trees, with nobody at all between you and the rest of the day.\n\nBehind you, faint, the whistling stops and starts again. Nobody there ever knew you passed.",
+    "choices": [
+      {
+        "id": "detour_through_continue",
+        "label": "Brush off the gorse and walk on, ten silver still in your purse",
+        "outcomeSuccessNode": "wanderer_intro_10",
+        "effects": {
+          "world_flags.passed_toll_free": true,
+          "world_flags.toll_detoured": true
         }
       }
     ]
@@ -501,23 +629,50 @@
   {
     "sceneId": "wanderer_intro_10",
     "illustrationId": null,
-    "narrative": "The road opens up again past the treeline, and for a while there's nothing to do but walk it. The light goes gold, then grey, then the particular blue that means the day is deciding to be done with you whether you're ready or not.\n\nYou've had worse days on this road. You've had better ones too, though fewer than you'd like.",
+    "narrative": "The road opens up again past the treeline, and for a while there's nothing to do but walk it. The light goes gold, then grey, then the particular blue that means the day is deciding to be done with you whether you're ready or not.\n\nYou've had worse days on this road. You've had better ones too, though fewer than you'd like.\n\nAbout a mile on, you notice the thing in the bracken. Grey, low, keeping pace twenty yards off the road and stopping when you stop. A wolf, and a thin one: the kind that has stopped being afraid of people because it has run out of other ideas.",
     "choices": [
       {
+        "id": "wolf_fight",
+        "label": "Turn and face it, before it picks its moment",
+        "preview": "It is starving, and it will not give up for long. You can die here.",
+        "aftermath": "It comes in low and fast, and for a while there is nothing in the world but teeth and the weight of it. Then it is lying in the ditch and you are standing, and both of those things surprise you a little.\n\nYou sit on the verge until your hands stop shaking. Then you walk on, slower, into the dark.",
+        "aftermathFailure": "It comes in low and gets your sleeve, and something in you decides this is not worth dying over. You back away with the torn cloth held out in front of you, shouting, and the wolf, which has also decided something, lets you go.\n\nYou walk the next mile more or less backwards.",
+        "battle": "wolf",
+        "outcomeSuccessNode": "wanderer_intro_11",
+        "outcomeFailNode": "wanderer_intro_11",
+        "effects": {
+          "run_history": "Turned to face a starved wolf on the road at dusk"
+        }
+      },
+      {
         "id": "breathing_continue",
-        "label": "Keep walking as the light fades",
-        "outcomeSuccessNode": "wanderer_intro_11"
+        "label": "Keep walking, steady, and don't give it your back",
+        "aftermath": "You keep your pace and your eyes on it, and you don't run, because running is what it's waiting for. It follows for a long mile. Then, at a stream, it simply isn't there any more, and you never see where it went.",
+        "outcomeSuccessNode": "wanderer_intro_11",
+        "effects": {
+          "run_history": "Walked steadily past a starved wolf without a fight"
+        }
+      },
+      {
+        "id": "wolf_throw_bread",
+        "label": "Throw it the last of your bread and walk on",
+        "aftermath": "The bread lands in the road. The wolf looks at it, and then at you, with an expression you would rather not put a name to. Then the hunger wins and its head goes down, and by the time it looks up again you are well along the road.",
+        "outcomeSuccessNode": "wanderer_intro_11",
+        "effects": {
+          "run_history": "Threw your bread to a starved wolf and walked on"
+        }
       }
     ]
   },
   {
     "sceneId": "wanderer_intro_11",
     "illustrationId": null,
-    "narrative": "A woman is sitting very still at the next crossroads marker, in the way of someone who has been waiting exactly as long as she intended to and not a moment longer.\n\n@Saoirse: You've been walking since before the light went. Most people stop when they're tired. Why haven't you?\n\nShe doesn't introduce herself. She doesn't need to yet - the question matters more than her name does, for now.",
+    "narrative": "A woman is sitting very still at the next crossroads marker, in the way of someone who has been waiting exactly as long as she intended to and not a moment longer.\n\n@The woman: You've been walking since before the light went. Most people stop when they're tired. Why haven't you?\n\nShe doesn't introduce herself. She doesn't need to yet - the question matters more than her name does, for now.",
     "choices": [
       {
         "id": "saoirse_answer_honest",
         "label": "Answer honestly, even the parts that don't flatter you",
+        "aftermath": "You tell her: because stopping means sitting with whatever you've been walking away from, and the road is easier company. It comes out plainer than you meant.\n\nShe listens to all of it without nodding, and when you've finished she doesn't tell you it's all right. You find you are grateful for that.",
         "outcomeSuccessNode": "wanderer_intro_12",
         "effects": {
           "npc.saoirse_bellwether.trust": 2,
@@ -527,6 +682,7 @@
       {
         "id": "saoirse_deflect",
         "label": "Deflect with a joke instead of an answer",
+        "aftermath": "@You: Somebody told me there was a free bed at the end of it. Still looking.\n\nShe doesn't laugh. She doesn't not laugh, either. She just waits until the joke has gone all the way past, the way you'd wait for a cart, and then looks at you again as if the question is still standing there.",
         "outcomeSuccessNode": "wanderer_intro_12",
         "effects": {
           "npc.saoirse_bellwether.trust": 0,
@@ -536,6 +692,7 @@
       {
         "id": "saoirse_turn_question",
         "label": "Turn the question back on her instead",
+        "aftermath": "@You: You're the one sat at a crossroads in the dark. Why haven't _you_ stopped?\n\n@The woman: Fair. I'm waiting for someone worth the wait. I'll tell you if it's you.\n\nIt is, you notice, the straightest answer anyone has given you all day.",
         "outcomeSuccessNode": "wanderer_intro_12",
         "effects": {
           "npc.saoirse_bellwether.trust": 1,
@@ -547,7 +704,7 @@
   {
     "sceneId": "wanderer_intro_12",
     "illustrationId": null,
-    "narrative": "@Saoirse: All right. You'll do. Sit - not to rest, to learn something. Most people walking a road this long never bother learning to read it. That's how it eats them.\n\nShe points out signs in the treeline, the dirt, the particular quality of silence that means something is wrong before you can say what.",
+    "narrative": "She gives you her name at last, Saoirse Bellwether, the way you'd settle a small debt you had been meaning to pay.\n\n@Saoirse: All right. You'll do. Sit - not to rest, to learn something. Most people walking a road this long never bother learning to read it. That's how it eats them.\n\nShe points out signs in the treeline, the dirt, the particular quality of silence that means something is wrong before you can say what.",
     "choices": [
       {
         "id": "saoirse_learn_properly",
@@ -555,9 +712,10 @@
         "requiredAttribute": "wisdom",
         "difficultyClass": 11,
         "outcomeSuccessNode": "wanderer_saoirse_lesson_good",
-        "outcomeFailNode": "wanderer_saoirse_lesson_rushed",
+        "outcomeFailNode": "wanderer_saoirse_lesson_partial",
         "effects": {
-          "run_history": "Sat with Saoirse Bellwether to learn to read the road"
+          "run_history": "Properly learned to read danger on the road from Saoirse",
+          "run_history_fail": "Learned half of what Saoirse Bellwether tried to teach about the road"
         }
       },
       {
@@ -581,8 +739,7 @@
         "outcomeSuccessNode": "wanderer_intro_13",
         "effects": {
           "npc.saoirse_bellwether.trust": 2,
-          "world_flags.road_sense_learned": true,
-          "run_history": "Properly learned to read danger on the road from Saoirse"
+          "world_flags.road_sense_learned": true
         }
       }
     ]
@@ -597,8 +754,22 @@
         "label": "Move on, lesson only half-learned",
         "outcomeSuccessNode": "wanderer_intro_13",
         "effects": {
-          "npc.saoirse_bellwether.trust": -1,
-          "run_history": "Failed to properly absorb Saoirse's lesson"
+          "npc.saoirse_bellwether.trust": -1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "wanderer_saoirse_lesson_partial",
+    "illustrationId": null,
+    "narrative": "You try. You honestly do. But the light is going, and she is showing you things that live in the corner of the eye, and every time you look straight at one it stops being there.\n\nShe watches you squint at a perfectly ordinary hedge for the third time and, to your surprise, laughs.\n\n@Saoirse: Don't fight it. Nobody gets it in one sitting. You'll have half of it by the next town, and the rest the first time something nearly kills you. That's the usual order.",
+    "choices": [
+      {
+        "id": "lesson_partial_continue",
+        "label": "Thank her, and keep the half you've got",
+        "outcomeSuccessNode": "wanderer_intro_13",
+        "effects": {
+          "npc.saoirse_bellwether.trust": 1
         }
       }
     ]
@@ -682,11 +853,12 @@
   {
     "sceneId": "wanderer_intro_14",
     "illustrationId": null,
-    "narrative": "Come morning, the other travelers have scattered, but one figure remains at the cold fire pit, methodically checking a map worn soft at every fold - checking it the unhurried way of someone who's done it a thousand times without once finding what he's looking for.\n\n@Corwin: Morning. Didn't mean to still be here. Map's not going to change if I stare at it, but I keep staring at it anyway.",
+    "narrative": "Come morning, the other travelers have scattered, but one figure remains at the cold fire pit, methodically checking a map worn soft at every fold - checking it the unhurried way of someone who's done it a thousand times without once finding what he's looking for.\n\n@Corwin: Morning. Corwin Ashe. Didn't mean to still be here. Map's not going to change if I stare at it, but I keep staring at it anyway.",
     "choices": [
       {
         "id": "corwin_ask",
         "label": "Ask what he's looking for",
+        "aftermath": "@You: What is it you're looking for?\n\nHe doesn't answer straight away. He folds the map along a crease that is nearly worn through and smooths it flat again, as if the answer were printed on it somewhere and he only had to find the right fold.",
         "outcomeSuccessNode": "wanderer_intro_15",
         "effects": {
           "npc.corwin_ashe.trust": 1,
@@ -696,6 +868,7 @@
       {
         "id": "corwin_leave_be",
         "label": "Leave him to it - not every stranger's business is yours",
+        "aftermath": "You nod and start packing your own things. He goes on staring at the map. Then, without looking up, he starts talking anyway, the way people do when they've carried something alone too long and the nearest pair of ears will have to do.",
         "outcomeSuccessNode": "wanderer_intro_15",
         "effects": {
           "run_history": "Left Corwin Ashe to his map without asking"
@@ -704,6 +877,7 @@
       {
         "id": "corwin_offer_blind",
         "label": "Offer to help, sight unseen, before you even know what it is",
+        "aftermath": "@You: Whatever it is, I'll help.\n\nHe looks up properly for the first time.\n\n@Corwin: You don't know what it is yet.\n\n@You: No.\n\n@Corwin: That's either very kind or very stupid. Sit down, then, and I'll tell you which.",
         "outcomeSuccessNode": "wanderer_intro_15",
         "effects": {
           "npc.corwin_ashe.trust": 1,

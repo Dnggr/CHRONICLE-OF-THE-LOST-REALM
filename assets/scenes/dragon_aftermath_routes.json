@@ -3,9 +3,9 @@
     "sceneId": "dragon_court_karr",
     "arcId": "arc_dragon_aftermath",
     "illustrationId": null,
-    "narrative": "The Lamplighters' Yard is where the Capital's hired swords drink when they are between wars. You would not have looked twice at the woman in the corner, except that she has new boots, a full jug, and a burn scar climbing her neck like ivy on a wall.\n\nIsolde Karr sees you and does not reach for anything. She pushes a second cup across the table with one finger.\n\n@Karr: Of all the yards. Sit down, then. I don't like talking to people's knees.\n\nShe has been drinking for some time, carefully, the way a person does who wants to be drunk and cannot quite manage it.\n\n@Karr: Four hundred crowns. That's what a live one fetches, if you were wondering. I've paid the forty-one households three years ahead. Ruddock's got a pension and a wrist that tells him when it'll rain.\n\n@Karr: And every morning I walk to the land agent's door, the one with the vineyard on his books, and I stand there, and I can't go in.\n\nShe turns the cup round and round.\n\n@Karr: It knocked the whole way south. In the wagon. Knock, knock, like a child at a door. Then at Vael it stopped, and I thought, good, it's died, that's that. I was _relieved_. Can you credit it?\n\n@Karr: It hadn't died. I looked. It had only stopped asking.",
+    "narrative": "The Lamplighters' Yard is where the Capital's hired swords drink when they are between wars. You would not have looked twice at the woman in the corner, except that she has new boots, a full jug, and a burn scar climbing her neck like ivy on a wall.\n\nIsolde Karr sees you and does not reach for anything. She pushes a second cup across the table with one finger.\n\n@Karr: Of all the yards. Sit down, then. I don't like talking to people's knees.\n\nShe has been drinking for some time, carefully, the way a person does who wants to be drunk and cannot quite manage it.\n\n@Karr: Four hundred silver. That's what a live one fetches, if you were wondering. I've paid the forty-one households three years ahead. Ruddock's got a pension and a wrist that tells him when it'll rain.\n\n@Karr: And every morning I walk to the land agent's door, the one with the vineyard on his books, and I stand there, and I can't go in.\n\nShe turns the cup round and round.\n\n@Karr: It knocked the whole way south. In the wagon. Knock, knock, like a child at a door. Then at Vael it stopped, and I thought, good, it's died, that's that. I was _relieved_. Can you credit it?\n\n@Karr: It hadn't died. I looked. It had only stopped asking.",
     "narrativeVariants": {
-      "flags.dragon_of_skell_outcome == 'bound'": "The Lamplighters' Yard is where the Capital's hired swords drink when they are between wars. You find it by following a taste of iron at the back of your teeth that has been getting stronger for three streets.\n\nIsolde Karr is in the corner, with new boots and a full jug and the burn scar climbing her neck. She sees you and goes grey.\n\n@Karr: No. Not you. They told me in the taprooms what you did on that hill. Said words at it. Made it a _promise_.\n\nShe pushes a second cup across with one finger. Her hand is not steady.\n\n@Karr: Four hundred crowns, a live one fetches. I've paid the forty-one households three years ahead. And every morning I walk to the land agent's door, the one with the vineyard, and I can't go in.\n\n@Karr: It knocked the whole way south. Knock, knock, like a child at a door. Then at Vael it stopped. I thought it had died, and I was _relieved_.\n\n@Karr: It hadn't died. It had only stopped asking.\n\nShe looks up at you, and you understand that she has been waiting, without knowing it, for exactly this: for somebody to come and collect.\n\n@Karr: You swore to find it. So. Here's me, found."
+      "flags.dragon_of_skell_outcome == 'bound'": "The Lamplighters' Yard is where the Capital's hired swords drink when they are between wars. You find it by following a taste of iron at the back of your teeth that has been getting stronger for three streets.\n\nIsolde Karr is in the corner, with new boots and a full jug and the burn scar climbing her neck. She sees you and goes grey.\n\n@Karr: No. Not you. They told me in the taprooms what you did on that hill. Said words at it. Made it a _promise_.\n\nShe pushes a second cup across with one finger. Her hand is not steady.\n\n@Karr: Four hundred silver, a live one fetches. I've paid the forty-one households three years ahead. And every morning I walk to the land agent's door, the one with the vineyard, and I can't go in.\n\n@Karr: It knocked the whole way south. Knock, knock, like a child at a door. Then at Vael it stopped. I thought it had died, and I was _relieved_.\n\n@Karr: It hadn't died. It had only stopped asking.\n\nShe looks up at you, and you understand that she has been waiting, without knowing it, for exactly this: for somebody to come and collect.\n\n@Karr: You swore to find it. So. Here's me, found."
     },
     "choices": [
       {
@@ -56,11 +56,12 @@
         "requiredAttribute": "charisma",
         "difficultyClass": 11,
         "aftermath": "You tell it plainly. The fleeces carried up one at a time. The village turned over like a drawer. You do not soften the dead.\n\nShe listens with her hands still on the shell. When you have finished she takes them out of the cage, and from the heap of rings on the fountain rim she picks the smallest, a plain one, and turns it over. There is a key no bigger than a thumbnail soldered inside the band.\n\n@Corenna: Mother gave me the keeping of it. She said it would teach me to hold something valuable without becoming fond.\n\nShe fits the key.\n\n@Corenna: I am twenty-two years old and I have never once disobeyed her. I want you to know that, so that you understand what you are watching.",
-        "aftermathFailure": "You tell it badly. You are angry, and it comes out as a charge laid against her house, and a Marrow has been hearing those since the cradle. You watch her face close like a shutter.\n\n@Corenna: Everybody who comes to this house wants me to betray my mother for an excellent reason. They are always excellent. I've stopped being able to tell them apart.",
+        "aftermathFailure": "It will not come out in order. Told fast, in a stranger's glasshouse, the eggs and the hollow and the boots in the ash sound like a charge laid against her house, and a Marrow has been hearing those since the cradle. You watch her face close like a shutter.\n\n@Corenna: Everybody who comes to this house wants me to betray my mother for an excellent reason. They are always excellent. I've stopped being able to tell them apart.",
         "outcomeSuccessNode": "dragon_court_freed",
         "outcomeFailNode": "dragon_court_refused",
         "effects": {
-          "npc.corenna_marrow.trust": 1
+          "npc.corenna_marrow.trust": 1,
+          "run_history_fail": "Told Corenna Marrow about Skell Ridge, but could not make her believe it"
         }
       },
       {
@@ -74,7 +75,8 @@
         "outcomeSuccessNode": "dragon_court_freed",
         "outcomeFailNode": "dragon_court_refused",
         "effects": {
-          "npc.lady_ysolde_marrow.trust": -1
+          "npc.lady_ysolde_marrow.trust": -1,
+          "run_history_fail": "Tried to break the lock on Corenna Marrow's brass cage, and it held"
         }
       },
       {
@@ -166,6 +168,7 @@
         "id": "dragon_court_quill_hold",
         "label": "Ask if you can hold it",
         "preview": "You carried it once, before it had a face.",
+        "aftermath": "@Quill: Hold it? Yes. If it will let you, and I think it will. Hands under, the way you would take a loaf off the peel. Mind the tail. It doesn't know where it ends yet.\n\nHe leans forward so that it is within reach. The creature looks at your hands, and then at your face, and decides for itself.",
         "outcomeSuccessNode": "dragon_court_footnote",
         "effects": {
           "npc.ansel_quill.trust": 1,

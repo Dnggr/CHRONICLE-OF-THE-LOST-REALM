@@ -11,7 +11,8 @@
         "effects": {
           "world_flags.civilian_departure_mood": "chores",
           "run_history": "Did the morning chores one last time before leaving Aldenmoor"
-        }
+        },
+        "aftermath": "You feed the hens, haul two buckets from the well, and split the kindling for a fire you won't be here to light. Your hands know every step without being asked.\n\nThe woodpile ends up stacked higher than the house will need for a week. You notice that only when there's nothing left to stack, and you're standing in the yard with an axe and no excuse."
       },
       {
         "id": "civ_morning_sister",
@@ -20,7 +21,8 @@
         "effects": {
           "world_flags.civilian_departure_mood": "sister_first",
           "run_history": "Sought out your sister before the household woke"
-        }
+        },
+        "aftermath": "Nessa's eyes are shut, and her breathing is far too even for anyone actually asleep. You sit on the end of her bed anyway.\n\n@Nessa: Go away. I'm sleeping.\n\nYou don't go away. After a while her foot finds your knee under the blanket and stays there. Neither of you says anything worth repeating, which is the point."
       },
       {
         "id": "civ_morning_alone",
@@ -29,7 +31,8 @@
         "effects": {
           "world_flags.civilian_departure_mood": "alone",
           "run_history": "Took a quiet moment alone before facing the day"
-        }
+        },
+        "aftermath": "You sit on the back step with your boots on and your pack beside you, and you let it come. It's not grief, exactly. It's every ordinary morning you won't have, arriving all at once to be counted.\n\nThe sky goes from grey to pale. Somewhere inside, a floorboard creaks, and someone decides not to come out just yet."
       }
     ]
   },
@@ -49,7 +52,8 @@
         "effects": {
           "reputation.honor": 1,
           "run_history": "Reassured your mother Aveline before leaving"
-        }
+        },
+        "aftermath": "You tell her you'll keep to the main roads, eat when you can, and write from every town with a post rider.\n\n@Aveline: Careful. You. I've patched your knees since you could walk. But you'll write. That much I'll hold you to.\n\nShe straightens your collar, which doesn't need it."
       },
       {
         "id": "aveline_blessing",
@@ -57,7 +61,8 @@
         "outcomeSuccessNode": "civilian_intro_03",
         "effects": {
           "run_history": "Asked your mother for a formal blessing before leaving"
-        }
+        },
+        "aftermath": "You kneel on the kitchen floor, the way children do in the old stories and nobody does anymore. Aveline looks startled, then puts both hands on your head.\n\n@Aveline: Bread in your pack, ground under your feet, a door that opens when you knock. Go well, and come home.\n\nHer voice holds right up until the last word, then catches on it."
       },
       {
         "id": "aveline_promise_return",
@@ -66,7 +71,8 @@
         "effects": {
           "reputation.honor": 1,
           "run_history": "Promised your mother you would return, whatever happened"
-        }
+        },
+        "aftermath": "@You: I'll come back. Whatever happens out there, I'll come back.\n\n@Aveline: Don't make promises the road gets a say in.\n\nShe says it sharply. Then she takes your face in both hands and looks at you a long moment.\n\n@Aveline: Fine. I'll keep it for you, then, since you're so set on making it."
       }
     ]
   },
@@ -81,7 +87,8 @@
         "outcomeSuccessNode": "civilian_intro_04",
         "effects": {
           "run_history": "Gave your sister Nessa a keepsake before leaving"
-        }
+        },
+        "aftermath": "You press your old carved whistle into her hand. The one you made the winter you had a fever and nothing else to do.\n\nNessa looks at it, then at you, and closes her fist around it without a word. She doesn't say thank you. She doesn't give it back either, and with Nessa that's the same thing."
       },
       {
         "id": "nessa_promise_write",
@@ -89,7 +96,8 @@
         "outcomeSuccessNode": "civilian_intro_04",
         "effects": {
           "run_history": "Promised your sister Nessa you would write"
-        }
+        },
+        "aftermath": "@You: I'll write. Every town with a post rider. I mean it.\n\n@Nessa: You said that about the summer fair. You were gone four days and I got nothing.\n\n@You: I was twelve.\n\n@Nessa: So write twice as much, then. To make up for it.\n\nShe holds out her little finger. You hook it with yours, and she squeezes far harder than the promise needs."
       },
       {
         "id": "nessa_tease_light",
@@ -97,7 +105,8 @@
         "outcomeSuccessNode": "civilian_intro_04",
         "effects": {
           "run_history": "Kept the goodbye light by teasing your sister Nessa"
-        }
+        },
+        "aftermath": "You tell her she can have the good bed now, and that the goat will finally get the sister it deserves.\n\nNessa throws a boot at you. It misses, mostly because she wasn't really aiming, and she laughs before she can stop herself. Then she looks furious about having laughed, which makes it worse, and for a moment the morning is just a morning."
       }
     ]
   },
@@ -113,7 +122,8 @@
         "effects": {
           "reputation.honor": 1,
           "run_history": "Took Elder Maren's blessing seriously"
-        }
+        },
+        "aftermath": "You ask her for the proper words, not the crossroads version. Maren's eyebrows go up, and she looks pleased in a way she'd never admit.\n\nShe touches the shrine stone, then your forehead, and says the old blessing for travelers slowly, all of it, including the verse nobody remembers about wells and honest weights. It takes a while. You don't hurry her."
       },
       {
         "id": "maren_humor_politely",
@@ -121,7 +131,8 @@
         "outcomeSuccessNode": "civilian_intro_05",
         "effects": {
           "run_history": "Politely accepted Elder Maren's blessing"
-        }
+        },
+        "aftermath": "You thank her and nod in the right places. Maren watches you do it with the patience of someone who has seen a great many young people nod in the right places.\n\n@Elder Maren: That's fine. You don't have to believe it yet. The road's a better teacher than I am, and it charges more."
       },
       {
         "id": "maren_ask_real",
@@ -130,7 +141,8 @@
         "effects": {
           "world_flags.elder_maren_advice": true,
           "run_history": "Asked Elder Maren what she actually knew of the wider world"
-        }
+        },
+        "aftermath": "@You: What's actually out there? Not the songs. What did you see?\n\nMaren takes the question seriously, which is why you asked her.\n\n@Elder Maren: Fewer monsters than the songs promise. More tired people. A toll on every bridge, and a man counting grain he never planted. Trust anyone who shares bread with you before asking your business. Count your silver twice in any town with a wall. And when a field looks sick, ask who planted it last, and why."
       }
     ]
   },
@@ -145,7 +157,8 @@
         "outcomeSuccessNode": "civilian_intro_06",
         "effects": {
           "run_history": "Reassured Joss with a light promise to return"
-        }
+        },
+        "aftermath": "@You: I'll be back before Aldenmoor even notices I'm gone.\n\n@Joss: Liar. A nice one, though. I'll tell everyone you said it, and when you're late I'll be the only one not surprised.\n\nHe grins, and it almost reaches his eyes."
       },
       {
         "id": "joss_admit_scared",
@@ -154,7 +167,8 @@
         "effects": {
           "reputation.honor": 1,
           "run_history": "Admitted to Joss that you were scared to leave"
-        }
+        },
+        "aftermath": "You tell him. Just him, quietly, that you're scared of the road and more scared of turning back.\n\nJoss stops leaning on the gatepost. For a moment he looks like the boy who walked you home the night you broke your arm.\n\n@Joss: Good. Means you're not stupid. Scared people come home. It's the brave idiots I worry about."
       },
       {
         "id": "joss_needle_back",
@@ -162,7 +176,8 @@
         "outcomeSuccessNode": "civilian_intro_06",
         "effects": {
           "run_history": "Kept the goodbye with Joss light with familiar teasing"
-        }
+        },
+        "aftermath": "You ask whether he got up early to see you off or just never went to bed, because that shirt was on him yesterday.\n\n@Joss: It's a lucky shirt. I'm wearing it for you. You're welcome.\n\nHe shoves your shoulder. You shove his back. It's the most sincere goodbye either of you knows how to say out loud."
       }
     ]
   },
@@ -178,9 +193,7 @@
         "difficultyClass": 10,
         "outcomeSuccessNode": "civilian_gate_look_back_good",
         "outcomeFailNode": "civilian_gate_look_back_rushed",
-        "effects": {
-          "run_history": "Took a long last look back at Aldenmoor before leaving"
-        }
+        "effects": {}
       },
       {
         "id": "gate_dont_look",
@@ -189,7 +202,8 @@
         "effects": {
           "world_flags.civilian_looked_back": false,
           "run_history": "Left Aldenmoor without looking back"
-        }
+        },
+        "aftermath": "You keep your eyes on the road and your feet moving. Behind you someone calls your name, once. You lift a hand over your shoulder without turning, and the gate passes out of reach before you can change your mind."
       }
     ]
   },
@@ -238,7 +252,8 @@
         "effects": {
           "reputation.commonfolk": 1,
           "run_history": "Said a quiet farewell to every familiar farm on the way out"
-        }
+        },
+        "aftermath": "You wave at every yard you know. Most of them wave back. Old Hesketh lifts his hat from the top of a hayrick, and the Tamsins' dog follows you half a mile before remembering it has a home.\n\nBy the last farm your arm is tired and your throat is tight, and you're glad you did every one of them."
       },
       {
         "id": "road_walk_fast",
@@ -246,7 +261,8 @@
         "outcomeSuccessNode": "civilian_intro_08",
         "effects": {
           "run_history": "Walked quickly past the familiar farms without lingering"
-        }
+        },
+        "aftermath": "You keep your pace hard and your eyes on the next bend. Farms go by in a blur of fences and chimney smoke. It works, more or less.\n\nYou cover ground faster than you ever have on this road, and reach the end of the part you know well before midday."
       },
       {
         "id": "road_think_forward",
@@ -254,7 +270,8 @@
         "outcomeSuccessNode": "civilian_intro_08",
         "effects": {
           "run_history": "Focused on the road ahead rather than what was left behind"
-        }
+        },
+        "aftermath": "You make yourself list it: what to ask at an inn, how much bread costs past the barony line, where fields go sick and why. It's a practical list. It keeps your eyes off the hedges you used to climb.\n\nBy the time the list runs out, so have the farms you know."
       }
     ]
   },
@@ -284,7 +301,8 @@
         "outcomeSuccessNode": "civilian_intro_09",
         "effects": {
           "run_history": "Touched the boundary stone for luck, as Aldenmoor's farmers do"
-        }
+        },
+        "aftermath": "You lay your palm flat on the stone. It's cold, and worn smooth at shoulder height by generations of other palms doing exactly the same thing.\n\nIt doesn't feel like luck, exactly. It feels like company. Every one of those hands left too, once, and some of them came back."
       },
       {
         "id": "boundary_read_name",
@@ -292,7 +310,8 @@
         "outcomeSuccessNode": "civilian_intro_09",
         "effects": {
           "run_history": "Read the unfamiliar barony's name at the boundary stone"
-        }
+        },
+        "aftermath": "The letters are worn and patched with moss, and you have to trace a few with a finger to make them out. It's a name you've only ever heard in the mouths of tax men and drovers.\n\nSaid out loud, alone, it sounds like a place where nobody knows your mother's bread or your father's word. Which is true, now."
       },
       {
         "id": "boundary_no_ceremony",
@@ -300,7 +319,8 @@
         "outcomeSuccessNode": "civilian_intro_09",
         "effects": {
           "run_history": "Passed the boundary stone without ceremony"
-        }
+        },
+        "aftermath": "You walk past it at the same pace you've kept all morning. It's a stone. Your grandfather leaned on it to rest his knees, and it never did anything for them either.\n\nTen steps on, you realize you've counted the steps. You don't turn around."
       }
     ]
   },
@@ -315,7 +335,8 @@
         "outcomeSuccessNode": "civilian_intro_10",
         "effects": {
           "run_history": "Swapped stories about home with a fellow traveler, Wren"
-        }
+        },
+        "aftermath": "You sit on the next crate over. Wren talks about apples the way you talk about barley, too long and in too much detail, and you love her for it a little. You tell her about Nessa and the goat.\n\nWhen the shadows shift, she pulls her boots back on.\n\n@Wren: River towns for me. You're the other way, I can tell. Good luck, farm hands."
       },
       {
         "id": "wren_ask_why",
@@ -323,7 +344,8 @@
         "outcomeSuccessNode": "civilian_intro_10",
         "effects": {
           "run_history": "Asked Wren directly why she left her father's orchard"
-        }
+        },
+        "aftermath": "@Wren: Why'd I leave? Orchard goes to my brother. Always was going to. I could stay and be useful on his land for forty years, or go and be useless on my own for a bit.\n\nShe winces at the blister.\n\n@Wren: Turns out useless hurts more than I expected. Still mine, though.\n\nShe heads off toward the river towns soon after, limping and cheerful about it."
       },
       {
         "id": "wren_keep_distance",
@@ -331,7 +353,8 @@
         "outcomeSuccessNode": "civilian_intro_10",
         "effects": {
           "run_history": "Kept a fellow traveler at a polite distance"
-        }
+        },
+        "aftermath": "You tell her you've nothing for blisters, wish her luck, and keep walking. She doesn't push.\n\n@Wren: Fair enough. It gets easier to talk about. Or so I'm hoping.\n\nWhen you look back at the bend, she's still on the crate, working her boot back on with her teeth gritted."
       }
     ]
   },
@@ -347,9 +370,7 @@
         "difficultyClass": 10,
         "outcomeSuccessNode": "civilian_farm_skill_success",
         "outcomeFailNode": "civilian_farm_skill_fail",
-        "effects": {
-          "run_history": "Tried to help a stranger corner a stubborn goat"
-        }
+        "effects": {}
       },
       {
         "id": "farm_skill_walk_on",
@@ -357,7 +378,8 @@
         "outcomeSuccessNode": "civilian_intro_11",
         "effects": {
           "run_history": "Walked past a farmer's goat trouble without helping"
-        }
+        },
+        "aftermath": "You keep to the road. Behind you there's a crash, a curse, and the unmistakable sound of a goat winning. It isn't your farm. You remind yourself of that for most of the next mile."
       }
     ]
   },
@@ -407,7 +429,8 @@
         "effects": {
           "reputation.honor": 1,
           "run_history": "Let yourself feel homesick on the first night away from Aldenmoor"
-        }
+        },
+        "aftermath": "You don't fight it. You sit by your fire and miss them properly: the creak of the house, the smell of your mother's bread, Nessa's cold feet. It hurts about as much as you thought it would.\n\nThen, somewhere past the worst of it, it eases. You sleep better than you expected to."
       },
       {
         "id": "homesick_busy_hands",
@@ -415,7 +438,8 @@
         "outcomeSuccessNode": "civilian_intro_12",
         "effects": {
           "run_history": "Kept busy with chores to avoid sitting with homesickness"
-        }
+        },
+        "aftermath": "You gather more wood than one fire needs, check your pack twice, mend a strap that wasn't broken, and scrub the pot until it shines. It mostly works.\n\nThe feeling waits for you anyway, patient as a dog at a door, and it's still there when you lie down. But you're tired enough by then to sleep through it."
       },
       {
         "id": "homesick_think_nessa",
@@ -423,7 +447,8 @@
         "outcomeSuccessNode": "civilian_intro_12",
         "effects": {
           "run_history": "Thought of Nessa and what you'd tell her about the day"
-        }
+        },
+        "aftermath": "You tell her about the day in your head. The stone, the girl with the blister, the goat. You make the goat funnier than it was, because Nessa would demand that.\n\nIt's the first time all day you've laughed, alone at a fire on a road nobody you know has walked. You save the best bits for the letter."
       }
     ]
   },
@@ -439,7 +464,8 @@
         "effects": {
           "reputation.commonfolk": 2,
           "run_history": "Helped a stranded family fix their cart"
-        }
+        },
+        "aftermath": "You get the family's youngest holding the horse, find the linchpin in the ditch where it rolled, and lever the axle up on a fence rail while the husband swears it back on. It takes an hour.\n\n@The mother: Bless you. Bless your whole house. Where are you from, that they teach you that?\n\n@You: Aldenmoor.\n\nShe repeats it, like she means to remember it."
       },
       {
         "id": "family_help_organize",
@@ -448,7 +474,8 @@
         "effects": {
           "reputation.commonfolk": 2,
           "run_history": "Organized fellow travelers to help a stranded family"
-        }
+        },
+        "aftermath": "You flag down a carter and two drovers, then hand out jobs before anyone can decide they're too busy: you lift, you hold the horse, you find the pin. Six pairs of hands make the cart a quick job.\n\n@The carter: Bossy, aren't you.\n\nHe's smiling when he says it. The family's children wave at all of you until the bend takes them."
       },
       {
         "id": "family_keep_moving",
@@ -456,7 +483,8 @@
         "outcomeSuccessNode": "civilian_intro_13",
         "effects": {
           "run_history": "Chose not to stop and help a stranded family"
-        }
+        },
+        "aftermath": "You walk past. The mother doesn't look at you; she's stopped expecting anyone to. It sits badly for the next mile.\n\nWhen you look back from the rise, a wagoner has pulled up beside them at last, and the husband is already waving him into the ditch to help. It doesn't make you feel better, quite. It helps a little."
       }
     ]
   },
@@ -472,7 +500,8 @@
         "effects": {
           "world_flags.lore_burned_mill_known": true,
           "run_history": "Learned the story behind a burned mill on the road"
-        }
+        },
+        "aftermath": "An old woman sorting stones from a field tells you without looking up.\n\n@The old woman: Miller wouldn't pay the baron's new grinding fee. Said a fee for using your own mill was robbery. Men came at night. Nobody saw anything, and everybody grinds at the baron's mill now, at the baron's price.\n\nShe throws another stone onto the pile.\n\n@The old woman: You're not from round here, then."
       },
       {
         "id": "truth_keep_walking",
@@ -480,7 +509,8 @@
         "outcomeSuccessNode": "civilian_intro_14",
         "effects": {
           "run_history": "Walked past the burned mill without asking questions"
-        }
+        },
+        "aftermath": "You keep your eyes on the road. The scorched beams stay in the corner of your vision longer than they should, then fall behind.\n\nIn Aldenmoor, when a barn burned, the whole valley came to raise a new one. Nobody here has raised anything. You walk faster, and don't quite know why."
       },
       {
         "id": "truth_already_understood",
@@ -489,7 +519,8 @@
         "effects": {
           "reputation.honor": 1,
           "run_history": "Recognized your own sheltered upbringing for the first time"
-        }
+        },
+        "aftermath": "You stand at the edge of the ruin for a while. In Aldenmoor a mill was a mill, and the worst a lord ever did was send a man to count sacks.\n\nIt's not that this kind of thing never happened. It's that it happened somewhere else, to people you'd never met, and you'd never had to know. You know now. You carry it the rest of the way into town."
       }
     ]
   },
@@ -505,7 +536,8 @@
         "effects": {
           "reputation.commonfolk": 1,
           "run_history": "Entered the first town honestly, as a farmer's child"
-        }
+        },
+        "aftermath": "At the gate a guard asks your business, and you tell him: a farmer's child from Aldenmoor, looking for work and a bed.\n\nHe snorts, but waves you through. Inside, a woman selling turnips hears the word farmer and charges you a fair price for her cheese, which you suspect is not the price she gives everyone."
       },
       {
         "id": "town_present_neutral",
@@ -513,7 +545,8 @@
         "outcomeSuccessNode": "civilian_intro_15",
         "effects": {
           "run_history": "Kept your background vague entering an unfamiliar town"
-        }
+        },
+        "aftermath": "You tell the guard you're traveling on family business, which is true enough, and keep your hands in your pockets so nobody reads the calluses.\n\nIt works. Nobody asks. Nobody offers anything either, and by the time you've crossed the square you've learned that this place charges strangers a little more for everything."
       },
       {
         "id": "town_seek_market",
@@ -521,7 +554,8 @@
         "outcomeSuccessNode": "civilian_intro_15",
         "effects": {
           "run_history": "Sought out the market as familiar ground in an unfamiliar town"
-        }
+        },
+        "aftermath": "The market is bigger, louder and dirtier than Aldenmoor's, and it's still a market. You know at a glance which grain is wet, which eggs are old, and which seller is weighing with his thumb.\n\nYou buy bread at the honest stall, and the baker nods at you like you've passed a test."
       }
     ]
   },
@@ -536,7 +570,8 @@
         "outcomeSuccessNode": "civilian_intro_messenger",
         "effects": {
           "run_history": "Began writing a letter home from the first town"
-        }
+        },
+        "aftermath": "You borrow ink from the innkeeper and get as far as Dear Mother, and then a few lines about the stone, the goat and Wren. It reads thinner than the days felt.\n\nYou fold it half-finished and put it in your pack. Tomorrow there'll be more to say."
       },
       {
         "id": "reflection_just_rest",
@@ -544,7 +579,8 @@
         "outcomeSuccessNode": "civilian_intro_messenger",
         "effects": {
           "run_history": "Rested in the first town without writing home yet"
-        }
+        },
+        "aftermath": "You lie down on a bed that isn't yours, in a room that smells of other people's travel, and sleep the way only a long road earns you.\n\nIn the morning you feel almost human. Aldenmoor can wait for a letter with something worth reading in it."
       }
     ]
   }

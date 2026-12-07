@@ -91,7 +91,7 @@ class Portrait extends StatefulWidget {
     'Fen',
     'Orin',
     'Threska',
-    'Mara',
+    'Wenna',
     'Yeva',
     'Petra',
     'Tamsin',

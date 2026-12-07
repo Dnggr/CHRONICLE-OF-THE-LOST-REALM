@@ -47,7 +47,7 @@
   {
     "sceneId": "event7_fool",
     "illustrationId": null,
-    "narrative": "He does not look up. He finishes the heel of bread first, down to the last fair crumb, and dusts his palms.\n\n@Piebald Fool: They've gone on ahead, the birds. Birds are always first to hear a door. I feed the places where they were, so they'll know the house was kept.\n\nClose to, his motley is not two colours. It is one cloth, half of it faded, as a curtain fades on the side that faces the window. You do not want to know what he has been standing next to.\n\n@Piebald Fool: What was buried, borrowed breath. What was broken, learns to walk.\n\nHe says it flatly, like a man reading out a bill.\n\n@Piebald Fool: It won't come over a wall, you see. There's no wall where it's coming from. It comes up through the cracks. And such a year for cracks! Count them yourself. You were standing at most of them.\n\nHe leans in. He smells of rain on dust, a smell this town has not had for a week.\n\n@Piebald Fool: It knocks. That's the manners of it. In a voice you'd know in the dark, saying your name the way only one mouth ever said it. And you lift the latch. And then you are very quiet, for a very long time.\n\n@Piebald Fool: So here's a rhyme for a penny, and I'll owe you the penny. Every yesterday you had, it has by heart, the good and bad. But today, today, it cannot say. It was not here for today.\n\nHe seems delighted with it. Then, as if the delight had been a coat, he takes it off.\n\n@Piebald Fool: It has noticed you, you know. You in particular. You would keep turning up.",
+    "narrative": "He does not look up. He finishes the heel of bread first, down to the last fair crumb, and dusts his palms.\n\n@Piebald Fool: They've gone on ahead, the birds. Birds are always first to hear a door. I feed the places where they were, so they'll know the house was kept.\n\nClose to, his motley is not two colours. It is one cloth, half of it faded, as a curtain fades on the side that faces the window. You do not want to know what he has been standing next to.\n\n@Piebald Fool: What was buried, borrowed breath. What was broken, learns to walk.\n\nHe says it flatly, like a man reading out a bill.\n\n@Piebald Fool: It won't come over a wall, you see. There's no wall where it's coming from. It comes up through the cracks. And such a year for cracks! Count them yourself. You were standing at most of them.\n\nHe leans in. He smells of rain on dust, a smell this town has not had for a week.\n\n@Piebald Fool: It knocks. That's the manners of it. In a voice you'd know in the dark, saying your name the way only one mouth ever said it. And you lift the latch. And then you are very quiet, for a very long time.\n\n@Piebald Fool: So here's a rhyme for a silver bit, and I'll owe you the bit. Every yesterday you had, it has by heart, the good and bad. But today, today, it cannot say. It was not here for today.\n\nHe seems delighted with it. Then, as if the delight had been a coat, he takes it off.\n\n@Piebald Fool: It has noticed you, you know. You in particular. You would keep turning up.",
     "choices": [
       {
         "id": "legion_fool_who",
@@ -177,7 +177,8 @@
         "outcomeSuccessNode": "event7_knock_stopped",
         "outcomeFailNode": "event7_knock_opened",
         "effects": {
-          "run_history": "Tried to talk Marn Pellow out of opening her door to a dead son's voice"
+          "run_history": "Tried to talk Marn Pellow out of opening her door to a dead son's voice",
+          "run_history_fail": "Tried to talk Marn Pellow out of opening her door to a dead son's voice, and she opened it"
         }
       },
       {
@@ -433,7 +434,8 @@
         "outcomeSuccessNode": "event7_mira_kitchen",
         "outcomeFailNode": "event7_farms_refused",
         "effects": {
-          "run_history": "Asked the farms of the upper Cawdle to stand with the Cross"
+          "run_history": "Asked the farms of the upper Cawdle to stand with the Cross",
+          "run_history_fail": "Asked the farms of the upper Cawdle to stand with the Cross, and was refused"
         }
       },
       {
@@ -806,7 +808,7 @@
         "outcomeSuccessNode": "event7_evac_doors",
         "outcomeFailNode": "event7_evac_caught",
         "effects": {
-          "run_history": "Went over the roofs of the river lanes to bring the families out"
+          "run_history_fail": "Brought eleven houses out over the river-lane roofs before a slate gave way"
         }
       },
       {
@@ -963,7 +965,8 @@
         "outcomeSuccessNode": "event7_bridge_held",
         "outcomeFailNode": "event7_bridge_lost",
         "effects": {
-          "run_history": "Met the Dark Legion in open battle at the Tithe Bridge"
+          "run_history": "Met the Dark Legion in open battle at the Tithe Bridge",
+          "run_history_fail": "Put a shoulder to the dray on the Tithe Bridge, and was carried back with it"
         }
       },
       {
@@ -993,7 +996,7 @@
   {
     "sceneId": "event7_bridge_aldous",
     "illustrationId": null,
-    "narrative": "You do not see it. That is what giving a thing to someone means.\n\nYou spend the night in the lanes with Iska, moving the lame and the stubborn up the hill, and the bridge is a sound behind you: a grinding, like a millstone turning with no grain in it. Now and then, absurdly, the trumpet. She has only the one call. She plays it every time the line gives a step, and every time, by the sound of it, the line takes the step back.\n\nOnce, about the fourth hour, you hear his voice carry over the roofs, quite calm, as though across a parade ground.\n\n@Aldous: Dress the line, Tolliver. You are a door, not a curtain.\n\nMorning comes late, and grey, and grudging. When you get down to the bridge foot the far bank is empty stubble.\n\nTwelve men stood in the rank. Seven are standing. Four are sitting against the parapet with their shields across their knees and will not be getting up, and the trumpet girl is going from one to the next closing their eyes, with a steadiness that is going to cost her later. The twelfth is Ser Aldous Fenn, upright, grey as the stone, leaning on nothing at all by a visible effort of will.\n\n@Aldous: I find I am still here. I had rather made other arrangements.\n\nHe looks at the four.\n\n@Aldous: Tolliver. Marsh. Old Pell. Brennick, who owed me nine shillings and has now, I think, settled. They held a door for a reign and nobody ever learned their names. I should be glad if you would learn them.",
+    "narrative": "You do not see it. That is what giving a thing to someone means.\n\nYou spend the night in the lanes with Iska, moving the lame and the stubborn up the hill, and the bridge is a sound behind you: a grinding, like a millstone turning with no grain in it. Now and then, absurdly, the trumpet. She has only the one call. She plays it every time the line gives a step, and every time, by the sound of it, the line takes the step back.\n\nOnce, about the fourth hour, you hear his voice carry over the roofs, quite calm, as though across a parade ground.\n\n@Aldous: Dress the line, Tolliver. You are a door, not a curtain.\n\nMorning comes late, and grey, and grudging. When you get down to the bridge foot the far bank is empty stubble.\n\nTwelve men stood in the rank. Seven are standing. Four are sitting against the parapet with their shields across their knees and will not be getting up, and the trumpet girl is going from one to the next closing their eyes, with a steadiness that is going to cost her later. The twelfth is Ser Aldous Fenn, upright, grey as the stone, leaning on nothing at all by a visible effort of will.\n\n@Aldous: I find I am still here. I had rather made other arrangements.\n\nHe looks at the four.\n\n@Aldous: Tolliver. Marsh. Old Pell. Brennick, who owed me nine silver and has now, I think, settled. They held a door for a reign and nobody ever learned their names. I should be glad if you would learn them.",
     "choices": [
       {
         "id": "legion_aldous_names",
@@ -1176,7 +1179,8 @@
         "outcomeSuccessNode": "event7_echo_remembers",
         "outcomeFailNode": "event7_echo_strikes",
         "effects": {
-          "run_history": "Tried to reach Ser Aldous Fenn inside the Dark Legion's echo of him"
+          "run_history": "Tried to reach Ser Aldous Fenn inside the Dark Legion's echo of him",
+          "run_history_fail": "Spoke to the echo of Ser Aldous Fenn of the man he had been, and could not reach him"
         }
       },
       {
@@ -1338,7 +1342,8 @@
         "outcomeSuccessNode": "event7_strike",
         "outcomeFailNode": "event7_strike_fails",
         "effects": {
-          "run_history": "Tried to raise a whole town's lights from half a town"
+          "run_history": "Tried to raise a whole town's lights from half a town",
+          "run_history_fail": "Went lane to lane raising the town's lights, but too many sills were dark"
         }
       },
       {
@@ -1353,13 +1358,15 @@
         "outcomeSuccessNode": "event7_strike",
         "outcomeFailNode": "event7_strike_fails",
         "effects": {
-          "run_history": "Tried to raise a whole town's lights from half a town"
+          "run_history": "Tried to raise a whole town's lights from half a town",
+          "run_history_fail": "Went lane to lane raising the town's lights, but too many sills were dark"
         }
       },
       {
         "id": "legion_door_aldous",
         "label": "Give Ser Aldous the word. Let him choose his door",
         "preview": "He will not come out. He has told you so, with his boots blacked.",
+        "aftermath": "You find him in the yard of the Corn Hall, blacking his boots for the second time that day. You give him the word. He does not ask whether you are sure.\n\n@Aldous: Good. I had begun to fear you would make me argue for it.\n\nHe finishes the left boot, and then the right, and stands, and looks about for somebody young enough to be given a sword.",
         "condition": "flags.legion_door_warden == 'aldous'",
         "outcomeSuccessNode": "event7_door_held",
         "effects": {
@@ -1372,6 +1379,7 @@
         "id": "legion_door_echo",
         "label": "Send what is left of Aldous Fenn to the hall door",
         "preview": "The oath remains. Let it find its country.",
+        "aftermath": "It is standing where you left it, by the well, with frost on its shoulders in the afternoon sun. You have to say the name twice before it turns.\n\nYou tell it there is a door, and that the door wants holding. Something in the face sharpens, the way a dog's does at a word it knows.\n\n@Once-Ser Aldous: The oath remains.\n\nIska puts the cellar key into its hand herself, and closes the fingers over it one at a time, because it has forgotten how.",
         "condition": "flags.legion_door_warden == 'echo'",
         "outcomeSuccessNode": "event7_door_held",
         "effects": {
@@ -1383,6 +1391,7 @@
         "id": "legion_door_iska",
         "label": "Nod. Let Iska take her key into the hall",
         "preview": "She has been walking toward this door for nine years. You would be letting her arrive.",
+        "aftermath": "You nod. That is all it takes, and it is the hardest thing you have done in Cawdle Cross.\n\nIska hangs the key back round her neck and goes on with the slate as if nothing had been decided: checking the lanes, chalking the sills, telling the ringer twice which stroke is five.\n\n@Iska: Don't look at me like that. I've a whole afternoon yet. I mean to use it.",
         "outcomeSuccessNode": "event7_door_held",
         "effects": {
           "npc.iska_vell.status": "dead",
@@ -1767,7 +1776,7 @@
     "narrative": "The way-house door is the one lit door on the Row, as it was. The pot is on. The long table has carriers down both sides, and a place is made for you by people who do not look up to make it.\n\nMarit Kirren is in the chimney corner with a rug over her knees. She is eighty-two, and she has a new ladle, tin, which she holds as one holds a borrowed hat.\n\n@Marit: I know those boots. You rang my bell with my spoon. That girl has hung it on a nail like a saint's shin-bone. I want it understood that I was not consulted.\n\nWick puts the slate in front of you. _Where from, and what did you see._ You write: _Cawdle Cross. Five._\n\nMarit has it read to her, and is quiet.\n\n@Marit: Five. In eighty years I never added one. I took one away, once, a six there used to be for the tithe, that nobody mourned. And a stranger adds a stroke in a week.\n\n@Marit: It's a good stroke. I rang it Tuesday, in my head, to see how it sat. It sits. Wick, give this one the bottom of the pot, where the meat goes.",
     "narrativeVariants": {
       "npc.dessa_kirren.status == 'dead'": "The way-house door is the one lit door on the Row, as it was. The pot is on. The long table has carriers down both sides, and a place is made for you by people who do not look up to make it.\n\nThere is no Kirren at the pot but Wick. He is thirteen, and stands on a crate to stir. Tamsin comes down between the hours and does the lifting. On the wall behind him two aprons hang on two nails, and neither has been taken down.\n\nHe knows you. He looks at you for as long as it takes to fill a bowl. Then he fills it, and puts it down, and puts the slate beside it.\n\n_Where from, and what did you see._\n\nYou write: _Cawdle Cross. Five._ He reads it and does not wipe it.\n\n@Wick: Gran said a way-house feeds whoever. She never said I'd to talk to them.\n\nHe goes down the table with the pot. He comes back.\n\n@Wick: Dessa would have talked to you. She'd have had a deal to say. I've tried to think what, so as to say it for her, and I can't do her voice.\n\nHe takes your slate and hangs it on the wall beside the aprons, unwiped, with the writing out.\n\n@Wick: That's so they'd know how it came out. The road. They'd want telling. It's not for you.",
-      "npc.marit_kirren.status == 'dead'": "The way-house door is the one lit door on the Row, as it was. The pot is on. The long table has carriers down both sides, and a place is made for you by people who do not look up to make it.\n\nDessa Kirren keeps the house now. She does it from a high stool by the pot, with the bad ankle up on a crate, and what she cannot reach she points at, and Wick fetches.\n\nShe knows you. She ladles your bowl herself and sets it down in front of you exactly as hard as everybody else's.\n\n@Dessa: The same for everyone. That was Gran's before ever it was the Bailiff's. I'll not let him have the keeping of it.\n\nWick puts the slate in front of you. _Where from, and what did you see._ You write: _Cawdle Cross. Five._ She reads it upside down.\n\n@Dessa: I've wanted you to be worse than you are. It would have been a deal simpler. You stood there. So did sixty carriers, and I feed them every night. I've had a year to think what I'd have had you do, and I've not thought of one thing I would hang a person for not doing.\n\nThe pot hangs from a new hook. You know the iron. It held the rate board at the gate, and for one noon it held something else. Somebody has had it down since, and bent it to a use.\n\n@Dessa: Guests eat free here. You're not a guest yet. That's a copper, and it's going on the slate, not in my hand. You will have to come back down this road to pay it. That's what I've decided to do about you.",
+      "npc.marit_kirren.status == 'dead'": "The way-house door is the one lit door on the Row, as it was. The pot is on. The long table has carriers down both sides, and a place is made for you by people who do not look up to make it.\n\nDessa Kirren keeps the house now. She does it from a high stool by the pot, with the bad ankle up on a crate, and what she cannot reach she points at, and Wick fetches.\n\nShe knows you. She ladles your bowl herself and sets it down in front of you exactly as hard as everybody else's.\n\n@Dessa: The same for everyone. That was Gran's before ever it was the Bailiff's. I'll not let him have the keeping of it.\n\nWick puts the slate in front of you. _Where from, and what did you see._ You write: _Cawdle Cross. Five._ She reads it upside down.\n\n@Dessa: I've wanted you to be worse than you are. It would have been a deal simpler. You stood there. So did sixty carriers, and I feed them every night. I've had a year to think what I'd have had you do, and I've not thought of one thing I would hang a person for not doing.\n\nThe pot hangs from a new hook. You know the iron. It held the rate board at the gate, and for one noon it held something else. Somebody has had it down since, and bent it to a use.\n\n@Dessa: Guests eat free here. You're not a guest yet. That's a silver bit, and it's going on the slate, not in my hand. You will have to come back down this road to pay it. That's what I've decided to do about you.",
       "flags.event1_hanging == 'commuted'": "The way-house door is the one lit door on the Row, as it was. The pot is on. The long table has carriers down both sides, and a place is made for you by people who do not look up to make it.\n\nMarit Kirren is in the chimney corner with a rug over her knees and her eyes shut. They took her rope, the morning they did not hang her. The key went to Tamsin. Nobody thought to take her ears.\n\nOverhead the hour rings. Her lips move.\n\n@Marit: She's dragged the third again. Wick. Go up and tell her.\n\n@Wick: She'll say she didn't.\n\n@Marit: Then tell her I heard it from here with a rug on.\n\nShe opens her eyes, and they come straight to you.\n\n@Marit: I knew the step. You bought me a year of being ordered about by a girl of twenty. I've lain awake deciding whether to thank you.\n\nWick puts the slate in front of you. _Where from, and what did you see._ You write: _Cawdle Cross. Five._\n\n@Marit: I heard your five come up the road before any tower on it had the rope to ring it. On a pot-lid, somewhere east. I said to the room, that's a new stroke, mark the day. So there. They've my rope, and I'd it first all the same.\n\n@Marit: I've decided. Thank you. Don't make me say it twice. Give this one the bottom of the pot."
     },
     "choices": [

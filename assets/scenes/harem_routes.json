@@ -3,7 +3,7 @@
     "sceneId": "harem_rhosyn_meet",
     "arcId": "road_crossroads",
     "illustrationId": null,
-    "narrative": "There is a woman on the roof of the hedge-inn, and she is losing an argument with it.\n\nRed hair, tied up out of the way with a bootlace and coming down anyway. A leather apron scorched in a pattern like a map. She stands astride the ridge of the thatch, and under the eaves at her feet hangs a hornets' nest the size of a beer cask, grey and papery, humming like a struck pot.\n\nDown in the yard the innkeeper has his arms folded.\n\n@Innkeeper: Three silver. That was the word.\n\n@Rhosyn: That was _your_ word. My word was twelve, and you made a noise like a goose, and I took it for yes.\n\n@Innkeeper: Twelve silver to light a match!\n\n@Rhosyn: Twelve silver to light a match under your roof and leave you a roof. Any fool can burn a nest. Burning one out of dry thatch without burning the thatch is a craft. I have it. You don't. That's what the other nine are for.\n\nShe looks down and sees you watching. Her eyes are red. Not bloodshot: red all through, like a coal seen through a horn lantern.\n\n@Rhosyn: And what are you looking at? Hold a ladder or hold your tongue.\n\nA hornet the length of your thumb drifts down past your ear, considers you, and goes back up.",
+    "narrative": "There is a woman on the roof of the hedge-inn, and she is losing an argument with it.\n\nRed hair, tied up out of the way with a bootlace and coming down anyway. A leather apron scorched in a pattern like a map. She stands astride the ridge of the thatch, and under the eaves at her feet hangs a hornets' nest the size of a beer cask, grey and papery, humming like a struck pot.\n\nDown in the yard the innkeeper has his arms folded.\n\n@Innkeeper: Three silver. That was the word.\n\n@The woman on the roof: That was _your_ word. My word was twelve, and you made a noise like a goose, and I took it for yes.\n\n@Innkeeper: Twelve silver to light a match!\n\n@The woman on the roof: Twelve silver to light a match under your roof and leave you a roof. Any fool can burn a nest. Burning one out of dry thatch without burning the thatch is a craft. I have it. You don't. That's what the other nine are for.\n\nShe looks down and sees you watching. Her eyes are red. Not bloodshot: red all through, like a coal seen through a horn lantern.\n\n@The woman on the roof: And what are you looking at? Hold a ladder or hold your tongue.\n\nA hornet the length of your thumb drifts down past your ear, considers you, and goes back up.",
     "choices": [
       {
         "id": "rhosyn_meet_ladder",
@@ -11,7 +11,7 @@
         "requiredAttribute": "dexterity",
         "difficultyClass": 11,
         "preview": "Fire, thatch, hornets, and a temper. Steady hands wanted.",
-        "aftermath": "You soak sacks at the trough and pass them up one at a time, and she packs them round the nest the way a midwife packs linen. Then she lays her bare palm flat against the paper.\n\nThere is no flame. There is a sound like a breath drawn in, and the nest goes black from the inside out, and the humming stops. Not one straw of the thatch so much as browns.\n\n@Rhosyn: There. Twelve silver of nothing happening. Pay the woman.",
+        "aftermath": "You soak sacks at the trough and pass them up one at a time, and she packs them round the nest the way a midwife packs linen. Then she lays her bare palm flat against the paper.\n\nThere is no flame. There is a sound like a breath drawn in, and the nest goes black from the inside out, and the humming stops. Not one straw of the thatch so much as browns.\n\n@The woman on the roof: There. Twelve silver of nothing happening. Pay the woman.",
         "aftermathFailure": "You soak the sacks and pass them up, and at the third one the ladder twists under you. You hold it. You hold it with your face in the eaves, a foot and a half from the nest, at the exact moment the nest finds out about the fire.\n\nThe nest goes black. A good many of its tenants leave first, and they leave through you.",
         "outcomeSuccessNode": "harem_rhosyn_supper",
         "outcomeFailNode": "harem_rhosyn_stung",
@@ -47,13 +47,13 @@
     "sceneId": "harem_rhosyn_stung",
     "arcId": "road_crossroads",
     "illustrationId": null,
-    "narrative": "You come to on a bench in the inn's back kitchen with one eye shut and a hand the size of a mitten. The fire-witch is sitting astride the bench opposite, pulling stings out of you with a pair of tweezers and a complete absence of tenderness.\n\n@Rhosyn: Eleven. Hold still. Twelve. One for every silver, you'll notice. The gods have a sense of humour and it's mine.\n\nShe dabs on something that smells of vinegar and woodsmoke. Her hands are very warm, warmer than hands should be. It is like being doctored by a hearthstone.\n\n@Rhosyn: You held, I'll say that. Ladder went over and you held it with your face. Nobody's ever. It was very stupid. Thirteen.\n\nShe does not look up. Her ears have gone the colour of her hair.",
+    "narrative": "You come to on a bench in the inn's back kitchen with one eye shut and a hand the size of a mitten. The fire-witch is sitting astride the bench opposite, pulling stings out of you with a pair of tweezers and a complete absence of tenderness.\n\n@The fire-witch: Eleven. Hold still. Twelve. One for every silver, you'll notice. The gods have a sense of humour and it's mine.\n\nShe dabs on something that smells of vinegar and woodsmoke. Her hands are very warm, warmer than hands should be. It is like being doctored by a hearthstone.\n\n@The fire-witch: You held, I'll say that. Ladder went over and you held it with your face. Nobody's ever. It was very stupid. Thirteen.\n\nShe does not look up. Her ears have gone the colour of her hair.",
     "choices": [
       {
         "id": "rhosyn_stung_thank",
         "label": "Thank her for the doctoring",
         "preview": "She will deny it. Say it anyway.",
-        "aftermath": "@Rhosyn: I'm not doctoring you. I'm getting my stings back. They're evidence.\n\nShe tips them into a twist of paper, all thirteen, and puts the paper in her apron. You have never seen anyone keep a thing so carefully while pretending so hard that it was rubbish.",
+        "aftermath": "@The fire-witch: I'm not doctoring you. I'm getting my stings back. They're evidence.\n\nShe tips them into a twist of paper, all thirteen, and puts the paper in her apron. You have never seen anyone keep a thing so carefully while pretending so hard that it was rubbish.",
         "outcomeSuccessNode": "harem_rhosyn_supper",
         "effects": {
           "world_flags.rhosyn_how": "stung",
@@ -64,7 +64,7 @@
         "id": "rhosyn_stung_joke",
         "label": "Ask whether she charges extra for the vinegar",
         "preview": "You are in no state to be charming. Try.",
-        "aftermath": "@Rhosyn: Twelve silver. I've decided it's twelve silver for everything. It saves arguing.\n\nShe slaps the last dab on harder than it needs. But she laughs, a short surprised bark, as if she had not meant to, and has to turn it into a cough.",
+        "aftermath": "@The fire-witch: Twelve silver. I've decided it's twelve silver for everything. It saves arguing.\n\nShe slaps the last dab on harder than it needs. But she laughs, a short surprised bark, as if she had not meant to, and has to turn it into a cough.",
         "outcomeSuccessNode": "harem_rhosyn_supper",
         "effects": {
           "world_flags.rhosyn_how": "stung",
@@ -496,7 +496,7 @@
       "flags.household >= 2": "She has the bark splinter in her fingers again, and she has stopped turning it.\n\n@Mira: Before you say yes. I've counted. I'm good at counting, it's farming. There's at least two of them, and they've each come up my lane at one time or another, asking after you, very polite, and each of them looked at that bowl.\n\n@Mira: You've a household already, near enough. And you walked up my lane anyway. So I'm asking. Is there room at that table, or is this you being kind?",
       "flags.love_partner == 'karr'": "She has the bark splinter in her fingers again, and she has stopped turning it.\n\n@Mira: Before you say yes. The captain. Scar, sixty horses. She came through the valley buying oats, and paid in advance, and asked after you by name, and I've never in my life been so annoyed by good manners.\n\n@Mira: She touched her shirt when she said your name. Here. I know that. I do it with this bark.\n\n@Mira: I'm not angry. I want to know what's in the field before I plant.",
       "flags.love_partner == 'vesper'": "She has the bark splinter in her fingers again, and she has stopped turning it.\n\n@Mira: Before you say yes. The temple-sister, with the black glasses. She came by collecting names for her roll, and Tovin gave her every hen we've ever buried, and she wrote them all down, every one, very serious.\n\n@Mira: Then she asked after you, and her ears went pink. I know pink ears. I've got them.\n\n@Mira: I'm not angry. I want to know what's in the field before I plant.",
-      "flags.love_partner == 'rhosyn'": "She has the bark splinter in her fingers again, and she has stopped turning it.\n\n@Mira: Before you say yes. The fire-witch. Red hair. She burned out our three stumps at cost and wouldn't take a penny over, and when she left she said, _tell that one I said nothing._\n\n@Mira: Which is how I know she said a great deal.\n\n@Mira: I'm not angry. I want to know what's in the field before I plant."
+      "flags.love_partner == 'rhosyn'": "She has the bark splinter in her fingers again, and she has stopped turning it.\n\n@Mira: Before you say yes. The fire-witch. Red hair. She burned out our three stumps at cost and wouldn't take a silver bit over, and when she left she said, _tell that one I said nothing._\n\n@Mira: Which is how I know she said a great deal.\n\n@Mira: I'm not angry. I want to know what's in the field before I plant."
     },
     "choices": [
       {
@@ -519,7 +519,7 @@
         "label": "Choose Mira. Then go and tell Isolde yourself, tonight",
         "condition": "flags.household == 1 && flags.love_partner == 'karr'",
         "preview": "A choice. Isolde will pay for it, and so will you.",
-        "aftermath": "You go to the Gilt Lances' fire to tell Isolde yourself. She hears you out on her bucket and pours two cups with a perfectly steady hand.\n\n@Karr: Arithmetic. I told you it would come to arithmetic.\n\nShe does not ask for the half-drawing back. She says you would only lose it, and that you may keep the dog. It is the kindest thing she could have done, and she knows to the farthing what it costs you both.\n\nWhen you come back down the lane, Mira has the fourth bowl out. She doesn't ask how it went. She puts more in it than usual, and sits closer than usual, and that is how Mira says she knows what it cost.",
+        "aftermath": "You go to the Gilt Lances' fire to tell Isolde yourself. She hears you out on her bucket and pours two cups with a perfectly steady hand.\n\n@Karr: Arithmetic. I told you it would come to arithmetic.\n\nShe does not ask for the half-drawing back. She says you would only lose it, and that you may keep the dog. It is the kindest thing she could have done, and she knows to the last silver bit what it costs you both.\n\nWhen you come back down the lane, Mira has the fourth bowl out. She doesn't ask how it went. She puts more in it than usual, and sits closer than usual, and that is how Mira says she knows what it cost.",
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "npc.mira_talbot.trust": 3,
@@ -637,7 +637,8 @@
           "world_flags.love_mira": "friends",
           "world_flags.heart_mira": false,
           "world_add.hearts": -1,
-          "run_history": "Told Mira the household was too full to be fair to her"
+          "run_history": "Told Mira the household was too full to be fair to her",
+          "inventory_add": "Mira's Bark Splinter"
         }
       }
     ]
@@ -866,7 +867,7 @@
         "label": "Choose Vesper. Then go and tell Isolde yourself, tonight",
         "condition": "flags.household == 1 && flags.love_partner == 'karr'",
         "preview": "A choice. Isolde will pay for it, and so will you.",
-        "aftermath": "You go to the Gilt Lances' fire to tell Isolde yourself. She hears you out on her bucket and pours two cups with a perfectly steady hand.\n\n@Karr: Arithmetic. I told you it would come to arithmetic.\n\nShe does not ask for the half-drawing back. She says you would only lose it, and that you may keep the dog. It is the kindest thing she could have done, and she knows to the farthing what it costs you both.\n\nWhen you come back to the shrine, Vesper has the candle lit already.\n\n@Vesper: I have read that chapter too. The one where the happiness costs someone else. The heroine never thinks of it again. I shall think of it. That is my penance, and my thanks.",
+        "aftermath": "You go to the Gilt Lances' fire to tell Isolde yourself. She hears you out on her bucket and pours two cups with a perfectly steady hand.\n\n@Karr: Arithmetic. I told you it would come to arithmetic.\n\nShe does not ask for the half-drawing back. She says you would only lose it, and that you may keep the dog. It is the kindest thing she could have done, and she knows to the last silver bit what it costs you both.\n\nWhen you come back to the shrine, Vesper has the candle lit already.\n\n@Vesper: I have read that chapter too. The one where the happiness costs someone else. The heroine never thinks of it again. I shall think of it. That is my penance, and my thanks.",
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "npc.vesper_ashdown.trust": 3,
@@ -1021,7 +1022,7 @@
         "label": "Choose Rhosyn. Then go and tell Isolde yourself, tonight",
         "condition": "flags.household == 1 && flags.love_partner == 'karr'",
         "preview": "A choice. Isolde will pay for it, and so will you.",
-        "aftermath": "You go to the Gilt Lances' fire to tell Isolde yourself. She hears you out on her bucket and pours two cups with a perfectly steady hand.\n\n@Karr: Arithmetic. I told you it would come to arithmetic.\n\nShe does not ask for the half-drawing back. She says you would only lose it, and that you may keep the dog. It is the kindest thing she could have done, and she knows to the farthing what it costs you both.\n\nWhen you come back up the hill, Rhosyn has the pot on her knee and will not look at you.\n\n@Rhosyn: You went and told her yourself. You didn't send a letter. You walked there.\n\nThe coal flares as you sit down beside her. She does not say anything else. She does not have to.",
+        "aftermath": "You go to the Gilt Lances' fire to tell Isolde yourself. She hears you out on her bucket and pours two cups with a perfectly steady hand.\n\n@Karr: Arithmetic. I told you it would come to arithmetic.\n\nShe does not ask for the half-drawing back. She says you would only lose it, and that you may keep the dog. It is the kindest thing she could have done, and she knows to the last silver bit what it costs you both.\n\nWhen you come back up the hill, Rhosyn has the pot on her knee and will not look at you.\n\n@Rhosyn: You went and told her yourself. You didn't send a letter. You walked there.\n\nThe coal flares as you sit down beside her. She does not say anything else. She does not have to.",
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "npc.rhosyn_vale.trust": 3,
@@ -1177,7 +1178,7 @@
         "label": "Choose Corenna. Then go and tell Isolde yourself, tonight",
         "condition": "flags.household == 1 && flags.love_partner == 'karr'",
         "preview": "A choice. Isolde will pay for it, and so will you.",
-        "aftermath": "You go to the Gilt Lances' fire to tell Isolde yourself. She hears you out on her bucket and pours two cups with a perfectly steady hand.\n\n@Karr: Arithmetic. I told you it would come to arithmetic.\n\nShe does not ask for the half-drawing back. She says you would only lose it, and that you may keep the dog. It is the kindest thing she could have done, and she knows to the farthing what it costs you both.\n\nWhen you come back, Corenna has a pen ready and her face very composed.\n\n@Corenna: Clause the eleventh. I've filled it in. _The party of the second part chose, and it cost them, and the party of the first part shall not forget that it was paid for._ Sign there.",
+        "aftermath": "You go to the Gilt Lances' fire to tell Isolde yourself. She hears you out on her bucket and pours two cups with a perfectly steady hand.\n\n@Karr: Arithmetic. I told you it would come to arithmetic.\n\nShe does not ask for the half-drawing back. She says you would only lose it, and that you may keep the dog. It is the kindest thing she could have done, and she knows to the last silver bit what it costs you both.\n\nWhen you come back, Corenna has a pen ready and her face very composed.\n\n@Corenna: Clause the eleventh. I've filled it in. _The party of the second part chose, and it cost them, and the party of the first part shall not forget that it was paid for._ Sign there.",
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "npc.corenna_marrow.trust": 3,
@@ -1346,7 +1347,8 @@
         "outcomeSuccessNode": "road_crossroads",
         "outcomeFailNode": "road_crossroads",
         "effects": {
-          "run_history": "Declared a cooking contest a tie, and was called a coward twice"
+          "run_history": "Declared a cooking contest a tie, and was called a coward twice",
+          "run_history_fail": "Declared a cooking contest a tie; the speech fell flat, and supper was eaten alone."
         }
       },
       {
@@ -1443,7 +1445,8 @@
         "outcomeSuccessNode": "road_crossroads",
         "outcomeFailNode": "road_crossroads",
         "effects": {
-          "run_history": "Watched a game of hazard between a captain and a battle-sister"
+          "run_history": "Watched a game of hazard between a captain and a battle-sister",
+          "run_history_fail": "Watched a game of hazard closely, and wrongly took Sister Vesper for the cheat."
         }
       },
       {
@@ -1574,7 +1577,8 @@
         "outcomeSuccessNode": "road_crossroads",
         "outcomeFailNode": "road_crossroads",
         "effects": {
-          "run_history": "Impersonated an innkeeper in a bath-house, for reasons"
+          "run_history": "Impersonated an innkeeper in a bath-house, for reasons",
+          "run_history_fail": "Tried to pass for the innkeeper at a bath-house door, and was known at once."
         }
       }
     ]
@@ -1676,7 +1680,7 @@
     "sceneId": "harem_lanterns",
     "arcId": "road_crossroads",
     "illustrationId": null,
-    "narrative": "It is Lantern Night at the crossroads.\n\nIt is a carters' custom, older than anyone can explain: on the night the season turns, a pedlar sets up at the well selling paper lanterns on willow sticks, a penny each, and you light one and hang it on the door-post, or tent-pole, or cart-shaft, of the one you would walk home with. That is all. Nobody says anything. That is the point.\n\nBy dusk every cart in the camp has lanterns on it, red and yellow and the cheap blue that goes green. There is a fiddle. There is cider. There is a great deal of very loud not-looking.\n\nYou have bought one lantern. You are holding it. You become aware, slowly, that you are being watched, from several directions, by people who are each, separately, pretending not to.",
+    "narrative": "It is Lantern Night at the crossroads.\n\nIt is a carters' custom, older than anyone can explain: on the night the season turns, a pedlar sets up at the well selling paper lanterns on willow sticks, a silver bit each, and you light one and hang it on the door-post, or tent-pole, or cart-shaft, of the one you would walk home with. That is all. Nobody says anything. That is the point.\n\nBy dusk every cart in the camp has lanterns on it, red and yellow and the cheap blue that goes green. There is a fiddle. There is cider. There is a great deal of very loud not-looking.\n\nYou have bought one lantern. You are holding it. You become aware, slowly, that you are being watched, from several directions, by people who are each, separately, pretending not to.",
     "choices": [
       {
         "id": "lantern_mira",
@@ -1696,7 +1700,7 @@
         "label": "Hang your lantern on the pole of Isolde's tent",
         "condition": "flags.heart_karr == true",
         "preview": "One lantern. Everybody will see where it goes.",
-        "aftermath": "Sixty Gilt Lances see you do it. There is a cheer from the picket line that could be heard in the next county.\n\n@Karr: Ruddock, if you don't stop that noise I'll have you shoeing horses till midsummer.\n\nBut she comes out of the tent and looks up at the lantern for a long time, with her arms folded, like a captain inspecting a fortification she had not ordered and cannot fault.\n\n@Karr: That's a penny lantern. You're a cheap date. I like that in a person.\n\nAround the camp, several other lanterns are being watched with great attention by people who say they are only looking at the fiddler.",
+        "aftermath": "Sixty Gilt Lances see you do it. There is a cheer from the picket line that could be heard in the next county.\n\n@Karr: Ruddock, if you don't stop that noise I'll have you shoeing horses till midsummer.\n\nBut she comes out of the tent and looks up at the lantern for a long time, with her arms folded, like a captain inspecting a fortification she had not ordered and cannot fault.\n\n@Karr: That's a one-bit lantern. You're a cheap date. I like that in a person.\n\nAround the camp, several other lanterns are being watched with great attention by people who say they are only looking at the fiddler.",
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "npc.isolde_karr.trust": 2,
@@ -1735,7 +1739,7 @@
         "label": "Hang your lantern on the saddle-bow of Corenna's horse",
         "condition": "flags.heart_corenna == true",
         "preview": "One lantern. Everybody will see where it goes.",
-        "aftermath": "Patience tries to eat it. Corenna saves it, at some cost to her sleeve, and holds it up, breathless, burning slightly at one corner, like something she has rescued from a fire.\n\n@Corenna: Nobody has ever given me anything that cost a penny. Everything I've ever been given cost a manor.\n\n@Corenna: I like this better. I'm going to keep it. I'm going to keep the stick.\n\nAround the camp, several other lanterns are being watched with great attention by people who say they are only looking at the fiddler.",
+        "aftermath": "Patience tries to eat it. Corenna saves it, at some cost to her sleeve, and holds it up, breathless, burning slightly at one corner, like something she has rescued from a fire.\n\n@Corenna: Nobody has ever given me anything that cost a silver bit. Everything I've ever been given cost a manor.\n\n@Corenna: I like this better. I'm going to keep it. I'm going to keep the stick.\n\nAround the camp, several other lanterns are being watched with great attention by people who say they are only looking at the fiddler.",
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "npc.corenna_marrow.trust": 2,
@@ -1745,7 +1749,7 @@
       },
       {
         "id": "lantern_all",
-        "label": "Go back to the pedlar and buy one for every one of them",
+        "label": "Go back to the pedlar and buy one for every one of them (-6 Silver)",
         "condition": "gold >= 6",
         "preview": "Six silver. The pedlar will be delighted. They may not be.",
         "aftermath": "The pedlar sells you every lantern he has left. You go round the camp hanging them, one on each post, cart and tent-pole, with the whole camp watching and the fiddler, gradually, stopping.\n\nWhen you are done there is a silence. Then someone, somewhere, laughs, a helpless honk, and then all of them are laughing, at you, together, from their separate lanterns.\n\nLater, much later, you find they have taken all the lanterns down and hung them in one place, together, on the inn's porch, where they make a single great light that can be seen from the road. Nobody will say whose idea that was.",
@@ -1760,7 +1764,7 @@
         "id": "lantern_names",
         "label": "Hang it on the notice post instead, for the names you carry",
         "preview": "Lantern Night is also for the ones who cannot be walked home.",
-        "aftermath": "You hang it on the notice post, among the bounties and the lost dogs, and light it for everyone you have buried on the road, and say their names under your breath.\n\nNobody comes to bother you. After a while somebody stands beside you. Then somebody else, on your other side. Then more. They do not ask whose names. They simply stand there with you, in the light of one penny lantern, until it gutters out.",
+        "aftermath": "You hang it on the notice post, among the bounties and the lost dogs, and light it for everyone you have buried on the road, and say their names under your breath.\n\nNobody comes to bother you. After a while somebody stands beside you. Then somebody else, on your other side. Then more. They do not ask whose names. They simply stand there with you, in the light of one cheap paper lantern, until it gutters out.",
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "reputation.honor": 1,
@@ -1998,7 +2002,8 @@
         "effects": {
           "world_flags.end_greeted_corenna": true,
           "world_add.household": -1,
-          "world_flags.end_greeted": true
+          "world_flags.end_greeted": true,
+          "inventory_add": "Corenna's Twelfth Clause"
         }
       },
       {

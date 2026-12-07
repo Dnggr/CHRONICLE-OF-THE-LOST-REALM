@@ -29,7 +29,7 @@
       },
       {
         "id": "road_salve",
-        "label": "Buy a pot of comfrey salve and clean linen from the pedlar",
+        "label": "Buy a pot of comfrey salve and clean linen from the pedlar (-8 Silver)",
         "condition": "gold >= 8 && flags.road_salved == false",
         "preview": "Eight silver. He swears by it. It smells as if he is right.",
         "aftermath": "@Pedlar: On thick, and leave it be. Don't pick. Everyone picks.\n\nIt stings like a wasp and then, slowly, it stops stinging at all.",
@@ -143,7 +143,7 @@
       },
       {
         "id": "road_scale_edge",
-        "label": "Take the dragon's scale to the smith under the hedge",
+        "label": "Take the dragon's scale to the smith under the hedge (-15 Silver)",
         "condition": "flags.dragon_of_skell == 'resolved' && flags.got_scale_edge == false && gold >= 15",
         "preview": "Fifteen silver. Scales have been coming down off Skell Ridge all season. Nobody has got an edge on one yet.",
         "aftermath": "He breaks two files and a whetstone and stops swearing only when it starts to work. By dusk there is a blade the colour of old smoke on his anvil, and he will not pick it up bare-handed.\n\n@Smith: It's warm. It's been off the fire an hour and it's warm. Take it away.",
@@ -697,7 +697,7 @@
       },
       {
         "id": "road_ens_bath",
-        "label": "Take your paid hour in the inn's bath-house",
+        "label": "Take your paid hour in the inn's bath-house (-1 Silver)",
         "condition": "flags.hearts >= 2 && flags.road_gathered == false && flags.ens_bath == false && gold >= 1",
         "preview": "One silver. Hot water. A whole hour. The rota says so.",
         "outcomeSuccessNode": "harem_bath",
@@ -722,7 +722,7 @@
       },
       {
         "id": "road_ens_lanterns",
-        "label": "Buy a penny lantern from the pedlar at the well. It is Lantern Night",
+        "label": "Buy a paper lantern from the pedlar at the well. It is Lantern Night (-1 Silver)",
         "condition": "flags.hearts >= 2 && flags.road_gathered == false && flags.ens_lanterns == false && gold >= 1",
         "preview": "One lantern. You hang it for the one you would walk home with.",
         "outcomeSuccessNode": "harem_lanterns",
@@ -1190,7 +1190,7 @@
     "choices": [
       {
         "id": "pedlar_jack",
-        "label": "Buy the padded jack",
+        "label": "Buy the padded jack (-10 Silver)",
         "condition": "gold >= 10 && flags.shop_jack == false",
         "preview": "10 silver.",
         "aftermath": "It fits across the shoulders and nowhere else. It will do.",
@@ -1203,7 +1203,7 @@
       },
       {
         "id": "pedlar_sword",
-        "label": "Buy the steel longsword",
+        "label": "Buy the steel longsword (-22 Silver)",
         "condition": "gold >= 22 && flags.shop_sword == false",
         "preview": "22 silver.",
         "aftermath": "@Pedlar: Don't ask whose it was. I didn't.",
@@ -1216,7 +1216,7 @@
       },
       {
         "id": "pedlar_mail",
-        "label": "Buy the riveted mail shirt",
+        "label": "Buy the riveted mail shirt (-28 Silver)",
         "condition": "gold >= 28 && flags.shop_mail == false",
         "preview": "28 silver.",
         "aftermath": "It goes on like cold water and settles like a hand on your back.",

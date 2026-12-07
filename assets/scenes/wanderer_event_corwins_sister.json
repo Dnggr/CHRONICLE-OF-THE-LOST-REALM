@@ -85,7 +85,11 @@
   {
     "sceneId": "wanderer_event_corwins_sister_02",
     "illustrationId": null,
-    "narrative": "Camp that night is quieter than the ones before it - not worse, just heavier, the way a search feels different once it has produced something, even something small. Corwin sits a little apart from the fire, turning the day's information over like a coin he doesn't yet trust to spend.\n\nThis is where the search actually is right now: not resolved, not abandoned, just genuinely, unglamorously still going.",
+    "narrative": "Camp that night is quieter than the ones before it. Not worse, just heavier. Corwin sits a little apart from the fire, turning the day over like a coin he doesn't yet trust to spend.\n\nThis is where the search actually is right now: not resolved, not abandoned, just genuinely, unglamorously still going.",
+    "narrativeVariants": {
+      "flags.corwin_lead_river_north == true": "Camp that night is quieter than the ones before it - not worse, just heavier, the way a search feels different once it has produced something, even something small. Corwin sits a little apart from the fire, turning the day's information over like a coin he doesn't yet trust to spend.\n\nThis is where the search actually is right now: not resolved, not abandoned, just genuinely, unglamorously still going.",
+      "flags.corwin_search_method == 'rumors'": "Camp that night is quieter than the ones before it. A dead end does that. Corwin sits a little apart from the fire, saying the wrong woman's name under his breath once, as if to put it away properly.\n\nThis is where the search actually is right now: not resolved, not abandoned, just genuinely, unglamorously still going."
+    },
     "choices": [
       {
         "id": "interlude_continue",
@@ -126,7 +130,7 @@
         "outcomeFailNode": "corwin_river_crossed_rough",
         "effects": {
           "run_history": "Helped Corwin cross a dangerous river ford",
-          "run_history_fail": "Tried to get Corwin across the ford; the river had you both"
+          "run_history_fail": "Tried to brace Corwin across the flooded ford; the river took you both off your feet"
         }
       }
     ]
@@ -170,6 +174,7 @@
       {
         "id": "village_ask_directly",
         "label": "Ask around directly, plainly, no dressing it up",
+        "aftermath": "You go from boat to boat asking plainly about a woman who came through three winters back. Most of them shrug and go back to their ropes.\n\nOne old man points up the shingle with his pipe, at a woman mending nets alone, as if handing you on is all the help he can stand to give.",
         "outcomeSuccessNode": "corwin_millhaven_reveal",
         "effects": {
           "world_flags.village_approach": "direct",
@@ -179,6 +184,7 @@
       {
         "id": "village_observe_first",
         "label": "Watch a while before approaching anyone",
+        "aftermath": "You sit on an upturned hull most of the afternoon. The fishermen talk to each other and not to you, but sooner or later every one of them stops by the old woman mending nets at the top of the beach.\n\nThat is who knows things here. You walk up the shingle to her.",
         "outcomeSuccessNode": "corwin_millhaven_reveal",
         "effects": {
           "world_flags.village_approach": "observed",
@@ -188,6 +194,7 @@
       {
         "id": "village_trade_work",
         "label": "Offer a hand mending nets in exchange for local knowledge",
+        "aftermath": "An old woman at the top of the beach is mending nets alone. You sit down beside her without asking and pick up a shuttle.\n\nShe watches your first knot, grunts, and shows you the right one. Then she lets you get on with it.",
         "outcomeSuccessNode": "corwin_millhaven_reveal",
         "effects": {
           "world_flags.village_approach": "traded",
@@ -224,6 +231,7 @@
       {
         "id": "travel_comfort",
         "label": "Tell him a hidden trail doesn't mean she didn't love him",
+        "aftermath": "@You: A hidden trail doesn't mean she didn't love you. It means she needed somewhere you weren't.\n\nCorwin walks on a while.\n\n@Corwin: That second part isn't as comforting as you think it is.\n\nThen, quieter:\n\n@Corwin: Thank you, though.",
         "outcomeSuccessNode": "corwin_millhaven_arrival",
         "effects": {
           "npc.corwin_ashe.trust": 2,
@@ -234,6 +242,7 @@
       {
         "id": "travel_space",
         "label": "Give him room to sit with it without filling the silence",
+        "aftermath": "You don't fill the silence. You walk beside him and let the road do the talking.\n\nSomewhere around noon he stops setting the pace and starts matching yours instead.",
         "outcomeSuccessNode": "corwin_millhaven_arrival",
         "effects": {
           "npc.corwin_ashe.trust": 1,
@@ -244,6 +253,7 @@
       {
         "id": "travel_hard_questions",
         "label": "Ask him plainly if he knows why she'd hide from him specifically",
+        "aftermath": "@You: Do you know why she'd hide from you, specifically?\n\nCorwin's stride doesn't change. His jaw does. He opens his mouth, shuts it again, and walks faster.",
         "outcomeSuccessNode": "corwin_millhaven_arrival",
         "effects": {
           "world_flags.corwin_support": "pressed",
@@ -264,6 +274,7 @@
       {
         "id": "millhaven_innkeeper",
         "label": "Start at the inn - innkeepers know everyone eventually",
+        "aftermath": "The innkeeper is a broad, slow man who polishes the same cup the whole time you talk.\n\n@Innkeeper: Essa? Course. Bakes for half the town. Does the rye for this house. Little place by the mill, blue door.\n\nHe says it the way you'd give directions to the well. Corwin has to put a hand on the counter.",
         "outcomeSuccessNode": "corwin_the_truth",
         "effects": {
           "run_history": "Asked Millhaven's innkeeper about a woman named Essa"
@@ -272,6 +283,7 @@
       {
         "id": "millhaven_guild",
         "label": "Check the local trade guild registries for the name Essa",
+        "aftermath": "The guild clerk makes you wait an hour for a ledger that takes him a minute to find. Essa, no family name, baker, admitted to the bread-guild two winters back on the widow's fee. Premises: by the mill.\n\nCorwin reads the line over your shoulder three times.",
         "outcomeSuccessNode": "corwin_the_truth",
         "effects": {
           "run_history": "Searched Millhaven's guild registries for the name Essa"
@@ -280,6 +292,7 @@
       {
         "id": "millhaven_square",
         "label": "Watch the town square - familiar faces don't stay hidden in crowds forever",
+        "aftermath": "You sit on the rim of the well in the square until the bell has gone twice. Then a girl hurries past with a basket of loaves, and someone calls after her from the mill lane.\n\n@Woman: Tell Essa the rye was short again!\n\nCorwin is on his feet before the name has finished.",
         "outcomeSuccessNode": "corwin_the_truth",
         "effects": {
           "run_history": "Watched Millhaven's town square for a familiar face"
@@ -290,11 +303,12 @@
   {
     "sceneId": "corwin_the_truth",
     "illustrationId": null,
-    "narrative": "It's the innkeeper, in the end - or the guild clerk, or your own patience in the square, whichever road brought you here - who happens to mention that a woman answering to Essa runs a small bakery near the mill now, has for close to three years. Before you can go to her, Corwin stops you.\n\n@Corwin: Before we do this. There's something you should probably know. Our parents had arranged a marriage for her, back home. To a man twice her age, for reasons that had everything to do with a debt and nothing to do with her. I knew. I didn't stop it. I told myself it wasn't my place, that our parents knew best, that she'd be provided for. She never forgave me for that, near as I can tell, since she left the same season the wedding would have happened - and never told me where.",
+    "narrative": "So that is where she is: a woman answering to Essa, a small bakery near the mill, close to three years now. Before you can go to her, Corwin stops you.\n\n@Corwin: Before we do this. There's something you should probably know. Our parents had arranged a marriage for her, back home. To a man twice her age, for reasons that had everything to do with a debt and nothing to do with her. I knew. I didn't stop it. I told myself it wasn't my place, that our parents knew best, that she'd be provided for. She never forgave me for that, near as I can tell, since she left the same season the wedding would have happened - and never told me where.",
     "choices": [
       {
         "id": "truth_press",
         "label": "Ask him directly - did he ever actually try to stop it?",
+        "aftermath": "@You: Did you ever actually try to stop it?\n\nCorwin doesn't look away. It costs him something.\n\n@Corwin: Once. At supper. I said to our father she seemed unhappy. He said unhappy brides were the usual kind. And I said nothing else. That's the whole of it. One sentence, at supper.\n\nHe waits for you to say something. You don't, and he nods, as if that were fair.",
         "outcomeSuccessNode": "corwin_bakery_found",
         "effects": {
           "npc.corwin_ashe.trust": -1,
@@ -305,6 +319,7 @@
       {
         "id": "truth_gentle",
         "label": "Let him tell it at his own pace, without pushing",
+        "aftermath": "You say nothing, and wait. It comes slowly after that: the man's name, which Corwin can still only say through his teeth, the dowry chest she packed and unpacked, the morning he found her bed made and cold.\n\n@Corwin: I kept thinking I'd talk to her when things were calmer. They never got calmer. And then she wasn't there to talk to.",
         "outcomeSuccessNode": "corwin_bakery_found",
         "effects": {
           "npc.corwin_ashe.trust": 1,
@@ -315,6 +330,7 @@
       {
         "id": "truth_suspected",
         "label": "Tell him gently you'd already guessed something like this",
+        "aftermath": "@You: I'd guessed something like it. People don't change their names for nothing.\n\nCorwin lets out a breath he seems to have been holding since the fishing village.\n\n@Corwin: Of course you had. I suppose I needed someone to hear me say it anyway.",
         "outcomeSuccessNode": "corwin_bakery_found",
         "effects": {
           "npc.corwin_ashe.trust": 1,
@@ -366,6 +382,7 @@
       {
         "id": "elsa_approach_gentle",
         "label": "Be gentle - tell her you're a friend of Corwin's, nothing more yet",
+        "aftermath": "@You: I'm a friend of Corwin's. That's all, for now.\n\nThe name lands. You watch her decide whether to pretend she doesn't know it, and then decide not to bother.",
         "outcomeSuccessNode": "elsa_reveals",
         "effects": {
           "npc.corwin_ashe.trust": 1,
@@ -375,6 +392,7 @@
       {
         "id": "elsa_approach_direct",
         "label": "Be direct - tell her plainly that Corwin's been searching for three years",
+        "aftermath": "@You: Corwin has been looking for you for three years. He's waiting at the corner.\n\nShe looks past you, at the window, at the corner, and back at you. She doesn't go to the window.",
         "outcomeSuccessNode": "elsa_reveals",
         "effects": {
           "run_history": "Told Elsa directly that Corwin had been searching for years"
@@ -383,6 +401,7 @@
       {
         "id": "elsa_approach_hisname",
         "label": "Just say his name, and watch what it does to her face",
+        "aftermath": "@You: Corwin.\n\nJust that. Her face does several things at once and then nothing at all, which is exactly what his does.",
         "outcomeSuccessNode": "elsa_reveals",
         "effects": {
           "run_history": "Said only Corwin's name and watched Elsa's reaction"
@@ -470,7 +489,7 @@
       {
         "id": "privacy_protected_continue",
         "label": "Let him believe it, and carry the truth alone",
-        "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back the way you came, and you both know.\n\n@Corwin: I think I'll stay a while. Not to watch her. Just to be somewhere she knows I am.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is still standing there, and the road is yours alone again.",
+        "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and unrolls the map one more time, and you both know.\n\n@Corwin: North, I think. There's a ferry town I haven't tried. You've given me enough of your road.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. You keep what you know behind your teeth until he is out of sight, and the road is yours alone again.",
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {
           "world_flags.corwin_still_searching": true,
@@ -504,6 +523,7 @@
       {
         "id": "reunion_support_corwin",
         "label": "Take Corwin's side - he searched for years out of love, not control",
+        "aftermath": "@You: He looked for three years because he loves you. That isn't nothing.\n\nElsa rounds on you.\n\n@Elsa: And who are you, his witness?\n\nSome of the shouting is aimed at you after that. Corwin seems to breathe a little easier for it, which may be the most use you are.",
         "outcomeSuccessNode": "ending_reunion_messy",
         "effects": {
           "npc.corwin_ashe.trust": 2,
@@ -514,6 +534,7 @@
       {
         "id": "reunion_support_elsa",
         "label": "Step in on Elsa's side - she gets to be angry about this",
+        "aftermath": "@You: She gets to be angry about this, Corwin. Let her.\n\nCorwin looks at you as if you had hit him. Elsa looks at you as if nobody had said that to her in years.\n\n@Elsa: Thank you.\n\nHe stands there and takes the rest of it, and there is a lot of it.",
         "outcomeSuccessNode": "ending_reunion_messy",
         "effects": {
           "npc.corwin_ashe.trust": -1,
@@ -524,6 +545,7 @@
       {
         "id": "reunion_stay_out",
         "label": "Stay out of it entirely - this isn't yours to referee",
+        "aftermath": "You step back against the bread shelves and keep your mouth shut. It is the hardest thing you have done all week.\n\nNeither of them looks at you once. This is theirs.",
         "outcomeSuccessNode": "ending_reunion_messy",
         "effects": {
           "world_flags.corwin_sister_resolution": "messy_neutral",
@@ -556,6 +578,7 @@
       {
         "id": "watch_see_happy",
         "label": "Point out gently that her happiness might be the whole answer he needs",
+        "aftermath": "@You: Maybe her being happy is the whole answer.\n\nCorwin watches her hand a loaf across the counter and laugh at something the customer said.\n\n@Corwin: Maybe. I don't know how to let it be enough yet.",
         "outcomeSuccessNode": "corwin_watch_decision",
         "effects": {
           "npc.corwin_ashe.trust": 1,
@@ -565,6 +588,7 @@
       {
         "id": "watch_approach_friends",
         "label": "Approach someone who knows her first, carefully, to learn more before deciding",
+        "aftermath": "The woman at the next stall will talk about Essa to anyone who buys a cabbage. Came three winters back with nothing. Works harder than anyone on the lane. Laughs a good deal more now than she did when she came.\n\nYou carry it back to Corwin, cabbage and all. He listens to every word.",
         "outcomeSuccessNode": "corwin_watch_decision",
         "effects": {
           "run_history": "Carefully approached Elsa's friends to learn more before deciding anything"
@@ -573,6 +597,7 @@
       {
         "id": "watch_leave_undecided",
         "label": "Suggest you both leave for now and think, rather than decide on the spot",
+        "aftermath": "@You: We don't have to decide this here. Walk with me.\n\nYou get him as far as the bridge over the mill-race. There he stops and leans on the rail, where he can still just see her blue door.",
         "outcomeSuccessNode": "corwin_watch_decision",
         "effects": {
           "run_history": "Left Millhaven undecided rather than act immediately"
@@ -616,7 +641,7 @@
       {
         "id": "watched_told_continue",
         "label": "Continue the road with him, the search finally, quietly closed",
-        "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back the way you came, and you both know.\n\n@Corwin: I think I'll stay a while. Not to watch her. Just to be somewhere she knows I am.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is still standing there, and the road is yours alone again.",
+        "aftermath": "Corwin walks with you as far as the milestone past the fishing village, where the net-mender has his letter. There he stops, and you both know.\n\n@Corwin: I'll wait here a while. Not for an answer. Just long enough to be sure I'm not going to go back and knock.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is sitting on the milestone, and the road is yours alone again.",
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {
           "run_history": "Left Elsa a gentle letter and continued on with Corwin"
@@ -632,7 +657,7 @@
       {
         "id": "watched_let_go_continue",
         "label": "Walk beside him, the search over on his own terms",
-        "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back the way you came, and you both know.\n\n@Corwin: I think I'll stay a while. Not to watch her. Just to be somewhere she knows I am.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is still standing there, and the road is yours alone again.",
+        "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back once toward the mill, and you both know.\n\n@Corwin: I'll go home, I think. Tell our mother she's well, and nothing else. That's mine to carry now.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is walking the other way, not fast, and the road is yours alone again.",
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {
           "run_history": "Helped Corwin choose to let go of the search entirely, on his own terms"

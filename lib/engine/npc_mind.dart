@@ -75,7 +75,7 @@ class NpcMind {
     'Dagna': Person('dagna_holt', Temper.gruff, remembersTheDead: true),
     'Fen': Person('fen_gravedigger', Temper.gruff, remembersTheDead: true),
     'Torvald': Person('torvald_enge', Temper.gruff),
-    'Mara': Person('mara_dain', Temper.gruff),
+    'Wenna': Person('mara_dain', Temper.gruff),
     'Pip': Person(null, Temper.young),
     'Joss': Person(null, Temper.young),
     'Tamsin': Person('tamsin_bell_ringer', Temper.young),
@@ -130,6 +130,11 @@ class NpcMind {
   static String? mood(CharacterState hero, String speaker) {
     final id = people[speaker]?.id;
     if (id == null) return null;
+    // Only for someone met in an earlier scene: a choice can move trust
+    // before a person has said a word, and "warming" on a first line
+    // read as the world remembering another life.
+    final met = (hero.npcMemory[speaker]?['met'] as int?) ?? 0;
+    if (met < 2) return null;
     final status = hero.npcStatus[id];
     if (status == 'estranged') return 'estranged';
     final trust = hero.npcTrust[id] ?? 0;

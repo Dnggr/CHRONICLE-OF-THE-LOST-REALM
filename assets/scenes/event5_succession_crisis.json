@@ -223,9 +223,9 @@
       },
       {
         "id": "succession_precinct_leave",
-        "label": "Leave a copper in the pale ring and go back to the palace",
+        "label": "Leave a silver bit in the pale ring and go back to the palace (-1 Silver)",
         "preview": "You came to look. You have looked.",
-        "aftermath": "The ring is where it was. There is a bone button in it, and a child's tooth. You add a copper, and Bellik sweeps round all three.",
+        "aftermath": "The ring is where it was. There is a bone button in it, and a child's tooth. You add a silver bit, and Bellik sweeps round all three.",
         "outcomeSuccessNode": "event5_precinct_back",
         "effects": {
           "gold": -1
@@ -376,14 +376,14 @@
   {
     "sceneId": "event5_king",
     "illustrationId": null,
-    "narrative": "A page finds you before the light goes. He is about eleven. He has been crying, and he is furious about it.\n\n@Page: His Grace wants somebody from outside. He said, not a lord, and not anybody who'll tell me I look better. You've got mud on you. Come on.\n\nThe King's chamber is too hot and smells of vinegar and oranges. A physician sleeps in a chair with his mouth open. The Regent-Marshal stands by the door with a writing-board, because somebody must witness what a king says, and he nods to you as to a clause he had expected.\n\nKing Aldric III is a small man in a nightcap. That is the first thing, and you cannot get past it. He has a road map spread over his knees, held flat by a prayer-book at one corner and a riding boot at the other.\n\n@King Aldric: You're from outside. Good. Sit. Not there, that's the physician's, he gets upset. What do onions cost?\n\nYou tell him.\n\n@King Aldric: Three coppers. They were one.\n\n@Halvern: When, Your Grace?\n\n@King Aldric: When I last bought one.\n\nHe thinks about it for some time.\n\n@King Aldric: I have never bought one. Somebody told me one. That's different, isn't it. I can see that's different.\n\nHe looks at you with pale, anxious, entirely sane eyes, like a clerk who has found the error in the ledger on the last day.\n\n@King Aldric: Tell me something else that's true. Anything. I have the afternoon.",
+    "narrative": "A page finds you before the light goes. He is about eleven. He has been crying, and he is furious about it.\n\n@Page: His Grace wants somebody from outside. He said, not a lord, and not anybody who'll tell me I look better. You've got mud on you. Come on.\n\nThe King's chamber is too hot and smells of vinegar and oranges. A physician sleeps in a chair with his mouth open. The Regent-Marshal stands by the door with a writing-board, because somebody must witness what a king says, and he nods to you as to a clause he had expected.\n\nKing Aldric III is a small man in a nightcap. That is the first thing, and you cannot get past it. He has a road map spread over his knees, held flat by a prayer-book at one corner and a riding boot at the other.\n\n@King Aldric: You're from outside. Good. Sit. Not there, that's the physician's, he gets upset. What do onions cost?\n\nYou tell him.\n\n@King Aldric: Three silver bits. They were one.\n\n@Halvern: When, Your Grace?\n\n@King Aldric: When I last bought one.\n\nHe thinks about it for some time.\n\n@King Aldric: I have never bought one. Somebody told me one. That's different, isn't it. I can see that's different.\n\nHe looks at you with pale, anxious, entirely sane eyes, like a clerk who has found the error in the ledger on the last day.\n\n@King Aldric: Tell me something else that's true. Anything. I have the afternoon.",
     "narrativeVariants": {
-      "origin.royal == true": "A page finds you before the light goes. He is about eleven, and he bows to you badly, and then remembers who you are and does it again worse.\n\n@Page: He's asking for you. He asked yesterday too, only you weren't anywhere.\n\nYour father's chamber is too hot and smells of vinegar and oranges. A physician sleeps in a chair. Halvern Cotte stands by the door with a writing-board, and looks at the ceiling while you cross the room, which is the nearest he can come to leaving.\n\nThe King is a small man in a nightcap. You had not known he was small. He has a road map spread over his knees, held flat by a prayer-book and a riding boot.\n\n@King Aldric: You've got thin.\n\n@You: I've been walking.\n\n@King Aldric: Yes. They told me. The Salt Road. That's a good surface as far as Thrushford and then it isn't. I approved a culvert.\n\nHe smooths the map. His hands shake. Neither of you mentions it.\n\n@King Aldric: Your mother kept a book behind the nursery hearth. She thought I didn't know. I had that hearth swept round for nine years. Round, mind. Not behind.\n\nHe says it to the map. It is the most he has ever told you about himself, and he seems to feel he has gone too far.\n\n@King Aldric: What do onions cost? Out there. Halvern doesn't know. I've asked him.\n\nYou tell him. Three coppers. He says they were one, and then admits he has never bought one, and looks ashamed.\n\n@King Aldric: Tell me something else that's true. I have the afternoon. I'm told I have not much more than that."
+      "origin.royal == true": "A page finds you before the light goes. He is about eleven, and he bows to you badly, and then remembers who you are and does it again worse.\n\n@Page: He's asking for you. He asked yesterday too, only you weren't anywhere.\n\nYour father's chamber is too hot and smells of vinegar and oranges. A physician sleeps in a chair. Halvern Cotte stands by the door with a writing-board, and looks at the ceiling while you cross the room, which is the nearest he can come to leaving.\n\nThe King is a small man in a nightcap. You had not known he was small. He has a road map spread over his knees, held flat by a prayer-book and a riding boot.\n\n@King Aldric: You've got thin.\n\n@You: I've been walking.\n\n@King Aldric: Yes. They told me. The Salt Road. That's a good surface as far as Thrushford and then it isn't. I approved a culvert.\n\nHe smooths the map. His hands shake. Neither of you mentions it.\n\n@King Aldric: Your mother kept a book behind the nursery hearth. She thought I didn't know. I had that hearth swept round for nine years. Round, mind. Not behind.\n\nHe says it to the map. It is the most he has ever told you about himself, and he seems to feel he has gone too far.\n\n@King Aldric: What do onions cost? Out there. Halvern doesn't know. I've asked him.\n\nYou tell him. Three silver bits. He says they were one, and then admits he has never bought one, and looks ashamed.\n\n@King Aldric: Tell me something else that's true. I have the afternoon. I'm told I have not much more than that."
     },
     "choices": [
       {
         "id": "succession_king_stew",
-        "label": "Tell him about a woman who counts three coppers twice for stew",
+        "label": "Tell him about a woman who counts three silver bits twice for stew",
         "preview": "Something small that you have seen.",
         "aftermath": "@King Aldric: Twice.\n\nHe holds up two fingers and looks at them.\n\n@King Aldric: I was shown the tax rolls every quarter. Nobody ever put in how many times they counted. You'd want a column for that. Halvern.\n\n@Halvern: A column for counting twice. Yes, Your Grace.\n\nHe writes it. You watch him write it out in full at the bedside of a dying man, and you understand that Halvern Cotte will have that column ruled into next quarter's rolls. It is either the most absurd thing you have seen or the most faithful.",
         "outcomeSuccessNode": "event5_king_maud"
@@ -459,7 +459,8 @@
         "outcomeSuccessNode": "event5_king_clear",
         "outcomeFailNode": "event5_king_muddled",
         "effects": {
-          "run_history": "Sat at the deathbed of King Aldric III"
+          "run_history": "Sat at the deathbed of King Aldric III",
+          "run_history_fail": "Sat at the deathbed of King Aldric III"
         }
       },
       {
@@ -614,7 +615,7 @@
         "id": "succession_mourn_carry",
         "label": "Put your shoulder under the door when a bearer falters at the gate",
         "preview": "He is lighter than a king ought to be.",
-        "aftermath": "One of the four is an old groom with tears running into his collar, and his corner is dipping. You take it. Nobody objects. The weight is less than you would think.\n\nAt the chapel step the groom says, to no one, that His Grace never once rode the grey mare he paid forty crowns for. He came down every Sunday to give her an apple and ask if she was comfortable.\n\n@Groom: Thirty years of apples. I never knew what to tell him. She's a horse.\n\nNan Pellow ties the strip on your wrist herself when you come out, since your hands were full.",
+        "aftermath": "One of the four is an old groom with tears running into his collar, and his corner is dipping. You take it. Nobody objects. The weight is less than you would think.\n\nAt the chapel step the groom says, to no one, that His Grace never once rode the grey mare he paid a small fortune for. He came down every Sunday to give her an apple and ask if she was comfortable.\n\n@Groom: Thirty years of apples. I never knew what to tell him. She's a horse.\n\nNan Pellow ties the strip on your wrist herself when you come out, since your hands were full.",
         "outcomeSuccessNode": "event5_eulogy",
         "effects": {
           "inventory_add": "Strip of Bell-Felt",
@@ -734,7 +735,8 @@
         "outcomeSuccessNode": "event5_wake_held",
         "outcomeFailNode": "event5_wake_fell",
         "effects": {
-          "run_history": "Kept the Standing beside the body of King Aldric III"
+          "run_history": "Kept the Standing beside the body of King Aldric III",
+          "run_history_fail": "Tried to keep the Standing beside King Aldric III alone, and fainted before dawn"
         }
       },
       {
@@ -778,9 +780,9 @@
       },
       {
         "id": "succession_breakfast_coppers",
-        "label": "Tell her to change the mark for coppers first, and go with her",
+        "label": "Tell her to change the mark for small coin first, and go with her",
         "preview": "Teach her how it is actually done.",
-        "aftermath": "She has no coppers. She has never had a copper. In the end the kitchen boy changes her mark out of his own apron, short by a good deal, and she thanks him so gravely that he gives two back.\n\n@Corenna: Is that how it is done?\n\nIt is not, you tell her. It is how it is done to people who say thank you. She thinks about that all the way down the hill.",
+        "aftermath": "She has no small coin. She has never needed any. In the end the kitchen boy changes her mark out of his own apron, short by a good deal, and she thanks him so gravely that he gives two back.\n\n@Corenna: Is that how it is done?\n\nIt is not, you tell her. It is how it is done to people who say thank you. She thinks about that all the way down the hill.",
         "outcomeSuccessNode": "event5_cookshop",
         "effects": {
           "npc.corenna_marrow.trust": 1
@@ -913,7 +915,8 @@
         "outcomeSuccessNode": "event5_rolls_found",
         "outcomeFailNode": "event5_rolls_stub",
         "effects": {
-          "run_history": "Searched the Rolls beneath the Hall of Claims"
+          "run_history": "Searched the Rolls beneath the Hall of Claims",
+          "run_history_fail": "Searched the binders' day-books beneath the Hall of Claims, and ran out of time"
         }
       },
       {
@@ -1196,9 +1199,9 @@
   {
     "sceneId": "event5_claims",
     "illustrationId": null,
-    "narrative": "The Hall of Claims has not been used in fifty-two years, and smells of it. Banners hang from the hammerbeams. The floor is lawyers. In the timber gallery along the west wall, two hundred of the Lower City have paid the door-ward a copper each to watch their betters decide, and they have brought bread.\n\nWexler Doone enters in darned gloves and strikes the floor three times.\n\n@Wexler: By the twelfth binding of the river compact, sealed at the fords in the reign of\n\n@Halvern: Please state the relevant part.\n\n@Wexler: All of it is relevant.\n\nHe reads all of it. It takes an hour. Lady Marrow sits through it without moving, her daughter a pace behind. Tobias Aldric yawns behind his felt. The Fourth Foot line the east wall and the Ninth the west, under the gallery. Each has been told to ground arms. Each is watching the other.\n\nIn the gallery a dockworker leans over the rail.\n\n@Dockworker: That one stood the night. There was one like that in my granddad's day, came up off the roads and spoke sense in here. They've a stone to him at the fish steps. Looked taller.\n\n@Second Voice: They always look taller.\n\n@Wexler: The Herald now calls upon those with standing. Who speaks?\n\nThe Hall turns. It is extraordinarily quiet. Somewhere above the banners, a bell in its coat thuds eleven.",
+    "narrative": "The Hall of Claims has not been used in fifty-two years, and smells of it. Banners hang from the hammerbeams. The floor is lawyers. In the timber gallery along the west wall, two hundred of the Lower City have paid the door-ward a silver bit each to watch their betters decide, and they have brought bread.\n\nWexler Doone enters in darned gloves and strikes the floor three times.\n\n@Wexler: By the twelfth binding of the river compact, sealed at the fords in the reign of\n\n@Halvern: Please state the relevant part.\n\n@Wexler: All of it is relevant.\n\nHe reads all of it. It takes an hour. Lady Marrow sits through it without moving, her daughter a pace behind. Tobias Aldric yawns behind his felt. The Fourth Foot line the east wall and the Ninth the west, under the gallery. Each has been told to ground arms. Each is watching the other.\n\nIn the gallery a dockworker leans over the rail.\n\n@Dockworker: That one stood the night. There was one like that in my granddad's day, came up off the roads and spoke sense in here. They've a stone to him at the fish steps. Looked taller.\n\n@Second Voice: They always look taller.\n\n@Wexler: The Herald now calls upon those with standing. Who speaks?\n\nThe Hall turns. It is extraordinarily quiet. Somewhere above the banners, a bell in its coat thuds eleven.",
     "narrativeVariants": {
-      "flags.event1_farrant_fate == 'spared' && npc.odo_farrant.status != 'dead'": "The Hall of Claims has not been used in fifty-two years, and smells of it. Banners hang from the hammerbeams. The floor is lawyers. In the timber gallery along the west wall, two hundred of the Lower City have paid the door-ward a copper each to watch their betters decide, and they have brought bread.\n\nThe door-ward is Odo Farrant. You last saw him under a rope on the Salt Road. He has a tin box and a block of paper slips.\n\n@Farrant: One copper, one receipt. Two hundred and four. Rated for two hundred. I've turned away thirty and stretched it four for infants in arms.\n\nHe writes you a receipt, though you have paid nothing. On the back: _Herald's stair, north-west corner, two feet wide, key with W.D._\n\n@Farrant: My girl's prenticed to a glover in Needle Row. I asked for the Capital to be near her. I count, now, before I'm asked to. You taught me that. It was dear.\n\nWexler Doone enters in darned gloves and strikes the floor three times.\n\n@Wexler: By the twelfth binding of the river compact, sealed at the fords in the reign of\n\n@Halvern: Please state the relevant part.\n\n@Wexler: All of it is relevant.\n\nHe reads all of it. It takes an hour. Lady Marrow sits through it without moving, her daughter a pace behind. Tobias Aldric yawns behind his felt. The Fourth Foot line the east wall and the Ninth the west, under the gallery. Each has been told to ground arms. Each is watching the other.\n\nIn the gallery a dockworker leans over the rail.\n\n@Dockworker: That one stood the night. There was one like that in my granddad's day, came up off the roads and spoke sense in here. They've a stone to him at the fish steps. Looked taller.\n\n@Second Voice: They always look taller.\n\n@Wexler: The Herald now calls upon those with standing. Who speaks?\n\nThe Hall turns. It is extraordinarily quiet. Somewhere above the banners, a bell in its coat thuds eleven."
+      "flags.event1_farrant_fate == 'spared' && npc.odo_farrant.status != 'dead'": "The Hall of Claims has not been used in fifty-two years, and smells of it. Banners hang from the hammerbeams. The floor is lawyers. In the timber gallery along the west wall, two hundred of the Lower City have paid the door-ward a silver bit each to watch their betters decide, and they have brought bread.\n\nThe door-ward is Odo Farrant. You last saw him under a rope on the Salt Road. He has a tin box and a block of paper slips.\n\n@Farrant: One silver bit, one receipt. Two hundred and four. Rated for two hundred. I've turned away thirty and stretched it four for infants in arms.\n\nHe writes you a receipt, though you have paid nothing. On the back: _Herald's stair, north-west corner, two feet wide, key with W.D._\n\n@Farrant: My girl's prenticed to a glover in Needle Row. I asked for the Capital to be near her. I count, now, before I'm asked to. You taught me that. It was dear.\n\nWexler Doone enters in darned gloves and strikes the floor three times.\n\n@Wexler: By the twelfth binding of the river compact, sealed at the fords in the reign of\n\n@Halvern: Please state the relevant part.\n\n@Wexler: All of it is relevant.\n\nHe reads all of it. It takes an hour. Lady Marrow sits through it without moving, her daughter a pace behind. Tobias Aldric yawns behind his felt. The Fourth Foot line the east wall and the Ninth the west, under the gallery. Each has been told to ground arms. Each is watching the other.\n\nIn the gallery a dockworker leans over the rail.\n\n@Dockworker: That one stood the night. There was one like that in my granddad's day, came up off the roads and spoke sense in here. They've a stone to him at the fish steps. Looked taller.\n\n@Second Voice: They always look taller.\n\n@Wexler: The Herald now calls upon those with standing. Who speaks?\n\nThe Hall turns. It is extraordinarily quiet. Somewhere above the banners, a bell in its coat thuds eleven."
     },
     "choices": [
       {
@@ -1260,7 +1263,8 @@
         "outcomeSuccessNode": "event5_council",
         "outcomeFailNode": "event5_civil_war",
         "effects": {
-          "run_history": "Attempted to bind the claimants into a regency council"
+          "run_history": "Attempted to bind the claimants into a regency council",
+          "run_history_fail": "Tried to bind the claimants into a regency council, and the Hall broke into fighting"
         }
       },
       {
@@ -1612,7 +1616,8 @@
         "outcomeFailNode": "event5_war_death",
         "effects": {
           "reputation.honor": 1,
-          "run_history": "Tried to lift the gallery beam off Lady Ysolde Marrow"
+          "run_history": "Tried to lift the gallery beam off Lady Ysolde Marrow",
+          "run_history_fail": "Got under the fallen gallery beam in the Hall of Claims, and a shoulder tore"
         }
       },
       {

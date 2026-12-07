@@ -303,6 +303,8 @@ class _Arena extends StatelessWidget {
     'legion_soldier': 'night',
     'hungry_levyman': 'night',
     'gate_patrol': 'night',
+    'palace_halberdiers': 'night',
+    'lamp_mob': 'night',
   };
 
   /// 0 -> 1 -> 0 across [from]..[to]: out and back.

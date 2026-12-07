@@ -1284,14 +1284,15 @@
       {
         "id": "chains_stand",
         "label": "Stay in the doorway. Tell forty men they will have to come through you",
-        "preview": "Alone, unarmed, against forty. They will come through you.",
-        "aftermath": "They do not want to. That is what you keep hold of, at the end. The ropewalker asks you twice to step aside. The second time he says _please._\n\nThen somebody at the back, who cannot see your face, swings. After the first one the rest is only weight.\n\nYou go down in the doorway of the one whole roof on the ground, with your cheek against the sill. You hear them step over you. They are careful about it. One of them says he is sorry. From inside, in a voice with no breath behind it, comes _let them in, Tansy, it's all right._ That is nine words.\n\nIn the morning an old man with a captain's paper in his pocket finds you there. He stands a long time. Then he fetches the broom.",
+        "preview": "Alone against forty. They will come through you, if they can.",
+        "aftermath": "They do not want to. That is what you keep hold of. The ropewalker asks you twice to step aside, and the second time he says _please_. Then the chain comes, and you take it on the forearm, and give it back.\n\nIt goes on longer than it should. In the end they are a crowd in a yard again, then people going home, carrying each other. You sit down in the doorway with your back to the frame and do not get up.\n\nYou wake in grey light with a blanket over you. The bench inside is empty. Tansy is asleep under it. The Ash-Speaker has gone out to them on their own feet, before anybody could stop it. _If I hide, the ash lied._",
         "outcomeSuccessNode": "event3_zealots",
         "effects": {
-          "run_history": "Held the door of the Lamp Kitchen alone against the Precinct Watch"
+          "run_history": "Stood in the door of the Lamp Kitchen against forty of the Precinct's own"
         },
-        "isFatal": true,
-        "fatalCause": "Beaten to death with gate-chain in the door of the Lamp Kitchen, the night the Sun Temple's ground was shut"
+        "battle": "lamp_mob",
+        "outcomeFailNode": "event3_zealots",
+        "aftermathFailure": "They do not want to. The ropewalker asks you twice to step aside. Then somebody at the back, who cannot see your face, swings, and after that the rest is only weight.\n\nYou give the doorway up a foot at a time, and then all at once, and find yourself in the yard with blood in your eye and the door open behind them. Nobody follows you. They have what they came for. From inside, in a voice with no breath behind it: _let them in, Tansy, it's all right._"
       },
       {
         "id": "chains_stair",

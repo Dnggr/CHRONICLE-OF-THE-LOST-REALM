@@ -223,6 +223,10 @@ class Fighters {
     // Crown red over mail.
     'gate_patrol': _spear.recolor(
         _dress(helm: 'e', coat: 'r', trim: 'y', legs: 'K', blade: 'w')),
+    'palace_halberdiers': _spear.recolor(
+        _dress(helm: 'E', coat: 'B', trim: 'y', legs: 'B', blade: 'w')),
+    'lamp_mob': _dagger.recolor(
+        _dress(helm: 'O', coat: 'o', trim: 'y', legs: 'O', blade: 'e')),
     'caravan_guard': _spear.recolor(
         _dress(helm: 'e', coat: 'b', trim: 'y', legs: 'B', blade: 'w')),
     'deserter': _helmed.recolor(

@@ -558,14 +558,17 @@
       {
         "id": "succession_word_steel",
         "label": "Draw steel and take the page from him by force",
-        "preview": "Six halberds stand outside that door, and he will call them. You will not leave this room alive.",
-        "aftermath": "You have the blade half out before he says one word, not loudly, and the word is _Guard_.\n\nHe does not step back. He holds the page over the candle and watches you with something near to sorrow while the door opens. You get as far as the table. The first halberd takes you under the arm, and the second you do not feel.\n\nThe last thing you see is Halvern Cotte kneeling to press the ash flat with his own thumb, and then reaching, steadily, for a fresh sheet. He will write this down too. He will get the hour right.\n\nOn the hill the bells thud six for a king who is still breathing, and not for you.",
-        "outcomeSuccessNode": "event5_mourning",
+        "preview": "Six halberds stand outside that door, and he will call them. Few would leave this room alive.",
+        "aftermath": "You have the blade half out before he says one word, not loudly, and the word is _Guard_.\n\nThe door opens and the room is full of ash-wood and the King's colours. You do not remember most of it afterwards. You remember the candle going over, and Halvern not stepping back, and the page in your fist with a corner burned off it, and a servants' stair nobody was guarding because nobody had thought to.",
+        "outcomeSuccessNode": "event5_word_seized",
         "effects": {
-          "run_history": "Drew steel on the Regent-Marshal over a dying King's words"
+          "npc.halvern_cotte.trust": -5,
+          "reputation.crown": -3,
+          "run_history": "Drew steel on the Regent-Marshal and his halberdiers over a dying King's words"
         },
-        "isFatal": true,
-        "fatalCause": "Cut down by the palace halberdiers after drawing steel on the Regent-Marshal outside the dying King's chamber"
+        "battle": "palace_halberdiers",
+        "outcomeFailNode": "event5_word_lost",
+        "aftermathFailure": "You have the blade half out before he says one word, not loudly, and the word is _Guard_.\n\nYou get as far as the table. A halberd takes you across the ribs and another pins your cloak to the boards, and you tear free and go for the door you came in by, because it is the one with fewer men in it.\n\nBehind you Halvern lowers the page into the candle without hurry. He does not watch you go. He is watching it burn evenly."
       }
     ]
   },
@@ -1862,6 +1865,38 @@
         "effects": {
           "run_history": "Travelled west as strange ships gathered beyond the Salt Sea",
           "world_flags.road_to": "event6_strange_sails"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_word_seized",
+    "narrative": "The servants' stair comes out among sculleries. A girl with a basket of eels looks at your hands and then very carefully at the floor.\n\nThe page is in your coat. It is wet at one edge, and it is not all your blood. Above you, somewhere, bells have begun to be argued over.\n\nNobody in the palace will say your name aloud tonight. Halvern Cotte will write it down instead, with the hour, and the number of his men, and he will get all of it right.",
+    "choices": [
+      {
+        "id": "word_seized_go",
+        "label": "Go down into the city with the King's last words",
+        "preview": "You carry it now. All of it.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.event5_kings_word": "kept",
+          "inventory_add": "The King's Last Page",
+          "reputation.infamy": 2
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_word_lost",
+    "narrative": "You come out of a side gate into the cold with your hand pressed to your ribs. Nobody chases you down the hill. A man who has six halberds does not need to run.\n\nBy the time you can breathe properly the page is ash, pressed flat with a snuffer. You know it the way you know the weather. You drew steel in the antechamber of a dying King, and you came away with nothing but the words, which you cannot burn.",
+    "choices": [
+      {
+        "id": "word_lost_go",
+        "label": "Walk down into the city",
+        "preview": "Paper burns. Witnesses do not.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.event5_kings_word": "burned"
         }
       }
     ]

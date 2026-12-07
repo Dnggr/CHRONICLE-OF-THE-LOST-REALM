@@ -1153,9 +1153,20 @@ The user asked for all five fixes.
      Corenna's Twelfth Clause, Iron-Shod Cudgel (loot). A carried
      whetstone adds 1 damage.
 Still open:
-- Instant deaths a player might expect to be fights: `event5_kings_word`
-  (draw steel for the page), `event3_chains` (hold the doorway). Left
-  as written; `barricade_banner` and `between_stand` stay deaths by
-  design.
+- `barricade_banner` and `between_stand` stay instant deaths by design.
 - An HP drop of 10 shown as -5 health in Arc II was not found in the
   data.
+
+## 2026-12-07 — Two more instant deaths become fights
+
+The user asked for it.
+- `succession_word_steel` (event5): a fight against `palace_halberdiers`
+  (as hard as the gate patrol). A win goes to the new scene
+  `event5_word_seized` (keeps the page, flag `kept`, infamy +2). Fleeing
+  goes to the new scene `event5_word_lost` (Halvern burns it, flag
+  `burned`). Either way: Halvern trust -5, Crown -3.
+- `chains_stand` (event3): a fight against `lamp_mob` ("The Night's
+  Forty", a crowd that breaks when hurt). Win or flee leads to
+  `event3_zealots`. On a win the crowd goes home and the Ash-Speaker
+  walks out to them at dawn on their own, so the next scene holds true.
+- Losing either fight kills the hero with the old death cause.

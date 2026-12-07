@@ -57,6 +57,12 @@ void main() {
       for (final key in (s['narrativeVariants'] as Map? ?? {}).keys) {
         if (!readable(key as String)) problems.add('$id: variant "$key"');
       }
+      (s['redirects'] as Map? ?? {}).forEach((key, target) {
+        if (!readable(key as String)) problems.add('$id: redirect "$key"');
+        if (!scenes.containsKey(target)) {
+          problems.add('$id: redirect -> missing "$target"');
+        }
+      });
       for (final c in s['choices'] as List) {
         for (final target in [c['outcomeSuccessNode'], c['outcomeFailNode']]) {
           if (target != null && !scenes.containsKey(target)) {

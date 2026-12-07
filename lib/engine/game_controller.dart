@@ -110,6 +110,20 @@ class GameController extends ChangeNotifier {
     final activeCharacter = character;
     if (activeCharacter == null) return;
     currentScene = sceneRepository.getScene(activeCharacter.currentSceneId);
+    // A scene may hand the hero on before it is shown: a great event an
+    // earlier hero settled opens on its aftermath instead. Bounded, so a
+    // badly authored loop cannot hang the game.
+    for (var hops = 0; hops < 4; hops++) {
+      final scene = currentScene;
+      if (scene == null || scene.redirects.isEmpty) return;
+      final to = scene.redirects.entries
+          .where((r) => _evaluator.evaluate(r.key))
+          .map((r) => r.value)
+          .firstOrNull;
+      if (to == null) return;
+      activeCharacter.currentSceneId = to;
+      currentScene = sceneRepository.getScene(to);
+    }
   }
 
   ConditionEvaluator get _evaluator {

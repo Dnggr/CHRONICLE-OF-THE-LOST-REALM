@@ -101,6 +101,11 @@ class SceneNode {
   final Map<String, String> narrativeVariants;
   final List<SceneChoice> choices;
 
+  /// Condition -> scene id, checked in order the moment the scene is
+  /// entered: the first that holds sends the hero there instead. A great
+  /// event an earlier hero already settled redirects to its aftermath.
+  final Map<String, String> redirects;
+
   const SceneNode({
     required this.sceneId,
     this.arcId = 'legacy',
@@ -110,6 +115,7 @@ class SceneNode {
     required this.narrative,
     this.narrativeVariants = const {},
     required this.choices,
+    this.redirects = const {},
   });
 
   factory SceneNode.fromJson(Map<String, dynamic> json) {
@@ -128,6 +134,8 @@ class SceneNode {
       choices: choicesJson
           .map((c) => SceneChoice.fromJson(c as Map<String, dynamic>))
           .toList(),
+      redirects:
+          (json['redirects'] as Map?)?.cast<String, String>() ?? const {},
     );
   }
 }

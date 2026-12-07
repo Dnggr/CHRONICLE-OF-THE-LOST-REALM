@@ -1238,3 +1238,57 @@ to "work properly" and be interactive.
 - Open: the great events still replay in full each life (the dragon can
   be "slain" again); only the framing text changes. Making a resolved
   event skip or change course would be the next, larger step.
+
+## 2026-12-07 — Pixel icons; the fight fills the screen (commit b7162fc)
+
+- Every stock Material icon, and the app bar's back arrow, is now a
+  one-colour pixel glyph (`lib/ui/pixel_icons.dart`).
+- Combat (`battle_screen.dart`, `fighter_art.dart`, `sprites.dart`,
+  `tool/pixel_fighters.py`): the arena takes the spare height. The hero
+  is drawn holding what is equipped, in their origin's colours and
+  headgear. Bows loose arrows and wands fire bolts. A blow that lands
+  holds the frame for a moment (hit-stop) and the phone kicks.
+  Criticals punch the camera in and damage numbers land big. A fight
+  ends with VICTORY, FALLEN or ESCAPED stamped on screen.
+
+## 2026-12-07 — Settled events: a new hero walks through the aftermath
+
+The user asked to start on making resolved events skip (the open item
+above).
+- Engine: scenes take `redirects` (condition -> scene id, checked on
+  entry in `GameController._loadCurrentScene`, max 4 hops).
+  `WorldHistory.legacyBy` records who settled each canon flag and the
+  year (the first hero keeps the credit). The new scene placeholders
+  are `{hero_of:<flag>}` and `{year_of:<flag>}`.
+- Every great event's entry scene redirects when `legacy.<outcome>` is
+  set. Each one goes to its own aftermath scene, in
+  `assets/scenes/settled_events.json`: `event1_settled` …
+  `event7_settled`, `dragon_settled`, `event8_settled`. Each has one
+  narrative per canon outcome naming the hero who settled it and the
+  year, plus one small playable beat per outcome (a reputation nudge
+  and a journal line, looping back once). They exit where the event's
+  coda would. The demon's door is settled only by `door_closed` or
+  `closed_from_within`. After `hero_taken` the door is still open and
+  event 8 replays. The legion falling in an earlier life sends the new
+  hero to the still-open door (two new `flags.settled_legion` variants
+  on `event8_revealed`). With no great trouble left, the run ends on the
+  new terminal scene `chronicle_settled_end` ("The Long Quiet").
+- Decision: the settled scenes do NOT copy the old outcomes into the
+  new hero's world flags. Halla's ledger, the rumour fires and other
+  scenes read `flags.*_outcome` as "you did this", so copying them
+  would credit the new hero. They set `flags.settled_<event>` instead.
+- Tests: the playthrough now follows redirects and runs a second pass
+  per origin in a world where earlier heroes settled most events. The
+  scene graph checks redirect targets. The legacy test covers credit
+  and the placeholders. All 45 tests pass.
+- Open:
+  - Royal-only side scenes after events 2, 4 and 5 are skipped when
+    those events are settled. Only the event-1 tavern route stays.
+  - The epilogue tidings and later variants (event 6/7 openings) read
+    `flags.*_outcome`, so they do not mention events that were settled
+    in an earlier life. They could read `legacy.*` instead.
+  - Event 8's scenes after the opening still assume the day of the
+    fall when reached years later.
+  - Terminal endings (this one included) do not write the hero into
+    the Chronicle. That was already true before this change.
+  - Not yet played on a phone.

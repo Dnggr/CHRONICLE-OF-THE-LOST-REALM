@@ -58,8 +58,8 @@ class LegacyEngine {
     );
 
     world.deceasedHeroes.add(hero);
-    world.currentYear += 1;
     carryForward(character, world);
+    world.currentYear += 1;
 
     await SaveManager.saveWorld(world);
     await SaveManager.clearRun();
@@ -172,6 +172,13 @@ class LegacyEngine {
   static void carryForward(CharacterState hero, WorldHistory world) {
     world.worldFlags.forEach((flag, value) {
       if (isCanon(flag) && value != null && value != false) {
+        // The first hero to settle a fact keeps the credit for it.
+        if (world.legacy[flag] != value || !world.legacyBy.containsKey(flag)) {
+          world.legacyBy[flag] = {
+            'hero': hero.name,
+            'year': world.currentYear,
+          };
+        }
         world.legacy[flag] = value;
       }
     });
@@ -218,8 +225,19 @@ class LegacyEngine {
   /// {last_fate} (how they died), {last_year} (year of death). Scenes
   /// using these should sit behind `legacy.heroes >= 1`; with no hero
   /// fallen yet they read as a stranger.
+  /// Also {hero_of:<flag>} and {year_of:<flag>}: who settled that
+  /// legacy fact (an event's outcome), and the year they did.
   static String fill(String text, WorldHistory world) {
     if (!text.contains('{')) return text;
+    text = text.replaceAllMapped(
+      RegExp(r'\{(hero|year)_of:(\w+)\}'),
+      (m) {
+        final by = world.legacyBy[m[2]];
+        return m[1] == 'hero'
+            ? (by?['hero'] as String?) ?? 'someone before you'
+            : '${by?['year'] ?? world.mostRecentHero?.yearOfDeath ?? world.currentYear}';
+      },
+    );
     final last = world.mostRecentHero;
     String fate(String cause) =>
         cause.isEmpty ? cause : cause[0].toLowerCase() + cause.substring(1);

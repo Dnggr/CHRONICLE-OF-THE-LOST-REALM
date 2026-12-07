@@ -1,0 +1,667 @@
+[
+  {
+    "sceneId": "event1_settled",
+    "arcId": "arc1_salt_road_rebellion",
+    "arcTitle": "Arc II · The Salt Road, Afterward",
+    "nodeType": "world",
+    "illustrationId": null,
+    "narrative": "The Salt Road gate stands where it always has, and the wagons go through it. Whatever happened here happened before you came. The carriers talk about it the way people talk about weather that has already passed: with relish, and without any wish to see it again.",
+    "narrativeVariants": {
+      "flags.settled1_beat == true": "The queue shuffles forward a wagon's length. The bell on the way-house strikes the hour, three, and the gate-ward opens his book for the next name.\n\nThe north road is waiting. It has been waiting since before you were born, and it can spare another minute.",
+      "legacy.rebellion_salt_road_outcome == 'concessions_won'": "The rate board on the lamp-iron says FOUR. The paint is old enough to have weathered, and under it, if you tip your head, you can still read the ghost of a nine.\n\nBeside it, nailed under a pane of horn so the rain cannot get at it, is the Carriers' Charter. It is a short document. Most good ones are. A carter waiting in the queue sees you reading it and tells you, without being asked, that it was won in {year_of:rebellion_salt_road_outcome}. He does not say it was fought for. He says won, the way you would of a wager.\n\n@Carter: There was a stranger in it. {hero_of:rebellion_salt_road_outcome}, they said. Sat at the table with the Crown's man and the council both, and neither of them could get up till it was signed. Dead now, I heard. Most of the people in a story are.\n\nThe way-house fire is lit. Somebody has kept it in all these years.",
+      "legacy.rebellion_salt_road_outcome == 'crushed'": "The gate timbers are grey now. They were new once, pale as a fresh loaf, where the Crown's rams came through in {year_of:rebellion_salt_road_outcome}.\n\nThe rate board says NINE, in good paint, renewed every spring by a Crown signwriter who is paid extra to do it. There is a patch of wall beside the arch where the sentences were pasted up. Nobody in the queue looks at it. You notice that they do not, which is how you know where it is.\n\nOn the sill of the way-house window there is a row of coins. Coppers, mostly, and a few bent silver bits worn smooth. Nobody takes them. A guard leans on the doorpost a yard away and is careful to watch the road.\n\n@Gate-ward: That's for them that hanged. People still leave one, going north. There was a stranger tried to stop it, {hero_of:rebellion_salt_road_outcome}. Didn't. Nobody could've.",
+      "legacy.rebellion_salt_road_outcome == 'regime_change'": "There is no Crown rate board on the lamp-iron any more. There is a slate, chalked fresh each morning by the council's clerk, and today it says what the council decided last night, which is five.\n\nThe Salt Road threw out its masters in {year_of:rebellion_salt_road_outcome}. It did not throw out the gate. A road needs a gate, the carriers say, the way a coat needs a button. It only matters whose hand is on it.\n\nThe council sits in the old toll-house, nine chairs of nine different heights, in order of arrival. A boy is selling hot chestnuts in the arch where the Crown's guards used to stand. On the toll-house lintel somebody has carved a short list of names. The last one is fresher than the rest: {hero_of:rebellion_salt_road_outcome}."
+    },
+    "choices": [
+      {
+        "id": "event1_settled_concessions_won",
+        "label": "Sit down at the way-house fire and let the carriers tell it",
+        "preview": "They will tell it badly, and at length. They have had practice.",
+        "condition": "legacy.rebellion_salt_road_outcome == 'concessions_won' && flags.settled1_beat == false",
+        "outcomeSuccessNode": "event1_settled",
+        "aftermath": "They tell it three ways, and argue about the fourth. In every version {hero_of:rebellion_salt_road_outcome} says something short at the end of the table that turns the room. Nobody agrees what it was. A woman with tar on her hands pours you a cup and says the charter is the only paper on the Salt Road that has never once been torn down.",
+        "effects": {
+          "world_flags.settled1_beat": true,
+          "reputation.commonfolk": 1,
+          "run_history": "Heard at the way-house fire how the Carriers' Charter was won"
+        }
+      },
+      {
+        "id": "event1_settled_crushed",
+        "label": "Leave a coin on the way-house sill, going north (-1 Silver)",
+        "preview": "It is a small thing. The guard will see you do it.",
+        "condition": "legacy.rebellion_salt_road_outcome == 'crushed' && flags.settled1_beat == false && gold >= 1",
+        "outcomeSuccessNode": "event1_settled",
+        "aftermath": "The coin makes a small sound among the others. The guard does not turn his head, which is its own kind of answer. Behind you in the queue an old carrier touches the brim of her hat to you, and then to the sill.",
+        "effects": {
+          "world_flags.settled1_beat": true,
+          "gold": -1,
+          "reputation.honor": 1,
+          "reputation.crown": -1,
+          "run_history": "Left a coin on the Salt Road sill for the hanged"
+        }
+      },
+      {
+        "id": "event1_settled_regime_change",
+        "label": "Help the council's clerk haul the old Crown rate board to the fire",
+        "preview": "It still hangs in the toll-house, face to the wall. Every winter they burn a little more of it.",
+        "condition": "legacy.rebellion_salt_road_outcome == 'regime_change' && flags.settled1_beat == false",
+        "outcomeSuccessNode": "event1_settled",
+        "aftermath": "It is oak, and heavy, and the clerk is fifty and has a bad shoulder. You saw a strip off the end between you and feed it to the way-house fire. The painted crown on it blisters and goes. The clerk dusts her hands and tells you it will last them till spring, at this rate, and that the rate is the whole joke.",
+        "effects": {
+          "world_flags.settled1_beat": true,
+          "reputation.commonfolk": 1,
+          "reputation.crown": -1,
+          "run_history": "Burned a strip of the Salt Road's old Crown rate board"
+        }
+      },
+      {
+        "id": "settled1_royal",
+        "label": "Spend the evening in the smallest tavern on the Salt Road",
+        "condition": "origin.royal == true",
+        "outcomeSuccessNode": "royal_salt_road_tavern",
+        "effects": {
+          "world_flags.settled_salt_road": true,
+          "run_history": "Passed through the Salt Road, long after its rising"
+        }
+      },
+      {
+        "id": "settled1_north",
+        "label": "Go on through the gate, and take the north road",
+        "condition": "origin.royal == false",
+        "outcomeSuccessNode": "event2_envoy",
+        "effects": {
+          "world_flags.settled_salt_road": true,
+          "run_history": "Passed through the Salt Road, long after its rising"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event2_settled",
+    "arcId": "arc2_northern_war",
+    "arcTitle": "Arc III · The Northern Reach, Afterward",
+    "nodeType": "world",
+    "illustrationId": null,
+    "narrative": "The north road runs up into the border country. The war that was fought here is over. The fields have been ploughed since, and the plough turns up arrowheads, and the farmers keep them in a jar.",
+    "narrativeVariants": {
+      "flags.settled2_beat == true": "The sun goes down behind the Lathe. A girl drives three cows past you toward the well, talking to them in one tongue and swearing at them in the other.\n\nThe road forks here. South and east it goes to the Capital, where the Sun Temple burned. North and east it climbs toward the wool country and Skell Ridge.",
+      "legacy.war_with_northern_reach_outcome == 'stalemate_treaty'": "Nobody won the war with the Northern Reach. It ended in {year_of:war_with_northern_reach_outcome} in a treaty that both crowns call a disgrace in public and keep to the letter in private.\n\nThe border farms are under shared law now: four farmers of each side, no tithe to either crown. There is no boundary stone. There is a fenced square of ground where a barn once stood, and under it the war's graves, which belong to no crown.\n\nAt the Dun Well the lintel has been cut with two lines, one in the Reach tongue and one in your own. _Tir ar fenthig, nid tir a roed. Land that is lent, not land that is given._\n\nA farmer drawing water tells you a stranger stood at the clerk's elbow when it was written down. {hero_of:war_with_northern_reach_outcome}. She cannot remember which side they were on. She says that was rather the point.",
+      "legacy.war_with_northern_reach_outcome == 'aldric_victory'": "The Crown won the war with the Northern Reach in {year_of:war_with_northern_reach_outcome}, and has the boundary stone to prove it: a new one, set half a mile north of where the old one stood, with the Aldric arms cut deep enough to hold rain.\n\nThe Dun Well is inside the Crown pickets. The well hour is forbidden by written order, which is pinned to a post beside it and has been rained on until it says nothing at all. At dusk the Reach farmers on the far side of the stone stand at their own doors and look south toward the water, and do not come.\n\nThe sentry tells you the war was won by the Crown, and by a stranger who rode with it. {hero_of:war_with_northern_reach_outcome}. He says it with the polish of something he has said often. He is too young to have been there.",
+      "legacy.war_with_northern_reach_outcome == 'northern_victory'": "The Northern Reach won its war against the Crown in {year_of:war_with_northern_reach_outcome}, and the border is somewhere south of here now. Nobody is sure exactly where, and both sides prefer it that way.\n\nThe old boundary stone lies on its side beside a square hole full of water. Frogs live in the hole. Children dare one another to stand on the stone, which is easy, and then to say the Crown's name while standing on it, which is not.\n\nThe Reach farmers on the Lathe are polite to you, with the particular politeness of winners who remember what losing was like. One of them, mending a hurdle, tells you a stranger fought here. {hero_of:war_with_northern_reach_outcome}. He does not say on which side. He looks at your boots, which are southern boots, and lets you work it out."
+    },
+    "choices": [
+      {
+        "id": "event2_settled_stalemate_treaty",
+        "label": "Read the Dun Well lintel aloud, both lines",
+        "preview": "You do not have the Reach tongue. The farmers will hear you try.",
+        "condition": "legacy.war_with_northern_reach_outcome == 'stalemate_treaty' && flags.settled2_beat == false",
+        "outcomeSuccessNode": "event2_settled",
+        "aftermath": "You make a poor job of the first line, and the farmer corrects you twice, gravely, the way you would correct a child at prayers. The second line you know. When you finish, two of the men at the trough say it back after you, in the other order, as if it were a response in church.",
+        "effects": {
+          "world_flags.settled2_beat": true,
+          "reputation.honor": 1,
+          "run_history": "Read the treaty lintel aloud at the Dun Well"
+        }
+      },
+      {
+        "id": "event2_settled_aldric_victory",
+        "label": "Walk down to the Dun Well at dusk, when no one is allowed to",
+        "preview": "The order on the post forbids it. The sentry is looking the other way.",
+        "condition": "legacy.war_with_northern_reach_outcome == 'aldric_victory' && flags.settled2_beat == false",
+        "outcomeSuccessNode": "event2_settled",
+        "aftermath": "You draw a bucket and drink, and then you set the full bucket on the kerb, on the north side, and walk away from it. By the time you look back a woman from over the stone has come and taken it. She does not wave. The sentry, who saw all of it, has found something very interesting in the south.",
+        "effects": {
+          "world_flags.settled2_beat": true,
+          "reputation.honor": 1,
+          "reputation.crown": -1,
+          "run_history": "Kept the forbidden well hour at the Dun Well"
+        }
+      },
+      {
+        "id": "event2_settled_northern_victory",
+        "label": "Help a Reach farmer lever the old boundary stone onto his cart",
+        "preview": "He wants it for a doorstep. It is a very good stone.",
+        "condition": "legacy.war_with_northern_reach_outcome == 'northern_victory' && flags.settled2_beat == false",
+        "outcomeSuccessNode": "event2_settled",
+        "aftermath": "It takes the two of you, a crowbar and most of an hour. When it is on the cart he sits on it to get his breath, and offers you his flask, and says it will be the first thing anyone of his house ever walked on that the Crown paid for.",
+        "effects": {
+          "world_flags.settled2_beat": true,
+          "reputation.commonfolk": 1,
+          "reputation.crown": -1,
+          "run_history": "Helped carry off the Crown's old boundary stone on the Lathe"
+        }
+      },
+      {
+        "id": "settled2_temple",
+        "label": "Take the road south to the Capital, and the burnt Sun Temple",
+        "outcomeSuccessNode": "event3_empty_ground",
+        "effects": {
+          "world_flags.settled_northern_war": true,
+          "run_history": "Crossed the old war country of the Northern Reach"
+        }
+      },
+      {
+        "id": "settled2_wool_road",
+        "label": "Take the wool road north and east, toward the hills",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.settled_northern_war": true,
+          "world_flags.road_to": "dragon_smoke",
+          "run_history": "Crossed the old war country of the Northern Reach"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event3_settled",
+    "arcId": "arc3_sun_temple_schism",
+    "arcTitle": "Arc IV · The Sun Temple, Afterward",
+    "nodeType": "world",
+    "illustrationId": null,
+    "narrative": "The old precinct gate hangs by its top hinge. Beyond it the forty-nine pillar stumps stand in their seven rows, black to the height of a man. What the faithful quarrelled over here was settled before you came.",
+    "narrativeVariants": {
+      "flags.settled3_beat == true": "A pigeon walks the length of a pillar stump and looks down at you with one eye and then the other.\n\nOutside the gate, the Capital goes about its business. The north gate is a queue of carts, and the carters are talking about the wool road, and the hills, and something the shepherds have seen there.",
+      "legacy.sun_temple_schism_outcome == 'new_orthodoxy'": "No new temple ever rose. The Sun Temple found a new orthodoxy in {year_of:sun_temple_schism_outcome}, and it turned out to need very little building.\n\nThe oil-press shed has two pots now, and a bench made from a door taken off its pins, so that there is nothing in the place to lock. At every bench one seat is left empty, for whoever does not believe a word of it. Tonight a carter sits in it with his arms folded. Nobody minds him. That is the point of him.\n\nThere is no bell. A girl calls the hours instead, at the top of her voice, with no interest in accuracy.\n\nOn the shelf by the hearth, among the small-gifts, somebody has set a plain clay cup with a name scratched into it. {hero_of:sun_temple_schism_outcome}. The girl says the stranger used to sit in the empty seat.",
+      "legacy.sun_temple_schism_outcome == 'zealot_uprising'": "Zealots hold the Sun Temple ground. They have held it since {year_of:sun_temple_schism_outcome}, when the Ash-Speaker was killed on the west step by people who a week before had called them teacher.\n\nThe chain is back across the gate. Men with lamps stand at it in daylight, because the lamps are the point. They ask your name at the gate, and what you hold sacred, and they write both down.\n\nThe west step has been scrubbed so often that it is paler than the stones around it. Nobody is permitted to leave anything there. Something is always there all the same: a twist of thread, a horehound drop, a spoon.\n\nOne of the lamp-men tells you, unprompted, that a stranger tried to talk the night down. {hero_of:sun_temple_schism_outcome}. He says it as a warning.",
+      "legacy.sun_temple_schism_outcome == 'faith_abandoned'": "The Sun Temple stands empty. Its faith was given up in {year_of:sun_temple_schism_outcome}, and nobody burned anything to do it. The arguments ran out of listeners before they ran out of reasons, and then it was harvest hiring, and then it was winter.\n\nThe pillar stumps have moss on their north faces now. Weeds come up between the flagstones that somebody used to sweep. There is a grave by the old altar with no marker, and two rough stools beside it that nobody has taken away.\n\nA broom leans against the inside of the gate. Its head is worn to a slant. A beggar asleep by the gate wakes long enough to tell you that the last person to use it was a stranger, {hero_of:sun_temple_schism_outcome}. Then he goes back to sleep."
+    },
+    "choices": [
+      {
+        "id": "event3_settled_new_orthodoxy",
+        "label": "Sit in the empty seat, for a while",
+        "preview": "It is for whoever does not believe a word of it. You may or may not qualify.",
+        "condition": "legacy.sun_temple_schism_outcome == 'new_orthodoxy' && flags.settled3_beat == false",
+        "outcomeSuccessNode": "event3_settled",
+        "aftermath": "Nobody asks what you believe. A woman passes you the bread without looking, the way you pass it to family. When the girl calls the hour, wrongly, three people correct her and she ignores all of them. You find you have stayed longer than you meant.",
+        "effects": {
+          "world_flags.settled3_beat": true,
+          "reputation.honor": 1,
+          "run_history": "Sat in the empty seat at the Sun Temple oil-press"
+        }
+      },
+      {
+        "id": "event3_settled_zealot_uprising",
+        "label": "Leave something small on the west step, where they will see",
+        "preview": "The lamp-men will see. That is not the same as stopping you.",
+        "condition": "legacy.sun_temple_schism_outcome == 'zealot_uprising' && flags.settled3_beat == false",
+        "outcomeSuccessNode": "event3_settled",
+        "aftermath": "You set down a horn button off your own coat. The nearest lamp-man watches you do it and writes something in his book. When you look back from the gate, the button is still there, and so is a second one beside it, that was not there before.",
+        "effects": {
+          "world_flags.settled3_beat": true,
+          "reputation.honor": 1,
+          "reputation.infamy": 1,
+          "run_history": "Left a button on the Ash-Speaker's step under the zealots' eyes"
+        }
+      },
+      {
+        "id": "event3_settled_faith_abandoned",
+        "label": "Pick up the broom and sweep the arc where the gate drags",
+        "preview": "Nobody will thank you. That was always the way of it here.",
+        "condition": "legacy.sun_temple_schism_outcome == 'faith_abandoned' && flags.settled3_beat == false",
+        "outcomeSuccessNode": "event3_settled",
+        "aftermath": "It takes a quarter hour. The arc comes up clean, a pale half-moon on the dark stone, and when you set the gate swinging it moves freely for the first time in years. The beggar opens one eye, watches it swing, and says, \"There,\" as though he had done it.",
+        "effects": {
+          "world_flags.settled3_beat": true,
+          "reputation.commonfolk": 1,
+          "run_history": "Swept the gate arc of the empty Sun Temple"
+        }
+      },
+      {
+        "id": "settled3_road",
+        "label": "Take the wool road north, toward the hills and the shepherds' talk",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.settled_sun_temple": true,
+          "world_flags.road_to": "dragon_smoke",
+          "run_history": "Walked the Sun Temple ground, long after its schism"
+        }
+      },
+      {
+        "id": "settled3_vesper",
+        "label": "Turn round, and see who has been following you since the precinct",
+        "condition": "flags.vesper_met == false",
+        "outcomeSuccessNode": "harem_vesper_meet",
+        "effects": {
+          "world_flags.settled_sun_temple": true,
+          "world_flags.road_to": "dragon_smoke",
+          "world_flags.vesper_at_gate": true,
+          "run_history": "Walked the Sun Temple ground, long after its schism"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "dragon_settled",
+    "arcId": "arc_dragon_skell_ridge",
+    "arcTitle": "The Dragon of Skell Ridge, Afterward",
+    "nodeType": "world",
+    "illustrationId": null,
+    "narrative": "The wool road climbs for two days toward the Hollow Reaches. The hills are green and quiet. Whatever lived on Skell Ridge, it was dealt with before you came.",
+    "narrativeVariants": {
+      "flags.settled_dragon_beat == true": "The sheep move off down the hill in a long untidy line, and the dog goes after them without being told.\n\nBelow, the wool road comes down out of the hills into the Hollow Reaches, where the land is flat and wet and the villages sit on their causeways like birds on a wire.",
+      "legacy.dragon_of_skell_outcome == 'slain'": "The Skell dragon is dead. She was killed in {year_of:dragon_of_skell_outcome} in the Tally yard at Lowfold, with a ballista bolt under the jaw.\n\nHer bones are still there. Nobody could think how to move them, and after a while nobody wanted to. The shepherds have built the new pens round them. Lambs sleep in the curve of her ribs in spring, out of the wind. Her skull lies against the door of the old stone stable, where she dragged herself at the end, and the door has never been opened since.\n\nA shepherd counting ewes at the gate tells you who loosed the bolt and who stood beside them. {hero_of:dragon_of_skell_outcome}, she says. She does not say it like a boast. She says it like the name of someone who had to.",
+      "legacy.dragon_of_skell_outcome == 'bound'": "The Skell dragon is bound. She has been bound since {year_of:dragon_of_skell_outcome}, by an oath in the old court tongue, spoken to her face in the Tally yard at Lowfold: flame given and flame returned, the hearth kept and the clutch unharmed, peace toward the hill and those under the hill.\n\nShe keeps the ridge. You see her once, from the road: a long shape on the skyline, perfectly still, which you take for rock until it turns its head.\n\nThe shepherds leave a lamb at a cairn on the ridge path, one each quarter-day, and nothing of theirs has burned since. A boy at the cairn tells you who spoke the oath. {hero_of:dragon_of_skell_outcome}. He has the words by heart and offers to say them for a copper.",
+      "legacy.dragon_of_skell_outcome == 'appeased'": "The Skell dragon was appeased in {year_of:dragon_of_skell_outcome}. Someone walked forty paces into the Tally yard at Lowfold with her stolen egg in a sling, set it down on a folded coat, and stepped back.\n\nShe took it and went up onto the ridge and has stayed there. There are two of them now. On clear evenings the shepherds see the small one practising, badly, over the high pasture, and stop work to watch.\n\nLowfold has rebuilt its burned roofs in new thatch, which stands out yellow against the grey ones. A woman shearing at the roadside tells you who carried the egg. {hero_of:dragon_of_skell_outcome}. She still has the coat. Nobody came back for it.",
+      "legacy.dragon_of_skell_outcome == 'fled'": "The Skell dragon left the ridge in {year_of:dragon_of_skell_outcome}. She circled Lowfold once, very high, and then went north toward the burnt peaks and did not come back.\n\nThe shepherds have the high pasture again. They do not quite trust it. Every so often somebody sees a speck in the north sky and the whole hillside stops, and then it is a buzzard, and everybody laughs too loudly.\n\nAt the roadside a man with no eyebrows is minding four ewes. His eyebrows, he tells you, never grew back. He tells you who drove her off, too: {hero_of:dragon_of_skell_outcome}. He tells you the eyebrows first, because he has told that part more often."
+    },
+    "choices": [
+      {
+        "id": "dragon_settled_slain",
+        "label": "Climb up to the Tally yard and look at the bones",
+        "preview": "The shepherd will come with you. She does not go up there alone.",
+        "condition": "legacy.dragon_of_skell_outcome == 'slain' && flags.settled_dragon_beat == false",
+        "outcomeSuccessNode": "dragon_settled",
+        "aftermath": "Close to, the bones are not white but brown, like old ivory, and warm where the sun has been on them. The shepherd puts her hand flat on the skull, the way you would on a horse. She tells you there was a clutch behind that stable door. Nobody has ever looked to see. Nobody is going to.",
+        "effects": {
+          "world_flags.settled_dragon_beat": true,
+          "reputation.honor": 1,
+          "run_history": "Stood among the Skell dragon's bones in the Tally yard"
+        }
+      },
+      {
+        "id": "dragon_settled_bound",
+        "label": "Carry this quarter's lamb up to the cairn for the shepherds",
+        "preview": "It is a steep path, and the lamb objects to all of it.",
+        "condition": "legacy.dragon_of_skell_outcome == 'bound' && flags.settled_dragon_beat == false",
+        "outcomeSuccessNode": "dragon_settled",
+        "aftermath": "You set the lamb down inside the ring of stones and step back, and back again. Nothing comes. Nothing has to. When you are halfway down, the boy, who stayed below, shouts up that she looked at you. He sounds jealous.",
+        "effects": {
+          "world_flags.settled_dragon_beat": true,
+          "reputation.commonfolk": 1,
+          "run_history": "Carried the quarter-day lamb to the Skell cairn"
+        }
+      },
+      {
+        "id": "dragon_settled_appeased",
+        "label": "Lend a hand at the shearing, and watch the ridge",
+        "preview": "Shearing is hard on the back, and the ewes have opinions.",
+        "condition": "legacy.dragon_of_skell_outcome == 'appeased' && flags.settled_dragon_beat == false",
+        "outcomeSuccessNode": "dragon_settled",
+        "aftermath": "You are slow, and the ewes know it, but by sundown you have taken off four fleeces without drawing blood. The small dragon comes out over the high pasture at dusk and falls out of the air twice and recovers twice. The whole shearing floor cheers it like a child at a fair.",
+        "effects": {
+          "world_flags.settled_dragon_beat": true,
+          "reputation.commonfolk": 1,
+          "run_history": "Sheared at Lowfold under the dragons of Skell Ridge"
+        }
+      },
+      {
+        "id": "dragon_settled_fled",
+        "label": "Sit with the man with no eyebrows, and ask about the day she left",
+        "preview": "He will tell it whether you ask or not. Asking is kinder.",
+        "condition": "legacy.dragon_of_skell_outcome == 'fled' && flags.settled_dragon_beat == false",
+        "outcomeSuccessNode": "dragon_settled",
+        "aftermath": "He tells it slowly, with the ewes for the dragon and his stick for the stranger. At the end he looks north for a long time. He says he does not miss her, and that he looks every evening all the same, and that he would be glad of an explanation for that if you had one.",
+        "effects": {
+          "world_flags.settled_dragon_beat": true,
+          "reputation.commonfolk": 1,
+          "run_history": "Heard at Lowfold how the Skell dragon was driven off"
+        }
+      },
+      {
+        "id": "settled_dragon_down",
+        "label": "Go on down the wool road into the Hollow Reaches",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.settled_dragon": true,
+          "world_flags.road_to": "event4_cough",
+          "run_history": "Crossed Skell Ridge, long after the dragon"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event4_settled",
+    "arcId": "arc4_hollow_plague",
+    "arcTitle": "Arc V · The Hollow Reaches, Afterward",
+    "nodeType": "world",
+    "illustrationId": null,
+    "narrative": "Withy End sits on its causeway with marsh on either hand. The inn is called the Eel and Lantern, and it smells of peat smoke and river mud. The sickness that came here was over before you came.",
+    "narrativeVariants": {
+      "flags.settled4_beat == true": "The taproom of the Eel and Lantern fills up at dusk. Somebody lights the lantern over the door.\n\nThe talk at the long table is of the Capital: the King is failing, they say, and the court has begun counting who stands where.",
+      "legacy.plague_hollow_reaches_outcome == 'contained'": "The Hollow plague was contained in {year_of:plague_hollow_reaches_outcome}. The rope came down on the nineteenth day, and Withy End went door to door untying its neighbours' black twists, and knocking after, as the custom is.\n\nThey still do it. Once a year, on the nineteenth day of the month the rope came down, the whole village knocks on every door, and whoever is inside answers, \"I know. I counted.\" Nobody remembers who said it first. A boy at the inn does, but he is a man now and embarrassed about it.\n\nThe ledger of that year sits behind the bar of the Eel and Lantern. On the last page there is a list of the people who held the rope. The innkeeper shows you one name, underlined twice: {hero_of:plague_hollow_reaches_outcome}.",
+      "legacy.plague_hollow_reaches_outcome == 'spreads_to_capital'": "The Hollow plague got out in {year_of:plague_hollow_reaches_outcome}. A gate that had opened once for thirty-five silver was not a gate any more, and the boats went down the cut at night without lights, and the sickness went with them all the way to the Capital.\n\nWithy End is half empty. The houses at the dry end have their doors nailed shut, and on some of the latches there is still a twist of black cloth, faded grey, that nobody ever came back to untie.\n\nOn the inn wall, under the lantern, the names of that year's dead are chalked in a long column, renewed whenever the rain takes them. Near the bottom, in a different hand, is the name of a stranger who stayed and nursed them. {hero_of:plague_hollow_reaches_outcome}.",
+      "legacy.plague_hollow_reaches_outcome == 'mysteriously_ends'": "The Hollow plague ended in {year_of:plague_hollow_reaches_outcome}, and nobody knows why. It stopped at dawn, all at once, the way wind drops. Forty people were coughing in a stable and then thirty-nine of them were asleep.\n\nOver the Staithe there is still a slate nailed to a post. It has been chalked over so often that the letters stand out from it like a carving: QUIET. ALL HOUSES. WHY.\n\nNobody has ever answered the last word. The village physician will not discuss it. The priest discusses nothing else. At the inn they tell you a stranger was in the stable that night. {hero_of:plague_hollow_reaches_outcome}. They tell it as if it explained something, and then look at you as if you might know what."
+    },
+    "choices": [
+      {
+        "id": "event4_settled_contained",
+        "label": "Knock on the doors with the children, since it is the day",
+        "preview": "It is the nineteenth. You have arrived on the day by chance.",
+        "condition": "legacy.plague_hollow_reaches_outcome == 'contained' && flags.settled4_beat == false",
+        "outcomeSuccessNode": "event4_settled",
+        "aftermath": "The children do the dry end at a run and leave the long houses on the Staithe to you. Every door opens. Every voice inside says it: _I know. I counted._ An old man at the last door says it and then holds your hand a moment too long, and does not explain.",
+        "effects": {
+          "world_flags.settled4_beat": true,
+          "reputation.commonfolk": 1,
+          "run_history": "Knocked on the doors of Withy End on the nineteenth day"
+        }
+      },
+      {
+        "id": "event4_settled_spreads_to_capital",
+        "label": "Help the innkeeper chalk over the names the rain has taken",
+        "preview": "There are a great many of them. She does it every week.",
+        "condition": "legacy.plague_hollow_reaches_outcome == 'spreads_to_capital' && flags.settled4_beat == false",
+        "outcomeSuccessNode": "event4_settled",
+        "aftermath": "She reads them out and you write them, one under another, in letters as tall as your thumb. Some she has to spell. One she cannot remember and stands a long while in front of the gap. In the end you leave it as it is, a clean space in the column, and she says that is right too.",
+        "effects": {
+          "world_flags.settled4_beat": true,
+          "reputation.honor": 1,
+          "run_history": "Chalked the names of the Hollow plague dead at Withy End"
+        }
+      },
+      {
+        "id": "event4_settled_mysteriously_ends",
+        "label": "Stand by the slate at dawn, and see if anything happens",
+        "preview": "Somebody in Withy End does it every morning. Today it can be you.",
+        "condition": "legacy.plague_hollow_reaches_outcome == 'mysteriously_ends' && flags.settled4_beat == false",
+        "outcomeSuccessNode": "event4_settled",
+        "aftermath": "Nothing happens. The light comes up over the marsh. A heron lifts out of the reeds. A boy comes to the post with a lump of chalk, sees you, and goes over the WHY without a word, so it will be fresh for the day.",
+        "effects": {
+          "world_flags.settled4_beat": true,
+          "reputation.honor": 1,
+          "run_history": "Kept the dawn watch at the plague slate in Withy End"
+        }
+      },
+      {
+        "id": "settled4_capital",
+        "label": "Take the paved road toward the Capital",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.settled_plague": true,
+          "world_flags.road_to": "event5_kings_health",
+          "run_history": "Passed through Withy End, long after the Hollow plague"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event5_settled",
+    "arcId": "arc5_succession_crisis",
+    "arcTitle": "Arc VI · The Capital, Afterward",
+    "nodeType": "world",
+    "illustrationId": null,
+    "narrative": "The Capital rings its bells again. Whoever was going to sit in the chair is sitting in it, and the city has gone back to work.",
+    "narrativeVariants": {
+      "flags.settled5_beat == true": "The bells ring the hour across the Capital, all of them, a little out of time with each other.\n\nIn the market by the Vael Gate the fishwives have news from the west coast. Strange sails, they say, beyond the Salt Sea. Nobody likes the colour of them.",
+      "legacy.succession_crisis_outcome == 'aldric_continues'": "Tobias Aldric was acclaimed King in {year_of:succession_crisis_outcome}, in the Hall, with the staff struck nine times and his name called from the north door. He walked to the chair with a good imitation of ease.\n\nHe is still imitating it. People say he has got better at it. On petition days he sits in the outer court himself and hears whoever has queued, and makes notes, and sometimes even acts on them.\n\nA pie-seller in the queue tells you, in the tone of someone passing on a family secret, that a stranger stood behind the King on the day. {hero_of:succession_crisis_outcome}. She says the King still asks after them.",
+      "legacy.succession_crisis_outcome == 'marrow_ascends'": "Lady Ysolde Marrow took the throne in {year_of:succession_crisis_outcome}, on a precedent older than the borders, and walked to the chair without hurry.\n\nShe has kept every promise she made that day. They were very small promises. The door on the west gallery that let in a draught for forty years has been rehung. The palace accounts are published every quarter on the Vael Gate, and are correct, which frightens people more than any army could.\n\nA clerk pasting up the new quarter's sheets tells you there was a stranger in the Hall that day who might have stopped it. {hero_of:succession_crisis_outcome}. They did not. The clerk does not say whether that was wise.",
+      "legacy.succession_crisis_outcome == 'regency_council'": "A Regency Council has ruled in the dead King's name since {year_of:succession_crisis_outcome}. Seven chairs in a ring where the single chair stood, and an eighth place outside it, a plain stool, for the army, which may be asked and may not vote.\n\nIt is slow. Everybody says so. Every law has to be read out seven times, once to each chair, and then argued. But it has not hanged anybody, and the bakers are up at the proper hour, and once a month the Council sits in public and anyone may come and stand in the gallery and listen.\n\nA lawyer on the Hall steps tells you whose idea the eighth place was. {hero_of:succession_crisis_outcome}. He tells it as a joke. He does not seem to know what the joke is.",
+      "legacy.succession_crisis_outcome == 'civil_war'": "The succession ended in civil war in {year_of:succession_crisis_outcome}. A crossbow loosed in the Hall, and nobody ever learned whose, and by night the Fourth Foot and the Ninth were fighting in the streets.\n\nThe Capital is two cities now, with a barricade between them that has become a wall. Each half has its own bells, and rings them at a slightly different hour out of spite. You come in by the Vael Gate, and a sentry asks which side you are for, and writes down your answer, and does not seem to care what it is.\n\nOn the barricade, where both sides can see it, somebody has painted a name in letters a yard high: {hero_of:succession_crisis_outcome}. Both sides claim the stranger was theirs."
+    },
+    "choices": [
+      {
+        "id": "event5_settled_aldric_continues",
+        "label": "Wait in the outer court on petition day, and watch the King hear it",
+        "preview": "You have nothing to petition. You can watch.",
+        "condition": "legacy.succession_crisis_outcome == 'aldric_continues' && flags.settled5_beat == false",
+        "outcomeSuccessNode": "event5_settled",
+        "aftermath": "The King hears a dispute over a stolen goose with the gravity of a treaty. When he gives his judgement he looks up, as if for someone at his shoulder who is not there, and then remembers, and goes on. The goose is returned. Everybody in the queue applauds the goose.",
+        "effects": {
+          "world_flags.settled5_beat": true,
+          "reputation.crown": 1,
+          "run_history": "Watched King Tobias hear petitions in the outer court"
+        }
+      },
+      {
+        "id": "event5_settled_marrow_ascends",
+        "label": "Read the Queen's quarterly accounts on the Vael Gate, every line",
+        "preview": "They are long. They are also, for once, true.",
+        "condition": "legacy.succession_crisis_outcome == 'marrow_ascends' && flags.settled5_beat == false",
+        "outcomeSuccessNode": "event5_settled",
+        "aftermath": "It takes an hour. Under _Sundries_ you find: _one door, west gallery, rehung, nine silver four._ Under it, in the same hand: _It does not draught._ A clerk beside you is reading the same line, and you both laugh before you can help it.",
+        "effects": {
+          "world_flags.settled5_beat": true,
+          "reputation.crown": 1,
+          "run_history": "Read Queen Ysolde's accounts on the Vael Gate"
+        }
+      },
+      {
+        "id": "event5_settled_regency_council",
+        "label": "Climb to the gallery for the Council's public hour",
+        "preview": "Anyone may come. Very few do. It is mostly about drains.",
+        "condition": "legacy.succession_crisis_outcome == 'regency_council' && flags.settled5_beat == false",
+        "outcomeSuccessNode": "event5_settled",
+        "aftermath": "It is about drains. It is about drains for nearly the whole hour, seven chairs of it. At the end a woman from the guilds' chair proposes that the drains be mended, and the motion carries six to one, and somebody in the gallery claps once and is shushed by everyone, including you.",
+        "effects": {
+          "world_flags.settled5_beat": true,
+          "reputation.commonfolk": 1,
+          "run_history": "Sat through the Regency Council's public hour"
+        }
+      },
+      {
+        "id": "event5_settled_civil_war",
+        "label": "Carry water across the barricade at the Vael Gate",
+        "preview": "There is a hole in the wall that both sides pretend not to see. Water goes through it, and sometimes people.",
+        "condition": "legacy.succession_crisis_outcome == 'civil_war' && flags.settled5_beat == false",
+        "outcomeSuccessNode": "event5_settled",
+        "aftermath": "You go through the hole with two buckets and come back with two empty ones and a loaf you did not ask for. Nobody fires. On the far side a girl of ten took the buckets and said thank you in exactly the accent of the girl who filled them.",
+        "effects": {
+          "world_flags.settled5_beat": true,
+          "reputation.commonfolk": 1,
+          "reputation.honor": 1,
+          "run_history": "Carried water through the barricade in the divided Capital"
+        }
+      },
+      {
+        "id": "settled5_west",
+        "label": "Take the road west, toward the coast and the strange sails",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.settled_succession": true,
+          "world_flags.road_to": "event6_strange_sails",
+          "run_history": "Passed through the Capital, long after the succession"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event6_settled",
+    "arcId": "arc6_salt_sea_invasion",
+    "arcTitle": "Arc VII · The Salt Sea Coast, Afterward",
+    "nodeType": "world",
+    "illustrationId": null,
+    "narrative": "The road ends at Brinehithe because everything does. Past the last house there is a shingle bank, a stone mole, and the Salt Sea. Whatever came across that water came before you.",
+    "narrativeVariants": {
+      "flags.settled6_beat == true": "The tide bell rings from above the roofs, two strokes and a pause. Nobody looks up.\n\nThe carters going inland are uneasy. There is talk of omens to the east: wells gone sour, sheep that stand all facing one way, a bell at Cawdle Cross that rang nine at six.",
+      "legacy.foreign_invasion_outcome == 'repelled'": "The Salt Sea raiders were driven back into the sea in {year_of:foreign_invasion_outcome}. The harbour chain held, and the strange fleet withdrew beyond the fog, and has not come back.\n\nThe chain is still there, lying in the mud at low water like a sleeping snake. Brinehithe built a new section of the mole out of the wreck timbers, and you can tell which stretch it is because the joints are fitted in a way no shipwright here would fit them.\n\nThe harbourmaster has a list of the people who held the chain that day, framed on his office wall. He reads you the last name on it without being asked. {hero_of:foreign_invasion_outcome}. He says it the way you would read a ship's name off a bow.",
+      "legacy.foreign_invasion_outcome == 'partial_occupation'": "Salt Sea raiders have held a strip of the coast since {year_of:foreign_invasion_outcome}. It is not peace. It is a map with an old wound on it.\n\nThere is a line of peeled stakes across the shingle north of the town, and a market at it. The market is busier than anything in Brinehithe. People sell herring one way across the stakes and buy strange red cloth the other. A man called Driftwood Yannic has the first stall and gives short weight in both directions.\n\nOffshore, the red ships still hold their place. Smoke rises from their galley fires at the hours when people eat. Yannic tells you, while short-weighing a herring, that a stranger once held this line with a borrowed spear. {hero_of:foreign_invasion_outcome}. He sells a carving of them, too, though he will admit it is mostly a carving of him.",
+      "legacy.foreign_invasion_outcome == 'full_invasion'": "Salt Sea raiders took the coast in {year_of:foreign_invasion_outcome}. The beachhead became a port by nightfall, and the port became a town, and the town is theirs.\n\nBrinehithe is not Brinehithe any more. The people who lived here left by the east road with what they could load on a hay cart. The roofs are the same. The voices under them are not. Their jetty of strange planking runs out from the shingle, and boats come in to it and put ashore people who are not soldiers: grandmothers, goats.\n\nAt the top of the east road there is a camp of the old Brinehithe folk that has been a camp for years. At its fire they tell you a stranger stayed on the shingle to the last and held the road open for the carts. {hero_of:foreign_invasion_outcome}."
+    },
+    "choices": [
+      {
+        "id": "event6_settled_repelled",
+        "label": "Ask the harbourmaster to show you the chain at low water",
+        "preview": "He will. He is always glad to. It is not clear he has anything else to do.",
+        "condition": "legacy.foreign_invasion_outcome == 'repelled' && flags.settled6_beat == false",
+        "outcomeSuccessNode": "event6_settled",
+        "aftermath": "He walks you out along the mole and points out each link that was forged new after the day, and each that was not. There are more of the old ones than you would think. At the end of the mole he stops and looks at the fog bank for a while. He tells you he does it every day. He tells you it is nothing.",
+        "effects": {
+          "world_flags.settled6_beat": true,
+          "reputation.commonfolk": 1,
+          "run_history": "Walked the old harbour chain at Brinehithe"
+        }
+      },
+      {
+        "id": "event6_settled_partial_occupation",
+        "label": "Buy a length of the strange red cloth across the stakes (-2 Silver)",
+        "preview": "The Crown frowns on it. Everyone on the coast does it anyway.",
+        "condition": "legacy.foreign_invasion_outcome == 'partial_occupation' && flags.settled6_beat == false && gold >= 2",
+        "outcomeSuccessNode": "event6_settled",
+        "aftermath": "A woman on the far side of the stakes measures it off against her arm, briskly, and bites the thread. She has three words of your tongue and uses all of them: _good, cheap, go._ The cloth is very fine. You fold it into your pack and feel faintly like a traitor and mostly like a customer.",
+        "effects": {
+          "world_flags.settled6_beat": true,
+          "gold": -2,
+          "reputation.commonfolk": 1,
+          "reputation.crown": -1,
+          "run_history": "Traded across the stake line at Brinehithe"
+        }
+      },
+      {
+        "id": "event6_settled_full_invasion",
+        "label": "Help a family at the camp drag their hay cart out of the mud",
+        "preview": "It is the same axle that broke on the day. They never had another.",
+        "condition": "legacy.foreign_invasion_outcome == 'full_invasion' && flags.settled6_beat == false",
+        "outcomeSuccessNode": "event6_settled",
+        "aftermath": "The cart comes free with a sound like a pulled tooth. The father thanks you in the Brinehithe way, which is to say nothing at all and hand you a smoked herring. His daughter, who was born at the camp, asks what the sea looks like from close. You tell her. She does not believe a word.",
+        "effects": {
+          "world_flags.settled6_beat": true,
+          "reputation.commonfolk": 1,
+          "run_history": "Helped the Brinehithe exiles at the east road camp"
+        }
+      },
+      {
+        "id": "settled6_inland",
+        "label": "Follow the omens inland",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.settled_invasion": true,
+          "world_flags.road_to": "event7_omens",
+          "run_history": "Passed along the Salt Sea coast, long after the invasion"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event7_settled",
+    "arcId": "arc7_dark_legion",
+    "arcTitle": "Arc VIII · Cawdle Cross, Afterward",
+    "nodeType": "world",
+    "illustrationId": null,
+    "narrative": "Cawdle Cross is where the grain road meets the river road. On market mornings you smell it a mile out: malt, wet sacking, horse. Whatever came over the Tithe Bridge came before you.",
+    "narrativeVariants": {
+      "flags.settled7_beat == true && legacy.dark_legion_outcome == 'realm_falls'": "The lights burn on down the lane, in the houses with nobody behind them. Fewer than there were. The woman with the taper is working her way along the far side, one sill at a time.\n\nThe road to the Capital starts at the end of the lane. It is not a long walk. It is only that so few people take it.",
+      "flags.settled7_beat == false && legacy.dark_legion_outcome == 'realm_falls' && legacy.demon_lord_outcome == 'door_closed'": "The Dark Legion broke the realm in {year_of:dark_legion_outcome}. The last defences failed a lane at a time, a door at a time, until somebody opened, because somebody always opens.\n\nCawdle Cross is still here. Most of it. There are houses with no roofs and houses with no doors and a Corn Hall with only three walls, and in between them people have gone on living, because there was nowhere else to do it.\n\nThe door in the Capital is shut. Everybody knows it, though nobody you meet has seen it. A woman drawing water tells you who shut it: {hero_of:demon_lord_outcome}. She says the name the way people say grace.",
+      "flags.settled7_beat == false && legacy.dark_legion_outcome == 'realm_falls' && legacy.demon_lord_outcome == 'closed_from_within'": "The Dark Legion broke the realm in {year_of:dark_legion_outcome}. The last defences failed a lane at a time, a door at a time, until somebody opened, because somebody always opens.\n\nCawdle Cross is still here. Most of it. There are houses with no roofs and houses with no doors and a Corn Hall with only three walls, and in between them people have gone on living, because there was nowhere else to do it.\n\nThe door in the Capital is shut. Everybody knows it, though nobody you meet has seen it. A woman drawing water tells you who shut it: {hero_of:demon_lord_outcome}. She says the name the way people say grace.",
+      "flags.settled7_beat == true": "Dusk comes to Cawdle Cross, and with it the lights, one sill after another down the grain road, as far as you can see.\n\nThere is nothing left for you to answer here. The great troubles of the realm were met by others, and their names are kept. What is left is the rest of your life.",
+      "legacy.dark_legion_outcome == 'repelled'": "The Dark Legion was driven back across the Tithe Bridge in {year_of:dark_legion_outcome}. It did not die. It withdrew, which is different, and still enough.\n\nEvery sill in Cawdle Cross has a light on it. They are lit at dusk and pinched out at dawn, every night of the year, and the custom has spread down the grain road and the river road both, so that from the hill you can see the realm lit up like a map.\n\nOn the Corn Hall gate, which has to be put to with a shoulder, somebody has carved a short list. The keeper of the keys reads it out to strangers on market days. The last name is {hero_of:dark_legion_outcome}.",
+      "legacy.dark_legion_outcome == 'bargained_with'": "A bargain was struck with the Dark Legion in {year_of:dark_legion_outcome}, out on the Tithe Bridge at dusk, and the realm has kept it ever since.\n\nThe grain of the valley is left each year at the old stone marker. Nobody waits to see who collects it. The upper valley, from the marker to the head of the Cawdle, lies unlit: the farms stand, and nobody lives in them, and the doors bang in the wind. And one night in every year, from here to the sea, no bell is rung and no latch is dropped.\n\nThey do not say who made the bargain, in the Cross. They do not have to. There is a name on the marker stone, under the moss, and it is {hero_of:dark_legion_outcome}.",
+      "legacy.dark_legion_outcome == 'realm_falls'": "The Dark Legion broke the realm in {year_of:dark_legion_outcome}. The last defences failed a lane at a time, a door at a time, until somebody opened, because somebody always opens.\n\nCawdle Cross is still here. Most of it. Every sill in the Cross is lit, with nobody behind most of them to pinch them out, and the lights burn on in the empty houses by some means nobody likes to ask about.\n\nThe survivors will tell you, if you ask, that in the Capital there is a door, and that it has stood open by a hand's breadth since the day the realm fell. A stranger went to it then. {hero_of:dark_legion_outcome}. Nobody knows what happened after. The ones who go to look do not come back to say."
+    },
+    "choices": [
+      {
+        "id": "event7_settled_repelled",
+        "label": "Buy a stub of candle and set it on an empty sill",
+        "preview": "There are houses in the Cross whose people did not come back. Somebody always lights their sills too.",
+        "condition": "legacy.dark_legion_outcome == 'repelled' && flags.settled7_beat == false",
+        "outcomeSuccessNode": "event7_settled",
+        "aftermath": "The house is shuttered and has been for years. You set the candle on its sill and light it from the one next door, as you see others doing. A child going past with a taper looks at the sill, and at you, and nods, as though you had answered a question correctly.",
+        "effects": {
+          "world_flags.settled7_beat": true,
+          "reputation.commonfolk": 1,
+          "run_history": "Lit a sill for the dead at Cawdle Cross"
+        }
+      },
+      {
+        "id": "event7_settled_bargained_with",
+        "label": "Leave your own share of grain at the marker stone, and do not wait",
+        "preview": "The custom is a handful each, from anyone who passes. Nobody says what happens to those who don't.",
+        "condition": "legacy.dark_legion_outcome == 'bargained_with' && flags.settled7_beat == false",
+        "outcomeSuccessNode": "event7_settled",
+        "aftermath": "You leave a fistful of barley on the stone and walk away and do not look back. It is harder than it sounds. When you reach the road, a carter who saw you do it lifts his whip in greeting and says, \"Kept,\" which is all anyone in the Cross ever says about it.",
+        "effects": {
+          "world_flags.settled7_beat": true,
+          "reputation.commonfolk": 1,
+          "reputation.honor": -1,
+          "run_history": "Left grain at the marker stone, as the bargain requires"
+        }
+      },
+      {
+        "id": "event7_settled_realm_falls",
+        "label": "Pinch out a sill-light in a house with nobody left in it",
+        "preview": "It is not forbidden. It is only that nobody does.",
+        "condition": "legacy.dark_legion_outcome == 'realm_falls' && flags.settled7_beat == false",
+        "outcomeSuccessNode": "event7_settled",
+        "aftermath": "The flame is cold. That is the first thing. It goes out between your finger and thumb like a moth, and the house behind it seems to settle, the way a sleeper does when you pull the blanket up. A woman across the lane watched you do it. She comes over with her own taper and asks you, very quietly, to show her how.",
+        "effects": {
+          "world_flags.settled7_beat": true,
+          "reputation.honor": 1,
+          "run_history": "Put out a cold light in the fallen Cross"
+        }
+      },
+      {
+        "id": "settled7_door",
+        "label": "Go to the Capital, to the door",
+        "condition": "legacy.dark_legion_outcome == 'realm_falls'",
+        "outcomeSuccessNode": "event8_revealed",
+        "effects": {
+          "world_flags.settled_legion": true,
+          "run_history": "Went to the Capital to see the door, long after the realm fell"
+        }
+      },
+      {
+        "id": "settled7_live",
+        "label": "Stay. Find a roof, and some work, and live",
+        "condition": "legacy.dark_legion_outcome != 'realm_falls'",
+        "outcomeSuccessNode": "chronicle_settled_end",
+        "effects": {
+          "world_flags.settled_legion": true,
+          "run_history": "Settled at Cawdle Cross, in a realm others had saved"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "event8_settled",
+    "arcId": "arc8_demon_lord",
+    "arcTitle": "Arc IX · The Door, Afterward",
+    "nodeType": "world",
+    "illustrationId": null,
+    "narrative": "In the Capital square there is a door. It is shut. Somebody shut it before you came.",
+    "narrativeVariants": {
+      "flags.settled8_beat == true": "The square empties as the light goes. A lamplighter comes by and lights the lamps, and stops at the door, and lights the small lamp that hangs from its lintel, as if it were anybody's door.\n\nThere is nothing in the realm left for you to put right. Others did it, and paid, and their names are read. What is left is the rest of your life.",
+      "legacy.demon_lord_outcome == 'door_closed'": "The demon's door was shut in {year_of:demon_lord_outcome}.\n\nIt stands in the Capital square where the Herald stood: the height of a church, the width of a man's two arms, with nothing round it and nothing behind it. Children have chalked on it. Pigeons sit along the top. It is only wood and iron now, or looks it, and a child born since can grow up thinking that is all a door is.\n\nOnce a year, on the night it was shut, the whole square stands in front of it and the names of the year's dead are read aloud, every one. At the head of every reading, before any of the dead, they read the name of the one who shut it. {hero_of:demon_lord_outcome}.",
+      "legacy.demon_lord_outcome == 'closed_from_within'": "The demon's door was closed from within in {year_of:demon_lord_outcome}. Somebody walked through it and turned round on the sill and shut it from the far side.\n\nIt stands in the Capital square where the Herald stood: the height of a church, the width of a man's two arms, with nothing round it and nothing behind it. It is only wood and iron now, or looks it. There is no handle on this side. People leave things at its foot: bread, a candle, letters addressed to a name.\n\nThe name is {hero_of:demon_lord_outcome}. The letters are never opened, and never taken, and every spring the square's sweeper bundles them up and keeps them in a chest, in case."
+    },
+    "choices": [
+      {
+        "id": "event8_settled_door_closed",
+        "label": "Stay in the square for the reading of the names",
+        "preview": "It is tonight. It takes a long time. Nobody leaves early.",
+        "condition": "legacy.demon_lord_outcome == 'door_closed' && flags.settled8_beat == false",
+        "outcomeSuccessNode": "event8_settled",
+        "aftermath": "It takes until the lamps gutter. The reader is a girl with a flat, careful voice, and at each name somebody in the crowd nods, or does not, and she waits the same either way. When she reads the first name, {hero_of:demon_lord_outcome}, the whole square says it back. You find that you have said it too.",
+        "effects": {
+          "world_flags.settled8_beat": true,
+          "reputation.honor": 1,
+          "run_history": "Stood for the reading of the names before the shut door"
+        }
+      },
+      {
+        "id": "event8_settled_closed_from_within",
+        "label": "Write a few lines on a scrap, and leave them at the foot of the door",
+        "preview": "There is no knowing whether anything on the other side can read.",
+        "condition": "legacy.demon_lord_outcome == 'closed_from_within' && flags.settled8_beat == false",
+        "outcomeSuccessNode": "event8_settled",
+        "aftermath": "You write what you would want to hear, if it were you. It is not much. You fold it twice and set it among the others, and as you straighten up you could swear the door is warm against the back of your hand. It is not. It is only that the sun has been on it.",
+        "effects": {
+          "world_flags.settled8_beat": true,
+          "reputation.honor": 1,
+          "run_history": "Left a letter at the foot of the shut door"
+        }
+      },
+      {
+        "id": "settled8_live",
+        "label": "Go and find the rest of your life",
+        "outcomeSuccessNode": "chronicle_settled_end",
+        "effects": {
+          "world_flags.settled_demon": true,
+          "run_history": "Stood before the shut door, in a realm others had saved"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "chronicle_settled_end",
+    "arcId": "epilogue_settled",
+    "arcTitle": "Epilogue · The Long Quiet",
+    "nodeType": "world",
+    "illustrationId": null,
+    "narrative": "You find a roof. Then work under it, and then people to share both with, the ordinary way.\n\nThe great troubles of your age were met before you came of age to meet them. The rebellion, the war, the fire on the ridge, the fever, the empty chair, the sails, the Legion: each one has a name beside it in the Chronicle, and none of them is yours. You used to mind that. You find, as the years go, that you mind it less.\n\nWhat the Chronicle does not have a line for is the rest of it. The roofs mended. The fences. The children taught their letters by somebody, because somebody has to. The quarrels that were not allowed to become anything worse. A realm that was saved still has to be lived in, every day, by people who were not there when it was saved.\n\nYou are one of them. It turns out to be enough work for a life.",
+    "narrativeVariants": {
+      "legacy.dark_legion_outcome == 'bargained_with'": "You find a roof. Then work under it, and then people to share both with, the ordinary way.\n\nThe great troubles of your age were met before you came of age to meet them. Each one has a name beside it in the Chronicle, and none of them is yours.\n\nOnce a year, on the night no bell is rung and no latch is dropped, you sit up with the lamp out and the door unbarred, as everyone does, and listen to the road. Nothing comes. Nothing has come in all the years of the bargain. You still do not sleep that night, and nor does anyone, and in the morning you all meet at the well and do not mention it.\n\nThe rest of the year belongs to you. The roofs mended. The fences. The children taught their letters. A realm that was bought still has to be lived in, every day, by people who did not set the price.\n\nYou are one of them. It turns out to be enough work for a life.",
+      "legacy.demon_lord_outcome == 'closed_from_within'": "You find a roof. Then work under it, and then people to share both with, the ordinary way.\n\nThe great troubles of your age were met before you came of age to meet them. Each one has a name beside it in the Chronicle, and none of them is yours. The last of them, {hero_of:demon_lord_outcome}, has no grave. There is only the door, and the letters at its foot.\n\nEvery spring you go up to the Capital and leave one. You never write much. The weather, the harvest, who has married whom. It seems the least anyone could do, for someone who is keeping the far side of a door so that you can grumble about the harvest on this one.\n\nThe rest of the year belongs to you. The roofs mended. The fences. The children taught their letters. You are one of the people who live in what was saved. It turns out to be enough work for a life."
+    },
+    "choices": []
+  }
+]

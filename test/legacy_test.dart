@@ -72,4 +72,28 @@ void main() {
     expect(LegacyEngine.graveFor('dragon_lair'), 'in a cairn on Skell Ridge');
     expect(LegacyEngine.graveFor(null), contains('outskirt village'));
   });
+
+  test('the hero who settles an event keeps the credit for it', () {
+    final world = WorldHistory(currentYear: 1204)
+      ..worldFlags['dragon_of_skell_outcome'] = 'slain';
+    LegacyEngine.carryForward(CharacterState(name: 'Kestrel'), world);
+    expect(
+      LegacyEngine.fill(
+          '{hero_of:dragon_of_skell_outcome} killed her in '
+          '{year_of:dragon_of_skell_outcome}.',
+          world),
+      'Kestrel killed her in 1204.',
+    );
+
+    // A later hero who only walked through the aftermath changes nothing.
+    world
+      ..currentYear = 1206
+      ..worldFlags.clear();
+    LegacyEngine.carryForward(CharacterState(name: 'Bram'), world);
+    expect(world.legacyBy['dragon_of_skell_outcome']?['hero'], 'Kestrel');
+
+    // Nobody settled the plague yet: the text still reads.
+    expect(LegacyEngine.fill('{hero_of:plague_hollow_reaches_outcome}', world),
+        'someone before you');
+  });
 }

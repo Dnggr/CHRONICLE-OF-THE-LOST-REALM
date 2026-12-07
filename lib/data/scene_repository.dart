@@ -72,6 +72,7 @@ class SceneRepository {
     'assets/scenes/event7_dark_legion.json',
     'assets/scenes/event8_demon_lord.json',
     'assets/scenes/epilogue_survival.json',
+    'assets/scenes/settled_events.json',
     // The romance layer, played as a harem story: Rhosyn, Vesper and
     // Corenna's routes, the jealousy scenes, the crossroads ensemble
     // scenes, and the finale's household ending. Entered from

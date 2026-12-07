@@ -79,6 +79,11 @@ class WorldHistory {
   /// Relics taken from a grave, as '<heroId>|<item>' -> the taker's name.
   Map<String, String> relicsTaken;
 
+  /// Who settled each [legacy] fact, and in what year: flag ->
+  /// {'hero': name, 'year': n}. Read in scene text as {hero_of:<flag>}
+  /// and {year_of:<flag>}.
+  Map<String, Map<String, dynamic>> legacyBy;
+
   WorldHistory({
     this.currentYear = 1200,
     this.monarchInPower = 'King Aldric III',
@@ -88,12 +93,14 @@ class WorldHistory {
     Map<String, dynamic>? legacy,
     Map<String, Map<String, dynamic>>? regard,
     Map<String, String>? relicsTaken,
+    Map<String, Map<String, dynamic>>? legacyBy,
   })  : deceasedHeroes = deceasedHeroes ?? [],
         worldFlags = worldFlags ?? {},
         collected = collected ?? {},
         legacy = legacy ?? {},
         regard = regard ?? {},
-        relicsTaken = relicsTaken ?? {};
+        relicsTaken = relicsTaken ?? {},
+        legacyBy = legacyBy ?? {};
 
   /// What a grave still holds: the relics nobody has taken up yet.
   List<String> relicsAt(DeceasedHero hero) => hero.relicsLeft
@@ -112,6 +119,7 @@ class WorldHistory {
         'legacy': legacy,
         'regard': regard,
         'relicsTaken': relicsTaken,
+        'legacyBy': legacyBy,
       };
 
   factory WorldHistory.fromJson(Map<String, dynamic> json) {
@@ -127,6 +135,8 @@ class WorldHistory {
       regard: (json['regard'] as Map?)?.map(
           (k, v) => MapEntry(k as String, (v as Map).cast<String, dynamic>())),
       relicsTaken: (json['relicsTaken'] as Map?)?.cast<String, String>(),
+      legacyBy: (json['legacyBy'] as Map?)?.map(
+          (k, v) => MapEntry(k as String, (v as Map).cast<String, dynamic>())),
     );
   }
 }

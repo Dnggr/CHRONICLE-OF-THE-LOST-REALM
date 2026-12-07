@@ -190,139 +190,151 @@
       {
         "id": "road_love_mira_1",
         "label": "Take the day's detour to Talbot farm",
-        "condition": "npc.mira_talbot.trust >= 3 && npc.mira_talbot.status != 'estranged' && flags.love_mira == false && flags.road_loved == false",
+        "condition": "npc.mira_talbot.trust >= 3 && npc.mira_talbot.status != 'estranged' && flags.love_mira == false && flags.road_loves < 2 && flags.road_saw_mira == false",
         "preview": "You have news worth hearing. You have been saving it.",
         "outcomeSuccessNode": "love_mira_1",
         "effects": {
-          "world_flags.road_loved": true,
-          "world_flags.road_stopped": true
+          "world_flags.road_stopped": true,
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_mira": true
         }
       },
       {
         "id": "road_love_mira_2",
         "label": "Go by way of Talbot farm. The fence will want looking at",
-        "condition": "flags.love_mira == 'begun' && flags.road_loved == false",
+        "condition": "flags.love_mira == 'begun' && flags.road_loves < 2 && flags.road_saw_mira == false",
         "preview": "It is not about the fence.",
         "outcomeSuccessNode": "love_mira_2",
         "effects": {
-          "world_flags.road_loved": true,
-          "world_flags.road_stopped": true
+          "world_flags.road_stopped": true,
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_mira": true
         }
       },
       {
         "id": "road_love_mira_3",
         "label": "Go home to Talbot farm",
-        "condition": "flags.love_mira == 'spoken' && flags.road_loved == false",
+        "condition": "flags.love_mira == 'spoken' && flags.road_loves < 2 && flags.road_saw_mira == false",
         "preview": "You have started calling it that. You noticed a week ago.",
         "outcomeSuccessNode": "love_mira_3",
         "effects": {
-          "world_flags.road_loved": true,
-          "world_flags.road_stopped": true
+          "world_flags.road_stopped": true,
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_mira": true
         }
       },
       {
         "id": "road_love_karr_1",
         "label": "Walk over to the picket line where the Gilt Lances are camped",
-        "condition": "npc.isolde_karr.trust >= 2 && flags.love_karr == false && flags.road_loved == false",
+        "condition": "npc.isolde_karr.trust >= 2 && flags.love_karr == false && flags.road_loves < 2 && flags.road_saw_karr == false",
         "preview": "Sixty horses, one latrine trench, and a captain who pays in advance.",
         "outcomeSuccessNode": "love_karr_1",
         "effects": {
-          "world_flags.road_loved": true,
-          "world_flags.road_stopped": true
+          "world_flags.road_stopped": true,
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_karr": true
         }
       },
       {
         "id": "road_love_karr_2",
         "label": "Find the Gilt Lances' fire. She said there would be a second bottle",
-        "condition": "flags.love_karr == 'begun' && flags.road_loved == false",
+        "condition": "flags.love_karr == 'begun' && flags.road_loves < 2 && flags.road_saw_karr == false",
         "preview": "She keeps her word. It is the one thing she is vain about.",
         "outcomeSuccessNode": "love_karr_2",
         "effects": {
-          "world_flags.road_loved": true,
-          "world_flags.road_stopped": true
+          "world_flags.road_stopped": true,
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_karr": true
         }
       },
       {
         "id": "road_love_karr_3",
         "label": "Go to Isolde's tent, and do not pretend you were passing",
-        "condition": "flags.love_karr == 'spoken' && flags.road_loved == false",
+        "condition": "flags.love_karr == 'spoken' && flags.road_loves < 2 && flags.road_saw_karr == false",
         "preview": "Neither of you is passing. That is the difficulty.",
         "outcomeSuccessNode": "love_karr_3",
         "effects": {
-          "world_flags.road_loved": true,
-          "world_flags.road_stopped": true
+          "world_flags.road_stopped": true,
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_karr": true
         }
       },
       {
         "id": "road_love_orin_1",
         "label": "Follow the smell of vinegar and hot iron down the lane",
-        "condition": "flags.northern_war == 'resolved' && flags.love_orin == false && flags.road_loved == false",
+        "condition": "flags.northern_war == 'resolved' && flags.love_orin == false && flags.road_loves < 2 && flags.road_saw_orin == false",
         "preview": "A field-medic you know from the Lathe has pitched where the carts come in. He will not have time for you.",
         "aftermath": "There is a line of carters at the flap, holding thumbs and elbows and one small boy. Nobody in it is talking. You go to the end of it, and then, because you know how this tent works, round the side.",
         "outcomeSuccessNode": "love_orin_1",
         "effects": {
-          "world_flags.road_loved": true,
-          "world_flags.road_stopped": true
+          "world_flags.road_stopped": true,
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_orin": true
         }
       },
       {
         "id": "road_love_orin_2",
         "label": "See whether Orin Vasse is where he said he would be",
-        "condition": "flags.love_orin == 'begun' && flags.orin_reckoned == false && flags.road_loved == false",
+        "condition": "flags.love_orin == 'begun' && flags.orin_reckoned == false && flags.road_loves < 2 && flags.road_saw_orin == false",
         "preview": "He said the next crossroads. He does not say things for the pleasure of saying them.",
         "aftermath": "You find you have been walking faster than the road required for the last mile. You notice it at the top of the lane, and do not slow down.",
         "outcomeSuccessNode": "love_orin_2",
         "effects": {
-          "world_flags.road_loved": true,
-          "world_flags.road_stopped": true
+          "world_flags.road_stopped": true,
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_orin": true
         }
       },
       {
         "id": "road_love_orin_3",
         "label": "Look for Orin's tilt. It will be wherever the water is cleanest",
-        "condition": "flags.love_orin == 'begun' && flags.orin_reckoned == true && flags.love_partner == false && flags.road_loved == false",
+        "condition": "flags.love_orin == 'begun' && flags.orin_reckoned == true && flags.love_partner == false && flags.road_loves < 2 && flags.road_saw_orin == false",
         "preview": "You have begun choosing your road by where he will be. You have not told him.",
         "aftermath": "You ask at the well. Nobody knows the name Vasse. Everybody knows where the man with the door is.",
         "outcomeSuccessNode": "love_orin_3",
         "effects": {
-          "world_flags.road_loved": true,
-          "world_flags.road_stopped": true
+          "world_flags.road_stopped": true,
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_orin": true
         }
       },
       {
         "id": "road_love_orin_4",
         "label": "Go to Orin. He will tell you in the order he decided it",
-        "condition": "flags.love_orin == 'spoken' && flags.love_partner == false && flags.road_loved == false",
+        "condition": "flags.love_orin == 'spoken' && flags.love_partner == false && flags.road_loves < 2 && flags.road_saw_orin == false",
         "preview": "He said he would have got used to it, or would tell you that he had not.",
         "aftermath": "There is no line at the flap today. That is the first thing you see, and you do not like it.",
         "outcomeSuccessNode": "love_orin_4",
         "effects": {
-          "world_flags.road_loved": true,
-          "world_flags.road_stopped": true
+          "world_flags.road_stopped": true,
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_orin": true
         }
       },
       {
         "id": "road_love_orin_friend_mira",
         "label": "Go to Orin Vasse's tilt. He ought to hear it from you",
-        "condition": "flags.love_partner == 'mira' && flags.orin_reckoned == true && flags.orin_settled == false && flags.road_loved == false",
+        "condition": "flags.love_partner == 'mira' && flags.orin_reckoned == true && flags.orin_settled == false && flags.road_loves < 2 && flags.road_saw_orin == false",
         "preview": "You are promised elsewhere. He will know before you have sat down.",
         "aftermath": "You rehearse it down the length of the lane. It is wasted effort, and you know that it is. Nobody has ever yet told that man a thing about themselves.",
         "outcomeSuccessNode": "love_orin_elsewhere",
         "effects": {
-          "world_flags.road_loved": true,
-          "world_flags.road_stopped": true
+          "world_flags.road_stopped": true,
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_orin": true
         }
       },
       {
         "id": "road_love_orin_friend_karr",
         "label": "Go to Orin Vasse's tilt. He ought to hear it from you",
-        "condition": "flags.love_partner == 'karr' && flags.orin_reckoned == true && flags.orin_settled == false && flags.road_loved == false",
+        "condition": "flags.love_partner == 'karr' && flags.orin_reckoned == true && flags.orin_settled == false && flags.road_loves < 2 && flags.road_saw_orin == false",
         "preview": "You are promised elsewhere. He will know before you have sat down.",
         "aftermath": "You rehearse it down the length of the lane. It is wasted effort, and you know that it is. Nobody has ever yet told that man a thing about themselves.",
         "outcomeSuccessNode": "love_orin_elsewhere",
         "effects": {
-          "world_flags.road_loved": true,
-          "world_flags.road_stopped": true
+          "world_flags.road_stopped": true,
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_orin": true
         }
       },
       {
@@ -590,67 +602,73 @@
       {
         "id": "road_love_rhosyn_2",
         "label": "Answer Rhosyn. She is coming up the road with a rope and a face like a summons",
-        "condition": "flags.love_rhosyn == 'begun' && flags.road_loved == false",
+        "condition": "flags.love_rhosyn == 'begun' && flags.road_loves < 2 && flags.road_saw_rhosyn == false",
         "preview": "A two-person job, she says. She would ask someone else.",
         "outcomeSuccessNode": "love_rhosyn_2",
         "effects": {
           "world_flags.road_stopped": true,
-          "world_flags.road_loved": true
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_rhosyn": true
         }
       },
       {
         "id": "road_love_rhosyn_3",
         "label": "Climb to the small fire on the hill that gives off no smoke",
-        "condition": "flags.love_rhosyn == 'spoken' && flags.road_loved == false",
+        "condition": "flags.love_rhosyn == 'spoken' && flags.road_loves < 2 && flags.road_saw_rhosyn == false",
         "preview": "You know whose fire it is before you are halfway up.",
         "outcomeSuccessNode": "love_rhosyn_3",
         "effects": {
           "world_flags.road_stopped": true,
-          "world_flags.road_loved": true
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_rhosyn": true
         }
       },
       {
         "id": "road_love_vesper_2",
         "label": "Look behind the inn, where a shuttered lantern is lit",
-        "condition": "flags.love_vesper == 'begun' && flags.road_loved == false",
+        "condition": "flags.love_vesper == 'begun' && flags.road_loves < 2 && flags.road_saw_vesper == false",
         "preview": "She reads at night. It is the only time she can.",
         "outcomeSuccessNode": "love_vesper_2",
         "effects": {
           "world_flags.road_stopped": true,
-          "world_flags.road_loved": true
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_vesper": true
         }
       },
       {
         "id": "road_love_vesper_3",
         "label": "Go to the wayside shrine at dawn, as Vesper asked",
-        "condition": "flags.love_vesper == 'spoken' && flags.road_loved == false",
+        "condition": "flags.love_vesper == 'spoken' && flags.road_loves < 2 && flags.road_saw_vesper == false",
         "preview": "Not an hour she likes. She asked for it anyway.",
         "outcomeSuccessNode": "love_vesper_3",
         "effects": {
           "world_flags.road_stopped": true,
-          "world_flags.road_loved": true
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_vesper": true
         }
       },
       {
         "id": "road_love_corenna_2",
         "label": "Go and rescue Corenna from her horse",
-        "condition": "flags.love_corenna == 'begun' && flags.road_loved == false",
+        "condition": "flags.love_corenna == 'begun' && flags.road_loves < 2 && flags.road_saw_corenna == false",
         "preview": "She has bought it herself. You can tell.",
         "outcomeSuccessNode": "love_corenna_2",
         "effects": {
           "world_flags.road_stopped": true,
-          "world_flags.road_loved": true
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_corenna": true
         }
       },
       {
         "id": "road_love_corenna_3",
         "label": "Go to the inn's back parlour. Corenna has taken it for the afternoon",
-        "condition": "flags.love_corenna == 'spoken' && flags.road_loved == false",
+        "condition": "flags.love_corenna == 'spoken' && flags.road_loves < 2 && flags.road_saw_corenna == false",
         "preview": "She has paid for it out of her own purse. That means something.",
         "outcomeSuccessNode": "love_corenna_3",
         "effects": {
           "world_flags.road_stopped": true,
-          "world_flags.road_loved": true
+          "world_add.road_loves": 1,
+          "world_flags.road_saw_corenna": true
         }
       },
       {
@@ -726,14 +744,20 @@
           "world_flags.road_salved": false,
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
-          "world_flags.road_loved": false,
+          "world_flags.road_loves": 0,
           "world_flags.road_stopped": false,
           "world_flags.road_reckoned": false,
           "world_flags.road_noticed": false,
           "world_flags.road_supped": false,
           "world_flags.road_listened": false,
           "world_flags.road_disputed": false,
-          "world_flags.road_gathered": false
+          "world_flags.road_gathered": false,
+          "world_flags.road_saw_corenna": false,
+          "world_flags.road_saw_karr": false,
+          "world_flags.road_saw_mira": false,
+          "world_flags.road_saw_orin": false,
+          "world_flags.road_saw_rhosyn": false,
+          "world_flags.road_saw_vesper": false
         }
       },
       {
@@ -747,14 +771,20 @@
           "world_flags.road_salved": false,
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
-          "world_flags.road_loved": false,
+          "world_flags.road_loves": 0,
           "world_flags.road_stopped": false,
           "world_flags.road_reckoned": false,
           "world_flags.road_noticed": false,
           "world_flags.road_supped": false,
           "world_flags.road_listened": false,
           "world_flags.road_disputed": false,
-          "world_flags.road_gathered": false
+          "world_flags.road_gathered": false,
+          "world_flags.road_saw_corenna": false,
+          "world_flags.road_saw_karr": false,
+          "world_flags.road_saw_mira": false,
+          "world_flags.road_saw_orin": false,
+          "world_flags.road_saw_rhosyn": false,
+          "world_flags.road_saw_vesper": false
         }
       },
       {
@@ -768,14 +798,20 @@
           "world_flags.road_salved": false,
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
-          "world_flags.road_loved": false,
+          "world_flags.road_loves": 0,
           "world_flags.road_stopped": false,
           "world_flags.road_reckoned": false,
           "world_flags.road_noticed": false,
           "world_flags.road_supped": false,
           "world_flags.road_listened": false,
           "world_flags.road_disputed": false,
-          "world_flags.road_gathered": false
+          "world_flags.road_gathered": false,
+          "world_flags.road_saw_corenna": false,
+          "world_flags.road_saw_karr": false,
+          "world_flags.road_saw_mira": false,
+          "world_flags.road_saw_orin": false,
+          "world_flags.road_saw_rhosyn": false,
+          "world_flags.road_saw_vesper": false
         }
       },
       {
@@ -789,14 +825,20 @@
           "world_flags.road_salved": false,
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
-          "world_flags.road_loved": false,
+          "world_flags.road_loves": 0,
           "world_flags.road_stopped": false,
           "world_flags.road_reckoned": false,
           "world_flags.road_noticed": false,
           "world_flags.road_supped": false,
           "world_flags.road_listened": false,
           "world_flags.road_disputed": false,
-          "world_flags.road_gathered": false
+          "world_flags.road_gathered": false,
+          "world_flags.road_saw_corenna": false,
+          "world_flags.road_saw_karr": false,
+          "world_flags.road_saw_mira": false,
+          "world_flags.road_saw_orin": false,
+          "world_flags.road_saw_rhosyn": false,
+          "world_flags.road_saw_vesper": false
         }
       },
       {
@@ -810,14 +852,20 @@
           "world_flags.road_salved": false,
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
-          "world_flags.road_loved": false,
+          "world_flags.road_loves": 0,
           "world_flags.road_stopped": false,
           "world_flags.road_reckoned": false,
           "world_flags.road_noticed": false,
           "world_flags.road_supped": false,
           "world_flags.road_listened": false,
           "world_flags.road_disputed": false,
-          "world_flags.road_gathered": false
+          "world_flags.road_gathered": false,
+          "world_flags.road_saw_corenna": false,
+          "world_flags.road_saw_karr": false,
+          "world_flags.road_saw_mira": false,
+          "world_flags.road_saw_orin": false,
+          "world_flags.road_saw_rhosyn": false,
+          "world_flags.road_saw_vesper": false
         }
       }
     ]

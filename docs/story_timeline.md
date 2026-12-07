@@ -56,8 +56,8 @@ Every exit into `dragon_smoke`, `event4_cough`, `event5_kings_health`,
 and goes to `road_crossroads` (`assets/scenes/crossroads.json`). New
 events must do the same. The stop offers rest, salve, wages, a bounty
 battle, a robbery battle, love scenes and ensemble scenes; its flags
-(`road_rested`, `road_salved`, `road_worked`, `road_fought`, `road_loved`,
-`road_gathered`, `road_stopped`) reset when the player leaves.
+(`road_rested`, `road_salved`, `road_worked`, `road_fought`, the
+`road_loves` counter and `road_saw_<name>`, `road_gathered`, `road_stopped`) reset when the player leaves.
 
 ## The romance layer (harem routes, 2026-12-06)
 
@@ -67,9 +67,11 @@ Mira Talbot (26), Captain Isolde Karr (about forty), Sister Vesper Ashdown
 (27), Rhosyn Vale (24), Corenna Marrow (22). Love is no longer exclusive.
 Wren Calloway (16) is never written into a romantic scene.
 
-- Pacing: one love visit per crossroads stop (`road_loved`) and one
-  ensemble scene per stop (`road_gathered`); both reset on leaving. There
-  are five stops, so a player cannot finish every route in one run.
+- Pacing: two love visits per crossroads stop (`road_loves < 2`, counted
+  with `world_add.road_loves`), never the same person twice in one stop
+  (`road_saw_<name>`), and one ensemble scene per stop (`road_gathered`);
+  all reset on leaving. Five stops give ten visits, enough for three or
+  four routes in one run, still not all five.
 - Meetings do not use the love visit: `rhosyn_met` (crossroads, any
   stop), `vesper_met` (`event3_coda`, sets `vesper_at_gate`, or the
   crossroads), `corenna_met` (crossroads once `corenna_marrow` trust is 4+,

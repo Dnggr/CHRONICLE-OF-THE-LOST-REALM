@@ -97,6 +97,21 @@ class Items {
     Item("Wren's Twist of Wool", _k, _r, 'Red, knotted three times. She said it was for getting home.'),
     Item('Half a Drawing of a Vineyard', _k, _r, 'A house, rows, and in one corner, very small, a dog.'),
     Item("The King's Last Page", _k, _l, 'The last thing King Aldric wrote, and he wrote it to nobody in particular.'),
+    // The Reckoner's road (crossroads_reputation.json).
+    Item('A Notice With Your Own Description', _k, _c, 'The likeness is poor. The reward is not.'),
+    Item('A Forged Note, for Practice', _k, _c, 'The paper is tilted wrong. She said so herself.'),
+    Item("Halla Wend's Receipt", _k, _c, 'For one life, paid in full, in a careful hand.'),
+    Item("Your Page, in Halla Wend's Hand", _k, _f, 'Everything she knows about you fits on one side.'),
+    Item("A Sealed Page in Halla Wend's Hand", _k, _f, 'The wax is whole. Whatever it says is still waiting.'),
+    Item("An Opened Page in Halla Wend's Hand", _k, _f, 'You read it. You cannot unread it.'),
+    Item("Forty Pages in Halla Wend's Hand", _k, _r, 'Forty names, each with a price, none of them crossed out.'),
+    Item("Halla Wend's Ledger", _k, _r, 'Somebody ought to know what was in it. Now somebody does.'),
+    Item("The Reckoner's List of the East", _k, _r, 'Towns you have not seen yet, already counted.'),
+    Item("Reckoner's Countersign", _k, _r, 'A seal on a cord. Doors open for it that should not.'),
+    // The heroines' routes (harem_routes.json).
+    Item('Ember of the Vale Barn', _k, _r, "Rhosyn's coal in a lidded pot. Blow on it and it remembers."),
+    Item("The Corsair's Captive Heart, Part the Sixth", _k, _f, 'A penny romance, much read, with one page folded down.'),
+    Item('Articles of Household, Signed', _k, _l, 'Four copies, every clause initialled. It means: stay.'),
   ];
 
   static final _byName = {for (final item in all) item.name: item};

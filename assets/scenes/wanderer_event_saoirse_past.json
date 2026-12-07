@@ -96,7 +96,7 @@
   {
     "sceneId": "wanderer_saoirse_history",
     "illustrationId": null,
-    "narrative": "@Saoirse: I told you once I used to guard a Royal Heir. What I didn't say is why I stopped. I was on duty the night a woman came to see my charge privately - Lady Ysolde Marrow, though I didn't know her name yet. I wasn't supposed to let her in without clearance. I did anyway, because she was, and is, very good at being let in. Whatever was said in that room, my charge was different afterward. Colder. More careful about who they trusted. I started asking questions I wasn't supposed to ask. I left before anyone had to decide what to do about that.\n\nShe says it flat, the way she says everything hard. @Saoirse: Ysolde Marrow does not forget people who ask the wrong questions. Apparently three years is not long enough for her to stop caring about it.",
+    "narrative": "@Saoirse: I told you once I used to guard a Royal Heir. What I didn't say is why I stopped. I was on duty the night a woman came to see my charge privately - Lady Ysolde Marrow, though I didn't know her name yet. I wasn't supposed to let her in without clearance. I did anyway, because she was, and is, very good at being let in. Whatever was said in that room, my charge was different afterward. Colder. More careful about who they trusted. I started asking questions I wasn't supposed to ask. I left before anyone had to decide what to do about that.\n\nShe says it flat, the way she says everything hard.\n\n@Saoirse: Ysolde Marrow does not forget people who ask the wrong questions. Apparently three years is not long enough for her to stop caring about it.",
     "choices": [
       {
         "id": "history_take_seriously",
@@ -142,7 +142,7 @@
         "outcomeSuccessNode": "wanderer_saoirse_confront_won",
         "outcomeFailNode": "wanderer_saoirse_confront_hurt",
         "effects": {
-          "run_history": "Confronted Ysolde Marrow's watcher directly",
+          "run_history": "Defeated Ysolde Marrow's watcher in direct confrontation",
           "run_history_fail": "Went straight at Ysolde Marrow's watcher and took a cut bringing him down"
         }
       },
@@ -154,7 +154,7 @@
         "outcomeSuccessNode": "wanderer_saoirse_trap_won",
         "outcomeFailNode": "wanderer_saoirse_confront_hurt",
         "effects": {
-          "run_history": "Set a trap for Ysolde Marrow's watcher",
+          "run_history": "Outmaneuvered Ysolde Marrow's watcher with a prepared trap",
           "run_history_fail": "Set a trap for Ysolde Marrow's watcher; he saw it in time, and it came to blades"
         }
       },
@@ -178,8 +178,7 @@
         "label": "Decide together what happens to him now",
         "outcomeSuccessNode": "wanderer_saoirse_watcher_person",
         "effects": {
-          "npc.saoirse_bellwether.trust": 2,
-          "run_history": "Defeated Ysolde Marrow's watcher in direct confrontation"
+          "npc.saoirse_bellwether.trust": 2
         }
       }
     ]
@@ -194,8 +193,7 @@
         "label": "Decide together what happens to him now",
         "outcomeSuccessNode": "wanderer_saoirse_watcher_person",
         "effects": {
-          "npc.saoirse_bellwether.trust": 3,
-          "run_history": "Outmaneuvered Ysolde Marrow's watcher with a prepared trap"
+          "npc.saoirse_bellwether.trust": 3
         }
       }
     ]
@@ -238,9 +236,7 @@
         "id": "flee_continue",
         "label": "Keep moving, the watcher behind you, for now",
         "outcomeSuccessNode": "wanderer_saoirse_flee_texture",
-        "effects": {
-          "run_history": "Fled Ysolde Marrow's watcher rather than confront him"
-        }
+        "effects": {}
       }
     ]
   },
@@ -387,8 +383,7 @@
         "label": "Continue the road, knowing a reckoning is coming for Ysolde Marrow",
         "outcomeSuccessNode": "wanderer_tollkeeper_check",
         "effects": {
-          "world_flags.ysolde_marrow_threatened": true,
-          "run_history": "Set Saoirse on a path toward confronting Lady Ysolde Marrow"
+          "world_flags.ysolde_marrow_threatened": true
         }
       }
     ]

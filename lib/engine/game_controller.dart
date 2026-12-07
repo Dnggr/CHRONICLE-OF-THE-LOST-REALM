@@ -134,10 +134,10 @@ class GameController extends ChangeNotifier {
     if (scene == null) return '';
     for (final entry in scene.narrativeVariants.entries) {
       if (_evaluator.evaluate(entry.key)) {
-        return entry.value;
+        return LegacyEngine.fill(entry.value, world);
       }
     }
-    return scene.narrative;
+    return LegacyEngine.fill(scene.narrative, world);
   }
 
   /// Choices filtered down to only the ones whose condition currently
@@ -258,6 +258,7 @@ class GameController extends ChangeNotifier {
     // begin in the first one's finished world. What the dead leave
     // behind lives in world.deceasedHeroes, not here.
     world.worldFlags.clear();
+    _inherit(character!);
     await SaveManager.saveWorld(world);
     _loadCurrentScene();
     sceneLog = []; // fresh scroll for a fresh life
@@ -265,6 +266,64 @@ class GameController extends ChangeNotifier {
     await _collect(character!);
     await SaveManager.saveRun(character!);
     screen = AppScreen.playing;
+    notifyListeners();
+  }
+
+  /// The last fallen hero's grave, offered once at the start of a new
+  /// life: the relics nobody has taken up yet. Null when there is none,
+  /// or once the hero has chosen.
+  DeceasedHero? grave;
+
+  /// What the hero who just died left the realm, set at death.
+  List<String> deathLegacy = const [];
+  List<String> graveRelics = const [];
+
+  /// What a new hero is born into: the people who loved or hated the
+  /// last hero lean the same way, a little, and the grave is offered.
+  void _inherit(CharacterState hero) {
+    world.regard.forEach((id, memory) {
+      final trust = (memory['trust'] as int?) ?? 0;
+      hero.npcTrust[id] = (hero.npcTrust[id] ?? 0) + trust.sign;
+    });
+    final last = world.mostRecentHero;
+    final left = last == null ? const <String>[] : world.relicsAt(last);
+    // The four most precious, so a long life does not offer a pantry.
+    int value(String item) =>
+        Items.byName(item).rarity.index * 10 + Items.byName(item).worth;
+    final ranked = [...left]..sort((a, b) => value(b).compareTo(value(a)));
+    grave = ranked.isEmpty ? null : last;
+    graveRelics = ranked.take(4).toList();
+  }
+
+  /// Takes up one relic from [grave]. It goes in the pack (and is worn,
+  /// if better), and no later hero can take it again.
+  Future<void> claimRelic(String item) async {
+    final hero = character;
+    final dead = grave;
+    if (hero == null || dead == null || !graveRelics.contains(item)) return;
+    hero.take(item);
+    world.relicsTaken['${dead.heroId}|$item'] = hero.name;
+    hero.runHistory.add("Took up ${dead.name}'s $item from the grave");
+    grave = null;
+    graveRelics = const [];
+    Audio.play(Sfx.item);
+    await Future.wait([
+      SaveManager.saveWorld(world),
+      SaveManager.saveRun(hero),
+      _collect(hero),
+    ]);
+    notifyListeners();
+  }
+
+  /// Leaves the grave as it is, for whoever comes after.
+  Future<void> leaveGrave() async {
+    final hero = character;
+    final dead = grave;
+    if (hero == null || dead == null) return;
+    hero.runHistory.add("Left ${dead.name}'s grave as it was");
+    grave = null;
+    graveRelics = const [];
+    await SaveManager.saveRun(hero);
     notifyListeners();
   }
 
@@ -303,6 +362,9 @@ class GameController extends ChangeNotifier {
     // twice or race two scene transitions. SOLUTION: one controller-owned
     // interaction lock protects every choice, independent of UI timing.
     isSelectingChoice = true;
+    // Walking on from the first scene walks past the grave.
+    grave = null;
+    graveRelics = const [];
     notifyListeners();
     Audio.play(Sfx.choice);
     final arcBefore = currentScene?.arcId;
@@ -337,7 +399,8 @@ class GameController extends ChangeNotifier {
             : choice.effects,
       );
       if (sceneLog.isNotEmpty) {
-        sceneLog.last.consequences = before.changesTo(activeCharacter);
+        sceneLog.last.consequences = before.changesTo(activeCharacter,
+            heard: '${sceneLog.last.narrative}\n${choice.aftermath ?? ''}');
       }
 
       if (choice.isFatal) {
@@ -385,9 +448,11 @@ class GameController extends ChangeNotifier {
       // most choices and read as the story skipping; silence is honest.
       if (sceneLog.isNotEmpty) {
         sceneLog.last.check = lastCheckResult;
-        sceneLog.last.chosenAftermath = lastCheckResult?.success == false
+        final aftermath = lastCheckResult?.success == false
             ? (choice.aftermathFailure ?? choice.aftermath)
             : choice.aftermath;
+        sceneLog.last.chosenAftermath =
+            aftermath == null ? null : LegacyEngine.fill(aftermath, world);
       }
 
       activeCharacter.currentSceneId = nextSceneId;
@@ -502,9 +567,11 @@ class GameController extends ChangeNotifier {
         fight.won && loot != null && !activeCharacter.inventory.contains(loot);
     final replaced = looted ? activeCharacter.take(loot) : null;
     if (sceneLog.isNotEmpty) {
-      final aftermath = fight.won
+      final authored = fight.won
           ? choice.aftermath
           : (choice.aftermathFailure ?? choice.aftermath);
+      final aftermath =
+          authored == null ? null : LegacyEngine.fill(authored, world);
       sceneLog.last.chosenAftermath = looted
           ? '${aftermath ?? ''}\n\n${switch (replaced) {
               null => 'You take the $loot. It is in your pack.',
@@ -531,11 +598,21 @@ class GameController extends ChangeNotifier {
     isDead = true;
     deathCause = cause;
     Audio.play(Sfx.toll);
+    final knownBefore = LegacyEngine.remembered(world).toSet();
     world = await LegacyEngine.recordDeath(
       character: activeCharacter,
       world: world,
       causeOfDeath: cause,
     );
+    // What this life changed for every life after it, for the death
+    // screen: the realm's new facts and the people who will remember.
+    deathLegacy = [
+      ...LegacyEngine.remembered(world).where((f) => !knownBefore.contains(f)),
+      for (final MapEntry(:key, :value) in world.regard.entries)
+        '${(Npcs.byId(key)?.displayName ?? key).split(' ').first} will '
+            '${(value['trust'] as int) > 0 ? 'speak well of' : 'not forgive'} '
+            '${activeCharacter.name}.',
+    ];
     character = null;
     currentScene = null;
     sceneLog = [];
@@ -593,7 +670,10 @@ class _Snapshot {
     'commonfolk': 'Common folk',
   };
 
-  List<Consequence> changesTo(CharacterState hero) {
+  /// [heard] is the text the player has just read: someone is only
+  /// named in a chip once the hero has heard them speak or seen them
+  /// named, so "Dessa noticed." waits until she gives her name.
+  List<Consequence> changesTo(CharacterState hero, {String heard = ''}) {
     final out = <Consequence>[];
     hero.npcTrust.forEach((id, now) {
       final delta = now - (trust[id] ?? 0);
@@ -628,13 +708,15 @@ class _Snapshot {
         'Prince',
         'Princess'
       };
-      // Someone the hero has not yet heard named stays unnamed: "Dessa
-      // noticed." used to appear before she gave her name.
-      if (speaker != null && !hero.npcMemory.containsKey(speaker)) return;
       final name = speaker ??
           (words.length > 1 && !titles.contains(words.first)
               ? words.first
               : words.last);
+      // Someone the hero has not yet heard named stays unnamed.
+      if (!hero.npcMemory.containsKey(name) &&
+          !RegExp('\\b${RegExp.escape(name)}\\b').hasMatch(heard)) {
+        return;
+      }
       out.add(Consequence(
         delta >= 3
             ? '$name will remember that.'

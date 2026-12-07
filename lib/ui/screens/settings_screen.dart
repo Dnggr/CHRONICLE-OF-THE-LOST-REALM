@@ -306,9 +306,15 @@ class _Swatch extends StatelessWidget {
           children: [
             Text('Aa', style: Px.title(20, ink)),
             const SizedBox(width: 10),
+            // Scaled down, never broken mid-word, at large text sizes.
             Expanded(
-              child:
-                  Text(label, style: Px.body(15, ink, weight: FontWeight.w600)),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(label,
+                    maxLines: 1,
+                    style: Px.body(15, ink, weight: FontWeight.w600)),
+              ),
             ),
             if (selected) Icon(Icons.check, size: 18, color: ink),
           ],
@@ -368,13 +374,16 @@ class _SliderRow extends StatelessWidget {
             tickMarkShape: SliderTickMarkShape.noTickMark,
             showValueIndicator: ShowValueIndicator.never,
           ),
-          child: Slider(
-            value: value,
-            min: min,
-            max: max,
-            divisions: divisions,
-            semanticFormatterCallback: (_) => shown,
-            onChanged: onChanged,
+          child: Semantics(
+            label: label,
+            child: Slider(
+              value: value,
+              min: min,
+              max: max,
+              divisions: divisions,
+              semanticFormatterCallback: (_) => shown,
+              onChanged: onChanged,
+            ),
           ),
         ),
       ],

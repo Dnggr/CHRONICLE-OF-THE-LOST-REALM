@@ -57,7 +57,7 @@ class Voices {
     'Tilde': Voice.young,
     'Corenna': Voice.scholar,
     'Wexler': Voice.scholar,
-    'Yeva': Voice.scholar,
+    'Yeva': Voice.rough,
     'Herald Unbound': Voice.eerie,
     'Once-Ser Aldous': Voice.eerie,
     'Standard-Bearer': Voice.eerie,

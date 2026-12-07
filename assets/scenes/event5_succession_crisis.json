@@ -1266,7 +1266,7 @@
         "outcomeSuccessNode": "event5_council",
         "outcomeFailNode": "event5_civil_war",
         "effects": {
-          "run_history": "Attempted to bind the claimants into a regency council",
+          "run_history": "Bound the quarrelling claimants into a regency council for the realm",
           "run_history_fail": "Tried to bind the claimants into a regency council, and the Hall broke into fighting"
         }
       },
@@ -1467,8 +1467,7 @@
           "world_flags.succession_crisis": "resolved",
           "world_flags.succession_crisis_outcome": "regency_council",
           "reputation.honor": 2,
-          "npc.halvern_cotte.trust": 3,
-          "run_history": "Helped establish a regency council for the realm"
+          "npc.halvern_cotte.trust": 3
         }
       }
     ]

@@ -5,6 +5,9 @@ import '../models/world_history.dart';
 ///
 /// Supported forms (whitespace-insensitive):
 ///   flags.<key> == true
+///   legacy.<key> == 'value'  (also != , == true/false) what earlier heroes
+///                                      left the realm; legacy.heroes >= 1
+///   regard.<npc_id> >= 3              how they felt about the last hero
 ///   flags.<key> == false
 ///   flags.<key> == 'someString'
 ///   flags.<key> >= 2                  (also <=, >, <, ==) numeric counter
@@ -57,6 +60,44 @@ class ConditionEvaluator {
       // meeting of a love route was offered again and reset it.
       final value = world.worldFlags[key];
       return expected ? value == true : (value == null || value == false);
+    }
+
+    // What earlier heroes left the realm (WorldHistory.legacy): the
+    // outcome of each great event, the King's last words. `legacy.heroes`
+    // is how many have fallen; `regard.<npc_id>` how that person felt
+    // about the last hero who knew them (0 if nobody).
+    final legacyHeroes = RegExp(
+      r"^legacy\.heroes\s*(>=|<=|>|<|==)\s*(\d+)$",
+    ).firstMatch(expr);
+    if (legacyHeroes != null) {
+      return _compareInt(world.deceasedHeroes.length, legacyHeroes.group(1)!,
+          int.parse(legacyHeroes.group(2)!));
+    }
+    final legacyBool = RegExp(
+      r"^legacy\.(\w+)\s*==\s*(true|false)$",
+    ).firstMatch(expr);
+    if (legacyBool != null) {
+      final value = world.legacy[legacyBool.group(1)!];
+      return legacyBool.group(2) == 'true'
+          ? value != null && value != false
+          : value == null || value == false;
+    }
+    final legacyString = RegExp(
+      r"^legacy\.(\w+)\s*(==|!=)\s*'([^']*)'$",
+    ).firstMatch(expr);
+    if (legacyString != null) {
+      final same =
+          world.legacy[legacyString.group(1)!] == legacyString.group(3);
+      return legacyString.group(2) == '==' ? same : !same;
+    }
+    final regardCompare = RegExp(
+      r"^regard\.(\w+)\s*(>=|<=|>|<|==)\s*(-?\d+)$",
+    ).firstMatch(expr);
+    if (regardCompare != null) {
+      final trust =
+          (world.regard[regardCompare.group(1)!]?['trust'] as int?) ?? 0;
+      return _compareInt(
+          trust, regardCompare.group(2)!, int.parse(regardCompare.group(3)!));
     }
 
     final flagString = RegExp(

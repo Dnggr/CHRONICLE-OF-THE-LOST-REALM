@@ -139,7 +139,7 @@ class Enemies {
       intro: "A farmer's billhook, a soldier's stance. Hunger taught him both.",
       hp: 20, defense: 11, attack: 2, minDamage: 3, maxDamage: 8,
       deathCause: 'Cut down over a sack of seed grain on the Salt Road',
-      loot: 'Notched Falchion',
+      loot: 'Levy Billhook',
       cunning: 1,
       nature: Nature.soldier,
       tells: {

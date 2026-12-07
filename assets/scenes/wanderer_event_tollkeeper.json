@@ -20,7 +20,7 @@
   {
     "sceneId": "wanderer_tollkeeper_news",
     "illustrationId": null,
-    "narrative": "@Traveler: He's not just collecting silver anymore. Took a whole cart's worth of merchants hostage two nights back - says he'll start sending them back one piece at a time if the crown doesn't send someone to actually listen to him for once. Old trader, couple of guards, and - \n\nThe traveler hesitates, checking your face for recognition. @Traveler: One of them's called Ferrick. Wiry old man, cart full of everything. Say he mentioned knowing you, if that means anything.",
+    "narrative": "@Traveler: He's not just collecting silver anymore. Took a whole cart's worth of merchants hostage two nights back - says he'll start sending them back one piece at a time if the crown doesn't send someone to actually listen to him for once. Old trader, couple of guards, and - \n\nThe traveler hesitates, checking your face for recognition.\n\n@Traveler: One of them's called Ferrick. Wiry old man, cart full of everything. Say he mentioned knowing you, if that means anything.",
     "choices": [
       {
         "id": "news_rush",
@@ -70,7 +70,8 @@
         "outcomeSuccessNode": "wanderer_tollkeeper_scouted",
         "outcomeFailNode": "wanderer_tollkeeper_spotted",
         "effects": {
-          "run_history": "Scouted the Tollkeeper's hostage position"
+          "run_history": "Scouted the Tollkeeper's hostage position",
+          "run_history_fail": "Tried to scout the Tollkeeper's roadblock unseen, and was spotted by his crossbowman"
         }
       },
       {
@@ -273,7 +274,7 @@
   {
     "sceneId": "wanderer_tollkeeper_assault_win",
     "illustrationId": null,
-    "narrative": "It's not clean and it's not quiet, but it's fast - the hired guards break and run at the first real sign of resistance, leaving the Tollkeeper alone and considerably less composed than he'd like to be, disarmed before he's fully processed the fight starting.\n\nFerrick, watching from where the hostages huddled, lets out a low whistle. @Ferrick: Remind me never to leave you holding my coin pouch AND assume you're harmless. Might've undersold you rather badly, in hindsight.",
+    "narrative": "It's not clean and it's not quiet, but it's fast - the hired guards break and run at the first real sign of resistance, leaving the Tollkeeper alone and considerably less composed than he'd like to be, disarmed before he's fully processed the fight starting.\n\nFerrick, watching from where the hostages huddled, lets out a low whistle.\n\n@Ferrick: Remind me never to leave you holding my coin pouch AND assume you're harmless. Might've undersold you rather badly, in hindsight.",
     "choices": [
       {
         "id": "assault_win_continue",

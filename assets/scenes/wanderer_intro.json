@@ -99,6 +99,7 @@
       {
         "id": "denn_race_lost_continue",
         "label": "Take the hand, and the loss, with good humor",
+        "aftermath": "You take the hand. He hauls you up as if you weighed nothing, which is a lie he tells very kindly.\n\n@Denn: First round's on you, then. I'll collect later. I collect from everybody later. Nobody's paid me yet.\n\nHe claps you on the shoulder and is off again at a jog, and you take the road on at your own pace, a little winded and, against your better judgment, in a good mood.",
         "outcomeSuccessNode": "wanderer_intro_03",
         "effects": {
           "npc.denn_halloway.trust": 1
@@ -114,6 +115,7 @@
       {
         "id": "denn_banter_continue",
         "label": "Watch him go, mildly entertained",
+        "aftermath": "He goes off at a jog, then a run, then, for no reason you can see, a sort of skip. A dog joins him for a stretch. They seem to know each other.\n\nYou follow at your own pace. By the time the road tips over the next rise he is a speck, and then not even that, and you notice you are smiling at nothing in particular.",
         "outcomeSuccessNode": "wanderer_intro_03",
         "effects": {
           "npc.denn_halloway.trust": 1
@@ -154,6 +156,7 @@
       {
         "id": "field_keep_walking",
         "label": "This isn't your field, and there's a village to reach - keep walking",
+        "aftermath": "You nod to the farmer as you pass. He doesn't nod back. He doesn't look away from the field, either.\n\nIt isn't your field. You tell yourself so for the next quarter mile, and it stays true the whole way, which is more than most things you tell yourself manage. Ahead, the first roofs of the village are close enough to count.",
         "outcomeSuccessNode": "wanderer_intro_04",
         "effects": {
           "run_history": "Walked past the failing field without stopping"
@@ -305,7 +308,8 @@
         "outcomeSuccessNode": "wanderer_intro_07",
         "effects": {
           "inventory_add": "Traveler's Whetstone",
-          "npc.old_ferrick.trust": 1
+          "npc.old_ferrick.trust": 1,
+          "world_flags.met_ferrick": true
         }
       }
     ]
@@ -313,7 +317,7 @@
   {
     "sceneId": "wanderer_ferrick_betrayed",
     "illustrationId": null,
-    "narrative": "By the time you turn back for your pouch, the cart is exactly where you left it. Ferrick is not. Neither, you realize a moment later, is your coin.\n\nA boy minding a nearby goat shrugs when you ask. @Boy: He does that. Every few months, somebody new. He'll be three towns over by supper.",
+    "narrative": "By the time you turn back for your pouch, the cart is exactly where you left it. Ferrick is not. Neither, you realize a moment later, is your coin.\n\nA boy minding a nearby goat shrugs when you ask.\n\n@Boy: He does that. Every few months, somebody new. He'll be three towns over by supper.",
     "choices": [
       {
         "id": "ferrick_betrayed_continue",
@@ -323,7 +327,8 @@
           "gold": -15,
           "npc.old_ferrick.trust": -3,
           "npc.old_ferrick.status": "distrusted",
-          "run_history": "Was robbed by Old Ferrick after trusting him with your coin"
+          "run_history": "Was robbed by Old Ferrick after trusting him with your coin",
+          "world_flags.met_ferrick": true
         }
       }
     ]
@@ -338,7 +343,8 @@
         "label": "Continue into the village",
         "outcomeSuccessNode": "wanderer_intro_07",
         "effects": {
-          "run_history": "Declined to trade with Old Ferrick"
+          "run_history": "Declined to trade with Old Ferrick",
+          "world_flags.met_ferrick": true
         }
       }
     ]
@@ -356,7 +362,8 @@
         "effects": {
           "world_flags.road_law_response": "shared",
           "reputation.honor": 1,
-          "run_history": "Shared scarce rations with strangers on the road"
+          "run_history": "Shared scarce rations with strangers on the road",
+          "world_flags.bread_in_pot": true
         }
       },
       {
@@ -570,7 +577,7 @@
         "id": "toll_backed_ford",
         "label": "Take the long way round, down the stream and over the old ford",
         "preview": "It will cost you the morning, and probably a boot.",
-        "aftermath": "It costs you the rest of the morning. The alder roots trip you, the ford is waist-deep and colder than it looked, and you come out on the far bank with your teeth going and one boot full of river.\n\nBut you come out past the trees, on the road, with nobody standing on it. Your silver is wet. It is still yours.",
+        "aftermath": "It costs you the rest of the morning. The alder roots trip you, the ford is waist-deep and colder than it looked, and you come out on the far bank with your teeth going and one boot full of river.\n\nBut you come out past the trees, on the road, with nobody standing on it. Whatever is in your purse is wet. It is still yours.",
         "outcomeSuccessNode": "wanderer_intro_10",
         "effects": {
           "health": -3,
@@ -617,7 +624,7 @@
     "choices": [
       {
         "id": "detour_through_continue",
-        "label": "Brush off the gorse and walk on, ten silver still in your purse",
+        "label": "Brush off the gorse and walk on, the toll unpaid",
         "outcomeSuccessNode": "wanderer_intro_10",
         "effects": {
           "world_flags.passed_toll_free": true,
@@ -656,6 +663,7 @@
       {
         "id": "wolf_throw_bread",
         "label": "Throw it the last of your bread and walk on",
+        "condition": "flags.bread_in_pot == false",
         "aftermath": "The bread lands in the road. The wolf looks at it, and then at you, with an expression you would rather not put a name to. Then the hunger wins and its head goes down, and by the time it looks up again you are well along the road.",
         "outcomeSuccessNode": "wanderer_intro_11",
         "effects": {

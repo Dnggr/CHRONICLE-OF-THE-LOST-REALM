@@ -20,6 +20,12 @@ enum Temper {
 /// The things a person can notice about the hero.
 enum Notice {
   legacy,
+
+  /// They were fond of the last hero who knew them, and see it again.
+  missed,
+
+  /// They hold something against the last hero, and against you for it.
+  blamed,
   wounded,
   worse,
   mended,
@@ -103,6 +109,8 @@ class NpcMind {
     Notice.wounded,
     Notice.worse,
     Notice.legacy,
+    Notice.missed,
+    Notice.blamed,
     Notice.legendary,
     Notice.infamous,
     Notice.honoured,
@@ -203,6 +211,10 @@ class NpcMind {
     final lastHp = memory['hp'] as int?;
     final lastStep = memory['step'] as int?;
     final trust = person.id == null ? 0 : (hero.npcTrust[person.id] ?? 0);
+    final regard = person.id == null
+        ? 0
+        : (world.regard[person.id]?['trust'] as int?) ?? 0;
+    final remembered = world.regard[person.id]?['hero'] as String?;
     final hp = hero.healthCurrent;
     final hurt = hp * 100 <= hero.healthMax * 40;
     int rep(String track) => hero.reputation[track] ?? 0;
@@ -217,6 +229,8 @@ class NpcMind {
               world.deceasedHeroes.isNotEmpty &&
               !hero.saidLegacy &&
               met >= 1,
+          Notice.missed => regard >= 3 && met >= 1,
+          Notice.blamed => regard <= -3 && met >= 1,
           Notice.legendary => hero.equipped.values
               .any((item) => Items.byName(item).rarity == Rarity.legendary),
           // Talk of your name comes from someone who knew you before it
@@ -234,12 +248,14 @@ class NpcMind {
 
     for (final notice in _order) {
       if (said.contains(notice.name) || !applies(notice)) continue;
-      final text = _bespoke[name]?[notice] ?? _voices[person.temper]?[notice];
+      final text = _bespoke[name]?[notice] ??
+          _voices[person.temper]?[notice] ??
+          _regardLines[person.temper]?[notice];
       if (text == null) continue;
       memory['said'] = [...said, notice.name];
       if (notice == Notice.legacy) hero.saidLegacy = true;
-      final dead =
-          world.deceasedHeroes.isEmpty ? '' : world.deceasedHeroes.last.name;
+      final dead = remembered ??
+          (world.deceasedHeroes.isEmpty ? '' : world.deceasedHeroes.last.name);
       final legend = hero.equipped.values.firstWhere(
         (item) => Items.byName(item).rarity == Rarity.legendary,
         orElse: () => '',
@@ -249,11 +265,72 @@ class NpcMind {
           .replaceAll('{name}', name)
           .replaceAll('{hero}', hero.name)
           .replaceAll('{dead}', dead)
+          .replaceAll('{last_year}',
+              '${world.mostRecentHero?.yearOfDeath ?? world.currentYear}')
           .replaceAll('{legend}', legend);
       return '${fill(parts[0])}\n@$name: ${fill(parts[1])}';
     }
     return null;
   }
+
+  /// What someone says to a new hero about the last one they knew well.
+  /// "What they do|what they say", as below.
+  static const _regardLines = <Temper, Map<Notice, String>>{
+    Temper.warm: {
+      Notice.missed:
+          '{name} goes quiet in the middle of a sentence and looks at you properly.|You stand like {dead} used to. In the door, as if you might be needed. I miss {dead}. There. I have said it to somebody.',
+      Notice.blamed:
+          '{name} is pleasant to you, and it costs something to be.|I knew {dead}. I am trying not to hold that against you. Give me time.',
+    },
+    Temper.gruff: {
+      Notice.missed:
+          '{name} grunts, and then, unwillingly, keeps talking.|Had one like you through here before. {dead}. Did a decent turn and never stayed for the ale. Don\'t you go dying the same way.',
+      Notice.blamed:
+          '{name} looks at you a long time, as if checking a face against a memory.|Last one who stood there like that was {dead}. I\'ve not forgiven it. I\'ll see if I need to start on you.',
+    },
+    Temper.formal: {
+      Notice.missed:
+          '{name} inclines the head a fraction further than courtesy requires.|You will forgive me. I was in {dead}\'s debt, and it has been a long while since anyone came through that door as {dead} did.',
+      Notice.blamed:
+          '{name} is correct with you, precisely and coldly.|We have had dealings with your sort. With {dead}, in particular. I have kept the record. I would rather not add to it.',
+    },
+    Temper.sly: {
+      Notice.missed:
+          '{name} smiles as at an old joke.|{dead} owed me a drink and died before paying. I am choosing to think of you as the interest.',
+      Notice.blamed:
+          '{name} counts something off on four fingers and does not say what.|{dead} cost me dear. I am not saying you will pay it. I am saying somebody will.',
+    },
+    Temper.soldier: {
+      Notice.missed:
+          '{name} looks at your feet, your hands, your guard.|Fought beside {dead} once. Good in a bad hour. If you are half that, you will do.',
+      Notice.blamed:
+          '{name} keeps a hand near the hilt while you talk.|{dead} left men of mine in a ditch. You are not {dead}. I will remind myself of that, often.',
+    },
+    Temper.young: {
+      Notice.missed:
+          '{name} stares, then goes red for staring.|You look a bit like {dead}. {dead} gave me a whole silver once, for nothing. Are you going to die too? Everyone says they always do.',
+      Notice.blamed:
+          '{name} edges round you, out of reach.|My mam says {dead} was bad news, and you\'ve got the same look. I\'m not scared. I\'m just standing here.',
+    },
+    Temper.scholar: {
+      Notice.missed:
+          '{name} turns back several pages in a notebook and taps one.|{dead}. Year {last_year}. One of the few entries I made in good ink. You are making me want to open a fresh page.',
+      Notice.blamed:
+          '{name} closes the ledger with you in front of it.|There is an outstanding matter from {dead}. It is not your debt. It is, however, your road.',
+    },
+    Temper.healer: {
+      Notice.missed:
+          '{name} looks at you the way one looks at a wound already stitched once.|I sat with {dead} at the end of something. Mind yourself better than that. Please.',
+      Notice.blamed:
+          '{name}\'s jaw sets.|I cleaned up after {dead}. A good deal of it. Whatever you mean to do, do it somewhere I will not have to.',
+    },
+    Temper.devout: {
+      Notice.missed:
+          '{name} makes a small sign over you, almost without meaning to.|I pray for {dead} still. I think I will have to add you. You have the same sort of face for it.',
+      Notice.blamed:
+          '{name} prays under the breath while you speak.|I have asked forgiveness for {dead} for a long time now. It has not come. I do not want to start asking for you.',
+    },
+  };
 
   // Each entry is "what they do|what they say".
   static const _voices = <Temper, Map<Notice, String>>{

@@ -1660,8 +1660,7 @@
         "aftermath": "You put it inside your coat and not in the pack. You do not look closely at why.\n\nIt is not yours to take that cloth down. A neighbour does it, when the house is clear. All you can do is be somewhere on the road where a neighbour could find you.",
         "outcomeSuccessNode": "event4_coda",
         "effects": {
-          "world_flags.mira_estranged_letter_sent": true,
-          "run_history": "Received a brief, unsigned note from the estranged Talbot valley"
+          "world_flags.mira_estranged_letter_sent": true
         }
       }
     ]

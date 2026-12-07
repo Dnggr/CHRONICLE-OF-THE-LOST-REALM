@@ -2,11 +2,12 @@
   {
     "sceneId": "chapter1_harvest_intro",
     "illustrationId": null,
-    "narrative": "The door groans open onto open air and late-afternoon light. Beyond it, a dirt path winds down out of the ruins toward a cluster of farms and a low stone wall - a village, smaller than the one you left behind.\n\nEven from here, something looks wrong. Fields that should be green this time of year are patched with yellow, like a fever sweating through the ground itself.",
+    "narrative": "The door groans open onto open air and late-afternoon light. Beyond it, a dirt path winds down out of the ruins toward a cluster of farms and a low stone wall - a village, and not much of one.\n\nEven from here, something looks wrong. Fields that should be green this time of year are patched with yellow, like a fever sweating through the ground itself.\n\nWhere the path meets the wall there is a well, and an old woman sitting on its lip with her back to the fields, as if she has looked at them enough for one year.",
     "choices": [
       {
         "id": "descend_to_village",
         "label": "Head down toward the village",
+        "aftermath": "The path is steeper than it looked, and paved here and there with pieces of the ruin. You go down it with your heels dug in.\n\nUp close the fields are worse. The yellow runs in streaks along the rows, as if it had been poured. The old woman on the well lifts a hand as you pass, or perhaps only shades her eyes.\n\nAt the first farm past the wall, somebody is swearing, steadily and with real feeling, at a fence.",
         "outcomeSuccessNode": "chapter1_harvest_meet_mira",
         "effects": {
           "world_flags.harvest_failure": "warning_signs"
@@ -68,12 +69,15 @@
   {
     "sceneId": "chapter1_harvest_mira_secret",
     "illustrationId": null,
-    "narrative": "Mira wipes her hands on her trousers and finally stops pretending the fence is the problem. Perhaps it is easier to say to a stranger who will be gone by market day than to anyone who will still be here.\n\n@Mira: Fields have been bad since spring. Not the kind of bad you fix with better weather. And I've been - \n\nShe stops herself.\n\n@Mira: I've been taking grain from Old Ferrick's cousin's store. Small amounts. Nobody's noticed. I tell myself nobody's noticed.\n\nShe won't look at you now.\n\n@Mira: I don't need a lecture. I need to know what you're going to do about it.",
+    "narrative": "Mira wipes her hands on her trousers and finally stops pretending the fence is the problem. Perhaps it is easier to say to a stranger who will be gone by market day than to anyone who will still be here.\n\n@Mira: Fields have been bad since spring. Not the kind of bad you fix with better weather. And I've been - \n\nShe stops herself.\n\n@Mira: I've been taking grain from Hob Dunning's store next door. Small amounts. Nobody's noticed. I tell myself nobody's noticed.\n\nShe won't look at you now.\n\n@Mira: I don't need a lecture. I need to know what you're going to do about it.",
+    "narrativeVariants": {
+      "flags.met_ferrick == true": "Mira wipes her hands on her trousers and finally stops pretending the fence is the problem. Perhaps it is easier to say to a stranger who will be gone by market day than to anyone who will still be here.\n\n@Mira: Fields have been bad since spring. Not the kind of bad you fix with better weather. And I've been - \n\nShe stops herself.\n\n@Mira: I've been taking grain from Hob Dunning's store next door. He's Old Ferrick's cousin, if you've had the pleasure. Small amounts. Nobody's noticed. I tell myself nobody's noticed.\n\nShe won't look at you now.\n\n@Mira: I don't need a lecture. I need to know what you're going to do about it."
+    },
     "choices": [
       {
         "id": "help_confess",
         "label": "Help her confess and make it right with the neighbor",
-        "aftermath": "You go with her. She asks you to, which costs her more than the grain did.\n\nThe cousin is a heavy, slow man, and he hears the whole of it standing in his own doorway with his arms folded. When she has finished he is quiet for a long time.\n\n@The cousin: You could've asked.\n\n@Mira: I know.\n\nThey settle it on the step: she'll work it off at his harvest, sack for sack. It isn't forgiveness yet. It's the start of the arithmetic for it.",
+        "aftermath": "You go with her. She asks you to, which costs her more than the grain did.\n\nHob Dunning is a heavy, slow man, and he hears the whole of it standing in his own doorway with his arms folded. When she has finished he is quiet for a long time.\n\n@Hob Dunning: You could've asked.\n\n@Mira: I know.\n\nThey settle it on the step: she'll work it off at his harvest, sack for sack. It isn't forgiveness yet. It's the start of the arithmetic for it.",
         "outcomeSuccessNode": "chapter1_harvest_time_passes",
         "effects": {
           "npc.mira_talbot.trust": 3,
@@ -262,7 +266,7 @@
   {
     "sceneId": "chapter1_harvest_dwarf_mill_success",
     "illustrationId": null,
-    "narrative": "The crack in the mill's grinding wheel is old and stubborn, but so are you. It takes an hour of careful work with tools that weren't quite meant for this stone, and then the wheel turns true again, grinding what little grain remains without wasting a scrap of it to the crack's uneven bite.\n\nThe miller runs his palm along the repaired seam like he's checking it's real. @Miller: That's a season's worth of spoilage, stopped. I don't know how to thank a stranger for that kind of thing.",
+    "narrative": "The crack in the mill's grinding wheel is old and stubborn, but so are you. It takes an hour of careful work with tools that weren't quite meant for this stone, and then the wheel turns true again, grinding what little grain remains without wasting a scrap of it to the crack's uneven bite.\n\nThe miller runs his palm along the repaired seam like he's checking it's real.\n\n@Miller: That's a season's worth of spoilage, stopped. I don't know how to thank a stranger for that kind of thing.",
     "choices": [{"id":"dwarf_mill_success_continue","label":"Tell him the thanks isn't necessary","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"dwarf_mill_success","reputation.commonfolk":2}}]
   },
   {
@@ -381,9 +385,9 @@
   {
     "sceneId": "chapter1_harvest_blight_lore",
     "illustrationId": null,
-    "narrative": "The elder at the well turns a dry grain head between two fingers. @Elder: Every generation or two, the blight-wind finds this valley. The old Sun wards used to turn it aside. Then people forgot what a ward was worth.\n\nShe spits into the dust and points you toward the farms. @Elder: Go on, then. Mira Talbot knows which doors are about to close.",
+    "narrative": "The elder at the well turns a dry grain head between two fingers.\n\n@Elder: Every generation or two, the blight-wind finds this valley. The old Sun wards used to turn it aside. Then people forgot what a ward was worth.\n\nShe spits into the dust and points you toward the farms.\n\n@Elder: Go on, then. Mira Talbot knows which doors are about to close.",
     "narrativeVariants": {
-      "flags.sun_temple_destroyed == true": "The elder at the well turns a dry grain head between two fingers. @Elder: Every generation or two, the blight-wind tries this valley. The Sun wards used to turn it aside—before whoever let the temple burn.\n\nShe spits into the dust and points you toward the farms. @Elder: Go on, then. Mira Talbot knows which doors are about to close."
+      "flags.sun_temple_destroyed == true": "The elder at the well turns a dry grain head between two fingers.\n\n@Elder: Every generation or two, the blight-wind tries this valley. The Sun wards used to turn it aside—before whoever let the temple burn.\n\nShe spits into the dust and points you toward the farms.\n\n@Elder: Go on, then. Mira Talbot knows which doors are about to close."
     },
     "choices": [
       {

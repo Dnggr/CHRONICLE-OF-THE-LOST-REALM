@@ -89,6 +89,39 @@ class DeathScreen extends StatelessWidget {
                             ),
                           ),
                         ),
+                      const SizedBox(height: 14),
+                      PopIn(
+                        delay: next(),
+                        child: Text(
+                          'Buried ${hero.graveLocation}.'
+                          '${controller.world.relicsAt(hero).isEmpty ? '' : ' What they carried waits there for the next hero.'}',
+                          textAlign: TextAlign.center,
+                          style: Px.body(14, Px.vellum.withValues(alpha: 0.75)),
+                        ),
+                      ),
+                      if (controller.deathLegacy.isNotEmpty) ...[
+                        const SizedBox(height: 14),
+                        PopIn(
+                          delay: next(),
+                          child: Text('WHAT THEY LEAVE THE REALM',
+                              style: Px.title(11, Px.gold)),
+                        ),
+                        for (final line in controller.deathLegacy)
+                          PopIn(
+                            delay: next(420),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 3),
+                              child: Glint(
+                                child: Text(
+                                  line,
+                                  textAlign: TextAlign.center,
+                                  style: Px.body(15, Px.vellum,
+                                      weight: FontWeight.w600),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
                     ],
                     const SizedBox(height: 14),
                     PopIn(

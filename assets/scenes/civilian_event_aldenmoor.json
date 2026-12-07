@@ -100,7 +100,7 @@
   {
     "sceneId": "civilian_return_aveline",
     "illustrationId": null,
-    "narrative": "Aveline doesn't cry this time either, though it costs her visibly more than it did at the gate. She holds onto you a beat longer than the goodbye did, like confirming with her hands what her eyes are already telling her.\n\n@Aveline: You came back. I told myself not to hope for that, and here you are anyway, undoing all my careful not-hoping.\n\nShe pulls back, businesslike again almost immediately. @Aveline: Well. Since you're here. The east field's the worst of it. Nessa's been out there every day pretending she knows what she's looking at.",
+    "narrative": "Aveline doesn't cry this time either, though it costs her visibly more than it did at the gate. She holds onto you a beat longer than the goodbye did, like confirming with her hands what her eyes are already telling her.\n\n@Aveline: You came back. I told myself not to hope for that, and here you are anyway, undoing all my careful not-hoping.\n\nShe pulls back, businesslike again almost immediately.\n\n@Aveline: Well. Since you're here. The east field's the worst of it. Nessa's been out there every day pretending she knows what she's looking at.",
     "choices": [
       {
         "id": "aveline_continue",

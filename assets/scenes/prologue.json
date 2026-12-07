@@ -65,7 +65,7 @@
     "illustrationId": null,
     "narrative": "By morning the rain has gone through, and the Salt Road steams.\n\nA mile on, it splits at an old stone marker, worn so smooth that the two names cut into it can only be read with a thumb. East runs the cart road, down to the farms. West, a sheep track climbs to a hill with something burnt on top of it: a few black pillars against the sky, where the locals say there was a shrine once, and then change the subject.\n\nOn the cart road, forty yards off, there is shouting.\n\nA merchant's wagon has gone over in the mud with a wheel in the ditch. Three carters are heaving at it from three different directions. A mule has sat down. The caravan master, a small man in a good coat, is standing on a crate giving orders nobody can hear, and every crate that slides off the load makes all of them shout louder.\n\nUnder the shouting, they are frightened. You can hear it. This is a month's goods, and the road behind them is not safe after dark, and there are crows on the marker stone.",
     "narrativeVariants": {
-      "flags.sun_temple_destroyed == true": "By morning the rain has gone through, and the Salt Road steams.\n\nA mile on, it splits at an old stone marker. East runs the cart road, down to the farms. West, a sheep track climbs to the ruin of the hill shrine, a daughter-house of the Sun Temple in the Capital. It burned in the same week.\n\nYou grew up on that story. Everyone your age did. The hero who burned the Temple is the one you played at being, in the yard, with a stick. Half the village called him a saint and the other half spat. Nobody ever told you what he was like.\n\nOn the cart road, forty yards off, there is shouting.\n\nA merchant's wagon has gone over in the mud with a wheel in the ditch. Three carters are heaving at it from three different directions. A mule has sat down. The caravan master, a small man in a good coat, is standing on a crate giving orders nobody can hear.\n\nUnder the shouting, they are frightened. This is a month's goods, and the road behind them is not safe after dark."
+      "flags.sun_temple_destroyed == true": "By morning the rain has gone through, and the Salt Road steams.\n\nA mile on, it splits at an old stone marker. East runs the cart road, down to the farms. West, a sheep track climbs to the ruin of the hill shrine, a daughter-house of the Sun Temple in the Capital. It burned in the same week.\n\nEveryone has heard that story, wherever they were raised. The hero who burned the Temple is the one children play at being, in yards, with sticks. Half of any village calls him a saint and the other half spits. Nobody ever tells you what he was like.\n\nOn the cart road, forty yards off, there is shouting.\n\nA merchant's wagon has gone over in the mud with a wheel in the ditch. Three carters are heaving at it from three different directions. A mule has sat down. The caravan master, a small man in a good coat, is standing on a crate giving orders nobody can hear.\n\nUnder the shouting, they are frightened. This is a month's goods, and the road behind them is not safe after dark."
     },
     "choices": [
       {
@@ -76,7 +76,8 @@
         "outcomeSuccessNode": "prologue_altar_blessing",
         "outcomeFailNode": "prologue_altar_curse",
         "effects": {
-          "run_history": "Helped the merchant caravan on the village road"
+          "run_history": "Helped the merchant caravan on the village road",
+          "run_history_fail": "Tried to get the carters lifting together at an overturned wagon, and tipped it onto its other side"
         },
         "preview": "Frightened people will follow anyone who sounds sure.",
         "aftermath": "You do not shout. You walk up to the biggest carter and put his hands where they ought to go, and then the next, and by the time you say _on three_ they are all looking at you.\n\nIt comes up on the second heave, with a sound like a boot out of a bog.",
@@ -102,7 +103,8 @@
         "outcomeSuccessNode": "prologue_altar_blessing",
         "outcomeFailNode": "prologue_altar_curse",
         "effects": {
-          "run_history": "Used unnatural charm on the caravan master"
+          "run_history": "Used unnatural charm on the caravan master",
+          "run_history_fail": "Tried to charm the caravan master calm, and he saw what was looking out at him"
         },
         "preview": "It is not persuasion. You know that.",
         "aftermath": "His face goes smooth. He steps down off the crate and begins giving quiet, sensible orders in a voice that is not entirely his.\n\nThe wagon comes upright. He thanks you warmly. He will have a headache by evening, and a dream he cannot account for, and he will never know he was robbed of twenty minutes of his own fear.",

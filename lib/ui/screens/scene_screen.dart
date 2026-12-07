@@ -10,6 +10,7 @@ import '../../models/scene_log_entry.dart';
 import '../../models/scene_node.dart';
 import '../../engine/dice_roller.dart';
 import '../../engine/npc_mind.dart';
+import '../../data/items.dart';
 import '../effects.dart';
 import '../pictures.dart';
 import '../pixel.dart';
@@ -171,6 +172,9 @@ class _SceneScreenState extends State<SceneScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              if (controller.grave != null &&
+                                  controller.sceneLog.length == 1)
+                                _GraveCard(controller: controller),
                               for (var i = 0;
                                   i < controller.sceneLog.length;
                                   i++)
@@ -283,10 +287,15 @@ class _LogEntryViewState extends State<_LogEntryView> {
   bool get showRollBanner => widget.showRollBanner;
   VoidCallback get onNarrativeReveal => widget.onNarrativeReveal;
 
-  String? _moodOf(String speaker) {
-    final hero = controller.character;
-    return hero == null ? null : NpcMind.mood(hero, speaker);
-  }
+  String? _moodIn(Map<String, String?> frozen, String speaker) =>
+      frozen.putIfAbsent(speaker, () {
+        final hero = controller.character;
+        return hero == null ? null : NpcMind.mood(hero, speaker);
+      });
+
+  String? _moodOf(String speaker) => _moodIn(widget.entry.moods, speaker);
+  String? _aftermathMoodOf(String speaker) =>
+      _moodIn(widget.entry.aftermathMoods, speaker);
 
   @override
   Widget build(BuildContext context) {
@@ -413,9 +422,114 @@ class _LogEntryViewState extends State<_LogEntryView> {
           if (showingRecap && entry.chosenAftermath != null)
             // NarrativeText, not Text: aftermath lines use the same
             // `@Name:` dialogue and `_emphasis_` markup as scenes do.
-            NarrativeText(text: entry.chosenAftermath!, moodOf: _moodOf),
+            NarrativeText(
+                text: entry.chosenAftermath!, moodOf: _aftermathMoodOf),
           if (showingRecap) const SizedBox(height: 14),
         ],
+      ),
+    );
+  }
+}
+
+/// The last fallen hero's grave, at the start of a new life: who they
+/// were, how they ended, and up to four things they left, one of which
+/// the new hero may take up. The legacy made visible.
+class _GraveCard extends StatelessWidget {
+  final GameController controller;
+  const _GraveCard({required this.controller});
+
+  static const _rarity = {
+    Rarity.common: Color(0xFF8C8791),
+    Rarity.fine: Px.verdigris,
+    Rarity.rare: Color(0xFF5B6C8C),
+    Rarity.legendary: Px.gold,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Px.of(context);
+    final dead = controller.grave!;
+    String lower(String s) =>
+        s.isEmpty ? s : s[0].toLowerCase() + s.substring(1);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 18),
+      child: PopIn(
+        from: 0.9,
+        duration: const Duration(milliseconds: 600),
+        child: PxBox(
+          fill: c.panel,
+          border: Px.gold,
+          shadow: Px.unit,
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Glint(
+                child: Text('THE GRAVE OF ${dead.name.toUpperCase()}',
+                    style: Px.title(15, c.text)),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '${dead.title}. Fell in ${dead.yearOfDeath}, aged '
+                '${dead.ageAtDeath}: ${lower(dead.causeOfDeath)}. '
+                'Buried ${dead.graveLocation}.',
+                style: Px.body(14, c.text, height: 1.4)
+                    .copyWith(fontStyle: FontStyle.italic),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                'Before you set out, you stand at the grave a while. Some of '
+                'what ${dead.name} carried is still there. You may take up '
+                'one thing, and carry it on.',
+                style: Px.body(14, c.muted, height: 1.4),
+              ),
+              const SizedBox(height: 10),
+              for (final relic in controller.graveRelics)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: PxButton(
+                    onTap: () => controller.claimRelic(relic),
+                    fill: c.page,
+                    border: _rarity[Items.byName(relic).rarity]!,
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 8,
+                          height: 8,
+                          color: _rarity[Items.byName(relic).rarity],
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(relic,
+                                  style: Px.body(15, c.text,
+                                      weight: FontWeight.w600, height: 1.2)),
+                              Text(Items.byName(relic).lore,
+                                  style: Px.body(12, c.muted, height: 1.3)),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text('TAKE', style: Px.title(11, c.text)),
+                      ],
+                    ),
+                  ),
+                ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: controller.leaveGrave,
+                  child: Text('Leave it all for whoever comes after',
+                      style: Px.body(14, c.muted)),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -432,9 +546,13 @@ class _ReadOn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Px.of(context);
+    // The tap is on this node, not only on the button inside it: a screen
+    // reader activates the labelled node, which used to do nothing.
     return Semantics(
       button: true,
       label: 'Read on, page ${page + 1} of $of',
+      onTap: onTap,
+      excludeSemantics: true,
       child: PxButton(
         onTap: onTap,
         fill: c.panel,

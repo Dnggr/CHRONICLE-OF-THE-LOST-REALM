@@ -81,6 +81,13 @@ class SceneLogEntry {
   /// state before and after.
   List<Consequence> consequences = const [];
 
+  /// How each speaker felt about the hero when their lines here were
+  /// first shown, kept so a line read earlier never changes its label
+  /// ("devoted" on a line from before the hero helped her). Separate
+  /// for the aftermath, which is spoken after the choice.
+  final Map<String, String?> moods = {};
+  final Map<String, String?> aftermathMoods = {};
+
   /// A passing remark from someone in the scene who has noticed the
   /// state the hero is in (see NpcMind). Scene markup.
   final String? observation;

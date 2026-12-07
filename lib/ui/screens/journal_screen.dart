@@ -60,14 +60,14 @@ class JournalScreen extends StatelessWidget {
           Text('Reputation', style: Px.titleFace(fontSize: 18)),
           const SizedBox(height: 8),
           _ReputationRow(
-              label: 'Honor', value: character.reputation['honor'] ?? 0),
+              label: 'Honour', value: character.reputation['honor'] ?? 0),
           _ReputationRow(
               label: 'Infamy', value: character.reputation['infamy'] ?? 0),
           _ReputationRow(
               label: 'Crown standing',
               value: character.reputation['crown'] ?? 0),
           _ReputationRow(
-              label: 'Commonfolk standing',
+              label: 'Common folk standing',
               value: character.reputation['commonfolk'] ?? 0),
           if (character.npcTrust.isNotEmpty) ...[
             const SizedBox(height: 12),

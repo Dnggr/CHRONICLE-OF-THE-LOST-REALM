@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../engine/game_controller.dart';
+import '../../engine/legacy_engine.dart';
 import '../../models/world_history.dart';
 import '../pixel.dart';
 
@@ -25,6 +26,46 @@ class HistoryScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
           _Realm(world: world),
+          if (LegacyEngine.remembered(world) case final facts
+              when facts.isNotEmpty) ...[
+            const SizedBox(height: 22),
+            Text('WHAT THE REALM REMEMBERS', style: Px.title(12, c.muted)),
+            const SizedBox(height: 8),
+            PxBox(
+              fill: c.panel,
+              border: c.text,
+              padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final fact in facts)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8, right: 8),
+                            child: Container(
+                                width: 5, height: 5, color: Px.oxblood),
+                          ),
+                          Expanded(
+                            child: Text(fact,
+                                style: Px.body(15, c.text, height: 1.4)),
+                          ),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Every hero after inherits this realm, and may change it.',
+                    style: Px.body(13, c.muted, height: 1.3)
+                        .copyWith(fontStyle: FontStyle.italic),
+                  ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 22),
           Text('THE FALLEN', style: Px.title(12, c.muted)),
           const SizedBox(height: 8),
@@ -49,7 +90,7 @@ class HistoryScreen extends StatelessWidget {
             )
           else
             for (final (i, h) in heroes.indexed)
-              _Grave(hero: h, initiallyOpen: i == 0),
+              _Grave(hero: h, world: world, initiallyOpen: i == 0),
         ],
       ),
     );
@@ -170,8 +211,10 @@ class _Fact extends StatelessWidget {
 /// One fallen hero: a headstone line that opens to their deeds.
 class _Grave extends StatefulWidget {
   final DeceasedHero hero;
+  final WorldHistory world;
   final bool initiallyOpen;
-  const _Grave({required this.hero, this.initiallyOpen = false});
+  const _Grave(
+      {required this.hero, required this.world, this.initiallyOpen = false});
 
   @override
   State<_Grave> createState() => _GraveState();
@@ -233,8 +276,13 @@ class _GraveState extends State<_Grave> {
               if (h.graveLocation.isNotEmpty)
                 _Fact('Rests at', h.graveLocation),
               if (h.alignment.isNotEmpty) _Fact('Remembered as', h.alignment),
-              if (h.relicsLeft.isNotEmpty)
-                _Fact('Left behind', h.relicsLeft.join(', ')),
+              if (widget.world.relicsAt(h) case final still
+                  when still.isNotEmpty)
+                _Fact('Still at the grave', still.join(', ')),
+              for (final relic in h.relicsLeft)
+                if (widget.world.relicsTaken['${h.heroId}|$relic']
+                    case final taker?)
+                  _Fact('Carried on', '$relic, by $taker'),
               const SizedBox(height: 8),
               if (deeds.isEmpty)
                 Text('No great deeds were written down.',

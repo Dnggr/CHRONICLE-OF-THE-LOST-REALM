@@ -65,15 +65,40 @@ class WorldHistory {
   /// Every item any hero has ever held, for the collection.
   Set<String> collected;
 
+  /// What the realm keeps after a hero dies: the outcome of every great
+  /// event they lived through (the rebellion, the war, the dragon...),
+  /// the King's last words, who they loved. Unlike [worldFlags], which
+  /// are one hero's road and are cleared for the next, these stay, and a
+  /// later hero's deeds overwrite them. Read in scenes as `legacy.<key>`.
+  Map<String, dynamic> legacy;
+
+  /// How people felt about the last hero who knew them, by npc id:
+  /// {'hero': name, 'trust': n}. A new hero is met with some of it.
+  Map<String, Map<String, dynamic>> regard;
+
+  /// Relics taken from a grave, as '<heroId>|<item>' -> the taker's name.
+  Map<String, String> relicsTaken;
+
   WorldHistory({
     this.currentYear = 1200,
     this.monarchInPower = 'King Aldric III',
     List<DeceasedHero>? deceasedHeroes,
     Map<String, dynamic>? worldFlags,
     Set<String>? collected,
+    Map<String, dynamic>? legacy,
+    Map<String, Map<String, dynamic>>? regard,
+    Map<String, String>? relicsTaken,
   })  : deceasedHeroes = deceasedHeroes ?? [],
         worldFlags = worldFlags ?? {},
-        collected = collected ?? {};
+        collected = collected ?? {},
+        legacy = legacy ?? {},
+        regard = regard ?? {},
+        relicsTaken = relicsTaken ?? {};
+
+  /// What a grave still holds: the relics nobody has taken up yet.
+  List<String> relicsAt(DeceasedHero hero) => hero.relicsLeft
+      .where((r) => !relicsTaken.containsKey('${hero.heroId}|$r'))
+      .toList();
 
   DeceasedHero? get mostRecentHero =>
       deceasedHeroes.isEmpty ? null : deceasedHeroes.last;
@@ -84,6 +109,9 @@ class WorldHistory {
         'deceasedHeroes': deceasedHeroes.map((h) => h.toJson()).toList(),
         'worldFlags': worldFlags,
         'collected': collected.toList(),
+        'legacy': legacy,
+        'regard': regard,
+        'relicsTaken': relicsTaken,
       };
 
   factory WorldHistory.fromJson(Map<String, dynamic> json) {
@@ -95,6 +123,10 @@ class WorldHistory {
           .toList(),
       worldFlags: (json['worldFlags'] as Map).cast<String, dynamic>(),
       collected: (json['collected'] as List?)?.cast<String>().toSet(),
+      legacy: (json['legacy'] as Map?)?.cast<String, dynamic>(),
+      regard: (json['regard'] as Map?)?.map(
+          (k, v) => MapEntry(k as String, (v as Map).cast<String, dynamic>())),
+      relicsTaken: (json['relicsTaken'] as Map?)?.cast<String, String>(),
     );
   }
 }

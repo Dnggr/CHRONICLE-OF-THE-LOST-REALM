@@ -753,7 +753,7 @@
         "outcomeSuccessNode": "war_wanderer_reach",
         "outcomeFailNode": "war_wanderer_fail",
         "effects": {
-          "run_history": "Looked for a hidden path to Ser Aldous Fenn with a wanderer's eye",
+          "run_history": "Reached Ser Aldous Fenn through a path only road instinct could find",
           "run_history_fail": "Took a flooded drain for a road at Aske farm, and came up under the Reach archers"
         }
       },
@@ -781,7 +781,7 @@
         "outcomeSuccessNode": "war_elf_ward_attempt",
         "outcomeFailNode": "war_elf_fail",
         "effects": {
-          "run_history": "Attempted an old elven ward against battlefield fire",
+          "run_history": "Used an old elven ward to shield the wounded during battle",
           "run_history_fail": "Closed an old fire-ward at Aske farm in a hurry, and the fire came toward you instead"
         }
       },
@@ -992,8 +992,7 @@
         "effects": {
           "world_flags.war_treaty_path": true,
           "world_flags.war_fenn_saved": true,
-          "npc.ser_aldous_fenn.trust": 3,
-          "run_history": "Reached Ser Aldous Fenn through a path only road instinct could find"
+          "npc.ser_aldous_fenn.trust": 3
         }
       },
       {
@@ -1129,8 +1128,7 @@
           "world_flags.war_treaty_path": true,
           "world_flags.war_fenn_saved": true,
           "npc.ser_aldous_fenn.trust": 2,
-          "world_flags.lore_ward_used_in_battle": true,
-          "run_history": "Used an old elven ward to shield the wounded during battle"
+          "world_flags.lore_ward_used_in_battle": true
         }
       },
       {
@@ -1369,8 +1367,7 @@
         "outcomeSuccessNode": "event2_fenn_falls",
         "effects": {
           "health": -15,
-          "reputation.crown": -1,
-          "run_history": "Misread the Reach line and sent the crown's charge onto hidden stakes"
+          "reputation.crown": -1
         }
       },
       {

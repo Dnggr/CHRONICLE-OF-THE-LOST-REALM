@@ -145,8 +145,7 @@
         "label": "Continue north, dripping but intact",
         "outcomeSuccessNode": "corwin_fishing_village",
         "effects": {
-          "npc.corwin_ashe.trust": 1,
-          "run_history": "Crossed the river safely with Corwin"
+          "npc.corwin_ashe.trust": 1
         }
       }
     ]
@@ -160,9 +159,7 @@
         "id": "river_rough_continue",
         "label": "Wring out what you can and press on",
         "outcomeSuccessNode": "corwin_fishing_village",
-        "effects": {
-          "run_history": "Made a rough, undignified crossing of the river with Corwin"
-        }
+        "effects": {}
       }
     ]
   },
@@ -509,9 +506,7 @@
         "label": "Step back and let them work out what comes next",
         "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back the way you came, and you both know.\n\n@Corwin: I think I'll stay a while. Not to watch her. Just to be somewhere she knows I am.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is still standing there, and the road is yours alone again.",
         "outcomeSuccessNode": "prologue_roadside_camp",
-        "effects": {
-          "run_history": "Brought Corwin and Elsa together without warning, for better and worse"
-        }
+        "effects": {}
       }
     ]
   },
@@ -659,9 +654,7 @@
         "label": "Walk beside him, the search over on his own terms",
         "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back once toward the mill, and you both know.\n\n@Corwin: I'll go home, I think. Tell our mother she's well, and nothing else. That's mine to carry now.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is walking the other way, not fast, and the road is yours alone again.",
         "outcomeSuccessNode": "prologue_roadside_camp",
-        "effects": {
-          "run_history": "Helped Corwin choose to let go of the search entirely, on his own terms"
-        }
+        "effects": {}
       }
     ]
   }

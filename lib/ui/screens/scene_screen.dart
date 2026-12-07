@@ -151,60 +151,63 @@ class _SceneScreenState extends State<SceneScreen> {
             value: hero.healthCurrent,
             danger: hero.healthCurrent * 4 <= hero.healthMax,
             child: SafeArea(
-            child: Column(
-              children: [
-                // Safe to force-unwrap: reaching this line means isDead
-                // was false and sceneLog/currentScene were non-empty
-                // above, and GameController only ever has those non-null
-                // while character is also non-null.
-                StatBar(character: controller.character!),
-                Container(height: Px.unit, color: Px.of(context).text),
-                Expanded(
-                  child: Stack(
-                    children: [
-                      Positioned.fill(
-                        child: AmbientLayer(weather: air, strength: 0.45),
-                      ),
-                      SingleChildScrollView(
-                    controller: _scrollController,
-                    padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+              child: Column(
+                children: [
+                  // Safe to force-unwrap: reaching this line means isDead
+                  // was false and sceneLog/currentScene were non-empty
+                  // above, and GameController only ever has those non-null
+                  // while character is also non-null.
+                  StatBar(character: controller.character!),
+                  Container(height: Px.unit, color: Px.of(context).text),
+                  Expanded(
+                    child: Stack(
                       children: [
-                        for (var i = 0; i < controller.sceneLog.length; i++)
-                          _LogEntryView(
-                            entry: controller.sceneLog[i],
-                            isLatest: i == controller.sceneLog.length - 1,
-                            // A scene returned to (the crossroads) shows its
-                            // picture once, not after every errand.
-                            showPicture: i == 0 ||
-                                controller.sceneLog[i - 1].sceneId !=
-                                    controller.sceneLog[i].sceneId,
-                            anchorKey: i == controller.sceneLog.length - 2
-                                ? _anchorKey
-                                : null,
-                            arcTitle: i == controller.sceneLog.length - 1 &&
-                                    controller.currentScene?.nodeType ==
-                                        StoryNodeType.worldEvent
-                                ? controller.currentScene?.arcTitle
-                                : null,
-                            animateNarrative:
-                                i == controller.sceneLog.length - 1 &&
-                                    controller.sceneLog.length > 1,
-                            controller: controller,
-                            showRollBanner: showRollBanner,
-                            onNarrativeReveal: _followNarrativeReveal,
+                        Positioned.fill(
+                          child: AmbientLayer(weather: air, strength: 0.45),
+                        ),
+                        SingleChildScrollView(
+                          controller: _scrollController,
+                          padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              for (var i = 0;
+                                  i < controller.sceneLog.length;
+                                  i++)
+                                _LogEntryView(
+                                  entry: controller.sceneLog[i],
+                                  isLatest: i == controller.sceneLog.length - 1,
+                                  // A scene returned to (the crossroads) shows its
+                                  // picture once, not after every errand.
+                                  showPicture: i == 0 ||
+                                      controller.sceneLog[i - 1].sceneId !=
+                                          controller.sceneLog[i].sceneId,
+                                  anchorKey: i == controller.sceneLog.length - 2
+                                      ? _anchorKey
+                                      : null,
+                                  arcTitle: i ==
+                                              controller.sceneLog.length - 1 &&
+                                          controller.currentScene?.nodeType ==
+                                              StoryNodeType.worldEvent
+                                      ? controller.currentScene?.arcTitle
+                                      : null,
+                                  animateNarrative:
+                                      i == controller.sceneLog.length - 1 &&
+                                          controller.sceneLog.length > 1,
+                                  controller: controller,
+                                  showRollBanner: showRollBanner,
+                                  onNarrativeReveal: _followNarrativeReveal,
+                                ),
+                            ],
                           ),
+                        ),
                       ],
                     ),
                   ),
-                    ],
-                  ),
-                ),
-                _BottomNav(),
-              ],
+                  _BottomNav(),
+                ],
+              ),
             ),
-          ),
           ),
         );
       },
@@ -542,7 +545,8 @@ class _CheckResultBanner extends StatelessWidget {
           final face = landed
               ? result.roll
               : 1 + ((pow(t / 0.6, 0.5) * 14).floor() * 7 + result.roll) % 20;
-          final stamp = landed ? Curves.easeOutBack.transform((t - 0.6) / 0.4) : 0.0;
+          final stamp =
+              landed ? Curves.easeOutBack.transform((t - 0.6) / 0.4) : 0.0;
           final mod = result.modifier;
           return PxBox(
             fill: landed ? color : Px.inkPanel,
@@ -724,10 +728,9 @@ class _Consequences extends StatelessWidget {
                 _ => c.muted,
               };
               final tag = Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.14),
+                  color: color.withValues(alpha: 0.14),
                   border: Border.all(color: color, width: 2),
                 ),
                 child: Text(
@@ -845,8 +848,8 @@ class _BottomNav extends StatelessWidget {
     final controller = context.read<GameController>();
     final c = Px.of(context);
 
-    void open(Widget screen) => Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => screen));
+    void open(Widget screen) =>
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
 
     Widget tab(String label, VoidCallback onTap) => Expanded(
           child: Padding(

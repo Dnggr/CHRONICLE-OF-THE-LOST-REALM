@@ -89,7 +89,8 @@ class _BattleScreenState extends State<BattleScreen>
                 if (crit)
                   Positioned.fill(
                     child: IgnorePointer(
-                      child: ColoredBox(color: Px.vellum.withOpacity(0.55)),
+                      child:
+                          ColoredBox(color: Px.vellum.withValues(alpha: 0.55)),
                     ),
                   ),
                 if (hit)
@@ -98,7 +99,7 @@ class _BattleScreenState extends State<BattleScreen>
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           border: Border.all(
-                            color: Px.oxblood.withOpacity(0.7),
+                            color: Px.oxblood.withValues(alpha: 0.7),
                             width: heavy ? 14 : 8,
                           ),
                         ),
@@ -428,7 +429,7 @@ class _Arena extends StatelessWidget {
                 child: Container(
                   width: 6,
                   height: foe.stand.height * pixel,
-                  color: Px.vellum.withOpacity(1 - t / 0.4),
+                  color: Px.vellum.withValues(alpha: 1 - t / 0.4),
                 ),
               ),
             if (dealt != null && t < 0.6)
@@ -570,7 +571,7 @@ class _Bar extends StatelessWidget {
                 builder: (context, value, _) => FractionallySizedBox(
                   alignment: Alignment.centerLeft,
                   widthFactor: value,
-                  child: Container(color: text.withOpacity(0.45)),
+                  child: Container(color: text.withValues(alpha: 0.45)),
                 ),
               ),
               TweenAnimationBuilder<double>(

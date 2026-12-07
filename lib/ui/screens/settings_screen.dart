@@ -29,7 +29,8 @@ class SettingsScreen extends StatelessWidget {
           const _SectionHeader('Display'),
           SwitchListTile(
             title: const Text('Dark mode'),
-            subtitle: const Text('Switch the reading theme from parchment to dark'),
+            subtitle:
+                const Text('Switch the reading theme from parchment to dark'),
             value: settings.darkMode,
             onChanged: settingsController.setDarkMode,
           ),
@@ -57,7 +58,7 @@ class SettingsScreen extends StatelessWidget {
           const Divider(height: 32),
           const _SectionHeader('Danger Zone'),
           Card(
-            color: Colors.red.withOpacity(0.06),
+            color: Colors.red.withValues(alpha: 0.06),
             child: ListTile(
               leading: const Icon(Icons.warning_amber, color: Colors.red),
               title: const Text('Reset World'),

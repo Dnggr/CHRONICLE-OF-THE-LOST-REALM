@@ -56,7 +56,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   Archetype? _archetype;
   EquipmentKit _equipmentKit = EquipmentKits.all.first;
 
-  late Map<String, int> _statAllocation = {
+  late final Map<String, int> _statAllocation = {
     for (final key in _statOrder) key: _baseStatValue,
   };
 
@@ -489,8 +489,9 @@ class _ArchetypeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6),
-      color:
-          isSelected ? Colors.amber.withOpacity(0.15) : const Color(0xFF2E2733),
+      color: isSelected
+          ? Colors.amber.withValues(alpha: 0.15)
+          : const Color(0xFF2E2733),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.zero,
         side: BorderSide(

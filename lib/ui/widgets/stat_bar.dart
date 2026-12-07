@@ -153,7 +153,7 @@ class _HealthBarState extends State<_HealthBar>
   @override
   Widget build(BuildContext context) {
     final filled = _filled;
-    final empty = Px.of(context).muted.withOpacity(0.35);
+    final empty = Px.of(context).muted.withValues(alpha: 0.35);
     return Semantics(
       label: 'Health ${widget.current} of ${widget.max}',
       child: AnimatedBuilder(
@@ -214,7 +214,6 @@ class _AnimatedReadout extends StatelessWidget {
     );
   }
 }
-
 
 /// The gold marker. It flips, edge-on and back, whenever the purse
 /// changes.

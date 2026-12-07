@@ -912,3 +912,24 @@ summaries, not private or verbatim chat transcripts.
   voice is a map there; unlisted speakers and narration are common.
 - All fonts bundled in `assets/google_fonts/` with OFL files; no runtime
   fetching. Licences registered in `lib/main.dart`.
+
+## 2026-12-07 — Improvement pass: bugs, romance pacing, battle feel, polish
+
+- User asked to "improve the game" across known bugs, romance pacing,
+  battle feel and UI polish.
+- Bugs: "world flags persist across heroes" was already fixed
+  (`beginRun` clears `world.worldFlags`, the only hero start); that open
+  note is stale. 13 keepsakes from the Reckoner and heroine routes got
+  real entries in `lib/data/items.dart`.
+- Romance pacing: two love visits per crossroads stop (`road_loves`
+  counter) and never the same person twice per stop (`road_saw_<name>`).
+  `assets/scenes/crossroads.json`, `docs/story_timeline.md`.
+- Battle feel: dagger/axe/spear fighters and helm/hood headgear
+  (`tool/pixel_fighters.py`), mapped per enemy in `lib/ui/sprites.dart`;
+  arena shake on heavy blows taken and criticals, knockback on hits.
+- Polish: `withOpacity` replaced by `withValues`. Left as is: the
+  `DropdownButtonFormField.value` deprecation (switching to initialValue
+  would stop it following state) and two dangling doc comments.
+- Checked in a web build at phone size (main menu, character creation).
+  The battle screen was not reached in the browser; sprites were checked
+  in rendered tests.

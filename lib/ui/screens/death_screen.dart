@@ -62,7 +62,7 @@ class DeathScreen extends StatelessWidget {
                           'died in the year ${hero.yearOfDeath}, '
                           'aged ${hero.ageAtDeath}.',
                           textAlign: TextAlign.center,
-                          style: Px.body(15, Px.vellum.withOpacity(0.75)),
+                          style: Px.body(15, Px.vellum.withValues(alpha: 0.75)),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -84,7 +84,8 @@ class DeathScreen extends StatelessWidget {
                             child: Text(
                               deed,
                               textAlign: TextAlign.center,
-                              style: Px.body(13, Px.vellum.withOpacity(0.55)),
+                              style: Px.body(
+                                  13, Px.vellum.withValues(alpha: 0.55)),
                             ),
                           ),
                         ),
@@ -95,7 +96,7 @@ class DeathScreen extends StatelessWidget {
                       child: Text(
                         'Their deeds are now canon. The world will remember.',
                         textAlign: TextAlign.center,
-                        style: Px.body(13, Px.vellum.withOpacity(0.4))
+                        style: Px.body(13, Px.vellum.withValues(alpha: 0.4))
                             .copyWith(fontStyle: FontStyle.italic),
                       ),
                     ),

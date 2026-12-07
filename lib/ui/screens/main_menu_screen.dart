@@ -112,7 +112,7 @@ class MainMenuScreen extends StatelessWidget {
                               ? 'No hero has yet fallen. The realm awaits its first.'
                               : 'The realm remembers $deceasedCount who came before.',
                           textAlign: TextAlign.center,
-                          style: Px.body(14, Px.vellum.withOpacity(0.75))
+                          style: Px.body(14, Px.vellum.withValues(alpha: 0.75))
                               .copyWith(shadows: _inkShadow),
                         ),
                       ),
@@ -124,8 +124,9 @@ class MainMenuScreen extends StatelessWidget {
                             child: Text(
                               'Last: ${last.name}. ${last.causeOfDeath}.',
                               textAlign: TextAlign.center,
-                              style: Px.body(13, Px.vellum.withOpacity(0.5))
-                                  .copyWith(shadows: _inkShadow),
+                              style:
+                                  Px.body(13, Px.vellum.withValues(alpha: 0.5))
+                                      .copyWith(shadows: _inkShadow),
                             ),
                           ),
                         ),
@@ -471,7 +472,8 @@ class _StarPainter extends CustomPainter {
       final phase = r.nextDouble() * 2 * pi;
       final speed = 1 + r.nextInt(3);
       final glow = 0.5 + 0.5 * sin(t * 2 * pi * speed + phase);
-      paint.color = const Color(0xFFF6F1E0).withOpacity(0.15 + 0.7 * glow);
+      paint.color =
+          const Color(0xFFF6F1E0).withValues(alpha: 0.15 + 0.7 * glow);
       final s = glow > 0.92 && i % 4 == 0 ? px * 2 : px;
       canvas.drawRect(
         Rect.fromLTWH((x / px).floor() * px, (y / px).floor() * px, s, s),
@@ -490,7 +492,7 @@ class _StarPainter extends CustomPainter {
         if (f < 0 || f > 1) continue;
         final p = Offset.lerp(start, end, f)!;
         paint.color = (k == 0 ? Px.vellum : Px.gold)
-            .withOpacity((1 - k / 9) * (1 - fall * 0.6));
+            .withValues(alpha: (1 - k / 9) * (1 - fall * 0.6));
         canvas.drawRect(
           Rect.fromLTWH(
               (p.dx / px).floor() * px, (p.dy / px).floor() * px, px, px),
@@ -566,7 +568,7 @@ class _FogPainter extends CustomPainter {
         // A rolling outline: thickness wanders along the band.
         final wave = sin((c + band * 7) * 0.45) + sin((c + band * 3) * 0.17);
         final h = block * (2 + (wave + 2).round());
-        paint.color = const Color(0xFFD3C59B).withOpacity(alpha);
+        paint.color = const Color(0xFFD3C59B).withValues(alpha: alpha);
         canvas.drawRect(
           Rect.fromLTWH(x, size.height * top - h / 2, block, h),
           paint,
@@ -641,7 +643,8 @@ class _TitleState extends State<_Title> with SingleTickerProviderStateMixin {
             decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFFE07B2E).withOpacity(0.22 * flicker),
+                  color:
+                      const Color(0xFFE07B2E).withValues(alpha: 0.22 * flicker),
                   blurRadius: 40,
                   spreadRadius: 4,
                 ),
@@ -685,7 +688,7 @@ class _Caption extends StatelessWidget {
             _slides[index].caption,
             key: ValueKey(index),
             textAlign: TextAlign.center,
-            style: Px.body(12, Px.vellum.withOpacity(0.55))
+            style: Px.body(12, Px.vellum.withValues(alpha: 0.55))
                 .copyWith(fontStyle: FontStyle.italic, shadows: _inkShadow),
           ),
         ),
@@ -808,7 +811,7 @@ class _BreatheState extends State<_Breathe>
                 child: Container(
                   decoration: BoxDecoration(
                     border: Border.all(
-                      color: Px.gold.withOpacity(0.15 + 0.45 * _c.value),
+                      color: Px.gold.withValues(alpha: 0.15 + 0.45 * _c.value),
                       width: Px.unit,
                     ),
                   ),
@@ -843,7 +846,7 @@ class _MenuButton extends StatelessWidget {
             HapticFeedback.lightImpact();
             onTap();
           },
-          fill: filled ? Px.gold : Px.inkPanel.withOpacity(0.88),
+          fill: filled ? Px.gold : Px.inkPanel.withValues(alpha: 0.88),
           border: filled ? Px.ink : Px.gold,
           child: Text(
             label,

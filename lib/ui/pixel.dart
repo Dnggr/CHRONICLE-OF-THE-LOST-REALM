@@ -124,7 +124,7 @@ class Px {
         shape: Border.all(color: text, width: 2),
       ),
       dialogTheme: DialogThemeData(backgroundColor: page, shape: edge),
-      dividerTheme: DividerThemeData(color: text.withOpacity(0.25)),
+      dividerTheme: DividerThemeData(color: text.withValues(alpha: 0.25)),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(shape: square, elevation: 0),
       ),
@@ -193,8 +193,8 @@ class _PxPainter extends CustomPainter {
     }
 
     if (shadow > 0) {
-      notched(
-          body.shift(Offset(shadow, shadow)), Colors.black.withOpacity(0.35));
+      notched(body.shift(Offset(shadow, shadow)),
+          Colors.black.withValues(alpha: 0.35));
     }
     notched(body, border);
     notched(body.deflate(u), fill);

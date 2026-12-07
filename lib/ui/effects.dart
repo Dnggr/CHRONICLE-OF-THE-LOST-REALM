@@ -92,7 +92,7 @@ class _MotePainter extends CustomPainter {
     final r = Random(7);
     final w = size.width, h = size.height;
     void dot(double x, double y, double s, Color c, double alpha) {
-      paint.color = c.withOpacity((alpha * strength).clamp(0.0, 1.0));
+      paint.color = c.withValues(alpha: (alpha * strength).clamp(0.0, 1.0));
       // Snap to the pixel grid so motes step rather than slide.
       canvas.drawRect(
         Rect.fromLTWH((x / px).floor() * px, (y / px).floor() * px, s, s),
@@ -145,7 +145,7 @@ class _MotePainter extends CustomPainter {
         for (var i = 0; i < 60; i++) {
           final x0 = r.nextDouble() * (w + 80), y0 = r.nextDouble() * h;
           final y = (y0 + t * h * (10 + i % 4)) % h;
-          paint.color = c.withOpacity((0.30 * strength).clamp(0.0, 1.0));
+          paint.color = c.withValues(alpha: (0.30 * strength).clamp(0.0, 1.0));
           canvas.drawRect(
             Rect.fromLTWH(((x0 - y * 0.2) / px).floor() * px,
                 (y / px).floor() * px, px, px * 4),
@@ -249,7 +249,7 @@ class _ImpactState extends State<Impact> with TickerProviderStateMixin {
                           Colors.transparent,
                           Colors.transparent,
                           (live && !hurt ? Px.verdigris : Px.oxblood)
-                              .withOpacity(edge),
+                              .withValues(alpha: edge),
                         ],
                         stops: const [0, 0.7, 1],
                       ),
@@ -434,7 +434,7 @@ class SparkPainter extends CustomPainter {
       final x = origin.dx + cos(angle) * d;
       // Sparks fall as they fly.
       final y = origin.dy + sin(angle) * d + t * t * 26;
-      paint.color = (i % 3 == 0 ? Px.vellum : color).withOpacity(1 - t);
+      paint.color = (i % 3 == 0 ? Px.vellum : color).withValues(alpha: 1 - t);
       canvas.drawRect(
         Rect.fromLTWH((x / px).floor() * px, (y / px).floor() * px, px, px),
         paint,
@@ -475,7 +475,7 @@ class SlashPainter extends CustomPainter {
       final dir = leftward ? -1.0 : 1.0;
       final x = center.dx + cos(angle) * 30 * dir;
       final y = center.dy + sin(angle) * 34 + 10;
-      paint.color = color.withOpacity((1 - t) * 0.95);
+      paint.color = color.withValues(alpha: (1 - t) * 0.95);
       final thick = (f > 0.25 && f < 0.8) ? 2 * px : px;
       canvas.drawRect(
         Rect.fromLTWH((x / px).floor() * px, (y / px).floor() * px, thick, px),

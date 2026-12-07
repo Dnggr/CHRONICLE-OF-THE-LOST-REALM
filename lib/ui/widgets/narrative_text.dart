@@ -381,23 +381,20 @@ class _Illustration extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final path = 'assets/images/illustrations/$illustrationId.png';
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: Px.of(context).text, width: Px.unit),
-      ),
-      child: Image.asset(
-        path,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) => Container(
-          height: 180,
-          alignment: Alignment.center,
-          color: Px.of(context).panel,
-          child: Text(
-            '[ illustration: $illustrationId ]',
-            style: Px.body(12, Px.of(context).muted),
-          ),
-        ),
-      ),
+    // The frame is drawn only round a picture that loaded: a picture not
+    // drawn yet shows nothing at all, never a file name or an empty box.
+    return Image.asset(
+      path,
+      fit: BoxFit.cover,
+      frameBuilder: (context, child, frame, _) => frame == null
+          ? const SizedBox.shrink()
+          : DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border.all(color: Px.of(context).text, width: Px.unit),
+              ),
+              child: child,
+            ),
+      errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
     );
   }
 }

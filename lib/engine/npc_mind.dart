@@ -5,7 +5,17 @@ import '../models/world_history.dart';
 
 /// How someone talks when they notice something. One voice serves
 /// several people; the named people in [NpcMind.people] each have one.
-enum Temper { warm, gruff, formal, sly, soldier, young, scholar, healer, devout }
+enum Temper {
+  warm,
+  gruff,
+  formal,
+  sly,
+  soldier,
+  young,
+  scholar,
+  healer,
+  devout
+}
 
 /// The things a person can notice about the hero.
 enum Notice {
@@ -204,15 +214,17 @@ class NpcMind {
               met >= 1,
           Notice.legendary => hero.equipped.values
               .any((item) => Items.byName(item).rarity == Rarity.legendary),
-          Notice.infamous => rep('infamy') >= 4,
-          Notice.honoured => rep('honor') >= 5 && rep('infamy') < 4,
-          Notice.peoples => rep('commonfolk') >= 5,
-          Notice.trusts => trust >= 5,
-          Notice.distrusts => trust <= -3,
+          // Talk of your name comes from someone who knew you before it
+          // grew; a stranger saying "they cheer you" on first meeting
+          // read as the game talking, not the person.
+          Notice.infamous => rep('infamy') >= 4 && met >= 1,
+          Notice.honoured => rep('honor') >= 5 && rep('infamy') < 4 && met >= 1,
+          Notice.peoples => rep('commonfolk') >= 5 && met >= 1,
+          Notice.trusts => trust >= 5 && met >= 1,
+          Notice.distrusts => trust <= -3 && met >= 1,
           Notice.rich => hero.gold >= 70 && met >= 1,
           Notice.poor => hero.gold <= 1 && met >= 1,
-          Notice.longRoad =>
-            lastStep != null && hero.steps - lastStep >= 70,
+          Notice.longRoad => lastStep != null && hero.steps - lastStep >= 70,
         };
 
     for (final notice in _order) {
@@ -221,9 +233,8 @@ class NpcMind {
       if (text == null) continue;
       memory['said'] = [...said, notice.name];
       if (notice == Notice.legacy) hero.saidLegacy = true;
-      final dead = world.deceasedHeroes.isEmpty
-          ? ''
-          : world.deceasedHeroes.last.name;
+      final dead =
+          world.deceasedHeroes.isEmpty ? '' : world.deceasedHeroes.last.name;
       final legend = hero.equipped.values.firstWhere(
         (item) => Items.byName(item).rarity == Rarity.legendary,
         orElse: () => '',
@@ -305,7 +316,7 @@ class NpcMind {
       Notice.honoured:
           '{name} inclines their head, a precise and measured inch.|It is said you keep your word. I had it checked. It appears to be true, which is inconvenient for several people I know.',
       Notice.peoples:
-          '{name} glances toward the window and the noise below it.|They cheer you in the lower streets. Do be careful. A crowd is a loan, and the terms are never read aloud.',
+          '{name} glances toward the noise of the street.|They cheer you in the lower streets. Do be careful. A crowd is a loan, and the terms are never read aloud.',
       Notice.legendary:
           '{name} has noticed the {legend}, and has decided to let you see that it was noticed.|There are three accounts of how that was lost. I look forward to learning which of them you have made false.',
       Notice.rich:

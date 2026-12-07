@@ -76,6 +76,13 @@ class Battle {
   /// "Halla Wend, Reckoner" is "Halla Wend" in the telling.
   String get _foe => enemy.name.split(',').first;
 
+  /// Enemy damage in data is written on a small scale; heroes have 100
+  /// health. At 1x a bandit landing every blow took a fifth of it, so no
+  /// early fight could threaten anyone. Tuned by simulating 3000 fights
+  /// per enemy: at 2x a bandit costs about a fifth of a hero's blood, a
+  /// guard a third, and the Legion can kill.
+  static double damageScale = 2.0;
+
   int _d(int sides) => _random.nextInt(sides) + 1;
   int _mod(String attribute) =>
       attributeModifier(hero.attributes[attribute] ?? 10);
@@ -217,7 +224,7 @@ class Battle {
       if (total >= defense) {
         var damage = enemy.minDamage +
             _random.nextInt(enemy.maxDamage - enemy.minDamage + 1);
-        damage = (damage * scale).round();
+        damage = (damage * scale * damageScale).round();
         if (guarded) damage = (damage / 2).ceil();
         damage = max(1, damage);
         hero.healthCurrent = max(0, hero.healthCurrent - damage);

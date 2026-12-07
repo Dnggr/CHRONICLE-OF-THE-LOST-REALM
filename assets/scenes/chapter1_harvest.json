@@ -323,6 +323,17 @@
         }
       },
       {
+        "id": "give_labour",
+        "label": "Offer her a week of your hands instead of coin",
+        "outcomeSuccessNode": "chapter1_harvest_end",
+        "effects": {
+          "npc.mira_talbot.trust": 3,
+          "reputation.commonfolk": 1,
+          "run_history": "Gave Mira Talbot a week of work when there was no coin left to give"
+        },
+        "aftermath": "A week of it: lifting, carting, burning the worst of the rows so the rest might live. It does not save the farm. It buys the farm a winter, and Mira stops saying thank you around the third day and starts saying pass me that, which is better."
+      },
+      {
         "id": "cant_afford_it",
         "label": "Tell her honestly you can't afford to help further",
         "outcomeSuccessNode": "chapter1_harvest_end",

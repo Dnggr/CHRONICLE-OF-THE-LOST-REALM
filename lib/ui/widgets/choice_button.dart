@@ -25,6 +25,9 @@ class ChoiceButton extends StatelessWidget {
   /// Attribute rolled against, if this choice is a stat check.
   final String? check;
 
+  /// The hero's chance of passing [check], 0-100, shown before choosing.
+  final int? chance;
+
   const ChoiceButton({
     super.key,
     required this.label,
@@ -34,6 +37,7 @@ class ChoiceButton extends StatelessWidget {
     this.isDimmed = false,
     this.danger = false,
     this.check,
+    this.chance,
   });
 
   @override
@@ -80,9 +84,9 @@ class ChoiceButton extends StatelessWidget {
                                   color: isChosen ? Px.ink : Px.gold),
                               const SizedBox(width: 6),
                               Text(
-                                'ROLL ${check!.substring(0, 3).toUpperCase()}',
-                                style: Px.title(
-                                    9, isChosen ? Px.ink : c.muted),
+                                'ROLL ${check!.substring(0, 3).toUpperCase()}'
+                                '${chance == null ? '' : ' · $chance%'}',
+                                style: Px.title(9, isChosen ? Px.ink : c.muted),
                               ),
                             ],
                           ),
@@ -107,7 +111,6 @@ class ChoiceButton extends StatelessWidget {
     );
   }
 }
-
 
 /// The marker on a dangerous choice: a red block with a slow pulse.
 class _Beat extends StatefulWidget {
@@ -145,8 +148,8 @@ class _BeatState extends State<_Beat> with SingleTickerProviderStateMixin {
           builder: (context, _) => Container(
             width: 10,
             height: 10,
-            color: Color.lerp(Px.oxblood, const Color(0xFFE0564A),
-                _c.value > 0.5 ? 1 : 0),
+            color: Color.lerp(
+                Px.oxblood, const Color(0xFFE0564A), _c.value > 0.5 ? 1 : 0),
           ),
         ),
       );

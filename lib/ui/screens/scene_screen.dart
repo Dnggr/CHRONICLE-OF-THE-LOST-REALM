@@ -407,6 +407,7 @@ class _ChoiceList extends StatelessWidget {
               preview: choice.preview,
               danger: choice.isFatal || choice.battle != null,
               check: choice.hasStatCheck ? choice.requiredAttribute : null,
+              chance: _chance(controller, choice),
               onTap: entry.chosenLabel != null
                   ? null
                   : () => controller.selectChoice(choice),
@@ -884,4 +885,17 @@ class _BottomNav extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The hero's odds on a stat check: a d20 plus the attribute's modifier
+/// must reach the difficulty, so the chance is in steps of 5%.
+int? _chance(GameController controller, SceneChoice choice) {
+  final hero = controller.character;
+  final attribute = choice.requiredAttribute;
+  final dc = choice.difficultyClass;
+  if (!choice.hasStatCheck || hero == null || attribute == null || dc == null) {
+    return null;
+  }
+  final need = dc - attributeModifier(hero.attributes[attribute] ?? 10);
+  return ((21 - need) * 5).clamp(0, 100);
 }

@@ -165,6 +165,15 @@ class Fighter {
 
 const _person = Fighter(
     _personStand, _personBreathe, _personWindup, _personStrike, _personHurt);
+const _dagger = Fighter(
+    _daggerStand, _daggerBreathe, _daggerWindup, _daggerStrike, _daggerHurt);
+const _axe = Fighter(_axeStand, _axeBreathe, _axeWindup, _axeStrike, _axeHurt);
+const _spear =
+    Fighter(_spearStand, _spearBreathe, _spearWindup, _spearStrike, _spearHurt);
+const _helmed = Fighter(
+    _helmedStand, _helmedBreathe, _helmedWindup, _helmedStrike, _helmedHurt);
+const _hooded = Fighter(
+    _hoodedStand, _hoodedBreathe, _hoodedWindup, _hoodedStrike, _hoodedHurt);
 const _beast =
     Fighter(_beastStand, _beastBreathe, _beastWindup, _beastStrike, _beastHurt);
 
@@ -201,17 +210,17 @@ class Fighters {
       .recolor(_dress(helm: 'o', coat: 'g', trim: 'y', legs: 'B', blade: 'w'));
 
   static final byEnemy = <String, Fighter>{
-    'cutpurse': _person.recolor(
+    'cutpurse': _dagger.recolor(
         _dress(helm: 'O', coat: 's', trim: 'o', legs: 'o', blade: 'e')),
-    'bandit': _person.recolor(
+    'bandit': _axe.recolor(
         _dress(helm: 'K', coat: 'o', trim: 'r', legs: 'O', blade: 'E')),
-    'caravan_guard': _person.recolor(
+    'caravan_guard': _spear.recolor(
         _dress(helm: 'e', coat: 'b', trim: 'y', legs: 'B', blade: 'w')),
-    'deserter': _person.recolor(
+    'deserter': _helmed.recolor(
         _dress(helm: 'e', coat: 'e', trim: 'K', legs: 'K', blade: 'E')),
-    'sea_raider': _person.recolor(
+    'sea_raider': _axe.recolor(
         _dress(helm: 'r', coat: 'B', trim: 'R', legs: 'm', blade: 'E')),
-    'legion_soldier': _person.recolor(_dress(
+    'legion_soldier': _spear.recolor(_dress(
         helm: 'K',
         coat: 'K',
         trim: 'm',
@@ -220,7 +229,7 @@ class Fighters {
         blade: 'm',
         haft: 'K',
         skin: 'e')),
-    'reckoner': _person.recolor(
+    'reckoner': _hooded.recolor(
         _dress(helm: 'm', coat: 'B', trim: 'y', legs: 'K', blade: 'w')),
     'wolf': _beast.recolor(_pelt('e', 'K', 'y')),
     'blight_hound': _beast.recolor(_pelt('E', 'e', 'w')),

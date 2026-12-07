@@ -956,3 +956,24 @@ summaries, not private or verbatim chat transcripts.
   `AppSettings`.
 - Claude cannot listen to the audio: it was checked by spectrogram only.
   The user should judge the mix and the melodies by ear.
+
+## 2026-12-07 — Playtest bug fixes
+
+- From Claude's own browser playthrough (Civilian, prologue to Arc II):
+  - Missing pictures (5 scenes name undrawn ones: king_honors_hero,
+    outskirt_village, ruined_watchtower, old_ferrick_stall,
+    tollkeeper_roadblock) now show nothing, not "[ illustration: id ]".
+    The user may draw them.
+  - NPC reputation remarks (infamous/honoured/peoples/trusts/distrusts)
+    now need a prior meeting (`lib/engine/npc_mind.dart`).
+  - `Battle.damageScale = 2.0` (`lib/engine/battle.dart`): fights were
+    harmless (bandit ~9 of 100 health). Simulated 3000 fights per enemy;
+    playthrough battle deaths now 2-18% of runs by origin.
+    Observation, not fixed: the "careful" guard-then-strike policy barely
+    beats strike-spam in the sims; guarding may need to pay more.
+  - Stat-check buttons show the success chance ("ROLL STR · 55%").
+  - `chapter1_harvest_mira_intervention` gained a no-gold choice (a week
+    of work); a broke hero had a single forced option.
+  - Not a bug: battle choices use the red danger marker, not ">".
+  - Unconfirmed: the dropped first letter of a typed name looked like a
+    browser-automation artefact; the background playtest re-checks it.

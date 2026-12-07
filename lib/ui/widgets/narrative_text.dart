@@ -162,7 +162,11 @@ class NarrativeText extends StatelessWidget {
       }
       spans.add(TextSpan(
         text: match.group(1),
-        style: baseStyle.copyWith(fontStyle: FontStyle.italic),
+        // Emphasis inside an italic line (all speech) stands upright.
+        style: baseStyle.copyWith(
+            fontStyle: baseStyle.fontStyle == FontStyle.italic
+                ? FontStyle.normal
+                : FontStyle.italic),
       ));
       cursor = match.end;
     }

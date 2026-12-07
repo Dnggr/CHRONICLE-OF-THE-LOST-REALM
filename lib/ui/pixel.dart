@@ -39,12 +39,12 @@ class Px {
           );
   }
 
-  /// Headings and labels: Jersey 10. Prose and everything else: Jersey 15,
-  /// a rounder cut of the same console-era face that stays readable across
-  /// long passages. Jersey runs small and narrow, so sizes are scaled up to
-  /// keep the sizes used across the screens meaning what they did.
-  static const _titleScale = 1.2;
-  static const _bodyScale = 1.2;
+  /// Headings and labels: Cinzel, carved-inscription capitals. Prose and
+  /// everything else: Alegreya, a book face made for long reading. (The
+  /// pixel fonts were hard to read; the user asked for a plain one.)
+  /// Alegreya runs small for its size, so it is scaled up a little.
+  static const _titleScale = 0.95;
+  static const _bodyScale = 1.08;
 
   static TextStyle title(double size, Color color) =>
       titleFace(fontSize: size, color: color, height: 1.15);
@@ -66,13 +66,13 @@ class Px {
     double? height,
     double? letterSpacing,
   }) =>
-      GoogleFonts.jersey10(
+      GoogleFonts.cinzel(
         fontSize: fontSize == null ? null : fontSize * _titleScale,
         color: color,
         fontWeight: fontWeight,
         fontStyle: fontStyle,
         height: height,
-        letterSpacing: letterSpacing ?? 0.6,
+        letterSpacing: letterSpacing ?? 0.4,
       );
 
   static TextStyle bodyFace({
@@ -83,13 +83,13 @@ class Px {
     double? height,
     double? letterSpacing,
   }) =>
-      GoogleFonts.jersey15(
+      GoogleFonts.alegreya(
         fontSize: fontSize == null ? null : fontSize * _bodyScale,
         color: color,
         fontWeight: fontWeight,
         fontStyle: fontStyle,
         height: height,
-        letterSpacing: letterSpacing ?? 0.3,
+        letterSpacing: letterSpacing ?? 0.1,
       );
 
   static ThemeData theme({required bool dark}) {
@@ -111,7 +111,7 @@ class Px {
     final edge = Border.all(color: text, width: unit);
     const square = RoundedRectangleBorder();
     return base.copyWith(
-      textTheme: GoogleFonts.jersey15TextTheme(base.textTheme),
+      textTheme: GoogleFonts.alegreyaTextTheme(base.textTheme),
       appBarTheme: AppBarTheme(
         backgroundColor: panel,
         foregroundColor: text,

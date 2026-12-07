@@ -2395,7 +2395,7 @@ def ferrick_cart(s):
     box((4.1, 1.7, 2.6), (0.5, 0.5, 0.05), wood, bevel=0)  # a chair, legs up
     for dx, dy in ((-0.2, -0.2), (0.2, -0.2), (-0.2, 0.2), (0.2, 0.2)):
         box((4.1 + dx, 1.7 + dy, 2.85), (0.05, 0.05, 0.5), wood, bevel=0)
-    body(3.95, 0.95, 1.55, (0.55, 0.5, 0.36), hair=(0.85, 0.83, 0.8), z=0.55)  # Ferrick, sitting high
+    body(3.95, 0.95, 1.55, (0.3, 0.42, 0.3), hair=(0.92, 0.9, 0.86), z=0.55)  # Ferrick, sitting high
     box((1.0, 0.6, 0.4), (0.1, 0.9, 0.8), wood, rot=(0.5, 0, 0))  # the cart shafts down
     for a, c in ((0.0, DRAB[2]), (2.3, DRAB[4])):
         person(-9 + a, 6.5, c, h=1.6)
@@ -2404,7 +2404,7 @@ def ferrick_cart(s):
     for i in range(4):
         cloud(-70 + i * 46, 220, 80 + (i % 2) * 20, 10, (1, 0.95, 0.88), emit=0.7)
     haze(0.005, (1.0, 0.9, 0.75), size=260)
-    camera(s, (0.5, -8.5, 2.2), (2.8, 3, 2.0), lens=30)
+    camera(s, (2.0, -5.6, 2.0), (3.2, 2, 2.1), lens=30)
 
 
 def tollkeeper_road(s):
@@ -2431,12 +2431,158 @@ def tollkeeper_road(s):
     box((-1.3, 5.0, 1.0), (0.12, 0.12, 1.9), bark)  # a post with a lantern, his toll booth
     box((-1.3, 5.0, 2.0), (0.3, 0.3, 0.35), [mat((0.2, 0.18, 0.12))])
     lamp((-1.3, 4.8, 2.0), (1.0, 0.7, 0.35), 40, 0.1)
-    foliage((3.6, -4.0, 0.5), (1.2, 0.5, 0.3), 16, 0.6, leaf)
-    figure(-1.8, -4.6, HERO, h=1.4)
+    figure(-1.3, -0.6, HERO, h=1.6)
     for i in range(4):
         cloud(-70 + i * 46, 220, 80 + (i % 2) * 20, 11, (1, 1, 1), emit=0.7)
     haze(0.006, (0.85, 0.9, 0.95), size=260)
-    camera(s, (-0.4, -8, 1.9), (0.3, 5, 2.0), lens=32)
+    camera(s, (0.2, -4.0, 1.9), (0.1, 5, 1.9), lens=32)
+
+
+def civilian_morning(s):
+    """Civilian: Aldenmoor before light, everyone awake and pretending not."""
+    countryside(s, 'predawn')
+    bark, leaf = shades(BARK, grain=0.4), shades((0.08, 0.26, 0.08), n=8, spread=0.45)
+    plaster, thatch = shades((0.66, 0.58, 0.46), grain=0.2), shades((0.46, 0.36, 0.18), grain=0.3)
+    wood = shades((0.32, 0.2, 0.11), grain=0.4)
+    meadow((0.12, 0.2, 0.09), area=(-30, 30, -13, 40), n=11000)
+    house(0, 6, 6.5, 4.5, 2.8, plaster, thatch, lit=True)
+    window(-2.0, 3.7, 1.5)
+    for x in range(-14, 15, 2):
+        if abs(x) > 1:
+            box((x, 0.6, 0.6), (0.12, 0.12, 1.0), wood, rot=(random.uniform(-0.1, 0.1), 0, 0))
+    box((-8, 0.6, 0.85), (12.2, 0.07, 0.1), wood)
+    box((8, 0.6, 0.85), (12.2, 0.07, 0.1), wood)
+    box((-1.6, 3.3, 0.3), (0.55, 0.35, 0.6), [mat((0.36, 0.24, 0.12))])  # the pack, packed
+    for x in range(-12, 13, 3):  # stooks from last season, far rows
+        tent(x + 0.5, 16 + (x % 2) * 2, shades((0.6, 0.48, 0.2)), r=0.7, h=1.3)
+    tree(-9, 8, 7, bark, leaf)
+    tree(10, 10, 8, bark, leaf)
+    for i in range(3):  # the well
+        bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.7, depth=0.3, location=(6, 2.5, 0.2 + i * 0.3))
+        bpy.context.object.data.materials.append(random.choice(plaster))
+    strip(0, -14, -0.6, 3.6, 0.9, 0.7, mat((0.36, 0.3, 0.22), grain=0.3))
+    figure(-0.5, -2.8, HERO, h=1.6, staff=False)
+    disk((60, 250, 8), 10, (1.0, 0.8, 0.6), 6)
+    for i in range(4):
+        cloud(-70 + i * 46, 220, 60 + (i % 2) * 24, 10, (1.0, 0.72, 0.58), emit=0.7)
+    haze(0.005, (1.0, 0.82, 0.72), size=260)
+    camera(s, (0, -11, 2.2), (0, 6, 2.6), lens=30)
+
+
+def rhosyn_roof(s):
+    """Rhosyn on the ridge of the hedge-inn, losing an argument with a
+    hornets' nest; the innkeeper below with his arms folded."""
+    countryside(s, 'day')
+    bark, leaf = shades(BARK, grain=0.4), shades((0.08, 0.3, 0.08), n=8, spread=0.45)
+    plaster, thatch = shades((0.72, 0.66, 0.54), grain=0.2), shades((0.55, 0.43, 0.2), grain=0.3)
+    ground(shades((0.4, 0.34, 0.24), n=1, grain=0.15, scale=40), bumps=0.05)
+    house(0, 6, 7, 5, 3.0, plaster, thatch, lit=False)
+    person(-0.8, 6.0, (0.42, 0.26, 0.14), h=1.6, hair=(0.75, 0.2, 0.08), z=5.85)  # Rhosyn on the ridge
+    blob((1.7, 3.05, 2.45), 0.55, shades((0.62, 0.6, 0.56), grain=0.3), squash=1.35)  # the nest
+    box((2.6, 3.0, 1.6), (0.05, 0.6, 0.45), [mat((0.6, 0.5, 0.3))], bevel=0)  # the inn sign
+    person(3.4, 0.4, (0.5, 0.48, 0.44), h=1.8)  # the innkeeper, arms folded
+    box((-4.2, 2.0, 1.5), (0.1, 0.1, 3.0), shades((0.3, 0.2, 0.1)), rot=(0, 0.35, 0), bevel=0)  # her ladder
+    for x in range(-14, 15, 2):  # the hedge
+        if abs(x) > 6:
+            foliage((x, 4 + (x % 3), 0.8), (1.0, 0.7, 0.6), 10, 0.6, leaf)
+    tree(-11, 12, 8, bark, leaf)
+    tree(12, 13, 9, bark, leaf)
+    figure(-2.8, -2.6, HERO, h=1.6)
+    for i in range(4):
+        cloud(-70 + i * 46, 220, 80 + (i % 2) * 20, 11, (1, 1, 1), emit=0.7)
+    haze(0.004, (0.9, 0.92, 0.95), size=260)
+    camera(s, (-1, -10, 2.4), (0.3, 6, 3.6), lens=30)
+
+
+def orin_hospital(s):
+    """Orin's hospital: a wagon tilt between two carts, a door on two
+    barrels for a table, and a carter's thumb."""
+    countryside(s, 'grey')
+    wood = shades((0.34, 0.22, 0.12), grain=0.4)
+    canvas = shades((0.72, 0.68, 0.58), grain=0.2)
+    meadow((0.16, 0.24, 0.1), area=(-30, 30, -13, 40), n=9000)
+    wagon(-3.4, 4.5, wood, canvas)
+    wagon(3.4, 4.5, wood, canvas)
+    box((0, 4.0, 2.5), (5.6, 3.2, 0.05), canvas, rot=(0.08, 0, 0), bevel=0)  # the tilt between them
+    for x in (-2.6, 2.6):
+        box((x, 2.5, 1.2), (0.08, 0.08, 2.4), wood, bevel=0)
+    for x in (-0.8, 0.8):  # two barrels and a door
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.32, depth=0.8, location=(x, 1.6, 0.4))
+        bpy.context.object.data.materials.append(random.choice(wood))
+    box((0, 1.6, 0.84), (2.2, 0.95, 0.07), wood)
+    person(0.1, 2.4, (0.8, 0.8, 0.82), h=1.75, hair=(0.05, 0.04, 0.04))  # Orin, in his white
+    person(1.7, 1.2, DRAB[0], h=1.15)  # the carter on the cask
+    for x in (-1.6, -0.4, 0.8):  # those lying under the tilt
+        blob((x, 5.0, 0.35), 0.5, shades((0.5, 0.44, 0.36)), squash=0.5)
+    for i in range(3):  # the well, uphill
+        bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.7, depth=0.3, location=(9, 13, 1.2 + i * 0.3))
+        bpy.context.object.data.materials.append(random.choice(shades((0.5, 0.48, 0.42))))
+    figure(-3.4, -2.4, HERO, h=1.6)
+    for i in range(5):
+        cloud(-80 + i * 40, 200, 80 + (i % 2) * 16, 13, (0.7, 0.72, 0.72))
+    haze(0.006, (0.86, 0.88, 0.86), size=260)
+    camera(s, (-1.2, -8, 2.1), (0.2, 3, 1.5), lens=30)
+
+
+def yeva_market(s):
+    """The Salt Road market waking from the centre out, and road-bread on
+    the shared stone by the gate."""
+    countryside(s, 'gold')
+    plaster, roof = shades((0.66, 0.56, 0.42), grain=0.25), shades((0.42, 0.2, 0.14), grain=0.3)
+    wood = shades((0.36, 0.22, 0.12), grain=0.4)
+    ground(shades((0.48, 0.42, 0.34), n=1, grain=0.15, scale=40), bumps=0.05)
+    awnings = [shades(c, n=2) for c in ((0.6, 0.18, 0.14), (0.2, 0.36, 0.5), (0.7, 0.58, 0.2), (0.3, 0.45, 0.28))]
+    for i, x in enumerate((-9, -5.5, -2, 2, 5.5, 9)):  # stalls
+        y = 5 + (i % 2) * 1.2
+        table(x, y, 2.6, 1.1, wood, h=0.9)
+        box((x, y - 0.3, 2.2), (2.9, 1.6, 0.06), awnings[i % 4], rot=(0.3, 0, 0), bevel=0)
+        for dx in (-1.2, 1.2):
+            box((x + dx, y + 0.4, 1.1), (0.08, 0.08, 2.2), wood, bevel=0)
+        for k in range(3):
+            blob((x - 0.8 + k * 0.8, y, 1.05), 0.22, shades((0.75, 0.55, 0.28)), squash=0.7)
+        person(x + 0.3, y + 1.0, random.choice(DRAB), h=1.6)
+    for x in range(-14, 15, 5):
+        hut(x, 14, 0, 4.6, 4, random.uniform(3.4, 5), plaster, roof, lit=random.random() < 0.5)
+    for x in (-2.2, 2.2):  # the gate
+        box((x, -0.8, 1.9), (0.8, 0.8, 3.8), shades((0.5, 0.46, 0.4), grain=0.3))
+    box((0, -0.8, 4.0), (5.2, 0.9, 0.5), shades((0.5, 0.46, 0.4), grain=0.3))
+    blob((3.6, -1.6, 0.35), 0.6, shades((0.55, 0.52, 0.46), grain=0.3), squash=0.6)  # the shared stone
+    for k in range(5):  # road-bread
+        ball((3.3 + (k % 3) * 0.25, -1.7 + (k // 3) * 0.2, 0.72), 0.08, mat((0.8, 0.6, 0.3)))
+    person(-1.0, 1.0, (0.55, 0.36, 0.2), h=1.7, hair=(0.3, 0.16, 0.07), skirt=True)  # Yeva
+    figure(1.4, -3.4, HERO, h=1.6)
+    disk((-60, 250, 30), 10, (1.0, 0.9, 0.7), 8)
+    for i in range(4):
+        cloud(-70 + i * 46, 220, 80 + (i % 2) * 20, 10, (1, 0.92, 0.82), emit=0.7)
+    haze(0.005, (1.0, 0.9, 0.78), size=260)
+    camera(s, (0.3, -9, 2.2), (0, 6, 2.2), lens=30)
+
+
+def wanted_notice(s):
+    """A notice on good paper nailed to a post: your height, your coat,
+    the shoulder you carry your pack on."""
+    countryside(s, 'grey')
+    bark, leaf = shades(BARK, grain=0.4), shades((0.08, 0.26, 0.08), n=8, spread=0.45)
+    meadow((0.14, 0.22, 0.1), area=(-30, 30, -13, 40), n=9000)
+    strip(-2, -14, 3, 50, 1.2, 0.8, mat((0.4, 0.33, 0.24), grain=0.3))
+    box((0, 0, 1.3), (0.22, 0.22, 2.6), shades((0.3, 0.2, 0.11), grain=0.4))  # the post
+    box((0, -0.13, 1.75), (0.62, 0.02, 0.82), [mat((0.92, 0.88, 0.76))], bevel=0)  # the paper
+    ink = mat((0.12, 0.1, 0.1))
+    box((0, -0.145, 2.07), (0.42, 0.01, 0.06), [ink], bevel=0)  # SOUGHT
+    box((-0.1, -0.145, 1.82), (0.22, 0.01, 0.26), [mat((0.55, 0.5, 0.44))], bevel=0)  # a likeness, poor
+    for k in range(6):
+        box((0.12 if k < 3 else 0, -0.145, 1.86 - k * 0.07), (0.2 if k < 3 else 0.46, 0.01, 0.018), [ink], bevel=0)
+    for z in (2.13, 1.37):
+        ball((0, -0.15, z), 0.02, mat((0.3, 0.3, 0.32), rough=0.4))  # nails
+    for x, y in ((-8, 10), (7, 14), (-14, 20), (14, 9)):
+        tree(x, y, 7, bark, leaf)
+    for x in (-5, 4, 9):
+        house(x, 26, 5, 4, 2.6, shades((0.6, 0.55, 0.46)), shades((0.45, 0.34, 0.2)), lit=False)
+    figure(0.9, -1.2, HERO, h=1.7)
+    for i in range(5):
+        cloud(-80 + i * 40, 200, 80 + (i % 2) * 16, 13, (0.7, 0.72, 0.72))
+    haze(0.006, (0.86, 0.88, 0.86), size=260)
+    camera(s, (-0.6, -3.4, 1.8), (0.4, 1, 1.6), lens=30)
 
 
 SETS = {
@@ -2506,6 +2652,11 @@ SETS = {
     'wanderer_intro_03': sick_field,
     'wanderer_intro_06': ferrick_cart,
     'wanderer_intro_09': tollkeeper_road,
+    'civilian_intro_01': civilian_morning,
+    'harem_rhosyn_meet': rhosyn_roof,
+    'love_orin_1': orin_hospital,
+    'salt_road_yeva_market': yeva_market,
+    'rep_notice': wanted_notice,
 }
 
 SHOTS = {
@@ -2531,6 +2682,8 @@ SHOTS = {
     'origin_orc_border': 'left', 'origin_demon_name': 'dutch', 'origin_civilian_table': 'close',
     'mira_return_home': 'right', 'salt_road_petra_roof': 'eye',
     'wanderer_intro_03': 'eye', 'wanderer_intro_06': 'eye', 'wanderer_intro_09': 'eye',
+    'civilian_intro_01': 'eye', 'harem_rhosyn_meet': 'eye', 'love_orin_1': 'eye',
+    'salt_road_yeva_market': 'eye', 'rep_notice': 'eye',
 }
 
 import json

@@ -3,16 +3,16 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'pixel.dart';
 
-/// How a person's spoken lines look: every voice is a pixel face chosen
+/// How a person's spoken lines look: every voice is a readable face chosen
 /// for who they are. Narration and anyone unlisted speak in [Voice.common].
 enum Voice {
-  /// Court and crown: pixel blackletter.
+  /// Court and crown: an elegant court hand.
   noble,
 
-  /// Temple, sea-priests and seers: pixel calligraphy.
+  /// Temple, sea-priests and seers: old printed scripture.
   sacred,
 
-  /// Soldiers, raiders and hard women and men: blunt capitals.
+  /// Soldiers, raiders and hard women and men: a blunt slab.
   rough,
 
   /// Children and the very young: round and friendly.
@@ -21,7 +21,7 @@ enum Voice {
   /// Clerks, record-keepers, the precise: a typewriter hand.
   scholar,
 
-  /// The dead and what speaks through them: a cold scanline face.
+  /// The dead and what speaks through them: cold carved capitals.
   eerie,
 
   /// Everyone else.
@@ -66,29 +66,43 @@ class Voices {
   static Voice of(String speaker) => _bySpeaker[speaker] ?? Voice.common;
 
   /// A spoken line at roughly the visual size [size] gives in the
-  /// common voice; each face is scaled so they read alike.
+  /// common voice; each face is scaled so they read alike. Every voice is
+  /// set in italics, so speech leans away from the narration around it.
   static TextStyle line(Voice voice, double size, Color color) {
+    const tilt = FontStyle.italic;
     switch (voice) {
-      case Voice.noble:
-        return GoogleFonts.jacquard12(
-            fontSize: size * 1.3, color: color, height: 1.3);
-      case Voice.sacred:
-        return GoogleFonts.jacquardaBastarda9(
-            fontSize: size * 1.1, color: color, height: 1.45);
-      case Voice.rough:
-        return GoogleFonts.silkscreen(
-            fontSize: size * 0.82, color: color, height: 1.5);
-      case Voice.young:
-        return GoogleFonts.pixelifySans(
-            fontSize: size * 1.02, color: color, height: 1.45);
-      case Voice.scholar:
-        return GoogleFonts.vt323(
-            fontSize: size * 1.3, color: color, height: 1.2);
-      case Voice.eerie:
-        return GoogleFonts.sixtyfour(
-            fontSize: size * 0.68, color: color, height: 1.7);
+      case Voice.noble: // a court hand: Cormorant Garamond
+        return GoogleFonts.cormorantGaramond(
+            fontSize: size * 1.18,
+            color: color,
+            height: 1.35,
+            fontWeight: FontWeight.w600,
+            fontStyle: tilt);
+      case Voice.sacred: // old print, like a psalter: IM Fell English
+        return GoogleFonts.imFellEnglish(
+            fontSize: size * 1.08, color: color, height: 1.45, fontStyle: tilt);
+      case Voice.rough: // a sturdy slab: Bitter
+        return GoogleFonts.bitter(
+            fontSize: size * 0.95,
+            color: color,
+            height: 1.5,
+            fontWeight: FontWeight.w500,
+            fontStyle: tilt);
+      case Voice.young: // round and quick: Nunito
+        return GoogleFonts.nunito(
+            fontSize: size * 1.0,
+            color: color,
+            height: 1.5,
+            fontWeight: FontWeight.w500,
+            fontStyle: tilt);
+      case Voice.scholar: // the clerk's typewriter: Courier Prime
+        return GoogleFonts.courierPrime(
+            fontSize: size * 0.95, color: color, height: 1.5, fontStyle: tilt);
+      case Voice.eerie: // an inscription that talks: Cinzel Decorative
+        return GoogleFonts.cinzelDecorative(
+            fontSize: size * 0.92, color: color, height: 1.55, fontStyle: tilt);
       case Voice.common:
-        return Px.body(size, color, height: 1.45);
+        return Px.body(size, color, height: 1.45).copyWith(fontStyle: tilt);
     }
   }
 }

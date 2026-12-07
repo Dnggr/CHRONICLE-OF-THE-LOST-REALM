@@ -95,6 +95,7 @@ CHORDS = {
     'E': ['E', 'G#', 'B'], 'Dm': ['D', 'F', 'A'], 'Em': ['E', 'G', 'B'], 'D': ['D', 'F#', 'A'],
     'B': ['B', 'D#', 'F#'], 'Cm': ['C', 'Eb', 'G'], 'Ab': ['Ab', 'C', 'Eb'], 'Fm': ['F', 'Ab', 'C'],
     'G7': ['G', 'B', 'F'], 'Db': ['Db', 'F', 'Ab'], 'Bdim': ['B', 'D', 'F'], 'Bb': ['Bb', 'D', 'F'],
+    'A': ['A', 'C#', 'E'],
 }
 
 
@@ -238,6 +239,45 @@ BATTLE = dict(  # Steel on the Road: E minor, fast.
     bass=[(0, .5), (1, .5)] * 4, bass_vol=0.28, drums='k.h.s.h.k.k.s.hh', drum_step=0.25,
     cutoff=6000, vib=0.004, legato=0.85,
 )
+# Second sections. Each loop was one tune played twice (25-53 s), which
+# wears thin over an evening's reading; now most run A A' B A, with a
+# B section that leaves the home chord and comes back to it.
+B_SECTIONS = {
+    'menu': (['F', 'G', 'Em', 'Am', 'Dm', 'G', 'C', 'E'],
+             'A4:1 C5:1 F5:2 G5:1.5 F5:.5 D5:2 E5:1 G5:1 B5:2 A5:3 r:1 '
+             'F5:1.5 E5:.5 D5:1 A4:1 B4:1 D5:1 G5:1 F5:1 E5:2 G5:1 C6:1 B5:2 G#5:1 E5:1'),
+    'road': (['F', 'C', 'G', 'Dm', 'Bb', 'F', 'G', 'A'],
+             'A5:1 C6:1 A5:.5 G5:.5 F5:1 E5:1 G5:1 C5:2 D5:.5 E5:.5 G5:1 B5:1 A5:.5 G5:.5 '
+             'F5:1.5 E5:.5 D5:2 D5:1 F5:1 Bb5:1 A5:.5 G5:.5 A5:1.5 G5:.5 F5:1 C5:1 '
+             'B4:1 D5:1 G5:1 B5:1 A5:1 E5:.5 C#5:.5 A4:1 r:1'),
+    'hearth': (['C', 'D', 'Em', 'Em', 'C', 'Am', 'D', 'D'],
+               'E5:1 G5:1 C6:1.5 B5:.5 A5:2 F#5:1 D5:1 E5:1 G5:1 B5:1 G5:1 E5:3 r:1 '
+               'C5:1 E5:1 G5:1 E5:1 A5:1.5 G5:.5 E5:1 C5:1 D5:1 F#5:1 A5:1 C6:1 B5:1 A5:1 F#5:2'),
+    'battle': (['Am', 'Em', 'Am', 'B', 'C', 'D', 'B', 'B'],
+               'A5:.5 A5:.5 C6:.5 A5:.5 E6:1 C6:1 B5:.5 G5:.5 E5:.5 G5:.5 B5:2 '
+               'C6:.5 B5:.5 A5:.5 E5:.5 A5:1 C6:1 B5:1 A5:.5 F#5:.5 D#5:2 '
+               'E5:.5 G5:.5 C6:.5 G5:.5 E6:1 D6:1 F#5:.5 A5:.5 D6:.5 A5:.5 F#6:1 E6:1 '
+               'D#6:1 B5:1 F#5:1 B5:1 D#6:.5 E6:.5 F#6:1 B5:2'),
+    'dread': (['Ab', 'Fm', 'Cm', 'G7', 'Ab', 'Db', 'G7', 'G7'],
+              'C5:2 Eb5:1 C5:1 Ab4:3 r:1 G4:2 Eb4:1 G4:1 F4:2 D4:2 '
+              'Eb5:2 r:1 C5:1 Db5:3 F4:1 G4:2 B3:1 D4:1 F4:3 r:1'),
+}
+
+
+def with_b(spec, name):
+    """A A' (+ B) (+ A again): the chord list and melody passes grow
+    together, one 8-bar pass per melody line."""
+    chords, melody = B_SECTIONS[name]
+    first = spec['chords'][:8]
+    leads = list(spec['lead'])
+    if len(leads) == 1:  # dread: A then B
+        return dict(spec, chords=spec['chords'] + chords, lead=leads + [melody])
+    return dict(spec, chords=spec['chords'] + chords + first, lead=leads + [melody, leads[0]])
+
+
+for _name, _spec in (('menu', MENU), ('road', ROAD), ('hearth', HEARTH), ('battle', BATTLE), ('dread', DREAD)):
+    _spec.update(with_b(_spec, _name))
+
 TRACKS = {'menu': MENU, 'road': ROAD, 'hearth': HEARTH, 'dread': DREAD, 'battle': BATTLE}
 
 

@@ -1052,3 +1052,24 @@ summaries, not private or verbatim chat transcripts.
   from browser automation (first keypress focused the field); the name
   field is a plain TextField and the background playtest typed a full
   name fine.
+
+## 2026-12-07 — Readable fonts, italic speech, longer music, more pictures
+
+- Fonts: the user found the pixel fonts hard to read and asked for a
+  non-pixel one, and for dialogue to be "tilted" (taken as italics).
+  Narration Alegreya, headings Cinzel (`lib/ui/pixel.dart`). Speech is
+  italic in every voice (`lib/ui/voices.dart`): noble Cormorant
+  Garamond, sacred IM Fell English, rough Bitter, young Nunito, scholar
+  Courier Prime, eerie Cinzel Decorative, common Alegreya. Emphasis
+  inside an italic line stands upright. All pixel fonts removed; static
+  TTFs plus OFL texts in `assets/google_fonts` (3.1 MB). Bundle every
+  weight a style asks for: google_fonts will not fetch at run time.
+- Music: each track gained a B section (`B_SECTIONS` in
+  `tool/make_audio.py`); loops now A A' B A (dread A B): menu 107 s,
+  hearth 89 s, road 74 s, dread 64 s, battle 51 s. Checked by measure
+  only (chord fit, loudness, seams); the user should listen.
+- Pictures: closer framing on Ferrick and the tollkeeper; five new:
+  civilian_intro_01 (farmhouse before dawn), harem_rhosyn_meet (Rhosyn
+  on the inn roof, hornets' nest), love_orin_1 (Orin's hospital between
+  two carts), salt_road_yeva_market (market gate, road-bread stone),
+  rep_notice (the wanted notice on a post).

@@ -87,8 +87,7 @@ class WorldEvents {
     flagKey: 'rebellion_salt_road',
     stages: ['unrest', 'organized', 'uprising'],
     outcomes: ['crushed', 'concessions_won', 'regime_change'],
-    description:
-        'Triggered by repeated player choices siding against merchant '
+    description: 'Triggered by repeated player choices siding against merchant '
         'guilds, or a fixed late-game trigger if ignored. Yeva Solt and '
         'Petra Voss may end up on opposite sides.',
     legacyTieIn:
@@ -102,15 +101,13 @@ class WorldEvents {
     flagKey: 'dragon_of_skell',
     stages: ['sightings', 'livestock_raids', 'territorial'],
     outcomes: ['slain', 'bound', 'appeased', 'fled'],
-    description:
-        'A fixed mid-game story beat, or accelerated if a past '
+    description: 'A fixed mid-game story beat, or accelerated if a past '
         "playthrough's majorCanonEvents mentions the dragon by name. "
         'Elf-origin players can use old wards; Dwarf-origin players can '
         'approach via tunnel networks. PLAYABLE - see '
         'assets/scenes/event_dragon_skell_ridge.json. The stage flag ends '
         "at 'resolved'; dragon_egg_in_hand records who holds the egg.",
-    legacyTieIn:
-        "Strongest callback in the catalog - literally scales in "
+    legacyTieIn: "Strongest callback in the catalog - literally scales in "
         "difficulty based on a past character's failure against it.",
   );
 
@@ -124,8 +121,7 @@ class WorldEvents {
         'ONLY exists in worlds where world_flags.sun_temple_destroyed is '
         'true. Inquisitor Rane gains or loses institutional backing '
         "depending on this event's outcome.",
-    legacyTieIn:
-        'Exists ONLY because of a prior run\'s choice - the strongest '
+    legacyTieIn: 'Exists ONLY because of a prior run\'s choice - the strongest '
         "demonstration of the Legacy Engine's promise so far.",
   );
 
@@ -135,12 +131,10 @@ class WorldEvents {
     flagKey: 'plague_hollow_reaches',
     stages: ['rumors', 'outbreak', 'quarantine'],
     outcomes: ['contained', 'spreads_to_capital', 'mysteriously_ends'],
-    description:
-        'Time-based (later game years), or triggered by looting a '
+    description: 'Time-based (later game years), or triggered by looting a '
         'cursed ruin without precaution. Old Hendrik is a strong '
         'candidate to die here if unaided.',
-    legacyTieIn:
-        'None required - a good "the world still moves" event even on '
+    legacyTieIn: 'None required - a good "the world still moves" event even on '
         "a player's first-ever run.",
   );
 
@@ -149,13 +143,16 @@ class WorldEvents {
     displayName: 'Succession Crisis',
     flagKey: 'succession_crisis',
     stages: ['mourning', 'claims_contested'],
-    outcomes: ['aldric_continues', 'marrow_ascends', 'regency_council', 'civil_war'],
-    description:
-        "A fixed story beat, or accelerated if Lady Ysolde Marrow's "
+    outcomes: [
+      'aldric_continues',
+      'marrow_ascends',
+      'regency_council',
+      'civil_war'
+    ],
+    description: "A fixed story beat, or accelerated if Lady Ysolde Marrow's "
         'plot succeeds. Highest-stakes event for Royal Heir-origin '
         'players specifically.',
-    legacyTieIn:
-        'If a past Royal Heir died without securing succession, this '
+    legacyTieIn: 'If a past Royal Heir died without securing succession, this '
         'triggers automatically and earlier next time.',
   );
 
@@ -165,12 +162,10 @@ class WorldEvents {
     flagKey: 'foreign_invasion',
     stages: ['raids', 'beachhead'],
     outcomes: ['repelled', 'partial_occupation', 'full_invasion'],
-    description:
-        'Very late-game, time-based, mostly independent of player '
+    description: 'Very late-game, time-based, mostly independent of player '
         'choice on purpose. Can unify factions from other events into '
         'common cause.',
-    legacyTieIn:
-        'Severity scales with how fractured the realm currently is - '
+    legacyTieIn: 'Severity scales with how fractured the realm currently is - '
         'active war + active rebellion + schism means weaker resistance.',
   );
 
@@ -181,7 +176,8 @@ class WorldEvents {
     flagKey: 'counterfeit_coin_crisis',
     stages: ['emerging', 'active'],
     outcomes: ['resolved', 'currency_devalued'],
-    description: 'Economic event, guild-focused, devalues gold and shifts prices world_flags-wide.',
+    description:
+        'Economic event, guild-focused, devalues gold and shifts prices world_flags-wide.',
     legacyTieIn: 'None specified.',
   );
 
@@ -191,10 +187,10 @@ class WorldEvents {
     flagKey: 'undead_stirring',
     stages: ['omens', 'active'],
     outcomes: ['put_to_rest', 'spreads'],
-    description:
-        'Horror-flavored; can raise a past DeceasedHero as an '
+    description: 'Horror-flavored; can raise a past DeceasedHero as an '
         'antagonist if their causeOfDeath was violent.',
-    legacyTieIn: "Direct DeceasedHero reanimation hook - see this event's description.",
+    legacyTieIn:
+        "Direct DeceasedHero reanimation hook - see this event's description.",
   );
 
   static const royalWeddingOrFuneral = WorldEvent(
@@ -203,7 +199,8 @@ class WorldEvents {
     flagKey: 'royal_court_gathering',
     stages: ['announced', 'underway'],
     outcomes: ['concluded'],
-    description: 'A court-politics set-piece - good "everyone in one place" scene.',
+    description:
+        'A court-politics set-piece - good "everyone in one place" scene.',
     legacyTieIn: 'None specified.',
   );
 
@@ -213,7 +210,8 @@ class WorldEvents {
     flagKey: 'omen_year',
     stages: ['active'],
     outcomes: ['passed'],
-    description: 'Superstition-driven atmosphere event; no hard mechanical outcome.',
+    description:
+        'Superstition-driven atmosphere event; no hard mechanical outcome.',
     legacyTieIn: 'None specified.',
   );
 
@@ -223,8 +221,7 @@ class WorldEvents {
     flagKey: 'mercenary_company_war',
     stages: ['brewing', 'active'],
     outcomes: ['players_company_wins', 'rival_company_wins', 'both_destroyed'],
-    description:
-        'Small-scale counterpart to the Northern Reach war - the '
+    description: 'Small-scale counterpart to the Northern Reach war - the '
         "player's old company (if Mercenary-origin) may be involved.",
     legacyTieIn: 'None specified.',
   );
@@ -235,8 +232,7 @@ class WorldEvents {
     flagKey: 'harvest_failure',
     stages: ['warning_signs', 'active', 'desperate'],
     outcomes: ['resolved', 'famine', 'quietly_endured'],
-    description:
-        "Slow-burn economic/survival event, strongest tie to Civilian "
+    description: "Slow-burn economic/survival event, strongest tie to Civilian "
         'content. FULLY IMPLEMENTED - see assets/scenes/chapter1_harvest.json '
         "and Mira Talbot's arc, which doubles as the bible's own worked "
         'mini-example (section 6).',

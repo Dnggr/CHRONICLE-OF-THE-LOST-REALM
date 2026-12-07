@@ -97,6 +97,11 @@ class SceneLogEntry {
   /// sit atop the next scene, after the success or failure text.
   StatCheckResult? check;
 
+  /// How many paragraphs of [narrative] the reader has tapped through.
+  /// A scene arrives one paragraph per tap; it lives here, not in a
+  /// widget, so leaving for the Pack or Journal keeps the place.
+  int beatsShown = 1;
+
   SceneLogEntry({
     required this.sceneId,
     required this.narrative,

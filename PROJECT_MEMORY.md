@@ -1312,3 +1312,31 @@ versions were offered; they chose only the current one) and pictures.
   audio and no android folder.
 - Open: the APK is debug-signed, so installers warn. A release keystore
   would fix that.
+
+## 2026-12-07 — Creation trimmed; scenes read one paragraph per tap
+
+- Gender is Male or Female only (user decision). The face is no longer
+  picked: it follows origin + gender (`Portraits.forHero` →
+  `hero_<origin>_m|f`, 18 new portraits in `tool/cast.json`, drawn by
+  `tool/pixel_portraits.py`). Old `p_*` faces stay on disk for old saves.
+- Upbringing, gift and starting kit merged into one "Past" choice
+  (`lib/data/callings.dart`, six callings; new `trader` kit for the
+  merchant). Background/trait ids still go into origin tags.
+- Reading (`scene_screen.dart`, `narrative_text.dart`): one paragraph
+  per tap anywhere on the page (long press shows the rest), words and
+  dialogue fade in word by word, the page follows to the bottom on its
+  own (no scrolling needed), and short narration lines wait and arrive
+  slowly for suspense. A tap mid-fade finishes the paragraph. No arrow
+  cue (user asked to remove it). The old 7-paragraph pages are gone.
+- Open: not yet tried on a phone; reading speed (45 ms/word) may want a
+  setting; README screenshots predate these changes; the APK in
+  `releases/` is still v1.12.0.
+- Same day, speaker effects (`narrative_text.dart` `_Speaker`, `Portrait.talkFor`):
+  the face slides in, its frame glows in the speaker's colour while
+  talking, the mouth moves exactly as long as the words take, the head
+  dips in pixel steps, and a line with "!" jolts it. Spoken words arrive
+  in the speaker's colour and cool to ink.
+- Same day, empty picture frames: pictures load late the first time they
+  are shown. `Pictures.warmUp` now preloads every scene picture and speaker
+  portrait when the reading screen opens, and `PixelPicture` draws a dusk
+  panel under the image, so a frame is never empty.

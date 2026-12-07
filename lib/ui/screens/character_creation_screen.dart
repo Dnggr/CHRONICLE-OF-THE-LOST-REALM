@@ -4,10 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../data/archetypes.dart';
-import '../../data/backgrounds.dart';
-import '../../data/equipment_kits.dart';
+import '../../data/callings.dart';
 import '../../data/portraits.dart';
-import '../../data/traits.dart';
 import '../../engine/game_controller.dart';
 import '../pictures.dart';
 import '../pixel.dart';
@@ -69,18 +67,18 @@ const _presets = <String, Map<String, int>>{
   'Silver-tongued': {'charisma': 6, 'wisdom': 3, 'intelligence': 3},
 };
 
-/// What suits each origin: stats, kit and face, used until the player
-/// chooses otherwise.
-const _suggested = <String, (String, String, String)>{
-  'wanderer': ('Nimble', 'ranger', 'p_wanderer'),
-  'civilian': ('Silver-tongued', 'pilgrim', 'p_archer'),
-  'royal_heir': ('Silver-tongued', 'warrior', 'p_noble'),
-  'elf': ('Clever', 'ranger', 'p_mage'),
-  'dwarf': ('Mighty', 'warrior', 'p_beast'),
-  'vampire': ('Nimble', 'rogue', 'p_rogue'),
-  'mercenary': ('Mighty', 'warrior', 'p_swordsman'),
-  'orc': ('Mighty', 'warrior', 'p_orc'),
-  'demon': ('Silver-tongued', 'wizard', 'p_demon'),
+/// What suits each origin: a stat shape and a past, used until the
+/// player chooses otherwise.
+const _suggested = <String, (String, String)>{
+  'wanderer': ('Nimble', 'would_be_hero'),
+  'civilian': ('Silver-tongued', 'merchants_apprentice'),
+  'royal_heir': ('Silver-tongued', 'runaway_ward'),
+  'elf': ('Clever', 'would_be_hero'),
+  'dwarf': ('Mighty', 'soldiers_orphan'),
+  'vampire': ('Nimble', 'outlaws_kin'),
+  'mercenary': ('Mighty', 'soldiers_orphan'),
+  'orc': ('Mighty', 'soldiers_orphan'),
+  'demon': ('Silver-tongued', 'runaway_ward'),
 };
 
 /// Names for a hero left unnamed. None of them belongs to anyone in the
@@ -122,16 +120,13 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   int _step = 0;
 
   Archetype? _archetype;
-  String _gender = 'Female';
-  String? _portraitId;
-  Background _background = Backgrounds.all.first;
-  Trait _trait = Traits.all.first;
-  EquipmentKit? _kit;
+  String _gender = 'Male';
+  Calling? _calling;
   String? _preset;
   Map<String, int>? _points; // spent on top of the base, per stat
 
   // What the player has chosen by hand; the suggestions stop there.
-  bool _pickedFace = false, _pickedKit = false, _pickedStats = false;
+  bool _pickedStats = false;
 
   @override
   void dispose() {
@@ -140,26 +135,19 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     super.dispose();
   }
 
-  (String, String, String) get _hint =>
-      _suggested[_archetype?.id] ?? ('Balanced', 'warrior', 'p_wanderer');
+  (String, String) get _hint =>
+      _suggested[_archetype?.id] ?? ('Balanced', 'soldiers_orphan');
 
-  String get _face => _portraitId ?? _hint.$3;
-  EquipmentKit get _equipment =>
-      _kit ??
-      EquipmentKits.all.firstWhere((k) => k.id == _hint.$2,
-          orElse: () => EquipmentKits.all.first);
+  String get _face => Portraits.forHero(_archetype?.id ?? 'wanderer', _gender);
+  Calling get _past => _calling ?? Callings.byId(_hint.$2);
   Map<String, int> get _spent => _points ?? _presets[_hint.$1]!;
   int get _left => _pool - _spent.values.fold(0, (a, b) => a + b);
 
   int _bonus(String stat) =>
-      (_archetype?.attributeBonuses[stat] ?? 0) +
-      (_background.attributeKey == stat ? _background.attributeBonus : 0) +
-      (_trait.attributeBonuses[stat] ?? 0);
+      (_archetype?.attributeBonuses[stat] ?? 0) + (_past.bonuses[stat] ?? 0);
 
   void _chooseOrigin(Archetype a) => setState(() {
         _archetype = a;
-        if (!_pickedFace) _portraitId = null;
-        if (!_pickedKit) _kit = null;
         if (!_pickedStats) {
           _points = null;
           _preset = null;
@@ -196,9 +184,9 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       gender: _gender,
       portraitId: _face,
       archetype: _archetype!,
-      background: _background,
-      trait: _trait,
-      equipmentKit: _equipment,
+      background: _past.background,
+      trait: _past.trait,
+      equipmentKit: _past.kit,
       baseAttributes: {
         for (final s in _statOrder) s: _base + (_spent[s] ?? 0),
       },
@@ -288,8 +276,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     return [
       if (name.isNotEmpty) name,
       _archetype!.displayName,
-      if (_step >= 2) _background.displayName,
-      if (_step >= 3) _equipment.displayName,
+      if (_step >= 2) _past.displayName,
     ].join(' · ');
   }
 
@@ -300,11 +287,13 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       [
         const _Lead('Where do you come from?',
             'Your origin decides how the world greets you, and which story you begin in.'),
+        _genderChips(),
+        const SizedBox(height: 14),
         for (final a in Archetypes.all)
           _Pick(
             selected: _archetype?.id == a.id,
             onTap: () => _chooseOrigin(a),
-            leading: Portrait(_suggested[a.id]?.$3 ?? 'p_wanderer', size: 52),
+            leading: Portrait(Portraits.forHero(a.id, _gender), size: 52),
             title: a.displayName,
             subtitle: a.tagline,
             detail: [
@@ -319,8 +308,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   List<Widget> _whoStep(
           ({Color page, Color panel, Color text, Color muted}) c) =>
       [
-        const _Lead('Who are you?',
-            'A name for the Chronicle, and a face to go with it.'),
+        const _Lead('Who are you?', 'A name for the Chronicle.'),
         const _Label('Name'),
         Row(
           children: [
@@ -358,67 +346,34 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
           ],
         ),
         const _Label('You are'),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final g in const ['Female', 'Male', 'Nonbinary'])
-              _Chip(g,
-                  selected: _gender == g,
-                  onTap: () => setState(() => _gender = g)),
-          ],
-        ),
-        const _Label('Face'),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: [
-            for (final p in Portraits.all)
-              Semantics(
-                button: true,
-                selected: _face == p.id,
-                label: 'Portrait ${p.id.substring(2)}',
-                child: GestureDetector(
-                  onTap: () => setState(() {
-                    _portraitId = p.id;
-                    _pickedFace = true;
-                  }),
-                  child: Container(
-                    padding: const EdgeInsets.all(Px.unit),
-                    color: _face == p.id ? Px.gold : Colors.transparent,
-                    child: Opacity(
-                      opacity: _face == p.id ? 1 : 0.75,
-                      child: Portrait(p.id, size: 64),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
+        _genderChips(),
+        const SizedBox(height: 18),
+        Center(child: Portrait(_face, size: 128)),
       ];
+
+  Widget _genderChips() => Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final g in Portraits.genders)
+            _Chip(g,
+                selected: _gender == g,
+                onTap: () => setState(() => _gender = g)),
+        ],
+      );
 
   List<Widget> _pastStep(
           ({Color page, Color panel, Color text, Color muted}) c) =>
       [
         const _Lead('What shaped you?',
-            'Where you grew up, and the one thing you were always good at.'),
-        const _Label('Upbringing'),
-        for (final b in Backgrounds.all)
+            'Where you grew up, what it made you good at, and what you carry.'),
+        for (final p in Callings.all)
           _Pick(
-            selected: _background.id == b.id,
-            onTap: () => setState(() => _background = b),
-            title: b.displayName,
-            subtitle: b.description,
-            detail: b.perkSummary,
-          ),
-        const _Label('Gift'),
-        for (final t in Traits.all)
-          _Pick(
-            selected: _trait.id == t.id,
-            onTap: () => setState(() => _trait = t),
-            title: t.displayName,
-            subtitle: t.description,
-            detail: t.perkSummary,
+            selected: _past.id == p.id,
+            onTap: () => setState(() => _calling = p),
+            title: p.displayName,
+            subtitle: p.description,
+            detail: '${p.perkSummary}\nCarries: ${p.kit.items.join(', ')}',
           ),
       ];
 
@@ -440,10 +395,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
           ],
         ),
         const SizedBox(height: 6),
-        Text(
-            'Suits a ${_archetype?.displayName ?? 'hero'}: '
-            '${_hint.$1}, with the ${_equipment.id == _hint.$2 ? '' : 'suggested '}'
-            '${EquipmentKits.all.firstWhere((k) => k.id == _hint.$2).displayName} kit.',
+        Text('Suits a ${_archetype?.displayName ?? 'hero'}: ${_hint.$1}.',
             style: Px.body(12, c.muted)),
         const SizedBox(height: 12),
         PxBox(
@@ -456,8 +408,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                        'Points left. Green numbers include your origin, '
-                        'upbringing and gift.',
+                        'Points left. Green numbers include your origin '
+                        'and your past.',
                         style: Px.body(13, c.muted, height: 1.3)),
                   ),
                   const SizedBox(width: 12),
@@ -471,18 +423,6 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
             ],
           ),
         ),
-        const _Label('Starting kit'),
-        for (final k in EquipmentKits.all)
-          _Pick(
-            selected: _equipment.id == k.id,
-            onTap: () => setState(() {
-              _kit = k;
-              _pickedKit = true;
-            }),
-            title: k.displayName,
-            subtitle: k.description,
-            detail: k.items.join(', '),
-          ),
       ];
 
   Widget _statRow(

@@ -58,11 +58,19 @@ class EquipmentKits {
     goldBonus: 5,
   );
 
+  static const trader = EquipmentKit(
+    id: 'trader',
+    displayName: 'Trader',
+    description: 'A good coat and a short knife: enough to be taken seriously.',
+    items: ["Cutpurse's Knife", "Traveler's Cloak"],
+  );
+
   static const List<EquipmentKit> all = [
     wizard,
     warrior,
     rogue,
     ranger,
     pilgrim,
+    trader,
   ];
 }

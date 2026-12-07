@@ -90,8 +90,8 @@ void main() {
           reason: 'no picture for $id; run python3 tool/make_art.py');
     }
     for (final p in Portraits.all) {
-      expect(File('assets/images/portraits/${p.id}.png').existsSync(), isTrue,
-          reason: 'no portrait ${p.id}; run python3 tool/make_art.py');
+      expect(File('assets/images/portraits/$p.png').existsSync(), isTrue,
+          reason: 'no portrait $p; run python3 tool/pixel_portraits.py');
     }
   });
 }

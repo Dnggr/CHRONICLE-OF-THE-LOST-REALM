@@ -38,8 +38,11 @@ Only the latest version is published. Older builds are not kept.
 
 - **Nine origins:** Wanderer, Civilian, Heir of House Aldric, Elf,
   Dwarf, Vampire, Exiled Mercenary, Orc of the Ashbound Clans and
-  Demon-Bound, plus backgrounds, traits, a starting kit and a 12-point
-  stat buy.
+  Demon-Bound, each with its own male and female face. Pick one of six
+  pasts (upbringing, gift and starting gear in one) and spend a
+  12-point stat buy.
+- **Read at your own pace:** a scene comes one paragraph per tap, its
+  words fading in one by one, and the page moves up on its own.
 - **A long, branching story:** about 700 scenes across nine great
   events and the roads between them. Choices can call for a d20 roll
   against your stats, and the button shows the odds before you commit.

@@ -1,7 +1,8 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../engine/game_controller.dart';
@@ -44,15 +45,20 @@ import 'settings_screen.dart';
 ///      picked, then the whole block vanished in favor of a tiny recap
 ///      line - an instant, unanimated swap.
 ///   2. While the next block's text revealed itself, the scroll
-///      position visibly juddered - traced to `_followNarrativeReveal`
+///      position visibly juddered - traced to the old scroll-follow
 ///      being called on every animation FRAME instead of once per
 ///      line (see narrative_text.dart for the actual fix) and to a
 ///      second, competing scroll-to-bottom animation firing at the
 ///      same time as that per-line follow.
 /// SOLUTION: see `_LogEntryView` for the new confirm-then-collapse
 /// transition (AnimatedSwitcher + ChoiceButton's isChosen/isDimmed
-/// states), and `_followNarrativeReveal` below for the de-juddered,
-/// single-source scroll-follow.
+/// states).
+///
+/// Reading (2026-12-07): a scene now arrives one paragraph per tap,
+/// anywhere on the page (a long press shows the rest). Each paragraph
+/// lands at the bottom and the page moves up by itself (`_toBottom`),
+/// so the reader never scrolls. Short narration lines hold back and
+/// fade in slowly, for suspense. Choices appear after the last one.
 class SceneScreen extends StatefulWidget {
   const SceneScreen({super.key});
 
@@ -62,58 +68,82 @@ class SceneScreen extends StatefulWidget {
 
 class _SceneScreenState extends State<SceneScreen> {
   final _scrollController = ScrollController();
+  int _logLength = 0;
+  bool _warm = false;
 
-  /// Sits just above the previous entry's "you chose" line. See
-  /// [_followNarrativeReveal].
-  final _anchorKey = GlobalKey();
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_warm) {
+      _warm = true;
+      Pictures.warmUp(context);
+    }
+  }
 
   @override
   void dispose() {
+    _follow?.cancel();
     _scrollController.dispose();
     super.dispose();
   }
 
-  /// A new entry expands one line at a time. Keep the reading position
-  /// attached to that expanding edge so a choice feels like the next
-  /// passage is being revealed, rather than a completed page abruptly
-  /// appearing below the viewport.
-  ///
-  /// PROBLEM: this used to be called on every animation tick of every
-  /// line (see narrative_text.dart's old `addListener`) and used
-  /// `jumpTo`, a hard instant re-snap - stacked across ~15 ticks per
-  /// line, across every line in a block, that's what actually produced
-  /// the "sucks" judder. It was ALSO a second scroll mechanism running
-  /// concurrently with a separate `animateTo` call that used to fire
-  /// whenever `sceneLog` grew, fighting over the scroll position.
-  /// SOLUTION: narrative_text.dart now calls this once per LINE
-  /// (on that line's reveal completing, not on every frame), and this
-  /// is now the single, only scroll-follow mechanism in the screen - the
-  /// old separate "on log growth" scroll call has been removed entirely
-  /// rather than reconciled, since this one already covers every case
-  /// that mattered (a fresh scene always animates in, so its own line
-  /// completions always carry the scroll down to meet it).
-  ///
-  /// PROBLEM (pixel UI pass): following all the way to the bottom worked
-  /// while scenes were three lines long. With longer passages it scrolled
-  /// the opening of the new passage - and the reaction to the choice just
-  /// made - off the top of the screen before anyone could read them.
-  /// SOLUTION: follow the growing text only until the player's last
-  /// choice reaches the top of the viewport, then hold still. The reader
-  /// scrolls the rest at their own pace.
-  void _followNarrativeReveal() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final anchor = _anchorKey.currentContext?.findRenderObject();
-      if (!_scrollController.hasClients || anchor == null) return;
-      final anchorTop =
-          RenderAbstractViewport.of(anchor).getOffsetToReveal(anchor, 0).offset;
+  /// The page never asks to be scrolled: each new paragraph lands at the
+  /// bottom and everything above it glides up. While the paragraph opens
+  /// its space, the view eases a quarter of the way to the bottom every
+  /// frame, so it follows the growing page smoothly instead of jumping
+  /// to wherever the bottom was when the tap happened.
+  Timer? _follow;
+
+  void _toBottom() {
+    _follow?.cancel();
+    final until = DateTime.now().add(const Duration(milliseconds: 1400));
+    _follow = Timer.periodic(const Duration(milliseconds: 16), (t) {
+      if (!mounted || !_scrollController.hasClients) return t.cancel();
       final position = _scrollController.position;
-      _scrollController.animateTo(
-        anchorTop.clamp(position.minScrollExtent, position.maxScrollExtent),
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOut,
-      );
+      final gap = position.maxScrollExtent - position.pixels;
+      if (gap.abs() < 0.5) {
+        if (DateTime.now().isAfter(until)) t.cancel();
+        return;
+      }
+      _scrollController.jumpTo(position.pixels + gap * 0.18);
     });
   }
+
+  /// One tap, one paragraph. A long press shows the rest of the scene at
+  /// once, for a reader who has been here before.
+  ///
+  /// A tap while the words of a paragraph are still fading in finishes
+  /// that paragraph instead; the next tap moves on.
+  void _advance(GameController controller, {bool all = false}) {
+    if (controller.sceneLog.isEmpty) return;
+    final entry = controller.sceneLog.last;
+    if (entry.chosenLabel != null) return;
+    if (DateTime.now().isBefore(_busyUntil)) {
+      setState(() {
+        _busyUntil = DateTime(0);
+        _finished++;
+      });
+      NarrativeText.finishAll.value++;
+      if (!all) return;
+    }
+    final beats = beatsOf(entry.narrative);
+    if (entry.beatsShown >= beats.length) return;
+    HapticFeedback.selectionClick();
+    setState(
+        () => entry.beatsShown = all ? beats.length : entry.beatsShown + 1);
+    if (!all) _arriving(beats[entry.beatsShown - 1]);
+    _toBottom();
+  }
+
+  /// When the paragraph just shown will have finished fading in.
+  DateTime _busyUntil = DateTime(0);
+
+  /// Times the reader has finished a paragraph early; the choices are
+  /// keyed on it so they come up at once instead of on the old timer.
+  int _finished = 0;
+
+  void _arriving(String beat) => _busyUntil =
+      DateTime.now().add(Duration(milliseconds: beatRevealTime(beat)));
 
   @override
   Widget build(BuildContext context) {
@@ -134,6 +164,12 @@ class _SceneScreenState extends State<SceneScreen> {
 
         final showRollBanner =
             context.watch<SettingsController>().settings.showRollBanner;
+        if (controller.sceneLog.length != _logLength) {
+          _logLength = controller.sceneLog.length;
+          final beats = beatsOf(controller.sceneLog.last.narrative);
+          if (beats.isNotEmpty) _arriving(beats.first);
+          _toBottom();
+        }
 
         final hero = controller.character!;
         // The air on the page follows the last picture the reader saw:
@@ -166,44 +202,60 @@ class _SceneScreenState extends State<SceneScreen> {
                         Positioned.fill(
                           child: AmbientLayer(weather: air, strength: 0.45),
                         ),
-                        SingleChildScrollView(
-                          controller: _scrollController,
-                          padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              if (controller.grave != null &&
-                                  controller.sceneLog.length == 1)
-                                _GraveCard(controller: controller),
-                              for (var i = 0;
-                                  i < controller.sceneLog.length;
-                                  i++)
-                                _LogEntryView(
-                                  key: ObjectKey(controller.sceneLog[i]),
-                                  entry: controller.sceneLog[i],
-                                  isLatest: i == controller.sceneLog.length - 1,
-                                  // A scene returned to (the crossroads) shows its
-                                  // picture once, not after every errand.
-                                  showPicture: i == 0 ||
-                                      controller.sceneLog[i - 1].sceneId !=
-                                          controller.sceneLog[i].sceneId,
-                                  anchorKey: i == controller.sceneLog.length - 2
-                                      ? _anchorKey
-                                      : null,
-                                  arcTitle: i ==
-                                              controller.sceneLog.length - 1 &&
-                                          controller.currentScene?.nodeType ==
-                                              StoryNodeType.worldEvent
-                                      ? controller.currentScene?.arcTitle
-                                      : null,
-                                  animateNarrative:
-                                      i == controller.sceneLog.length - 1 &&
-                                          controller.sceneLog.length > 1,
-                                  controller: controller,
-                                  showRollBanner: showRollBanner,
-                                  onNarrativeReveal: _followNarrativeReveal,
-                                ),
-                            ],
+                        GestureDetector(
+                          behavior: HitTestBehavior.translucent,
+                          onTap: () => _advance(controller),
+                          onLongPress: () => _advance(controller, all: true),
+                          // A reader dragging the page takes over from the
+                          // auto-follow at once.
+                          child: NotificationListener<ScrollStartNotification>(
+                            onNotification: (n) {
+                              if (n.dragDetails != null) _follow?.cancel();
+                              return false;
+                            },
+                            child: SingleChildScrollView(
+                              controller: _scrollController,
+                              padding:
+                                  const EdgeInsets.fromLTRB(16, 18, 16, 28),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (controller.grave != null &&
+                                      controller.sceneLog.length == 1)
+                                    _GraveCard(controller: controller),
+                                  for (var i = 0;
+                                      i < controller.sceneLog.length;
+                                      i++)
+                                    _LogEntryView(
+                                      key: ObjectKey(controller.sceneLog[i]),
+                                      entry: controller.sceneLog[i],
+                                      isLatest:
+                                          i == controller.sceneLog.length - 1,
+                                      // A scene returned to (the crossroads) shows its
+                                      // picture once, not after every errand.
+                                      showPicture: i == 0 ||
+                                          controller.sceneLog[i - 1].sceneId !=
+                                              controller.sceneLog[i].sceneId,
+                                      arcTitle:
+                                          i == controller.sceneLog.length - 1 &&
+                                                  controller.currentScene
+                                                          ?.nodeType ==
+                                                      StoryNodeType.worldEvent
+                                              ? controller
+                                                  .currentScene?.arcTitle
+                                              : null,
+                                      animateNarrative:
+                                          i == controller.sceneLog.length - 1 &&
+                                              controller.sceneLog.length > 1,
+                                      controller: controller,
+                                      showRollBanner: showRollBanner,
+                                      onNarrativeReveal: _toBottom,
+                                      onAdvance: () => _advance(controller),
+                                      finished: _finished,
+                                    ),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
                       ],
@@ -229,7 +281,6 @@ class _LogEntryView extends StatefulWidget {
   final SceneLogEntry entry;
   final bool isLatest;
   final bool showPicture;
-  final Key? anchorKey;
   final String? arcTitle;
   final bool animateNarrative;
   final GameController controller;
@@ -241,46 +292,57 @@ class _LogEntryView extends StatefulWidget {
     required this.entry,
     required this.isLatest,
     required this.showPicture,
-    this.anchorKey,
     this.arcTitle,
     required this.animateNarrative,
     required this.controller,
     required this.showRollBanner,
     required this.onNarrativeReveal,
+    required this.onAdvance,
+    this.finished = 0,
   });
+
+  final VoidCallback onAdvance;
+  final int finished;
 
   @override
   State<_LogEntryView> createState() => _LogEntryViewState();
 }
 
-/// Paragraphs per page of a long scene. A long scene arrived as one wall
-/// to scroll on a phone; now it comes a page at a time, and its choices
-/// wait under the last page.
-const _pageParagraphs = 7;
+/// A scene's paragraphs, the unit the reader taps through. A wall of
+/// text on a phone was skimmed or skipped; one paragraph at a time is
+/// read, and the pause before the next one is where the tension lives.
+List<String> beatsOf(String text) => [
+      for (final b in text.split('\n\n'))
+        if (b.trim().isNotEmpty) b,
+    ];
 
-/// Splits [text] at blank lines into pages of [_pageParagraphs]; a short
-/// tail (two paragraphs or fewer) stays on the page before it.
-List<String> _pagesOf(String text) {
-  final blocks = text.split('\n\n');
-  final pages = <List<String>>[];
-  for (var i = 0; i < blocks.length; i += _pageParagraphs) {
-    pages.add(blocks.sublist(i, min(i + _pageParagraphs, blocks.length)));
-  }
-  if (pages.length > 1 &&
-      pages.last.where((b) => b.trim().isNotEmpty).length <= 2) {
-    final tail = pages.removeLast();
-    pages.last.addAll(tail);
-  }
-  return [for (final page in pages) page.join('\n\n')];
+/// How long [beat] takes to fade in on screen, matching how it is shown.
+int beatRevealTime(String beat) => _dramatic(beat)
+    ? NarrativeText.revealTime(beat,
+        wordPace: _heldPace, startDelay: _heldDelay)
+    : NarrativeText.revealTime(beat);
+
+/// A held line waits [_heldDelay] ms, then its words come slowly.
+const _heldDelay = 500, _heldPace = 150;
+
+/// A short line of plain narration ("Then the screaming stops.") is a
+/// held breath: it waits a moment and fades in slowly.
+bool _dramatic(String beat) {
+  final t = beat.trim();
+  return t.length <= 60 &&
+      !t.contains('\n') &&
+      !t.startsWith('@') &&
+      !t.startsWith('+') &&
+      !t.startsWith('-');
 }
 
 class _LogEntryViewState extends State<_LogEntryView> {
-  int _shown = 1;
-
+  /// [widget.finished] when the last paragraph first showed: a later
+  /// early finish is the reader cutting short the wait for the choices.
+  int? _finishedAtLast;
   SceneLogEntry get entry => widget.entry;
   bool get isLatest => widget.isLatest;
   bool get showPicture => widget.showPicture;
-  Key? get anchorKey => widget.anchorKey;
   String? get arcTitle => widget.arcTitle;
   bool get animateNarrative => widget.animateNarrative;
   GameController get controller => widget.controller;
@@ -300,12 +362,14 @@ class _LogEntryViewState extends State<_LogEntryView> {
   @override
   Widget build(BuildContext context) {
     final eventNotice = _WorldEventNotice.forScene(entry.sceneId);
-    // Pages stay split once read (so nothing re-animates); only the
-    // scene still being read holds pages back.
-    final pages = _pagesOf(entry.narrative);
+    // Only the scene still being read holds paragraphs back.
+    final beats = beatsOf(entry.narrative);
     final reading = isLatest && entry.chosenLabel == null;
-    final shown = reading ? min(_shown, pages.length) : pages.length;
-    final more = shown < pages.length;
+    final shown = reading ? min(entry.beatsShown, beats.length) : beats.length;
+    final more = shown < beats.length;
+    if (!more) _finishedAtLast ??= widget.finished;
+    // Choices and remarks wait for the last word of the last paragraph.
+    final lastBeatTime = beats.isEmpty ? 0 : beatRevealTime(beats.last);
 
     // PROBLEM (UI pass, this session): the old code branched purely on
     // `entry.chosenLabel != null` - meaning the instant a choice was
@@ -343,35 +407,51 @@ class _LogEntryViewState extends State<_LogEntryView> {
             ),
           for (var p = 0; p < shown; p++) ...[
             if (p > 0) const SizedBox(height: 12),
-            NarrativeText(
-              text: pages[p],
-              illustrationId:
-                  p == pages.length - 1 ? entry.illustrationId : null,
-              // A page turned is read as it arrives; earlier pages stay put.
-              animate:
-                  p == shown - 1 && (animateNarrative || (reading && p > 0)),
-              onRevealProgress: onNarrativeReveal,
-              moodOf: _moodOf,
-            ),
+            () {
+              // The newest paragraph arrives; earlier ones stay put.
+              final fresh = p == shown - 1 && (animateNarrative || reading);
+              final held = fresh && _dramatic(beats[p]);
+              final text = NarrativeText(
+                key: ValueKey('beat$p'),
+                text: beats[p],
+                illustrationId:
+                    p == beats.length - 1 ? entry.illustrationId : null,
+                animate: fresh,
+                wordPace: held ? _heldPace : 45,
+                startDelay: held ? _heldDelay : 0,
+                onRevealProgress: onNarrativeReveal,
+                moodOf: _moodOf,
+              );
+              if (!held) return text;
+              // The space opens first, then the line fades into it.
+              return TweenAnimationBuilder<double>(
+                key: ValueKey('held$p'),
+                tween: Tween(begin: 0, end: 1),
+                duration: const Duration(milliseconds: 450),
+                curve: Curves.easeOutCubic,
+                builder: (context, t, child) => ClipRect(
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    heightFactor: t,
+                    child: child,
+                  ),
+                ),
+                child: text,
+              );
+            }(),
           ],
-          if (more) ...[
-            const SizedBox(height: 16),
-            _ReadOn(
-              page: shown,
-              of: pages.length,
-              onTap: () => setState(() => _shown = shown + 1),
+          if (more)
+            _TapOn(
+              key: ValueKey('tap$shown'),
+              onTap: widget.onAdvance,
             ),
-          ],
           if (!more && entry.observation != null)
             _Observation(
               text: entry.observation!,
               animate: animateNarrative,
-              delay: Duration(
-                  milliseconds:
-                      min(1400, entry.narrative.split('\n').length * 75 + 200)),
+              delay: Duration(milliseconds: lastBeatTime + 150),
               moodOf: _moodOf,
             ),
-          SizedBox(key: anchorKey),
           // PROBLEM: the choices-vs-recap swap used to happen instantly,
           // mid-frame, with no transition at all - the single biggest
           // contributor to the "clicking a choice sucks" complaint.
@@ -402,7 +482,11 @@ class _LogEntryViewState extends State<_LogEntryView> {
                         showRollBanner: showRollBanner,
                         eventNotice: eventNotice,
                         isConfirming: isConfirming,
-                        stagger: animateNarrative,
+                        stagger: animateNarrative || beats.length > 1,
+                        lead: widget.finished > _finishedAtLast!
+                            ? 0
+                            : lastBeatTime + 150,
+                        generation: widget.finished,
                       ),
           ),
           // The dice first, then what they decided.
@@ -535,39 +619,20 @@ class _GraveCard extends StatelessWidget {
   }
 }
 
-/// Turns the page of a long scene.
-class _ReadOn extends StatelessWidget {
-  final int page;
-  final int of;
+/// There is more to read. Nothing is drawn (tapping anywhere on the
+/// page reads on); this is the labelled target for screen readers, and
+/// a little room under the last paragraph.
+class _TapOn extends StatelessWidget {
   final VoidCallback onTap;
-
-  const _ReadOn({required this.page, required this.of, required this.onTap});
+  const _TapOn({super.key, required this.onTap});
 
   @override
-  Widget build(BuildContext context) {
-    final c = Px.of(context);
-    // The tap is on this node, not only on the button inside it: a screen
-    // reader activates the labelled node, which used to do nothing.
-    return Semantics(
-      button: true,
-      label: 'Read on, page ${page + 1} of $of',
-      onTap: onTap,
-      excludeSemantics: true,
-      child: PxButton(
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        label: 'Continue reading',
         onTap: onTap,
-        fill: c.panel,
-        border: c.text,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('READ ON', style: Px.title(12, c.text)),
-            const SizedBox(width: 10),
-            Text('$page / $of', style: Px.title(10, c.muted)),
-          ],
-        ),
-      ),
-    );
-  }
+        child: const SizedBox(width: double.infinity, height: 40),
+      );
 }
 
 /// The live/confirming half of the AnimatedSwitcher in [_LogEntryView].
@@ -586,6 +651,13 @@ class _ChoiceList extends StatelessWidget {
   /// Choices of a scene just arrived at come in one after another.
   final bool stagger;
 
+  /// How long to wait for the last paragraph before the first choice.
+  final int lead;
+
+  /// Changes when the reader cut the wait short, so the choices restart
+  /// their entrance with no wait.
+  final int generation;
+
   const _ChoiceList({
     super.key,
     required this.entry,
@@ -594,13 +666,13 @@ class _ChoiceList extends StatelessWidget {
     required this.eventNotice,
     required this.isConfirming,
     this.stagger = false,
+    this.lead = 300,
+    this.generation = 0,
   });
 
   @override
   Widget build(BuildContext context) {
     final stillDeciding = entry.chosenLabel == null;
-    // Wait for most of the passage to have appeared first.
-    final lead = min(900, entry.narrative.split('\n').length * 60);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -632,7 +704,7 @@ class _ChoiceList extends StatelessWidget {
             );
             if (!stagger) return button;
             return PopIn(
-              key: ValueKey(choice.id),
+              key: ValueKey('${choice.id}/$generation'),
               delay: Duration(milliseconds: lead + i * 90),
               rise: 14,
               child: button,

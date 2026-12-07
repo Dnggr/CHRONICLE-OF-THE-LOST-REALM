@@ -41,6 +41,36 @@ class NarrativeText extends StatelessWidget {
   final bool animate;
   final VoidCallback? onRevealProgress;
 
+  /// How long each line takes to arrive. A paragraph read on its own,
+  /// one per tap, arrives slower than lines in a running passage.
+  final Duration revealDuration;
+
+  /// Milliseconds between one word and the next while text fades in.
+  final int wordPace;
+
+  /// A wait before the first word, for a line that should land late.
+  final int startDelay;
+
+  /// Fires to finish every word fade at once: the reader tapped while a
+  /// paragraph was still arriving.
+  static final finishAll = ValueNotifier<int>(0);
+
+  static const _wordFade = 280;
+  static final _word = RegExp(r'\s*\S+\s*');
+
+  /// About how long [text] takes to fade in at [wordPace], so the screen
+  /// knows whether a tap should finish it or move on.
+  static int revealTime(String text, {int wordPace = 45, int startDelay = 0}) {
+    var clock = startDelay;
+    for (final line in text.split('\n')) {
+      final m = _dialoguePattern.firstMatch(line.trim());
+      final body = m?.group(2) ?? line;
+      if (m != null) clock += 220;
+      clock += _word.allMatches(body.replaceAll('_', '')).length * wordPace;
+    }
+    return clock + _wordFade;
+  }
+
   /// How a speaker feels about the hero right now, as one word for the
   /// name plate (see NpcMind.mood). Null hides it.
   final String? Function(String speaker)? moodOf;
@@ -54,6 +84,9 @@ class NarrativeText extends StatelessWidget {
     this.illustrationId,
     this.animate = false,
     this.onRevealProgress,
+    this.revealDuration = const Duration(milliseconds: 260),
+    this.wordPace = 45,
+    this.startDelay = 0,
     this.moodOf,
   });
 
@@ -69,10 +102,30 @@ class NarrativeText extends StatelessWidget {
           final widgets = <Widget>[];
           final moodShown = <String>{};
           var revealIndex = 0;
+          // When the next line's first word starts, in milliseconds.
+          var clock = startDelay;
+          Widget words(String source, TextStyle style,
+              {int lead = 0, Color? glow}) {
+            final spans = _emphasisSpans(source, style);
+            if (!animate) return Text.rich(TextSpan(children: spans));
+            final start = clock + lead;
+            final count = spans.fold<int>(
+                0, (n, s) => n + _word.allMatches(s.text ?? '').length);
+            clock = start + count * wordPace;
+            return _WordFade(
+              spans: spans,
+              delay: start,
+              pace: wordPace,
+              glow: glow,
+              onDone: onRevealProgress,
+            );
+          }
+
           Widget reveal(Widget child) {
             final index = revealIndex++;
             if (!animate) return child;
             return _RevealLine(
+              duration: revealDuration,
               delay: Duration(milliseconds: index * 75),
               onProgress: onRevealProgress,
               child: child,
@@ -99,29 +152,36 @@ class NarrativeText extends StatelessWidget {
                 ),
               ));
             } else if (dialogueMatch != null) {
-              widgets.add(reveal(_DialogueLine(
-                speaker: dialogueMatch.group(1)!.trim(),
-                line: dialogueMatch.group(2)!.trim(),
-                // Once per speaker per block: a mood on every line of a
-                // shouting match read as a stuck label.
-                mood: moodShown.add(dialogueMatch.group(1)!.trim())
-                    ? moodOf?.call(dialogueMatch.group(1)!.trim())
-                    : null,
-                speaking: animate,
-              )));
+              final speaker = dialogueMatch.group(1)!.trim();
+              final at = clock;
+              final said = dialogueMatch.group(2)!.trim();
+              final talk =
+                  _word.allMatches(said.replaceAll('_', '')).length * wordPace;
+              widgets.add(_FadeAt(
+                delay: animate ? at : 0,
+                child: _DialogueLine(
+                  speaker: speaker,
+                  words: words(
+                    said,
+                    Voices.line(Voices.of(speaker), 17, c.text),
+                    lead: 220,
+                    glow: _DialogueLine.plateOf(speaker),
+                  ),
+                  startAt: at,
+                  talk: talk,
+                  shout: said.contains('!'),
+                  // Once per speaker per block: a mood on every line of a
+                  // shouting match read as a stuck label.
+                  mood: moodShown.add(dialogueMatch.group(1)!.trim())
+                      ? moodOf?.call(dialogueMatch.group(1)!.trim())
+                      : null,
+                  speaking: animate,
+                ),
+              ));
             } else if (trimmed.isEmpty) {
               widgets.add(reveal(const SizedBox(height: 12)));
             } else {
-              widgets.add(reveal(
-                Text.rich(
-                  TextSpan(
-                    children: _emphasisSpans(
-                      line,
-                      Px.body(17, c.text),
-                    ),
-                  ),
-                ),
-              ));
+              widgets.add(words(line, Px.body(17, c.text)));
             }
           }
           return widgets;
@@ -207,11 +267,13 @@ class NarrativeText extends StatelessWidget {
 class _RevealLine extends StatefulWidget {
   final Duration delay;
   final VoidCallback? onProgress;
+  final Duration duration;
   final Widget child;
 
   const _RevealLine({
     required this.delay,
     required this.onProgress,
+    this.duration = const Duration(milliseconds: 260),
     required this.child,
   });
 
@@ -228,7 +290,7 @@ class _RevealLineState extends State<_RevealLine>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 260),
+      duration: widget.duration,
     )..addStatusListener((status) {
         // Fires once, right as this specific line finishes revealing -
         // NOT on every intermediate frame. See the class doc above for
@@ -279,18 +341,34 @@ class _RevealLineState extends State<_RevealLine>
 /// colour alone without re-reading the names.
 class _DialogueLine extends StatelessWidget {
   final String speaker;
-  final String line;
+  final Widget words;
   final String? mood;
 
   /// True while the line is newly arrived: the face nods as it speaks.
   final bool speaking;
 
+  /// When the line starts (ms after the paragraph), and how long its
+  /// words take: the face talks for exactly that long.
+  final int startAt;
+  final int talk;
+
+  /// A line with "!" in it: the face jolts as the shout starts.
+  final bool shout;
+
   const _DialogueLine({
     required this.speaker,
-    required this.line,
+    required this.words,
     this.mood,
     this.speaking = false,
+    this.startAt = 0,
+    this.talk = 1650,
+    this.shout = false,
   });
+
+  /// Each speaker keeps one colour: their name plate, the bar beside
+  /// their words, the glow of a word as it is spoken.
+  static Color plateOf(String speaker) =>
+      _plates[speaker.codeUnits.fold<int>(0, (a, b) => a + b) % _plates.length];
 
   static const _moodColors = {
     'devoted': Px.gold,
@@ -312,8 +390,7 @@ class _DialogueLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Sum of code units, not hashCode: it must be the same on every run.
-    final plate = _plates[
-        speaker.codeUnits.fold<int>(0, (a, b) => a + b) % _plates.length];
+    final plate = plateOf(speaker);
     final face = Portrait.forSpeaker(speaker);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 7),
@@ -324,7 +401,13 @@ class _DialogueLine extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(right: 10, top: 1),
               child: speaking
-                  ? _Nod(child: Portrait(face, size: 52, speaking: true))
+                  ? _Speaker(
+                      face: face,
+                      plate: plate,
+                      startAt: startAt,
+                      talk: talk,
+                      shout: shout,
+                    )
                   : Portrait(face, size: 52),
             ),
           Expanded(child: _speech(context, plate)),
@@ -368,16 +451,132 @@ class _DialogueLine extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border(left: BorderSide(color: plate, width: Px.unit)),
           ),
-          child: Text.rich(
-            TextSpan(
-              children: NarrativeText._emphasisSpans(
-                line,
-                Voices.line(Voices.of(speaker), 17, Px.of(context).text),
-              ),
-            ),
-          ),
+          child: words,
         ),
       ],
+    );
+  }
+}
+
+/// Words that fade in one after another. Every word is laid out from the
+/// start, only transparent, so lines never reflow as the text arrives.
+class _WordFade extends StatefulWidget {
+  final List<TextSpan> spans;
+  final int delay;
+  final int pace;
+  final VoidCallback? onDone;
+
+  /// A spoken word arrives in the speaker's colour and cools to ink.
+  final Color? glow;
+
+  const _WordFade({
+    required this.spans,
+    required this.delay,
+    required this.pace,
+    this.onDone,
+    this.glow,
+  });
+
+  @override
+  State<_WordFade> createState() => _WordFadeState();
+}
+
+class _WordFadeState extends State<_WordFade>
+    with SingleTickerProviderStateMixin {
+  late final List<(String, TextStyle?)> _words = [
+    for (final span in widget.spans)
+      for (final m in NarrativeText._word.allMatches(span.text ?? ''))
+        (m.group(0)!, span.style),
+  ];
+  static const _cool = 700;
+  late final int _total = widget.delay +
+      _words.length * widget.pace +
+      NarrativeText._wordFade +
+      (widget.glow == null ? 0 : _cool);
+  late final _c = AnimationController(
+    vsync: this,
+    duration: Duration(milliseconds: _total),
+  );
+
+  void _finish() => _c.value = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    _c.addStatusListener((s) {
+      if (s == AnimationStatus.completed) widget.onDone?.call();
+    });
+    NarrativeText.finishAll.addListener(_finish);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.of(context).disableAnimations) {
+      _c.value = 1;
+    } else if (_c.value == 0 && !_c.isAnimating) {
+      _c.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    NarrativeText.finishAll.removeListener(_finish);
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _c,
+        builder: (context, _) {
+          final now = _c.value * _total;
+          return Text.rich(TextSpan(children: [
+            for (final (i, (word, style)) in _words.indexed)
+              () {
+                final since = now - widget.delay - i * widget.pace;
+                final shown = (since / NarrativeText._wordFade).clamp(0.0, 1.0);
+                var color = style?.color;
+                final glow = widget.glow;
+                if (color != null && glow != null && _c.value < 1) {
+                  final cool = ((since - NarrativeText._wordFade * 0.5) / _cool)
+                      .clamp(0.0, 1.0);
+                  color =
+                      Color.lerp(glow, color, Curves.easeIn.transform(cool));
+                }
+                return TextSpan(
+                  text: word,
+                  style: style?.copyWith(
+                    color: color?.withValues(alpha: color.a * shown),
+                  ),
+                );
+              }(),
+          ]));
+        },
+      );
+}
+
+/// Shows [child] after [delay] milliseconds, with a short fade: the
+/// speaker's face and name arrive just before their words.
+class _FadeAt extends StatelessWidget {
+  final int delay;
+  final Widget child;
+  const _FadeAt({required this.delay, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    if (delay == 0) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: delay + 260),
+      builder: (context, t, child) {
+        final ms = t * (delay + 260);
+        return Opacity(
+          opacity: ((ms - delay) / 260).clamp(0.0, 1.0),
+          child: child,
+        );
+      },
+      child: child,
     );
   }
 }
@@ -408,26 +607,114 @@ class _Illustration extends StatelessWidget {
   }
 }
 
-/// Two small dips of the head, once, as a line is spoken.
-class _Nod extends StatelessWidget {
-  final Widget child;
-  const _Nod({required this.child});
+/// A speaker's face while their line arrives. It slides in from the
+/// side, its frame lights in the speaker's colour while they talk, the
+/// mouth moves for exactly as long as the words take, the head dips in
+/// pixel steps as they speak, and a shout jolts it sideways.
+class _Speaker extends StatefulWidget {
+  final String face;
+  final Color plate;
+  final int startAt;
+  final int talk;
+  final bool shout;
+
+  const _Speaker({
+    required this.face,
+    required this.plate,
+    required this.startAt,
+    required this.talk,
+    required this.shout,
+  });
 
   @override
-  Widget build(BuildContext context) {
-    if (MediaQuery.of(context).disableAnimations) return child;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 900),
-      child: child,
-      builder: (context, t, child) {
-        // Wait for the line to have faded in, then dip twice in steps.
-        final phase = ((t - 0.3) / 0.7).clamp(0.0, 1.0);
-        final dip = phase <= 0 || phase >= 1
-            ? 0.0
-            : ((phase * 4).floor().isEven ? 2.0 : 0.0);
-        return Transform.translate(offset: Offset(0, dip), child: child);
-      },
-    );
+  State<_Speaker> createState() => _SpeakerState();
+}
+
+class _SpeakerState extends State<_Speaker>
+    with SingleTickerProviderStateMixin {
+  static const _enter = 300, _lead = 220, _fade = 450;
+  late final int _total = widget.startAt + _lead + widget.talk + _fade;
+  late final _c = AnimationController(
+    vsync: this,
+    duration: Duration(milliseconds: _total),
+  );
+
+  void _finish() => _c.value = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    NarrativeText.finishAll.addListener(_finish);
   }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.of(context).disableAnimations) {
+      _c.value = 1;
+    } else if (_c.value == 0 && !_c.isAnimating) {
+      _c.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    NarrativeText.finishAll.removeListener(_finish);
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _c,
+        builder: (context, _) {
+          final ms = _c.value * _total - widget.startAt;
+          final talkFrom = _lead.toDouble(), talkTo = _lead + widget.talk;
+          final talking = ms >= talkFrom && ms < talkTo && _c.value < 1;
+
+          // Slide in from the left, overshooting a pixel.
+          final enter =
+              Curves.easeOutBack.transform((ms / _enter).clamp(0.0, 1.0));
+          var dx = (-12 * (1 - enter)).roundToDouble();
+          // A shout: three sharp pixel jolts as it starts.
+          if (widget.shout && ms >= talkFrom && ms < talkFrom + 240) {
+            dx += ((ms - talkFrom) ~/ 40).isEven ? 2 : -2;
+          }
+          // Dips in pixel steps while the words come.
+          final dy = talking && ((ms - talkFrom) ~/ 260).isOdd ? 2.0 : 0.0;
+          // The frame glows while talking, then fades back.
+          final glow = ms < talkFrom
+              ? ((ms / talkFrom).clamp(0.0, 1.0))
+              : ms < talkTo
+                  ? 1.0
+                  : (1 - (ms - talkTo) / _fade).clamp(0.0, 1.0);
+
+          return Transform.translate(
+            offset: Offset(dx, dy),
+            child: Stack(
+              children: [
+                Portrait(
+                  widget.face,
+                  size: 52,
+                  speaking: talking,
+                  talkFor: Duration(milliseconds: widget.talk),
+                ),
+                if (glow > 0)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: widget.plate.withValues(alpha: glow),
+                            width: 3,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          );
+        },
+      );
 }

@@ -1,21 +1,18 @@
-/// The faces a player can pick for their hero. Each id is a file in
-/// assets/images/portraits/, rendered by tool/make_art.py.
-class PortraitOption {
-  final String id;
-  const PortraitOption(this.id);
-}
+import 'archetypes.dart';
 
+/// A hero's face follows from their origin and gender: one male and one
+/// female portrait per origin, files in assets/images/portraits/ drawn
+/// by tool/pixel_portraits.py (`hero_<origin>_m` / `hero_<origin>_f`).
+/// The older pickable faces (`p_*`) stay on disk so saves made before
+/// this change still show their hero.
 class Portraits {
-  static const List<PortraitOption> all = [
-    PortraitOption('p_swordsman'),
-    PortraitOption('p_archer'),
-    PortraitOption('p_mage'),
-    PortraitOption('p_rogue'),
-    PortraitOption('p_noble'),
-    PortraitOption('p_beast'),
-    PortraitOption('p_mystic'),
-    PortraitOption('p_wanderer'),
-    PortraitOption('p_orc'),
-    PortraitOption('p_demon'),
-  ];
+  static const genders = ['Male', 'Female'];
+
+  static String forHero(String originId, String gender) =>
+      'hero_${originId}_${gender == 'Female' ? 'f' : 'm'}';
+
+  static List<String> get all => [
+        for (final a in Archetypes.all)
+          for (final g in genders) forHero(a.id, g),
+      ];
 }

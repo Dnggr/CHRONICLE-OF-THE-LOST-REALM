@@ -98,7 +98,8 @@ class PackScreen extends StatelessWidget {
                 children: [
                   SizedBox(
                     width: 84,
-                    child: Text(_slotNames[slot]!, style: Px.title(11, c.muted)),
+                    child:
+                        Text(_slotNames[slot]!, style: Px.title(11, c.muted)),
                   ),
                   Expanded(
                     child: Text(
@@ -111,7 +112,9 @@ class PackScreen extends StatelessWidget {
             ),
           const SizedBox(height: 6),
           Text(
-            total.isEmpty ? 'Nothing you wear helps in a fight.' : 'In a fight: $total.',
+            total.isEmpty
+                ? 'Nothing you wear helps in a fight.'
+                : 'In a fight: $total.',
             style: Px.body(14, c.muted),
           ),
           heading('Carrying'),
@@ -138,7 +141,8 @@ class PackScreen extends StatelessWidget {
             children: [
               for (final item in Items.all)
                 Tooltip(
-                  message: found.contains(item.name) ? item.name : 'Not found yet',
+                  message:
+                      found.contains(item.name) ? item.name : 'Not found yet',
                   triggerMode: TooltipTriggerMode.tap,
                   child: PxBox(
                     fill: found.contains(item.name) ? c.panel : c.page,
@@ -199,14 +203,17 @@ class _ItemCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(item.name, style: Px.body(16, c.text, weight: FontWeight.w600)),
+                    Text(item.name,
+                        style: Px.body(16, c.text, weight: FontWeight.w600)),
                     const SizedBox(height: 3),
                     Row(
                       children: [
                         Container(
                           color: color,
-                          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-                          child: Text(item.rarity.name, style: Px.title(9, Px.ink)),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 5, vertical: 1),
+                          child: Text(item.rarity.name,
+                              style: Px.title(9, Px.ink)),
                         ),
                         const SizedBox(width: 8),
                         Expanded(

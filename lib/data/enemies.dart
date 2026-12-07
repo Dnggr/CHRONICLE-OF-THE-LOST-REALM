@@ -10,7 +10,8 @@ enum Nature {
   coward({Intent.strike: 4, Intent.feint: 3, Intent.brace: 2}),
 
   /// Drilled: a bit of everything.
-  soldier({Intent.strike: 4, Intent.heavy: 2, Intent.brace: 2, Intent.feint: 1}),
+  soldier(
+      {Intent.strike: 4, Intent.heavy: 2, Intent.brace: 2, Intent.feint: 1}),
 
   /// Does not protect itself.
   zealot({Intent.strike: 4, Intent.heavy: 4, Intent.feint: 1}),
@@ -77,23 +78,35 @@ class Enemies {
     'cutpurse': Enemy(
       id: 'cutpurse',
       name: 'Road Cutpurse',
-      intro: 'Thin, quick, and more frightened of you than you are of the knife.',
-      hp: 12, defense: 10, attack: 0, minDamage: 2, maxDamage: 5,
+      intro:
+          'Thin, quick, and more frightened of you than you are of the knife.',
+      hp: 12,
+      defense: 10,
+      attack: 0,
+      minDamage: 2,
+      maxDamage: 5,
       deathCause: 'Knifed by a cutpurse on the Salt Road',
       loot: "Cutpurse's Knife",
       cunning: 1,
       nature: Nature.coward,
       tells: {
-        Intent.feint: 'His eyes go to your purse and his knife goes somewhere else.',
-        Intent.brace: 'He backs to the ditch, knife out, hoping you will not come.',
+        Intent.feint:
+            'His eyes go to your purse and his knife goes somewhere else.',
+        Intent.brace:
+            'He backs to the ditch, knife out, hoping you will not come.',
       },
       routLine: 'The cutpurse drops his knife and runs for the hedge.',
     ),
     'wolf': Enemy(
       id: 'wolf',
       name: 'Starved Wolf',
-      intro: 'All ribs and patience. It has followed the smell of you for a mile.',
-      hp: 16, defense: 11, attack: 2, minDamage: 3, maxDamage: 7,
+      intro:
+          'All ribs and patience. It has followed the smell of you for a mile.',
+      hp: 16,
+      defense: 11,
+      attack: 2,
+      minDamage: 3,
+      maxDamage: 7,
       deathCause: 'Pulled down by a starved wolf',
       loot: "Wolf-Pelt Mantle",
       cunning: 0,
@@ -106,8 +119,13 @@ class Enemies {
     'bandit': Enemy(
       id: 'bandit',
       name: 'Salt Road Bandit',
-      intro: 'A farmer\'s billhook, a soldier\'s stance. Hunger taught him both.',
-      hp: 20, defense: 11, attack: 2, minDamage: 3, maxDamage: 8,
+      intro:
+          'A farmer\'s billhook, a soldier\'s stance. Hunger taught him both.',
+      hp: 20,
+      defense: 11,
+      attack: 2,
+      minDamage: 3,
+      maxDamage: 8,
       deathCause: 'Cut down by a bandit on the Salt Road',
       loot: "Notched Falchion",
       cunning: 1,
@@ -122,13 +140,18 @@ class Enemies {
       id: 'toll_bruiser',
       name: "The Tollkeeper's Man",
       intro: 'Big, bored, and paid to make refusing cost more than paying.',
-      hp: 18, defense: 11, attack: 1, minDamage: 3, maxDamage: 7,
+      hp: 18,
+      defense: 11,
+      attack: 1,
+      minDamage: 3,
+      maxDamage: 7,
       deathCause: "Beaten to death at a tollkeeper's roadblock",
       loot: 'Iron-Shod Cudgel',
       cunning: 1,
       nature: Nature.soldier,
       tells: {
-        Intent.heavy: 'He lifts the cudgel in both fists like he is splitting wood.',
+        Intent.heavy:
+            'He lifts the cudgel in both fists like he is splitting wood.',
         Intent.brace: 'He plants himself across the road. He has all day.',
       },
       learnLine: 'He grunts. You are not the first to try that on him.',
@@ -137,7 +160,11 @@ class Enemies {
       id: 'hungry_levyman',
       name: 'Hungry Levyman',
       intro: "A farmer's billhook, a soldier's stance. Hunger taught him both.",
-      hp: 20, defense: 11, attack: 2, minDamage: 3, maxDamage: 8,
+      hp: 20,
+      defense: 11,
+      attack: 2,
+      minDamage: 3,
+      maxDamage: 8,
       deathCause: 'Cut down over a sack of seed grain on the Salt Road',
       loot: 'Levy Billhook',
       cunning: 1,
@@ -151,15 +178,22 @@ class Enemies {
     'gate_patrol': Enemy(
       id: 'gate_patrol',
       name: 'Crown Gate Patrol',
-      intro: 'Six pikes in a street two carts wide, and a bailiff holding the lantern.',
-      hp: 42, defense: 13, attack: 4, minDamage: 5, maxDamage: 10,
-      deathCause: 'Run through by a crown gate patrol on the Salt Road, covering the escape of a courier who never learned their name',
+      intro:
+          'Six pikes in a street two carts wide, and a bailiff holding the lantern.',
+      hp: 42,
+      defense: 13,
+      attack: 4,
+      minDamage: 5,
+      maxDamage: 10,
+      deathCause:
+          'Run through by a crown gate patrol on the Salt Road, covering the escape of a courier who never learned their name',
       cunning: 2,
       nature: Nature.soldier,
       tells: {
         Intent.strike: 'The front pike dips and comes for your belly.',
         Intent.heavy: 'Two pikes level together. They mean to pin you.',
-        Intent.brace: 'The line closes up, points out. Come onto them if you like.',
+        Intent.brace:
+            'The line closes up, points out. Come onto them if you like.',
         Intent.feint: 'One pike rattles high; another is already sliding low.',
       },
       learnLine: 'The bailiff calls your rhythm to his men. They have it now.',
@@ -167,45 +201,70 @@ class Enemies {
     'palace_halberdiers': Enemy(
       id: 'palace_halberdiers',
       name: 'Halberdiers of the Bedchamber',
-      intro: 'Six of them through one door, in the King\'s colours, with a dying man two rooms away. They do not shout.',
-      hp: 38, defense: 13, attack: 4, minDamage: 5, maxDamage: 10,
-      deathCause: "Cut down by the palace halberdiers after drawing steel on the Regent-Marshal outside the dying King's chamber",
+      intro:
+          'Six of them through one door, in the King\'s colours, with a dying man two rooms away. They do not shout.',
+      hp: 38,
+      defense: 13,
+      attack: 4,
+      minDamage: 5,
+      maxDamage: 10,
+      deathCause:
+          "Cut down by the palace halberdiers after drawing steel on the Regent-Marshal outside the dying King's chamber",
       cunning: 2,
       nature: Nature.soldier,
       tells: {
-        Intent.heavy: 'A halberd goes up overhead, the axe-blade turned to you.',
-        Intent.brace: 'They close the doorway, points low, and wait for you to come.',
-        Intent.feint: 'The hook of one halberd reaches for your ankle while another rises.',
+        Intent.heavy:
+            'A halberd goes up overhead, the axe-blade turned to you.',
+        Intent.brace:
+            'They close the doorway, points low, and wait for you to come.',
+        Intent.feint:
+            'The hook of one halberd reaches for your ankle while another rises.',
       },
-      learnLine: 'Halvern says something quiet. The halberds change their spacing.',
+      learnLine:
+          'Halvern says something quiet. The halberds change their spacing.',
     ),
     'lamp_mob': Enemy(
       id: 'lamp_mob',
       name: "The Night's Forty",
-      intro: 'Forty people with off-cuts of gate-chain, who were carrying lamps on Tuesday. The ones at the front do not want to do this.',
-      hp: 34, defense: 10, attack: 3, minDamage: 4, maxDamage: 9,
-      deathCause: 'Beaten to death with gate-chain in the door of the Lamp Kitchen, the night the Sun Temple\'s ground was shut',
+      intro:
+          'Forty people with off-cuts of gate-chain, who were carrying lamps on Tuesday. The ones at the front do not want to do this.',
+      hp: 34,
+      defense: 10,
+      attack: 3,
+      minDamage: 4,
+      maxDamage: 9,
+      deathCause:
+          'Beaten to death with gate-chain in the door of the Lamp Kitchen, the night the Sun Temple\'s ground was shut',
       cunning: 0,
       nature: Nature.coward,
       tells: {
-        Intent.strike: 'Somebody at the front swings the chain, not hard, hoping you will move.',
-        Intent.heavy: 'The back of the crowd shoves. The front comes at you with all of them behind it.',
-        Intent.brace: 'They bunch up in the yard, arguing, chain swinging, not coming on.',
+        Intent.strike:
+            'Somebody at the front swings the chain, not hard, hoping you will move.',
+        Intent.heavy:
+            'The back of the crowd shoves. The front comes at you with all of them behind it.',
+        Intent.brace:
+            'They bunch up in the yard, arguing, chain swinging, not coming on.',
         Intent.feint: 'A shout from the left; the chain comes from the right.',
       },
-      routLine: 'Somebody at the back says _enough_, and the forty become a crowd again, and then forty people going home.',
+      routLine:
+          'Somebody at the back says _enough_, and the forty become a crowd again, and then forty people going home.',
     ),
     'caravan_guard': Enemy(
       id: 'caravan_guard',
       name: 'Caravan Guard',
       intro: 'Paid to stand between you and the wagon. He means to earn it.',
-      hp: 24, defense: 12, attack: 3, minDamage: 4, maxDamage: 9,
+      hp: 24,
+      defense: 12,
+      attack: 3,
+      minDamage: 4,
+      maxDamage: 9,
       deathCause: 'Killed robbing a merchant caravan',
       loot: "Guard's Mail Shirt",
       cunning: 2,
       nature: Nature.soldier,
       tells: {
-        Intent.brace: 'He sets his back to the wagon wheel and waits. He is paid by the hour.',
+        Intent.brace:
+            'He sets his back to the wagon wheel and waits. He is paid by the hour.',
       },
       learnLine: 'The guard nods to himself. He has counted your steps.',
     ),
@@ -213,7 +272,11 @@ class Enemies {
       id: 'deserter',
       name: 'Northern Deserter',
       intro: 'Good mail, no badge, and nothing left that he is afraid to lose.',
-      hp: 26, defense: 12, attack: 3, minDamage: 4, maxDamage: 10,
+      hp: 26,
+      defense: 12,
+      attack: 3,
+      minDamage: 4,
+      maxDamage: 10,
       deathCause: 'Killed by a deserter from the northern war',
       loot: "Deserter's Brigandine",
       cunning: 2,
@@ -222,13 +285,18 @@ class Enemies {
         Intent.heavy: 'A drill-yard overhand, slow and by the book.',
         Intent.feint: 'A half step you have seen sergeants teach. It is a lie.',
       },
-      learnLine: 'The deserter has your rhythm. The army taught him to find it.',
+      learnLine:
+          'The deserter has your rhythm. The army taught him to find it.',
     ),
     'blight_hound': Enemy(
       id: 'blight_hound',
       name: 'Blight Hound',
       intro: 'It was a sheepdog once. The grey has got into its eyes.',
-      hp: 22, defense: 12, attack: 3, minDamage: 4, maxDamage: 10,
+      hp: 22,
+      defense: 12,
+      attack: 3,
+      minDamage: 4,
+      maxDamage: 10,
       deathCause: 'Torn apart by a blight hound',
       loot: "Blight-Hound Fang",
       cunning: 0,
@@ -242,14 +310,19 @@ class Enemies {
       id: 'sea_raider',
       name: 'Salt Sea Raider',
       intro: 'Tarred braids, a boarding axe, and the calm of long practice.',
-      hp: 28, defense: 13, attack: 4, minDamage: 4, maxDamage: 10,
+      hp: 28,
+      defense: 13,
+      attack: 4,
+      minDamage: 4,
+      maxDamage: 10,
       deathCause: 'Killed by a raider from across the Salt Sea',
       loot: "Raider's Sea-Axe",
       cunning: 2,
       nature: Nature.hunter,
       tells: {
         Intent.heavy: 'The axe swings out wide on its lanyard, building.',
-        Intent.brace: 'He stands as if on a deck, knees soft, letting you come.',
+        Intent.brace:
+            'He stands as if on a deck, knees soft, letting you come.',
         Intent.feint: 'The axe goes up. The other hand has a knife in it.',
       },
       learnLine: 'The raider laughs once. He boards ships; he knows a pattern.',
@@ -258,15 +331,21 @@ class Enemies {
       id: 'legion_soldier',
       name: 'Soldier of the Dark Legion',
       intro: 'It does not hurry, and it does not blink.',
-      hp: 30, defense: 13, attack: 4, minDamage: 5, maxDamage: 11,
+      hp: 30,
+      defense: 13,
+      attack: 4,
+      minDamage: 5,
+      maxDamage: 11,
       deathCause: 'Fell in battle against the Dark Legion',
       loot: "Legion Black Blade",
       cunning: 2,
       nature: Nature.zealot,
       tells: {
         Intent.strike: 'It steps in. No more to it than that.',
-        Intent.heavy: 'The black blade rises, unhurried, to the top of its arc.',
-        Intent.feint: 'It starts a cut and stops it. It is watching what you do.',
+        Intent.heavy:
+            'The black blade rises, unhurried, to the top of its arc.',
+        Intent.feint:
+            'It starts a cut and stops it. It is watching what you do.',
       },
       blankTell: 'Nothing in the face. Nothing in the shoulders.',
       learnLine: 'It has stopped testing you. It knows what you do next.',
@@ -274,8 +353,13 @@ class Enemies {
     'reckoner': Enemy(
       id: 'reckoner',
       name: 'Halla Wend, Reckoner',
-      intro: 'She has read everything written about you, and she is in no hurry.',
-      hp: 30, defense: 13, attack: 4, minDamage: 4, maxDamage: 10,
+      intro:
+          'She has read everything written about you, and she is in no hurry.',
+      hp: 30,
+      defense: 13,
+      attack: 4,
+      minDamage: 4,
+      maxDamage: 10,
       deathCause: 'Brought in dead by the reckoner Halla Wend',
       loot: "Reckoner's Ledger-Knife",
       cunning: 3,
@@ -283,7 +367,8 @@ class Enemies {
       tells: {
         Intent.strike: 'She comes straight in, because you expected a trick.',
         Intent.heavy: 'She commits, for once. The whole arm.',
-        Intent.brace: 'She waits with the point low. She would like you to hurry.',
+        Intent.brace:
+            'She waits with the point low. She would like you to hurry.',
         Intent.feint: 'She shows you the knife. Watch the other hand.',
       },
       blankTell: 'She gives you nothing. She has practised giving nothing.',

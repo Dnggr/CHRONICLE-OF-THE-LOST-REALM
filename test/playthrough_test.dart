@@ -4,11 +4,9 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lost_realm/data/archetypes.dart';
-import 'package:lost_realm/data/backgrounds.dart';
+import 'package:lost_realm/data/callings.dart';
 import 'package:lost_realm/data/enemies.dart';
-import 'package:lost_realm/data/equipment_kits.dart';
 import 'package:lost_realm/data/scene_repository.dart';
-import 'package:lost_realm/data/traits.dart';
 import 'package:lost_realm/engine/battle.dart';
 import 'package:lost_realm/engine/choice_effects.dart';
 import 'package:lost_realm/engine/condition_evaluator.dart';
@@ -95,14 +93,15 @@ void main() {
         var remarks = 0;
         for (var seed = 0; seed < 300; seed++) {
           final random = Random(seed);
+          final past = Callings.all[seed % Callings.all.length];
           final hero = CharacterState.fromCreationData(
             name: 'Walker',
-            gender: 'Unspecified',
+            gender: seed.isEven ? 'Male' : 'Female',
             portraitId: 'p',
             archetype: archetype,
-            background: Backgrounds.all[seed % Backgrounds.all.length],
-            trait: Traits.all[seed % Traits.all.length],
-            equipmentKit: EquipmentKits.all[seed % EquipmentKits.all.length],
+            background: past.background,
+            trait: past.trait,
+            equipmentKit: past.kit,
             baseAttributes: {
               for (final a in [
                 'strength',

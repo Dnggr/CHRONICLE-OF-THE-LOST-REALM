@@ -56,7 +56,15 @@ class Portrait extends StatefulWidget {
   final String id;
   final double size;
   final bool speaking;
-  const Portrait(this.id, {super.key, this.size = 48, this.speaking = false});
+
+  /// How long the mouth moves once [speaking] starts: as long as the
+  /// words of the line take to arrive.
+  final Duration talkFor;
+  const Portrait(this.id,
+      {super.key,
+      this.size = 48,
+      this.speaking = false,
+      this.talkFor = const Duration(milliseconds: 1650)});
 
   /// Dialogue speakers who have a face, by the name on their lines.
   static const _speakers = {
@@ -154,7 +162,7 @@ class _PortraitState extends State<Portrait> {
     _talkTimer = Timer.periodic(const Duration(milliseconds: 150), (t) {
       if (!mounted) return t.cancel();
       beats++;
-      final done = beats > 11;
+      final done = beats * 150 > widget.talkFor.inMilliseconds;
       setState(
           () => _mouth = !done && (beats.isOdd || _random.nextInt(4) == 0));
       if (done) t.cancel();
@@ -184,6 +192,10 @@ class _PortraitState extends State<Portrait> {
   void didUpdateWidget(Portrait old) {
     super.didUpdateWidget(old);
     if (widget.speaking && !old.speaking && !_still) _talk();
+    if (!widget.speaking && old.speaking) {
+      _talkTimer?.cancel();
+      _mouth = false;
+    }
   }
 
   @override
@@ -219,6 +231,22 @@ enum Weather { none, rain, snow, embers, ash }
 /// Pictures by the scene they open, with the weather that falls across
 /// them. The image is assets/images/illustrations/<scene id>.png.
 class Pictures {
+  /// Loads every scene picture and portrait into memory, so a picture
+  /// is already there when its scene arrives instead of filling in late.
+  static void warmUp(BuildContext context) {
+    for (final id in all.keys) {
+      precacheImage(AssetImage('assets/images/illustrations/$id.png'), context,
+          onError: (_, __) {});
+    }
+    for (final speaker in Portrait._speakers) {
+      precacheImage(
+          AssetImage(
+              'assets/images/portraits/${Portrait.forSpeaker(speaker)}.png'),
+          context,
+          onError: (_, __) {});
+    }
+  }
+
   static const all = <String, Weather>{
     'prologue_start': Weather.none,
     'prologue_ruin_visit': Weather.none,
@@ -341,6 +369,17 @@ class _PixelPictureState extends State<PixelPicture>
         builder: (context, _) => Stack(
           fit: StackFit.expand,
           children: [
+            // Shows only until the picture has loaded (or if it never
+            // does): a dusk panel, never an empty frame.
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFF2B2A4A), Color(0xFF4A3220)],
+                ),
+              ),
+            ),
             SheetFrame(
               'assets/images/illustrations/${widget.id}.png',
               // Eight beats in the loop: mostly frame 0, with an uneven

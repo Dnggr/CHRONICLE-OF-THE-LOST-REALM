@@ -1340,4 +1340,7 @@ versions were offered; they chose only the current one) and pictures.
   portrait when the reading screen opens, and `PixelPicture` draws a dusk
   panel under the image, so a frame is never empty.
 - APK v1.13.0 (build 13) replaces v1.12.0 in `releases/`; README link
-  and SHA-256 updated. README screenshots are still from v1.12.0.
+  and SHA-256 updated. README screenshots retaken from v1.13.0, plus a
+  new one of character creation (`docs/screenshots/creation.png`).
+- Open: the combat sprite of the hero does not follow the gender choice
+  (a male hero is drawn with long hair).

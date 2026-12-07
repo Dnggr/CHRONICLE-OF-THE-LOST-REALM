@@ -30,9 +30,9 @@ Only the latest version is published. Older builds are not kept.
 
 ## Screenshots
 
-| Main menu | The story | Choices | Combat |
-|---|---|---|---|
-| ![Main menu](docs/screenshots/menu.png) | ![Story text](docs/screenshots/story.png) | ![Choices with a dice check](docs/screenshots/choices.png) | ![Turn-based combat](docs/screenshots/combat.png) |
+| Main menu | A new hero | The story | Choices | Combat |
+|---|---|---|---|---|
+| ![Main menu](docs/screenshots/menu.png) | ![Choosing an origin, with male and female faces](docs/screenshots/creation.png) | ![Story text with a speaker](docs/screenshots/story.png) | ![Choices with a dice check](docs/screenshots/choices.png) | ![Turn-based combat](docs/screenshots/combat.png) |
 
 ## What is in it
 

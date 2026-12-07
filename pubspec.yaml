@@ -1,7 +1,7 @@
 name: lost_realm
 description: "Chronicle of the Lost Realm - a branching dark-fantasy text RPG."
 publish_to: 'none'
-version: 1.12.0+12
+version: 1.13.0+13
 
 environment:
   sdk: '>=3.3.0 <4.0.0'

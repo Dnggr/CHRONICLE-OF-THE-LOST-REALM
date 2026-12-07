@@ -14,6 +14,7 @@ dependencies:
   hive: ^2.2.3
   hive_flutter: ^1.1.0
   path_provider: ^2.1.3
+  audioplayers: ^6.7.1
 
 dev_dependencies:
   flutter_test:
@@ -27,6 +28,8 @@ flutter:
     - assets/scenes/
     - assets/images/illustrations/
     - assets/images/portraits/
+    - assets/audio/music/
+    - assets/audio/sfx/
     # Bundled so text is right on first launch with no signal; the
     # google_fonts package finds them by file name.
     - assets/google_fonts/

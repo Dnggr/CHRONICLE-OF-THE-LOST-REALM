@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import 'data/scene_repository.dart';
+import 'engine/audio.dart';
 import 'engine/game_controller.dart';
 import 'engine/save_manager.dart';
 import 'engine/settings_controller.dart';
@@ -37,6 +38,11 @@ Future<void> main() async {
     });
   }
   await SaveManager.init();
+  final prefs = SaveManager.loadSettings();
+  await Audio.init(
+    musicVolume: prefs.musicVolume,
+    sfxVolume: prefs.sfxVolume,
+  );
   runApp(const LostRealmApp());
 }
 
@@ -146,6 +152,8 @@ class _AppRoot extends StatelessWidget {
             break;
         }
 
+        Audio.music(_trackFor(controller));
+
         return AnimatedSwitcher(
           duration: const Duration(milliseconds: 260),
           switchInCurve: Curves.easeOut,
@@ -157,4 +165,32 @@ class _AppRoot extends StatelessWidget {
       },
     );
   }
+}
+
+/// The music for where the player is: the menu theme before a run, the
+/// battle theme in a fight, nothing over a death, and in the story a
+/// track by place: dread for the Legion, the Demon Lord and the dragon,
+/// the hearth theme at the crossroads and with the people you love, and
+/// the road theme everywhere else.
+Track? _trackFor(GameController c) {
+  if (c.screen != AppScreen.playing) return Track.menu;
+  if (c.isDead) return null;
+  if (c.battle != null) return Track.battle;
+  final arc = c.currentScene?.arcId ?? '';
+  final id = c.currentScene?.sceneId ?? '';
+  if (arc.startsWith('event7') ||
+      arc.startsWith('event8') ||
+      arc.contains('dragon') ||
+      id.startsWith('dragon')) {
+    return Track.dread;
+  }
+  if (arc.startsWith('road_') ||
+      id.startsWith('love_') ||
+      id.startsWith('harem') ||
+      arc.contains('love') ||
+      arc.contains('harem') ||
+      arc.startsWith('epilogue')) {
+    return Track.hearth;
+  }
+  return Track.road;
 }

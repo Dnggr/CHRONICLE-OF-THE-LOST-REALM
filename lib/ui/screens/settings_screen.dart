@@ -46,6 +46,30 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           const Divider(height: 32),
+          const _SectionHeader('Sound'),
+          ListTile(
+            title: const Text('Music'),
+            subtitle: Slider(
+              value: settings.musicVolume,
+              divisions: 10,
+              label: settings.musicVolume == 0
+                  ? 'Off'
+                  : '${(settings.musicVolume * 100).round()}%',
+              onChanged: settingsController.setMusicVolume,
+            ),
+          ),
+          ListTile(
+            title: const Text('Sound effects'),
+            subtitle: Slider(
+              value: settings.sfxVolume,
+              divisions: 10,
+              label: settings.sfxVolume == 0
+                  ? 'Off'
+                  : '${(settings.sfxVolume * 100).round()}%',
+              onChanged: settingsController.setSfxVolume,
+            ),
+          ),
+          const Divider(height: 32),
           const _SectionHeader('Gameplay'),
           SwitchListTile(
             title: const Text('Show dice roll details'),

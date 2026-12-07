@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../engine/audio.dart';
+
 /// The whole pixel-art look lives here: one palette, two fonts, one
 /// hard-edged box, one button. Screens compose these instead of each
 /// hardcoding its own browns and ambers, which is also what finally lets
@@ -242,7 +244,10 @@ class _PxButtonState extends State<PxButton> {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: widget.onTap,
-        onTapDown: (_) => setState(() => _down = true),
+        onTapDown: (_) {
+          setState(() => _down = true);
+          if (widget.onTap != null) Audio.play(Sfx.tap);
+        },
         onTapUp: (_) => setState(() => _down = false),
         onTapCancel: () => setState(() => _down = false),
         child: Padding(

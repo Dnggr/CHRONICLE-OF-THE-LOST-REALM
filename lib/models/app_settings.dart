@@ -12,16 +12,24 @@ class AppSettings {
   /// after a stat check, or just silently applies the outcome.
   bool showRollBanner;
 
+  /// 0..1. Zero turns the music or the effects off entirely.
+  double musicVolume;
+  double sfxVolume;
+
   AppSettings({
     this.textScale = 1.0,
     this.darkMode = false,
     this.showRollBanner = true,
+    this.musicVolume = 0.55,
+    this.sfxVolume = 0.8,
   });
 
   Map<String, dynamic> toJson() => {
         'textScale': textScale,
         'darkMode': darkMode,
         'showRollBanner': showRollBanner,
+        'musicVolume': musicVolume,
+        'sfxVolume': sfxVolume,
       };
 
   factory AppSettings.fromJson(Map<String, dynamic> json) {
@@ -29,6 +37,8 @@ class AppSettings {
       textScale: (json['textScale'] as num?)?.toDouble() ?? 1.0,
       darkMode: json['darkMode'] as bool? ?? false,
       showRollBanner: json['showRollBanner'] as bool? ?? true,
+      musicVolume: (json['musicVolume'] as num?)?.toDouble() ?? 0.55,
+      sfxVolume: (json['sfxVolume'] as num?)?.toDouble() ?? 0.8,
     );
   }
 }

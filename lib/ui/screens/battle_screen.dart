@@ -7,6 +7,7 @@ import '../../engine/battle.dart';
 import '../../engine/game_controller.dart';
 import '../effects.dart';
 import '../pictures.dart';
+import '../../engine/audio.dart';
 import '../pixel.dart';
 import '../sprites.dart';
 
@@ -41,6 +42,43 @@ class _BattleScreenState extends State<BattleScreen>
     }
   }
 
+  /// Sounds land on the exchange's beats (760ms): the hero's blade
+  /// connects about a sixth of the way in, the enemy's answer past half.
+  void _soundExchange(Battle battle) {
+    const heroBeat = Duration(milliseconds: 120);
+    const foeBeat = Duration(milliseconds: 460);
+    final dealt = battle.lastDealt;
+    final taken = battle.lastTaken;
+    if (battle.fled) {
+      Audio.play(Sfx.flee);
+    } else if (dealt == null) {
+      Audio.play(Sfx.guard);
+    } else {
+      Audio.play(Sfx.swing, volume: 0.8);
+      Audio.later(
+          heroBeat,
+          dealt == 0
+              ? Sfx.miss
+              : battle.lastCrit
+                  ? Sfx.crit
+                  : Sfx.hit);
+    }
+    if (taken != null) {
+      Audio.later(
+          foeBeat,
+          taken == 0
+              ? Sfx.clang
+              : battle.lastIntent == Intent.heavy
+                  ? Sfx.heavy
+                  : Sfx.hurt);
+    }
+    if (battle.won) {
+      Audio.later(const Duration(milliseconds: 800), Sfx.victory);
+    } else if (battle.lost) {
+      Audio.later(const Duration(milliseconds: 800), Sfx.defeat);
+    }
+  }
+
   @override
   void dispose() {
     _exchange.dispose();
@@ -63,6 +101,7 @@ class _BattleScreenState extends State<BattleScreen>
       if (!MediaQuery.of(context).disableAnimations) {
         _exchange.forward(from: 0);
       }
+      _soundExchange(battle);
     }
 
     return Scaffold(

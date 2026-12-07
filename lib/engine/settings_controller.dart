@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../models/app_settings.dart';
+import 'audio.dart';
 import 'save_manager.dart';
 
 /// PROBLEM: adding a Settings screen meant deciding where preferences
@@ -34,5 +35,20 @@ class SettingsController extends ChangeNotifier {
     settings.showRollBanner = value;
     await SaveManager.saveSettings(settings);
     notifyListeners();
+  }
+
+  Future<void> setMusicVolume(double value) async {
+    settings.musicVolume = value;
+    Audio.setMusicVolume(value);
+    await SaveManager.saveSettings(settings);
+    notifyListeners();
+  }
+
+  Future<void> setSfxVolume(double value) async {
+    settings.sfxVolume = value;
+    Audio.setSfxVolume(value);
+    await SaveManager.saveSettings(settings);
+    notifyListeners();
+    Audio.play(Sfx.coin);
   }
 }

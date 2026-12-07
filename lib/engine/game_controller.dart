@@ -11,6 +11,7 @@ import '../models/scene_node.dart';
 import '../models/world_history.dart';
 import '../data/enemies.dart';
 import '../data/items.dart';
+import 'audio.dart';
 import 'battle.dart';
 import 'condition_evaluator.dart';
 import 'dice_roller.dart';
@@ -296,6 +297,9 @@ class GameController extends ChangeNotifier {
     // interaction lock protects every choice, independent of UI timing.
     isSelectingChoice = true;
     notifyListeners();
+    Audio.play(Sfx.choice);
+    final arcBefore = currentScene?.arcId;
+    final heartsBefore = world.worldFlags['hearts'];
 
     final minFeedback = Future<void>.delayed(_minConfirmFeedback);
 
@@ -341,6 +345,8 @@ class GameController extends ChangeNotifier {
           difficultyClass: choice.difficultyClass!,
         );
         lastCheckResult = result;
+        Audio.later(const Duration(milliseconds: 220),
+            result.success ? Sfx.success : Sfx.fail);
         nextSceneId = result.success
             ? choice.outcomeSuccessNode
             : (choice.outcomeFailNode ?? choice.outcomeSuccessNode);
@@ -387,10 +393,40 @@ class GameController extends ChangeNotifier {
       // SceneScreen to collapse its confirm state into the recap line -
       // see `_LogEntryView`'s `showingRecap` in scene_screen.dart.
       _appendCurrentSceneToLog();
+      _soundOutcome(before, activeCharacter, heartsBefore, arcBefore);
       notifyListeners();
     } finally {
       isSelectingChoice = false;
       notifyListeners();
+    }
+  }
+
+  /// One sound for what a choice changed, the most important first: a
+  /// new arc, a heart won, an item, then gold, then reputation.
+  void _soundOutcome(_Snapshot before, CharacterState hero,
+      Object? heartsBefore, String? arcBefore) {
+    const beat = Duration(milliseconds: 420);
+    final hearts = world.worldFlags['hearts'];
+    final rep = hero.reputation.entries
+        .fold<int>(0, (a, e) => a + e.value * (e.key == 'infamy' ? -1 : 1));
+    final repBefore = before.reputation.entries
+        .fold<int>(0, (a, e) => a + e.value * (e.key == 'infamy' ? -1 : 1));
+    final arc = currentScene?.arcId;
+    if (arc != null && arc != arcBefore && arc.startsWith('event')) {
+      Audio.later(beat, Sfx.arc);
+    } else if (hearts is num &&
+        hearts > (heartsBefore is num ? heartsBefore : 0)) {
+      Audio.later(beat, Sfx.heart);
+    } else if (hero.inventory.length > before.inventory.length) {
+      Audio.later(beat, Sfx.item);
+    } else if (hero.gold > before.gold) {
+      Audio.later(beat, Sfx.coin);
+    } else if (hero.gold < before.gold) {
+      Audio.later(beat, Sfx.coinLoss);
+    } else if (rep > repBefore) {
+      Audio.later(beat, Sfx.repUp, volume: 0.7);
+    } else if (rep < repBefore) {
+      Audio.later(beat, Sfx.repDown, volume: 0.7);
     }
   }
 
@@ -443,7 +479,8 @@ class GameController extends ChangeNotifier {
           ? choice.aftermath
           : (choice.aftermathFailure ?? choice.aftermath);
       sceneLog.last.chosenAftermath = looted
-          ? '${aftermath ?? ''}\n\nYou take the $loot. It is in your pack.'.trim()
+          ? '${aftermath ?? ''}\n\nYou take the $loot. It is in your pack.'
+              .trim()
           : aftermath;
     }
     activeCharacter.currentSceneId = fight.won
@@ -461,6 +498,7 @@ class GameController extends ChangeNotifier {
     if (activeCharacter == null) return;
     isDead = true;
     deathCause = cause;
+    Audio.play(Sfx.toll);
     world = await LegacyEngine.recordDeath(
       character: activeCharacter,
       world: world,
@@ -499,7 +537,6 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 }
-
 
 /// The hero's visible numbers at one moment, to tell the player what a
 /// choice changed.
@@ -565,8 +602,7 @@ class _Snapshot {
     }
     final healthDelta = hero.healthCurrent - health;
     if (healthDelta != 0) {
-      out.add(Consequence(
-          '${healthDelta > 0 ? '+' : ''}$healthDelta health',
+      out.add(Consequence('${healthDelta > 0 ? '+' : ''}$healthDelta health',
           healthDelta > 0 ? 'good' : 'bad'));
     }
     final had = List.of(inventory);

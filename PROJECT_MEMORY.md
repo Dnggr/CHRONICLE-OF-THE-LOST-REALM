@@ -933,3 +933,26 @@ summaries, not private or verbatim chat transcripts.
 - Checked in a web build at phone size (main menu, character creation).
   The battle screen was not reached in the browser; sprites were checked
   in rendered tests.
+
+## 2026-12-07 — Music, sound effects and battle sounds
+
+- User asked for music, sound effects and battle sounds. All original
+  chiptune, composed and synthesised by `tool/make_audio.py` (two pulse
+  voices, triangle bass, noise drums; needs numpy and ffmpeg).
+  - Music (`assets/audio/music/*.mp3`, seamless loops): menu "The
+    Chronicle" (A minor), road "The Salt Road" (D dorian), hearth "Talbot
+    Farm" (G major, crossroads/romance/epilogue), dread "Ash Wind"
+    (Events 7-8, the dragon), battle "Steel on the Road" (E minor).
+    Chosen per screen/arc by `_trackFor` in `lib/main.dart`.
+  - Effects (`assets/audio/sfx/*.wav`): UI tap, choice, check
+    success/fail, coin gain/loss, reputation up/down, item, heart, new
+    arc, death toll; battle swing, hit, crit, clang (blocked), miss, hurt,
+    heavy, guard, flee, victory, defeat.
+- `lib/engine/audio.dart` (audioplayers): one looping music player, a
+  pool of five effect players; silent unless `Audio.init` ran (only
+  `main()`), so tests never touch the plugin. Browsers block sound until
+  the first touch; the next effect retries the music.
+- Settings > Sound: music and effects volume sliders (0 = off), saved in
+  `AppSettings`.
+- Claude cannot listen to the audio: it was checked by spectrogram only.
+  The user should judge the mix and the melodies by ear.

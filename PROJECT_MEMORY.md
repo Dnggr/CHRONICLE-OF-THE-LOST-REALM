@@ -1292,3 +1292,23 @@ above).
   - Terminal endings (this one included) do not write the hero into
     the Chronicle. That was already true before this change.
   - Not yet played on a phone.
+
+## 2026-12-07 — README rewritten; APK v1.12.0 added to the repo
+
+The user asked for a README with the latest APK ready to download (old
+versions were offered; they chose only the current one) and pictures.
+- Version bumped to 1.12.0+12 (`pubspec.yaml`), following the "v1.x"
+  commit names.
+- The APK goes in `releases/chronicle-of-the-lost-realm-v1.12.0.apk`
+  and is linked from the README by its raw GitHub URL. This machine has
+  no `gh` CLI or token, so GitHub Releases were not used. Each future
+  APK committed adds ~59 MB to the repo history: delete the old file
+  when adding a new one, or move to Releases once `gh` is set up.
+- Screenshots (menu, story, choices, combat) were taken from a web
+  build of a scratch copy at 390x844 and saved to `docs/screenshots/`.
+- `README.md` is now player-facing (download, install steps, SHA-256,
+  screenshots, features), plus a short, current developer section. The
+  old "Dev Build" README was out of date: it said there was no art, no
+  audio and no android folder.
+- Open: the APK is debug-signed, so installers warn. A release keystore
+  would fix that.

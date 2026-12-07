@@ -23,7 +23,9 @@ def reset(seed):
     s.cycles.use_denoising = True
     s.render.resolution_x, s.render.resolution_y = 768, 432
     # The sky is painted afterwards by tool/pixelate.py: render it clear.
-    s.render.film_transparent = True
+    # SKY=1 keeps it, for the 160x90 pictures made the earlier way
+    # (straight shrink, no painted sky) so new ones match the old.
+    s.render.film_transparent = not __import__('os').environ.get('SKY')
     INFO.clear()
     INFO.update(hour='day', interior=False, lights=[])
     s.view_settings.view_transform = 'Standard'
@@ -2335,6 +2337,108 @@ def rooftop(s):
 
 
 
+def sick_field(s):
+    """Wanderer, the village past the rise: a field that should be waist
+    high and is not, and a farmer looking at it like a wound."""
+    countryside(s, 'grey')
+    bark, leaf = shades(BARK, grain=0.4), shades((0.08, 0.28, 0.07), n=8, spread=0.45)
+    plaster, thatch = shades((0.66, 0.6, 0.48), grain=0.2), shades((0.5, 0.4, 0.2), grain=0.3)
+    meadow((0.13, 0.22, 0.08), area=(-30, 30, -13, 40), n=11000)
+    # The field in rows: ankle-high and yellow at the tips, with gaps.
+    for row in range(-9, 10):
+        y0 = -2 + row * 0.0
+        x = row * 1.4
+        blades((x - 0.35, x + 0.35, -3, 12), 900, 0.32, shades((0.62, 0.55, 0.2), n=6, spread=0.35), w=0.035)
+    for x0, x1, y0, y1 in ((-26, -15, 14, 22), (15, 26, 13, 21)):  # healthy neighbours, far off
+        blades((x0, x1, y0, y1), 3000, 0.8, shades((0.45, 0.5, 0.15), n=5, spread=0.3), w=0.04)
+    strip(-16, -14, -12, 40, 1.2, 0.8, mat((0.4, 0.31, 0.2), grain=0.3))
+    for x in range(-12, 13, 2):  # the field's edge fence
+        box((x, -4.2, 0.6), (0.12, 0.12, 1.0), shades((0.3, 0.2, 0.12), grain=0.4), rot=(random.uniform(-0.12, 0.12), 0, 0))
+    box((0, -4.2, 0.85), (24.4, 0.07, 0.1), shades((0.3, 0.2, 0.12), grain=0.4))
+    for x, y, w, h in ((-6, 22, 5, 2.6), (1, 24, 6, 3.0), (8, 21, 5, 2.5), (14, 26, 4.5, 2.4)):
+        house(x, y, w, 4, h, plaster, thatch, lit=False)
+    for x, y in ((-12, 20), (18, 22), (-2, 30)):
+        tree(x, y, 7, bark, leaf)
+    person(3.2, -4.9, (0.42, 0.34, 0.22), h=1.75, tool=1.9)  # the farmer, not working it
+    figure(-5.5, -9.0, HERO, h=1.6)
+    for i in range(5):
+        cloud(-80 + i * 40, 200, 78 + (i % 2) * 18, 13, (0.6, 0.6, 0.58))
+    haze(0.007, (0.85, 0.84, 0.76), size=260)
+    camera(s, (-1, -12, 2.2), (2.0, 6, 1.6), lens=30)
+
+
+def ferrick_cart(s):
+    """Wanderer: Old Ferrick on the tailgate of a cart loaded past belief."""
+    countryside(s, 'gold')
+    plaster, roof = shades((0.68, 0.6, 0.46), grain=0.25), shades((0.4, 0.2, 0.14), grain=0.3)
+    wood = shades((0.36, 0.22, 0.12), grain=0.4)
+    ground(shades((0.45, 0.38, 0.28), n=1, grain=0.15, scale=40), bumps=0.05)
+    rocks((-12, 12, -8, 6), 180, 0.2, shades((0.42, 0.38, 0.32), grain=0.3))
+    for x, w, h in ((-13, 6, 3.6), (-6.5, 5.5, 4.6), (0, 6, 3.8), (6.5, 5.5, 4.8), (13, 6, 3.4)):
+        house(x, 11, w, 5, h, plaster, roof, lit=False)
+    for i in range(3):  # the well
+        bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.8, depth=0.3, location=(-6, 5, 0.2 + i * 0.3))
+        bpy.context.object.data.materials.append(random.choice(plaster))
+    wagon(2.2, 2.0, wood, shades((0.7, 0.62, 0.45), grain=0.2))
+    # More goods than should fit: crates, sacks, pots, a rolled rug, a chair.
+    stack = shades((0.5, 0.34, 0.18), grain=0.4)
+    for i, (dx, dz, w) in enumerate(((-0.9, 2.1, 0.8), (0.1, 2.2, 0.9), (1.0, 2.0, 0.7), (-0.4, 2.9, 0.7),
+                                      (0.6, 2.85, 0.6), (0.1, 3.5, 0.55), (-1.1, 2.8, 0.5))):
+        box((2.2 + dx, 2.0 + (i % 3 - 1) * 0.3, dz), (w, 0.7, w * 0.8), stack, rot=(0, 0, random.uniform(-0.2, 0.2)))
+    for dx in (-1.4, 1.5):
+        blob((2.2 + dx, 1.4, 1.6), 0.45, shades((0.62, 0.52, 0.32)), squash=0.8)  # sacks
+    bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.22, depth=2.6, location=(2.2, 2.6, 3.95),
+                                        rotation=(0, math.pi / 2, 0.2))
+    bpy.context.object.data.materials.append(mat((0.55, 0.16, 0.12), grain=0.3))  # the rug
+    for dx in (-0.6, 0.4, 1.1):
+        jar(2.2 + dx, 1.2 + dx * 0.1, shades((0.6, 0.36, 0.22), grain=0.3), h=0.6)
+    box((4.1, 1.7, 2.6), (0.5, 0.5, 0.05), wood, bevel=0)  # a chair, legs up
+    for dx, dy in ((-0.2, -0.2), (0.2, -0.2), (-0.2, 0.2), (0.2, 0.2)):
+        box((4.1 + dx, 1.7 + dy, 2.85), (0.05, 0.05, 0.5), wood, bevel=0)
+    body(3.95, 0.95, 1.55, (0.55, 0.5, 0.36), hair=(0.85, 0.83, 0.8), z=0.55)  # Ferrick, sitting high
+    box((1.0, 0.6, 0.4), (0.1, 0.9, 0.8), wood, rot=(0.5, 0, 0))  # the cart shafts down
+    for a, c in ((0.0, DRAB[2]), (2.3, DRAB[4])):
+        person(-9 + a, 6.5, c, h=1.6)
+    figure(-3.4, -3.2, HERO)
+    disk((-60, 250, 40), 10, (1.0, 0.92, 0.7), 8)
+    for i in range(4):
+        cloud(-70 + i * 46, 220, 80 + (i % 2) * 20, 10, (1, 0.95, 0.88), emit=0.7)
+    haze(0.005, (1.0, 0.9, 0.75), size=260)
+    camera(s, (0.5, -8.5, 2.2), (2.8, 3, 2.0), lens=30)
+
+
+def tollkeeper_road(s):
+    """Wanderer: where the trees pinch the road, a man dressed too well
+    for a bandit steps out to name his price."""
+    countryside(s, 'day')
+    bark = shades((0.12, 0.09, 0.06), grain=0.4)
+    leaf = shades((0.06, 0.2, 0.08), n=8, spread=0.4)
+    meadow((0.14, 0.26, 0.09), area=(-30, 30, -13, 30), n=12000)
+    strip(0, -14, 0.5, 50, 1.6, 0.9, mat((0.4, 0.32, 0.22), grain=0.3))
+    for x in range(-30, 31, 3):  # the trees close in from both sides
+        if abs(x) > 3:
+            (pine if x % 2 else tree)(x + (x % 4) * 0.5, 3 + abs(x) * 0.18 + (x % 5) * 1.2, 9 + x % 3, bark, leaf)
+    for x in range(-32, 33, 4):
+        pine(x + 1.5, 18 + (x % 7), 11, bark, leaf)
+    # The tollkeeper: good red coat, gold at the hem, a hat, a ledger.
+    body(0.3, 4.2, 1.85, (0.5, 0.08, 0.1), hair=(0.06, 0.05, 0.05), cloak=True)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.3, depth=0.04, location=(0.3, 4.2, 1.85 * 1.0))
+    bpy.context.object.data.materials.append(mat((0.06, 0.05, 0.06)))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.17, depth=0.26, location=(0.3, 4.2, 1.85 * 1.07))
+    bpy.context.object.data.materials.append(mat((0.06, 0.05, 0.06)))
+    box((0.3, 4.2, 1.85 * 0.44), (1.85 * 0.32, 1.85 * 0.19, 0.04), [mat((0.8, 0.62, 0.2), rough=0.4)], bevel=0)
+    box((0.62, 3.95, 1.85 * 0.5), (0.2, 0.06, 0.26), [mat((0.15, 0.1, 0.08))], bevel=0)  # the ledger
+    box((-1.3, 5.0, 1.0), (0.12, 0.12, 1.9), bark)  # a post with a lantern, his toll booth
+    box((-1.3, 5.0, 2.0), (0.3, 0.3, 0.35), [mat((0.2, 0.18, 0.12))])
+    lamp((-1.3, 4.8, 2.0), (1.0, 0.7, 0.35), 40, 0.1)
+    foliage((3.6, -4.0, 0.5), (1.2, 0.5, 0.3), 16, 0.6, leaf)
+    figure(-1.8, -4.6, HERO, h=1.4)
+    for i in range(4):
+        cloud(-70 + i * 46, 220, 80 + (i % 2) * 20, 11, (1, 1, 1), emit=0.7)
+    haze(0.006, (0.85, 0.9, 0.95), size=260)
+    camera(s, (-0.4, -8, 1.9), (0.3, 5, 2.0), lens=32)
+
+
 SETS = {
     'prologue_ruin_visit': temple_ruin,
     'prologue_start': chronicle,
@@ -2399,6 +2503,9 @@ SETS = {
     'origin_civilian_table': family_table,
     'mira_return_home': talbot_farm,
     'salt_road_petra_roof': rooftop,
+    'wanderer_intro_03': sick_field,
+    'wanderer_intro_06': ferrick_cart,
+    'wanderer_intro_09': tollkeeper_road,
 }
 
 SHOTS = {
@@ -2423,6 +2530,7 @@ SHOTS = {
     'royal_last_vigil': 'low', 'origin_elf_boundary': 'low', 'origin_dwarf_forge': 'right',
     'origin_orc_border': 'left', 'origin_demon_name': 'dutch', 'origin_civilian_table': 'close',
     'mira_return_home': 'right', 'salt_road_petra_roof': 'eye',
+    'wanderer_intro_03': 'eye', 'wanderer_intro_06': 'eye', 'wanderer_intro_09': 'eye',
 }
 
 import json

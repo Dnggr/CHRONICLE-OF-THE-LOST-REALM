@@ -265,7 +265,10 @@ class Pictures {
     'event5_winter_garden': Weather.none,
     'event5_claims': Weather.none,
     // The other routes.
+    'wanderer_intro_03': Weather.none,
+    'wanderer_intro_06': Weather.none,
     'wanderer_intro_07': Weather.none,
+    'wanderer_intro_09': Weather.none,
     'corwin_river_crossing': Weather.none,
     'corwin_bakery_found': Weather.none,
     'wanderer_tollkeeper_approach': Weather.none,

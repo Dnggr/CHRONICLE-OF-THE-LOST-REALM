@@ -86,7 +86,7 @@ class Audio {
       await _music.stop();
       final track = _track;
       if (track == null || _musicVolume == 0) return;
-      await _music.play(AssetSource('audio/music/${track.name}.mp3'),
+      await _music.play(AssetSource('audio/music/${track.name}.ogg'),
           volume: _musicVolume);
       _musicStarted = true;
     } catch (_) {

@@ -9,7 +9,7 @@ pulse waves (lead and arpeggio), a triangle (bass) and a noise channel
 (drums, wind, impacts). Music is written note by note below and rendered
 as a seamless loop; effects are short envelopes and pitch sweeps.
 
-Output: assets/audio/music/<track>.mp3 (needs ffmpeg) and
+Output: assets/audio/music/<track>.ogg (needs ffmpeg) and
 assets/audio/sfx/<name>.wav. Hand-made files with the same names can
 replace any of them.
 """
@@ -181,6 +181,9 @@ def render_track(spec):
     mix[:tail] += mix[L:L + tail]
     mix = mix[:L]
     mix = lowpass(mix, spec.get('cutoff', 5200))
+    # Pulse waves at narrow duty sit off centre; a constant shift keeps
+    # the loop seamless and gives the headroom back.
+    mix = mix - mix.mean()
     return mix / max(1e-9, np.max(np.abs(mix))) * 0.85
 
 
@@ -322,6 +325,24 @@ def write_wav(path, data):
         w.writeframes(pcm.tobytes())
 
 
+# Loudness each track is set to (LUFS), so moving from the road to a
+# fight does not jump in volume. Dread sits a little under the rest.
+LOUDNESS = {'menu': -18, 'road': -18, 'hearth': -18, 'dread': -20, 'battle': -17}
+
+# Effects are levelled by kind: interface sounds play on every touch and
+# must sit well under the fight; the tap is quietest of all.
+SFX_GAIN = {'tap': 0.3, 'choice': 0.45, 'page': 0.5, 'success': 0.5, 'fail': 0.55,
+            'coin': 0.45, 'coin_loss': 0.45, 'rep_up': 0.45, 'rep_down': 0.45,
+            'item': 0.45, 'heart': 0.6, 'arc': 0.55, 'toll': 0.85,
+            'victory': 0.75, 'defeat': 0.75, 'flee': 0.5, 'swing': 0.75}
+
+
+def loudness(path):
+    out = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128',
+                          '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float([l for l in out.splitlines() if l.strip().startswith('I:')][-1].split()[1])
+
+
 def main():
     only = set(sys.argv[sys.argv.index('--only') + 1].split(',')) if '--only' in sys.argv else None
     os.makedirs(os.path.join(OUT, 'music'), exist_ok=True)
@@ -333,16 +354,25 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             wav = os.path.join(tmp, name + '.wav')
             write_wav(wav, data)
-            out = os.path.join(OUT, 'music', name + '.mp3')
+            gain = 10 ** ((LOUDNESS[name] - loudness(wav)) / 20)
+            data = data * min(gain, 0.89 / np.max(np.abs(data)))  # peak under -1 dB
+            write_wav(wav, data)
+            # Ogg Vorbis, not MP3: MP3 pads the end with silence, which was
+            # a gap of up to 60 ms every time a track looped.
+            out = os.path.join(OUT, 'music', name + '.ogg')
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-ac', '1',
-                            '-b:a', '80k', out], check=True)
+                            '-c:a', 'libvorbis', '-q:a', '4', out], check=True)
         print(f'music {name}: {len(data) / SR:.1f}s')
     for name, data in sfx().items():
         if only and name not in only:
             continue
-        data = data / max(1e-9, np.max(np.abs(data))) * 0.8
+        data = data / max(1e-9, np.max(np.abs(data))) * 0.8 * SFX_GAIN.get(name, 1.0)
         fade = min(len(data), int(0.005 * SR))
         data[-fade:] *= np.linspace(1, 0, fade)
+        # A hit that starts at half volume clicks; 2 ms of fade-in keeps
+        # the attack sharp without the click.
+        rise = min(len(data), int(0.002 * SR))
+        data[:rise] *= np.linspace(0, 1, rise)
         write_wav(os.path.join(OUT, 'sfx', name + '.wav'), data)
     print('sfx written')
 

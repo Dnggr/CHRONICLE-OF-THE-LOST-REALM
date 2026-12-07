@@ -1018,3 +1018,26 @@ summaries, not private or verbatim chat transcripts.
   top. `CharacterState.chapters` records where each titled arc began
   (saved; older saves show everything under "The Road Begins").
 - Not done: the five missing scene pictures; the user draws those.
+
+## 2026-12-07 — Three Wanderer pictures; audio measured and fixed
+
+- Pictures: of the five missing `illustrationId`s, three were on scenes
+  that already had a picture (prologue_start, prologue_village,
+  prologue_ruin_visit) and were stale. All five ids are cleared. New
+  pictures, keyed by scene id in `Pictures.all`:
+  `wanderer_intro_03` (the blighted field and its farmer),
+  `wanderer_intro_06` (Ferrick's overloaded cart in the square),
+  `wanderer_intro_09` (the tollkeeper in red at the treeline).
+  Sets `sick_field`, `ferrick_cart`, `tollkeeper_road` in
+  `tool/blender_art.py`. To match the existing 63 pictures (160x90, two
+  frames) they were rendered with `SKY=1` (sky kept in the render) and
+  shrunk with the pre-6869f35 pixelate step (box shrink, contrast 1.3,
+  colour 1.25, 32 colours). The current `tool/pixelate.py` paints its
+  own sky at 256x144 and no longer matches the shipped pictures.
+- Audio, measured (Claude cannot listen): music moved to Ogg Vorbis
+  (MP3 padding left up to 63 ms of silence at every loop); tracks
+  levelled to about -18 LUFS (battle -17, dread -20; they had spread
+  8 LU); DC offset removed; battle effects get a 2 ms fade-in (they
+  clicked); interface effects lowered under the combat sounds, the tap
+  quietest. Levels live in `LOUDNESS`/`SFX_GAIN` in
+  `tool/make_audio.py`. The user still has to judge the music by ear.

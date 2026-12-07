@@ -136,7 +136,7 @@
   },
   {
     "sceneId": "wanderer_intro_03",
-    "illustrationId": "outskirt_village",
+    "illustrationId": null,
     "narrative": "The village comes into view past a rise in the road, and with it the field you noticed from a distance - worse up close. Whole rows of what should be waist-high by now barely clear your ankle, yellowed at the tip like something's been drinking the color out of them from the inside.\n\nA farmer stands at the field's edge, not working it, just looking at it the way you look at a wound you're not ready to touch yet.",
     "choices": [
       {
@@ -265,7 +265,7 @@
   },
   {
     "sceneId": "wanderer_intro_06",
-    "illustrationId": "old_ferrick_stall",
+    "illustrationId": null,
     "narrative": "A cart loaded with more goods than should physically fit sits pulled off at the square's edge. A wiry old man perches on the tailgate, watching you approach with the frank appraisal of someone doing math.\n\n@Ferrick: That's a few days of dust on you. Costs nothing to look. Costs a story or a coin to leave with something.\n\nHe pats the tailgate beside him. _Everything on this cart has a price. Some of it isn't coin._",
     "choices": [
       {
@@ -415,7 +415,7 @@
   },
   {
     "sceneId": "wanderer_intro_09",
-    "illustrationId": "tollkeeper_roadblock",
+    "illustrationId": null,
     "narrative": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out - dressed too well for a bandit, speaking too formally to be anything else.\n\n@Tollkeeper: You are, I regret to inform you, standing upon a toll road. Passage is ten silver. Refusal is also an option, of course. Every option is an option, until it isn't.",
     "narrativeVariants": {
       "origin.royal == true": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out - and something in his expression shifts the moment he sees your bearing, recognition curdling into something colder.\n\n@Tollkeeper: House Aldric. Of course. I once collected taxes in your father's name, you know, before your father's court decided my methods were beneath the crown's dignity. How amusing, to collect from you instead now. Passage is ten silver. Or something more interesting than silver, given who you are."

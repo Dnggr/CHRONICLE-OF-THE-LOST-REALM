@@ -40,7 +40,7 @@ class Background {
     final attrLabel = _label(attributeKey);
     final parts = ['+$attributeBonus $attrLabel'];
     if (goldBonus != 0) {
-      parts.add('${goldBonus > 0 ? "+" : ""}$goldBonus Gold');
+      parts.add('${goldBonus > 0 ? "+" : ""}$goldBonus Silver');
     }
     return parts.join(', ');
   }

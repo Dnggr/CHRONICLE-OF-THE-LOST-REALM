@@ -125,7 +125,8 @@
         "outcomeSuccessNode": "corwin_river_crossed_safe",
         "outcomeFailNode": "corwin_river_crossed_rough",
         "effects": {
-          "run_history": "Helped Corwin cross a dangerous river ford"
+          "run_history": "Helped Corwin cross a dangerous river ford",
+          "run_history_fail": "Tried to get Corwin across the ford; the river had you both"
         }
       }
     ]
@@ -452,6 +453,7 @@
       {
         "id": "reunion_earned_continue",
         "label": "Continue the road with a lighter Corwin beside you",
+        "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back the way you came, and you both know.\n\n@Corwin: I think I'll stay a while. Not to watch her. Just to be somewhere she knows I am.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is still standing there, and the road is yours alone again.",
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {
           "npc.corwin_ashe.trust": 3,
@@ -468,6 +470,7 @@
       {
         "id": "privacy_protected_continue",
         "label": "Let him believe it, and carry the truth alone",
+        "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back the way you came, and you both know.\n\n@Corwin: I think I'll stay a while. Not to watch her. Just to be somewhere she knows I am.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is still standing there, and the road is yours alone again.",
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {
           "world_flags.corwin_still_searching": true,
@@ -485,6 +488,7 @@
       {
         "id": "told_directly_continue",
         "label": "Step back and let them work out what comes next",
+        "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back the way you came, and you both know.\n\n@Corwin: I think I'll stay a while. Not to watch her. Just to be somewhere she knows I am.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is still standing there, and the road is yours alone again.",
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {
           "run_history": "Brought Corwin and Elsa together without warning, for better and worse"
@@ -536,6 +540,7 @@
       {
         "id": "reunion_messy_continue",
         "label": "Walk the road with him afterward, letting him sit with how it went",
+        "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back the way you came, and you both know.\n\n@Corwin: I think I'll stay a while. Not to watch her. Just to be somewhere she knows I am.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is still standing there, and the road is yours alone again.",
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {
           "run_history": "Continued on with Corwin after the unprepared reunion with Elsa"
@@ -611,6 +616,7 @@
       {
         "id": "watched_told_continue",
         "label": "Continue the road with him, the search finally, quietly closed",
+        "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back the way you came, and you both know.\n\n@Corwin: I think I'll stay a while. Not to watch her. Just to be somewhere she knows I am.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is still standing there, and the road is yours alone again.",
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {
           "run_history": "Left Elsa a gentle letter and continued on with Corwin"
@@ -626,6 +632,7 @@
       {
         "id": "watched_let_go_continue",
         "label": "Walk beside him, the search over on his own terms",
+        "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back the way you came, and you both know.\n\n@Corwin: I think I'll stay a while. Not to watch her. Just to be somewhere she knows I am.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is still standing there, and the road is yours alone again.",
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {
           "run_history": "Helped Corwin choose to let go of the search entirely, on his own terms"

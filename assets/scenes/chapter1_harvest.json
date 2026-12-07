@@ -128,7 +128,7 @@
     "choices": [
       {
         "id": "give_gold_to_village",
-        "label": "Give what gold you can spare to the village stores (-15 Gold)",
+        "label": "Give what gold you can spare to the village stores (-15 Silver)",
         "condition": "gold >= 15",
         "outcomeSuccessNode": "chapter1_harvest_mira_check",
         "effects": {
@@ -309,7 +309,7 @@
     "choices": [
       {
         "id": "personally_intervene",
-        "label": "Give her what she needs, no strings attached (-20 Gold)",
+        "label": "Give her what she needs, no strings attached (-20 Silver)",
         "condition": "gold >= 20",
         "outcomeSuccessNode": "chapter1_harvest_end",
         "effects": {

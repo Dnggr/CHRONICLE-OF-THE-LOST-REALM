@@ -379,7 +379,7 @@
       },
       {
         "id": "dragon_tally_buy",
-        "label": "Step out to the Guild drover and buy three ewes, now (-15 Gold)",
+        "label": "Step out to the Guild drover and buy three ewes, now (-15 Silver)",
         "condition": "gold >= 15",
         "preview": "Make up the number before the pen comes down.",
         "aftermath": "The drover has never sold three sheep so fast or been glared at by so many people while doing it. You walk them to the step on a halter of your own belt.\n\nWren's face goes white, then red.\n\n@Wren: I said I'd not take a number I hadn't —\n\nNot given, you say. Lent. You expect lambs.\n\nShe stares at you. Behind her, Harl clears his throat and announces that now he thinks of it he lent three as well, Tuesday, and then the whole yard is at it, one and two and one, and Dagna is writing as fast as the pen will go.\n\n@Dagna: Calloway. Forty-seven. Lent, not given.\n\n@Wren: You'll get your lambs. Every one of you. And _you_, three of the best, if I have to carry them to wherever you are.\n\nCounted, says Lowfold.",

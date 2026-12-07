@@ -69,7 +69,7 @@ class Archetype {
         .map((e) => '${e.value > 0 ? "+" : ""}${e.value} ${_label(e.key)}')
         .toList();
     if (startingGoldBonus != 0) {
-      parts.add('${startingGoldBonus > 0 ? "+" : ""}$startingGoldBonus Gold');
+      parts.add('${startingGoldBonus > 0 ? "+" : ""}$startingGoldBonus Silver');
     }
     return parts.join(', ');
   }

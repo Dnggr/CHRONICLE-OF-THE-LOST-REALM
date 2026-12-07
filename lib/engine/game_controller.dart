@@ -315,7 +315,20 @@ class GameController extends ChangeNotifier {
       // effects-application block so there's still exactly one place
       // choice consequences get applied, not several.
       final before = _Snapshot(activeCharacter);
-      applyChoiceEffects(activeCharacter, world, choice.effects);
+      // A stat check's journal line is written once the dice have spoken:
+      // the journal used to say "Helped Corwin cross the ford" after the
+      // river had taken you both.
+      final deferHistory =
+          choice.hasStatCheck && choice.effects.containsKey('run_history');
+      applyChoiceEffects(
+        activeCharacter,
+        world,
+        deferHistory
+            ? (Map.of(choice.effects)
+              ..remove('run_history')
+              ..remove('run_history_fail'))
+            : choice.effects,
+      );
       if (sceneLog.isNotEmpty) {
         sceneLog.last.consequences = before.changesTo(activeCharacter);
       }
@@ -350,6 +363,12 @@ class GameController extends ChangeNotifier {
         nextSceneId = result.success
             ? choice.outcomeSuccessNode
             : (choice.outcomeFailNode ?? choice.outcomeSuccessNode);
+        if (deferHistory) {
+          activeCharacter.runHistory.add(result.success
+              ? choice.effects['run_history'] as String
+              : (choice.effects['run_history_fail'] as String?) ??
+                  'Tried, and failed: ${_bareLabel(choice.label)}');
+        }
       } else {
         nextSceneId = choice.outcomeSuccessNode;
       }
@@ -574,7 +593,32 @@ class _Snapshot {
           .where((e) => e.value.id == id)
           .map((e) => e.key)
           .firstOrNull;
-      final name = speaker ?? words.last;
+      // Otherwise a first name ("Denn Halloway" is "Denn" in the scene),
+      // unless the first word is a title.
+      const titles = {
+        'Captain',
+        'Old',
+        'Lady',
+        'Lord',
+        'Ser',
+        'Sir',
+        'Inquisitor',
+        'Cousin',
+        'Dowager',
+        'Brother',
+        'Sister',
+        'Mother',
+        'Father',
+        'Master',
+        'King',
+        'Queen',
+        'Prince',
+        'Princess'
+      };
+      final name = speaker ??
+          (words.length > 1 && !titles.contains(words.first)
+              ? words.first
+              : words.last);
       out.add(Consequence(
         delta >= 3
             ? '$name will remember that.'
@@ -597,7 +641,7 @@ class _Snapshot {
     });
     final goldDelta = hero.gold - gold;
     if (goldDelta != 0) {
-      out.add(Consequence('${goldDelta > 0 ? '+' : ''}$goldDelta gold',
+      out.add(Consequence('${goldDelta > 0 ? '+' : ''}$goldDelta silver',
           goldDelta > 0 ? 'good' : 'plain'));
     }
     final healthDelta = hero.healthCurrent - health;
@@ -611,4 +655,18 @@ class _Snapshot {
     }
     return out;
   }
+}
+
+/// A choice label as a journal line: no "(Strength check)" tail, no
+/// wrapping quotes.
+String _bareLabel(String label) {
+  var text = label
+      .replaceAll(
+          RegExp(r'\s*\([A-Za-z ]*check\)\s*$', caseSensitive: false), '')
+      .trim();
+  if (text.startsWith('"') && text.endsWith('"') && text.length > 1) {
+    text = text.substring(1, text.length - 1);
+  }
+  if (text.isEmpty) return label;
+  return text[0].toLowerCase() + text.substring(1);
 }

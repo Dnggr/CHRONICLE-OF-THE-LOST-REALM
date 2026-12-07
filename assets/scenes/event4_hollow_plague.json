@@ -196,7 +196,7 @@
     "choices": [
       {
         "id": "plague_market_case",
-        "label": "Buy the case of twelve for the stable (-20 Gold)",
+        "label": "Buy the case of twelve for the stable (-20 Silver)",
         "condition": "gold >= 20",
         "preview": "For forty pallets, and nobody in particular.",
         "aftermath": "You carry the case down the causeway on your shoulder. Yssa counts the tins and gets twelve, and counts again.\n\n@Yssa: Who told you I wanted these?\n\nYou tell her. She says a short word about apothecaries.\n\n@Yssa: Put them where Grask can count them. It'll be the best thing that's happened to her all week.\n\nThat is all the thanks there is. But that night she lets you take the mask off her face yourself and hang it to dry, which she lets nobody do.",
@@ -210,7 +210,7 @@
       },
       {
         "id": "plague_hendrik_prepare",
-        "label": "Have one tin put by in Hendrik's name (-15 Gold)",
+        "label": "Have one tin put by in Hendrik's name (-15 Silver)",
         "condition": "gold >= 15",
         "preview": "For one old man, before anyone knows he will need it.",
         "aftermath": "Nella writes the label herself: HENDRIK, WHEELWRIGHT. EEL AND LANTERN.\n\n@Nella: Twice daily. Steeped, not boiled. He will tell you it tastes of fence. It does.\n\nHendrik, when you put the first cup in front of him, tells you it tastes of fence. He asks what it cost and you lie, and he knows you are lying, and drinks it to the bottom so as not to waste whatever the true figure was.",
@@ -224,7 +224,7 @@
       },
       {
         "id": "plague_market_both",
-        "label": "Buy the case for the stable, and a tin for Hendrik besides (-35 Gold)",
+        "label": "Buy the case for the stable, and a tin for Hendrik besides (-35 Silver)",
         "condition": "gold >= 35",
         "preview": "Nearly everything you have.",
         "aftermath": "@Nella: That is thirteen tins. I have nineteen. I mention it so that you know what you have done to my shelf.\n\nShe makes out two labels: one for the stable, one that reads HENDRIK, WHEELWRIGHT. Then she gives you back four pence that you did not expect.\n\n@Nella: You overpaid. I do not round up.\n\nYssa counts the twelve. Hendrik says his tastes of fence. Your purse weighs nothing at all going back down the causeway, and you find you do not much miss it.",
@@ -283,7 +283,7 @@
       },
       {
         "id": "plague_water_carter",
-        "label": "Put five shillings in his hand for the carter (-5 Gold)",
+        "label": "Put five shillings in his hand for the carter (-5 Silver)",
         "condition": "gold >= 5",
         "preview": "He has four. He needs nine.",
         "aftermath": "He looks at the coins for some time before he closes his hand.\n\n@Fen: That's the nine.\n\nHe does not say thank you. He puts down the leaking bucket, walks to the stable wall, and stands facing it with his forehead against the boards for about as long as it takes to say a short prayer. Then he comes back and picks up the bucket.\n\n@Fen: Gate's shut now, though. So it's nine shillings and nowhere to spend it. But I've got it. That's different from not.",
@@ -818,7 +818,7 @@
       },
       {
         "id": "plague_pit_buy_boots",
-        "label": "Buy the boots for more than Sallow Ferry would pay (-6 Gold)",
+        "label": "Buy the boots for more than Sallow Ferry would pay (-6 Silver)",
         "condition": "gold >= 6",
         "preview": "Make it a sale instead of a theft.",
         "aftermath": "He counts the coins twice.\n\n@Fen: These aren't worth that.\n\nYou tell him they are to you. He looks at your own boots, which are perfectly sound, and understands exactly what you are doing, and for a moment looks about nine years old.\n\n@Fen: You'll have to carry them. I'm not carrying them, I've sold them.\n\nYou leave the boots at the Widow Carse's door, where there are grandsons. The black twist on her latch stirs when you set them down.",
@@ -1081,7 +1081,7 @@
       },
       {
         "id": "plague_medicine_merchant",
-        "label": "Take the factor's purse, and give the flask to his wagon (+35 Gold)",
+        "label": "Take the factor's purse, and give the flask to his wagon (+35 Silver)",
         "preview": "A sick child, a clean bill, and thirty-five in gold.",
         "aftermath": "Pryce counts it out on the tailboard, by lantern, into your hand. He counts it honestly. Bettina writes it. _One flask. Pryce, factor. Consideration, thirty-five._ She writes the last three words very small.\n\n@Pryce: I'd do it again. I want you to know that. Any man would who had it to give.\n\nHis boy takes the first dose and makes a face at the taste. Yssa has already walked away. Nella stands a moment longer, looking at the purse, and then she too goes, and neither of them has said a word.",
         "outcomeSuccessNode": "event4_hendrik_passing",
@@ -1607,7 +1607,7 @@
     "choices": [
       {
         "id": "mira_letter_send_coin",
-        "label": "Send what's needed to cover Dessa's debt (-25 Gold)",
+        "label": "Send what's needed to cover Dessa's debt (-25 Silver)",
         "condition": "gold >= 25",
         "preview": "Answer the thing she actually asked.",
         "aftermath": "You find a carrier at the next inn who goes by the old stone marker, and you count it out in front of him, twice, so that he knows it is counted.\n\nYou add a line for Mira. Then you look at the margin of her letter for a long time, and add a second line, about her uncle, and you write that one as plainly as you can.",

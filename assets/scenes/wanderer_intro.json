@@ -114,8 +114,7 @@
         "label": "Watch him go, mildly entertained",
         "outcomeSuccessNode": "wanderer_intro_03",
         "effects": {
-          "npc.denn_halloway.trust": 1,
-          "run_history": "Declined Denn Halloway's race but traded banter"
+          "npc.denn_halloway.trust": 1
         }
       }
     ]
@@ -271,7 +270,7 @@
     "choices": [
       {
         "id": "ferrick_buy",
-        "label": "Buy a good whetstone properly (-5 Gold)",
+        "label": "Buy a good whetstone properly (-5 Silver)",
         "outcomeSuccessNode": "wanderer_ferrick_bought",
         "effects": {
           "gold": -5,
@@ -424,7 +423,7 @@
     "choices": [
       {
         "id": "toll_pay_token",
-        "label": "Pay the toll without argument (-10 Gold)",
+        "label": "Pay the toll without argument (-10 Silver)",
         "outcomeSuccessNode": "wanderer_toll_paid",
         "effects": {
           "gold": -10,
@@ -462,9 +461,7 @@
         "id": "toll_paid_continue",
         "label": "Continue past him, ten silver lighter",
         "outcomeSuccessNode": "wanderer_intro_10",
-        "effects": {
-          "run_history": "Passed the Tollkeeper peacefully"
-        }
+        "effects": {}
       }
     ]
   },

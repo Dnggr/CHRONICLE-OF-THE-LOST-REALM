@@ -977,3 +977,24 @@ summaries, not private or verbatim chat transcripts.
   - Not a bug: battle choices use the red danger marker, not ">".
   - Unconfirmed: the dropped first letter of a typed name looked like a
     browser-automation artefact; the background playtest re-checks it.
+
+## 2026-12-07 — Second round of playtest fixes (background playtester)
+
+- A stat check's journal line (`run_history`) is now written after the
+  roll; on failure the optional `run_history_fail` effect is used, or
+  "Tried, and failed: <label>" (`lib/engine/game_controller.dart`).
+  The ford check has an authored failure line. Other effects (trust,
+  reputation) still apply regardless of the roll.
+- "X noticed." chips use a first name unless the first word is a title
+  ("Denn", not "Halloway").
+- The purse is called silver everywhere, matching the prose (116 silver
+  mentions vs 15 "Gold"): choice labels, consequence chips, creation
+  bonuses. The internal key stays `gold`.
+- Corwin now parts from the hero at a milestone (aftermath on all six
+  exits of his quest) instead of silently vanishing.
+- Removed two duplicate journal lines (Denn banter, tollkeeper pass).
+- Still open (design, not done): loot is not auto-equipped and the
+  Wooden Shield shares the armour slot with cloaks; long choice
+  aftermaths are walls of text on a phone; the Journal has no chapter
+  headings; guarding barely beats strike-spam in simulated fights;
+  a few NPC remarks still ignore the scene's setting.

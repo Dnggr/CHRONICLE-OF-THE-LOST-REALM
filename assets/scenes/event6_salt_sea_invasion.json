@@ -307,7 +307,7 @@
       },
       {
         "id": "invasion_unify_row_price",
-        "label": "Ask the tally-clerk what the Row would take for the iron (-10 Gold)",
+        "label": "Ask the tally-clerk what the Row would take for the iron (-10 Silver)",
         "preview": "He knows your face. He was there when she hanged.",
         "condition": "flags.rebellion_salt_road_outcome == 'crushed' && flags.event1_hanging == 'carried_out' && gold >= 10",
         "aftermath": "@Tally-clerk: I was at the wagon-tail when they hanged Marit Kirren. You were nearer than I was.\n\nThe lofting floor goes quiet. Maren puts down her cup.\n\n@Tally-clerk: I do not say you tied it. I say you were nearer. The Row has had nobody to ring three for her since, and I am told to promise nothing, and to you I find that easy.\n\nHe turns a leaf of the tally.\n\n@Tally-clerk: Cost price. Ten. Paid on the boards, to the shipwright, not to me. And the iron goes down consigned to the elder. I will not have your name on a guild ticket. That is not the guild's instruction. It is mine.\n\nYou pay. Torvald picks the money up without counting it. Nobody on that floor speaks to you again until the bell rings the ebb.",
@@ -320,7 +320,7 @@
       },
       {
         "id": "invasion_buy_chain",
-        "label": "Put twenty-five gold on the lofting floor for the iron (-25 Gold)",
+        "label": "Put twenty-five silver on the lofting floor for the iron (-25 Silver)",
         "preview": "Buy the one thing that can be bought.",
         "aftermath": "The coins make a small sound on the boards. The room looks at them the way a room looks at someone who has started to sing.\n\n@Torvald: That frees the capstan and buys the raft bolts. It does not buy men to turn it.\n\nHe picks the money up himself, before the factor can offer to hold it.\n\n@Torvald: But I can find men for a thing that exists. It is the things that do not exist I cannot crew.",
         "condition": "gold >= 25",
@@ -561,7 +561,7 @@
     "choices": [
       {
         "id": "invasion_buy_map",
-        "label": "Buy the chart from Yannic Corr (-15 Gold)",
+        "label": "Buy the chart from Yannic Corr (-15 Silver)",
         "preview": "He is the only person here enjoying himself.",
         "condition": "gold >= 15",
         "outcomeSuccessNode": "event6_yannic_map",

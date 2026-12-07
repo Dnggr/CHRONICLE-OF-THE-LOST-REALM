@@ -270,7 +270,7 @@
     "choices": [
       {
         "id": "dragon_karr_accept",
-        "label": "Take the ten gold",
+        "label": "Take the ten silver",
         "preview": "Ride with the hunters. See how they work.",
         "aftermath": "She counts it into your hand herself, coin by coin, and watches your face while she does it.\n\n@Karr: Good. People who refuse money always want something worse.",
         "outcomeSuccessNode": "dragon_karr_fire",

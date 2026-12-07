@@ -15,10 +15,20 @@ import 'ui/screens/scene_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // The two pixel fonts ship in assets/google_fonts. Never reach for
+  // The pixel fonts ship in assets/google_fonts (Jersey for the UI, and
+  // one face per kind of speaker: lib/ui/voices.dart). Never reach for
   // the network: with no signal that showed fallback fonts.
   GoogleFonts.config.allowRuntimeFetching = false;
-  for (final font in ['PixelifySans', 'Silkscreen']) {
+  for (final font in [
+    'Jersey10',
+    'Jersey15',
+    'Jacquard12',
+    'JacquardaBastarda9',
+    'Silkscreen',
+    'PixelifySans',
+    'VT323',
+    'Sixtyfour',
+  ]) {
     LicenseRegistry.addLicense(() async* {
       yield LicenseEntryWithLineBreaks(
         [font],

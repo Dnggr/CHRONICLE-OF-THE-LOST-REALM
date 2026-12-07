@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../../engine/game_controller.dart';
+import '../pixel.dart';
 import '../../models/world_history.dart';
 
 /// PROBLEM: JournalScreen (reachable mid-game from SceneScreen's bottom
@@ -34,7 +34,7 @@ class HistoryScreen extends StatelessWidget {
                 child: Text(
                   'No hero has fallen yet. The Chronicle is still blank.',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.pixelifySans(color: Theme.of(context).hintColor),
+                  style: Px.bodyFace(color: Theme.of(context).hintColor),
                 ),
               ),
             )
@@ -43,7 +43,7 @@ class HistoryScreen extends StatelessWidget {
               children: [
                 _HistoryStats(world: world),
                 const SizedBox(height: 20),
-                Text('Fallen Heroes', style: GoogleFonts.silkscreen(fontSize: 18)),
+                Text('Fallen Heroes', style: Px.titleFace(fontSize: 18)),
                 const SizedBox(height: 8),
                 ...heroes.reversed.map((hero) => Card(
                       margin: const EdgeInsets.symmetric(vertical: 6),
@@ -54,7 +54,8 @@ class HistoryScreen extends StatelessWidget {
                           children: [
                             Text(
                               '${hero.name}, ${hero.title}',
-                              style: const TextStyle(fontWeight: FontWeight.bold),
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold),
                             ),
                             Text(
                               'Died ${hero.yearOfDeath}, aged ${hero.ageAtDeath} '
@@ -74,7 +75,8 @@ class HistoryScreen extends StatelessWidget {
                               ),
                             const SizedBox(height: 4),
                             ...hero.majorCanonEvents.map(
-                              (e) => Text('- $e', style: const TextStyle(fontSize: 12)),
+                              (e) => Text('- $e',
+                                  style: const TextStyle(fontSize: 12)),
                             ),
                           ],
                         ),
@@ -109,7 +111,8 @@ class _HistoryStats extends StatelessWidget {
 
     final causeCounts = <String, int>{};
     for (final hero in heroes) {
-      causeCounts[hero.causeOfDeath] = (causeCounts[hero.causeOfDeath] ?? 0) + 1;
+      causeCounts[hero.causeOfDeath] =
+          (causeCounts[hero.causeOfDeath] ?? 0) + 1;
     }
     final mostCommonCause = causeCounts.entries.isEmpty
         ? null
@@ -121,7 +124,7 @@ class _HistoryStats extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('The Realm', style: GoogleFonts.silkscreen(fontSize: 16)),
+            Text('The Realm', style: Px.titleFace(fontSize: 16)),
             const SizedBox(height: 8),
             _StatLine('Current year', '${world.currentYear}'),
             _StatLine('Monarch', world.monarchInPower),
@@ -144,7 +147,8 @@ class _HistoryStats extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 'World flags: ${world.worldFlags.entries.map((e) => '${e.key}=${e.value}').join(', ')}',
-                style: TextStyle(fontSize: 11, color: Theme.of(context).hintColor),
+                style:
+                    TextStyle(fontSize: 11, color: Theme.of(context).hintColor),
               ),
             ],
           ],
@@ -168,7 +172,9 @@ class _StatLine extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(label, style: const TextStyle(fontSize: 13)),
-          Text(value, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+          Text(value,
+              style:
+                  const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
         ],
       ),
     );

@@ -37,10 +37,15 @@ class Px {
           );
   }
 
-  /// Headings and labels: Silkscreen. Prose and everything else:
-  /// Pixelify Sans, which stays readable across long passages.
+  /// Headings and labels: Jersey 10. Prose and everything else: Jersey 15,
+  /// a rounder cut of the same console-era face that stays readable across
+  /// long passages. Jersey runs small and narrow, so sizes are scaled up to
+  /// keep the sizes used across the screens meaning what they did.
+  static const _titleScale = 1.2;
+  static const _bodyScale = 1.2;
+
   static TextStyle title(double size, Color color) =>
-      GoogleFonts.silkscreen(fontSize: size, color: color, height: 1.25);
+      titleFace(fontSize: size, color: color, height: 1.15);
 
   static TextStyle body(
     double size,
@@ -48,11 +53,41 @@ class Px {
     FontWeight weight = FontWeight.w400,
     double height = 1.5,
   }) =>
-      GoogleFonts.pixelifySans(
-        fontSize: size,
+      bodyFace(
+          fontSize: size, color: color, fontWeight: weight, height: height);
+
+  static TextStyle titleFace({
+    double? fontSize,
+    Color? color,
+    FontWeight? fontWeight,
+    FontStyle? fontStyle,
+    double? height,
+    double? letterSpacing,
+  }) =>
+      GoogleFonts.jersey10(
+        fontSize: fontSize == null ? null : fontSize * _titleScale,
         color: color,
-        fontWeight: weight,
+        fontWeight: fontWeight,
+        fontStyle: fontStyle,
         height: height,
+        letterSpacing: letterSpacing ?? 0.6,
+      );
+
+  static TextStyle bodyFace({
+    double? fontSize,
+    Color? color,
+    FontWeight? fontWeight,
+    FontStyle? fontStyle,
+    double? height,
+    double? letterSpacing,
+  }) =>
+      GoogleFonts.jersey15(
+        fontSize: fontSize == null ? null : fontSize * _bodyScale,
+        color: color,
+        fontWeight: fontWeight,
+        fontStyle: fontStyle,
+        height: height,
+        letterSpacing: letterSpacing ?? 0.3,
       );
 
   static ThemeData theme({required bool dark}) {
@@ -74,7 +109,7 @@ class Px {
     final edge = Border.all(color: text, width: unit);
     const square = RoundedRectangleBorder();
     return base.copyWith(
-      textTheme: GoogleFonts.pixelifySansTextTheme(base.textTheme),
+      textTheme: GoogleFonts.jersey15TextTheme(base.textTheme),
       appBarTheme: AppBarTheme(
         backgroundColor: panel,
         foregroundColor: text,
@@ -151,14 +186,15 @@ class _PxPainter extends CustomPainter {
     // A rectangle with its four corner pixels knocked out.
     void notched(Rect r, Color color) {
       paint.color = color;
-      canvas.drawRect(Rect.fromLTRB(r.left + u, r.top, r.right - u, r.bottom),
-          paint);
-      canvas.drawRect(Rect.fromLTRB(r.left, r.top + u, r.right, r.bottom - u),
-          paint);
+      canvas.drawRect(
+          Rect.fromLTRB(r.left + u, r.top, r.right - u, r.bottom), paint);
+      canvas.drawRect(
+          Rect.fromLTRB(r.left, r.top + u, r.right, r.bottom - u), paint);
     }
 
     if (shadow > 0) {
-      notched(body.shift(Offset(shadow, shadow)), Colors.black.withOpacity(0.35));
+      notched(
+          body.shift(Offset(shadow, shadow)), Colors.black.withOpacity(0.35));
     }
     notched(body, border);
     notched(body.deflate(u), fill);

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../../data/archetypes.dart';
@@ -9,6 +8,7 @@ import '../../data/portraits.dart';
 import '../../data/traits.dart';
 import '../../engine/game_controller.dart';
 import '../pictures.dart';
+import '../pixel.dart';
 
 /// PROBLEM: the original creation screen was just a name field + an
 /// archetype grid - much shallower than the reference game's chargen
@@ -102,7 +102,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                   Text(
                     'Chronicle of the Lost Realm',
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.silkscreen(
+                    style: Px.titleFace(
                       color: Colors.amber[100],
                       fontSize: 16,
                     ),
@@ -183,7 +183,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                   Text(
                     'Your race/origin - determines how the world reacts to '
                     'you throughout the story.',
-                    style: GoogleFonts.pixelifySans(
+                    style: Px.bodyFace(
                       color: Colors.white54,
                       fontSize: 11,
                       fontStyle: FontStyle.italic,
@@ -280,7 +280,7 @@ class _SectionLabel extends StatelessWidget {
       padding: const EdgeInsets.only(top: 18, bottom: 6),
       child: Text(
         text,
-        style: GoogleFonts.silkscreen(
+        style: Px.titleFace(
           color: Colors.amber[300],
           fontSize: 13,
           letterSpacing: 0.5,
@@ -311,7 +311,7 @@ class _DarkDropdown<T> extends StatelessWidget {
     return DropdownButtonFormField<T>(
       value: value,
       dropdownColor: const Color(0xFF2E2733),
-      style: GoogleFonts.pixelifySans(color: Colors.white, fontSize: 15),
+      style: Px.bodyFace(color: Colors.white, fontSize: 15),
       decoration: InputDecoration(
         contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         enabledBorder: OutlineInputBorder(
@@ -351,7 +351,7 @@ class _PerkCaption extends StatelessWidget {
         children: [
           Text(
             description,
-            style: GoogleFonts.pixelifySans(
+            style: Px.bodyFace(
               color: Colors.white54,
               fontSize: 11,
               fontStyle: FontStyle.italic,
@@ -511,7 +511,7 @@ class _ArchetypeCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       archetype.displayName,
-                      style: GoogleFonts.silkscreen(
+                      style: Px.titleFace(
                         color: Colors.amber[100],
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -526,7 +526,7 @@ class _ArchetypeCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 archetype.tagline,
-                style: GoogleFonts.pixelifySans(
+                style: Px.bodyFace(
                   color: Colors.white70,
                   fontSize: 12,
                   fontStyle: FontStyle.italic,
@@ -535,7 +535,7 @@ class _ArchetypeCard extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 archetype.description,
-                style: GoogleFonts.pixelifySans(
+                style: Px.bodyFace(
                   color: Colors.white60,
                   fontSize: 12,
                   height: 1.4,

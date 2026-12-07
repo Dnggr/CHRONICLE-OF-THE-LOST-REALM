@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../pictures.dart';
 import '../pixel.dart';
+import '../voices.dart';
 
 /// Renders narrative prose in a serif "book page" style, with an
 /// optional illustration dropped inline (matching the reference
@@ -347,7 +348,8 @@ class _DialogueLine extends StatelessWidget {
                   height: 7,
                   color: _moodColors[mood] ?? Px.of(context).muted),
               const SizedBox(width: 5),
-              Text(mood!, style: Px.body(12, Px.of(context).muted, height: 1.1)),
+              Text(mood!,
+                  style: Px.body(12, Px.of(context).muted, height: 1.1)),
             ],
           ],
         ),
@@ -361,7 +363,7 @@ class _DialogueLine extends StatelessWidget {
             TextSpan(
               children: NarrativeText._emphasisSpans(
                 line,
-                Px.body(17, Px.of(context).text, height: 1.45),
+                Voices.line(Voices.of(speaker), 17, Px.of(context).text),
               ),
             ),
           ),
@@ -399,7 +401,6 @@ class _Illustration extends StatelessWidget {
     );
   }
 }
-
 
 /// Two small dips of the head, once, as a line is spoken.
 class _Nod extends StatelessWidget {

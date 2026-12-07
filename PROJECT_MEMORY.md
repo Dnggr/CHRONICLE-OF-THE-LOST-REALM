@@ -898,3 +898,17 @@ summaries, not private or verbatim chat transcripts.
   shading. Battle uses pixel 3.5; a coming heavy blow shows as the wind-up.
 - Open: `docs/art_prompts.md` portrait prompts are now unused. The user may
   want to tune individual faces (hairstyles, moods) in `tool/cast.json`.
+
+## 2026-12-07 — Jersey UI font; a font per kind of speaker
+
+- User asked for a "64-bit" font and left the choice to Claude: the UI is
+  now Jersey 10 (titles) and Jersey 15 (body), a console-era pixel face.
+  Sizes are scaled 1.2x inside `Px.title/body/titleFace/bodyFace`
+  (`lib/ui/pixel.dart`); screens call those, not GoogleFonts directly.
+- User idea: each character personality gets its own font. Spoken lines
+  use `lib/ui/voices.dart`: noble = Jacquard 12 (pixel blackletter),
+  sacred = Jacquarda Bastarda 9, rough = Silkscreen caps, young = Pixelify
+  Sans, scholar = VT323, eerie = Sixtyfour, common = Jersey 15. Speaker to
+  voice is a map there; unlisted speakers and narration are common.
+- All fonts bundled in `assets/google_fonts/` with OFL files; no runtime
+  fetching. Licences registered in `lib/main.dart`.

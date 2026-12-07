@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../../data/npcs.dart';
 import '../../engine/game_controller.dart';
+import '../pixel.dart';
 
 class JournalScreen extends StatelessWidget {
   const JournalScreen({super.key});
@@ -23,7 +23,7 @@ class JournalScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('This Life', style: GoogleFonts.silkscreen(fontSize: 18)),
+          Text('This Life', style: Px.titleFace(fontSize: 18)),
           Text(
             character.name,
             style: TextStyle(fontSize: 13, color: Theme.of(context).hintColor),
@@ -45,11 +45,15 @@ class JournalScreen extends StatelessWidget {
           // now" screen. Deliberately shown as raw signed numbers, not
           // a 0-100 bar - the bible's whole point was that these can go
           // negative and don't collapse into one good/evil axis.
-          Text('Reputation', style: GoogleFonts.silkscreen(fontSize: 18)),
+          Text('Reputation', style: Px.titleFace(fontSize: 18)),
           const SizedBox(height: 8),
-          _ReputationRow(label: 'Honor', value: character.reputation['honor'] ?? 0),
-          _ReputationRow(label: 'Infamy', value: character.reputation['infamy'] ?? 0),
-          _ReputationRow(label: 'Crown standing', value: character.reputation['crown'] ?? 0),
+          _ReputationRow(
+              label: 'Honor', value: character.reputation['honor'] ?? 0),
+          _ReputationRow(
+              label: 'Infamy', value: character.reputation['infamy'] ?? 0),
+          _ReputationRow(
+              label: 'Crown standing',
+              value: character.reputation['crown'] ?? 0),
           _ReputationRow(
               label: 'Commonfolk standing',
               value: character.reputation['commonfolk'] ?? 0),
@@ -57,7 +61,8 @@ class JournalScreen extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               'People who remember you',
-              style: GoogleFonts.silkscreen(fontSize: 13, color: Theme.of(context).hintColor),
+              style: Px.titleFace(
+                  fontSize: 13, color: Theme.of(context).hintColor),
             ),
             const SizedBox(height: 4),
             ...character.npcTrust.entries.map((entry) {
@@ -70,7 +75,9 @@ class JournalScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      status == 'alive' ? displayName : '$displayName ($status)',
+                      status == 'alive'
+                          ? displayName
+                          : '$displayName ($status)',
                       style: const TextStyle(fontSize: 13),
                     ),
                     Text(
@@ -78,7 +85,9 @@ class JournalScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: entry.value >= 0 ? Colors.green[700] : Colors.red[700],
+                        color: entry.value >= 0
+                            ? Colors.green[700]
+                            : Colors.red[700],
                       ),
                     ),
                   ],
@@ -88,8 +97,7 @@ class JournalScreen extends StatelessWidget {
           ],
 
           const SizedBox(height: 24),
-          Text('The Chronicle (past lives)',
-              style: GoogleFonts.silkscreen(fontSize: 18)),
+          Text('The Chronicle (past lives)', style: Px.titleFace(fontSize: 18)),
           const SizedBox(height: 8),
           if (deceased.isEmpty)
             const Text('No hero has yet fallen. You are the first.')
@@ -102,8 +110,8 @@ class JournalScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('${h.name}, ${h.title}',
-                            style: const TextStyle(
-                                fontWeight: FontWeight.bold)),
+                            style:
+                                const TextStyle(fontWeight: FontWeight.bold)),
                         Text(
                           'Died ${h.yearOfDeath}, aged ${h.ageAtDeath} '
                           '(${h.causeOfDeath}) - ${h.alignment}',
@@ -111,7 +119,8 @@ class JournalScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         ...h.majorCanonEvents.map(
-                          (e) => Text('- $e', style: const TextStyle(fontSize: 12)),
+                          (e) => Text('- $e',
+                              style: const TextStyle(fontSize: 12)),
                         ),
                       ],
                     ),

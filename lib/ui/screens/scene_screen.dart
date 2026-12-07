@@ -175,6 +175,7 @@ class _SceneScreenState extends State<SceneScreen> {
                                   i < controller.sceneLog.length;
                                   i++)
                                 _LogEntryView(
+                                  key: ObjectKey(controller.sceneLog[i]),
                                   entry: controller.sceneLog[i],
                                   isLatest: i == controller.sceneLog.length - 1,
                                   // A scene returned to (the crossroads) shows its
@@ -220,7 +221,7 @@ class _SceneScreenState extends State<SceneScreen> {
 /// OR the live, tappable choice buttons (only ever true for the last
 /// entry in the log) - and, in between those two, a brief confirm beat
 /// on the exact button that was tapped.
-class _LogEntryView extends StatelessWidget {
+class _LogEntryView extends StatefulWidget {
   final SceneLogEntry entry;
   final bool isLatest;
   final bool showPicture;
@@ -232,6 +233,7 @@ class _LogEntryView extends StatelessWidget {
   final VoidCallback onNarrativeReveal;
 
   const _LogEntryView({
+    super.key,
     required this.entry,
     required this.isLatest,
     required this.showPicture,
@@ -243,6 +245,44 @@ class _LogEntryView extends StatelessWidget {
     required this.onNarrativeReveal,
   });
 
+  @override
+  State<_LogEntryView> createState() => _LogEntryViewState();
+}
+
+/// Paragraphs per page of a long scene. A long scene arrived as one wall
+/// to scroll on a phone; now it comes a page at a time, and its choices
+/// wait under the last page.
+const _pageParagraphs = 7;
+
+/// Splits [text] at blank lines into pages of [_pageParagraphs]; a short
+/// tail (two paragraphs or fewer) stays on the page before it.
+List<String> _pagesOf(String text) {
+  final blocks = text.split('\n\n');
+  final pages = <List<String>>[];
+  for (var i = 0; i < blocks.length; i += _pageParagraphs) {
+    pages.add(blocks.sublist(i, min(i + _pageParagraphs, blocks.length)));
+  }
+  if (pages.length > 1 &&
+      pages.last.where((b) => b.trim().isNotEmpty).length <= 2) {
+    final tail = pages.removeLast();
+    pages.last.addAll(tail);
+  }
+  return [for (final page in pages) page.join('\n\n')];
+}
+
+class _LogEntryViewState extends State<_LogEntryView> {
+  int _shown = 1;
+
+  SceneLogEntry get entry => widget.entry;
+  bool get isLatest => widget.isLatest;
+  bool get showPicture => widget.showPicture;
+  Key? get anchorKey => widget.anchorKey;
+  String? get arcTitle => widget.arcTitle;
+  bool get animateNarrative => widget.animateNarrative;
+  GameController get controller => widget.controller;
+  bool get showRollBanner => widget.showRollBanner;
+  VoidCallback get onNarrativeReveal => widget.onNarrativeReveal;
+
   String? _moodOf(String speaker) {
     final hero = controller.character;
     return hero == null ? null : NpcMind.mood(hero, speaker);
@@ -251,6 +291,12 @@ class _LogEntryView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final eventNotice = _WorldEventNotice.forScene(entry.sceneId);
+    // Pages stay split once read (so nothing re-animates); only the
+    // scene still being read holds pages back.
+    final pages = _pagesOf(entry.narrative);
+    final reading = isLatest && entry.chosenLabel == null;
+    final shown = reading ? min(_shown, pages.length) : pages.length;
+    final more = shown < pages.length;
 
     // PROBLEM (UI pass, this session): the old code branched purely on
     // `entry.chosenLabel != null` - meaning the instant a choice was
@@ -288,14 +334,28 @@ class _LogEntryView extends StatelessWidget {
                 child: PixelPicture(entry.sceneId, weather: weather),
               ),
             ),
-          NarrativeText(
-            text: entry.narrative,
-            illustrationId: entry.illustrationId,
-            animate: animateNarrative,
-            onRevealProgress: onNarrativeReveal,
-            moodOf: _moodOf,
-          ),
-          if (entry.observation != null)
+          for (var p = 0; p < shown; p++) ...[
+            if (p > 0) const SizedBox(height: 12),
+            NarrativeText(
+              text: pages[p],
+              illustrationId:
+                  p == pages.length - 1 ? entry.illustrationId : null,
+              // A page turned is read as it arrives; earlier pages stay put.
+              animate:
+                  p == shown - 1 && (animateNarrative || (reading && p > 0)),
+              onRevealProgress: onNarrativeReveal,
+              moodOf: _moodOf,
+            ),
+          ],
+          if (more) ...[
+            const SizedBox(height: 16),
+            _ReadOn(
+              page: shown,
+              of: pages.length,
+              onTap: () => setState(() => _shown = shown + 1),
+            ),
+          ],
+          if (!more && entry.observation != null)
             _Observation(
               text: entry.observation!,
               animate: animateNarrative,
@@ -324,17 +384,19 @@ class _LogEntryView extends StatelessWidget {
                 child: child,
               ),
             ),
-            child: showingRecap
-                ? _RecapLine(key: const ValueKey('recap'), entry: entry)
-                : _ChoiceList(
-                    key: const ValueKey('choices'),
-                    entry: entry,
-                    controller: controller,
-                    showRollBanner: showRollBanner,
-                    eventNotice: eventNotice,
-                    isConfirming: isConfirming,
-                    stagger: animateNarrative,
-                  ),
+            child: more
+                ? const SizedBox.shrink(key: ValueKey('reading'))
+                : showingRecap
+                    ? _RecapLine(key: const ValueKey('recap'), entry: entry)
+                    : _ChoiceList(
+                        key: const ValueKey('choices'),
+                        entry: entry,
+                        controller: controller,
+                        showRollBanner: showRollBanner,
+                        eventNotice: eventNotice,
+                        isConfirming: isConfirming,
+                        stagger: animateNarrative,
+                      ),
           ),
           if (showingRecap && entry.consequences.isNotEmpty)
             _Consequences(entry.consequences, animate: !isLatest),
@@ -349,6 +411,37 @@ class _LogEntryView extends StatelessWidget {
             NarrativeText(text: entry.chosenAftermath!, moodOf: _moodOf),
           if (showingRecap) const SizedBox(height: 14),
         ],
+      ),
+    );
+  }
+}
+
+/// Turns the page of a long scene.
+class _ReadOn extends StatelessWidget {
+  final int page;
+  final int of;
+  final VoidCallback onTap;
+
+  const _ReadOn({required this.page, required this.of, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Px.of(context);
+    return Semantics(
+      button: true,
+      label: 'Read on, page ${page + 1} of $of',
+      child: PxButton(
+        onTap: onTap,
+        fill: c.panel,
+        border: c.text,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('READ ON', style: Px.title(12, c.text)),
+            const SizedBox(width: 10),
+            Text('$page / $of', style: Px.title(10, c.muted)),
+          ],
+        ),
       ),
     );
   }

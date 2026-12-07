@@ -27,6 +27,9 @@ class Item {
     this.defense = 0,
   });
 
+  /// How much it adds in a fight, to tell an upgrade from a sidegrade.
+  int get worth => hit + damage + defense;
+
   String get bonus => [
         if (hit != 0) '+$hit to hit',
         if (damage != 0) '+$damage damage',
@@ -60,7 +63,6 @@ class Items {
     Item("Reckoner's Ledger-Knife", _w, _r, 'Every notch on the grip is a name she brought in.', hit: 2, damage: 2),
     Item('Scale-Edge of Skell Ridge', _w, _l, 'A shed scale of the Skell dragon, ground to an edge. It is warm in the hand in any weather.', hit: 2, damage: 3),
     // Armor
-    Item('Wooden Shield', _a, _c, 'Limewood. It has stopped one thing well.', defense: 1),
     Item("Traveler's Cloak", _a, _c, 'Thick enough to turn rain and a bad knife.', defense: 1),
     Item('Boiled Leather Armor', _a, _c, 'It creaks. So do you.', defense: 1),
     Item('Padded Jack', _a, _c, 'Twenty layers of linen and a smell of other people.', defense: 1),
@@ -69,7 +71,8 @@ class Items {
     Item('Riveted Mail Shirt', _a, _f, 'Every ring closed by hand.', defense: 2),
     Item("Deserter's Brigandine", _a, _r, 'Crown plates under the cloth, the badge picked off.', defense: 3),
     Item("The Carriers' Coat", _a, _l, 'Stitched by forty hands on the Salt Road, a bell-felt lining and a name sewn inside that is yours.', hit: 1, defense: 4),
-    // Artifacts
+    // Off-hand: a shield, or whatever else the free hand holds.
+    Item('Wooden Shield', _t, _c, 'Limewood. It has stopped one thing well.', defense: 2),
     Item('Holy Symbol', _t, _c, 'Worn smooth where a thumb goes.', defense: 1),
     Item('Family Heirloom Ring', _t, _c, 'Too big for you. It always was.', hit: 1),
     Item("Apprentice's Spellbook", _t, _c, 'Half theory, half margin notes.', damage: 1),

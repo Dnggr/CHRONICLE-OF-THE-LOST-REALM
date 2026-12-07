@@ -103,23 +103,28 @@ class Battle {
         hero.gear((i) => i.hit) +
         (_opening ? 4 : 0) +
         (intent == Intent.heavy ? 2 : 0);
+    final opened = _opening;
     _opening = false;
-    final defense = enemy.defense +
-        (intent == Intent.brace ? 4 : 0) -
-        (frenzied ? 2 : 0);
+    final defense =
+        enemy.defense + (intent == Intent.brace ? 4 : 0) - (frenzied ? 2 : 0);
     var missed = false;
     if (roll == 20 || total >= defense) {
+      // A riposte: the hero watched the last blow come and knows where
+      // the gap is. It hits harder, not only more surely.
+      final riposte = opened ? 3 : 0;
       var damage =
-          max(1, _d(8) + 2 + _fighting + hero.gear((i) => i.damage));
+          max(1, _d(8) + 2 + _fighting + hero.gear((i) => i.damage) + riposte);
       if (roll == 20) damage *= 2;
       lastCrit = roll == 20;
       enemyHp = max(0, enemyHp - damage);
       lastDealt = damage;
       log.add(roll == 20
           ? 'A clean opening. You hit for $damage.'
-          : intent == Intent.heavy
-              ? 'You cut in under the wind-up for $damage.'
-              : 'You strike for $damage.');
+          : opened
+              ? 'You go through the gap you saw. $damage.'
+              : intent == Intent.heavy
+                  ? 'You cut in under the wind-up for $damage.'
+                  : 'You strike for $damage.');
     } else {
       missed = true;
       lastDealt = 0;
@@ -225,7 +230,12 @@ class Battle {
         var damage = enemy.minDamage +
             _random.nextInt(enemy.maxDamage - enemy.minDamage + 1);
         damage = (damage * scale * damageScale).round();
-        if (guarded) damage = (damage / 2).ceil();
+        // A guard set for a heavy blow is a parry: the hero saw it
+        // coming from the shoulder. Any other guard only softens.
+        if (guarded) {
+          damage =
+              move == Intent.heavy ? (damage / 4).ceil() : (damage / 2).ceil();
+        }
         damage = max(1, damage);
         hero.healthCurrent = max(0, hero.healthCurrent - damage);
         lastTaken = damage;
@@ -255,13 +265,10 @@ class Battle {
     if (_guessed) {
       outguessed++;
       if (outguessed == 2) {
-        log.add(enemy.learnLine ??
-            '$_foe has your rhythm now. Change it.');
+        log.add(enemy.learnLine ?? '$_foe has your rhythm now. Change it.');
       }
     }
-    if (!frenzied &&
-        enemy.nature == Nature.beast &&
-        enemyHp * 3 <= enemy.hp) {
+    if (!frenzied && enemy.nature == Nature.beast && enemyHp * 3 <= enemy.hp) {
       frenzied = true;
       log.add('$_foe is past caution now. Faster, and wide open.');
     }

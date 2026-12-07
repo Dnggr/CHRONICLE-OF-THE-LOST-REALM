@@ -998,3 +998,23 @@ summaries, not private or verbatim chat transcripts.
   aftermaths are walls of text on a phone; the Journal has no chapter
   headings; guarding barely beats strike-spam in simulated fights;
   a few NPC remarks still ignore the scene's setting.
+
+## 2026-12-07 — Review follow-ups: combat, loot, paging, Journal
+
+- Combat (`lib/engine/battle.dart`): a guard set against a heavy blow is
+  a parry (a quarter of the damage, not half), and the strike after a
+  guard is a riposte (+3 damage as well as +4 to hit). Simulated 3000
+  fights per enemy: reading tells now takes about half the damage of
+  strike-spam (Legion deaths 19% -> 4%, Reckoner 14% -> 2%); guarding
+  blindly every other turn is still punished by cunning enemies.
+- Loot: `CharacterState.take` wears a new item if its slot is empty or
+  it is better (`Item.worth` = hit + damage + defence); the battle loot
+  line says what it replaced. The Wooden Shield moved to the third
+  slot, renamed "Off-hand" in the Pack (was "Artifact"), defence 2.
+- Long scenes come in pages of 7 paragraphs (a short tail merges) with
+  a READ ON button; choices wait under the last page
+  (`lib/ui/screens/scene_screen.dart`, `_pagesOf`).
+- Journal: deeds grouped under arc chapter headings, current chapter on
+  top. `CharacterState.chapters` records where each titled arc began
+  (saved; older saves show everything under "The Road Begins").
+- Not done: the five missing scene pictures; the user draws those.

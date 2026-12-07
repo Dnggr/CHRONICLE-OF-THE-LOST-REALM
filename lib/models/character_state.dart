@@ -42,11 +42,17 @@ class CharacterState {
   /// Slot name (weapon, armor, artifact) to the item worn there.
   Map<String, String> equipped;
 
-  /// Picks an item up, and wears it if that slot is empty.
-  void take(String name) {
+  /// Picks an item up, and wears it if that slot is empty or it is
+  /// plainly better than what is worn there. Returns what it replaced
+  /// ('' for an empty slot), or null when it went into the pack.
+  String? take(String name) {
     inventory.add(name);
-    final slot = Items.byName(name).slot;
-    if (slot != ItemSlot.keepsake) equipped.putIfAbsent(slot.name, () => name);
+    final item = Items.byName(name);
+    if (item.slot == ItemSlot.keepsake) return null;
+    final worn = equipped[item.slot.name];
+    if (worn != null && item.worth <= Items.byName(worn).worth) return null;
+    equipped[item.slot.name] = name;
+    return worn ?? '';
   }
 
   /// Sum of one bonus across everything worn.
@@ -85,6 +91,11 @@ class CharacterState {
   /// screen and to decide what gets written into WorldHistory on death.
   List<String> runHistory;
 
+  /// Chapter titles for the Journal, as (first [runHistory] index, title)
+  /// in the order the arcs began. Entries before the first belong to
+  /// the road's beginning.
+  List<(int, String)> chapters;
+
   String currentSceneId;
 
   /// What each speaker last saw of the hero and has already remarked
@@ -116,6 +127,7 @@ class CharacterState {
     Map<String, int>? npcTrust,
     Map<String, String>? npcStatus,
     List<String>? runHistory,
+    List<(int, String)>? chapters,
     this.currentSceneId = 'prologue_start',
     Map<String, Map<String, dynamic>>? npcMemory,
     this.steps = 0,
@@ -139,7 +151,8 @@ class CharacterState {
             {'honor': 0, 'infamy': 0, 'crown': 0, 'commonfolk': 0},
         npcTrust = npcTrust ?? {},
         npcStatus = npcStatus ?? {},
-        runHistory = runHistory ?? [];
+        runHistory = runHistory ?? [],
+        chapters = chapters ?? [];
 
   /// Builds a brand-new character from every layer of the creation
   /// screen: name/gender/portrait, Archetype (race/origin), Background
@@ -223,6 +236,9 @@ class CharacterState {
         'npcTrust': npcTrust,
         'npcStatus': npcStatus,
         'runHistory': runHistory,
+        'chapters': [
+          for (final (at, title) in chapters) {'at': at, 'title': title},
+        ],
         'currentSceneId': currentSceneId,
         'npcMemory': npcMemory,
         'steps': steps,
@@ -254,9 +270,13 @@ class CharacterState {
       npcTrust: (json['npcTrust'] as Map?)?.cast<String, int>() ?? {},
       npcStatus: (json['npcStatus'] as Map?)?.cast<String, String>() ?? {},
       runHistory: (json['runHistory'] as List).cast<String>(),
+      chapters: [
+        for (final c in (json['chapters'] as List?) ?? const [])
+          ((c as Map)['at'] as int, c['title'] as String),
+      ],
       currentSceneId: json['currentSceneId'] as String,
-      npcMemory: (json['npcMemory'] as Map?)?.map((k, v) => MapEntry(
-              k as String, Map<String, dynamic>.from(v as Map))) ??
+      npcMemory: (json['npcMemory'] as Map?)?.map((k, v) =>
+              MapEntry(k as String, Map<String, dynamic>.from(v as Map))) ??
           {},
       steps: json['steps'] as int? ?? 0,
       lastRemarkStep: json['lastRemarkStep'] as int? ?? -99,

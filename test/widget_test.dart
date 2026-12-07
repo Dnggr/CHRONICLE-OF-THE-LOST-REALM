@@ -89,15 +89,25 @@ void main() {
     expect(wins, greaterThan(0));
   });
 
-  test('gear is worn when picked up and counts in a fight', () {
-    final hero = CharacterState(name: 'Test Hero')
-      ..take('Iron Sword')
-      ..take('Steel Longsword')
-      ..take("Wren's Twist of Wool");
-    expect(hero.equipped, {'weapon': 'Iron Sword'});
+  test('gear is worn when picked up, better gear replaces it', () {
+    final hero = CharacterState(name: 'Test Hero');
+    expect(hero.take('Iron Sword'), '');
     expect(hero.gear((i) => i.damage), 1);
-    hero.equipped['weapon'] = 'Steel Longsword';
+    expect(hero.take('Steel Longsword'), 'Iron Sword');
+    expect(hero.take('Notched Longsword'), isNull, reason: 'no better');
+    expect(hero.take("Wren's Twist of Wool"), isNull);
+    expect(hero.equipped, {'weapon': 'Steel Longsword'});
     expect(hero.gear((i) => i.hit) + hero.gear((i) => i.damage), 2);
+    expect(hero.inventory, hasLength(4));
+  });
+
+  test('journal chapters survive a save', () {
+    final hero = CharacterState(name: 'Test Hero')
+      ..runHistory.add('a')
+      ..chapters.add((1, 'Arc II'))
+      ..runHistory.add('b');
+    final again = CharacterState.fromJson(hero.toJson());
+    expect(again.chapters, [(1, 'Arc II')]);
   });
 
   test('a flag holding a word is neither true nor false', () {

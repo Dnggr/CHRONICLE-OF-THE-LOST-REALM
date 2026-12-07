@@ -59,7 +59,7 @@ const _icons = {
 const _slotNames = {
   ItemSlot.weapon: 'Weapon',
   ItemSlot.armor: 'Armour',
-  ItemSlot.artifact: 'Artifact',
+  ItemSlot.artifact: 'Off-hand',
 };
 
 /// What the hero wears and carries, and everything any hero has found.

@@ -165,6 +165,14 @@ class GameController extends ChangeNotifier {
   void _appendCurrentSceneToLog({bool arriving = true}) {
     final scene = currentScene;
     if (scene == null) return;
+    // A new arc opens a chapter in the Journal.
+    final hero = character;
+    final title = scene.arcTitle;
+    if (hero != null &&
+        title != null &&
+        (hero.chapters.isEmpty || hero.chapters.last.$2 != title)) {
+      hero.chapters.add((hero.runHistory.length, title));
+    }
     final narrative = _resolvedCurrentNarrative;
     sceneLog.add(SceneLogEntry(
       sceneId: scene.sceneId,
@@ -492,13 +500,18 @@ class GameController extends ChangeNotifier {
     final loot = fight.enemy.loot;
     final looted =
         fight.won && loot != null && !activeCharacter.inventory.contains(loot);
-    if (looted) activeCharacter.take(loot);
+    final replaced = looted ? activeCharacter.take(loot) : null;
     if (sceneLog.isNotEmpty) {
       final aftermath = fight.won
           ? choice.aftermath
           : (choice.aftermathFailure ?? choice.aftermath);
       sceneLog.last.chosenAftermath = looted
-          ? '${aftermath ?? ''}\n\nYou take the $loot. It is in your pack.'
+          ? '${aftermath ?? ''}\n\n${switch (replaced) {
+              null => 'You take the $loot. It is in your pack.',
+              '' => 'You take the $loot and put it to use.',
+              _ => 'You take the $loot. It is better than your $replaced, '
+                  'so the $replaced goes in the pack.',
+            }}'
               .trim()
           : aftermath;
     }

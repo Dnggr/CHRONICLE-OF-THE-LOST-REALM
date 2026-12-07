@@ -1,8 +1,11 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../data/npcs.dart';
 import '../../engine/game_controller.dart';
+import '../../models/character_state.dart';
 import '../pixel.dart';
 
 class JournalScreen extends StatelessWidget {
@@ -32,10 +35,19 @@ class JournalScreen extends StatelessWidget {
           if (history.isEmpty)
             const Text('No notable deeds... yet.')
           else
-            ...history.map((h) => Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Text('• $h'),
-                )),
+            // The chapter being lived is on top; each reads in order.
+            for (final (title, deeds) in _chapters(character).reversed)
+              if (deeds.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(title.toUpperCase(),
+                    style: Px.title(11, Theme.of(context).hintColor)),
+                const SizedBox(height: 2),
+                for (final h in deeds)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Text('• $h'),
+                  ),
+              ],
           const SizedBox(height: 24),
           // PROBLEM: the Honor System (Story & Systems Bible section 4)
           // had four reputation tracks and per-NPC trust, but nowhere
@@ -160,4 +172,21 @@ class _ReputationRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The run's deeds under the chapter each was done in.
+List<(String, List<String>)> _chapters(CharacterState hero) {
+  final history = hero.runHistory;
+  final marks = [(0, 'The Road Begins'), ...hero.chapters];
+  return [
+    for (var i = 0; i < marks.length; i++)
+      (
+        marks[i].$2,
+        history.sublist(
+          min(marks[i].$1, history.length),
+          min(i + 1 < marks.length ? marks[i + 1].$1 : history.length,
+              history.length),
+        ),
+      ),
+  ];
 }

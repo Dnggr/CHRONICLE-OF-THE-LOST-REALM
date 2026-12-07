@@ -888,11 +888,9 @@ def slug(name):
 def main():
     for sub in ('portraits', 'illustrations'):
         os.makedirs(os.path.join(ROOT, sub), exist_ok=True)
+    # Portraits are now drawn by tool/pixel_portraits.py (48x48, six
+    # frames); this file no longer writes them.
     faces = []
-    for p in CAST:
-        img = sheet([portrait(p), portrait(p, blink=True)])
-        img.save(os.path.join(ROOT, 'portraits', slug(p['name']) + '.png'))
-        faces.append(img.crop((0, 0, 32, 32)))
     scenes = []
     for name in PICTURES:
         img = sheet([picture(name, 0), picture(name, 1)])

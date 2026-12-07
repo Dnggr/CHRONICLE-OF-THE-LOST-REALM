@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+part 'fighter_art.dart';
+
 /// Pixel art drawn in code: each sprite is rows of characters, each
 /// character a colour. No image files, no asset pipeline, and it stays
 /// sharp at any size. '.' is transparent; rows may be ragged.
@@ -41,6 +43,30 @@ const _palette = <String, Color>{
   'w': Color(0xFFF6F1E0),
 };
 
+/// Lower-case letters in fighter art are the shadow side of the
+/// upper-case one, so a recolour carries its own shading.
+const _shadowOf = {
+  'h': 'H',
+  'n': 'S',
+  'c': 'C',
+  'a': 'A',
+  't': 'T',
+  'x': 'X',
+  'u': 'W',
+  'd': 'D',
+  'l': 'F',
+};
+const _shadowInk = Color(0xFF2B1F3A);
+
+Color? _colorOf(Sprite sprite, String ch) {
+  final direct = sprite.colors[ch] ?? _palette[ch];
+  if (direct != null) return direct;
+  final base = _shadowOf[ch];
+  if (base == null) return null;
+  final c = sprite.colors[base] ?? _palette[base];
+  return c == null ? null : Color.lerp(c, _shadowInk, 0.34);
+}
+
 void paintSprite(
   Canvas canvas,
   Sprite sprite,
@@ -55,7 +81,7 @@ void paintSprite(
     final row = sprite.rows[y];
     for (var x = 0; x < row.length; x++) {
       final ch = row[x];
-      final color = sprite.colors[ch] ?? _palette[ch];
+      final color = _colorOf(sprite, ch);
       if (color == null) continue;
       paint.color = flash ?? color;
       final px = flip ? w - 1 - x : x;
@@ -109,89 +135,38 @@ class _SpritePainter extends CustomPainter {
       old.flash != flash;
 }
 
-/// A fighter has two frames: standing, and striking. Everything faces
+/// A fighter's frames, drawn by tool/pixel_fighters.py. Everything faces
 /// right; enemies are flipped when drawn.
 class Fighter {
   final Sprite stand;
+  final Sprite breathe;
+  final Sprite windup;
   final Sprite strike;
-  const Fighter(this.stand, this.strike);
+  final Sprite hurt;
+  const Fighter(this.stand, this.breathe, this.windup, this.strike, this.hurt);
 
-  Fighter recolor(Map<String, Color> swap) =>
-      Fighter(stand.recolor(swap), strike.recolor(swap));
+  Fighter recolor(Map<String, Color> swap) => Fighter(
+        stand.recolor(swap),
+        breathe.recolor(swap),
+        windup.recolor(swap),
+        strike.recolor(swap),
+        hurt.recolor(swap),
+      );
+
+  /// The frame for a moment of an exchange: [move] 0..1 is the attack's
+  /// reach, [breath] 0..1 the idle rise and fall.
+  Sprite frame({double move = 0, double breath = 0, bool hurtNow = false}) {
+    if (hurtNow) return hurt;
+    if (move > 0.55) return strike;
+    if (move > 0.08) return windup;
+    return breath > 0.5 ? breathe : stand;
+  }
 }
 
-// H helm/hair  S skin  C coat  A trim  T trousers  X boots  W blade  D haft
-const _personStand = Sprite([
-  '................',
-  '.....kkkk.......',
-  '....kHHHHk......',
-  '....kHSSSk....k.',
-  '....kSSkSk...kWk',
-  '.....kSSk....kWk',
-  '....kkCCkk...kWk',
-  '...kCCCCCCk..kWk',
-  '...kCACCACkkkkDk',
-  '...kCCCCCCSSkkDk',
-  '...kCAAAACkk..k.',
-  '....kCCCCk......',
-  '....kTTTTk......',
-  '....kTkkTk......',
-  '....kTk.kTk.....',
-  '...kXXk.kXXk....',
-]);
-
-const _personStrike = Sprite([
-  '................',
-  '......kkkk......',
-  '.....kHHHHk.....',
-  '.....kHSSSk.....',
-  '.....kSSkSk.....',
-  '......kSSk......',
-  '.....kkCCkk.....',
-  '....kCCCCCCkkkkk',
-  '....kCACCASSDWWW',
-  '....kCCCCCCkkkkk',
-  '....kCAAAACk....',
-  '.....kCCCCk.....',
-  '....kTTTkTTk....',
-  '...kTTk..kTTk...',
-  '..kTk......kTk..',
-  '.kXXk......kXXk.',
-]);
-
-// F fur  M dark fur  I eye  J jaw
-const _beastStand = Sprite([
-  '................',
-  '...........k.k..',
-  '..........kFkFk.',
-  '.k.......kFFFFFk',
-  'kFk.....kFFFIFFk',
-  'kFFkkkkkFFFFFFk.',
-  '.kFFFFFFFFFFkk..',
-  '.kFMFFFFFMFFk...',
-  '.kFFFFFFFFFFk...',
-  '.kFk.kFkkFkkFk..',
-  '.kFk.kFk.kFkkFk.',
-  '.kk..kk..kk..kk.',
-]);
-
-const _beastStrike = Sprite([
-  '...........k.k..',
-  '..........kFkFk.',
-  '.........kFFFFFk',
-  '.k......kFFFIFFk',
-  'kFk.....kFFFkkJk',
-  'kFFkkkkkFFFkJJk.',
-  '.kFFFFFFFFFFkk..',
-  '.kFMFFFFFMFFk...',
-  '.kFFFFFFFFFk....',
-  '..kFk.kFkkFk.kFk',
-  '.kFk..kFk..kFkk.',
-  '.kk...kk....kk..',
-]);
-
-const _person = Fighter(_personStand, _personStrike);
-const _beast = Fighter(_beastStand, _beastStrike);
+const _person = Fighter(
+    _personStand, _personBreathe, _personWindup, _personStrike, _personHurt);
+const _beast =
+    Fighter(_beastStand, _beastBreathe, _beastWindup, _beastStrike, _beastHurt);
 
 Map<String, Color> _dress({
   required String helm,
@@ -222,8 +197,8 @@ Map<String, Color> _pelt(String fur, String dark, String eye) => {
     };
 
 class Fighters {
-  static final hero = _person.recolor(
-      _dress(helm: 'o', coat: 'g', trim: 'y', legs: 'B', blade: 'w'));
+  static final hero = _person
+      .recolor(_dress(helm: 'o', coat: 'g', trim: 'y', legs: 'B', blade: 'w'));
 
   static final byEnemy = <String, Fighter>{
     'cutpurse': _person.recolor(
@@ -237,8 +212,14 @@ class Fighters {
     'sea_raider': _person.recolor(
         _dress(helm: 'r', coat: 'B', trim: 'R', legs: 'm', blade: 'E')),
     'legion_soldier': _person.recolor(_dress(
-        helm: 'K', coat: 'K', trim: 'm', legs: 'K',
-        boots: 'k', blade: 'm', haft: 'K', skin: 'e')),
+        helm: 'K',
+        coat: 'K',
+        trim: 'm',
+        legs: 'K',
+        boots: 'k',
+        blade: 'm',
+        haft: 'K',
+        skin: 'e')),
     'reckoner': _person.recolor(
         _dress(helm: 'm', coat: 'B', trim: 'y', legs: 'K', blade: 'w')),
     'wolf': _beast.recolor(_pelt('e', 'K', 'y')),

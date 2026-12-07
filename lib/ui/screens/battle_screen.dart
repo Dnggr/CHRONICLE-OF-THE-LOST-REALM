@@ -217,13 +217,15 @@ class _BattleScreenState extends State<BattleScreen>
                 else ...[
                   _Action(
                     label: 'Strike',
-                    hint: 'Attack. Cuts through a feint. Weak into a set guard.',
+                    hint:
+                        'Attack. Cuts through a feint. Weak into a set guard.',
                     fill: c.panel,
                     onTap: () => controller.battleAct((b) => b.strike()),
                   ),
                   _Action(
                     label: 'Guard',
-                    hint: 'Halve a blow and set up your strike. A feint beats it.',
+                    hint:
+                        'Halve a blow and set up your strike. A feint beats it.',
                     fill: c.panel,
                     onTap: () => controller.battleAct((b) => b.guard()),
                   ),
@@ -269,7 +271,8 @@ class _Arena extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const pixel = 5.0;
+    const pixel = 3.5;
+    final hero = Fighters.hero;
     final foe = Fighters.byEnemy[battle.enemy.id] ?? Fighters.hero;
     final dealt = battle.lastDealt;
     final taken = battle.lastTaken;
@@ -277,11 +280,9 @@ class _Arena extends StatelessWidget {
     final foeMove = taken == null ? 0.0 : _pulse(0.45, 0.85);
     final foeHurt = (dealt ?? 0) > 0 && t > 0.15 && t < 0.4;
     final heroHurt = (taken ?? 0) > 0 && t > 0.6 && t < 0.85;
-    final bob = (breath * 2).roundToDouble();
     // What it is about to do shows in how it stands, if you can read it.
-    final next = battle.over || !battle.intentRead || t < 1
-        ? null
-        : battle.intent;
+    final next =
+        battle.over || !battle.intentRead || t < 1 ? null : battle.intent;
     final windup = next == Intent.heavy ? breath * 6 : 0.0;
     final crouch = next == Intent.brace ? 3.0 : 0.0;
     final sway = next == Intent.feint ? sin(breath * pi * 2) * 4 : 0.0;
@@ -305,30 +306,41 @@ class _Arena extends StatelessWidget {
           ),
           Positioned(
             left: heroX,
-            top: floor - 16 * pixel + (battle.lost ? 0 : bob),
+            top: floor - hero.stand.height * pixel,
             child: Opacity(
               opacity: battle.fled ? (1 - t).clamp(0.0, 1.0) : 1,
               child: Transform.rotate(
                 angle: battle.lost ? -pi / 2 * t : 0,
                 alignment: Alignment.bottomCenter,
                 child: SpriteView(
-                  heroMove > 0.3 ? Fighters.hero.strike : Fighters.hero.stand,
+                  hero.frame(
+                    move: heroMove,
+                    breath: battle.lost ? 0 : breath,
+                    hurtNow: heroHurt || battle.lost,
+                  ),
                   pixel: pixel,
-                  flash: heroHurt ? Px.vellum : null,
+                  flash: heroHurt && t < 0.68 ? Px.vellum : null,
                 ),
               ),
             ),
           ),
           Positioned(
             left: foeX + (foeHurt ? sin(t * 120) * 4 : 0) + windup + sway,
-            top: floor - foe.stand.height * pixel - (2 - bob) + sunk + crouch,
+            top: floor - foe.stand.height * pixel + sunk + crouch,
             child: Opacity(
               opacity: battle.won ? (1 - t).clamp(0.0, 1.0) : 1,
               child: SpriteView(
-                foeMove > 0.3 ? foe.strike : foe.stand,
+                // A heavy blow coming shows as the wind-up on each breath.
+                next == Intent.heavy && foeMove == 0 && breath > 0.5
+                    ? foe.windup
+                    : foe.frame(
+                        move: foeMove,
+                        breath: breath,
+                        hurtNow: foeHurt || battle.won,
+                      ),
                 pixel: pixel,
                 flip: true,
-                flash: foeHurt
+                flash: foeHurt && t < 0.26
                     ? Px.vellum
                     : battle.frenzied && breath > 0.8
                         ? Px.oxblood
@@ -368,8 +380,9 @@ class _Arena extends StatelessWidget {
               child: CustomPaint(
                 painter: SlashPainter(
                   t: ((t - 0.56) / 0.3).clamp(0.0, 1.0),
-                  center: Offset(box.maxWidth * 0.14 + 8 * pixel,
-                      floor - 8 * pixel),
+                  center: Offset(
+                      box.maxWidth * 0.14 + hero.stand.width * pixel / 2,
+                      floor - hero.stand.height * pixel / 2),
                   leftward: true,
                   color: Px.oxblood,
                 ),
@@ -380,8 +393,9 @@ class _Arena extends StatelessWidget {
               child: CustomPaint(
                 painter: SparkPainter(
                   t: ((t - 0.6) / 0.4).clamp(0.0, 1.0),
-                  origin: Offset(box.maxWidth * 0.14 + 8 * pixel,
-                      floor - 8 * pixel),
+                  origin: Offset(
+                      box.maxWidth * 0.14 + hero.stand.width * pixel / 2,
+                      floor - hero.stand.height * pixel / 2),
                   color: Px.oxblood,
                   count: battle.lastIntent == Intent.heavy ? 18 : 9,
                   seed: battle.turn + 50,
@@ -627,8 +641,7 @@ class _Tell extends StatelessWidget {
                 children: [
                   Text(label, style: Px.title(10, color)),
                   const SizedBox(height: 2),
-                  Text(battle.tell,
-                      style: Px.body(14, c.text, height: 1.25)),
+                  Text(battle.tell, style: Px.body(14, c.text, height: 1.25)),
                 ],
               ),
             ),
@@ -652,7 +665,14 @@ class _IntentIcon extends CustomPainter {
     Intent.brace: ['######', '######', '######', '.####.', '.####.', '..##..'],
     Intent.feint: ['##..##', '.#..#.', '..##..', '..##..', '.#..#.', '##..##'],
   };
-  static const _unknown = ['.####.', '#...##', '...##.', '..##..', '......', '..##..'];
+  static const _unknown = [
+    '.####.',
+    '#...##',
+    '...##.',
+    '..##..',
+    '......',
+    '..##..'
+  ];
 
   @override
   void paint(Canvas canvas, Size size) {

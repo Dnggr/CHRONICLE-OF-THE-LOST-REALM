@@ -314,7 +314,7 @@ class _DialogueLine extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(right: 10, top: 1),
               child: speaking
-                  ? _Nod(child: Portrait(face, size: 52))
+                  ? _Nod(child: Portrait(face, size: 52, speaking: true))
                   : Portrait(face, size: 52),
             ),
           Expanded(child: _speech(context, plate)),

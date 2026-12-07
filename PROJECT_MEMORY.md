@@ -873,3 +873,28 @@ summaries, not private or verbatim chat transcripts.
   can provide generated files for import without an API charge here.
 - Affected files: `docs/art_prompts.md`, `tool/import_art.py`, and the
   eventual generated `assets/images/illustrations/*.png`. No images changed.
+
+## 2026-12-07 — Back to code-drawn pixel art for characters; user draws pictures
+
+- Decision: the user stopped the image-generator route. Characters use
+  Claude's pixel art again, with fixed proportions and animation. The user
+  will draw the story pictures themselves (`tool/import_art.py` still
+  imports them; existing pictures stay until replaced).
+- Portraits: new `tool/pixel_portraits.py` (reads `tool/cast.json`, all 56).
+  48x48 busts drawn to life proportions: eyes halfway down the head, short
+  neck about half the head's width, shoulders about two heads across.
+  Six-frame sheets (rest, blink, talk, then the same breathing in, 1px
+  rise). Supports veil, glasses, gauntlet (a fist), tie, bob, crimson hair.
+  - `Portrait` (`lib/ui/pictures.dart`) breathes at a per-character pace,
+    blinks, and moves its mouth while a line comes in (`speaking: true`
+    from `narrative_text.dart`).
+  - `tool/make_art.py` no longer writes portraits. `import_art.py` now
+    writes 48x48 six-frame portraits (optional `_blink` / `_talk`).
+- Battle fighters: new `tool/pixel_fighters.py` poses a skeleton and writes
+  `lib/ui/fighter_art.dart` (generated; part of `sprites.dart`). Person
+  32x32 (about 4.3 heads, hands at the top of the thigh, sword in a real
+  fist), wolf 32x22. Five frames each: stand, breathe, windup, strike, hurt.
+  Lower-case letters are the shadow of upper-case ones, so recolours keep
+  shading. Battle uses pixel 3.5; a coming heavy blow shows as the wind-up.
+- Open: `docs/art_prompts.md` portrait prompts are now unused. The user may
+  want to tune individual faces (hairstyles, moods) in `tool/cast.json`.

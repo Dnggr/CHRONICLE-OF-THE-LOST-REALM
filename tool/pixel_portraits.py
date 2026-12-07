@@ -1,0 +1,694 @@
+#!/usr/bin/env python3
+"""Draws the character portraits as pixel art, from tool/cast.json.
+
+    python3 tool/pixel_portraits.py               # writes assets/images/portraits
+    python3 tool/pixel_portraits.py --sheet DIR   # also a contact sheet in DIR
+    python3 tool/pixel_portraits.py --only mira,karr
+
+Each portrait is a 48x48 bust drawn to life proportions: the eyes sit
+halfway down the head, the eyes are one eye apart, the nose ends halfway
+between eyes and chin, the neck is short and about half the head's width,
+and the shoulders are a little over two heads across.
+
+A sheet holds six frames side by side (288x48):
+    0 rest   1 blink   2 talk        (breathing out)
+    3 rest   4 blink   5 talk        (breathing in: the figure rises 1px)
+The game picks eye/mouth state + 3 * breath. A hand-drawn PNG in the same
+layout can replace any file.
+"""
+import colorsys
+import json
+import math
+import os
+import random
+import sys
+
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, '..', 'assets', 'images', 'portraits')
+N = 48
+BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
+
+SKIN = {'fair': '#E8B796', 'warm': '#D9A074', 'tan': '#C08552', 'brown': '#8D5A3B',
+        'deep': '#6B4030', 'pale': '#DCCFC8', 'ash': '#A9A3AE', 'orc': '#7C9A5E',
+        'demon': '#B5544E'}
+HAIR = {'black': '#2B2430', 'brown': '#5A3A28', 'chestnut': '#7A4A2A', 'red': '#A6452C',
+        'blond': '#D2A650', 'grey': '#9A96A0', 'white': '#DDD8D0', 'iron': '#6E6A74',
+        'straw': '#C7A66A', 'ink': '#1F1A24', 'crimson': '#B8283A'}
+
+
+def rgb(h):
+    h = h.lstrip('#')
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def shade(c, amount):
+    """Shadows turn cooler, lights warmer: flat darkening looks muddy."""
+    h, l, s = colorsys.rgb_to_hls(*(v / 255 for v in c))
+    pale = l > 0.82
+    if pale:  # HLS calls near-white 'saturated'; it is not
+        s = min(s, 0.12)
+    l = max(0.0, min(1.0, l + amount))
+    target = 0.75 if amount < 0 else 0.13
+    if s > 0.12 and not pale:  # greys and whites have no hue worth turning
+        h = (h + ((target - h + 0.5) % 1 - 0.5) * min(1, abs(amount) * 1.6) * 0.35) % 1
+    s = max(0.0, min(1.0, s + (0.08 if amount < 0 else -0.05)))
+    return tuple(int(v * 255) for v in colorsys.hls_to_rgb(h, l, s))
+
+
+def ramp(c):
+    """Four steps, dark to light."""
+    return [shade(c, -0.24), shade(c, -0.12), c, shade(c, 0.11)]
+
+
+def mix(a, b, t):
+    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+
+BG, SK, HR, CL, MT = 0, 1, 2, 3, 4  # tags: what each pixel belongs to
+
+
+class Canvas:
+    def __init__(self):
+        self.px = np.zeros((N, N, 3), np.uint8)
+        self.tag = np.zeros((N, N), np.uint8)
+
+    def set(self, x, y, c, tag=None):
+        x, y = int(round(x)), int(round(y))
+        if 0 <= x < N and 0 <= y < N:
+            self.px[y, x] = c
+            if tag is not None:
+                self.tag[y, x] = tag
+
+    def get(self, x, y):
+        return tuple(int(v) for v in self.px[y, x])
+
+
+# ------------------------------------------------------------------ geometry
+# All numbers below are in the 48x48 frame. The head is 18 wide (x 15..32)
+# and 25 tall from crown to chin (y 7..31); hair adds to the top.
+CX = 23.5
+TOP, CHIN = 7, 31
+EYE_Y = 19          # halfway down the head
+BROW_Y = 15
+NOSE_Y = 24         # halfway between eyes and chin
+MOUTH_Y = 27
+EYES = (18, 26)     # left x of each 4-wide eye
+
+
+def head_half_width(y, p):
+    """Half the face's width at row y: a skull that narrows into the jaw."""
+    young = p.get('age') == 'young'
+    fem = p.get('fem')
+    square = p.get('square')
+    if y < TOP or y > CHIN:
+        return -1
+    if y <= 20:  # skull: an ellipse from the crown to the cheekbones
+        ry = 20 - TOP + 0.5
+        t = (20 - y) / ry
+        return 9.0 * math.sqrt(max(0.0, 1 - t * t))
+    # jaw: from the cheekbones (y 20) to the chin (y 31)
+    t = (y - 20) / (CHIN - 20)
+    chin = 3.0 if square else 2.0 if not fem else 1.6
+    if young:
+        chin += 0.6
+    curve = t ** (1.6 if square else 1.25)
+    return 9.0 - (9.0 - chin) * curve
+
+
+def light(x, y, r):
+    """Ramp step from a light high on the left."""
+    n = -((x - CX) / 9) * 0.8 - ((y - 17) / 13) * 0.4
+    return r[3] if n > 0.55 else r[2] if n > -0.2 else r[1] if n > -0.7 else r[0]
+
+
+# ------------------------------------------------------------------ the bust
+
+def body(cv, p, cloth, trim, skin, rnd):
+    wear = p.get('wear', 'tunic')
+    # Neck: half the head's width, short, in the chin's shadow at the top.
+    for y in range(28, 38):
+        for x in range(20, 28):
+            c = skin[0] if y < 32 else skin[1] if x >= 25 else skin[2]
+            cv.set(x, y, c, SK)
+    # Trapezius slope, then the shoulders and the chest to the bottom edge.
+    for y in range(33, N):
+        if y < 38:
+            half = 4 + (y - 33) * 3.2
+        else:
+            half = min(21.5, 20 + (y - 38) * 0.4)
+        for x in range(int(CX - half + 0.5), int(CX + half + 0.5)):
+            if 20 <= x < 28 and y < 36:
+                continue  # leave the neck showing above the collar
+            edge = (x - CX) / half
+            c = cloth[3] if edge < -0.6 and y < 41 else cloth[2] if edge < 0.15 else cloth[1] if edge < 0.65 else cloth[0]
+            cv.set(x, y, c, CL)
+    # The arms hang at the sides: a shadow fold where they meet the chest.
+    for y in range(41, N):
+        cv.set(CX - 13.5, y, cloth[1], CL)
+        cv.set(CX + 13.5, y, cloth[0], CL)
+
+    if wear in ('tunic', 'apron'):
+        for i in range(4):  # a V neckline
+            for x in range(21 + i, 27 - i):
+                cv.set(x, 36 + i, skin[1] if i < 3 else skin[0], SK)
+            cv.set(20 + i, 36 + i, trim, CL)
+            cv.set(27 - i, 36 + i, shade(trim, -0.15), CL)
+    if wear == 'apron':
+        a = ramp(rgb('#D3C59B'))
+        for y in range(42, N):
+            for x in range(16, 32):
+                cv.set(x, y, a[2] if x < 26 else a[1], CL)
+        for y in range(36, 42):  # straps
+            cv.set(17, y, a[2], CL); cv.set(30, y, a[1], CL)
+    if wear == 'shirt':
+        w = ramp(cloth[2])
+        for i in range(5):  # open collar
+            cv.set(21 + i // 2, 35 + i, w[3], CL); cv.set(26 - i // 2, 35 + i, w[1], CL)
+        if p.get('tie'):
+            t = ramp(trim)
+            for y in range(37, N):
+                hw = 0 if y < 39 else 1
+                for x in range(23 - hw, 25 + hw):
+                    cv.set(x, y, t[2] if x < 24 else t[1], CL)
+            cv.set(23, 37, t[3], CL)
+    if wear == 'cloak':
+        dark = cloth[0]
+        for x in range(4, 44):  # the cloak's edge across the chest
+            y = 39 + abs(x - CX) // 5
+            cv.set(x, y, dark, CL)
+        for y in range(36, N):  # its opening, with a shirt under it
+            for x in range(21, 27):
+                cv.set(x, y, mix(cloth[1], rgb('#3A3040'), 0.4), CL)
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):  # clasp
+            cv.set(23 + dx, 38 + dy, trim, CL)
+        cv.set(23, 38, shade(trim, 0.2), CL)
+    if wear == 'armor':
+        metal = ramp(rgb('#8C8791'))
+        for y in range(35, 44):  # pauldrons
+            for x in range(N):
+                if cv.tag[y, x] == CL and abs(x - CX) > 9:
+                    d = (abs(x - CX) - 9) / 12
+                    side = x < CX
+                    c = metal[3] if side and y < 39 else metal[2] if side else metal[1] if y < 40 else metal[0]
+                    if (x - CX) ** 2 / 400 + (y - 41) ** 2 / 50 < 1.6 or d > 0.2:
+                        cv.set(x, y, c, MT)
+        for x in range(4, 44):  # rim of the pauldrons
+            if cv.tag[43, x] == MT:
+                cv.set(x, 43, metal[0], MT)
+        cv.set(9, 37, rgb('#F6F1E0'), MT)
+        for y in range(36, N):  # gorget and breastplate line
+            cv.set(CX - 0.5, y, cloth[0], CL)
+    if wear == 'fur':
+        fur = rgb('#B8A68C')
+        for x in range(3, 45):
+            for y in range(34, 42):
+                if cv.tag[y, x] == CL and y < 37 + abs(x - CX) // 6 + rnd.randrange(3):
+                    cv.set(x, y, shade(fur, rnd.choice([-0.12, -0.04, 0.04, 0.1])), CL)
+    if wear == 'robe':
+        for y in range(34, N):
+            cv.set(20 + (y - 34) // 4, y, trim, CL)
+            cv.set(27 - (y - 34) // 4, y, shade(trim, -0.15), CL)
+    if wear == 'nun':
+        col = ramp(trim)
+        for y in range(35, 40):  # white wimple collar
+            hw = 7 + (y - 35)
+            for x in range(int(CX - hw), int(CX + hw) + 1):
+                if cv.tag[y, x] in (CL, SK):
+                    cv.set(x, y, col[3] if x < CX - 2 else col[2] if x < CX + 3 else col[1], CL)
+        g = ramp(rgb('#C9A227'))
+        for y in range(41, 46):  # a small sun at the breast
+            cv.set(23, y, g[2], CL); cv.set(24, y, g[1], CL)
+        for x in range(21, 27):
+            cv.set(x, 43, g[2], CL)
+    if p.get('pin'):
+        c = rgb(p['pin'])
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            cv.set(14 + dx, 40 + dy, c, CL)
+        cv.set(14, 40, shade(c, 0.2), CL)
+
+
+def hand(cv, p, skin):
+    """A hand raised before the chest, for those who carry themselves by it.
+    Hand length is about three quarters of the face: 7px, 5 wide."""
+    g = p.get('gauntlet')
+    r = ramp(rgb('#8C8791')) if g else skin
+    x0, y0 = 30, 40  # fist, knuckles up, thumb on the left
+    shape = [
+        '.###.',
+        '#####',
+        '#####',
+        '#####',
+        '#####',
+        '.###.',
+        '.###.',
+        '.###.',
+    ]
+    for j, row in enumerate(shape):
+        for i, ch in enumerate(row):
+            if ch == '#':
+                c = r[3] if i == 0 and j < 3 else r[2] if i < 3 else r[1]
+                if j == 4:
+                    c = r[1]
+                cv.set(x0 + i, y0 + j, c, MT if g else SK)
+    for i in range(1, 5):  # knuckle creases
+        cv.set(x0 + i, y0 + 1, r[1] if i % 2 else r[2], MT if g else SK)
+    cv.set(x0, y0 + 3, r[0], MT if g else SK)  # thumb line
+
+
+def head(cv, p, skin, hair, frame):
+    blink, talk = frame == 1, frame == 2
+    fem = p.get('fem')
+    old = p.get('age') == 'old'
+    young = p.get('age') == 'young'
+    mood = p.get('mood', 'calm')
+
+    # Ears, level from brow to nose.
+    if p.get('hairstyle') not in ('long', 'hood', 'helm', 'bob') and not p.get('veil'):
+        for y in range(18, 24):
+            cv.set(14, y, skin[2] if y < 22 else skin[1], SK)
+            cv.set(33, y, skin[0], SK)
+        cv.set(15, 20, skin[1], SK)
+        if p.get('skin') in ('orc',) or p.get('elf'):
+            cv.set(13, 17, skin[3], SK); cv.set(34, 17, skin[1], SK)
+    # The face.
+    for y in range(TOP, CHIN + 1):
+        hw = head_half_width(y, p)
+        for x in range(int(CX - hw + 0.5), int(CX + hw + 0.5)):
+            cv.set(x, y, light(x, y, skin), SK)
+    # Shadow under the jaw on the neck.
+    for x in range(20, 28):
+        cv.set(x, CHIN + 1, skin[0], SK)
+    # Cheekbone light on the lit side, temple shadow on the far side.
+    for y in (21, 22):
+        cv.set(17, y, skin[3], SK)
+    for y in range(17, 25):
+        cv.set(31, y, skin[0], SK)
+
+    eye = rgb(p.get('eyes', '#3A2A20'))
+    lash = shade(hair[0], -0.1) if p.get('hairstyle') != 'bald' else skin[0]
+    lash = mix(lash, rgb('#1F1A24'), 0.5)
+    white = rgb('#F2EDE0') if not p.get('dim_eyes') else skin[3]
+    for n, ex in enumerate(EYES):
+        if blink:
+            for i in range(4):
+                cv.set(ex + i, EYE_Y + 1, lash)
+            cv.set(ex + (0 if n == 0 else 3), EYE_Y + 1, skin[0])
+            continue
+        # 4x2 eye: lash line on top, white, iris 2 wide looking slightly right.
+        for i in range(4):
+            cv.set(ex + i, EYE_Y - 1, lash)
+            cv.set(ex + i, EYE_Y, white)
+            cv.set(ex + i, EYE_Y + 1, white if 0 < i < 3 else skin[1])
+        # Iris 2x2: pupil-dark on top, the eye's colour lit from below,
+        # and a catchlight; the lash line arches up at the outer end.
+        for i in (1, 2):
+            cv.set(ex + i, EYE_Y, shade(eye, -0.28))
+            cv.set(ex + i, EYE_Y + 1, shade(eye, 0.1))
+        cv.set(ex + (2 if n == 0 else 1), EYE_Y, rgb('#FFFFFF') if not p.get('dim_eyes') else eye)
+        cv.set(ex + (3 if n == 0 else 0), EYE_Y - 1, skin[1])
+        cv.set(ex + (0 if n == 0 else 3), EYE_Y - 2, lash)
+        if fem:  # a flick of lash at the outer corner
+            cv.set(ex - 1 if n == 0 else ex + 4, EYE_Y - 1, lash)
+        if old:
+            cv.set(ex + (0 if n == 0 else 3), EYE_Y + 2, skin[1])
+    # Brows: angle tells the mood.
+    brow = hair[0] if p.get('hairstyle') != 'bald' else skin[0]
+    if p.get('hair') in ('white', 'grey', 'blond', 'straw'):
+        brow = hair[1]
+    for n, ex in enumerate(EYES):
+        inner = (ex + 3, ex + 2) if n == 0 else (ex, ex + 1)
+        outer = (ex, ex + 1) if n == 0 else (ex + 3, ex + 2)
+        if mood == 'stern':
+            ys = (BROW_Y + 1, BROW_Y + 1, BROW_Y, BROW_Y)
+        elif mood == 'sad':
+            ys = (BROW_Y - 1, BROW_Y, BROW_Y, BROW_Y + 1)
+        elif mood == 'wry' and n == 1:
+            ys = (BROW_Y - 1, BROW_Y - 1, BROW_Y - 1, BROW_Y)
+        else:
+            ys = (BROW_Y, BROW_Y, BROW_Y, BROW_Y)
+        xs = (inner[0], inner[1], outer[1], outer[0])
+        for x, y in zip(xs, ys):
+            cv.set(x, y, brow)
+            if not fem and young is False and p.get('square'):
+                cv.set(x, y + 1, mix(brow, skin[1], 0.5))
+    # Nose: bridge light, a shadow on the far side, and the nostril line.
+    for y in range(20, NOSE_Y):
+        cv.set(24, y, skin[1])
+    cv.set(23, 21, skin[3]); cv.set(23, 22, skin[3])
+    cv.set(22, NOSE_Y, skin[1]); cv.set(23, NOSE_Y, skin[0]); cv.set(24, NOSE_Y, skin[0]); cv.set(25, NOSE_Y, skin[1])
+    cv.set(24, NOSE_Y + 1, skin[1])
+    # Mouth.
+    lipc = mix(skin[1], rgb('#8C2F39'), 0.6 if (p.get('lips') or fem) else 0.35)
+    dark = rgb('#3A1A24')
+    if talk:
+        for x in range(22, 26):
+            cv.set(x, MOUTH_Y, dark)
+            cv.set(x, MOUTH_Y + 1, dark if 22 < x < 25 else lipc)
+        cv.set(23, MOUTH_Y + 1, mix(dark, rgb('#C4453A'), 0.5))  # tongue
+        cv.set(21, MOUTH_Y, lipc); cv.set(26, MOUTH_Y, lipc)
+        for x in range(22, 26):
+            cv.set(x, MOUTH_Y + 2, lipc if (p.get('lips') or fem) else skin[0])
+    else:
+        for x in range(21, 27):
+            cv.set(x, MOUTH_Y, lipc if 21 < x < 26 else skin[1])
+        if p.get('lips') or fem:
+            for x in range(22, 26):
+                cv.set(x, MOUTH_Y + 1, mix(lipc, skin[2], 0.45))
+        if mood in ('warm', 'wry'):
+            cv.set(26, MOUTH_Y - 1, lipc)
+            if mood == 'warm':
+                cv.set(21, MOUTH_Y - 1, lipc)
+        if mood in ('sad', 'stern'):
+            cv.set(21, MOUTH_Y + 1, skin[1]); cv.set(26, MOUTH_Y + 1, skin[0])
+        cv.set(23, MOUTH_Y + 2, skin[1]); cv.set(24, MOUTH_Y + 2, skin[1])
+    # Details.
+    if young or p.get('blush'):
+        b = mix(skin[2], rgb('#D0505A'), 0.35)
+        for x in (17, 18, 29, 30):
+            cv.set(x, 23, b)
+    if old:
+        for x, y in ((19, 13), (20, 13), (27, 13), (28, 13), (20, 26), (27, 26), (21, 28)):
+            cv.set(x, y, skin[1])
+    if p.get('freckles'):
+        for x, y in ((18, 22), (20, 23), (27, 22), (29, 23), (19, 24), (28, 24)):
+            cv.set(x, y, mix(skin[2], rgb('#8A5A2B'), 0.45))
+    if p.get('scar'):
+        sc = mix(skin[3], rgb('#F2C9C0'), 0.7)
+        for i in range(10):
+            cv.set(28 + i // 4, 14 + i, sc)
+    if p.get('stubble'):
+        for y in range(25, CHIN + 1):
+            for x in range(14, 34):
+                if cv.tag[y, x] == SK and (x + y) % 2 == 0 and not (21 <= x <= 26 and MOUTH_Y - 1 <= y <= MOUTH_Y + 1):
+                    cv.set(x, y, mix(cv.get(x, y), hair[0], 0.4), SK)
+    if p.get('beard'):
+        long = p['beard'] == 'long'
+        bottom = 42 if long else CHIN + 2
+        for y in range(24, bottom + 1):
+            for x in range(13, 35):
+                inside = cv.tag[y, x] == SK and y >= 25
+                if long and y > CHIN:
+                    hw = 7 - (y - CHIN) * 0.55
+                    inside = abs(x - CX) < hw
+                if y == 24 or y == 25:  # moustache
+                    inside = 20 <= x <= 27 and not (y == 24 and 22 < x < 25)
+                if inside and not (21 <= x <= 26 and y in (MOUTH_Y, MOUTH_Y + 1)) and not (y < 26 and abs(x - CX) > 4):
+                    c = hair[3] if x < 19 else hair[2] if x < 25 else hair[1]
+                    if (x * 7 + y * 3) % 5 == 0:
+                        c = hair[1]
+                    cv.set(x, y, c, HR)
+        if talk:
+            for x in range(22, 26):
+                cv.set(x, MOUTH_Y, dark)
+    if p.get('tusks'):
+        t = rgb('#F2EDE0')
+        for x in (21, 26):
+            cv.set(x, MOUTH_Y, t); cv.set(x, MOUTH_Y - 1, t)
+    if p.get('mask'):
+        m = ramp(rgb(p['mask']))
+        for y in range(TOP + 3, CHIN + 1):
+            for x in range(N):
+                if cv.tag[y, x] == SK and abs(x - CX) < 10:
+                    cv.set(x, y, m[3] if x < 20 else m[2] if x < 27 else m[1], SK)
+        for ex in EYES:
+            for i in range(4):
+                cv.set(ex + i, EYE_Y, rgb('#14121C'))
+                cv.set(ex + i, EYE_Y + 1, rgb('#14121C') if 0 < i < 3 else m[1])
+            if not blink:
+                cv.set(ex + 1, EYE_Y, rgb('#E07B2E'))
+        for y in range(TOP + 4, CHIN):
+            cv.set(24, y, m[0])
+        if talk:
+            for x in range(22, 26):
+                cv.set(x, MOUTH_Y, m[0])
+    if p.get('glasses'):
+        g = rgb(p['glasses'])
+        lens = mix(g, rgb('#F6F1E0'), 0.45)
+        for ex in EYES:
+            for i in range(-1, 5):
+                cv.set(ex + i, EYE_Y - 2, g)
+                cv.set(ex + i, EYE_Y + 2, shade(g, -0.15))
+            for y in range(EYE_Y - 1, EYE_Y + 2):
+                cv.set(ex - 1, y, g); cv.set(ex + 4, y, shade(g, -0.15))
+            cv.set(ex, EYE_Y - 1, lens)
+        cv.set(22, EYE_Y - 1, g); cv.set(23, EYE_Y - 1, g); cv.set(24, EYE_Y - 1, g); cv.set(25, EYE_Y - 1, g)
+
+
+def hair_layer(cv, p, skin, hair, cloth, trim, rnd, back):
+    """back=True draws what falls behind the shoulders, before the body."""
+    hs = p.get('hairstyle', 'short')
+
+    def hp(x, y, tag=HR):
+        n = -((x - CX) / 11) * 0.85 - ((y - 10) / 12) * 0.5 + (0.22 if (x * 5 + y * 3) % 7 == 0 else 0)
+        c = hair[3] if n > 0.55 else hair[2] if n > -0.05 else hair[1] if n > -0.6 else hair[0]
+        cv.set(x, y, c, tag)
+
+    def skull_cap(hairline, side_to, extra=1.6):
+        for y in range(TOP - 3, side_to + 1):
+            for x in range(10, 38):
+                dx = (x - CX) / (9 + extra)
+                dy = (y - 19) / (12 + extra + 1)
+                if dx * dx + dy * dy > 1:
+                    continue
+                face = cv.tag[y, x] == SK and abs(x - CX) < head_half_width(y, p) - 0.6
+                if y <= hairline(x) or not face:
+                    hp(x, y)
+
+    if back:
+        if hs in ('long', 'bob') or p.get('veil'):
+            length = N if hs == 'long' else 33
+            for y in range(12, length):
+                hw = 11.5 if y < 30 else 11.5 + (y - 30) * 0.15
+                if hs == 'bob':
+                    hw = 11.5
+                for x in range(int(CX - hw), int(CX + hw) + 1):
+                    hp(x, y)
+        if hs == 'tied':
+            for y in range(14, 36):  # tail over the far shoulder, behind
+                x = 34 + (y - 14) // 6
+                hp(x, y); hp(x + 1, y); hp(x + 2, y)
+        if hs == 'braid':
+            for y in range(24, N):
+                x = 31 + (1 if y % 3 else 0)
+                hp(x, y); hp(x + 1, y); hp(x + 2, y)
+                if y % 3 == 0:
+                    cv.set(x + 1, y, hair[0], HR)
+        if p.get('veil'):
+            v = ramp(rgb(p['veil']))
+            for y in range(TOP - 3, N):
+                hw = 12.5 + max(0, y - 28) * 0.35
+                for x in range(int(CX - hw), int(CX + hw) + 1):
+                    cv.set(x, y, v[2] if x < CX - 4 else v[1] if x < CX + 6 else v[0], CL)
+        return
+
+    if hs in ('short', 'long', 'bun', 'braid', 'wild', 'crown', 'fringe', 'tied', 'bob'):
+        def hairline(x):
+            d = abs(x - CX)
+            if hs == 'fringe':
+                return 15 if d < 7 else 21
+            if hs == 'bob':
+                return 13 + (1 if x > CX else 0) if d < 8 else 26
+            if hs in ('long',):
+                return 11 + (1 if (x // 2) % 2 else 0) if d < 7 else 22
+            base = 11 if not p.get('fem') else 12
+            return base + (2 if d > 6 else 0) + (1 if x > CX + 2 and hs != 'wild' else 0)
+        skull_cap(hairline, 22 if hs != 'short' else 19, extra=2.3 if hs != 'wild' else 3.2)
+        if hs == 'fringe':
+            for x in range(16, 32, 3):  # strands breaking the fringe line
+                cv.set(x, 16, hair[0], HR)
+        if hs == 'bob':
+            for y in range(14, 32):  # side curtains framing the cheeks
+                for x in (14, 15, 16, 31, 32, 33):
+                    if y > 18 or abs(x - CX) > 8.5:
+                        hp(x, y)
+        if hs == 'long':
+            for y in range(14, 40):  # locks over the shoulders in front
+                for x in (13, 14, 15, 32, 33, 34):
+                    if y > 20 or abs(x - CX) > 8.5:
+                        hp(x, y)
+        if hs == 'wild':
+            for x in range(13, 35):
+                if (x * 7) % 3:
+                    hp(x, TOP - 4 + abs(x - 24) // 4 + rnd.randrange(2))
+            for y in range(12, 25):
+                hp(12, y); hp(35, y)
+                if y % 3 == 0:
+                    hp(11, y); hp(36, y)
+        if hs == 'bun':
+            for y in range(TOP - 8, TOP - 1):
+                for x in range(18, 30):
+                    if (x - CX) ** 2 / 25 + (y - (TOP - 4.5)) ** 2 / 10 <= 1:
+                        hp(x, y)
+            for x in range(19, 29):
+                cv.set(x, TOP - 2, hair[0], HR)
+        if hs == 'tied':
+            for x in range(32, 36):
+                cv.set(x, 14, trim, HR)
+        if hs == 'crown':
+            gold = ramp(rgb('#C9A227'))
+            for x in range(15, 33):
+                cv.set(x, TOP + 1, gold[2], HR)
+                cv.set(x, TOP, gold[3] if x < 24 else gold[1], HR)
+                if x % 4 == 1:
+                    for y in range(TOP - 3, TOP):
+                        cv.set(x, y, gold[3] if x < 24 else gold[2], HR)
+            cv.set(23, TOP, rgb('#C4453A')); cv.set(24, TOP, rgb('#8C2F39'))
+    if hs == 'hood':
+        for y in range(TOP - 5, 40):
+            for x in range(6, 42):
+                dx, dy = (x - CX) / 14, (y - 20) / 19
+                inner = ((x - CX) / 9.8) ** 2 + ((y - 21) / 13.5) ** 2
+                if dx * dx + dy * dy <= 1 and (inner > 1 or y < 12):
+                    c = cloth[3] if x < 14 and y < 20 else cloth[2] if x < 22 else cloth[1] if x < 32 else cloth[0]
+                    cv.set(x, y, c, CL)
+        for x in range(14, 34):  # the hood shades the brow
+            for y in (12, 13, 14):
+                if cv.tag[y, x] == SK:
+                    cv.set(x, y, skin[0], SK)
+    if hs == 'helm':
+        metal = ramp(rgb(p.get('helm', '#8C8791')))
+        for y in range(TOP - 4, 24):
+            for x in range(10, 38):
+                dx, dy = (x - CX) / 11, (y - 18) / 15
+                if dx * dx + dy * dy <= 1 and (y <= 15 or abs(x - CX) > 7.5):
+                    c = metal[3] if x < 18 and y < 11 else metal[2] if x < 24 else metal[1] if x < 31 else metal[0]
+                    cv.set(x, y, c, MT)
+        for x in range(13, 35):
+            cv.set(x, 15, metal[0], MT)
+        for y in range(15, 24):  # nasal guard
+            cv.set(23, y, metal[2], MT); cv.set(24, y, metal[1], MT)
+        cv.set(16, 8, rgb('#F6F1E0'))
+    if p.get('veil'):
+        v = ramp(rgb(p['veil']))
+        for y in range(TOP - 3, 15):  # the veil's band across the brow
+            for x in range(N):
+                dx, dy = (x - CX) / 12, (y - 19) / 16
+                if dx * dx + dy * dy <= 1:
+                    cv.set(x, y, v[3] if x < 20 else v[2] if x < 28 else v[1], CL)
+        for x in range(13, 35):
+            cv.set(x, 14, shade(rgb(p.get('trim', '#2A2730')), -0.1), CL)
+        for y in range(15, 34):  # frame down both cheeks
+            cv.set(13, y, v[2], CL); cv.set(14, y, v[2], CL)
+            cv.set(33, y, v[0], CL); cv.set(34, y, v[0], CL)
+    if p.get('horns'):
+        h = ramp(rgb('#3A2A30'))
+        for i in range(7):
+            x1, x2 = 16 - i // 2, 31 + i // 2
+            y = TOP + 1 - i
+            cv.set(x1, y, h[2], HR); cv.set(x1 + 1, y, h[3], HR)
+            cv.set(x2, y, h[1], HR); cv.set(x2 - 1, y, h[0], HR)
+
+
+def portrait(p, frame, breath):
+    cv = Canvas()
+    rnd = random.Random(p['name'])
+    bg_top, bg_low = rgb(p['bg'][0]), rgb(p['bg'][1])
+    steps = [mix(bg_top, bg_low, i / 4) for i in range(5)]
+    for y in range(N):  # four bands, Bayer-dithered only where they meet
+        t = y / (N - 1) * 4
+        for x in range(N):
+            i = int(t)
+            f = t - i
+            i += 1 if f > 0.75 and BAYER[y % 4, x % 4] < (f - 0.75) * 4 else 0
+            cv.px[y, x] = steps[min(4, i)]
+    halo = mix(bg_low, rgb(p.get('halo', '#F6E7B0')), 0.5)
+    for y in range(N):  # soft light behind the head
+        for x in range(N):
+            d = math.hypot(x - CX, (y - 20) * 1.1) / 22
+            if d < 1 and BAYER[y % 4, x % 4] < (1 - d) * 0.8:
+                cv.px[y, x] = mix(cv.get(x, y), halo, 0.5 * (1 - d) + 0.15)
+    mrnd = random.Random(p['name'] + 'motif')
+    if p.get('motif') == 'stars':
+        for _ in range(12):
+            cv.set(mrnd.randrange(N), mrnd.randrange(22), rgb('#F6F1E0'))
+    if p.get('motif') == 'embers':
+        for _ in range(12):
+            cv.set(mrnd.randrange(N), mrnd.randrange(N - 4), rgb('#E07B2E'))
+    if p.get('motif') == 'rain':
+        for _ in range(16):
+            x, y = mrnd.randrange(N), mrnd.randrange(N - 6)
+            cv.set(x, y, shade(bg_low, 0.12)); cv.set(x, y + 1, shade(bg_low, 0.12))
+    background = cv.px.copy()
+
+    skin = ramp(rgb(SKIN[p.get('skin', 'warm')]))
+    hair = ramp(rgb(HAIR[p.get('hair', 'brown')]))
+    cloth = ramp(rgb(p.get('cloth', '#3F7D6E')))
+    trim = rgb(p.get('trim', '#C9A227'))
+
+    hair_layer(cv, p, skin, hair, cloth, trim, rnd, back=True)
+    body(cv, p, cloth, trim, skin, rnd)
+    head(cv, p, skin, hair, frame)
+    hair_layer(cv, p, skin, hair, cloth, trim, rnd, back=False)
+    if p.get('gauntlet') or p.get('hand'):
+        hand(cv, p, skin)
+
+    # Outline: background pixels touching the figure take a dark tint of
+    # it; a rim of the halo light catches the far edge.
+    out = cv.px.copy()
+    rim = mix(bg_low, rgb('#F6E7B0'), 0.55)
+    for y in range(N):
+        for x in range(N):
+            if cv.tag[y, x]:
+                if x + 1 < N and not cv.tag[y, x + 1] and y < 36:
+                    out[y, x] = mix(cv.get(x, y), rim, 0.45)
+                continue
+            for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if 0 <= nx < N and 0 <= ny < N and cv.tag[ny, nx]:
+                    out[y, x] = mix(shade(cv.get(nx, ny), -0.38), rgb('#1F1A24'), 0.35)
+                    break
+    # Breathing in: the figure rises one pixel over the same background.
+    if breath:
+        fig = cv.tag > 0
+        lifted = background.copy()
+        outline = (cv.tag == 0) & np.any(out != background, axis=2)
+        mask = fig | outline
+        ys, xs = np.nonzero(mask)
+        for y, x in zip(ys, xs):
+            if y - 1 >= 0:
+                lifted[y - 1, x] = out[y, x]
+        for x in range(N):  # the bottom row keeps the body to the frame edge
+            if mask[N - 1, x]:
+                lifted[N - 1, x] = out[N - 1, x]
+        out = lifted
+    return out
+
+
+def sheet(p):
+    frames = [portrait(p, f, b) for b in (0, 1) for f in (0, 1, 2)]
+    return Image.fromarray(np.concatenate(frames, axis=1), 'RGB')
+
+
+def main():
+    cast = json.load(open(os.path.join(HERE, 'cast.json')))
+    only = None
+    if '--only' in sys.argv:
+        only = set(sys.argv[sys.argv.index('--only') + 1].split(','))
+    os.makedirs(OUT, exist_ok=True)
+    faces = []
+    for p in cast:
+        if only and p['slug'] not in only:
+            continue
+        img = sheet(p)
+        img.save(os.path.join(OUT, p['slug'] + '.png'), optimize=True)
+        faces.append((p['slug'], img))
+    print(len(faces), 'portraits')
+    if '--sheet' in sys.argv:
+        out = sys.argv[sys.argv.index('--sheet') + 1]
+        cols, s = 8, 4
+        rows = (len(faces) + cols - 1) // cols
+        big = Image.new('RGB', (cols * (N * s + 4), rows * (N * s + 4)), (20, 18, 28))
+        for i, (_, f) in enumerate(faces):
+            big.paste(f.crop((0, 0, N, N)).resize((N * s, N * s), Image.NEAREST),
+                      ((i % cols) * (N * s + 4), (i // cols) * (N * s + 4)))
+        big.save(os.path.join(out, 'faces.png'))
+        strip = Image.new('RGB', (6 * N * s, min(4, len(faces)) * N * s))
+        for i, (_, f) in enumerate(faces[:4]):
+            strip.paste(f.resize((6 * N * s, N * s), Image.NEAREST), (0, i * N * s))
+        strip.save(os.path.join(out, 'frames.png'))
+
+
+if __name__ == '__main__':
+    main()

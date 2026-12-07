@@ -6,9 +6,9 @@ import 'package:flutter/material.dart';
 import 'pixel.dart';
 
 /// One frame of a sprite sheet whose frames sit side by side. The art
-/// is rendered by tool/blender_art.py (pictures) and tool/make_art.py
-/// (portraits); nearest-neighbour scaling keeps the
-/// pixels square.
+/// is rendered by tool/blender_art.py (pictures) and
+/// tool/pixel_portraits.py (portraits); nearest-neighbour scaling keeps
+/// the pixels square.
 class SheetFrame extends StatelessWidget {
   final String asset;
   final int frame;
@@ -49,11 +49,14 @@ class SheetFrame extends StatelessWidget {
   }
 }
 
-/// A face that blinks. [id] is a portrait file name without extension.
+/// A face that breathes, blinks and, while [speaking], talks. [id] is a
+/// portrait file name without extension. The sheet has six frames:
+/// rest, blink, talk, then the same three breathing in.
 class Portrait extends StatefulWidget {
   final String id;
   final double size;
-  const Portrait(this.id, {super.key, this.size = 48});
+  final bool speaking;
+  const Portrait(this.id, {super.key, this.size = 48, this.speaking = false});
 
   /// Dialogue speakers who have a face, by the name on their lines.
   static const _speakers = {
@@ -115,35 +118,87 @@ class Portrait extends StatefulWidget {
 
 class _PortraitState extends State<Portrait> {
   static final _random = Random();
-  Timer? _timer;
+  Timer? _blinkTimer;
+  Timer? _breathTimer;
+  Timer? _talkTimer;
   bool _blink = false;
+  bool _in = false;
+  bool _mouth = false;
 
-  void _schedule() {
-    _timer = Timer(
+  bool get _still => MediaQuery.of(context).disableAnimations;
+
+  void _scheduleBlink() {
+    _blinkTimer = Timer(
       Duration(milliseconds: _blink ? 130 : 2200 + _random.nextInt(3200)),
       () {
         if (!mounted) return;
         setState(() => _blink = !_blink);
-        _schedule();
+        _scheduleBlink();
       },
     );
+  }
+
+  void _startBreath() {
+    // Everyone breathes at their own pace, so a row of faces never bobs
+    // in step.
+    final pace = 1300 + widget.id.codeUnits.fold<int>(0, (a, b) => a + b) % 500;
+    _breathTimer = Timer.periodic(Duration(milliseconds: pace), (_) {
+      if (mounted) setState(() => _in = !_in);
+    });
+  }
+
+  /// The mouth opens and closes while the line comes in, then rests.
+  void _talk() {
+    _talkTimer?.cancel();
+    var beats = 0;
+    _talkTimer = Timer.periodic(const Duration(milliseconds: 150), (t) {
+      if (!mounted) return t.cancel();
+      beats++;
+      final done = beats > 11;
+      setState(
+          () => _mouth = !done && (beats.isOdd || _random.nextInt(4) == 0));
+      if (done) t.cancel();
+    });
+  }
+
+  void _stopAll() {
+    _blinkTimer?.cancel();
+    _breathTimer?.cancel();
+    _talkTimer?.cancel();
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _timer?.cancel();
-    if (!MediaQuery.of(context).disableAnimations) _schedule();
+    _stopAll();
+    if (_still) {
+      _blink = _in = _mouth = false;
+      return;
+    }
+    _scheduleBlink();
+    _startBreath();
+    if (widget.speaking) _talk();
+  }
+
+  @override
+  void didUpdateWidget(Portrait old) {
+    super.didUpdateWidget(old);
+    if (widget.speaking && !old.speaking && !_still) _talk();
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
+    _stopAll();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final face = _mouth
+        ? 2
+        : _blink
+            ? 1
+            : 0;
     return Container(
       width: widget.size,
       height: widget.size,
@@ -152,7 +207,8 @@ class _PortraitState extends State<Portrait> {
       ),
       child: SheetFrame(
         'assets/images/portraits/${widget.id}.png',
-        frame: _blink ? 1 : 0,
+        frame: face + (_in ? 3 : 0),
+        frames: 6,
       ),
     );
   }

@@ -5,8 +5,9 @@
 
 For every <name>.(png|jpg|jpeg|webp) in the folder:
 - a portrait name (a file already in assets/images/portraits/) is cropped
-  to a centred square, shrunk to 64x64 and saved as a two-frame sheet
-  (eyes open, then <name>_blink if given, else the same frame again);
+  to a centred square, shrunk to 48x48 and saved as the six-frame sheet the
+  game expects: rest, <name>_blink, <name>_talk, then the same three again
+  (missing frames repeat the rest frame);
 - any other name is a story picture: cropped to 16:9, shrunk to 256x144,
   saved as a two-frame sheet (<name>_b if given, else the same again).
 Shrinking averages each block of pixels and then cuts the result to a
@@ -44,23 +45,30 @@ def shrink(path, size, aspect):
 
 def main():
     src = pathlib.Path(sys.argv[1])
-    psize = arg('--size', 64)
+    psize = arg('--size', 48)
     colors = arg('--colors', 32)
     portraits = {p.stem for p in (ROOT / 'portraits').glob('*.png')}
     done = 0
     for path in sorted(p for p in src.iterdir() if p.suffix.lower() in EXTS):
         name = path.stem
-        if name.endswith(('_blink', '_b')):
+        if name.endswith(('_blink', '_talk', '_b')):
             continue
         portrait = name in portraits or name in ('vesper', 'rhosyn')
         size, aspect = ((psize, psize), 1.0) if portrait else ((256, 144), 16 / 9)
-        second = next((path.with_name(name + ('_blink' if portrait else '_b') + e)
-                       for e in EXTS if path.with_name(name + ('_blink' if portrait else '_b') + e).exists()), None)
-        frames = [shrink(path, size, aspect), shrink(second, size, aspect) if second else None]
-        frames[1] = frames[1] or frames[0]
-        sheet = Image.new('RGB', (size[0] * 2, size[1]))
-        sheet.paste(frames[0], (0, 0))
-        sheet.paste(frames[1], (size[0], 0))
+        def extra(suffix):
+            found = next((path.with_name(name + suffix + e) for e in EXTS
+                          if path.with_name(name + suffix + e).exists()), None)
+            return shrink(found, size, aspect) if found else None
+
+        first = shrink(path, size, aspect)
+        if portrait:
+            frames = [first, extra('_blink') or first, extra('_talk') or first]
+            frames += frames
+        else:
+            frames = [first, extra('_b') or first]
+        sheet = Image.new('RGB', (size[0] * len(frames), size[1]))
+        for i, fr in enumerate(frames):
+            sheet.paste(fr, (size[0] * i, 0))
         sheet = sheet.quantize(colors=colors if portrait else colors + 16, method=Image.MEDIANCUT,
                                dither=Image.Dither.NONE)
         out = ROOT / ('portraits' if portrait else 'illustrations') / f'{name}.png'

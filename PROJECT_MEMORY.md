@@ -1096,3 +1096,23 @@ the game's own palette and pixel boxes, and follow parchment/night.
   deeds. The newest is open.
 - Follow-up: a pixel ★ for the suggested choices would need an icon,
   because the fonts lack the glyph.
+
+## 2026-12-07 — Playtest review 2 (build 5ed0973): open work
+
+Score 6.5/10. Arc II/III writing is strong; the check odds, READ ON,
+Journal chapters, off-hand slot, auto-equip and new pictures all work.
+Fixes, by impact:
+1. Choices often skip their own outcome and jump to the next scene (the
+   Wanderer intro, Mira, Corwin, the crossroads), and the roll result
+   prints after the success/failure text.
+2. A parry sets `_opening`, which makes a predicting enemy brace
+   (`lib/engine/battle.dart` ~320), so the riposte meets a set guard.
+3. Combat is rare: no fight in Arc I for the Wanderer, and the pikemen
+   are an instant death. The one fight cost 6 of 100 HP.
+4. Money sweep unfinished: gold/pence/shillings/copper remain in
+   crossroads, event3, event4, Mira and the Journal.
+5. Continuity: the toll is assumed paid, enlisted heroes are called
+   civilians, speaker tags give away unknown names, NPC moods carry
+   across lives, Journal lines are duplicated, promised items never
+   arrive (Hendrik's nail).
+Done since: random hero names no longer match NPC names.

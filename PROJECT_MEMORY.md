@@ -1073,3 +1073,26 @@ summaries, not private or verbatim chat transcripts.
   on the inn roof, hornets' nest), love_orin_1 (Orin's hospital between
   two carts), salt_road_yeva_market (market gate, road-bread stone),
   rep_notice (the wanted notice on a post).
+
+## 2026-12-07 — Settings, character creation and History redone
+
+The user asked to rework the UI/UX of these three screens. All now use
+the game's own palette and pixel boxes, and follow parchment/night.
+- Character creation (`character_creation_screen.dart`): a four-step
+  flow (Origin, Who, Past, Strengths) with a progress bar, a Next/Begin
+  bar and a running summary. Origin comes first, as portrait cards.
+  Faces are a tap grid; there is a random-name die, and a blank name
+  draws one from a list (it used to become the origin name). Stats start
+  on a preset that suits the origin (Balanced, Mighty, Nimble, Clever,
+  Silver-tongued) and can be adjusted by hand. Totals include
+  origin/upbringing/gift bonuses and show the roll modifier. The kit
+  starts on the one that suits the origin (it used to be Wizard for
+  everyone).
+- Settings: a Parchment/Night swatch, text size with a live sample,
+  square-thumb sliders, a pixel toggle, About with licences, and the
+  reset now needs FORGET typed out.
+- History is now "The Chronicle": the year and monarch, tallies, then
+  each fallen hero as a card that opens to show their grave, relics and
+  deeds. The newest is open.
+- Follow-up: a pixel ★ for the suggested choices would need an icon,
+  because the fonts lack the glyph.

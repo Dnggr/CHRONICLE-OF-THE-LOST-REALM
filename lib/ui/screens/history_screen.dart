@@ -2,180 +2,267 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../engine/game_controller.dart';
-import '../pixel.dart';
 import '../../models/world_history.dart';
+import '../pixel.dart';
 
-/// PROBLEM: JournalScreen (reachable mid-game from SceneScreen's bottom
-/// nav) already lists deceased heroes, but only as a flat list with no
-/// aggregate view, and it's only reachable while a run is active - there
-/// was no way to browse your Chronicle from the main menu, or to see it
-/// as a summary rather than a log. SOLUTION: HistoryScreen is a separate,
-/// main-menu-reachable screen focused on STATISTICS (computed on the fly
-/// from WorldHistory, never stored - see the note in _HistoryStats)
-/// plus the same per-hero detail list. Journal and History intentionally
-/// overlap on the deceased-hero list, but serve different moments:
-/// Journal is "where am I / what have I done lately," History is "what
-/// has this world become."
+/// The Chronicle, reached from the main menu: what the world has become,
+/// then every hero who has fallen in it, newest first, as gravestones
+/// that open to show their deeds. The Journal covers the hero on the
+/// road now; this covers everyone before them. Every figure is worked
+/// out from WorldHistory when drawn, never saved separately.
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = context.watch<GameController>();
-    final world = controller.world;
-    final heroes = world.deceasedHeroes;
+    final world = context.watch<GameController>().world;
+    final heroes = world.deceasedHeroes.reversed.toList();
+    final c = Px.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('History')),
-      body: heroes.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Text(
-                  'No hero has fallen yet. The Chronicle is still blank.',
-                  textAlign: TextAlign.center,
-                  style: Px.bodyFace(color: Theme.of(context).hintColor),
-                ),
+      appBar: AppBar(title: const Text('The Chronicle')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        children: [
+          _Realm(world: world),
+          const SizedBox(height: 22),
+          Text('THE FALLEN', style: Px.title(12, c.muted)),
+          const SizedBox(height: 8),
+          if (heroes.isEmpty)
+            PxBox(
+              fill: c.panel,
+              border: c.text.withValues(alpha: 0.4),
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                children: [
+                  Icon(Icons.auto_stories_outlined, color: c.muted, size: 32),
+                  const SizedBox(height: 10),
+                  Text(
+                    'No hero has fallen yet. When one does, their name, '
+                    'their deeds and what they left behind are written here, '
+                    'and the next hero walks in a world that remembers them.',
+                    textAlign: TextAlign.center,
+                    style: Px.body(15, c.muted, height: 1.45),
+                  ),
+                ],
               ),
             )
-          : ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                _HistoryStats(world: world),
-                const SizedBox(height: 20),
-                Text('Fallen Heroes', style: Px.titleFace(fontSize: 18)),
-                const SizedBox(height: 8),
-                ...heroes.reversed.map((hero) => Card(
-                      margin: const EdgeInsets.symmetric(vertical: 6),
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '${hero.name}, ${hero.title}',
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                            Text(
-                              'Died ${hero.yearOfDeath}, aged ${hero.ageAtDeath} '
-                              '(${hero.causeOfDeath})',
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                            if (hero.relicsLeft.isNotEmpty)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 4),
-                                child: Text(
-                                  'Relics left behind: ${hero.relicsLeft.join(', ')}',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Theme.of(context).hintColor,
-                                  ),
-                                ),
-                              ),
-                            const SizedBox(height: 4),
-                            ...hero.majorCanonEvents.map(
-                              (e) => Text('- $e',
-                                  style: const TextStyle(fontSize: 12)),
-                            ),
-                          ],
-                        ),
-                      ),
-                    )),
-              ],
-            ),
-    );
-  }
-}
-
-/// Aggregate stats card. Everything here is DERIVED from
-/// WorldHistory.deceasedHeroes at build time, not stored anywhere - if
-/// you want a new stat, add a getter here rather than a new save field.
-class _HistoryStats extends StatelessWidget {
-  final WorldHistory world;
-
-  const _HistoryStats({required this.world});
-
-  @override
-  Widget build(BuildContext context) {
-    final heroes = world.deceasedHeroes;
-
-    final oldestHero = heroes.reduce(
-      (a, b) => a.ageAtDeath >= b.ageAtDeath ? a : b,
-    );
-    final youngestHero = heroes.reduce(
-      (a, b) => a.ageAtDeath <= b.ageAtDeath ? a : b,
-    );
-    final totalCanonEvents =
-        heroes.fold<int>(0, (sum, h) => sum + h.majorCanonEvents.length);
-
-    final causeCounts = <String, int>{};
-    for (final hero in heroes) {
-      causeCounts[hero.causeOfDeath] =
-          (causeCounts[hero.causeOfDeath] ?? 0) + 1;
-    }
-    final mostCommonCause = causeCounts.entries.isEmpty
-        ? null
-        : causeCounts.entries.reduce((a, b) => a.value >= b.value ? a : b);
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('The Realm', style: Px.titleFace(fontSize: 16)),
-            const SizedBox(height: 8),
-            _StatLine('Current year', '${world.currentYear}'),
-            _StatLine('Monarch', world.monarchInPower),
-            _StatLine('Heroes fallen', '${heroes.length}'),
-            _StatLine('Total canon events written', '$totalCanonEvents'),
-            _StatLine(
-              'Longest-lived',
-              '${oldestHero.name} (${oldestHero.ageAtDeath})',
-            ),
-            _StatLine(
-              'Shortest-lived',
-              '${youngestHero.name} (${youngestHero.ageAtDeath})',
-            ),
-            if (mostCommonCause != null)
-              _StatLine(
-                'Most common cause of death',
-                '${mostCommonCause.key} (${mostCommonCause.value}x)',
-              ),
-            if (world.worldFlags.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(
-                'World flags: ${world.worldFlags.entries.map((e) => '${e.key}=${e.value}').join(', ')}',
-                style:
-                    TextStyle(fontSize: 11, color: Theme.of(context).hintColor),
-              ),
-            ],
-          ],
-        ),
+          else
+            for (final (i, h) in heroes.indexed)
+              _Grave(hero: h, initiallyOpen: i == 0),
+        ],
       ),
     );
   }
 }
 
-class _StatLine extends StatelessWidget {
-  final String label;
-  final String value;
-
-  const _StatLine(this.label, this.value);
+/// The state of the world: year and monarch large, then a few tallies.
+class _Realm extends StatelessWidget {
+  final WorldHistory world;
+  const _Realm({required this.world});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    final c = Px.of(context);
+    final heroes = world.deceasedHeroes;
+    final deeds = heroes.fold<int>(0, (n, h) => n + h.majorCanonEvents.length);
+
+    final causes = <String, int>{};
+    for (final h in heroes) {
+      causes[h.causeOfDeath] = (causes[h.causeOfDeath] ?? 0) + 1;
+    }
+    final commonest = causes.entries.isEmpty
+        ? null
+        : causes.entries.reduce((a, b) => a.value >= b.value ? a : b);
+    final eldest = heroes.isEmpty
+        ? null
+        : heroes.reduce((a, b) => a.ageAtDeath >= b.ageAtDeath ? a : b);
+
+    return PxBox(
+      fill: c.panel,
+      border: c.text,
+      shadow: Px.unit,
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: const TextStyle(fontSize: 13)),
-          Text(value,
-              style:
-                  const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+          Text('THE REALM', style: Px.title(12, c.muted)),
+          const SizedBox(height: 6),
+          Text('Year ${world.currentYear}', style: Px.title(24, c.text)),
+          Text('${world.monarchInPower} reigns',
+              style: Px.body(16, c.text, height: 1.3)
+                  .copyWith(fontStyle: FontStyle.italic)),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              _Tally('${heroes.length}',
+                  heroes.length == 1 ? 'hero fallen' : 'heroes fallen'),
+              _Tally('$deeds', deeds == 1 ? 'deed recorded' : 'deeds recorded'),
+            ],
+          ),
+          if (eldest != null) ...[
+            const SizedBox(height: 12),
+            Divider(height: 1, color: c.text.withValues(alpha: 0.25)),
+            const SizedBox(height: 10),
+            _Fact(
+                'Lived longest', '${eldest.name}, ${eldest.ageAtDeath} years'),
+            if (commonest != null && commonest.value > 1)
+              _Fact('Most often the end',
+                  '${commonest.key} (${commonest.value} of ${heroes.length})'),
+          ],
         ],
+      ),
+    );
+  }
+}
+
+class _Tally extends StatelessWidget {
+  final String number;
+  final String label;
+  const _Tally(this.number, this.label);
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Px.of(context);
+    return Expanded(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          Text(number, style: Px.title(22, Px.oxblood)),
+          const SizedBox(width: 6),
+          Flexible(
+              child: Text(label, style: Px.body(14, c.muted, height: 1.2))),
+        ],
+      ),
+    );
+  }
+}
+
+class _Fact extends StatelessWidget {
+  final String label;
+  final String value;
+  const _Fact(this.label, this.value);
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Px.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 130,
+            child: Text(label, style: Px.body(14, c.muted, height: 1.3)),
+          ),
+          Expanded(
+            child: Text(value,
+                style:
+                    Px.body(14, c.text, weight: FontWeight.w600, height: 1.3)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One fallen hero: a headstone line that opens to their deeds.
+class _Grave extends StatefulWidget {
+  final DeceasedHero hero;
+  final bool initiallyOpen;
+  const _Grave({required this.hero, this.initiallyOpen = false});
+
+  @override
+  State<_Grave> createState() => _GraveState();
+}
+
+class _GraveState extends State<_Grave> {
+  late bool _open = widget.initiallyOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Px.of(context);
+    final h = widget.hero;
+    final deeds = h.majorCanonEvents;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: PxButton(
+        onTap: () => setState(() => _open = !_open),
+        fill: c.panel,
+        border: c.text,
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 2, right: 10),
+                  child: Icon(Icons.church_outlined, size: 22, color: c.muted),
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(h.name, style: Px.title(17, c.text)),
+                      if (h.title.isNotEmpty)
+                        Text(h.title,
+                            style: Px.body(14, c.text, height: 1.3)
+                                .copyWith(fontStyle: FontStyle.italic)),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Fell in ${h.yearOfDeath}, aged ${h.ageAtDeath}: '
+                        '${h.causeOfDeath}',
+                        style: Px.body(14, Px.oxblood,
+                            weight: FontWeight.w600, height: 1.3),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(_open ? Icons.expand_less : Icons.expand_more,
+                    color: c.muted),
+              ],
+            ),
+            if (_open) ...[
+              const SizedBox(height: 10),
+              Divider(height: 1, color: c.text.withValues(alpha: 0.25)),
+              const SizedBox(height: 10),
+              if (h.graveLocation.isNotEmpty)
+                _Fact('Rests at', h.graveLocation),
+              if (h.alignment.isNotEmpty) _Fact('Remembered as', h.alignment),
+              if (h.relicsLeft.isNotEmpty)
+                _Fact('Left behind', h.relicsLeft.join(', ')),
+              const SizedBox(height: 8),
+              if (deeds.isEmpty)
+                Text('No great deeds were written down.',
+                    style: Px.body(14, c.muted))
+              else ...[
+                Text('DEEDS', style: Px.title(11, c.muted)),
+                const SizedBox(height: 4),
+                for (final d in deeds)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8, right: 8),
+                          child: Container(width: 5, height: 5, color: Px.gold),
+                        ),
+                        Expanded(
+                          child:
+                              Text(d, style: Px.body(15, c.text, height: 1.4)),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ],
+          ],
+        ),
       ),
     );
   }

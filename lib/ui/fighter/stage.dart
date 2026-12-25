@@ -1,12 +1,13 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart' hide Intent;
+import 'package:flutter/material.dart' hide Ink, Intent;
 import 'package:flutter/services.dart';
 
 import '../../data/arts.dart';
 import '../../engine/audio.dart';
 import '../../engine/battle.dart';
 import '../pixel.dart';
+import 'anime.dart';
 import 'beast.dart';
 import 'body.dart';
 import 'look.dart';
@@ -31,6 +32,8 @@ class Stage extends ChangeNotifier {
   final floats = <FloatText>[];
   final _ghosts = <_Ghost>[];
   final _rings = <_Ring>[];
+  final _fx = <Fx>[];
+  _CutIn? _cutIn;
   final _cues = <(double, int, VoidCallback)>[];
   int _order = 0;
   Shot? _shot;
@@ -43,6 +46,13 @@ class Stage extends ChangeNotifier {
   // The camera, the light, and time.
   double _shake = 0, _zoom = 0, _dim = 0, _dimTo = 0;
   double _stop = 0, _slow = 0, _flash = 0;
+
+  /// While this runs the picture is two flat colours: light, then dark.
+  double _impact = 0;
+  static const _impactLong = 0.15;
+  double _tilt = 0;
+  Offset _eye = Offset.zero;
+  bool _arting = false, _charging = false;
   Color flashColor = Px.vellum;
   bool _hurry = false;
   bool playing = false;
@@ -59,6 +69,10 @@ class Stage extends ChangeNotifier {
       Offset(sin(now * 91) * _shake, cos(now * 73) * _shake * 0.6);
   double get zoom => 1 + _zoom;
   double get flash => _flash;
+  double get tilt => _tilt;
+
+  /// What the camera closes in on.
+  Offset get eye => _eye;
 
   Stage({
     required this.battle,
@@ -137,6 +151,12 @@ class Stage extends ChangeNotifier {
     _shake = max(0, _shake - real * (14 + _shake * 4));
     _zoom += (0 - _zoom) * min(1, real * 5);
     _flash = max(0, _flash - real * 5);
+    _impact = max(0, _impact - real);
+    _tilt += (0 - _tilt) * min(1, real * 7);
+    for (final f in all) {
+      final (level, _) = _auraOf(f);
+      f.aura += (level - f.aura) * min(1, real * 8);
+    }
     _dim += (_dimTo - _dim) * min(1, real * 9);
     var dt = real;
     if (_stop > 0) {
@@ -165,9 +185,19 @@ class Stage extends ChangeNotifier {
     }
     for (final f in all) {
       f.update(dt);
-      if (f.haunt && dt > 0) {
+      f.echo -= dt;
+      if (f.haunt && dt > 0 && f.echo <= 0) {
+        f.echo = 0.032;
         final copy = Canvas2()..px.setAll(0, f.body.art.px);
-        _ghosts.add(_Ghost(copy, f.x, f.flipped));
+        _ghosts.add(_Ghost(
+            copy,
+            f.x,
+            f.flipped,
+            _arting && f == hero
+                ? _artColor
+                : f == hero
+                    ? const Color(0xFF8FC4F0)
+                    : const Color(0xFFE0685A)));
       }
     }
     for (final m in motes) {
@@ -187,6 +217,12 @@ class Stage extends ChangeNotifier {
       g.age += dt;
     }
     _rings.removeWhere((g) => g.age >= g.life);
+    for (final f in _fx) {
+      f.age += dt;
+    }
+    _fx.removeWhere((f) => f.age >= f.life);
+    final cut = _cutIn;
+    if (cut != null && (cut.age += dt) >= _CutIn.life) _cutIn = null;
     final shot = _shot;
     if (shot != null) {
       shot.age += dt;
@@ -283,6 +319,7 @@ class Stage extends ChangeNotifier {
     playing = false;
     _hurry = false;
     _dimTo = 0;
+    _arting = _charging = false;
     settle();
     onDone();
   }
@@ -421,6 +458,10 @@ class Stage extends ChangeNotifier {
         });
         return c + 0.3;
       case BeatKind.frenzy || BeatKind.second:
+        if (b.kind == BeatKind.second) {
+          _at(c, () => _cutIn = _CutIn(foe, const Color(0xFFC4453A)));
+          c += _CutIn.life * 0.8;
+        }
         show(c, () {
           frenzied = b.kind == BeatKind.frenzy;
           second = b.kind == BeatKind.second;
@@ -437,6 +478,13 @@ class Stage extends ChangeNotifier {
           _shake = 6;
           _rings.add(_Ring(
               foe.world(foe.body.mouth), 60, 0.55, const Color(0xFFE58A5A)));
+        });
+        _at(c + 0.42, () {
+          _fx
+            ..add(FocusLines(() => foe.middle, 0.55, const Color(0xCCE58A5A)))
+            ..add(GroundWave(foe.x, 60, const Color(0xCCB8A98A)))
+            ..add(Crack(foe.x, 22));
+          _debris(foe.x, 14);
         });
         return c + 1.05;
       case BeatKind.learned:
@@ -517,7 +565,10 @@ class Stage extends ChangeNotifier {
     who.down = true;
     who.body.shut = true;
     who.body.begin(hard ? Motion.dieBack : Motion.die, hard ? 1.0 : 1.15);
-    if (hard) who.move(who.x - who.side * 9, 0.5);
+    // Thrown back, but never out of the picture.
+    if (hard) {
+      who.move((who.x - who.side * 9).clamp(29.0, max(30.0, width - 29)), 0.5);
+    }
     _voice(who, dies: true);
     _at(now + (hard ? 0.42 : 0.95), () {
       Audio.play(Sfx.fall, pan: who.side * -0.35);
@@ -568,9 +619,12 @@ class Stage extends ChangeNotifier {
     _at(c, () {
       if (far && (by.x - near).abs() > 2) {
         body.stance = Stance.run;
-        by.move(near, dash);
+        by.haunt = true;
+        by.move(near, dash, () => by.haunt = false);
         Audio.play(Sfx.step, volume: 0.5, pan: by.side * -0.3);
-        _dust(by, 3);
+        _dust(by, big ? 8 : 5);
+        _fx.add(SpeedLines(by.side, big ? 0.3 : 0.2,
+            const Color(0xFFFFFFFF).withValues(alpha: big ? 0.6 : 0.4)));
       }
     });
     var start = c + dash;
@@ -584,6 +638,17 @@ class Stage extends ChangeNotifier {
       body.begin(motion, secs, variant: variant);
       if (mine && (big || quick)) {
         by.haunt = quick || battle.art == Art.wanderer;
+      }
+      // Everything leans toward the big one before it falls.
+      if (big) {
+        _charging = by == foe;
+        _fx.add(FocusLines(
+            () => by.middle,
+            lands,
+            (mine ? Px.vellum : const Color(0xFFE0685A))
+                .withValues(alpha: 0.55),
+            strength: 0.8));
+        _gather(by, mine ? Px.gold : const Color(0xFFE0502E), lands * 0.7);
       }
     });
     final hit = start + lands;
@@ -612,7 +677,7 @@ class Stage extends ChangeNotifier {
       _at(max(c, hit - 0.1), () => to.body.begin(Motion.dodge, 0.62));
     }
     _at(hit, () {
-      by.haunt = false;
+      by.haunt = _charging = false;
       _land(b, by, to, hold, big: big, ends: ends);
     });
     // And out.
@@ -673,8 +738,11 @@ class Stage extends ChangeNotifier {
         _spark(to, 10);
         _say(to, 'blocked', const Color(0xFF9FB6D8), small: true);
         by.shove(-by.side * 5);
-        _stop = 0.05;
-        _shake = max(_shake, 2);
+        _fx.add(Rays(
+            to.middle + Offset(to.side * 10, -6), 20, const Color(0xFFFFE9A0),
+            n: 9));
+        _stop = 0.07;
+        _shake = max(_shake, 3);
         HapticFeedback.lightImpact();
         return;
       case Outcome.guarded || Outcome.parried:
@@ -683,11 +751,17 @@ class Stage extends ChangeNotifier {
         Audio.play(clean ? Sfx.parry : Sfx.block, pan: pan);
         _spark(to, clean ? 26 : 10);
         if (clean) {
-          _rings.add(_Ring(where, 24, 0.28, Px.vellum));
+          final steel = to.middle + Offset(to.side * 10, -6);
+          _rings.add(_Ring(where, 34, 0.32, Px.vellum));
+          _fx
+            ..add(ImpactStar(steel, 26, Px.gold, life: 0.2))
+            ..add(Rays(steel, 44, const Color(0xFFFFE9A0), n: 16, life: 0.34))
+            ..add(FocusLines(() => steel, 0.3, const Color(0xAAFFFFFF)));
+          _look(steel, 0.12);
           _flash = 0.35;
           flashColor = Px.vellum;
-          _stop = 0.12;
-          by.shove(-by.side * 9);
+          _stop = 0.16;
+          by.shove(-by.side * 12);
           by.body.stance = Stance.dazed;
           _say(to, 'parried', Px.gold);
         } else {
@@ -735,13 +809,34 @@ class Stage extends ChangeNotifier {
             _Ring(where + Offset(i * 4.0, 0), 11, 0.22, Px.vellum, claw: true));
       }
     }
+    final light = b.ofArt
+        ? _artColor
+        : mine
+            ? (b.crit ? Px.gold : const Color(0xFF8FC4F0))
+            : const Color(0xFFE0502E);
+    _fx
+      ..add(ImpactStar(where, hard ? 30 : 17, light, life: hard ? 0.2 : 0.14))
+      ..add(Rays(where, hard ? 52 : 28, light,
+          n: hard ? 18 : 10, life: hard ? 0.36 : 0.24));
+    _slash(by, where, hold, light, hard: hard);
+    if (hard) {
+      _fx
+        ..add(GroundWave(to.x, 44, const Color(0xCCB8A98A)))
+        ..add(Crack(to.x, b.crit || ends ? 24 : 16));
+      _debris(to.x, ends ? 18 : 11);
+      _look(where, 0.1);
+      _tilt = by.side * 0.022;
+    }
     to.flare(Px.vellum, 0.11);
     if (ends) {
       _fell(to, hard: true);
-      _stop = 0.14;
-      _slow = 0.7;
-      _zoom = 0.16;
-      _shake = 7;
+      _strikeFrame(0.2);
+      _fx
+        ..add(Cut(where, by.side * -0.42, light, life: 0.6))
+        ..add(FocusLines(() => where, 0.5, const Color(0xAAFFFFFF)));
+      _slow = 0.8;
+      _look(where, 0.24);
+      _shake = 9;
       Audio.duck();
       HapticFeedback.heavyImpact();
     } else {
@@ -750,13 +845,15 @@ class Stage extends ChangeNotifier {
       Audio.later(const Duration(milliseconds: 60), _throat(to, false),
           volume: 0.85, pan: pan);
       _stop = b.crit
-          ? 0.13
+          ? 0.15
           : hard
-              ? 0.09
-              : 0.055;
-      _shake = max(_shake, mine ? (hard ? 5 : 2) : (hard ? 9 : 4));
-      if (b.crit) {
-        _zoom = 0.09;
+              ? 0.12
+              : 0.065;
+      _shake = max(_shake, mine ? (hard ? 7 : 3) : (hard ? 10 : 5));
+      if (b.crit || (hard && b.ofArt)) {
+        _strikeFrame(0.16);
+        _fx.add(Cut(where, by.side * 0.5, light, long: 90, life: 0.34));
+        _look(where, 0.15);
         _flash = 0.4;
         flashColor = Px.vellum;
       } else if (!mine) {
@@ -782,12 +879,26 @@ class Stage extends ChangeNotifier {
     _at(c, () {
       onBeat(b);
       _dimTo = 0.6;
+      _arting = true;
+      _cutIn = _CutIn(hero, _artColor);
       Audio.duck();
       Audio.play(Sfx.artReady);
+      Audio.play(Sfx.swingHeavy, volume: 0.7, pitch: 0.7);
+      _gather(hero, _artColor, 0.6);
+    });
+    c += _CutIn.life * 0.85;
+    _at(c + 0.08, () {
       floats.add(FloatText(
-          art.label.toUpperCase(), Offset(width / 2, -70), Px.gold, 22, 1.25,
+          art.label.toUpperCase(), Offset(width / 2, -70), Px.gold, 24, 1.35,
           banner: true));
-      _rings.add(_Ring(hero.middle, 26, 0.4, Px.gold));
+    });
+    _at(c, () {
+      _shake = 4;
+      _rings.add(_Ring(hero.middle, 40, 0.4, _artColor));
+      _fx
+        ..add(GroundWave(hero.x, 50, _artColor.withValues(alpha: 0.8)))
+        ..add(FocusLines(
+            () => hero.middle, 0.5, _artColor.withValues(alpha: 0.6)));
       for (var i = 0; i < 18; i++) {
         _rise(hero, _artColor);
       }
@@ -904,13 +1015,20 @@ class Stage extends ChangeNotifier {
       }
       onBeat(b);
       foe.flare(_artColor, 0.3);
+      _strikeFrame(0.16);
+      _look(foe.middle, 0.16);
+      _fx
+        ..add(ImpactStar(foe.middle, 36, _artColor, life: 0.24))
+        ..add(Rays(foe.middle, 64, _artColor, n: 20, life: 0.42))
+        ..add(FocusLines(() => foe.middle, 0.5, const Color(0x99FFFFFF)))
+        ..add(GroundWave(foe.x, 56, _artColor.withValues(alpha: 0.8)))
+        ..add(Crack(foe.x, 26));
+      _debris(foe.x, 18);
       _say(foe, '${b.amount}', Px.gold, big: true);
-      _shake = 7;
-      _stop = 0.1;
+      _shake = 9;
       if (ends) {
         _fell(foe, hard: true);
-        _slow = 0.7;
-        _zoom = 0.14;
+        _slow = 0.8;
       } else {
         foe.body.begin(Motion.hurtHard, 0.7);
         if (battle.art == Art.royalHeir) foe.body.stance = Stance.dazed;
@@ -938,6 +1056,92 @@ class Stage extends ChangeNotifier {
           fall: 0,
           to: () => hero.middle));
     }
+  }
+
+  // ------------------------------------------------------------ the loud part
+
+  void _look(Offset at, double close) {
+    _eye = at;
+    _zoom = max(_zoom, close);
+  }
+
+  /// The world stops, white then black, with everyone cut out of it. One
+  /// change of light a blow: enough to feel, not enough to strobe.
+  void _strikeFrame(double secs) {
+    _impact = _impactLong;
+    _stop = max(_stop, secs);
+    Audio.play(Sfx.heavy, volume: 0.9, pitch: 0.75);
+  }
+
+  /// The mark a weapon leaves in the air where it lands.
+  void _slash(Fighter by, Offset where, Hold? hold, Color c,
+      {required bool hard}) {
+    final side = by.side;
+    switch (hold) {
+      case null || Hold.bow || Hold.staff || Hold.wand || Hold.fist:
+        return;
+      case Hold.spear || Hold.dagger:
+        // A thrust goes through and out the other side.
+        final d = Offset(side * (hard ? 46.0 : 30.0), 0);
+        _fx.add(Thrust(where - d, where + d * 1.2, hard ? 9 : 5, c));
+      default:
+        _fx.add(Crescent(where - Offset(side * 16.0, 0), hard ? 34 : 24,
+            side > 0 ? 0.0 : pi, c,
+            turn: _swings.isEven || hard ? side : -side,
+            sweep: hard ? 3.0 : 2.4,
+            life: hard ? 0.36 : 0.26));
+    }
+  }
+
+  void _debris(double x, int n) {
+    for (var i = 0; i < n; i++) {
+      motes.add(Mote(
+          Offset(x + _r.nextDouble() * 34 - 17, 0),
+          Offset(_r.nextDouble() * 70 - 35, -70 - _r.nextDouble() * 120),
+          0.6 + _r.nextDouble() * 0.5,
+          i.isEven ? const Color(0xFF6B5E4E) : const Color(0xFF453B38),
+          size: 1.0 + _r.nextInt(3),
+          fall: 330));
+    }
+  }
+
+  /// Light drawn in from all round before something is let go.
+  void _gather(Fighter who, Color c, double secs) {
+    for (var i = 0; i < 22; i++) {
+      final a = _r.nextDouble() * 2 * pi, far = 26 + _r.nextDouble() * 26;
+      motes.add(Mote(
+          who.middle + Offset(cos(a), sin(a)) * far,
+          Offset(-sin(a), cos(a)) * 26,
+          secs * (0.6 + _r.nextDouble() * 0.5),
+          i % 3 == 0 ? Px.vellum : c,
+          size: i % 4 == 0 ? 2 : 1,
+          fall: 0,
+          to: () => who.middle));
+    }
+  }
+
+  /// How brightly someone burns, and in what colour.
+  (double, Color) _auraOf(Fighter f) {
+    if (f.down || f.gone || f.back > 0 || still) return (0, f.auraColor);
+    final (level, color) = f == hero
+        ? _arting
+            ? (1.0, _artColor)
+            : rage > 0
+                ? (0.75, const Color(0xFFE0502E))
+                : _artReady
+                    ? (0.5, Px.gold)
+                    : (0.0, f.auraColor)
+        : _charging
+            ? (1.0, const Color(0xFFD23A2E))
+            : frenzied || second
+                ? (0.7, const Color(0xFFC4453A))
+                : f.body.stance == Stance.windup && !playing
+                    ? (0.45, const Color(0xFFD23A2E))
+                    : f.voice == Voice.wraith
+                        ? (0.35, const Color(0xFF7A4A9A))
+                        : (0.0, f.auraColor);
+    f.auraColor = color;
+    return (level, color);
   }
 
   // ------------------------------------------------------- blood and sparks
@@ -1095,10 +1299,22 @@ class Stage extends ChangeNotifier {
           paint);
     }
 
+    final ink = Ink(canvas, size, px, floor);
+    if (_impact > 0) {
+      _paintImpact(ink, px, floor);
+      return;
+    }
     if (_dim > 0.01) {
       canvas.drawRect(
           Rect.fromLTWH(-50, -50, size.width + 100, size.height + 100),
           Paint()..color = Px.ink.withValues(alpha: _dim));
+    }
+    for (final f in _fx.where((f) => f.under)) {
+      f.paint(ink);
+    }
+    for (final f in [foe, hero]) {
+      aura(ink, Offset(f.x, 0), f.body.middle.dy * -1.8, f.aura, f.auraColor,
+          now);
     }
     for (final f in all) {
       if (f.gone) continue;
@@ -1123,9 +1339,9 @@ class Stage extends ChangeNotifier {
     for (final g in _ghosts) {
       paintFigure(canvas, g.art, Offset(g.x.floorToDouble() * px, floor), px,
           flip: g.flip,
-          flash: _artColor,
-          flashAmount: 0.7,
-          opacity: 0.4 * (1 - g.age / 0.3));
+          flash: g.color,
+          flashAmount: 0.75,
+          opacity: 0.45 * (1 - g.age / 0.3));
     }
     for (final f in all) {
       if (f.gone) continue;
@@ -1165,8 +1381,29 @@ class Stage extends ChangeNotifier {
     for (final g in _rings) {
       g.paint(cell);
     }
+    for (final f in _fx.where((f) => !f.under)) {
+      f.paint(ink);
+    }
+    _cutIn?.paint(ink);
     for (final f in floats) {
       f.paint(canvas, p(f.at), px, size);
+    }
+  }
+
+  void _paintImpact(Ink ink, double px, double floor) {
+    final light = _impact > _impactLong * 0.45;
+    const white = Color(0xFFFBF6E8);
+    final ground = light ? white : Px.ink, figure = light ? Px.ink : white;
+    ink.flood(ground);
+    focusLines(ink, _eye, figure, seed: light ? 3 : 8, strength: 1.2);
+    for (final f in all) {
+      if (f.gone) continue;
+      paintFigure(ink.canvas, f.body.art,
+          Offset(f.x.floorToDouble() * px, floor - f.back * px), px,
+          flip: f.flipped, flash: figure);
+    }
+    for (final f in _fx.where((f) => !f.under)) {
+      f.paint(ink);
     }
   }
 
@@ -1250,6 +1487,11 @@ class Fighter {
 
   /// Leaves after-images while it moves.
   bool haunt = false;
+  double echo = 0;
+
+  /// How brightly they burn just now, 0 to 1.
+  double aura = 0;
+  Color auraColor = Px.gold;
   double flash = 0;
   Color flashColor = Px.vellum;
 
@@ -1350,8 +1592,72 @@ class _Ghost {
   final Canvas2 art;
   final double x;
   final bool flip;
+  final Color color;
   double age = 0;
-  _Ghost(this.art, this.x, this.flip);
+  _Ghost(this.art, this.x, this.flip, this.color);
+}
+
+/// A close-up slashed across the arena: the face of whoever is about to
+/// do something about it.
+class _CutIn {
+  static const life = 0.85;
+  final Fighter who;
+  final Color color;
+  double age = 0;
+  _CutIn(this.who, this.color);
+
+  void paint(Ink ink) {
+    final open = min(1.0, min(age / 0.1, (life - age) / 0.12));
+    final side = who.side;
+    // Right across the middle of what can be seen, and leaning.
+    final mid = ink.top * 0.52, half = 19.0 * open, lean = side * -7.0;
+    List<Offset> band(double h) => [
+          Offset(ink.left, mid - h - lean),
+          Offset(ink.right, mid - h + lean),
+          Offset(ink.right, mid + h + lean),
+          Offset(ink.left, mid + h - lean),
+        ];
+    ink.poly(band(half + 3), const Color(0xFFFBF6E8));
+    ink.poly(band(half + 1), color);
+    ink.poly(band(half), Color.lerp(Px.ink, color, 0.22)!);
+    if (open < 0.3) return;
+    final canvas = ink.canvas;
+    canvas.save();
+    canvas.clipPath(
+        Path()
+          ..addPolygon([
+            for (final p in band(half))
+              Offset(p.dx * ink.px, ink.floor + p.dy * ink.px)
+          ], true),
+        doAntiAlias: false);
+    speedLines(ink, side, age, Color.lerp(color, Px.vellum, 0.3)!,
+        seed: 5, top: mid - half - 8, bottom: mid + half + 8, n: 34);
+    // The face slides in fast and then hardly moves.
+    const big = 3.0;
+    final inn = 1 - pow(1 - min(1.0, age / 0.2), 3).toDouble();
+    final centre = (ink.left + ink.right) / 2;
+    final x = centre - side * ((1 - inn) * 110 + 4 - age * 9);
+    final face = who.body.mouth;
+    final flip = side < 0;
+    paintFigure(
+        canvas,
+        who.body.art,
+        Offset((x - (flip ? -face.dx : face.dx) * big) * ink.px,
+            ink.floor + (mid + 3 - face.dy * big) * ink.px),
+        ink.px * big,
+        flip: flip);
+    canvas.restore();
+    // The glint that means it.
+    if (age > 0.28 && age < 0.5) {
+      final t = (age - 0.28) / 0.22, r = 16 * sin(t * pi);
+      final eye = Offset(x - side * 1.5, mid + 1);
+      ink
+        ..sliver(eye - Offset(r * 1.6, 0), eye + Offset(r * 1.6, 0), 3,
+            const Color(0xFFFFFFFF))
+        ..sliver(
+            eye - Offset(0, r), eye + Offset(0, r), 3, const Color(0xFFFFFFFF));
+    }
+  }
 }
 
 /// A ring that opens, a star where steel met something, or a claw mark.

@@ -501,9 +501,11 @@ class _StagePainter extends CustomPainter {
     canvas.save();
     canvas.translate(stage.shake.dx, stage.shake.dy);
     if (stage.zoom > 1.001) {
-      final at = Offset(size.width / 2, floor);
+      // Close in on the blow, but keep the ground on the ground.
+      final at = Offset(stage.eye.dx * px, floor);
       canvas.translate(at.dx, at.dy);
       canvas.scale(stage.zoom);
+      canvas.rotate(stage.tilt);
       canvas.translate(-at.dx, -at.dy);
     }
     stage.paint(canvas, size, px, floor);

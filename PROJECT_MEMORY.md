@@ -1399,3 +1399,14 @@ APK in the README at the end.
   goes into the Chronicle (`LegacyEngine.recordLife`, `outlived`).
 - `prologue_start.png` was hand-repainted (blank white sign); running
   `tool/make_art.py` over it would undo that.
+
+## 2026-12-25 — Anime-style fight effects
+
+- The user asked for the fighting to be "juicy (like anime style)", by
+  adding effects. `lib/ui/fighter/anime.dart` holds them: focus and speed
+  lines, impact stars, crescents, cuts, cracked ground, auras. `stage.dart`
+  adds impact frames (light then dark, once a blow, so it never strobes)
+  and a close-up cut-in before an origin's art or a boss's second wind.
+- All of it is filled on the fighters' own pixel grid. With the phone's
+  reduced-motion setting on, none of it plays.
+- `test/stage_test.dart` plays whole fights frame by frame.

@@ -144,11 +144,11 @@ nothing leads to and what nothing remembers. Written 2026-12-25.
 - [x] **T2. The arena disappears.** At 320x568 with 140% print the fight had
       under 27 pixels left to be seen in. The bars, the lines of text and the
       buttons now give way first; it has 120.
-- [ ] **T3. 93 written scenes nobody can reach** (6,355 words). The whole
+- [x] **T3. 93 written scenes nobody can reach** (6,355 words). The whole
       morning a Civilian leaves home and the fight for Aldenmoor's fields;
       Saoirse's past and the Tollkeeper's return for the Wanderer. An earlier
       rewrite of the prologue cut the links, and no test looks for this.
-- [ ] **T4. The first choice of every life is forgotten.** 187 of 467 facts
+- [x] **T4. The first choice of every life is forgotten.** 187 of 467 facts
       the choices record are never read again, among them what every origin
       did on its first page.
 - [ ] **T5. 168 speakers have no face,** some with 10 to 28 lines.

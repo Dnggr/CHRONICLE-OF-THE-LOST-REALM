@@ -32,6 +32,9 @@ void main() {
     r"^npc\.\w+\.status\s*(==|!=)\s*'[^']*'$",
     r"^origin\.\w+\s*==\s*(true|false)$",
   ].map(RegExp.new).toList();
+  final effectForms = RegExp(r'^(world_flags\.\w+|world_add\.\w+|'
+      r'reputation\.\w+|attributes\.\w+|npc\.\w+\.(trust|status)|gold|'
+      r'inventory_add|lesson|health|run_history(_fail)?)$');
   bool readable(String c) => c
       .split('&&')
       .every((part) => conditionForms.any((f) => f.hasMatch(part.trim())));
@@ -79,11 +82,46 @@ void main() {
           problems
               .add('$id: choice ${c['id']} fights unknown "${c['battle']}"');
         }
+        for (final key in (c['effects'] as Map? ?? {}).keys) {
+          if (!effectForms.hasMatch(key as String)) {
+            problems.add('$id: choice ${c['id']} effect "$key" does nothing');
+          }
+        }
         if (c['requiredAttribute'] != null && c['outcomeFailNode'] == null) {
           problems.add('$id: choice ${c['id']} has a check but no fail node');
         }
       }
     });
+    // 93 written scenes once sat here for a dozen versions with no way in.
+    final code = Directory('lib')
+        .listSync(recursive: true)
+        .whereType<File>()
+        // Not the screens: they name scenes only to draw them.
+        .where((f) => f.path.endsWith('.dart') && !f.path.contains('/ui/'))
+        .map((f) => f.readAsStringSync())
+        .join();
+    final open = [
+      for (final id in scenes.keys)
+        if (code.contains("'$id'")) id
+    ];
+    final reached = open.toSet();
+    while (open.isNotEmpty) {
+      final s = scenes[open.removeLast()]!;
+      for (final to in [
+        ...(s['redirects'] as Map? ?? {}).values,
+        for (final c in s['choices'] as List) ...[
+          c['outcomeSuccessNode'],
+          c['outcomeFailNode'],
+        ],
+      ]) {
+        if (to != null && scenes.containsKey(to) && reached.add(to as String)) {
+          open.add(to);
+        }
+      }
+    }
+    for (final id in scenes.keys) {
+      if (!reached.contains(id)) problems.add('$id: nothing leads here');
+    }
     expect(problems, isEmpty, reason: problems.join('\n'));
   });
 

@@ -1,23 +1,5 @@
 [
   {
-    "sceneId": "wanderer_tollkeeper_check",
-    "illustrationId": null,
-    "narrative": "News has a way of finding people who've already crossed paths with its subject once before.",
-    "choices": [
-      {
-        "id": "tollkeeper_check_trigger",
-        "label": "A shaken traveler brings word: the Tollkeeper has taken hostages",
-        "condition": "npc.the_tollkeeper.status == 'alive'",
-        "outcomeSuccessNode": "wanderer_tollkeeper_news"
-      },
-      {
-        "id": "tollkeeper_check_skip",
-        "label": "No such news reaches you",
-        "outcomeSuccessNode": "prologue_roadside_camp"
-      }
-    ]
-  },
-  {
     "sceneId": "wanderer_tollkeeper_news",
     "illustrationId": null,
     "narrative": "@Traveler: He's not just collecting silver anymore. Took a whole cart's worth of merchants hostage two nights back – says he'll start sending them back one piece at a time if the crown doesn't send someone to actually listen to him for once. Old trader, couple of guards, and – \n\nThe traveler hesitates, checking your face for recognition.\n\n@Traveler: One of them's called Ferrick. Wiry old man, cart full of everything. Say he mentioned knowing you, if that means anything.",
@@ -349,7 +331,7 @@
       {
         "id": "released_continue",
         "label": "Leave him to whatever comes next, unresolved but alive",
-        "outcomeSuccessNode": "prologue_roadside_camp",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {}
       }
     ]
@@ -375,7 +357,7 @@
       {
         "id": "tollkeeper_dead_continue",
         "label": "Continue on",
-        "outcomeSuccessNode": "prologue_roadside_camp",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {}
       }
     ]
@@ -695,7 +677,7 @@
         "id": "redeemed_where_guild",
         "label": "Suggest the Salt Road trade guilds – they value numbers over reputations",
         "aftermath": "@You: The Salt Road guilds. They care what your numbers add up to, not who you used to be.\n\nHe actually smiles.\n\n@Tollkeeper: Ledgers. I could do ledgers. I was always better with ledgers than with people. As you may have noticed.",
-        "outcomeSuccessNode": "prologue_roadside_camp",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "world_flags.tollkeeper_redeemed_path": "guild",
           "run_history": "Pointed the redeemed Tollkeeper toward the Salt Road trade guilds"
@@ -705,7 +687,7 @@
         "id": "redeemed_where_start_over",
         "label": "Tell him honestly he may need to start further from home than he'd like",
         "aftermath": "@You: Honestly? Somewhere far enough that nobody's heard of the roadblock. It'll cost you home.\n\nHe takes that without flinching.\n\n@Tollkeeper: Home has cost me a good deal already. I suppose I can pay the balance. Thank you for not dressing it up.",
-        "outcomeSuccessNode": "prologue_roadside_camp",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "world_flags.tollkeeper_redeemed_path": "far_away",
           "run_history": "Told the redeemed Tollkeeper he might need a fresh start elsewhere"
@@ -722,7 +704,7 @@
         "id": "reyes_word_acknowledge",
         "label": "Acknowledge the rare compliment for what it is",
         "aftermath": "@You: Thank you. From you, that means something.\n\nHe gives the smallest nod, the kind you'd miss if you weren't looking for it, then turns his prisoner toward the road and is a bailiff again.",
-        "outcomeSuccessNode": "prologue_roadside_camp",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "npc.bailiff_reyes.trust": 1,
           "run_history": "Received a rare acknowledgment from Bailiff Reyes"
@@ -732,7 +714,7 @@
         "id": "reyes_word_deflect",
         "label": "Deflect it – you were just doing what needed doing",
         "aftermath": "@You: I only did what needed doing.\n\n@Bailiff Reyes: Most people say that. Fewer of them mean it.\n\nHe turns his prisoner toward the road without another word.",
-        "outcomeSuccessNode": "prologue_roadside_camp",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "run_history": "Deflected Bailiff Reyes's acknowledgment"
         }

@@ -2,7 +2,7 @@
   {
     "sceneId": "civilian_intro_01",
     "illustrationId": null,
-    "narrative": "Your hands remember seed grain, wet earth, and the terrible arithmetic of a pantry in late winter, better than they remember anything a story would call heroic. You've known since you were young that Aldenmoor was not going to be the whole of your life. Knowing it and actually waking up on the morning it becomes true turn out to be very different things.\n\nThe house is quiet in the particular way a house gets when everyone in it is awake and pretending not to be, out of consideration for whoever isn't ready yet.",
+    "narrative": "You wake before the light. For one breath it is only a morning. Then you remember which one.\n\nYou have known since you were small that Aldenmoor would not be the whole of your life. Knowing it is one thing. Waking up on the day is another.\n\nThe house is quiet in the way a house gets when everybody in it is awake, and pretending not to be, so as not to wake anybody.",
     "choices": [
       {
         "id": "civ_morning_chores",
@@ -154,7 +154,7 @@
       {
         "id": "joss_reassure",
         "label": "Tell him you'll be back before Aldenmoor even notices you're gone",
-        "outcomeSuccessNode": "civilian_intro_06",
+        "outcomeSuccessNode": "origin_civilian_debt",
         "effects": {
           "run_history": "Reassured Joss with a light promise to return"
         },
@@ -163,7 +163,7 @@
       {
         "id": "joss_admit_scared",
         "label": "Admit, just to him, that you're actually scared",
-        "outcomeSuccessNode": "civilian_intro_06",
+        "outcomeSuccessNode": "origin_civilian_debt",
         "effects": {
           "reputation.honor": 1,
           "run_history": "Admitted to Joss that you were scared to leave"
@@ -173,7 +173,7 @@
       {
         "id": "joss_needle_back",
         "label": "Needle him back affectionately instead of answering seriously",
-        "outcomeSuccessNode": "civilian_intro_06",
+        "outcomeSuccessNode": "origin_civilian_debt",
         "effects": {
           "run_history": "Kept the goodbye with Joss light with familiar teasing"
         },
@@ -276,21 +276,6 @@
     ]
   },
   {
-    "sceneId": "civilian_intro_messenger",
-    "illustrationId": null,
-    "narrative": "Your hands remember seed grain, wet earth, and the terrible arithmetic of a pantry in late winter. You did not leave home because ordinary life was beneath you. You left because ordinary people deserve someone who comes back when trouble starts.\n\nThe messenger's boots leave small crescents of mud across the inn floor where you've stopped to rest. They apologize for it twice. You remember doing the same thing when you were young and afraid that making a mess was worse than bringing bad news.\n\nA messenger brings word of sick fields on the next road over. You are already packing before the sentence ends.",
-    "choices": [
-      {
-        "id": "civilian_answer_call",
-        "label": "Go where the fields are failing",
-        "outcomeSuccessNode": "civilian_aldenmoor_news",
-        "effects": {
-          "run_history": "Answered a farmer's warning about failing fields"
-        }
-      }
-    ]
-  },
-  {
     "sceneId": "civilian_intro_08",
     "illustrationId": null,
     "narrative": "By midday the road crosses a weathered stone marker, moss-eaten and leaning, the kind of landmark that's stopped meaning much to the people who live near it and means everything to the people leaving. Beyond it, the fields stop being fields you could name the owners of.",
@@ -327,25 +312,25 @@
   {
     "sceneId": "civilian_intro_09",
     "illustrationId": null,
-    "narrative": "A girl about your own age is sitting on an overturned crate at the next crossroads, boots off, examining a blister with the specific disgust of someone who hasn't walked this much in her life before this week either.\n\n@Wren: Don't suppose you've got anything for blisters. No? Figured. Wren, by the way. Left my father's orchard four days back. You've got the look of someone who left somewhere similar not long ago.",
+    "narrative": "A girl about your own age is sitting on an overturned crate at the next crossroads, boots off, examining a blister with the specific disgust of someone who hasn't walked this much in her life before this week either.\n\n@Hazel: Don't suppose you've got anything for blisters. No? Figured. Hazel, by the way. Left my father's orchard four days back. You've got the look of someone who left somewhere similar not long ago.",
     "choices": [
       {
         "id": "wren_swap_stories",
         "label": "Sit and swap stories about home for a while",
         "outcomeSuccessNode": "civilian_intro_10",
         "effects": {
-          "run_history": "Swapped stories about home with a fellow traveler, Wren"
+          "run_history": "Swapped stories about home with a fellow traveler, Hazel"
         },
-        "aftermath": "You sit on the next crate over. Wren talks about apples the way you talk about barley, too long and in too much detail, and you love her for it a little. You tell her about Nessa and the goat.\n\nWhen the shadows shift, she pulls her boots back on.\n\n@Wren: River towns for me. You're the other way, I can tell. Good luck, farm hands."
+        "aftermath": "You sit on the next crate over. Hazel talks about apples the way you talk about barley, too long and in too much detail, and you love her for it a little. You tell her about Nessa and the goat.\n\nWhen the shadows shift, she pulls her boots back on.\n\n@Hazel: River towns for me. You're the other way, I can tell. Good luck, farm hands."
       },
       {
         "id": "wren_ask_why",
         "label": "Ask her plainly why she left",
         "outcomeSuccessNode": "civilian_intro_10",
         "effects": {
-          "run_history": "Asked Wren directly why she left her father's orchard"
+          "run_history": "Asked Hazel directly why she left her father's orchard"
         },
-        "aftermath": "@Wren: Why'd I leave? Orchard goes to my brother. Always was going to. I could stay and be useful on his land for forty years, or go and be useless on my own for a bit.\n\nShe winces at the blister.\n\n@Wren: Turns out useless hurts more than I expected. Still mine, though.\n\nShe heads off toward the river towns soon after, limping and cheerful about it."
+        "aftermath": "@Hazel: Why'd I leave? Orchard goes to my brother. Always was going to. I could stay and be useful on his land for forty years, or go and be useless on my own for a bit.\n\nShe winces at the blister.\n\n@Hazel: Turns out useless hurts more than I expected. Still mine, though.\n\nShe heads off toward the river towns soon after, limping and cheerful about it."
       },
       {
         "id": "wren_keep_distance",
@@ -354,7 +339,7 @@
         "effects": {
           "run_history": "Kept a fellow traveler at a polite distance"
         },
-        "aftermath": "You tell her you've nothing for blisters, wish her luck, and keep walking. She doesn't push.\n\n@Wren: Fair enough. It gets easier to talk about. Or so I'm hoping.\n\nWhen you look back at the bend, she's still on the crate, working her boot back on with her teeth gritted."
+        "aftermath": "You tell her you've nothing for blisters, wish her luck, and keep walking. She doesn't push.\n\n@Hazel: Fair enough. It gets easier to talk about. Or so I'm hoping.\n\nWhen you look back at the bend, she's still on the crate, working her boot back on with her teeth gritted."
       }
     ]
   },
@@ -501,7 +486,7 @@
           "world_flags.lore_burned_mill_known": true,
           "run_history": "Learned the story behind a burned mill on the road"
         },
-        "aftermath": "An old woman sorting stones from a field tells you without looking up.\n\n@The old woman: Miller wouldn't pay the baron's new grinding fee. Said a fee for using your own mill was robbery. Men came at night. Nobody saw anything, and everybody grinds at the baron's mill now, at the baron's price.\n\nShe throws another stone onto the pile.\n\n@The old woman: You're not from round here, then."
+        "aftermath": "An old woman sorting stones from a field tells you without looking up.\n\n@Old Woman: Miller wouldn't pay the baron's new grinding fee. Said a fee for using your own mill was robbery. Men came at night. Nobody saw anything, and everybody grinds at the baron's mill now, at the baron's price.\n\nShe throws another stone onto the pile.\n\n@Old Woman: You're not from round here, then."
       },
       {
         "id": "truth_keep_walking",
@@ -567,16 +552,16 @@
       {
         "id": "reflection_write_home",
         "label": "Start a letter home, even if you're not sure what to say",
-        "outcomeSuccessNode": "civilian_intro_messenger",
+        "outcomeSuccessNode": "civilian_aldenmoor_news",
         "effects": {
           "run_history": "Began writing a letter home from the first town"
         },
-        "aftermath": "You borrow ink from the innkeeper and get as far as Dear Mother, and then a few lines about the stone, the goat and Wren. It reads thinner than the days felt.\n\nYou fold it half-finished and put it in your pack. Tomorrow there'll be more to say."
+        "aftermath": "You borrow ink from the innkeeper and get as far as Dear Mother, and then a few lines about the stone, the goat and Hazel. It reads thinner than the days felt.\n\nYou fold it half-finished and put it in your pack. Tomorrow there'll be more to say."
       },
       {
         "id": "reflection_just_rest",
         "label": "Just rest – the letter can wait for something worth telling",
-        "outcomeSuccessNode": "civilian_intro_messenger",
+        "outcomeSuccessNode": "civilian_aldenmoor_news",
         "effects": {
           "run_history": "Rested in the first town without writing home yet"
         },

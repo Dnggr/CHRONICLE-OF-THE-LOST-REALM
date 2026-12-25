@@ -2,7 +2,7 @@
   {
     "sceneId": "civilian_aldenmoor_news",
     "illustrationId": null,
-    "narrative": "Whatever you meant to tell Aldenmoor in a letter, news gets there first, from the other direction – a carter fresh off the Aldenmoor road, recognizing your face from a market day years back, stops you outright.\n\n@Carter: Same blight that's got the fields sick everywhere this season – it's reached your valley too. Heard it from your Elder Maren's own courier, matter of fact. Didn't want to be the one telling you, but better from me than not at all.",
+    "narrative": "News from home gets to you before your letter gets to it. A carter coming the other way knows your face from some market day, years back. He pulls up his horse. People do not stop a horse on a hill for good news.\n\n@Carter: You're from Aldenmoor. When you left it was a few bad rows, wasn't it? It's half the east side now. It went through in three nights. Your Elder Maren has couriers out on every road.\n\nHe takes his hat off. You wish that he had not.\n\n@Carter: I didn't want to be the one to tell you. But better me than nobody.",
     "choices": [
       {
         "id": "aldenmoor_news_alarmed",
@@ -37,7 +37,7 @@
   {
     "sceneId": "civilian_aldenmoor_dilemma",
     "illustrationId": null,
-    "narrative": "You already promised a stranger's messenger you'd look into sick fields on the next road over. Now your own valley needs the same kind of help, and you can't be in both places converging on the same season's disaster.",
+    "narrative": "A stranger's messenger is waiting for you on the next road over, where the fields are sick. You gave your word that you would come.\n\nNow your own valley needs the same help, in the same week.\n\nThere are two roads out of this town. You stand where they meet. You have only the one pair of hands.",
     "choices": [
       {
         "id": "dilemma_go_home",
@@ -145,7 +145,7 @@
   {
     "sceneId": "civilian_return_convergence",
     "illustrationId": null,
-    "narrative": "Nessa is exactly where everyone said she'd be, kneeling in the yellowed rows doing something that looks equal parts determined and completely ineffective. She doesn't hear you approach until you're right beside her.\n\n@Nessa: You came back. I knew you would, I told everyone you would, nobody believed me. -then, quieter- Can you actually fix it, or did you just come back to watch it happen with the rest of us?\n\nIt's not really a fair question. She asks it anyway, because she's nine years younger and hasn't learned yet which questions aren't fair.",
+    "narrative": "Nessa is exactly where everyone said she'd be, kneeling in the yellowed rows doing something that looks equal parts determined and completely ineffective. She doesn't hear you approach until you're right beside her.\n\n@Nessa: You came back. I knew you would, I told everyone you would, nobody believed me.\n\nThen, more quietly:\n\n@Nessa: Can you actually fix it, or did you just come back to watch it happen with the rest of us?\n\nIt's not really a fair question. She asks it anyway, because she's nine years younger and hasn't learned yet which questions aren't fair.",
     "choices": [
       {
         "id": "convergence_organize_valley",
@@ -155,8 +155,8 @@
       },
       {
         "id": "convergence_use_road_knowledge",
-        "label": "Use what you've already learned on the road about this exact blight",
-        "condition": "flags.harvest_cause_known == true",
+        "label": "Use what Elder Maren told you the morning you left",
+        "condition": "flags.elder_maren_advice == true",
         "outcomeSuccessNode": "civilian_aldenmoor_knowledge",
         "effects": {}
       },
@@ -174,7 +174,7 @@
   {
     "sceneId": "civilian_aldenmoor_organize",
     "illustrationId": null,
-    "narrative": "You do for Aldenmoor what you would want a stranger to do for any village on the road. You divide the work fairly. You pool what little is left over. You make sure no single house carries more than its share of a disaster nobody chose. It's not magic. It's just competence, applied with love instead of distance.\n\n@Elder Maren, watching from the field's edge: There it is. That's what leaving taught you that staying wouldn't have. Good.",
+    "narrative": "You do for Aldenmoor what you would want a stranger to do for any village on the road. You divide the work fairly. You pool what little is left over. You make sure no single house carries more than its share of a disaster nobody chose. It's not magic. It's just competence, applied with love instead of distance.\n\nElder Maren has been watching from the edge of the field.\n\n@Elder Maren: There it is. That's what leaving taught you that staying wouldn't have. Good.",
     "choices": [
       {
         "id": "organize_continue",
@@ -192,7 +192,7 @@
   {
     "sceneId": "civilian_aldenmoor_knowledge",
     "illustrationId": null,
-    "narrative": "Days ago you crouched over a stranger's failing field, and what you learned there turns out to matter here. It is the same starved, over-planted soil. It is the same fix, if there is still time for one.\n\n@Nessa: Wait, you already KNEW about this? From somewhere else?\n\n@You: Learned it on the road. Didn't think it'd matter here so soon.",
+    "narrative": "On the morning you left, you had asked Elder Maren what was really out there. She told you. You thought about it for every mile of the road, and you looked at every field you passed.\n\nSo you know what this is. It is tired soil. It has been planted year after year with no rest, because nobody could afford to rest it. You kneel, and break a piece open, and show Nessa how it crumbles like old cake.\n\n@Nessa: You KNEW about this?\n\n@You: I asked somebody who did. That's all knowing is, mostly.",
     "choices": [
       {
         "id": "knowledge_continue",
@@ -268,7 +268,7 @@
   {
     "sceneId": "civilian_continue_road_01",
     "illustrationId": null,
-    "narrative": "You keep walking, and it costs more than the decision felt like it should when you made it. Every mile puts more distance between you and a valley that might genuinely need the hands you're choosing not to give it.\n\n@You (to yourself, more than once): Elder Maren's handled worse without me. Aveline's handled worse without me. That's not the same as it being easy to believe at three in the morning.",
+    "narrative": "You keep walking, and it costs more than the decision felt like it should when you made it. Every mile puts more distance between you and a valley that might genuinely need the hands you're choosing not to give it.\n\nYou say it to yourself, more than once.\n\n@You: Elder Maren's handled worse without me. Aveline's handled worse without me. That's not the same as it being easy to believe at three in the morning.",
     "choices": [
       {
         "id": "continue_road_trust",
@@ -319,7 +319,7 @@
   {
     "sceneId": "civilian_send_word_01",
     "illustrationId": null,
-    "narrative": "You find a rider willing to carry coin and word to Aldenmoor, for a fee that feels like robbery, and you pay it. You watch them go. You have done something, and you still do not know if it was the right something.\n\n@You (in the letter, roughly): Use this however Elder Maren says is fairest. I'm sorry I'm not there to help carry it myself. I'll make it up properly when I can.",
+    "narrative": "You find a rider willing to carry coin and word to Aldenmoor, for a fee that feels like robbery, and you pay it. You watch them go. You have done something, and you still do not know if it was the right something.\n\nThe letter says, more or less:\n\n@You: Use this however Elder Maren says is fairest. I'm sorry I'm not there to help carry it myself. I'll make it up properly when I can.",
     "choices": [
       {
         "id": "send_word_continue_immediately",
@@ -342,7 +342,7 @@
   {
     "sceneId": "civilian_send_word_02",
     "illustrationId": null,
-    "narrative": "A reply does eventually find you, in Elder Maren's own economical hand, three lines that manage to be both gracious and quietly pointed at once.\n\n@Elder Maren's letter: The coin helped more than you'd think. So would you have, if you'd come. Both things are true; only one of them was possible this season, and you chose the other. I don't say that as blame – only so you know it was noticed, by more people than just me.",
+    "narrative": "A reply does eventually find you, in Elder Maren's own economical hand, three lines that manage to be both gracious and quietly pointed at once.\n\n@Elder Maren: The coin helped more than you'd think. So would you have, if you'd come. Both things are true; only one of them was possible this season, and you chose the other. I don't say that as blame – only so you know it was noticed, by more people than just me.",
     "choices": [
       {
         "id": "send_word_02_continue",

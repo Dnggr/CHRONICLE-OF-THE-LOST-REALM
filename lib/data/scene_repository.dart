@@ -14,6 +14,9 @@ class SceneRepository {
     // Written by tool/story/eyes.py: each great event seen again through
     // somebody else's eyes, and what the hero takes from it.
     'assets/scenes/through_their_eyes.json',
+    // Written by tool/story/home.py: long after, somebody from the first
+    // page of each origin comes to say what became of it.
+    'assets/scenes/somebody_from_home.json',
     'assets/scenes/origin_prologues.json',
     'assets/scenes/crossroads.json',
     'assets/scenes/crossroads_reputation.json',

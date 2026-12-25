@@ -156,6 +156,181 @@
         }
       },
       {
+        "id": "road_saoirse_d",
+        "label": "Walk on to the waymarker, where somebody is standing too still",
+        "condition": "flags.road_to == 'dragon_smoke' && origin.wanderer == true && npc.saoirse_bellwether.trust >= 1 && flags.saoirse_told == false",
+        "aftermath": "You know that way of standing. You learned some of it from her.",
+        "outcomeSuccessNode": "wanderer_saoirse_approach",
+        "effects": {
+          "world_flags.saoirse_told": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_saoirse_p",
+        "label": "Walk on to the waymarker, where somebody is standing too still",
+        "condition": "flags.road_to == 'event4_cough' && origin.wanderer == true && npc.saoirse_bellwether.trust >= 1 && flags.saoirse_told == false",
+        "aftermath": "You know that way of standing. You learned some of it from her.",
+        "outcomeSuccessNode": "wanderer_saoirse_approach",
+        "effects": {
+          "world_flags.saoirse_told": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_saoirse_k",
+        "label": "Walk on to the waymarker, where somebody is standing too still",
+        "condition": "flags.road_to == 'event5_kings_health' && origin.wanderer == true && npc.saoirse_bellwether.trust >= 1 && flags.saoirse_told == false",
+        "aftermath": "You know that way of standing. You learned some of it from her.",
+        "outcomeSuccessNode": "wanderer_saoirse_approach",
+        "effects": {
+          "world_flags.saoirse_told": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_toll_p",
+        "label": "Give water to the traveller who has run all the way from the treeline",
+        "condition": "flags.road_to == 'event4_cough' && origin.wanderer == true && npc.the_tollkeeper.status == 'alive' && flags.toll_news == false",
+        "aftermath": "They drink with both hands. It is a minute before any words come.",
+        "outcomeSuccessNode": "wanderer_tollkeeper_news",
+        "effects": {
+          "world_flags.toll_news": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_toll_k",
+        "label": "Give water to the traveller who has run all the way from the treeline",
+        "condition": "flags.road_to == 'event5_kings_health' && origin.wanderer == true && npc.the_tollkeeper.status == 'alive' && flags.toll_news == false",
+        "aftermath": "They drink with both hands. It is a minute before any words come.",
+        "outcomeSuccessNode": "wanderer_tollkeeper_news",
+        "effects": {
+          "world_flags.toll_news": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_home_civilian",
+        "label": "Go and see whose boots those are, sticking out from behind the well",
+        "condition": "flags.dragon_of_skell == 'resolved' && origin.civilian == true && flags.home_called == false",
+        "preview": "Somebody has come a long way to find you.",
+        "aftermath": "They are on the wrong feet.",
+        "outcomeSuccessNode": "home_civilian",
+        "effects": {
+          "world_flags.home_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_home_elf",
+        "label": "Follow the song. You know that song",
+        "condition": "flags.dragon_of_skell == 'resolved' && origin.elf == true && flags.home_called == false",
+        "preview": "Somebody has come a long way to find you.",
+        "aftermath": "It is coming from behind the inn, with a skipping rope in it.",
+        "outcomeSuccessNode": "home_elf",
+        "effects": {
+          "world_flags.home_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_home_dwarf",
+        "label": "Go over to the young dwarf who keeps looking at your hands",
+        "condition": "flags.dragon_of_skell == 'resolved' && origin.dwarf == true && flags.home_called == false",
+        "preview": "Somebody has come a long way to find you.",
+        "aftermath": "He has been trying to be sure of you for some time.",
+        "outcomeSuccessNode": "home_dwarf",
+        "effects": {
+          "world_flags.home_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_home_vampire",
+        "label": "Go to the edge of the firelight, where somebody has brought soup",
+        "condition": "flags.dragon_of_skell == 'resolved' && origin.vampire == true && flags.home_called == false",
+        "preview": "Somebody has come a long way to find you.",
+        "aftermath": "Barley and leek. It has come a long way, under a cloth.",
+        "outcomeSuccessNode": "home_vampire",
+        "effects": {
+          "world_flags.home_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_home_mercenary",
+        "label": "Help the baker unloading at the inn. You know those shoulders",
+        "condition": "flags.dragon_of_skell == 'resolved' && origin.mercenary == true && flags.home_called == false",
+        "preview": "Somebody has come a long way to find you.",
+        "aftermath": "She hands you a sack without looking round, and then she looks round.",
+        "outcomeSuccessNode": "home_mercenary",
+        "effects": {
+          "world_flags.home_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_home_orc",
+        "label": "Go down to the wagon with the open hand painted on its side",
+        "condition": "flags.dragon_of_skell == 'resolved' && origin.orc == true && flags.home_called == false",
+        "preview": "Somebody has come a long way to find you.",
+        "aftermath": "The old woman on the box opens one eye.",
+        "outcomeSuccessNode": "home_orc",
+        "effects": {
+          "world_flags.home_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_home_demon",
+        "label": "Go and look at the chalk circle on the stone by the well",
+        "condition": "flags.dragon_of_skell == 'resolved' && origin.demon == true && flags.home_called == false",
+        "preview": "Somebody has come a long way to find you.",
+        "aftermath": "Your hand is on the pendant already.",
+        "outcomeSuccessNode": "home_demon",
+        "effects": {
+          "world_flags.home_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_home_royal",
+        "label": "Turn round. Somebody by the well has just said _Highness_",
+        "condition": "flags.dragon_of_skell == 'resolved' && origin.royal == true && flags.home_called == false",
+        "preview": "Somebody has come a long way to find you.",
+        "aftermath": "Nobody here should know that word.",
+        "outcomeSuccessNode": "home_royal",
+        "effects": {
+          "world_flags.home_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_home_wanderer_i",
+        "label": "Go and meet the cart that sounds like a kitchen falling downstairs",
+        "condition": "flags.road_to == 'event6_strange_sails' && origin.wanderer == true && flags.home_called == false",
+        "preview": "Somebody has come a long way to find you.",
+        "aftermath": "The mule sees you first, and is not impressed.",
+        "outcomeSuccessNode": "home_wanderer",
+        "effects": {
+          "world_flags.home_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_home_wanderer_l",
+        "label": "Go and meet the cart that sounds like a kitchen falling downstairs",
+        "condition": "flags.road_to == 'event7_omens' && origin.wanderer == true && flags.home_called == false",
+        "preview": "Somebody has come a long way to find you.",
+        "aftermath": "The mule sees you first, and is not impressed.",
+        "outcomeSuccessNode": "home_wanderer",
+        "effects": {
+          "world_flags.home_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
         "id": "road_ask_last_stranger",
         "label": "Ask the carters at the fire after the last stranger who came this way",
         "condition": "legacy.heroes >= 1 && flags.legacy_asked_carters == false",

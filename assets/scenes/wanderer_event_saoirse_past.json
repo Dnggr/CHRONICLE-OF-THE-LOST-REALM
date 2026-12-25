@@ -1,23 +1,5 @@
 [
   {
-    "sceneId": "wanderer_saoirse_check",
-    "illustrationId": null,
-    "narrative": "The road has a way of putting people back in front of you when it isn't finished with them yet.",
-    "choices": [
-      {
-        "id": "saoirse_check_trigger",
-        "label": "A familiar figure is waiting at the next bend – Saoirse",
-        "condition": "npc.saoirse_bellwether.trust >= 3",
-        "outcomeSuccessNode": "wanderer_saoirse_approach"
-      },
-      {
-        "id": "saoirse_check_skip",
-        "label": "The road ahead is empty. Keep moving",
-        "outcomeSuccessNode": "prologue_roadside_camp"
-      }
-    ]
-  },
-  {
     "sceneId": "wanderer_saoirse_return",
     "illustrationId": null,
     "narrative": "She's leaning against a waymarker like she's been waiting exactly as long as necessary and not a moment longer – the same trick she pulled the first time you met her. This time, though, she keeps glancing past your shoulder at the road behind you, and hasn't stopped since you came into view.\n\n@Saoirse: Good. You're still walking upright and asking questions instead of getting yourself killed by not asking them. That's more than I expected, honestly.\n\nShe doesn't relax when she says it. If anything, she gets more watchful.",
@@ -366,7 +348,7 @@
       {
         "id": "saoirse_disappeared_continue",
         "label": "Continue on alone, carrying the secret of a name that no longer exists",
-        "outcomeSuccessNode": "wanderer_tollkeeper_check",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "run_history": "Watched Saoirse vanish into a new identity, for good this time"
         }
@@ -381,7 +363,7 @@
       {
         "id": "saoirse_confronts_continue",
         "label": "Continue the road, knowing a reckoning is coming for Ysolde Marrow",
-        "outcomeSuccessNode": "wanderer_tollkeeper_check",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "world_flags.ysolde_marrow_threatened": true
         }
@@ -396,7 +378,7 @@
       {
         "id": "saoirse_stays_continue",
         "label": "Continue the road together, no longer just crossing paths",
-        "outcomeSuccessNode": "wanderer_tollkeeper_check",
+        "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "run_history": "Gained Saoirse Bellwether as a permanent traveling companion"
         }

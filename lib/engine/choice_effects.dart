@@ -29,6 +29,10 @@ void applyChoiceEffects(
       final track = key.substring('reputation.'.length);
       final delta = (value as num).toInt();
       character.reputation[track] = (character.reputation[track] ?? 0) + delta;
+    } else if (key.startsWith('attributes.')) {
+      final name = key.substring('attributes.'.length);
+      character.attributes[name] =
+          (character.attributes[name] ?? 10) + (value as num).toInt();
     } else if (key.startsWith('npc.') && key.endsWith('.trust')) {
       final npcId = key.substring(4, key.length - '.trust'.length);
       final delta = (value as num).toInt();

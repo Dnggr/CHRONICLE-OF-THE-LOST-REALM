@@ -2,14 +2,14 @@
   {
     "sceneId": "origin_civilian_table",
     "illustrationId": null,
-    "narrative": "Before you leave, your family makes you sit at the table. No one says this is a farewell. Your mother puts the good bowl in front of you anyway, the one with the blue line around its rim.\n\n@Mother: Eat while it is hot. A brave fool still needs breakfast.\n\nYour younger sibling keeps asking whether sick wheat can make people sick. Your father counts the remaining seed grain with his thumb, stopping whenever he notices you watching. Ordinary households have their own court etiquette: the person doing the worrying pretends the worry belongs to nobody.\n\nYou tell them you will send word from the next town. The promise lands heavily, because all of you know the road may ask more of you first.",
+    "narrative": "The night before you leave, your family makes you sit at the table. No one says this is a farewell. Your mother puts the good bowl in front of you anyway, the one with the blue line around its rim.\n\n@Aveline: Eat while it is hot. A brave fool still needs supper.\n\nYour little sister Nessa keeps asking whether sick wheat can make people sick. Your father counts the remaining seed grain with his thumb, stopping whenever he notices you watching. Ordinary households have their own court etiquette: the person doing the worrying pretends the worry belongs to nobody.\n\nYou tell them you will send word from the next town. The promise lands heavily, because all of you know the road may ask more of you first.",
     "choices": [
       {
         "id": "civilian_leave_bowl",
         "label": "Leave half your meal for the children and take only the road ration",
         "preview": "You cannot fix a harvest tonight, but you can refuse to take the larger share.",
-        "aftermath": "Your mother says nothing until you reach the door, then presses a wrapped heel of bread into your hand.",
-        "outcomeSuccessNode": "origin_civilian_debt",
+        "aftermath": "Your mother says nothing. Later, going past in the dark, she presses a wrapped heel of bread into your hand.",
+        "outcomeSuccessNode": "civilian_intro_01",
         "effects": {
           "reputation.honor": 1,
           "world_flags.civilian_shared_meal": true,
@@ -21,7 +21,7 @@
         "label": "Eat the meal; promise to bring food back before the pantry is bare",
         "preview": "You accept care as a debt to be repaid, not a comfort to be ashamed of.",
         "aftermath": "Your father finally meets your eyes. The promise is heard by everyone at the table.",
-        "outcomeSuccessNode": "origin_civilian_debt",
+        "outcomeSuccessNode": "civilian_intro_01",
         "effects": {
           "world_flags.civilian_promised_return": true,
           "run_history": "Promised the family to return with an answer for the failing fields"
@@ -39,7 +39,7 @@
         "label": "Write down the names behind the red ribbons before you go",
         "preview": "You cannot erase the debt, but you refuse to let it become a number without a face.",
         "aftermath": "Joren gives you a list of farms along the Salt Road. Nera watches, uneasy, but does not stop you.",
-        "outcomeSuccessNode": "prologue_roadside_camp",
+        "outcomeSuccessNode": "civilian_intro_06",
         "effects": {
           "reputation.commonfolk": 1,
           "world_flags.civilian_debt_names": true,

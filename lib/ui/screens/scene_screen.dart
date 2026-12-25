@@ -459,7 +459,7 @@ class _LogEntryViewState extends State<_LogEntryView> {
     // Somebody else's pages have a coloured rule down the side, so it is
     // always clear whose head this is.
     final theirs = entry.viewpoint != null && entry.viewpoint != 'You';
-    return Container(
+    final page = Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: theirs ? const EdgeInsets.only(left: 12) : null,
       decoration: theirs
@@ -480,10 +480,6 @@ class _LogEntryViewState extends State<_LogEntryView> {
                   child: _ArcTitleCard(
                       title: arcTitle!, arc: Arcs.byTitle(arcTitle!))),
             ),
-          if (entry.resumed && widget.first)
-            _StorySoFar(
-                hero: controller.character!,
-                chapterCardAbove: arcTitle != null),
           if (entry.viewpoint case final who? when widget.turnsView)
             PopIn(
               from: 0.94,
@@ -606,6 +602,15 @@ class _LogEntryViewState extends State<_LogEntryView> {
           if (showingRecap) const SizedBox(height: 14),
         ],
       ),
+    );
+    if (!entry.resumed || !widget.first) return page;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _StorySoFar(
+            hero: controller.character!, chapterCardAbove: arcTitle != null),
+        page,
+      ],
     );
   }
 }

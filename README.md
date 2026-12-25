@@ -13,7 +13,7 @@ through the aftermath of the events they settled.
 
 ## Download
 
-**[⬇ Download the APK (v1.14.0, 70 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.14.0.apk)**
+**[⬇ Download the APK (v1.15.0, 70 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.15.0.apk)**
 
 Android 7.0 or newer. It plays offline and asks for no permissions.
 
@@ -25,11 +25,13 @@ Android 7.0 or newer. It plays offline and asks for no permissions.
 Android or Play Protect may warn that the app is from an unknown
 developer. That is expected for a game that is not on the Play Store.
 
-**Coming from v1.13.0 or older?** This version has a new app id and its
+**Coming from v1.14.0?** Install over it. Your realm is kept.
+
+**Coming from v1.13.0 or older?** The game now has a new app id and its
 own signing key, so it installs beside the old one and starts a fresh
 realm. Uninstall the old app when you are done with it.
 
-SHA-256: `4ea3663eede89ea506e6f3078fbab911c27215d5362a19d42306f691538fd882`
+SHA-256: `e1e554e20065ba24e825c03519f43ce455b17e8f9db7394d60f4a5665ed15d1e`
 
 Only the latest version is published. Older builds are not kept.
 
@@ -37,9 +39,13 @@ Only the latest version is published. Older builds are not kept.
 
 ![A vampire's art: a close-up, a charge and an impact frame](docs/screenshots/fight.gif)
 
-| Main menu | A new hero | The story | Choices | Combat |
-|---|---|---|---|---|
-| ![Main menu](docs/screenshots/menu.png) | ![Choosing an origin, with male and female faces](docs/screenshots/creation.png) | ![Story text with a speaker](docs/screenshots/story.png) | ![Choices with a dice check](docs/screenshots/choices.png) | ![Turn-based combat](docs/screenshots/combat.png) |
+| Main menu | A new hero | The story | Through their eyes |
+|---|---|---|---|
+| ![Main menu](docs/screenshots/menu.png) | ![Choosing an origin, with male and female faces](docs/screenshots/creation.png) | ![Story text with a speaker](docs/screenshots/story.png) | ![A scene told by a seven-year-old girl](docs/screenshots/eyes.png) |
+
+| Choices | Combat | What life taught you | Eight page themes |
+|---|---|---|---|
+| ![Choices marked as a fight, a dice check or an action](docs/screenshots/choices.png) | ![Turn-based combat](docs/screenshots/combat.png) | ![The journal, with lessons learned](docs/screenshots/journal.png) | ![Settings with eight colour themes](docs/screenshots/themes.png) |
 
 ## What is in it
 
@@ -50,9 +56,19 @@ Only the latest version is published. Older builds are not kept.
   12-point stat buy.
 - **Read at your own pace:** a scene comes one paragraph per tap, its
   words fading in one by one, and the page moves up on its own.
-- **A long, branching story:** about 700 scenes across nine great
-  events and the roads between them. Choices can call for a d20 roll
-  against your stats, and the button shows the odds before you commit.
+- **A long, branching story:** about 730 scenes across nine great
+  events and the roads between them. Every chapter opens by saying in
+  plain words what is happening and what is at stake, and a saved game
+  opens with the story so far.
+- **Other people's eyes:** after each great event somebody else tells
+  it: a hungry child, a mother on the other side, an old dog, a dead
+  soldier.
+- **Lessons you choose:** then you decide what to take from it. There
+  are 27 lessons and no wrong answer. The last one you learn is cut on
+  your gravestone, and the next hero can read it.
+- **Choices you can read:** each button shows if it is a talk, a dice
+  roll, a price, a fight or likely death, with the odds and the cost.
+- **Eight page themes** and an adjustable text size.
 - **Reputation, not alignment:** four separate tracks (Honour, Infamy,
   Crown, Common folk). Each person you meet also keeps their own trust
   in you, and they notice what you do.

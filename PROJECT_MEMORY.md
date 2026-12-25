@@ -1422,3 +1422,23 @@ APK in the README at the end.
   signed with the same key, or phones will refuse it as an update.
 - Open follow-up: hear the music and effects on a phone and set levels;
   check the fights' frame rate on a cheap phone.
+
+## 2026-12-25 — v1.15.0: other eyes, lessons, themes, clearer choices
+
+- The user asked for new weaknesses to be found and fixed one by one, a story
+  that makes more sense, moves more and is easier to digest, other people's
+  perspectives, life lessons through the choices, more themes and better
+  choice buttons. The list and how each was fixed: `docs/weaknesses.md`,
+  "Second pass".
+- Story: eight interludes told by other people (`tool/story/eyes.py`), 27
+  lessons (`lib/data/lessons.dart`), plain chapter summaries
+  (`lib/data/arcs.dart`), 103 long sentences rewritten, the failed harvest
+  shown and not reported. Rules for later writing: `docs/story_timeline.md`.
+- Screens: eight page themes (`lib/ui/page_themes.dart`), new choice buttons
+  (`lib/ui/widgets/choice_button.dart`), the Journal rewritten, lessons on the
+  death screen and the gravestone.
+- Decision: a lesson is never marked right or wrong. The hero picks what to
+  take from an event, and all three answers are fair.
+- `releases/` holds v1.15.0 (build 15), same signing key, so it installs over
+  v1.14.0 and keeps the realm.
+- Open follow-up: still unheard and unplayed on a real phone.

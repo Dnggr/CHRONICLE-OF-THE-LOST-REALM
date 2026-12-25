@@ -46,6 +46,10 @@ Every scene JSON object may include:
 The current model deliberately remains backward compatible: old scenes default
 to the `legacy` arc and common-event type until they are migrated.
 
+- **Interlude:** a scene with a `viewpoint`, told by somebody other than the
+  hero, after an event's outcome and before the road goes on. See "Through
+  their eyes" in `story_timeline.md`.
+
 ## Required arc rhythm
 
 Each world-event arc should contain at least ten common-event nodes across its

@@ -130,3 +130,31 @@ Wren Calloway (16) is never written into a romantic scene.
   `hero_taken`), `demon_with_<ally>`, `demon_counted_in_lowfold`,
   `demon_paid_toll`, `demon_dragon_warmed`.
 
+## Through their eyes (2026-12-25)
+
+After each great event, one short interlude is told by somebody who was
+there: a child in the bread line, a mother and a farrier's wife, a boy in the
+burned temple, an old shepherd's dog, a woman behind a quarantine rope, a
+clerk, a lamp-keeper, a dead soldier. They are written by
+`tool/story/eyes.py` into `through_their_eyes.json`, never by hand in the JSON.
+
+- Plain words, short sentences, first person. Each has something funny,
+  something frightening and something kind in it.
+- The telling changes with how the event ended.
+- It ends back with the hero, who is asked what they will take from it. Each
+  of the three answers is a lesson. None of them is marked as the right one.
+- The way in is a redirect on the event's closing scene
+  (`flags.eyes_<event> == false`), which sends the hero back to it afterwards.
+
+### Lessons
+
+`lib/data/lessons.dart` lists 27. The choice effect `"lesson": "<id>"` teaches
+one and raises an attribute by 1, once. Conditions: `lesson.<id> == true`,
+`lessons >= n`. The last one learned is cut on the hero's gravestone, and the
+next hero who reads it learns it too. `{lesson}` in a text stands for it.
+
+### One scene, one meaning
+
+- No sentence over 40 words, no paragraph over 48 before the reader taps.
+- Every chapter has a plain "what is happening" and "what is at stake" in
+  `lib/data/arcs.dart`, under the same title as its `arcTitle`.

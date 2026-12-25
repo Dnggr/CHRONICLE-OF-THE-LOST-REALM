@@ -1410,3 +1410,15 @@ APK in the README at the end.
 - All of it is filled on the fighters' own pixel grid. With the phone's
   reduced-motion setting on, none of it plays.
 - `test/stage_test.dart` plays whole fights frame by frame.
+
+## 2026-12-25 — v1.14.0 released
+
+- `releases/` holds v1.14.0 (build 14), arm, arm64 and x86_64, signed with
+  the game's own key; README link, size, SHA-256, features and screenshots
+  updated, with a clip of a fight (`docs/screenshots/fight.gif`).
+- Build with a plain `flutter build apk --release`. Leaving out x86_64
+  still packs one plugin library for it, which would break on emulators.
+- The signing key is not in the repository. Every later update must be
+  signed with the same key, or phones will refuse it as an update.
+- Open follow-up: hear the music and effects on a phone and set levels;
+  check the fights' frame rate on a cheap phone.

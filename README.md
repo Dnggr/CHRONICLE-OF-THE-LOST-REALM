@@ -1,4 +1,4 @@
-# Chronicle of the Lost Realm
+# <img src="docs/icon.png" width="48" alt=""> Chronicle of the Lost Realm
 
 A pixel-art, text-driven RPG for Android about lives that end, and a
 realm that remembers them.
@@ -13,22 +13,29 @@ through the aftermath of the events they settled.
 
 ## Download
 
-**[⬇ Download the APK (v1.13.0, 59 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.13.0.apk)**
+**[⬇ Download the APK (v1.14.0, 70 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.14.0.apk)**
+
+Android 7.0 or newer. It plays offline and asks for no permissions.
 
 1. Open the link on your Android phone and download the file.
 2. Open it. If Android asks, allow installing apps from your browser or
    file manager ("Install unknown apps").
 3. Tap **Install**.
 
-The APK is signed with a debug key, so Android or Play Protect may warn
-that the app is from an unknown developer. That is expected for a
-build that is not on the Play Store.
+Android or Play Protect may warn that the app is from an unknown
+developer. That is expected for a game that is not on the Play Store.
 
-SHA-256: `ef20ffc2c198b921a1bebbc6f6eecb8675ad9d52a472c42e394083e0e8b854a7`
+**Coming from v1.13.0 or older?** This version has a new app id and its
+own signing key, so it installs beside the old one and starts a fresh
+realm. Uninstall the old app when you are done with it.
+
+SHA-256: `4ea3663eede89ea506e6f3078fbab911c27215d5362a19d42306f691538fd882`
 
 Only the latest version is published. Older builds are not kept.
 
 ## Screenshots
+
+![A vampire's art: a close-up, a charge and an impact frame](docs/screenshots/fight.gif)
 
 | Main menu | A new hero | The story | Choices | Combat |
 |---|---|---|---|---|
@@ -49,9 +56,15 @@ Only the latest version is published. Older builds are not kept.
 - **Reputation, not alignment:** four separate tracks (Honour, Infamy,
   Crown, Common folk). Each person you meet also keeps their own trust
   in you, and they notice what you do.
-- **Turn-based fights:** read the enemy's intent, then strike, guard
-  or flee. Your hero is drawn holding whatever is equipped, and hits
-  land with weight.
+- **Turn-based fights you read:** each enemy shows what it is about to
+  do. Strike through a feint, guard a heavy blow to open a gap, and
+  build focus for your origin's own art. Weapons have traits, wounds
+  bleed, and bosses change halfway.
+- **Fighters that move:** every hero and enemy is animated joint by
+  joint, holding and wearing what is equipped, with anime-style speed
+  lines, impact frames and close-ups.
+- **A score and sounds of its own:** music for each mood of the story,
+  and blows that sound different on flesh, mail, wood and bone.
 - **Love routes, a crossroads between events,** a pedlar, bounties and
   a reckoner who keeps a ledger of your deeds.
 - **The Chronicle:** every fallen hero is written into the realm's
@@ -68,8 +81,11 @@ Requires the [Flutter SDK](https://docs.flutter.dev/get-started/install)
 flutter pub get
 flutter run                 # on a connected phone or emulator
 flutter build apk --release # writes build/app/outputs/flutter-apk/app-release.apk
-flutter test                # scene graph, full playthroughs, legacy rules
+flutter test                # scenes, playthroughs, fights, legacy rules
 ```
+
+A release build is signed with `android/key.properties` if you have one,
+and with your debug key if not.
 
 The tests read every scene file and fail on a broken link, an
 unreadable condition or a missing picture. The playthrough test plays
@@ -83,9 +99,10 @@ earlier heroes have already shaped, and fails on any soft lock.
 | `assets/scenes/*.json` | The story. Each file is a list of scenes: narrative, per-condition variants, choices, effects. |
 | `lib/engine/` | Game rules: `GameController`, conditions, choice effects, dice, battles, NPC reactions, the legacy pipeline, saving. |
 | `lib/models/`, `lib/data/` | Character and world state; origins, items, enemies, NPCs, the world-event catalogue. |
-| `lib/ui/` | Screens, pixel sprites and icons, combat art. |
+| `lib/ui/` | Screens, pixel icons and effects. |
+| `lib/ui/fighter/` | The fights on screen: skeletons, poses, gear, arena, choreography, effects. |
 | `assets/images/`, `assets/audio/` | Illustrations, portraits, music and sound effects. |
-| `tool/` | Scripts that generate the pixel art. |
+| `tool/` | Scripts that generate the art, music and sound effects. |
 | `docs/` | Story timeline, NPC route matrix, design notes, screenshots. |
 | `PROJECT_MEMORY.md` | Dated record of design decisions and open work. |
 | `DEVLOG.md` | The longer session-by-session history. |

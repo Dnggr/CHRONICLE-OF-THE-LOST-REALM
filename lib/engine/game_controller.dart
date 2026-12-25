@@ -559,6 +559,17 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Opens a pot of salve outside a fight.
+  Future<void> useSalve() async {
+    final hero = character;
+    if (hero == null || hero.salves == 0) return;
+    if (hero.healthCurrent >= hero.healthMax) return;
+    hero.useSalve();
+    Audio.play(Sfx.heal);
+    await SaveManager.saveRun(hero);
+    notifyListeners();
+  }
+
   /// Remembers what this hero holds in the collection that outlives them.
   Future<void> _collect(CharacterState hero) async {
     if (world.collected.containsAll(hero.inventory)) return;

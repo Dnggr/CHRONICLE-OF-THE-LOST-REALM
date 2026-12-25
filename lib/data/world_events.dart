@@ -26,6 +26,7 @@
 /// from drifting into an incompatible spelling (the Salt Road scenes use
 /// `rebellion_salt_road` and `rebellion_salt_road_outcome` exactly).
 /// ============================================================================
+library;
 
 class WorldEvent {
   final String id;

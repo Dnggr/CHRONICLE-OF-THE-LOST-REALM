@@ -17,33 +17,43 @@ void main() {
       var lost = 0;
       const fights = 600;
       for (var seed = 0; seed < fights; seed++) {
-        final hero = CharacterState(name: 'x');
+        // Health to spare, or every bad fight costs the same: all of it.
+        final hero =
+            CharacterState(name: 'x', healthMax: 1000, healthCurrent: 1000);
         final fight = Battle(
             hero: hero, enemy: Enemies.all[enemy]!, random: Random(seed));
         for (var turn = 0; !fight.over && turn < 200; turn++) {
           play(fight, turn);
         }
-        lost += 100 - hero.healthCurrent;
+        lost += 1000 - hero.healthCurrent;
       }
       return lost / fights;
     }
 
     void byRote(Battle f, int turn) => turn.isEven ? f.guard() : f.strike();
+
+    /// Plays what the screen shows: the tell, "off balance", "opening seen".
     void reading(Battle f, int turn) {
       final read = f.intentRead ? f.intent : null;
-      if (read == Intent.heavy || read == Intent.brace) {
-        f.guard();
-      } else if (read == Intent.feint) {
+      if (f.offBalance || read == Intent.feint) {
         f.strike();
+      } else if (read == Intent.heavy || read == Intent.brace) {
+        f.guard();
       } else {
-        byRote(f, turn);
+        f.opening ? f.strike() : f.guard();
       }
     }
+
+    /// The same, and spends focus when it is full.
+    void withArts(Battle f, int turn) =>
+        f.artReady ? f.useArt() : reading(f, turn);
 
     test('a cunning enemy punishes a fixed rhythm; reading it pays', () {
       for (final enemy in ['sea_raider', 'reckoner', 'deserter']) {
         expect(cost(enemy, reading), lessThan(cost(enemy, byRote) * 0.8),
             reason: '$enemy should cost a rote fighter far more blood');
+        expect(cost(enemy, withArts), lessThan(cost(enemy, reading)),
+            reason: 'spending focus on $enemy should be worth it');
       }
     });
 

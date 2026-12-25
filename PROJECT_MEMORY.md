@@ -1362,3 +1362,23 @@ APK in the README at the end.
   music, never takes audio focus from itself, and pauses in the background.
   `lib/engine/score.dart` picks music and ambience by scene id.
 - Open: nobody has listened to it on a phone yet.
+
+## 2026-12-25 — Fighters, fighting and the arena rebuilt
+
+- Fighters are drawn at runtime from a skeleton (`lib/ui/fighter/`: rig,
+  look, person, beast, clips, body), so gender, origin, armour, shield and
+  weapon all show and every weapon moves its own way. The generated
+  `fighter_art.dart` and `tool/pixel_fighters.py` are gone. This closes the
+  old follow-up about a male hero drawn with long hair.
+- `lib/engine/battle.dart` returns each turn as `Beat`s; `stage.dart` plays
+  them (hit-stop, trails, blood and sparks, camera, sound per beat). Reduced
+  motion shows results without the show.
+- New rules: good reads fill focus (3) for one art per origin
+  (`lib/data/arts.dart`); weapons have traits (`lib/data/weapons.dart`);
+  bleeding; bosses get a second wind; salve can be used in a fight or from
+  the pack. Every hero starts with one pot; the crossroads pedlar sells more.
+- First fight opens a short lesson; "?" brings it back.
+- Balance: `dart run tool/balance.dart`. Careful play costs about 12 health
+  against a bandit and 40 against the gate patrol; swinging blindly loses
+  20-60% of hard fights. Change numbers only with that tool at hand.
+- Open: not yet felt on a phone (speed, vibration, sound together).

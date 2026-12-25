@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../data/items.dart';
+import '../../data/weapons.dart';
 import '../../engine/game_controller.dart';
 import '../pixel.dart';
 import '../sprites.dart';
@@ -124,9 +125,17 @@ class PackScreen extends StatelessWidget {
             _ItemCard(
               item: item,
               worn: hero.equipped[item.slot.name] == item.name,
-              onTap: item.slot == ItemSlot.keepsake
-                  ? null
-                  : () => controller.equip(item.name),
+              count: hero.inventory.where((i) => i == item.name).length,
+              action: item.name == Items.salve
+                  ? (hero.healthCurrent < hero.healthMax ? 'Use' : null)
+                  : null,
+              onTap: item.name == Items.salve
+                  ? (hero.healthCurrent < hero.healthMax
+                      ? controller.useSalve
+                      : null)
+                  : item.slot == ItemSlot.keepsake
+                      ? null
+                      : () => controller.equip(item.name),
             ),
           heading('Collection'),
           Text(
@@ -177,8 +186,18 @@ class _Icon extends StatelessWidget {
 class _ItemCard extends StatelessWidget {
   final Item item;
   final bool worn;
+  final int count;
+
+  /// What a tap does, when it is not wearing the thing.
+  final String? action;
   final VoidCallback? onTap;
-  const _ItemCard({required this.item, required this.worn, this.onTap});
+  const _ItemCard({
+    required this.item,
+    required this.worn,
+    this.count = 1,
+    this.action,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -203,7 +222,7 @@ class _ItemCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(item.name,
+                    Text(count > 1 ? '${item.name} ×$count' : item.name,
                         style: Px.body(16, c.text, weight: FontWeight.w600)),
                     const SizedBox(height: 3),
                     Row(
@@ -223,6 +242,12 @@ class _ItemCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(item.lore, style: Px.body(13, c.muted, height: 1.35)),
+                    if (item.slot == ItemSlot.weapon)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(Hold.of(item.name).trait,
+                            style: Px.body(13, c.text, height: 1.35)),
+                      ),
                   ],
                 ),
               ),
@@ -230,7 +255,7 @@ class _ItemCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(left: 8),
                   child: Text(
-                    worn ? 'Worn' : 'Wear',
+                    action ?? (worn ? 'Worn' : 'Wear'),
                     style: Px.title(10, worn ? c.muted : c.text),
                   ),
                 ),

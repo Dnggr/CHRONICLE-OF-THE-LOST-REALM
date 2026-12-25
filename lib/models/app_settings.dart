@@ -16,12 +16,16 @@ class AppSettings {
   double musicVolume;
   double sfxVolume;
 
+  /// The first fight explains itself, once.
+  bool knowsFighting;
+
   AppSettings({
     this.textScale = 1.0,
     this.darkMode = false,
     this.showRollBanner = true,
     this.musicVolume = 0.55,
     this.sfxVolume = 0.8,
+    this.knowsFighting = false,
   });
 
   Map<String, dynamic> toJson() => {
@@ -30,6 +34,7 @@ class AppSettings {
         'showRollBanner': showRollBanner,
         'musicVolume': musicVolume,
         'sfxVolume': sfxVolume,
+        'knowsFighting': knowsFighting,
       };
 
   factory AppSettings.fromJson(Map<String, dynamic> json) {
@@ -39,6 +44,7 @@ class AppSettings {
       showRollBanner: json['showRollBanner'] as bool? ?? true,
       musicVolume: (json['musicVolume'] as num?)?.toDouble() ?? 0.55,
       sfxVolume: (json['sfxVolume'] as num?)?.toDouble() ?? 0.8,
+      knowsFighting: json['knowsFighting'] as bool? ?? false,
     );
   }
 }

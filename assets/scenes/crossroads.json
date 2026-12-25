@@ -42,6 +42,20 @@
         }
       },
       {
+        "id": "road_salve_pot",
+        "label": "Buy a sealed pot of the same salve to carry (-10 Silver)",
+        "condition": "gold >= 10 && flags.road_salve_pot == false",
+        "preview": "For the pack, not for tonight. It can be opened in the middle of a fight, if you are quick.",
+        "aftermath": "He ties the lid down with waxed thread, twice round, and then a third time because he has seen how you walk.\n\n@Pedlar: Teeth. You'll want to use your teeth on that. Everyone says they'll use a knife, and then they're holding the knife.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "gold": -10,
+          "inventory_add": "Pot of Comfrey Salve",
+          "world_flags.road_salve_pot": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
         "id": "road_work",
         "label": "Take a day's wages mending the inn's fence and hauling water",
         "condition": "flags.road_worked == false",
@@ -756,6 +770,7 @@
         "effects": {
           "world_flags.road_rested": false,
           "world_flags.road_salved": false,
+          "world_flags.road_salve_pot": false,
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
           "world_flags.road_loves": 0,
@@ -783,6 +798,7 @@
         "effects": {
           "world_flags.road_rested": false,
           "world_flags.road_salved": false,
+          "world_flags.road_salve_pot": false,
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
           "world_flags.road_loves": 0,
@@ -810,6 +826,7 @@
         "effects": {
           "world_flags.road_rested": false,
           "world_flags.road_salved": false,
+          "world_flags.road_salve_pot": false,
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
           "world_flags.road_loves": 0,
@@ -837,6 +854,7 @@
         "effects": {
           "world_flags.road_rested": false,
           "world_flags.road_salved": false,
+          "world_flags.road_salve_pot": false,
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
           "world_flags.road_loves": 0,
@@ -864,6 +882,7 @@
         "effects": {
           "world_flags.road_rested": false,
           "world_flags.road_salved": false,
+          "world_flags.road_salve_pot": false,
           "world_flags.road_worked": false,
           "world_flags.road_fought": false,
           "world_flags.road_loves": 0,

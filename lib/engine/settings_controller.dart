@@ -37,6 +37,13 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> learnedToFight() async {
+    if (settings.knowsFighting) return;
+    settings.knowsFighting = true;
+    await SaveManager.saveSettings(settings);
+    notifyListeners();
+  }
+
   Future<void> setMusicVolume(double value) async {
     settings.musicVolume = value;
     Audio.setMusicVolume(value);

@@ -43,6 +43,10 @@ const _c = Rarity.common, _f = Rarity.fine, _r = Rarity.rare;
 const _l = Rarity.legendary;
 
 class Items {
+  /// The one thing that gets used up: health back, in a fight or out.
+  static const salve = 'Pot of Comfrey Salve';
+  static const salveHeals = 30;
+
   static const all = <Item>[
     // Weapons
     Item('Iron Sword', _w, _c, 'Plain, straight, and yours.', damage: 1),
@@ -136,6 +140,8 @@ class Items {
         'The last working thing from the Sun Temple door. What it closes stays closed.',
         damage: 2, defense: 3),
     // Keepsakes
+    Item(salve, _k, _c,
+        'It smells of ditches and works like a prayer. Gives back 30 health and stops bleeding, in a fight or out of one. One pot, one use.'),
     Item("Orin's Hemmed White Band", _k, _r,
         'A medic\'s armband, hemmed by hand. It means: this one is to be told.'),
     Item('Worn Waterskin', _k, _c,

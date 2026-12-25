@@ -30,35 +30,35 @@ is ticked when the fix is committed.
 
 ## Fighters and animation
 
-- [ ] **A1. Five frames.** Stand, breathe, wind-up, strike, hurt. Attacks
+- [x] **A1. Five frames.** Stand, breathe, wind-up, strike, hurt. Attacks
       snap between poses, and nobody steps, recovers, blocks or falls.
-- [ ] **A2. A beaten hero is a rotated picture;** a beaten enemy sinks
+- [x] **A2. A beaten hero is a rotated picture;** a beaten enemy sinks
       through the floor.
-- [ ] **A3. The hero is not the hero.** Gender, build, armour and shield are
+- [x] **A3. The hero is not the hero.** Gender, build, armour and shield are
       not drawn. A male hero has long hair; an orc is a green human.
-- [ ] **A4. Fighters are small and flat** against detailed backdrops: 32
+- [x] **A4. Fighters are small and flat** against detailed backdrops: 32
       pixels tall, two shades, no shadow on the ground.
-- [ ] **A5. 8,000 lines of generated sprite text** in `fighter_art.dart`.
+- [x] **A5. 8,000 lines of generated sprite text** in `fighter_art.dart`.
       Every new pose multiplies by forty bodies.
 
 ## Fighting
 
-- [ ] **F1. Three buttons, forever.** Strike, guard, flee. Guard-then-strike
+- [x] **F1. Three buttons, forever.** Strike, guard, flee. Guard-then-strike
       is the answer to nearly every fight.
-- [ ] **F2. Origin means nothing in a fight.** A vampire and a farmer fight
+- [x] **F2. Origin means nothing in a fight.** A vampire and a farmer fight
       identically.
-- [ ] **F3. Weapons are only numbers.** A dagger and an axe differ by +1.
-- [ ] **F4. Nothing carried can be used.** A pedlar sells salve; it cannot
+- [x] **F3. Weapons are only numbers.** A dagger and an axe differ by +1.
+- [x] **F4. Nothing carried can be used.** A pedlar sells salve; it cannot
       be taken into a fight.
-- [ ] **F5. Hard enemies are easy ones with more health.**
-- [ ] **F6. Nothing explains the fight.** The first one can kill you.
+- [x] **F5. Hard enemies are easy ones with more health.**
+- [x] **F6. Nothing explains the fight.** The first one can kill you.
 
 ## Effects
 
-- [ ] **E1. One slash and one spark** for every weapon and every outcome. A
+- [x] **E1. One slash and one spark** for every weapon and every outcome. A
       parry, a graze and a killing blow look alike.
-- [ ] **E2. A fight starts and ends with a cut.** No entrance, no finish.
-- [ ] **E3. The arena is a still picture.**
+- [x] **E2. A fight starts and ends with a cut.** No entrance, no finish.
+- [x] **E3. The arena is a still picture.**
 
 ## The package
 

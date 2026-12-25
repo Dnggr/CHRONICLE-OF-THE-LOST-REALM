@@ -21,6 +21,7 @@
 /// NPC's scenes never requires touching this file's structure, only
 /// adding scene JSON that reads it.
 /// ============================================================================
+library;
 
 enum NpcRole { ally, enemy, merchant, mentor, rival, wildcard }
 

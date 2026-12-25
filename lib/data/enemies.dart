@@ -53,6 +53,16 @@ class Enemy {
   final String? learnLine;
   final String? routLine;
 
+  /// Said when half its blood is gone. Having one means having a second
+  /// phase: surer blows, and plain attacks that come in twos.
+  final String? secondLine;
+
+  /// Its cleanest hits leave the hero bleeding.
+  final bool bleeds;
+
+  /// There is nothing in it to bleed.
+  final bool bloodless;
+
   const Enemy({
     required this.id,
     required this.name,
@@ -70,17 +80,17 @@ class Enemy {
     this.blankTell,
     this.learnLine,
     this.routLine,
+    this.secondLine,
+    this.bleeds = false,
+    this.bloodless = false,
   });
 }
 
 class Enemies {
   /// The hard fights: their own music, and a second phase.
-  static const bosses = {
-    'gate_patrol',
-    'palace_halberdiers',
-    'lamp_mob',
-    'legion_soldier',
-    'reckoner',
+  static final bosses = {
+    for (final e in all.values)
+      if (e.secondLine != null) e.id,
   };
 
   static const all = <String, Enemy>{
@@ -98,6 +108,7 @@ class Enemies {
       loot: "Cutpurse's Knife",
       cunning: 1,
       nature: Nature.coward,
+      bleeds: true,
       tells: {
         Intent.feint:
             'His eyes go to your purse and his knife goes somewhere else.',
@@ -120,6 +131,7 @@ class Enemies {
       loot: "Wolf-Pelt Mantle",
       cunning: 0,
       nature: Nature.beast,
+      bleeds: true,
       tells: {
         Intent.strike: 'It comes in low, at the leg.',
         Intent.heavy: 'It drops its haunches. It is going for the throat.',
@@ -198,6 +210,8 @@ class Enemies {
           'Run through by a crown gate patrol on the Salt Road, covering the escape of a courier who never learned their name',
       cunning: 2,
       nature: Nature.soldier,
+      secondLine:
+          'The bailiff drops the lantern and takes a pike himself. Now they come in pairs.',
       tells: {
         Intent.strike: 'The front pike dips and comes for your belly.',
         Intent.heavy: 'Two pikes level together. They mean to pin you.',
@@ -221,6 +235,8 @@ class Enemies {
           "Cut down by the palace halberdiers after drawing steel on the Regent-Marshal outside the dying King's chamber",
       cunning: 2,
       nature: Nature.soldier,
+      secondLine:
+          'Two are down in the doorway. The rest step over them, and stop being careful of the furniture.',
       tells: {
         Intent.heavy:
             'A halberd goes up overhead, the axe-blade turned to you.',
@@ -246,6 +262,8 @@ class Enemies {
           'Beaten to death with gate-chain in the door of the Lamp Kitchen, the night the Sun Temple\'s ground was shut',
       cunning: 0,
       nature: Nature.coward,
+      secondLine:
+          'Somebody has seen their own blood. The chains are swinging in earnest.',
       tells: {
         Intent.strike:
             'Somebody at the front swings the chain, not hard, hoping you will move.',
@@ -310,6 +328,7 @@ class Enemies {
       loot: "Blight-Hound Fang",
       cunning: 0,
       nature: Nature.beast,
+      bleeds: true,
       tells: {
         Intent.strike: 'It snaps at whatever is nearest.',
         Intent.heavy: 'It gathers itself, all four feet together.',
@@ -328,6 +347,7 @@ class Enemies {
       loot: "Raider's Sea-Axe",
       cunning: 2,
       nature: Nature.hunter,
+      bleeds: true,
       tells: {
         Intent.heavy: 'The axe swings out wide on its lanyard, building.',
         Intent.brace:
@@ -349,6 +369,9 @@ class Enemies {
       loot: "Legion Black Blade",
       cunning: 2,
       nature: Nature.zealot,
+      secondLine:
+          'The helm turns, a little, as if it has only now noticed you. It quickens.',
+      bloodless: true,
       tells: {
         Intent.strike: 'It steps in. No more to it than that.',
         Intent.heavy:
@@ -373,6 +396,9 @@ class Enemies {
       loot: "Reckoner's Ledger-Knife",
       cunning: 3,
       nature: Nature.hunter,
+      secondLine:
+          'Halla Wend puts the ledger down on the grass, open, so as to have both hands.',
+      bleeds: true,
       tells: {
         Intent.strike: 'She comes straight in, because you expected a trick.',
         Intent.heavy: 'She commits, for once. The whole arm.',

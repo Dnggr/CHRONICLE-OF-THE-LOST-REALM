@@ -55,6 +55,16 @@ class CharacterState {
     return worn ?? '';
   }
 
+  int get salves => inventory.where((i) => i == Items.salve).length;
+
+  /// Uses up a pot. Returns the health it gave back.
+  int useSalve() {
+    if (!inventory.remove(Items.salve)) return 0;
+    final before = healthCurrent;
+    healthCurrent = (healthCurrent + Items.salveHeals).clamp(0, healthMax);
+    return healthCurrent - before;
+  }
+
   /// Sum of one bonus across everything worn.
   int gear(int Function(Item) stat) =>
       equipped.values.fold(0, (sum, name) => sum + stat(Items.byName(name)));
@@ -194,6 +204,7 @@ class CharacterState {
     final inventory = <String>[
       ...archetype.startingInventory,
       ...equipmentKit.items,
+      Items.salve,
     ];
 
     final originTags = <String>[

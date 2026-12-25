@@ -1,6 +1,8 @@
 import 'dart:math';
 
+import '../data/arts.dart';
 import '../data/enemies.dart';
+import '../data/weapons.dart';
 import '../models/character_state.dart';
 import 'dice_roller.dart';
 
@@ -10,6 +12,72 @@ enum Intent { strike, heavy, brace, feint }
 
 /// What the hero did, remembered so the enemy can learn the pattern.
 enum HeroMove { strike, guard, flee }
+
+/// One thing that happened, in the order it happened. The rules decide a
+/// whole turn at once; the arena plays it back beat by beat.
+enum BeatKind {
+  /// The hero's blow, the enemy's blow.
+  heroBlow,
+  foeBlow,
+  heroGuard,
+  foeBrace,
+
+  /// The origin's art begins; any blows of it follow as [heroBlow]s.
+  art,
+  salve,
+  heroBleeds,
+  foeBleeds,
+
+  /// The enemy is off balance, or has no turn to take.
+  stagger,
+  frenzy,
+  second,
+  learned,
+  rout,
+  escape,
+  caught,
+  foeFalls,
+  heroFalls,
+}
+
+enum Outcome {
+  hit,
+  miss,
+
+  /// Swung into a set guard.
+  braced,
+
+  /// The hero's guard took some, or, against a heavy blow, nearly all.
+  guarded,
+  parried,
+}
+
+class Beat {
+  final BeatKind kind;
+  final Outcome outcome;
+
+  /// Damage, or health given back.
+  final int amount;
+  final bool crit, riposte, ofArt;
+  final Intent? intent;
+
+  /// Everything the screen shows, as it stood just after this.
+  final int heroHp, foeHp, focus, lines;
+
+  const Beat(
+    this.kind, {
+    this.outcome = Outcome.hit,
+    this.amount = 0,
+    this.crit = false,
+    this.riposte = false,
+    this.ofArt = false,
+    this.intent,
+    required this.heroHp,
+    required this.foeHp,
+    required this.focus,
+    required this.lines,
+  });
+}
 
 /// One turn-based fight. It wounds the real hero, so losing is dying.
 /// Each action is the hero's turn; unless the fight ended, the enemy
@@ -21,10 +89,15 @@ enum HeroMove { strike, guard, flee }
 /// the hero has done so far. The hero gets a [tell] each turn: a read
 /// of the enemy's body, true when shown, hidden when the enemy is
 /// too good for the hero's wits that turn.
+///
+/// Reading it well earns [focus]; three points of it buy the hero's
+/// [art], the one thing only their origin can do.
 class Battle {
   final CharacterState hero;
   final Enemy enemy;
   final Random _random;
+  final Hold weapon;
+  final Art art;
 
   int enemyHp;
   bool fled = false;
@@ -40,15 +113,23 @@ class Battle {
   bool staggered = false;
   final List<String> log = [];
 
-  /// What the last action looked like, for the screen to animate:
-  /// null = did not happen, 0 = missed, otherwise the damage.
+  /// The turn just played, in order.
+  final List<Beat> beats = [];
   int turn = 0;
-  int? lastDealt;
-  int? lastTaken;
-  bool lastCrit = false;
 
-  /// What the enemy did on the turn just played (for its animation).
-  Intent? lastIntent;
+  static const focusMax = 3;
+  int focus = 0;
+  bool get artReady => focus >= focusMax;
+
+  /// Turns left of each thing that lasts.
+  int foeBleeding = 0, heroBleeding = 0, rage = 0, stone = 0;
+  bool _slip = false;
+  bool _kneeling = false;
+  bool _arrowReady;
+  bool _usingArt = false;
+
+  /// The fight's second half: see [Enemy.secondLine].
+  bool second = false;
 
   /// The move the enemy has chosen for the coming turn.
   late Intent intent;
@@ -69,32 +150,65 @@ class Battle {
 
   Battle({required this.hero, required this.enemy, Random? random})
       : _random = random ?? Random(),
-        enemyHp = enemy.hp {
+        weapon = Hold.of(hero.equipped['weapon']),
+        art = Art.of(hero.originTags),
+        _arrowReady = Hold.of(hero.equipped['weapon']) == Hold.bow,
+        enemyHp = (enemy.hp * healthScale).round() {
     log.add(enemy.intro);
     _plan();
   }
 
+  int get enemyMax => (enemy.hp * healthScale).round();
   bool get won => enemyHp <= 0 || routed;
   bool get lost => hero.healthCurrent <= 0;
   bool get over => won || lost || fled;
 
+  /// The next strike has the gap a guard found.
+  bool get opening => _opening;
+
   /// "Halla Wend, Reckoner" is "Halla Wend" in the telling.
   String get _foe => enemy.name.split(',').first;
 
-  /// Enemy damage in data is written on a small scale; heroes have 100
-  /// health. At 1x a bandit landing every blow took a fifth of it, so no
-  /// early fight could threaten anyone. Tuned by simulating 3000 fights
-  /// per enemy. At 2x a playtester came out of a bandit fight 6 health
-  /// down; at 2.5x a bandit costs a careful fighter about 15 and a
-  /// swinger 25, a deserter a third of their blood, and the Legion or a
-  /// gate patrol kills one in five who fight them well.
-  static double damageScale = 2.5;
+  /// Enemy damage and health in data are written on a small scale; heroes
+  /// have 100 health. Tuned by playing 2000 fights per enemy (see
+  /// tool/balance.dart): long enough to earn an art, a bandit costs a
+  /// careful fighter about a tenth of their blood and a swinger a third,
+  /// and the hard fights kill people who fight them badly.
+  static double damageScale = 2.35;
+  static double healthScale = 1.45;
 
   int _d(int sides) => _random.nextInt(sides) + 1;
   int _mod(String attribute) =>
       attributeModifier(hero.attributes[attribute] ?? 10);
   int get _fighting => max(_mod('strength'), _mod('dexterity'));
   int get _insight => max(_mod('wisdom'), _mod('intelligence'));
+
+  void _beat(
+    BeatKind kind, {
+    String? line,
+    Outcome outcome = Outcome.hit,
+    int amount = 0,
+    bool crit = false,
+    bool riposte = false,
+    Intent? intent,
+  }) {
+    if (line != null) log.add(line);
+    beats.add(Beat(
+      kind,
+      outcome: outcome,
+      amount: amount,
+      crit: crit,
+      riposte: riposte,
+      ofArt: _usingArt,
+      intent: intent,
+      heroHp: hero.healthCurrent,
+      foeHp: enemyHp,
+      focus: focus,
+      lines: log.length,
+    ));
+  }
+
+  void _gain(int points) => focus = min(focusMax, focus + points);
 
   /// Hit on d20 + 2 (the hero is armed and has done this before) + the
   /// better of strength/dexterity. A guard taken last turn gives +4: you
@@ -112,39 +226,83 @@ class Battle {
         (intent == Intent.heavy ? 2 : 0);
     final opened = _opening;
     _opening = false;
-    final defense =
-        enemy.defense + (intent == Intent.brace ? 4 : 0) - (frenzied ? 2 : 0);
+    final sure = _arrowReady || _kneeling;
+    final arrow = _arrowReady;
+    _arrowReady = false;
+    _kneeling = false;
+    // An axe hooks a guard aside; light goes round it.
+    final braced = intent == Intent.brace &&
+        !const {Hold.axe, Hold.billhook, Hold.wand}.contains(weapon);
+    final defense = enemy.defense + (braced ? 4 : 0) - (frenzied ? 2 : 0);
+    final sharp = roll >= (weapon == Hold.dagger ? 18 : 20);
     var missed = false;
-    if (roll == 20 || total >= defense) {
+    if (sharp || sure || total >= defense) {
       // A riposte: the hero watched the last blow come and knows where
       // the gap is. It hits harder, not only more surely.
-      final riposte = opened ? 3 : 0;
-      final honed = hero.inventory.any((i) => i.endsWith('Whetstone')) ? 1 : 0;
-      var damage = max(1,
-          _d(8) + 2 + _fighting + hero.gear((i) => i.damage) + riposte + honed);
-      if (roll == 20) damage *= 2;
-      lastCrit = roll == 20;
-      enemyHp = max(0, enemyHp - damage);
-      lastDealt = damage;
-      log.add(roll == 20
-          ? 'A clean opening. You hit for $damage.'
-          : opened
-              ? 'You go through the gap you saw. $damage.'
-              : intent == Intent.heavy
-                  ? 'You cut in under the wind-up for $damage.'
-                  : 'You strike for $damage.');
+      final blade = weapon == Hold.sword || weapon == Hold.falchion;
+      final riposte = opened ? (blade ? 6 : 3) : 0;
+      var damage = _damage() + riposte;
+      if (sharp) damage *= 2;
+      _wound(damage);
+      if (sharp || opened || intent == Intent.feint) _gain(1);
+      _beat(BeatKind.heroBlow,
+          amount: damage,
+          crit: sharp,
+          riposte: opened,
+          intent: intent,
+          line: sharp
+              ? 'A clean opening. You hit for $damage.'
+              : arrow
+                  ? 'The first arrow goes where you were looking. $damage.'
+                  : opened
+                      ? 'You go through the gap you saw. $damage.'
+                      : intent == Intent.heavy
+                          ? 'You cut in under the wind-up for $damage.'
+                          : intent == Intent.feint
+                              ? 'You go straight through the trick. $damage.'
+                              : 'You strike for $damage.');
+      if (enemyHp > 0) {
+        if (sharp && weapon == Hold.dagger) _bleedFoe(3);
+        if (weapon == Hold.club && _d(4) == 1) {
+          staggered = true;
+          _beat(BeatKind.stagger, line: '$_foe is rocked by it.');
+        }
+      }
     } else {
       missed = true;
-      lastDealt = 0;
-      log.add(intent == Intent.brace
-          ? 'You swing into a set guard ($total against $defense). Nothing.'
-          : 'You swing ($total against $defense) and miss.');
+      _beat(BeatKind.heroBlow,
+          outcome: braced ? Outcome.braced : Outcome.miss,
+          intent: intent,
+          line: braced
+              ? 'You swing into a set guard ($total against $defense). Nothing.'
+              : 'You swing ($total against $defense) and miss.');
     }
+    if (!_ended()) _enemyTurn(heroStruck: true, heroMissed: missed);
+  }
+
+  int _damage() => max(
+      1,
+      _d(8) +
+          2 +
+          _fighting +
+          hero.gear((i) => i.damage) +
+          (rage > 0 ? 4 : 0) +
+          (hero.inventory.any((i) => i.endsWith('Whetstone')) ? 1 : 0));
+
+  void _wound(int damage) => enemyHp = max(0, enemyHp - damage);
+
+  void _bleedFoe(int turns) {
+    if (enemy.bloodless) return;
+    foeBleeding = max(foeBleeding, turns);
+  }
+
+  /// Down, or running: true when the enemy has no turn to take.
+  bool _ended() {
     if (enemyHp <= 0) {
-      log.add('$_foe goes down.');
-    } else if (!_breaks()) {
-      _enemyTurn(heroStruck: true, heroMissed: missed);
+      _beat(BeatKind.foeFalls, line: '$_foe goes down.');
+      return true;
     }
+    return _breaks();
   }
 
   /// Halves the next blow and sets up the next strike. Wasted on a feint.
@@ -153,7 +311,8 @@ class Battle {
     _begin(HeroMove.guard);
     _guarding = true;
     _opening = true;
-    log.add('You give ground and watch for an opening.');
+    _beat(BeatKind.heroGuard,
+        line: 'You give ground and watch for an opening.');
     _enemyTurn(heroStruck: false, heroMissed: false);
   }
 
@@ -164,36 +323,129 @@ class Battle {
     final bonus = intent == Intent.brace ? 4 : 0;
     if (_d(20) + _mod('dexterity') + bonus >= 5 + enemy.attack) {
       fled = true;
-      log.add('You break away and run.');
+      _beat(BeatKind.escape, line: 'You break away and run.');
     } else {
-      log.add('You turn to run. It was waiting for that.');
+      _beat(BeatKind.caught, line: 'You turn to run. It was waiting for that.');
       _enemyTurn(heroStruck: false, heroMissed: false);
     }
   }
 
-  void _begin(HeroMove move) {
+  /// A pot of salve costs the turn, taken half behind a guard.
+  void salve() {
+    if (over || hero.salves == 0) return;
+    _begin(null);
+    final healed = hero.useSalve();
+    heroBleeding = 0;
+    _beat(BeatKind.salve,
+        amount: healed,
+        line: 'You get the lid off with your teeth. $healed health back.');
+    _guarding = true;
+    _enemyTurn(heroStruck: false, heroMissed: false);
+  }
+
+  /// The origin's own move. Never misses; the elf's three may.
+  void useArt() {
+    if (over || !artReady) return;
+    _begin(null);
+    focus = 0;
+    _usingArt = true;
+    _opening = false;
+    final power = _damage();
+    var loses = false;
+
+    void hit(int damage, String line) {
+      _wound(damage);
+      _beat(BeatKind.heroBlow, amount: damage, intent: intent, line: line);
+    }
+
+    _beat(BeatKind.art, line: '${art.label}.');
+    switch (art) {
+      case Art.wanderer:
+        hit(power + 4, 'You were never where it was looking. ${power + 4}.');
+        _slip = true;
+      case Art.civilian:
+        final missing = hero.healthMax - hero.healthCurrent;
+        final damage = power + 3 + missing ~/ 8;
+        hit(damage, 'You have had worse winters than this. $damage.');
+        hero.healthCurrent = min(hero.healthMax, hero.healthCurrent + 12);
+        _beat(BeatKind.salve, amount: 12, line: 'You are still here. 12 back.');
+      case Art.royalHeir:
+        hit(max(1, power ~/ 2),
+            'You say one word, in the voice you were raised to. $_foe obeys it before thinking.');
+        loses = true;
+        _kneeling = true;
+        _opening = true;
+      case Art.elf:
+        for (var i = 0; i < 3 && enemyHp > 0; i++) {
+          if (_d(20) + 5 + _fighting + hero.gear((i) => i.hit) >=
+              enemy.defense) {
+            final damage = max(2, (_damage() * 0.62).round());
+            hit(damage, '${const ['One', 'Two', 'Three'][i]}. $damage.');
+          } else {
+            _beat(BeatKind.heroBlow, outcome: Outcome.miss, intent: intent);
+          }
+        }
+      case Art.dwarf:
+        hit(power + 3, 'You hit it the way you would hit rock. ${power + 3}.');
+        stone = 2;
+      case Art.vampire:
+        final damage = power + 3;
+        hit(damage, 'You open the wound and do not look away. $damage.');
+        final drunk = min(damage, hero.healthMax - hero.healthCurrent);
+        hero.healthCurrent += drunk;
+        _beat(BeatKind.salve,
+            amount: drunk,
+            line: 'It tastes of iron and other people\'s years. $drunk back.');
+      case Art.mercenary:
+        hit(power, 'Dirt in the eyes, then the blade. $power.');
+        _bleedFoe(4);
+        loses = true;
+      case Art.orc:
+        rage = 4;
+        hit(power, 'You tell it the names of your dead, loudly. $power.');
+      case Art.demon:
+        final damage = power + 8;
+        hit(damage, 'What lives behind your eyes puts a hand out. $damage.');
+        foeBleeding = max(foeBleeding, 2);
+        hero.healthCurrent = max(1, hero.healthCurrent - 6);
+        _beat(BeatKind.heroBleeds, amount: 6);
+    }
+    _usingArt = false;
+    if (_ended()) return;
+    if (loses) {
+      staggered = true;
+      _beat(BeatKind.stagger, line: '$_foe has lost its turn.');
+      _close();
+    } else {
+      _enemyTurn(heroStruck: true, heroMissed: false);
+    }
+  }
+
+  void _begin(HeroMove? move) {
     turn++;
-    lastDealt = null;
-    lastTaken = null;
-    lastCrit = false;
-    lastIntent = intent;
+    beats.clear();
     _guessed = _guess != null && _guess == move;
-    _history.add(move);
+    if (move != null) _history.add(move);
   }
 
   /// A coward with a third of his blood left stops being paid enough.
   bool _breaks() {
     if (enemy.nature != Nature.coward) return false;
-    if (enemyHp * 3 > enemy.hp || _d(20) > 9) return false;
+    if (enemyHp * 3 > enemyMax || _d(20) > 9) return false;
     routed = true;
-    log.add(enemy.routLine ?? '$_foe breaks and runs.');
+    _beat(BeatKind.rout, line: enemy.routLine ?? '$_foe breaks and runs.');
     return true;
   }
 
   void _enemyTurn({required bool heroStruck, required bool heroMissed}) {
     final move = intent;
-    var attackBonus = enemy.attack + (frenzied ? 2 : 0);
-    var scale = 1.0;
+    final twice = second && move == Intent.strike;
+    var attackBonus = enemy.attack +
+        (frenzied ? 2 : 0) +
+        (second ? 1 : 0) -
+        (rage > 0 ? 3 : 0) -
+        (staggered ? 4 : 0);
+    var scale = twice ? 0.62 : 1.0;
     var ignoresGuard = false;
     var attacks = true;
 
@@ -203,17 +455,24 @@ class Battle {
       case Intent.heavy:
         attackBonus += 2;
         scale = 1.75;
+        // Held off at the length of the shaft.
+        if (heroStruck &&
+            !heroMissed &&
+            (weapon == Hold.spear || weapon == Hold.halberd)) {
+          scale = 0.9;
+        }
       case Intent.brace:
         // A set guard only bites when something runs onto it.
-        if (heroStruck && heroMissed) {
+        if (heroStruck && heroMissed && !weapon.ranged) {
           attackBonus += 3;
           log.add('$_foe was waiting behind that guard.');
         } else {
           attacks = false;
-          lastTaken = null;
-          log.add(heroStruck
-              ? '$_foe gives a step and stays set.'
-              : 'You circle each other. Nothing is spent.');
+          _beat(BeatKind.foeBrace,
+              intent: move,
+              line: heroStruck
+                  ? '$_foe gives a step and stays set.'
+                  : 'You circle each other. Nothing is spent.');
         }
       case Intent.feint:
         if (_guarding) {
@@ -228,61 +487,141 @@ class Battle {
     }
 
     if (attacks) {
-      final guarded = _guarding && !ignoresGuard;
-      final total = _d(20) + attackBonus;
-      final defense = 12 +
-          _mod('dexterity') +
-          hero.gear((i) => i.defense) +
-          (guarded ? 3 : 0);
-      if (total >= defense) {
-        var damage = enemy.minDamage +
-            _random.nextInt(enemy.maxDamage - enemy.minDamage + 1);
-        damage = (damage * scale * damageScale).round();
-        // A guard set for a heavy blow is a parry: the hero saw it
-        // coming from the shoulder. Any other guard only softens.
-        if (guarded) {
-          damage =
-              move == Intent.heavy ? (damage / 4).ceil() : (damage / 2).ceil();
-        }
-        damage = max(1, damage);
-        if (guarded && move == Intent.heavy) staggered = true;
-        hero.healthCurrent = max(0, hero.healthCurrent - damage);
-        lastTaken = damage;
-        log.add(switch (move) {
-          Intent.heavy => guarded
-              ? 'The big blow lands on your guard. $damage gets through.'
-              : '$_foe puts everything into it. $damage.',
-          Intent.feint when !_guarding =>
-            'The feint finds you ready. It only clips you for $damage.',
-          _ => '$_foe hits you for $damage.',
-        });
-      } else {
-        lastTaken = 0;
-        log.add(move == Intent.heavy
-            ? 'The big blow goes past you and takes $_foe with it.'
-            : '$_foe attacks and you turn it aside.');
-        // A missed heavy blow leaves the enemy open and off balance.
-        if (move == Intent.heavy) {
-          _opening = true;
-          staggered = true;
-        }
+      for (var i = 0; i < (twice ? 2 : 1) && !lost; i++) {
+        _foeBlow(move, attackBonus, scale, ignoresGuard, again: i > 0);
       }
     }
     _guarding = false;
 
     if (lost) {
-      log.add('You fall.');
+      _beat(BeatKind.heroFalls, line: 'You fall.');
       return;
     }
     if (_guessed) {
       outguessed++;
       if (outguessed == 2) {
-        log.add(enemy.learnLine ?? '$_foe has your rhythm now. Change it.');
+        _beat(BeatKind.learned,
+            line: enemy.learnLine ?? '$_foe has your rhythm now. Change it.');
       }
     }
-    if (!frenzied && enemy.nature == Nature.beast && enemyHp * 3 <= enemy.hp) {
+    _close();
+  }
+
+  void _foeBlow(Intent move, int attackBonus, double scale, bool ignoresGuard,
+      {required bool again}) {
+    final guarded = _guarding && !ignoresGuard;
+    final roll = _d(20);
+    final total = roll + attackBonus;
+    final defense = 12 +
+        _mod('dexterity') +
+        hero.gear((i) => i.defense) +
+        (guarded ? 3 : 0);
+    if (_slip || total < defense) {
+      final slipped = _slip;
+      _slip = false;
+      // A missed heavy blow leaves the enemy open and off balance.
+      if (move == Intent.heavy) {
+        _opening = true;
+        staggered = true;
+      }
+      if (guarded) _gain(1);
+      _beat(BeatKind.foeBlow,
+          outcome: guarded ? Outcome.guarded : Outcome.miss,
+          intent: move,
+          line: slipped
+              ? 'It cuts the air where you were.'
+              : move == Intent.heavy
+                  ? 'The big blow goes past you and takes $_foe with it.'
+                  : again
+                      ? 'The second one you see coming.'
+                      : '$_foe attacks and you turn it aside.');
+      return;
+    }
+    var damage = enemy.minDamage +
+        _random.nextInt(enemy.maxDamage - enemy.minDamage + 1);
+    damage = (damage * scale * damageScale).round();
+    // A guard set for a heavy blow is a parry: the hero saw it
+    // coming from the shoulder. Any other guard only softens.
+    final parried = guarded && move == Intent.heavy;
+    if (guarded) {
+      damage = (damage /
+              (parried
+                  ? 4
+                  : weapon == Hold.staff
+                      ? 3
+                      : 2))
+          .ceil();
+    }
+    final stony = stone > 0;
+    if (stony) {
+      damage = (damage / 4).ceil();
+      stone--;
+    }
+    damage = max(1, damage);
+    if (parried) staggered = true;
+    if (guarded) _gain(parried ? 2 : 1);
+    hero.healthCurrent = max(0, hero.healthCurrent - damage);
+    // Cleanest hits only: a heavy blow, or a trick that worked.
+    final opened = enemy.bleeds &&
+        !guarded &&
+        !stony &&
+        (move == Intent.heavy || ignoresGuard || roll == 20);
+    if (opened && !lost) heroBleeding = 3;
+    _beat(BeatKind.foeBlow,
+        amount: damage,
+        outcome: parried
+            ? Outcome.parried
+            : guarded || stony
+                ? Outcome.guarded
+                : Outcome.hit,
+        intent: move,
+        line: stony
+            ? 'It finds you, and finds stone. $damage.'
+            : switch (move) {
+                Intent.heavy => parried
+                    ? 'You turn the big blow. $damage gets through.'
+                    : '$_foe puts everything into it. $damage.',
+                Intent.feint when !_guarding =>
+                  'The feint finds you ready. It only clips you for $damage.',
+                _ => again
+                    ? 'And again, before you are set. $damage.'
+                    : '$_foe hits you for $damage.',
+              });
+  }
+
+  /// The end of a turn: wounds run, moods change, the enemy thinks.
+  void _close() {
+    if (foeBleeding > 0) {
+      foeBleeding--;
+      _wound(2);
+      _beat(BeatKind.foeBleeds, amount: 2);
+      if (enemyHp <= 0) {
+        _beat(BeatKind.foeFalls,
+            line: '$_foe looks down at the wound, and goes down after it.');
+        return;
+      }
+    }
+    if (heroBleeding > 0) {
+      // Running blood weakens; it never finishes anyone.
+      final loss = min(3, hero.healthCurrent - 1);
+      heroBleeding--;
+      if (loss > 0) {
+        hero.healthCurrent -= loss;
+        _beat(BeatKind.heroBleeds,
+            amount: loss,
+            line: heroBleeding == 0 ? 'The bleeding slows, and stops.' : null);
+      }
+    }
+    if (rage > 0) rage--;
+    if (!frenzied && enemy.nature == Nature.beast && enemyHp * 3 <= enemyMax) {
       frenzied = true;
-      log.add('$_foe is past caution now. Faster, and wide open.');
+      _beat(BeatKind.frenzy,
+          line: '$_foe is past caution now. Faster, and wide open.');
+    }
+    if (!second && enemy.secondLine != null && enemyHp * 2 <= enemyMax) {
+      second = true;
+      staggered = false;
+      _beat(BeatKind.second, line: enemy.secondLine);
     }
     _plan();
   }
@@ -323,9 +662,11 @@ class Battle {
       staggered = false;
       intent = Intent.strike;
       intentRead = true;
+      offBalance = true;
       tell = _staggerTell;
       return;
     }
+    offBalance = false;
     if (frenzied) {
       intent = _d(4) == 1 ? Intent.heavy : Intent.strike;
     } else {
@@ -361,8 +702,10 @@ class Battle {
         : (enemy.blankTell ?? 'You cannot read what comes next.');
   }
 
-  static const _staggerTell =
-      'Off balance from that swing, guard wide open. Now.';
+  /// The coming turn is one it takes off balance.
+  bool offBalance = false;
+
+  static const _staggerTell = 'Off balance from that, guard wide open. Now.';
 
   static const _defaultTells = {
     Intent.strike: 'Weight forward. A plain attack is coming.',

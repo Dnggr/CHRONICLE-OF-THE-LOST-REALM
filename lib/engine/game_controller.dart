@@ -442,7 +442,8 @@ class GameController extends ChangeNotifier {
           difficultyClass: choice.difficultyClass!,
         );
         lastCheckResult = result;
-        Audio.later(const Duration(milliseconds: 220),
+        Audio.play(Sfx.dice);
+        Audio.later(const Duration(milliseconds: 520),
             result.success ? Sfx.success : Sfx.fail);
         nextSceneId = result.success
             ? choice.outcomeSuccessNode
@@ -518,7 +519,8 @@ class GameController extends ChangeNotifier {
     final repBefore = before.reputation.entries
         .fold<int>(0, (a, e) => a + e.value * (e.key == 'infamy' ? -1 : 1));
     final arc = currentScene?.arcId;
-    if (arc != null && arc != arcBefore && arc.startsWith('event')) {
+    if (currentScene?.nodeType == StoryNodeType.worldEvent &&
+        arc != arcBefore) {
       Audio.later(beat, Sfx.arc);
     } else if (hearts is num &&
         hearts > (heartsBefore is num ? heartsBefore : 0)) {

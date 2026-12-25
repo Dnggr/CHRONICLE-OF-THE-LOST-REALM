@@ -1344,3 +1344,21 @@ versions were offered; they chose only the current one) and pictures.
   new one of character creation (`docs/screenshots/creation.png`).
 - Open: the combat sprite of the hero does not follow the gender choice
   (a male hero is drawn with long hair).
+
+## 2026-12-25 — Audit of the whole game; the sound rebuilt
+
+The user asked for the weaknesses to be listed and fixed one at a time
+(music, sound effects, characters, effects, fighting, animation) until the
+game is a complete package, pushing each finished task to `main`, with the
+APK in the README at the end.
+- The audit is `docs/weaknesses.md`; items are ticked as they are fixed.
+- Sound direction changed from chiptune to acoustic: lute, harp, strings,
+  horns, choir, drums, all synthesised by `tool/synth.py` and scored in
+  `tool/make_audio.py` (numpy + ffmpeg). The old themes are kept and
+  re-orchestrated. New tracks: boss, elegy, court, love. New: ambience
+  loops. `tool/check_audio.py` measures tuning, attack, clipping and loop
+  seams, because nobody could listen during this work.
+- `lib/engine/audio.dart` preloads every effect (SoundPool), cross-fades
+  music, never takes audio focus from itself, and pauses in the background.
+  `lib/engine/score.dart` picks music and ambience by scene id.
+- Open: nobody has listened to it on a phone yet.

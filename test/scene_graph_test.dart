@@ -74,7 +74,8 @@ void main() {
           problems.add('$id: choice ${c['id']} condition "$condition"');
         }
         if (c['battle'] != null && !Enemies.all.containsKey(c['battle'])) {
-          problems.add('$id: choice ${c['id']} fights unknown "${c['battle']}"');
+          problems
+              .add('$id: choice ${c['id']} fights unknown "${c['battle']}"');
         }
         if (c['requiredAttribute'] != null && c['outcomeFailNode'] == null) {
           problems.add('$id: choice ${c['id']} has a check but no fail node');

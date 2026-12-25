@@ -21,9 +21,14 @@ void main() {
         equipmentKit: EquipmentKits.all.first,
         baseAttributes: {
           for (final a in [
-            'strength', 'dexterity', 'intelligence',
-            'wisdom', 'charisma', 'constitution',
-          ]) a: 10,
+            'strength',
+            'dexterity',
+            'intelligence',
+            'wisdom',
+            'charisma',
+            'constitution',
+          ])
+            a: 10,
         },
       );
 

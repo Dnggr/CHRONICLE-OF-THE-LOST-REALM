@@ -18,8 +18,8 @@ void main() {
       const fights = 600;
       for (var seed = 0; seed < fights; seed++) {
         final hero = CharacterState(name: 'x');
-        final fight =
-            Battle(hero: hero, enemy: Enemies.all[enemy]!, random: Random(seed));
+        final fight = Battle(
+            hero: hero, enemy: Enemies.all[enemy]!, random: Random(seed));
         for (var turn = 0; !fight.over && turn < 200; turn++) {
           play(fight, turn);
         }
@@ -62,8 +62,8 @@ void main() {
       var learned = 0;
       for (var seed = 0; seed < 100; seed++) {
         final fight = Battle(
-            hero: CharacterState(
-                name: 'x', healthMax: 9999, healthCurrent: 9999),
+            hero:
+                CharacterState(name: 'x', healthMax: 9999, healthCurrent: 9999),
             enemy: Enemies.all['reckoner']!,
             random: Random(seed));
         for (var turn = 0; !fight.over && turn < 12; turn++) {
@@ -197,8 +197,8 @@ void main() {
     test('memory survives a save and load', () {
       final hero = CharacterState(name: 'Hero', healthCurrent: 30);
       NpcMind.observe(hero, WorldHistory(), scene('farm_a'), talk);
-      final loaded = CharacterState.fromJson(
-          Map<String, dynamic>.from(hero.toJson()));
+      final loaded =
+          CharacterState.fromJson(Map<String, dynamic>.from(hero.toJson()));
       expect(loaded.npcMemory['Mira']!['said'], contains('wounded'));
       expect(loaded.steps, hero.steps);
     });

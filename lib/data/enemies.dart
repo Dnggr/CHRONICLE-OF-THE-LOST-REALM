@@ -74,6 +74,15 @@ class Enemy {
 }
 
 class Enemies {
+  /// The hard fights: their own music, and a second phase.
+  static const bosses = {
+    'gate_patrol',
+    'palace_halberdiers',
+    'lamp_mob',
+    'legion_soldier',
+    'reckoner',
+  };
+
   static const all = <String, Enemy>{
     'cutpurse': Enemy(
       id: 'cutpurse',

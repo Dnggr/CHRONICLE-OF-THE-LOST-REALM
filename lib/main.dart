@@ -4,13 +4,16 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
+import 'data/enemies.dart';
 import 'data/scene_repository.dart';
 import 'engine/audio.dart';
 import 'engine/game_controller.dart';
 import 'engine/save_manager.dart';
+import 'engine/score.dart';
 import 'engine/settings_controller.dart';
 import 'ui/screens/character_creation_screen.dart';
 import 'ui/screens/main_menu_screen.dart';
+import 'ui/pictures.dart';
 import 'ui/pixel.dart';
 import 'ui/screens/scene_screen.dart';
 
@@ -153,6 +156,7 @@ class _AppRoot extends StatelessWidget {
         }
 
         Audio.music(_trackFor(controller));
+        Audio.ambience(_airFor(controller));
 
         return AnimatedSwitcher(
           duration: const Duration(milliseconds: 260),
@@ -167,30 +171,32 @@ class _AppRoot extends StatelessWidget {
   }
 }
 
-/// The music for where the player is: the menu theme before a run, the
-/// battle theme in a fight, nothing over a death, and in the story a
-/// track by place: dread for the Legion, the Demon Lord and the dragon,
-/// the hearth theme at the crossroads and with the people you love, and
-/// the road theme everywhere else.
-Track? _trackFor(GameController c) {
+/// The music for where the player is: the menu theme before a run, a
+/// fight's own theme in a fight, a lament over a death, and in the story
+/// whatever suits the scene (lib/engine/score.dart).
+Track _trackFor(GameController c) {
+  if (c.isDead) return Track.elegy;
   if (c.screen != AppScreen.playing) return Track.menu;
-  if (c.isDead) return null;
-  if (c.battle != null) return Track.battle;
-  final arc = c.currentScene?.arcId ?? '';
-  final id = c.currentScene?.sceneId ?? '';
-  if (arc.startsWith('event7') ||
-      arc.startsWith('event8') ||
-      arc.contains('dragon') ||
-      id.startsWith('dragon')) {
-    return Track.dread;
+  final battle = c.battle;
+  if (battle != null) {
+    return Enemies.bosses.contains(battle.enemy.id) ? Track.boss : Track.battle;
   }
-  if (arc.startsWith('road_') ||
-      id.startsWith('love_') ||
-      id.startsWith('harem') ||
-      arc.contains('love') ||
-      arc.contains('harem') ||
-      arc.startsWith('epilogue')) {
-    return Track.hearth;
+  final scene = c.currentScene;
+  return trackFor(scene?.sceneId ?? '', scene?.arcId ?? '');
+}
+
+/// The menu has only its music; the story has the air of the place, and
+/// a fight keeps it.
+Air? _airFor(GameController c) {
+  if (c.isDead) return Air.wind;
+  if (c.screen != AppScreen.playing) return null;
+  var weather = Weather.none;
+  for (final entry in c.sceneLog.reversed) {
+    final falling = Pictures.all[entry.sceneId];
+    if (falling != null) {
+      weather = falling;
+      break;
+    }
   }
-  return Track.road;
+  return airFor(c.currentScene?.sceneId ?? '', weather);
 }

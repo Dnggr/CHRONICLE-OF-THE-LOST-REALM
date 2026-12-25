@@ -73,14 +73,14 @@ class _BattleScreenState extends State<BattleScreen>
     } else if (dealt == null) {
       Audio.play(Sfx.guard);
     } else {
-      Audio.play(Sfx.swing, volume: 0.8);
+      Audio.play(Sfx.swingBlade, volume: 0.8);
       Audio.later(
           heroBeat,
           dealt == 0
-              ? Sfx.miss
+              ? Sfx.swingLight
               : battle.lastCrit
                   ? Sfx.crit
-                  : Sfx.hit);
+                  : Sfx.hitBlade);
     }
     if (taken != null) {
       Audio.later(
@@ -89,7 +89,7 @@ class _BattleScreenState extends State<BattleScreen>
               ? Sfx.clang
               : battle.lastIntent == Intent.heavy
                   ? Sfx.heavy
-                  : Sfx.hurt);
+                  : Sfx.mHurt);
     }
     if (battle.won) {
       Audio.later(const Duration(milliseconds: 800), Sfx.victory);

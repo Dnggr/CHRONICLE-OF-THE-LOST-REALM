@@ -28,6 +28,7 @@ flutter:
     - assets/scenes/
     - assets/images/illustrations/
     - assets/images/portraits/
+    - assets/audio/ambience/
     - assets/audio/music/
     - assets/audio/sfx/
     # Bundled so text is right on first launch with no signal; the

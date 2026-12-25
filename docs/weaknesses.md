@@ -1,0 +1,73 @@
+# What is weak, and what was done about it
+
+Audit of v1.13.0, written 2026-12-25 from the code, the shipped assets and
+the store-facing package. Ordered by how much a player feels it. Each entry
+is ticked when the fix is committed.
+
+## Sound
+
+- [x] **S1. Effects can silence the music on Android.** Every `AudioPlayer`
+      asks the phone for audio focus, so a tap or a hit takes focus from
+      the music player. No `AudioContext` was ever set.
+- [x] **S2. Effects start late.** Every sound re-opens its file in the full
+      media player on every play. A hit must land on its frame.
+- [x] **S3. One sample per action.** Every sword, axe, bow, wand, fist, wolf
+      and pikeman makes the same `swing` and `hit`. Repeats are identical.
+- [x] **S4. Effects are console bleeps.** 22 kHz square waves next to
+      painted scenes and book prose. Steel, wood, flesh and breath have no
+      sound of their own; nobody in a fight has a voice.
+- [x] **S5. Music is thin.** Five mono chiptune loops, no room around them,
+      one instrument carrying each tune. No music for a hard fight, for a
+      death, for the court or for a love scene: death is silence.
+- [x] **S6. Tracks cut.** Changing track stops one and starts another on
+      the same player. Nothing fades.
+- [x] **S7. The game keeps playing in your pocket.** Nothing pauses audio
+      when the app goes to the background.
+- [x] **S8. Places have no air.** Rain, fire and wind are drawn, not heard.
+- [x] **S9. The Legion's music never played.** Scoring matched arc ids
+      starting `event7`; the arcs are named `arc7_...` and most scenes have
+      none. The "new chapter" sound was dead for the same reason.
+
+## Fighters and animation
+
+- [ ] **A1. Five frames.** Stand, breathe, wind-up, strike, hurt. Attacks
+      snap between poses, and nobody steps, recovers, blocks or falls.
+- [ ] **A2. A beaten hero is a rotated picture;** a beaten enemy sinks
+      through the floor.
+- [ ] **A3. The hero is not the hero.** Gender, build, armour and shield are
+      not drawn. A male hero has long hair; an orc is a green human.
+- [ ] **A4. Fighters are small and flat** against detailed backdrops: 32
+      pixels tall, two shades, no shadow on the ground.
+- [ ] **A5. 8,000 lines of generated sprite text** in `fighter_art.dart`.
+      Every new pose multiplies by forty bodies.
+
+## Fighting
+
+- [ ] **F1. Three buttons, forever.** Strike, guard, flee. Guard-then-strike
+      is the answer to nearly every fight.
+- [ ] **F2. Origin means nothing in a fight.** A vampire and a farmer fight
+      identically.
+- [ ] **F3. Weapons are only numbers.** A dagger and an axe differ by +1.
+- [ ] **F4. Nothing carried can be used.** A pedlar sells salve; it cannot
+      be taken into a fight.
+- [ ] **F5. Hard enemies are easy ones with more health.**
+- [ ] **F6. Nothing explains the fight.** The first one can kill you.
+
+## Effects
+
+- [ ] **E1. One slash and one spark** for every weapon and every outcome. A
+      parry, a graze and a killing blow look alike.
+- [ ] **E2. A fight starts and ends with a cut.** No entrance, no finish.
+- [ ] **E3. The arena is a still picture.**
+
+## The package
+
+- [ ] **P1. The app icon is Flutter's blue logo** and the app is called
+      `lost_realm` on the phone. The launch screen is blank white.
+- [ ] **P2. Surviving is punished.** An ending has no way out: the hero is
+      never written into the Chronicle, the next hero inherits nothing from
+      them, and "New" throws them away.
+- [ ] **P3. `com.example.lost_realm`** is a placeholder id that no store
+      accepts, and the APK is signed with whichever debug key the building
+      machine had, so an update from another machine will not install.
+- [ ] **P4. The app asks for internet access it does not use.**

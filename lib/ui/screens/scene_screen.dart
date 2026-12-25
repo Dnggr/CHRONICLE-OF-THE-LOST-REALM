@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../../engine/audio.dart';
 import '../../engine/game_controller.dart';
 import '../../engine/settings_controller.dart';
 import '../../models/scene_log_entry.dart';
@@ -129,6 +130,7 @@ class _SceneScreenState extends State<SceneScreen> {
     final beats = beatsOf(entry.narrative);
     if (entry.beatsShown >= beats.length) return;
     HapticFeedback.selectionClick();
+    Audio.play(Sfx.page, volume: 0.45);
     setState(
         () => entry.beatsShown = all ? beats.length : entry.beatsShown + 1);
     if (!all) _arriving(beats[entry.beatsShown - 1]);

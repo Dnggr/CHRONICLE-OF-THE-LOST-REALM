@@ -131,3 +131,29 @@ Found on 2026-12-25 by reading the main line, counting every scene
   price.
 - C5: past six choices the rest fold behind "Look around".
 - L1: eight page themes, each tested for contrast.
+
+# Third pass: play-testing v1.15.0
+
+Found by simulating 5,400 lives, by a robot that taps through the real app on
+three phone sizes (`test/life_test.dart`), and by asking the scene files what
+nothing leads to and what nothing remembers. Written 2026-12-25.
+
+- [x] **T1. A fight can throw on a small phone.** The damage numbers were
+      kept inside the arena with a clamp that is illegal when the arena is
+      lower than the number is tall.
+- [x] **T2. The arena disappears.** At 320x568 with 140% print the fight had
+      under 27 pixels left to be seen in. The bars, the lines of text and the
+      buttons now give way first; it has 120.
+- [ ] **T3. 93 written scenes nobody can reach** (6,355 words). The whole
+      morning a Civilian leaves home and the fight for Aldenmoor's fields;
+      Saoirse's past and the Tollkeeper's return for the Wanderer. An earlier
+      rewrite of the prologue cut the links, and no test looks for this.
+- [ ] **T4. The first choice of every life is forgotten.** 187 of 467 facts
+      the choices record are never read again, among them what every origin
+      did on its first page.
+- [ ] **T5. 168 speakers have no face,** some with 10 to 28 lines.
+- [x] **T6. No pictures where the feeling is.** None for the eight visits to
+      other people's lives, the last pages, Saoirse, the pedlar, Halla, the
+      Aldenmoor fields or the love scenes' nights. 22 new ones.
+- [ ] **T7. One art per origin.** The third focus point always buys the same
+      move, so the end of a fight plays the same way every time.

@@ -110,12 +110,18 @@ class _BattleScreenState extends State<BattleScreen>
     final c = Px.of(context);
     final stage = _stage!;
     final hero = battle.hero;
-    final short = MediaQuery.sizeOf(context).height < 700;
+    // How much fits is the screen's height in lines of text, not in
+    // pixels: a small phone with large print has room for the least.
+    final height = MediaQuery.sizeOf(context).height;
+    final lineRoom = height / MediaQuery.textScalerOf(context).scale(1);
+    final short = height < 700 || lineRoom < 620;
+    final tight = lineRoom < 560;
     final seen = battle.log.sublist(0, min(_lines, battle.log.length));
-    final lines = seen.length > 2 ? seen.sublist(seen.length - 2) : seen;
+    final keep = tight ? 1 : 2;
+    final lines = seen.length > keep ? seen.sublist(seen.length - keep) : seen;
     final done = battle.over && !_busy;
 
-    return Scaffold(
+    final page = Scaffold(
       body: Stack(
         children: [
           SafeArea(
@@ -159,7 +165,8 @@ class _BattleScreenState extends State<BattleScreen>
                       child: GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: _busy ? stage.hurry : null,
-                        child: _Arena(stage: stage, done: done),
+                        child: _Arena(
+                            key: const Key('arena'), stage: stage, done: done),
                       ),
                     ),
                   ),
@@ -184,40 +191,50 @@ class _BattleScreenState extends State<BattleScreen>
                     fill: c.panel,
                     border: c.text,
                     padding: const EdgeInsets.fromLTRB(12, 5, 12, 8),
-                    child: SizedBox(
-                      height: MediaQuery.textScalerOf(context)
-                          .scale(short ? 44 : 60),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          for (final (i, line) in lines.indexed)
-                            Flexible(
-                              flex: i == lines.length - 1 ? 3 : 2,
-                              child: Text(
-                                line,
-                                maxLines: i == lines.length - 1 ? 2 : 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: Px.body(
-                                  i == lines.length - 1 ? 14.5 : 12.5,
-                                  i == lines.length - 1 ? c.text : c.muted,
-                                  height: 1.25,
-                                ),
+                    child: Builder(
+                        builder: (context) => SizedBox(
+                              height:
+                                  MediaQuery.textScalerOf(context).scale(tight
+                                      ? 37
+                                      : short
+                                          ? 44
+                                          : 60),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  for (final (i, line) in lines.indexed)
+                                    Flexible(
+                                      flex: i == lines.length - 1 ? 3 : 2,
+                                      child: Text(
+                                        line,
+                                        maxLines: i == lines.length - 1 ? 2 : 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: Px.body(
+                                          i == lines.length - 1 ? 14.5 : 12.5,
+                                          i == lines.length - 1
+                                              ? c.text
+                                              : c.muted,
+                                          height: 1.25,
+                                        ),
+                                      ),
+                                    ),
+                                ],
                               ),
-                            ),
-                        ],
-                      ),
-                    ),
+                            )),
                   ),
                   const SizedBox(height: 8),
                   PxBox(
                     fill: c.panel,
                     border: c.text,
-                    padding: const EdgeInsets.all(10),
+                    padding: EdgeInsets.symmetric(
+                        horizontal: 10, vertical: tight ? 6 : 10),
                     child: Row(
                       children: [
-                        Portrait(hero.portraitId, size: short ? 36 : 44),
-                        const SizedBox(width: 10),
+                        if (!tight) ...[
+                          Portrait(hero.portraitId, size: short ? 36 : 44),
+                          const SizedBox(width: 10),
+                        ],
                         Expanded(
                           child: _Bar(
                             name: hero.name,
@@ -314,6 +331,10 @@ class _BattleScreenState extends State<BattleScreen>
         ],
       ),
     );
+    // The fight itself must stay in sight, so here large print gives way.
+    return tight
+        ? MediaQuery.withClampedTextScaling(maxScaleFactor: 1.15, child: page)
+        : page;
   }
 
   Widget _moves(PageTheme c, bool short) {
@@ -396,7 +417,7 @@ class _BattleScreenState extends State<BattleScreen>
 class _Arena extends StatelessWidget {
   final Stage stage;
   final bool done;
-  const _Arena({required this.stage, required this.done});
+  const _Arena({super.key, required this.stage, required this.done});
 
   static const _backdrop = {
     'wolf': 'wild',

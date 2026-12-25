@@ -1749,8 +1749,11 @@ class FloatText {
     final rise = banner ? 0.0 : 14 * (1 - pow(1 - t, 2)) * px / 3;
     var x = at.dx, y = at.dy - rise;
     final half = _ink.width / 2;
-    if (half * 2 < arena.width) x = x.clamp(half + 4, arena.width - half - 4);
-    y = y.clamp(_ink.height, arena.height);
+    // Kept inside the arena, unless there is no room to keep it in.
+    if (half * 2 + 8 < arena.width) {
+      x = x.clamp(half + 4, arena.width - half - 4);
+    }
+    y = max(min(y, arena.height), _ink.height);
     canvas.save();
     canvas.translate(x, y);
     canvas.scale(scale);

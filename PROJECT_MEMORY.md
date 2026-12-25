@@ -1442,3 +1442,22 @@ APK in the README at the end.
 - `releases/` holds v1.15.0 (build 15), same signing key, so it installs over
   v1.14.0 and keeps the realm.
 - Open follow-up: still unheard and unplayed on a real phone.
+
+## 2026-12-25 — v1.16.0: play-tested, more art, lost scenes found
+
+- The user asked for new weaknesses to be found and fixed one by one, more
+  arts, and a play test. "Arts" was read both ways: pictures and faces, and
+  the fighters' own arts. The list: `docs/weaknesses.md`, "Third pass".
+- Play test: simulated lives, and a robot that taps through the real app on
+  three phone sizes (`test/life_test.dart`). It found a fight that could
+  throw on a small phone and an arena squeezed to nothing by large print.
+- Pictures: 22 new illustrations (`tool/blender_art.py`, `tool/shrink.py`)
+  and 50 new portraits (`tool/cast.json`, `Portrait._speakers` in
+  `lib/ui/pictures.dart`).
+- Fighting: a second, smaller art per origin for two points of focus
+  (`Knack` in `lib/data/arts.dart`). Decision: neither art may be the
+  obvious one; `tool/balance.dart origins` compares spending with saving.
+- Story: 93 scenes no link led to are joined up again, and every origin is
+  visited late by somebody from its first page (`tool/story/home.py`).
+- `releases/` holds v1.16.0 (build 16), same signing key.
+- Open follow-up: still unheard and unplayed on a real phone.

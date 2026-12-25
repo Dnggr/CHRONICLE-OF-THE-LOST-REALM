@@ -13,7 +13,7 @@ through the aftermath of the events they settled.
 
 ## Download
 
-**[⬇ Download the APK (v1.15.0, 70 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.15.0.apk)**
+**[⬇ Download the APK (v1.16.0, 70 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.16.0.apk)**
 
 Android 7.0 or newer. It plays offline and asks for no permissions.
 
@@ -25,13 +25,13 @@ Android 7.0 or newer. It plays offline and asks for no permissions.
 Android or Play Protect may warn that the app is from an unknown
 developer. That is expected for a game that is not on the Play Store.
 
-**Coming from v1.14.0?** Install over it. Your realm is kept.
+**Coming from v1.14.0 or v1.15.0?** Install over it. Your realm is kept.
 
 **Coming from v1.13.0 or older?** The game now has a new app id and its
 own signing key, so it installs beside the old one and starts a fresh
 realm. Uninstall the old app when you are done with it.
 
-SHA-256: `e1e554e20065ba24e825c03519f43ce455b17e8f9db7394d60f4a5665ed15d1e`
+SHA-256: `b6590c3031758ddb40c06d6628cf3bfd0118d86b700b41323c4aea3fe660d91a`
 
 Only the latest version is published. Older builds are not kept.
 
@@ -47,6 +47,14 @@ Only the latest version is published. Older builds are not kept.
 |---|---|---|---|
 | ![Choices marked as a fight, a dice check or an action](docs/screenshots/choices.png) | ![Turn-based combat](docs/screenshots/combat.png) | ![The journal, with lessons learned](docs/screenshots/journal.png) | ![Settings with eight colour themes](docs/screenshots/themes.png) |
 
+Six of the pictures in the story:
+
+![A harvest table, lanterns in a village, a sickroom at night, a campfire, Halla by the well, a harbour](docs/screenshots/pictures.png)
+
+Fifty of the people you meet:
+
+![Fifty pixel portraits](docs/screenshots/faces.png)
+
 ## What is in it
 
 - **Nine origins:** Wanderer, Civilian, Heir of House Aldric, Elf,
@@ -56,10 +64,12 @@ Only the latest version is published. Older builds are not kept.
   12-point stat buy.
 - **Read at your own pace:** a scene comes one paragraph per tap, its
   words fading in one by one, and the page moves up on its own.
-- **A long, branching story:** about 730 scenes across nine great
+- **A long, branching story:** about 750 scenes across nine great
   events and the roads between them. Every chapter opens by saying in
   plain words what is happening and what is at stake, and a saved game
   opens with the story so far.
+- **A first page that comes back:** late in the road somebody from your
+  origin's first scene finds you, and remembers what you did there.
 - **Other people's eyes:** after each great event somebody else tells
   it: a hungry child, a mother on the other side, an old dog, a dead
   soldier.
@@ -74,11 +84,14 @@ Only the latest version is published. Older builds are not kept.
   in you, and they notice what you do.
 - **Turn-based fights you read:** each enemy shows what it is about to
   do. Strike through a feint, guard a heavy blow to open a gap, and
-  build focus for your origin's own art. Weapons have traits, wounds
-  bleed, and bosses change halfway.
+  build focus. Two points buy your origin's small art, three its great
+  one, so you choose between spending and holding on. Weapons have
+  traits, wounds bleed, and bosses change halfway.
 - **Fighters that move:** every hero and enemy is animated joint by
   joint, holding and wearing what is equipped, with anime-style speed
   lines, impact frames and close-ups.
+- **Pictures and faces:** 89 illustrations and more than a hundred
+  animated portraits, so the people who matter look like somebody.
 - **A score and sounds of its own:** music for each mood of the story,
   and blows that sound like the blade, club, claw or arrow behind them.
 - **Love routes, a crossroads between events,** a pedlar, bounties and
@@ -106,7 +119,8 @@ and with your debug key if not.
 The tests read every scene file and fail on a broken link, an
 unreadable condition or a missing picture. The playthrough test plays
 the whole game 300 times per origin, in a fresh world and in one that
-earlier heroes have already shaped, and fails on any soft lock.
+earlier heroes have already shaped, and fails on any soft lock. Another
+test is a robot that taps through the real app on three phone sizes.
 
 ## How the project is laid out
 

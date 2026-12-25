@@ -158,3 +158,15 @@ next hero who reads it learns it too. `{lesson}` in a text stands for it.
 - No sentence over 40 words, no paragraph over 48 before the reader taps.
 - Every chapter has a plain "what is happening" and "what is at stake" in
   `lib/data/arcs.dart`, under the same title as its `arcTitle`.
+
+### Somebody from home
+
+Once the dragon is settled, `road_crossroads` offers each origin one visitor
+from its own first page (`somebody_from_home.json`, written by
+`tool/story/home.py`). What they say depends on what the hero did there, so
+the first choice of a life is answered near the end of it. `home_called`
+marks that it has happened. The Wanderer's visitor needs Saoirse's or the
+Tollkeeper's story to have been met.
+
+`test/scene_graph_test.dart` fails on a scene nothing leads to and on an
+effect key the engine does not know.

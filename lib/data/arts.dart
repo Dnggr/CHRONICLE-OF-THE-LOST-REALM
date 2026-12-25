@@ -30,3 +30,22 @@ enum Art {
     return wanderer;
   }
 }
+
+/// The smaller thing each origin knows, in the same order as [Art]. It
+/// costs two points of focus where the art costs three, so the question is
+/// always whether to spend now or hold on for the big one.
+enum Knack {
+  wanderer('Long Stride', 'Past it with a cut, and gone. You see the gap.'),
+  civilian('Dig In', 'Get your breath back behind a guard.'),
+  royalHeir('Chin Up', 'Do not flinch. You hit harder, it dares less.'),
+  elf('Low and Quiet', 'A cut from cover that goes on bleeding.'),
+  dwarf('Keystone', 'Set your feet. The next three blows find stone.'),
+  vampire('Mist', 'It swings through you, and you drink the fear.'),
+  mercenary('Trip', 'A boot behind the knee. Its next blow goes wild.'),
+  orc('Answer for It', 'Take the blow on your guard, give one first.'),
+  demon('Cinders', 'A handful of sparks that will not go out.');
+
+  final String label;
+  final String hint;
+  const Knack(this.label, this.hint);
+}

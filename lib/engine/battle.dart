@@ -59,6 +59,9 @@ class Beat {
   /// Damage, or health given back.
   final int amount;
   final bool crit, riposte, ofArt;
+
+  /// The small art, which is staged quickly.
+  final bool knack;
   final Intent? intent;
 
   /// Everything the screen shows, as it stood just after this.
@@ -71,6 +74,7 @@ class Beat {
     this.crit = false,
     this.riposte = false,
     this.ofArt = false,
+    this.knack = false,
     this.intent,
     required this.heroHp,
     required this.foeHp,
@@ -117,13 +121,15 @@ class Battle {
   final List<Beat> beats = [];
   int turn = 0;
 
-  static const focusMax = 3;
+  static const focusMax = 3, knackCost = 2;
   int focus = 0;
   bool get artReady => focus >= focusMax;
+  bool get knackReady => focus >= knackCost;
+  Knack get knack => Knack.values[art.index];
 
   /// Turns left of each thing that lasts.
   int foeBleeding = 0, heroBleeding = 0, rage = 0, stone = 0;
-  bool _slip = false;
+  bool _slip = false, _usingKnack = false;
   bool _kneeling = false;
   bool _arrowReady;
   bool _usingArt = false;
@@ -200,6 +206,7 @@ class Battle {
       crit: crit,
       riposte: riposte,
       ofArt: _usingArt,
+      knack: _usingKnack,
       intent: intent,
       heroHp: hero.healthCurrent,
       foeHp: enemyHp,
@@ -419,6 +426,75 @@ class Battle {
     } else {
       _enemyTurn(heroStruck: true, heroMissed: false);
     }
+  }
+
+  /// The origin's small art: two points, mostly a way to live through
+  /// this turn or make the next one better.
+  void useKnack() {
+    if (over || !knackReady) return;
+    _begin(null);
+    focus -= knackCost;
+    _usingKnack = true;
+    _beat(BeatKind.art, line: '${knack.label}.');
+    final opened = _opening;
+    _opening = false;
+    void hit(int damage, String line) {
+      _wound(damage);
+      _beat(BeatKind.heroBlow, amount: damage, intent: intent, line: line);
+    }
+
+    void mend(int points, String line) {
+      final back = min(points, hero.healthMax - hero.healthCurrent);
+      hero.healthCurrent += back;
+      _beat(BeatKind.salve, amount: back, line: '$line $back back.');
+    }
+
+    switch (knack) {
+      case Knack.wanderer:
+        final damage = max(2, _damage() ~/ 2);
+        hit(damage, 'You go past it, and leave it something. $damage.');
+        _slip = true;
+        _opening = true;
+      case Knack.civilian:
+        mend(14, 'In through the nose. You have done this in worse weather.');
+        _guarding = true;
+        _opening = true;
+      case Knack.royalHeir:
+        rage = 4;
+        _guarding = true;
+        _opening = true;
+        _beat(BeatKind.heroGuard, line: 'You look at it as if it were late.');
+      case Knack.elf:
+        final damage = max(2, _damage() * 3 ~/ 4);
+        hit(damage, 'It does not feel the cut yet. $damage.');
+        _bleedFoe(4);
+        _guarding = true;
+      case Knack.dwarf:
+        stone = 3;
+        _opening = opened;
+      case Knack.vampire:
+        _slip = true;
+        mend(7, 'Its fear is thin, but it is warm.');
+      case Knack.mercenary:
+        final damage = max(2, _damage() * 3 ~/ 4);
+        _guarding = true;
+        hit(damage, 'You fight like somebody who was paid to. $damage.');
+        staggered = true;
+        if (enemyHp > 0) {
+          _beat(BeatKind.stagger, line: '$_foe is on one knee.');
+        }
+      case Knack.orc:
+        final damage = _damage();
+        hit(damage, 'You tell it whose child you are. $damage.');
+        _guarding = true;
+      case Knack.demon:
+        final damage = max(2, _damage() ~/ 2);
+        hit(damage, 'You open your hand, and blow. $damage.');
+        foeBleeding = max(foeBleeding, 3);
+    }
+    _usingKnack = false;
+    if (_ended()) return;
+    _enemyTurn(heroStruck: false, heroMissed: false);
   }
 
   void _begin(HeroMove? move) {

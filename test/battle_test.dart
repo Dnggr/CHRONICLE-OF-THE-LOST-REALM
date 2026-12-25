@@ -115,6 +115,33 @@ void main() {
         reason: 'the fire takes its price but never the last of you');
   });
 
+  test('each small art costs two points and does what it says', () {
+    Battle used(String origin) =>
+        _fight(_hero(origin: origin, health: 60), 'gate_patrol')
+          ..focus = 3
+          ..useKnack();
+    bool hit(Battle f) => f.beats
+        .any((b) => b.kind == BeatKind.foeBlow && b.outcome == Outcome.hit);
+    for (final art in Art.values) {
+      final f = used(art == Art.royalHeir ? 'royal_heir' : art.name);
+      expect(f.beats.first.knack, isTrue);
+      expect(f.beats.first.focus, 1, reason: art.name);
+      expect(f.beats.length, greaterThan(1));
+    }
+    expect(hit(used('wanderer')), isFalse);
+    expect(hit(used('vampire')), isFalse);
+    for (final healer in ['civilian', 'vampire']) {
+      expect(used(healer).beats.any((b) => b.kind == BeatKind.salve), isTrue);
+    }
+    expect(used('elf').foeBleeding, greaterThan(0));
+    expect(used('demon').foeBleeding, greaterThan(0));
+    expect(used('dwarf').stone, greaterThanOrEqualTo(2));
+    expect(used('royal_heir').rage, greaterThan(0));
+    final poor = _fight(_hero(origin: 'elf'), 'wolf')..focus = 1;
+    poor.useKnack();
+    expect(poor.turn, 0, reason: 'one point buys nothing');
+  });
+
   test('a salve is used up, heals, and stops the bleeding', () {
     final hero = _hero(health: 50, pack: [Items.salve]);
     final fight = _fight(hero, 'wolf')..heroBleeding = 3;

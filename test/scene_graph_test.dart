@@ -130,6 +130,10 @@ void main() {
       expect(File('assets/images/illustrations/$id.png').existsSync(), isTrue,
           reason: 'no picture for $id; run python3 tool/make_art.py');
     }
+    for (final s in Portrait.speakers) {
+      final file = 'assets/images/portraits/${Portrait.forSpeaker(s)}.png';
+      expect(File(file).existsSync(), isTrue, reason: 'no face for $s');
+    }
     for (final p in Portraits.all) {
       expect(File('assets/images/portraits/$p.png').existsSync(), isTrue,
           reason: 'no portrait $p; run python3 tool/pixel_portraits.py');

@@ -276,7 +276,7 @@ class _BattleScreenState extends State<BattleScreen>
                         maintainState: true,
                         maintainAnimation: true,
                         maintainSize: true,
-                        child: _moves(c, short),
+                        child: _moves(c, short, tight),
                       ),
                       if (done)
                         PopIn(
@@ -337,7 +337,7 @@ class _BattleScreenState extends State<BattleScreen>
         : page;
   }
 
-  Widget _moves(PageTheme c, bool short) {
+  Widget _moves(PageTheme c, bool short, bool tight) {
     final live = !_busy;
     final read = battle.intentRead && live ? battle.intent : null;
     final salves = battle.hero.salves;
@@ -364,6 +364,7 @@ class _BattleScreenState extends State<BattleScreen>
                         : 'Goes through a feint',
             fill: c.panel,
             live: live,
+            tight: tight,
             onTap: () => _act((b) => b.strike()),
           ),
           _Move(
@@ -375,16 +376,42 @@ class _BattleScreenState extends State<BattleScreen>
                     : 'Halves a blow, finds a gap',
             fill: c.panel,
             live: live,
+            tight: tight,
             onTap: () => _act((b) => b.guard()),
           ),
         ]),
         const SizedBox(height: 6),
-        _ArtButton(
-          art: battle.art,
-          focus: _focus,
-          live: live,
-          short: short,
-          onTap: () => _act((b) => b.useArt()),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _ArtButton(
+                  label: battle.knack.label,
+                  hint: battle.knack.hint,
+                  cost: Battle.knackCost,
+                  focus: _focus,
+                  live: live,
+                  short: short,
+                  fill: const Color(0xFF9CC3B4),
+                  onTap: () => _act((b) => b.useKnack()),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _ArtButton(
+                  label: battle.art.label,
+                  hint: battle.art.hint,
+                  cost: Battle.focusMax,
+                  focus: _focus,
+                  live: live,
+                  short: short,
+                  fill: Px.gold,
+                  onTap: () => _act((b) => b.useArt()),
+                ),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 6),
         row([
@@ -397,6 +424,7 @@ class _BattleScreenState extends State<BattleScreen>
                     : '30 health back',
             fill: c.panel,
             live: live && salves > 0,
+            tight: tight,
             onTap: salves == 0 ? null : () => _act((b) => b.salve()),
           ),
           _Move(
@@ -404,6 +432,7 @@ class _BattleScreenState extends State<BattleScreen>
             hint: short ? null : 'If it fails, you are hit',
             fill: c.panel,
             live: live,
+            tight: tight,
             onTap: () => _act((b) => b.flee()),
           ),
         ]),
@@ -562,13 +591,14 @@ class _Move extends StatelessWidget {
   final String label;
   final String? hint;
   final Color fill;
-  final bool live;
+  final bool live, tight;
   final VoidCallback? onTap;
   const _Move({
     required this.label,
     required this.fill,
     required this.live,
     required this.onTap,
+    this.tight = false,
     this.hint,
   });
 
@@ -580,8 +610,13 @@ class _Move extends StatelessWidget {
       onTap: onTap,
       fill: fill,
       border: live ? c.text : c.muted,
-      padding:
-          EdgeInsets.symmetric(horizontal: 10, vertical: hint == null ? 12 : 8),
+      padding: EdgeInsets.symmetric(
+          horizontal: 10,
+          vertical: tight
+              ? 7
+              : hint == null
+                  ? 12
+                  : 8),
       child: SizedBox(
         width: double.infinity,
         child: Column(
@@ -599,75 +634,82 @@ class _Move extends StatelessWidget {
   }
 }
 
-/// The hero's art, and the three points of focus that pay for it.
+/// One of the hero's two arts, with the points of focus that pay for it.
 class _ArtButton extends StatelessWidget {
-  final Art art;
-  final int focus;
+  final String label, hint;
+  final int cost, focus;
   final bool live, short;
+  final Color fill;
   final VoidCallback onTap;
   const _ArtButton({
-    required this.art,
+    required this.label,
+    required this.hint,
+    required this.cost,
     required this.focus,
     required this.live,
     required this.short,
+    required this.fill,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final c = Px.of(context);
-    final ready = focus >= Battle.focusMax;
-    final ink = ready ? Px.ink : c.text;
+    final ready = focus >= cost;
+    final ink = ready ? Px.ink : c.muted;
     return PxButton(
       onTap: ready ? onTap : null,
-      fill: ready ? Px.gold : c.panel,
+      fill: ready ? fill : c.panel,
       border: ready && live ? c.text : c.muted,
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: short ? 12 : 8),
-      child: Row(
+      padding: EdgeInsets.symmetric(horizontal: 8, vertical: short ? 5 : 8),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(art.label, style: Px.title(14, ready ? Px.ink : c.muted)),
-                if (!short)
-                  Text(
-                    ready ? art.hint : 'Read it well to find your focus',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style:
-                        Px.body(11.5, ready ? Px.ink : c.muted, height: 1.25),
-                  ),
-              ],
-            ),
+          // The longest names are half a line too long for half a screen.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(label, style: Px.title(14, ink)),
           ),
-          const SizedBox(width: 10),
+          SizedBox(height: short ? 2 : 5),
           Semantics(
-            label: 'Focus $focus of ${Battle.focusMax}',
+            label: 'Focus ${min(focus, cost)} of $cost',
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                for (var i = 0; i < Battle.focusMax; i++)
+                for (var i = 0; i < cost; i++)
                   Padding(
-                    padding: const EdgeInsets.only(left: 5),
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 220),
                       curve: Curves.easeOutBack,
-                      width: 13,
-                      height: 13,
+                      width: short ? 7 : 9,
+                      height: short ? 7 : 9,
                       transformAlignment: Alignment.center,
                       transform: Matrix4.rotationZ(pi / 4),
                       decoration: BoxDecoration(
                         color: i < focus
                             ? (ready ? Px.oxblood : Px.gold)
                             : Colors.transparent,
-                        border: Border.all(color: ink, width: 2),
+                        border: Border.all(color: ink, width: 1.5),
                       ),
                     ),
                   ),
-                const SizedBox(width: 3),
               ],
             ),
           ),
+          if (!short) ...[
+            const SizedBox(height: 4),
+            SizedBox(
+              height: MediaQuery.textScalerOf(context).scale(31),
+              child: Text(
+                hint,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                style: Px.body(11.5, ink, height: 1.25),
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -910,7 +952,7 @@ class _Lesson extends StatelessWidget {
                         ),
                       const SizedBox(height: 2),
                       Text(
-                          'Good answers fill your focus. Three points buy ${battle.art.label}: ${battle.art.hint}',
+                          'Good answers fill your focus. Two points buy ${battle.knack.label}. Hold on for a third, and it buys ${battle.art.label}: ${battle.art.hint}',
                           style: Px.body(14, c.text, height: 1.35)),
                       const SizedBox(height: 8),
                       Text('${battle.weapon.label}. ${battle.weapon.trait}',

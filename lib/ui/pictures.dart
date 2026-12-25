@@ -114,11 +114,75 @@ class Portrait extends StatefulWidget {
     'Bettina',
     'Herald Unbound',
     'Standard-Bearer',
+    'Halla',
+    'Bellik',
+    'Ash-Speaker',
+    'Marit',
+    'Ansa',
+    'Jessa',
+    'Rane',
+    'Rafe',
+    'Farrant',
+    'Dessa',
+    'Reyes',
+    'Hobb',
+    'Vell',
+    'Nessa',
+    'Corvin',
+    'Tull',
+    'Pedlar',
+    'Sera Vaun',
+    'Ineke',
+    'Sten',
+    'Tansy',
+    'Jessamy',
+    'Casswell',
+    'Pask',
+    'Aveline',
+    'Wick',
+    'Hesper',
+    'Tibb',
+    'Ioan',
+    'Brakka',
+    'Pim',
+    'Odrin',
+    'Cassin',
+    'Abel',
+    'Dorrie',
+    'Elsa',
+    'Coyle',
+    'Pella',
+    'Ithrenel',
+    'Yannic',
+    'Tob',
+    'Harl',
+    'Edric',
+    'Mop',
+    'Annet',
+    'Jory',
+    'Hazel',
+    'Sella',
+    'Tomas',
+    'Bess',
   };
 
-  static String? forSpeaker(String speaker) => _speakers.contains(speaker)
-      ? speaker.toLowerCase().replaceAll(RegExp('[ -]'), '_')
-      : null;
+  /// The same people under the other names the story calls them by.
+  static const _aliases = {
+    'Elder Maren': 'Maren',
+    'Elder Pella': 'Pella',
+    'Bailiff Reyes': 'Reyes',
+    "Rafe's Letter": 'Rafe',
+  };
+
+  static String? forSpeaker(String name) {
+    final speaker = _aliases[name] ?? name;
+    return _speakers.contains(speaker)
+        ? speaker.toLowerCase().replaceAll(RegExp('[ -]'), '_')
+        : null;
+  }
+
+  @visibleForTesting
+  static Iterable<String> get speakers => _speakers;
 
   @override
   State<Portrait> createState() => _PortraitState();

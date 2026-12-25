@@ -587,7 +587,8 @@ class Stage extends ChangeNotifier {
     final big = mine
         ? b.crit || b.riposte || ends || (b.ofArt && battle.art != Art.elf)
         : b.intent == Intent.heavy;
-    if (b.ofArt && (battle.art == Art.demon || battle.art == Art.royalHeir)) {
+    if (b.ofArt && (battle.art == Art.demon || battle.art == Art.royalHeir) ||
+        b.knack && battle.knack == Knack.demon) {
       return _farArt(b, c, ends: ends);
     }
     if (hold != null && hold.ranged) {
@@ -874,7 +875,43 @@ class Stage extends ChangeNotifier {
 
   // -------------------------------------------------------------- the arts
 
+  /// No cut-in and no banner: a breath, a glow, and the word for it.
+  double _knackBegins(Beat b, double c) {
+    _at(c, () {
+      onBeat(b);
+      _dimTo = 0.3;
+      _gather(hero, _artColor, 0.3);
+      hero.flare(_artColor, 0.4);
+      hero.body.begin(Motion.command, 0.55);
+      Audio.play(Sfx.artReady, volume: 0.7, pitch: 1.2);
+      _say(hero, battle.knack.label, _artColor);
+    });
+    _at(c + 0.3, () {
+      _dimTo = 0;
+      _rings.add(_Ring(hero.middle, 30, 0.35, _artColor));
+      _fx.add(GroundWave(hero.x, 34, _artColor.withValues(alpha: 0.7)));
+      switch (battle.knack) {
+        case Knack.dwarf:
+          Audio.play(Sfx.artStone, volume: 0.8);
+          _shake = 3;
+          _debris(hero.x, 12);
+        case Knack.demon:
+          Audio.play(Sfx.artFire, volume: 0.7);
+        case Knack.wanderer || Knack.vampire:
+          Audio.play(Sfx.swingHeavy, volume: 0.6, pitch: 1.4);
+          _dust(hero, 8);
+        default:
+          break;
+      }
+      for (var i = 0; i < 10; i++) {
+        _rise(hero, _artColor);
+      }
+    });
+    return c + 0.5;
+  }
+
   double _artBegins(Beat b, double c) {
+    if (b.knack) return _knackBegins(b, c);
     final art = battle.art;
     _at(c, () {
       onBeat(b);
@@ -987,7 +1024,7 @@ class Stage extends ChangeNotifier {
   /// The two that never touch.
   double _farArt(Beat b, double c, {required bool ends}) {
     if (battle.art == Art.demon) {
-      for (var i = 0; i < 26; i++) {
+      for (var i = 0; i < (b.knack ? 10 : 26); i++) {
         _at(c + i * 0.016, () {
           for (var k = 0; k < 4; k++) {
             motes.add(Mote(
@@ -1025,7 +1062,7 @@ class Stage extends ChangeNotifier {
         ..add(Crack(foe.x, 26));
       _debris(foe.x, 18);
       _say(foe, '${b.amount}', Px.gold, big: true);
-      _shake = 9;
+      _shake = b.knack ? 4 : 9;
       if (ends) {
         _fell(foe, hard: true);
         _slow = 0.8;

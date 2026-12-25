@@ -151,9 +151,14 @@ nothing leads to and what nothing remembers. Written 2026-12-25.
 - [x] **T4. The first choice of every life is forgotten.** 187 of 467 facts
       the choices record are never read again, among them what every origin
       did on its first page.
-- [ ] **T5. 168 speakers have no face,** some with 10 to 28 lines.
+- [x] **T5. 168 speakers have no face,** some with 10 to 28 lines. Fifty new
+      portraits: everybody with a name who says more than a few lines. The
+      rest are a guard, a clerk, a voice in a crowd. Fen, aged thirteen, had
+      an old man's face.
 - [x] **T6. No pictures where the feeling is.** None for the eight visits to
       other people's lives, the last pages, Saoirse, the pedlar, Halla, the
       Aldenmoor fields or the love scenes' nights. 22 new ones.
-- [ ] **T7. One art per origin.** The third focus point always buys the same
-      move, so the end of a fight plays the same way every time.
+- [x] **T7. One art per origin.** The third focus point always bought the same
+      move, so the end of a fight played the same way every time. Each origin
+      has a second, smaller art for two points (`Knack` in
+      `lib/data/arts.dart`), balanced so that saving and spending both work.

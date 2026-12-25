@@ -11,6 +11,7 @@ import 'package:lost_realm/engine/game_controller.dart';
 import 'package:lost_realm/engine/save_manager.dart';
 import 'package:lost_realm/main.dart';
 import 'package:lost_realm/models/app_settings.dart';
+import 'package:lost_realm/ui/screens/journal_screen.dart';
 import 'package:lost_realm/ui/widgets/choice_button.dart';
 import 'package:provider/provider.dart';
 
@@ -142,6 +143,15 @@ void main() {
           }
           continue;
         }
+        // A tap that lands on the bar below opens a page over the story.
+        final book = find.byType(JournalScreen);
+        if (book.evaluate().isNotEmpty) {
+          Navigator.of(tester.element(book)).pop();
+          for (var k = 0; k < 12; k++) {
+            await tester.pump(const Duration(milliseconds: 100));
+          }
+          continue;
+        }
         final open =
             find.byWidgetPredicate((w) => w is ChoiceButton && w.onTap != null);
         final n = open.evaluate().length;
@@ -161,7 +171,9 @@ void main() {
         if (idle >= 119) FlutterError.onError = framework;
         expect(++idle, lessThan(120),
             reason:
-                'nothing to tap at ${controller.character?.currentSceneId}');
+                'nothing to tap at ${controller.character?.currentSceneId}: '
+                '${find.byType(Text).evaluate().map((e) => (e.widget as Text).data).toList()} '
+                '${find.byType(ChoiceButton).evaluate().length} buttons');
         await tester.tapAt(Offset(size.width - 6, size.height * 0.5));
       }
       // ignore: avoid_print

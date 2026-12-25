@@ -51,12 +51,15 @@ void main() {
         run();
         for (var turn = 0; !battle.over && turn < 40; turn++) {
           if (turn == 1) battle.focus = 3;
+          if (turn == 3) battle.focus = 2;
           seen.clear();
           battle.artReady
               ? battle.useArt()
-              : turn.isEven
-                  ? battle.strike()
-                  : battle.guard();
+              : turn == 3
+                  ? battle.useKnack()
+                  : turn.isEven
+                      ? battle.strike()
+                      : battle.guard();
           stage.play(battle.beats);
           run();
           expect(seen, battle.beats, reason: 'every beat is shown once');

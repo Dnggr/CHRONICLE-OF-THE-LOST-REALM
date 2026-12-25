@@ -4,7 +4,8 @@
 // Battle and Enemies can be tuned against something.
 //
 //     dart run tool/balance.dart            every enemy, a plain hero
-//     dart run tool/balance.dart origins    every origin, three enemies
+//     dart run tool/balance.dart origins    every origin, two enemies: saves for the big art,
+//                                           spends at two points, picks its moment
 import 'dart:math';
 
 import 'package:lost_realm/data/archetypes.dart';
@@ -16,6 +17,20 @@ import 'package:lost_realm/models/character_state.dart';
 typedef Play = void Function(Battle, int turn);
 
 void swing(Battle f, int turn) => f.strike();
+
+/// Spends focus as soon as it buys anything.
+void hasty(Battle f, int turn) =>
+    f.knackReady && !(f.hero.healthCurrent < 40 && f.hero.salves > 0)
+        ? f.useKnack()
+        : reads(f, turn);
+
+/// Saves for the big one, unless a heavy blow is coming or blood is low.
+void thrifty(Battle f, int turn) => f.knackReady &&
+        !f.artReady &&
+        (f.intentRead && f.intent == Intent.heavy ||
+            f.hero.healthCurrent < 45 && f.hero.salves == 0)
+    ? f.useKnack()
+    : reads(f, turn);
 void rote(Battle f, int turn) => turn.isEven ? f.guard() : f.strike();
 
 /// Reads the enemy, spends focus, drinks when hurt.
@@ -80,8 +95,8 @@ void main(List<String> args) {
   if (args.contains('origins')) {
     for (final a in Archetypes.all) {
       print('${a.id.padRight(12)} ${[
-        for (final e in ['bandit', 'sea_raider', 'legion_soldier'])
-          run(a, Enemies.all[e]!, reads)
+        for (final e in ['sea_raider', 'legion_soldier'])
+          for (final p in [reads, hasty, thrifty]) run(a, Enemies.all[e]!, p)
       ].join(' | ')}');
     }
     return;

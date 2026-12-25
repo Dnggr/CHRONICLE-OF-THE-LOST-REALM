@@ -64,7 +64,7 @@ Only the latest version is published. Older builds are not kept.
   joint, holding and wearing what is equipped, with anime-style speed
   lines, impact frames and close-ups.
 - **A score and sounds of its own:** music for each mood of the story,
-  and blows that sound different on flesh, mail, wood and bone.
+  and blows that sound like the blade, club, claw or arrow behind them.
 - **Love routes, a crossroads between events,** a pedlar, bounties and
   a reckoner who keeps a ledger of your deeds.
 - **The Chronicle:** every fallen hero is written into the realm's

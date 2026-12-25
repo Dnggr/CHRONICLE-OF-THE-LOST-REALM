@@ -71,3 +71,42 @@ is ticked when the fix is committed.
       accepts, and the APK is signed with whichever debug key the building
       machine had, so an update from another machine will not install.
 - [x] **P4. The app asks for internet access it does not use.**
+
+# Second pass: the story, the choices and the look
+
+Found on 2026-12-25 by reading the main line, counting every scene
+(700 scenes, 354,000 words) and checking each button on the page.
+
+## Story
+
+- [ ] **T1. One pair of eyes.** Every event is seen by the hero. The boy on
+      the ram, the raiders, the dragon and the hungry child are looked at,
+      never looked out of.
+- [ ] **T2. One feeling.** The writing is dry and brave from the first page
+      to the last. There is little plain joy, plain fear or plain grief, so
+      nothing rises and nothing falls.
+- [ ] **T3. No thread of meaning.** A life teaches the hero a great deal and
+      the game never says so, never asks, and never uses it.
+- [ ] **T4. Easy to get lost.** Nine great events, sixty names, and nothing
+      that says in plain words what is happening or why it matters. A
+      reader who comes back after a week has no way in.
+- [ ] **T5. Hard to digest.** 470 paragraphs run past 60 words and 103
+      sentences run past 40.
+- [ ] **T6. The first chapter has no lift.** A whole village starves in one
+      paragraph ("Seasons turn slowly out here").
+
+## Choices
+
+- [ ] **C1. A stray tap can choose for you.** The reader taps to read on;
+      the buttons then appear under the same thumb.
+- [ ] **C2. Buttons say things twice.** "(Strength check)" beside "ROLL STR",
+      "(-15 Silver)" in the label.
+- [ ] **C3. Every button looks alike.** A fight, a gift, a word and a bare
+      "continue" are the same box with the same arrow.
+- [ ] **C4. What you cannot afford vanishes.** The choice is hidden, so the
+      player never learns that silver would have helped.
+- [ ] **C5. Hubs are walls.** The crossroads can show a page of buttons.
+
+## Look
+
+- [ ] **L1. Two page themes,** one light and one dark.

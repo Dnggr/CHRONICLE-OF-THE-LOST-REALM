@@ -2,6 +2,7 @@ import '../data/archetypes.dart';
 import '../data/backgrounds.dart';
 import '../data/equipment_kits.dart';
 import '../data/items.dart';
+import '../data/lessons.dart';
 import '../data/traits.dart';
 
 /// The active playthrough's character. This is wiped/reset on death -
@@ -101,6 +102,9 @@ class CharacterState {
   /// screen and to decide what gets written into WorldHistory on death.
   List<String> runHistory;
 
+  /// Ids of what this life has taught them, in order (Lessons.all).
+  List<String> lessons;
+
   /// Chapter titles for the Journal, as (first [runHistory] index, title)
   /// in the order the arcs began. Entries before the first belong to
   /// the road's beginning.
@@ -137,6 +141,7 @@ class CharacterState {
     Map<String, int>? npcTrust,
     Map<String, String>? npcStatus,
     List<String>? runHistory,
+    List<String>? lessons,
     List<(int, String)>? chapters,
     this.currentSceneId = 'prologue_start',
     Map<String, Map<String, dynamic>>? npcMemory,
@@ -162,6 +167,7 @@ class CharacterState {
         npcTrust = npcTrust ?? {},
         npcStatus = npcStatus ?? {},
         runHistory = runHistory ?? [],
+        lessons = lessons ?? [],
         chapters = chapters ?? [];
 
   /// Builds a brand-new character from every layer of the creation
@@ -227,6 +233,16 @@ class CharacterState {
     return hero;
   }
 
+  /// Learns [id] once: true the first time. A lesson raises one
+  /// attribute by one, so what a life teaches is of use in it.
+  bool learn(String id) {
+    final lesson = Lessons.byId(id);
+    if (lesson == null || lessons.contains(id)) return false;
+    lessons.add(id);
+    attributes[lesson.attribute] = (attributes[lesson.attribute] ?? 10) + 1;
+    return true;
+  }
+
   bool get isDead => healthCurrent <= 0 || age >= maxAge;
 
   Map<String, dynamic> toJson() => {
@@ -247,6 +263,7 @@ class CharacterState {
         'npcTrust': npcTrust,
         'npcStatus': npcStatus,
         'runHistory': runHistory,
+        'lessons': lessons,
         'chapters': [
           for (final (at, title) in chapters) {'at': at, 'title': title},
         ],
@@ -281,6 +298,7 @@ class CharacterState {
       npcTrust: (json['npcTrust'] as Map?)?.cast<String, int>() ?? {},
       npcStatus: (json['npcStatus'] as Map?)?.cast<String, String>() ?? {},
       runHistory: (json['runHistory'] as List).cast<String>(),
+      lessons: (json['lessons'] as List?)?.cast<String>() ?? [],
       chapters: [
         for (final c in (json['chapters'] as List?) ?? const [])
           ((c as Map)['at'] as int, c['title'] as String),

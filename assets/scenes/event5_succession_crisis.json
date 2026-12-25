@@ -1878,7 +1878,10 @@
           "world_flags.road_to": "event6_strange_sails"
         }
       }
-    ]
+    ],
+    "redirects": {
+      "flags.eyes_crown == false": "eyes_crown"
+    }
   },
   {
     "sceneId": "event5_word_seized",

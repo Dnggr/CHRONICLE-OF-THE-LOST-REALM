@@ -1395,6 +1395,9 @@
           "world_flags.road_to": "event4_cough"
         }
       }
-    ]
+    ],
+    "redirects": {
+      "flags.eyes_dragon == false": "eyes_dragon"
+    }
   }
 ]

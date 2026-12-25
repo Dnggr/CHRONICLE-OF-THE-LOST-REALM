@@ -106,6 +106,10 @@ class SceneNode {
   /// event an earlier hero already settled redirects to its aftermath.
   final Map<String, String> redirects;
 
+  /// Whose eyes this scene is seen through, when they are not the
+  /// hero's ('Wat, a soldier, aged seventeen'). 'You' marks the return.
+  final String? viewpoint;
+
   const SceneNode({
     required this.sceneId,
     this.arcId = 'legacy',
@@ -116,6 +120,7 @@ class SceneNode {
     this.narrativeVariants = const {},
     required this.choices,
     this.redirects = const {},
+    this.viewpoint,
   });
 
   factory SceneNode.fromJson(Map<String, dynamic> json) {
@@ -136,6 +141,7 @@ class SceneNode {
           .toList(),
       redirects:
           (json['redirects'] as Map?)?.cast<String, String>() ?? const {},
+      viewpoint: json['viewpoint'] as String?,
     );
   }
 }

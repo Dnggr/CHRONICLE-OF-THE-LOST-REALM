@@ -1,0 +1,1217 @@
+[
+  {
+    "sceneId": "eyes_harvest",
+    "arcId": "through_their_eyes",
+    "viewpoint": "Linnet Dunning, aged seven",
+    "narrative": "My name is Linnet Dunning and I am seven. My da is Hob Dunning. He is the biggest man in the village.\n\nToday we stood in the bread line. It was so quiet I could hear Mistress Orley's stomach. She said sorry to it.\n\nI counted the people in front. Then I counted the sacks. I am good at counting. I wish I was not.\n\nA stranger came down the hill last week. I saw. I see everybody.\n\nThere is Da, and me, and Cob. Cob is my brother. He is one. He used to shout all day long.\n\nHe has stopped shouting. Everybody says what a good baby he is.\n\nDa does not say it. Da looks at him, and then looks at the wall.",
+    "narrativeVariants": {
+      "flags.harvest_response == 'gold'": "My name is Linnet Dunning and I am seven. My da is Hob Dunning. He is the biggest man in the village.\n\nToday we stood in the bread line. It was so quiet I could hear Mistress Orley's stomach. She said sorry to it.\n\nI counted the people in front. Then I counted the sacks. I am good at counting. I wish I was not.\n\nThen the stranger from the hill did something about it. I saw. I see everybody. The line got a bit faster, and Mistress Orley cried into her apron, and it was the good kind.\n\nI decided I would marry that stranger, or else be one.\n\nThere is Da, and me, and Cob. Cob is my brother. He is one. He used to shout all day long.\n\nHe has stopped shouting. Everybody says what a good baby he is.\n\nDa does not say it. Da looks at him, and then looks at the wall.",
+      "flags.harvest_response == 'wanderer_road'": "My name is Linnet Dunning and I am seven. My da is Hob Dunning. He is the biggest man in the village.\n\nToday we stood in the bread line. It was so quiet I could hear Mistress Orley's stomach. She said sorry to it.\n\nI counted the people in front. Then I counted the sacks. I am good at counting. I wish I was not.\n\nThen the stranger from the hill did something about it. I saw. I see everybody. The line got a bit faster, and Mistress Orley cried into her apron, and it was the good kind.\n\nI decided I would marry that stranger, or else be one.\n\nThere is Da, and me, and Cob. Cob is my brother. He is one. He used to shout all day long.\n\nHe has stopped shouting. Everybody says what a good baby he is.\n\nDa does not say it. Da looks at him, and then looks at the wall.",
+      "flags.harvest_response == 'civilian_ration'": "My name is Linnet Dunning and I am seven. My da is Hob Dunning. He is the biggest man in the village.\n\nToday we stood in the bread line. It was so quiet I could hear Mistress Orley's stomach. She said sorry to it.\n\nI counted the people in front. Then I counted the sacks. I am good at counting. I wish I was not.\n\nThen the stranger from the hill did something about it. I saw. I see everybody. The line got a bit faster, and Mistress Orley cried into her apron, and it was the good kind.\n\nI decided I would marry that stranger, or else be one.\n\nThere is Da, and me, and Cob. Cob is my brother. He is one. He used to shout all day long.\n\nHe has stopped shouting. Everybody says what a good baby he is.\n\nDa does not say it. Da looks at him, and then looks at the wall.",
+      "flags.harvest_response == 'royal_seal'": "My name is Linnet Dunning and I am seven. My da is Hob Dunning. He is the biggest man in the village.\n\nToday we stood in the bread line. It was so quiet I could hear Mistress Orley's stomach. She said sorry to it.\n\nI counted the people in front. Then I counted the sacks. I am good at counting. I wish I was not.\n\nThen the stranger from the hill did something about it. I saw. I see everybody. The line got a bit faster, and Mistress Orley cried into her apron, and it was the good kind.\n\nI decided I would marry that stranger, or else be one.\n\nThere is Da, and me, and Cob. Cob is my brother. He is one. He used to shout all day long.\n\nHe has stopped shouting. Everybody says what a good baby he is.\n\nDa does not say it. Da looks at him, and then looks at the wall.",
+      "flags.harvest_response == 'elf_ward_success'": "My name is Linnet Dunning and I am seven. My da is Hob Dunning. He is the biggest man in the village.\n\nToday we stood in the bread line. It was so quiet I could hear Mistress Orley's stomach. She said sorry to it.\n\nI counted the people in front. Then I counted the sacks. I am good at counting. I wish I was not.\n\nThen the stranger from the hill did something about it. I saw. I see everybody. The line got a bit faster, and Mistress Orley cried into her apron, and it was the good kind.\n\nI decided I would marry that stranger, or else be one.\n\nThere is Da, and me, and Cob. Cob is my brother. He is one. He used to shout all day long.\n\nHe has stopped shouting. Everybody says what a good baby he is.\n\nDa does not say it. Da looks at him, and then looks at the wall.",
+      "flags.harvest_response == 'dwarf_mill_success'": "My name is Linnet Dunning and I am seven. My da is Hob Dunning. He is the biggest man in the village.\n\nToday we stood in the bread line. It was so quiet I could hear Mistress Orley's stomach. She said sorry to it.\n\nI counted the people in front. Then I counted the sacks. I am good at counting. I wish I was not.\n\nThen the stranger from the hill did something about it. I saw. I see everybody. The line got a bit faster, and Mistress Orley cried into her apron, and it was the good kind.\n\nI decided I would marry that stranger, or else be one.\n\nThere is Da, and me, and Cob. Cob is my brother. He is one. He used to shout all day long.\n\nHe has stopped shouting. Everybody says what a good baby he is.\n\nDa does not say it. Da looks at him, and then looks at the wall.",
+      "flags.harvest_response == 'vampire_compel_success'": "My name is Linnet Dunning and I am seven. My da is Hob Dunning. He is the biggest man in the village.\n\nToday we stood in the bread line. It was so quiet I could hear Mistress Orley's stomach. She said sorry to it.\n\nI counted the people in front. Then I counted the sacks. I am good at counting. I wish I was not.\n\nThen the stranger from the hill did something about it. I saw. I see everybody. The line got a bit faster, and Mistress Orley cried into her apron, and it was the good kind.\n\nI decided I would marry that stranger, or else be one.\n\nThere is Da, and me, and Cob. Cob is my brother. He is one. He used to shout all day long.\n\nHe has stopped shouting. Everybody says what a good baby he is.\n\nDa does not say it. Da looks at him, and then looks at the wall.",
+      "flags.harvest_response == 'mercenary_guard'": "My name is Linnet Dunning and I am seven. My da is Hob Dunning. He is the biggest man in the village.\n\nToday we stood in the bread line. It was so quiet I could hear Mistress Orley's stomach. She said sorry to it.\n\nI counted the people in front. Then I counted the sacks. I am good at counting. I wish I was not.\n\nThen the stranger from the hill did something about it. I saw. I see everybody. The line got a bit faster, and Mistress Orley cried into her apron, and it was the good kind.\n\nI decided I would marry that stranger, or else be one.\n\nThere is Da, and me, and Cob. Cob is my brother. He is one. He used to shout all day long.\n\nHe has stopped shouting. Everybody says what a good baby he is.\n\nDa does not say it. Da looks at him, and then looks at the wall.",
+      "flags.harvest_response == 'elf_ward_fail'": "My name is Linnet Dunning and I am seven. My da is Hob Dunning. He is the biggest man in the village.\n\nToday we stood in the bread line. It was so quiet I could hear Mistress Orley's stomach. She said sorry to it.\n\nI counted the people in front. Then I counted the sacks. I am good at counting. I wish I was not.\n\nThe stranger from the hill tried to help, and it went wrong. I saw. I see everybody. Some of the grown-ups were cross about it.\n\nI was not cross. Nobody else had tried anything.\n\nThere is Da, and me, and Cob. Cob is my brother. He is one. He used to shout all day long.\n\nHe has stopped shouting. Everybody says what a good baby he is.\n\nDa does not say it. Da looks at him, and then looks at the wall.",
+      "flags.harvest_response == 'dwarf_mill_fail'": "My name is Linnet Dunning and I am seven. My da is Hob Dunning. He is the biggest man in the village.\n\nToday we stood in the bread line. It was so quiet I could hear Mistress Orley's stomach. She said sorry to it.\n\nI counted the people in front. Then I counted the sacks. I am good at counting. I wish I was not.\n\nThe stranger from the hill tried to help, and it went wrong. I saw. I see everybody. Some of the grown-ups were cross about it.\n\nI was not cross. Nobody else had tried anything.\n\nThere is Da, and me, and Cob. Cob is my brother. He is one. He used to shout all day long.\n\nHe has stopped shouting. Everybody says what a good baby he is.\n\nDa does not say it. Da looks at him, and then looks at the wall.",
+      "flags.harvest_response == 'vampire_compel_fail'": "My name is Linnet Dunning and I am seven. My da is Hob Dunning. He is the biggest man in the village.\n\nToday we stood in the bread line. It was so quiet I could hear Mistress Orley's stomach. She said sorry to it.\n\nI counted the people in front. Then I counted the sacks. I am good at counting. I wish I was not.\n\nThe stranger from the hill tried to help, and it went wrong. I saw. I see everybody. Some of the grown-ups were cross about it.\n\nI was not cross. Nobody else had tried anything.\n\nThere is Da, and me, and Cob. Cob is my brother. He is one. He used to shout all day long.\n\nHe has stopped shouting. Everybody says what a good baby he is.\n\nDa does not say it. Da looks at him, and then looks at the wall.",
+      "flags.harvest_response == 'ignored'": "My name is Linnet Dunning and I am seven. My da is Hob Dunning. He is the biggest man in the village.\n\nToday we stood in the bread line. It was so quiet I could hear Mistress Orley's stomach. She said sorry to it.\n\nI counted the people in front. Then I counted the sacks. I am good at counting. I wish I was not.\n\nA stranger from the hill came and looked at us, and then walked away. I watched the whole way to the end of the street. I thought, now they will turn round.\n\nThey did not turn round. I kept watching for a bit, in case.\n\nThere is Da, and me, and Cob. Cob is my brother. He is one. He used to shout all day long.\n\nHe has stopped shouting. Everybody says what a good baby he is.\n\nDa does not say it. Da looks at him, and then looks at the wall."
+    },
+    "choices": [
+      {
+        "id": "eyes_harvest_1",
+        "label": "Hold Cob, so Da can carry the meal",
+        "outcomeSuccessNode": "eyes_harvest_feast",
+        "effects": {},
+        "aftermath": "He weighs less than our cat. I do not tell Da that. I say, I have got him, and I walk very straight."
+      },
+      {
+        "id": "eyes_harvest_2",
+        "label": "Tell Da a joke, so his face will move",
+        "outcomeSuccessNode": "eyes_harvest_feast",
+        "effects": {},
+        "aftermath": "I say, what did the wall say to the other wall? He says he does not know. I say, meet you at the corner.\n\nHis mouth goes up on one side. It is the best thing that has happened all week."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_harvest_feast",
+    "arcId": "through_their_eyes",
+    "narrative": "Then came the Thin Feast.\n\nIt was Mira Talbot's idea. She stood on a bucket. She said, we are all sitting at home being hungry in the dark, and we may as well be hungry together with the lamp lit.\n\nSo everybody brought what they had. We had one onion. The miller had some flour with bits in it. Old Tam brought a fiddle, and said you could not eat it, but you could try.\n\nIt all went into the big pot. And it was soup! It was real soup! I had TWO bowls!\n\nThen Old Tam played, and Da danced. My da. He is as big as a barn, and he danced with Mistress Orley, and he trod on her foot, and she laughed so hard she had to sit down on the floor.\n\nI laughed until I got hiccups. Nobody had any food left at all, and it was the best night of my whole life.",
+    "choices": [
+      {
+        "id": "eyes_harvest_feast_1",
+        "label": "Dance with Da, standing on his boots",
+        "outcomeSuccessNode": "eyes_harvest_night",
+        "effects": {},
+        "aftermath": "You stand on his feet and he does all the work. The whole room goes round and round, all gold. I could feel him humming through his shirt."
+      },
+      {
+        "id": "eyes_harvest_feast_2",
+        "label": "Save the last of the bread for Cob",
+        "outcomeSuccessNode": "eyes_harvest_night",
+        "effects": {},
+        "aftermath": "I put it in my sock, so nobody would see. It was a clean sock. It was nearly a clean sock."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_harvest_night",
+    "arcId": "through_their_eyes",
+    "narrative": "In the night I woke up, and it was too quiet.\n\nCob sleeps next to me. He makes a little noise when he breathes, like a kettle a long way off.\n\nThere was no kettle.\n\nI put my hand on him. He was cold. I said, Cob. I said it again.\n\nHe did not do anything.",
+    "choices": [
+      {
+        "id": "eyes_harvest_night_1",
+        "label": "Scream for Da",
+        "outcomeSuccessNode": "eyes_harvest_morning",
+        "effects": {},
+        "aftermath": "I did not know I could be so loud. Da came through the door without opening it properly. There is still a mark."
+      },
+      {
+        "id": "eyes_harvest_night_2",
+        "label": "Put him inside my nightshirt, and hold him, and sing",
+        "outcomeSuccessNode": "eyes_harvest_morning",
+        "effects": {},
+        "aftermath": "I sang the counting song, because it is the only one I know all of. One for the sparrow. Two for the crow. My teeth were knocking together. I did not stop."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_harvest_morning",
+    "arcId": "through_their_eyes",
+    "narrative": "Da sat on the floor with his back to the stove, and Cob inside his shirt, and me against his side.\n\nHe rubbed and rubbed. He said please. He was not talking to me. I have never heard my da say please like that.\n\nMira came, in her bare feet, in the frost. She had the last of her goat's milk. She did not ask if she would get it back.\n\nWe put it in him a drop at a time. Off a finger. All night.\n\nIt got to be grey outside. Then it got to be pink.\n\nAnd Cob opened his mouth, and he SHOUTED.\n\nHe shouted the whole house down. He was so angry! He wanted his breakfast! And Da put his big hand over his eyes, and his shoulders shook and shook, and Mira laughed, and cried, and said that is the ugliest sound I ever heard in my life, and do not let him ever stop.",
+    "choices": [
+      {
+        "id": "eyes_harvest_morning_1",
+        "label": "Shout too",
+        "outcomeSuccessNode": "eyes_harvest_you",
+        "effects": {},
+        "aftermath": "So we did. All of us. The dog next door joined in. It was the loudest morning there ever was."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_harvest_you",
+    "arcId": "through_their_eyes",
+    "viewpoint": "You",
+    "narrative": "You hear about it the way you hear about everything in a village: from three people at once, over a wall.\n\nThe Dunning baby nearly went in the night. He did not. You can hear him from here.\n\nHob Dunning is out in the lane, mending his door. He looks up. His eyes are red, and he is smiling like a man who has been handed the moon.\n\n@Hob Dunning: Milk. It was only a cup of milk. All that, and it was a cup of milk.\n\nYou stand there a while. You think about how close it was, and how small a thing turned it.\n\nWhat will you take with you from this winter?",
+    "choices": [
+      {
+        "id": "eyes_harvest_you_1",
+        "label": "Share, even when it is small. That soup was one onion each",
+        "outcomeSuccessNode": "chapter1_harvest_end",
+        "effects": {
+          "lesson": "share",
+          "world_flags.eyes_harvest": true,
+          "run_history": "Learned from the Thin Feast to share while it is small"
+        },
+        "aftermath": "It was nothing. It was flour with bits in it. But it was everybody's nothing, all in one pot, and nobody in that room was hungry alone.\n\nYou decide that you will remember the pot."
+      },
+      {
+        "id": "eyes_harvest_you_2",
+        "label": "Ask for help early. They were all starving behind closed doors, one wall apart",
+        "outcomeSuccessNode": "chapter1_harvest_end",
+        "effects": {
+          "lesson": "ask",
+          "world_flags.eyes_harvest": true,
+          "run_history": "Learned from Mira Talbot to ask before it is desperate"
+        },
+        "aftermath": "Every house on that street was hungry, and every house was too proud to say so. Then somebody stood on a bucket and said it for all of them, and the whole village came with onions.\n\nYou wonder what you have been carrying that you could have asked about."
+      },
+      {
+        "id": "eyes_harvest_you_3",
+        "label": "I cannot fix a famine. But I can carry one cup of milk",
+        "outcomeSuccessNode": "chapter1_harvest_end",
+        "effects": {
+          "lesson": "small",
+          "world_flags.eyes_harvest": true,
+          "run_history": "Learned from a cup of milk to do the part in front of you"
+        },
+        "aftermath": "The fields are still yellow. The winter is still long. Nobody mended that last night.\n\nBut somebody ran barefoot through the frost with a cup, and a boy is shouting. You decide that is how big a thing needs to be."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_road",
+    "arcId": "through_their_eyes",
+    "viewpoint": "Wat, a soldier, aged seventeen",
+    "narrative": "I am Wat. I am seventeen. I took the Crown's coin in spring, because the coin was for Mam and there were five of us at home.\n\nThey put me on the ram. Near rope. You step when the others step.\n\nI grew up on this road, so I looked up at the wagons to see who was there. I wish I had not.\n\nMy Uncle Tull was up there.\n\nHe taught me to tie my boots. He was looking straight at me. He was not angry. He had the face he had when I fell in the river, when I was four.\n\nAnd the Captain said, on my word.",
+    "choices": [
+      {
+        "id": "eyes_road_1",
+        "label": "Pull the rope, because everyone else is pulling",
+        "outcomeSuccessNode": "eyes_road_after",
+        "effects": {},
+        "aftermath": "That is how it works. They told us it would be courage. It is only that nobody wants to be the first one to stop."
+      },
+      {
+        "id": "eyes_road_2",
+        "label": "Look at Uncle Tull, and count out loud: one, two, three",
+        "outcomeSuccessNode": "eyes_road_after",
+        "effects": {},
+        "aftermath": "One for a wedding. Two for a fire. He taught me those as well. I saw his lips move. He was counting with me."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_road_after",
+    "arcId": "through_their_eyes",
+    "narrative": "It ended.\n\nThey signed a paper. A paper! We stood there with the rope in our hands, and somebody said, go home.\n\nMy legs would not work. I sat down in the road. I was crying, and I could not make it stop, and then someone sat down next to me. He smelled of horse.\n\n@Tull: You have got tall.\n\nI said, I would have hit you. I said, Uncle, I would have pulled, I was pulling.\n\n@Tull: I know. I had a brick in my hand. I would have dropped it on you.\n\nWe both looked at the brick. It was still there. It was such a stupid little brick.\n\nThen he started to laugh. And I did. We could not stop. We held on to each other and howled like dogs, in front of everybody.",
+    "narrativeVariants": {
+      "flags.rebellion_salt_road_outcome == 'regime_change'": "I put my pike down.\n\nI did not decide to. My hands did it. I put it down gently, as if it was asleep. Then the lad next to me put his down. Then it went all along the line, forty of us, like rain starting.\n\nI walked across that road. It is not a wide road. It was the longest walk I ever did.\n\nAnd Uncle Tull got down off his wagon with a brick in his hand.\n\nI said, I am sorry. I said, I was pulling, Uncle, I was really pulling.\n\n@Tull: I know. I was going to drop this on you.\n\nWe both looked at it. It was such a stupid little brick.\n\nThen he let go of it, and he got hold of me, and he did not let go of me for a very long time.",
+      "flags.rebellion_salt_road_outcome == 'crushed'": "We won.\n\nI did not know winning would be so quiet. There was grain all over the road, and people sitting in it.\n\nI found Uncle Tull by his wheel. His leg was wrong. I thought, he will spit at me. I would have let him.\n\nI got down on my knees and I tied his leg up with my belt. My hands were shaking so much that he had to help me with the knot.\n\n@Tull: Other way. Over, then under. I have told you and told you.\n\nThat was when I started to cry. He put his hand on my head, on my helmet. He knocked on it, twice, like a door.\n\n@Tull: Are you still in there, lad?\n\nI did not know. I told him I did not know.\n\n@Tull: Then come and find out. Not today. When you can. There is always a bowl."
+    },
+    "choices": [
+      {
+        "id": "eyes_road_after_1",
+        "label": "Go and eat with the carriers",
+        "outcomeSuccessNode": "eyes_road_you",
+        "effects": {},
+        "aftermath": "A woman put a bowl in front of me. She did not say one word about the ram. She gave me the big spoon."
+      },
+      {
+        "id": "eyes_road_after_2",
+        "label": "Ask Uncle Tull if I can still come home",
+        "outcomeSuccessNode": "eyes_road_you",
+        "effects": {},
+        "aftermath": "He looked at me as if I had gone simple. He said, whose bed do you think that is?"
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_road_you",
+    "arcId": "through_their_eyes",
+    "viewpoint": "You",
+    "narrative": "You were there too. You saw a ram, and a roof of boards, and twelve helmets.\n\nOne of the helmets was called Wat. He has an uncle, and big feet, and he counts when he is frightened.\n\nTull tells you the story himself, on the road out. He tells it as a joke. He has to stop twice.\n\n@Tull: You know what gets me? He said sorry. He had a sword on him. And he said sorry, like he had broken a cup.\n\nWhat will you take with you from the Salt Road?",
+    "choices": [
+      {
+        "id": "eyes_road_you_1",
+        "label": "There was a frightened boy under every one of those helmets",
+        "outcomeSuccessNode": "event1_coda",
+        "effects": {
+          "lesson": "other_side",
+          "world_flags.eyes_road": true,
+          "run_history": "Learned on the Salt Road that the other side has a mother too"
+        },
+        "aftermath": "You had thought of them as the garrison. It is a good word. It has no faces in it.\n\nYou decide to be careful of words like that."
+      },
+      {
+        "id": "eyes_road_you_2",
+        "label": "Nine silver was unfair from the first day. Somebody should have said so then",
+        "outcomeSuccessNode": "event1_coda",
+        "effects": {
+          "lesson": "speak_early",
+          "world_flags.eyes_road": true,
+          "run_history": "Learned on the Salt Road to speak while it is small"
+        },
+        "aftermath": "It was one coin more, and then one more, and everybody grumbled, and nobody spoke. And then there was a ram.\n\nSmall things are cheap to say. You decide to say them."
+      },
+      {
+        "id": "eyes_road_you_3",
+        "label": "They had every right to be angry. Anger very nearly killed that boy",
+        "outcomeSuccessNode": "event1_coda",
+        "effects": {
+          "lesson": "anger",
+          "world_flags.eyes_road": true,
+          "run_history": "Learned on the Salt Road that anger is a match and not a map"
+        },
+        "aftermath": "It got them up on the wagons, and nothing else would have. But it was not anger that got them down again.\n\nYou decide that you will let it wake you, and you will not let it drive."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_war",
+    "arcId": "through_their_eyes",
+    "viewpoint": "Asta, a mother in the Northern Reach",
+    "narrative": "My name is Asta. I live on the north side of the river. You would call me the enemy.\n\nI have a cow, and a bad knee, and one son. Eyvind. He is nineteen, and he eats like a horse, and he leaves his wet boots in front of my fire every single night.\n\nWe had a fight the morning he left for the war. It was about the boots.\n\nI said, one day I will throw those boots in the river. He said, one day you will miss them, Mam. And he kissed the top of my head, and I said, get off, I have the milking to do.\n\nI did not look round. I had the milking to do.",
+    "choices": [
+      {
+        "id": "eyes_war_1",
+        "label": "Go to the gate every evening, and look down the road",
+        "outcomeSuccessNode": "eyes_war_letter",
+        "effects": {},
+        "aftermath": "I told the neighbours I was looking for the cow. The cow was behind me the whole time. They were very kind about it."
+      },
+      {
+        "id": "eyes_war_2",
+        "label": "Scrub the floor where his boots go",
+        "outcomeSuccessNode": "eyes_war_letter",
+        "effects": {},
+        "aftermath": "I got it so clean. Eleven years of mud. Then I stood and looked at it, and it was the worst thing I ever saw."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_war_letter",
+    "arcId": "through_their_eyes",
+    "narrative": "There was a treaty. No more war. Everybody came out of their houses and stood about in the road, not knowing what to do with their arms.\n\nAnd a man came along with a sack. The crown's people had sent our letters home.\n\nOur boys sew a letter into the left boot before they march. It is in case.\n\nI sat down at the table. I put my good shawl on first. I do not know why. It seemed like he was coming.\n\n@Eyvind's Letter: Mam. If you have got this then I am late for supper. I am sorry.\n\n@Eyvind's Letter: You were right about the boots. They let in water.\n\n@Eyvind's Letter: I heard you say get off, and I knew what it meant. I always knew what it meant. Do not go about thinking that I did not know.\n\n@Eyvind's Letter: Give the cow my love. Eat something.",
+    "narrativeVariants": {
+      "flags.war_with_northern_reach_outcome == 'northern_victory'": "We won. They rang every bell in the valley. My neighbour danced in the road with a goose.\n\nI put out two bowls.\n\nA man came up the lane with a sack on his shoulder. He was not dancing. When he saw me at the gate, he took his hat off, and I knew. I said, no, thank you. I said it very politely, as if he was selling something.\n\nOur boys sew a letter into the left boot before they march. It is in case.\n\nI sat down at the table. I put my good shawl on first. I do not know why. It seemed like he was coming.\n\n@Eyvind's Letter: Mam. If you have got this then I am late for supper. I am sorry.\n\n@Eyvind's Letter: You were right about the boots. They let in water.\n\n@Eyvind's Letter: I heard you say get off, and I knew what it meant. I always knew what it meant. Do not go about thinking that I did not know.\n\n@Eyvind's Letter: Give the cow my love. Eat something.",
+      "flags.war_with_northern_reach_outcome == 'aldric_victory'": "We lost. They told us at the well. We are to have a new flag. I thought, I do not mind what flag. I only want to know who is walking home.\n\nThe men came back in ones and twos. I looked at every face.\n\nThen somebody put a letter in my hand. It was late, and it smelled of smoke, and one corner was black. Somebody on the other side had pulled it out of a fire. I never learned who. I pray for them every night.\n\nOur boys sew a letter into the left boot before they march. It is in case.\n\nI sat down at the table. I put my good shawl on first. I do not know why. It seemed like he was coming.\n\n@Eyvind's Letter: Mam. If you have got this then I am late for supper. I am sorry.\n\n@Eyvind's Letter: You were right about the boots. They let in water.\n\n@Eyvind's Letter: I heard you say get off, and I knew what it meant. I always knew what it meant. Do not go about thinking that I did not know.\n\n@Eyvind's Letter: Give the cow my love. Eat something."
+    },
+    "choices": [
+      {
+        "id": "eyes_war_letter_1",
+        "label": "Read it again",
+        "outcomeSuccessNode": "eyes_war_you",
+        "effects": {},
+        "aftermath": "I read it until the lamp went out. Then I found that I did not need the lamp."
+      },
+      {
+        "id": "eyes_war_letter_2",
+        "label": "Get up, and eat something",
+        "outcomeSuccessNode": "eyes_war_you",
+        "effects": {},
+        "aftermath": "Bread. I could not taste it. I ate all of it. He asked me to."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_war_you",
+    "arcId": "through_their_eyes",
+    "viewpoint": "You",
+    "narrative": "A carrier from the north tells you about her. He has carried forty letters this month. He remembers all the doors.\n\n@Carrier: She asked if I was hungry. I had just handed her that, and she asked if I was hungry. She gave me his supper.\n\nHe blows his nose for a long time.\n\n@Carrier: She has put the boots back in front of the fire. She steps round them.\n\nYou are very far from home. You find that you are thinking about somebody.\n\nWhat will you take with you from the war?",
+    "choices": [
+      {
+        "id": "eyes_war_you_1",
+        "label": "I will say it to them while they can still hear me",
+        "outcomeSuccessNode": "event2_coda",
+        "effects": {
+          "lesson": "say_it",
+          "world_flags.eyes_war": true,
+          "run_history": "Learned from a letter in a boot to say it while they can hear"
+        },
+        "aftermath": "You think of a name. You know exactly what you would say. It is not long. It would have taken less time than the milking.\n\nYou decide that you will not wait to be late for supper."
+      },
+      {
+        "id": "eyes_war_you_2",
+        "label": "Forty farms and a well. And she would have given it all for his wet boots",
+        "outcomeSuccessNode": "event2_coda",
+        "effects": {
+          "lesson": "cost",
+          "world_flags.eyes_war": true,
+          "run_history": "Learned from Asta of the Reach to count the cost first"
+        },
+        "aftermath": "They argued over that ground for thirty years. Nobody ever put the boots on the scale.\n\nYou decide that next time, before anybody shouts, you will ask who is going to pay."
+      },
+      {
+        "id": "eyes_war_you_3",
+        "label": "She was breaking, and she fed a stranger. I want to be like that",
+        "outcomeSuccessNode": "event2_coda",
+        "effects": {
+          "lesson": "grief",
+          "world_flags.eyes_war": true,
+          "run_history": "Learned from Asta of the Reach that grief is love, still working"
+        },
+        "aftermath": "She had one supper too many and all that love, and nobody left to put it in. So she gave it to the man at the door.\n\nYou decide that this is what it is for."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_temple",
+    "arcId": "through_their_eyes",
+    "viewpoint": "Tansy, aged eleven",
+    "narrative": "I am Tansy, and I am eleven, and I have the loudest voice in the Capital. It has been measured.\n\nThe Speaker has got a bad throat. They can say nine words a day before it hurts. So they whisper, and I SHOUT IT. That is my job. I get paid in horehound drops.\n\nPeople think the Speaker is always sad and holy. They are not! Once, a pigeon sat on Master Bellik's hat for a whole sermon and he did not know. The Speaker used up four of their nine words on it.\n\n@Ash-Speaker: Nobody tell him. Please.\n\nI laughed so much that I had to be a cough.\n\nMaster Bellik believes one thing about the temple, and the Speaker believes a different thing. They have been cross for years and years. But he sweeps the step before the Speaker comes, every day. So they will not slip. He thinks nobody has noticed.\n\nI notice.",
+    "choices": [
+      {
+        "id": "eyes_temple_1",
+        "label": "Save one horehound drop for Master Bellik",
+        "outcomeSuccessNode": "eyes_temple_after",
+        "effects": {},
+        "aftermath": "He said he does not care for sweets. Then he put it in his cheek. It clicked on his teeth all the way through the noon bell."
+      },
+      {
+        "id": "eyes_temple_2",
+        "label": "Tell the Speaker who sweeps the step",
+        "outcomeSuccessNode": "eyes_temple_after",
+        "effects": {},
+        "aftermath": "The Speaker went very still. Then they spent two words, and they were expensive ones.\n\n@Ash-Speaker: I know."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_temple_after",
+    "arcId": "through_their_eyes",
+    "narrative": "We have got a kitchen now, instead of a temple. I call the hours. I am not always right about them, but I am always HEARD.\n\nThere is one empty seat at every table. It is for people who do not believe any of it. I asked, why do they get the best seat? And the Speaker used up seven whole words.\n\n@Ash-Speaker: Because they came anyway. That is braver.\n\nMaster Bellik will not come in. He stands across the road at supper time and looks at the light in the door.\n\nSo tonight I took a bowl out to him. I did not shout. I can do it, you know. I can be quiet, if it is important.\n\nI said, you do not have to agree with us. It is only soup.\n\nHe looked at it for ages. Then he sat down on the kerb, in his good coat, in the wet, and he ate it. And there was water running all down his face into the soup, and he never said a word about it, and nor did I.",
+    "narrativeVariants": {
+      "flags.sun_temple_schism_outcome == 'zealot_uprising'": "I do not want to tell this bit.\n\nThey were our people. They had held lamps. I knew their names. I had shouted for them.\n\nI had gone to get horehound drops. I ran all the way back. I had them in my hand.\n\nPeople said, do not look, Tansy. So I sat on the top step. I thought, if I sit here, then it will still be before.\n\nI have got the loudest voice in the Capital. And I could not make one sound.\n\nMaster Bellik came. He put his coat over the Speaker, and tucked it in at the edges, like you do for someone asleep. Then he sat down by me. He is a very old man. He was shaking all over.\n\n@Bellik: They were wrong about everything. Everything! And I would have swept that step for them for another twenty years.\n\nI opened my hand. The drops had all melted together. I gave him half.",
+      "flags.sun_temple_schism_outcome == 'faith_abandoned'": "Nobody won. Everybody just went home.\n\nIt was a bit less each day. First there was no singing. Then there was no soup. Then one morning I went to call the hour, and there was only a cat.\n\nThe Speaker trims lamps at the corn-hall now, up a ladder. I hold the ladder. I still get paid in horehound.\n\nI asked if they were sad. They thought about it for three whole lamps.\n\n@Ash-Speaker: Yes. Hold the ladder.\n\nSo I did. And then I saw who was sweeping the floor under us. He had brought his own broom.\n\nHe does not even work there! He looked up, and he went red.\n\n@Bellik: There was oil. Somebody might slip.\n\nAnd the Speaker laughed. They have hardly got any voice, so it was only breath. But I know what I heard. I hear EVERYTHING."
+    },
+    "choices": [
+      {
+        "id": "eyes_temple_after_1",
+        "label": "Sit down next to him",
+        "outcomeSuccessNode": "eyes_temple_you",
+        "effects": {},
+        "aftermath": "The kerb was freezing. I stayed until he had finished. He said it wanted salt. I said it had some now."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_temple_you",
+    "arcId": "through_their_eyes",
+    "viewpoint": "You",
+    "narrative": "Tansy tells you all this at the gate, at the top of her voice. A man across the street drops a cabbage.\n\nThen she stops. She looks at her shoes. When she speaks again, you have to bend down to hear it.\n\n@Tansy: They both loved the same place. That is what I do not understand. They both loved it, and that is what they were fighting about.\n\nYou do not have an answer. She does not seem to be waiting for one. She puts something sticky in your hand and runs.\n\nIt is half a horehound drop. What else will you take with you from the temple?",
+    "choices": [
+      {
+        "id": "eyes_temple_you_1",
+        "label": "Everyone who did harm here was completely sure",
+        "outcomeSuccessNode": "event3_coda",
+        "effects": {
+          "lesson": "doubt",
+          "world_flags.eyes_temple": true,
+          "run_history": "Learned from the Sun Temple to go slowly when sure"
+        },
+        "aftermath": "The gentle ones all had a question in them somewhere. You think back, and you cannot find one that did not.\n\nYou decide to keep a small question in your pocket, next to the horehound."
+      },
+      {
+        "id": "eyes_temple_you_2",
+        "label": "They carried that fire for twenty years. I will put mine down",
+        "outcomeSuccessNode": "event3_coda",
+        "effects": {
+          "lesson": "forgive",
+          "world_flags.eyes_temple": true,
+          "run_history": "Learned from the Sun Temple to put an old hurt down"
+        },
+        "aftermath": "There is a thing you have been carrying. You know the weight of it so well that you had stopped noticing.\n\nYou do not decide that it was all right. It was not all right. You only decide that your hands are tired."
+      },
+      {
+        "id": "eyes_temple_you_3",
+        "label": "He thought they were wrong, and he swept their step. Every day",
+        "outcomeSuccessNode": "event3_coda",
+        "effects": {
+          "lesson": "differ",
+          "world_flags.eyes_temple": true,
+          "run_history": "Learned from Bellik that you can love someone who disagrees"
+        },
+        "aftermath": "You have lost people over less. An opinion, once. A song.\n\nYou think of an old man with a broom, being furious and careful at the same time. You decide there is room for both."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_dragon",
+    "arcId": "through_their_eyes",
+    "viewpoint": "The Grey Dam of Skell Ridge",
+    "narrative": "I had three.\n\nI sang to them. You would not have heard it. It is very low. It goes through the stone.\n\nTwo of them had stopped answering. It was the cold. I knew. I sang to them anyway. A mother does not stop because there is no answer.\n\nBut the third one knocked.\n\nEvery evening. I sang, and he knocked. He was so strong! He was in such a hurry! I told him about the wind. I told him, wait, little one. Wait until you see it.\n\nI went out to hunt. I was gone for one night.\n\nWhen I came home, I sang.",
+    "choices": [
+      {
+        "id": "eyes_dragon_1",
+        "label": "Sing again",
+        "outcomeSuccessNode": "eyes_dragon_after",
+        "effects": {},
+        "aftermath": "I sang all night. I thought he might be sleeping."
+      },
+      {
+        "id": "eyes_dragon_2",
+        "label": "Search",
+        "outcomeSuccessNode": "eyes_dragon_after",
+        "effects": {},
+        "aftermath": "Under every stone. Then every hill. Then every roof. I was careful at first. I want that to be known. I was careful for a long time."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_dragon_after",
+    "arcId": "through_their_eyes",
+    "narrative": "One of the small ones walked out to me.\n\nAll the others had sharp things. This one had open hands. It came so slowly. I could smell how afraid it was. It came anyway.\n\nIt put something down on the stones. It wrapped its own skin round it, so that it would not roll.\n\nI sang.\n\nAnd there was a knock.\n\nI have lived for nine hundred winters. I have seen the sea freeze. I have no word for that sound. I will tell you what I did. I breathed on him, and I told him about the wind, all over again, from the beginning.\n\nI could have burned that place. They had sharp things, and I was very angry. I looked at them. They were so small, and they were all standing in front of something.\n\nI know what that is. So I went home.",
+    "narrativeVariants": {
+      "flags.dragon_of_skell_outcome == 'bound'": "One of the small ones came out, and it spoke to me in my grandmother's words.\n\nI had not heard them since I was no bigger than a horse. I did not think that any of you remembered. The voice broke in the middle. It said them badly. It said them all.\n\nWhat was taken from you, I will look for, as if it were my own.\n\nDo you know how long I had been looking alone?\n\nI put my head down. I was so tired. It did not run. It put out its hand, and there was no sharp thing in it, and I felt it shaking.\n\nI went back to the hill. I still have two who do not answer. But that evening I sang, and I thought: somewhere, there is someone else listening for him too.",
+      "flags.dragon_of_skell_outcome == 'fled'": "They put out my fire. They rang bells until my skull was full of them. I could not hear him. How could I hear him, with all that noise?\n\nI went round once. I went slowly. I sang as loudly as I could.\n\nPerhaps he knocked. I do not know. I will never know.\n\nIt is cold here, in the north. There is nothing here to burn. I have made a nest anyway. I have made it the right size.\n\nIn the evening I sing. It goes down into the stone, and the stone goes everywhere. It goes a long way. Perhaps it goes far enough.\n\nI leave a space, at the end. In case.",
+      "flags.dragon_of_skell_outcome == 'slain'": "It did not hurt for very long. I would like you to know that, because one of the small ones was crying.\n\nI was on the stones. I could not get up. My legs would not do it. And then I heard him.\n\nHe was so close! He was behind a door. It was only a little wooden door.\n\nHe was knocking.\n\nI got to it. I do not know how I got to it. I put my mouth against the wood, and I sang. There was not much left of me to do it with. But it does not need much. It is very low.\n\nI told him about the wind. I told him, wait until you see it.\n\nAnd he knocked, and he knocked, and he knocked."
+    },
+    "choices": [
+      {
+        "id": "eyes_dragon_after_1",
+        "label": "Sing",
+        "outcomeSuccessNode": "eyes_dragon_you",
+        "effects": {},
+        "aftermath": "He knocks before I have finished. He has no manners at all. He is perfect."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_dragon_you",
+    "arcId": "through_their_eyes",
+    "viewpoint": "You",
+    "narrative": "You wake in the dark on the road down from Skell Ridge, and your face is wet.\n\nYou had thought it was a dream. But when you put your hand flat on the ground, you could swear there is something in the stone. It is too low to hear. It is almost a tune.\n\nWren Calloway said it to you once. You did not know what she meant. My da threw a stone at her, she said. He died thinking that she was only a beast.\n\nYou sit there until it gets light, with your hand on the ground.\n\nWhat will you take with you from the ridge?",
+    "choices": [
+      {
+        "id": "eyes_dragon_you_1",
+        "label": "Everyone asked how to stop her. Hardly anyone asked why",
+        "outcomeSuccessNode": "dragon_coda",
+        "effects": {
+          "lesson": "ask_why",
+          "world_flags.eyes_dragon": true,
+          "run_history": "Learned on Skell Ridge to ask why before striking"
+        },
+        "aftermath": "It was such a small word. It would have cost nothing. There are graves in Lowfold that it might have saved.\n\nYou decide to ask it first, from now on. Even when there is fire. Most of all when there is fire."
+      },
+      {
+        "id": "eyes_dragon_you_2",
+        "label": "She was not a monster. She was a mother, standing in front of something",
+        "outcomeSuccessNode": "dragon_coda",
+        "effects": {
+          "lesson": "guard",
+          "world_flags.eyes_dragon": true,
+          "run_history": "Learned on Skell Ridge that everything fierce is guarding something"
+        },
+        "aftermath": "You think of the hard people you have known. The shouters. The ones with walls. You wonder what was behind them, and whether anybody ever looked.\n\nYou decide that you will look."
+      },
+      {
+        "id": "eyes_dragon_you_3",
+        "label": "Somebody picked up something lovely, and did not ask whose it was",
+        "outcomeSuccessNode": "dragon_coda",
+        "effects": {
+          "lesson": "taken",
+          "world_flags.eyes_dragon": true,
+          "run_history": "Learned on Skell Ridge to ask who is missing it"
+        },
+        "aftermath": "That was all it was, to begin with. One person, one pair of hands, one bright thing on the ground. They must have been so pleased.\n\nYou turn out your own pockets, there on the road, and have an honest look."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_plague",
+    "arcId": "through_their_eyes",
+    "viewpoint": "Fen, the gravedigger's boy, aged thirteen",
+    "narrative": "I am Fen. I am thirteen. I dig.\n\nDa dug, and his da dug. It is a good trade. Nobody ever shouts at you.\n\nI have a barrow with a squeaky wheel. I did not oil it. Hendrik offered. I said no. If it squeaks, people hear it, and they can get their children away from the window.\n\nI made a rule. I do not cry on the way there. I can do it on the way back, if there is time. There is never time.\n\nI did number eleven today. Number eleven was my da.\n\nI did his extra deep. I made the corners square. He liked a square corner.\n\nAnd then there was number twelve, so I went and got the barrow.",
+    "choices": [
+      {
+        "id": "eyes_plague_1",
+        "label": "Keep going. There are nine more",
+        "outcomeSuccessNode": "eyes_plague_after",
+        "effects": {},
+        "aftermath": "It is a good trade, because you always know what to do next. That is the best thing about it. That is the only thing about it."
+      },
+      {
+        "id": "eyes_plague_2",
+        "label": "Stop. Only for a minute. Sit down by Da",
+        "outcomeSuccessNode": "eyes_plague_after",
+        "effects": {},
+        "aftermath": "I told him how many. He would want to know. I told him, I am keeping the corners square."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_plague_after",
+    "arcId": "through_their_eyes",
+    "narrative": "They took the rope down today. It is over. People were knocking on doors, and laughing. Somebody kissed Yssa, and she fell asleep in the middle of it.\n\nI did not know where to go. I have only got the one job.\n\nTob does not hear. He writes on a slate. He keeps the inn, and he keeps a brown teapot, and he always looks as if he is thinking about something else.\n\nI was in the yard. I was washing the spade. I had washed it already. I think I had been washing it for quite a long time.\n\nHe took it off me. He just took it, and leaned it on the wall. Then he held up his slate.\n\n@Tob: WHO LOOKS AFTER YOU?\n\nI said, I am all right. He tapped it again. WHO.\n\nI tried to say nobody. It is only a little word. It would not come out. My mouth went all the wrong shape.\n\nAnd he put down the slate, and he put down the teapot, and he put his arms round me. And I had mud all over me, and he did not care.\n\nI was so loud. I was so loud, and he could not hear it. But he could feel it. I know, because he held on tighter.",
+    "narrativeVariants": {
+      "flags.plague_hollow_reaches_outcome == 'spreads_to_capital'": "It got out. It has gone down the road to all the other towns.\n\nI thought, they will have a boy like me. In every one of those towns. I wish I could tell them about the corners.\n\nTob does not hear. He writes on a slate. He keeps the inn, and he keeps a brown teapot, and he always looks as if he is thinking about something else.\n\nI was in the yard. I was washing the spade. I had washed it already. I think I had been washing it for quite a long time.\n\nHe took it off me. He just took it, and leaned it on the wall. Then he held up his slate.\n\n@Tob: WHO LOOKS AFTER YOU?\n\nI said, I am all right. He tapped it again. WHO.\n\nI tried to say nobody. It is only a little word. It would not come out. My mouth went all the wrong shape.\n\nAnd he put down the slate, and he put down the teapot, and he put his arms round me. And I had mud all over me, and he did not care.\n\nI was so loud. I was so loud, and he could not hear it. But he could feel it. I know, because he held on tighter.",
+      "flags.plague_hollow_reaches_outcome == 'mysteriously_ends'": "It stopped. It just stopped. Everybody woke up, and they were better.\n\nThey were all laughing and holding on to each other. And I thought: one day. If it had stopped one day sooner. I was so angry, and I had nobody to be angry at.\n\nTob does not hear. He writes on a slate. He keeps the inn, and he keeps a brown teapot, and he always looks as if he is thinking about something else.\n\nI was in the yard. I was washing the spade. I had washed it already. I think I had been washing it for quite a long time.\n\nHe took it off me. He just took it, and leaned it on the wall. Then he held up his slate.\n\n@Tob: WHO LOOKS AFTER YOU?\n\nI said, I am all right. He tapped it again. WHO.\n\nI tried to say nobody. It is only a little word. It would not come out. My mouth went all the wrong shape.\n\nAnd he put down the slate, and he put down the teapot, and he put his arms round me. And I had mud all over me, and he did not care.\n\nI was so loud. I was so loud, and he could not hear it. But he could feel it. I know, because he held on tighter."
+    },
+    "choices": [
+      {
+        "id": "eyes_plague_after_1",
+        "label": "Go in, and let him make the tea",
+        "outcomeSuccessNode": "eyes_plague_you",
+        "effects": {},
+        "aftermath": "There were three cups on the table. One was his. One was for whoever came. He turned the other one over and showed me. He had scratched FEN on the bottom.\n\nHe had done it weeks ago. It was only waiting for me to come in."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_plague_you",
+    "arcId": "through_their_eyes",
+    "viewpoint": "You",
+    "narrative": "You pass the inn at Withy End on your way out. The barrow is in the yard. Somebody has oiled the wheel.\n\nThrough the window you can see the boy. He is asleep with his head on the table and his mouth open. There is a blanket on him. It has fallen off one shoulder. As you watch, Tob comes and puts it back.\n\nHe sees you at the glass. He writes on his slate, and holds it up.\n\n@Tob: 14 HOURS SO FAR.\n\nYou had walked past that boy with his barrow every day. You had thought, how brave he is. You had not thought to ask him if he was all right.\n\nWhat will you take with you from the Reaches?",
+    "choices": [
+      {
+        "id": "eyes_plague_you_1",
+        "label": "Nobody could mend it. Tob only held on. That was the help",
+        "outcomeSuccessNode": "event4_coda",
+        "effects": {
+          "lesson": "stay_close",
+          "world_flags.eyes_plague": true,
+          "run_history": "Learned at Withy End that being there is enough"
+        },
+        "aftermath": "You have stood in so many doorways, saying that you did not know what to say. And so you went away again.\n\nYou did not have to say anything. You could have made the tea."
+      },
+      {
+        "id": "eyes_plague_you_2",
+        "label": "He would have dug until he fell in. I have been doing the same",
+        "outcomeSuccessNode": "event4_coda",
+        "effects": {
+          "lesson": "rest",
+          "world_flags.eyes_plague": true,
+          "run_history": "Learned at Withy End that rest is part of the work"
+        },
+        "aftermath": "You sit down on a wall. You had not meant to. You count how many days it has been, and then you stop counting, because it is silly.\n\nThe road will still be there in an hour. You shut your eyes. It feels like stealing. It is not."
+      },
+      {
+        "id": "eyes_plague_you_3",
+        "label": "He did it all right, every corner square. And he still lost his da",
+        "outcomeSuccessNode": "event4_coda",
+        "effects": {
+          "lesson": "limits",
+          "world_flags.eyes_plague": true,
+          "run_history": "Learned at Withy End that you can do it right and still lose"
+        },
+        "aftermath": "You did things right here, too. And there are still doors with nobody behind them.\n\nYou have been going over it and over it, looking for the mistake. You decide to stop. Sometimes there is no mistake. There is only sorrow, and it is not a punishment."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_crown",
+    "arcId": "through_their_eyes",
+    "viewpoint": "Mop, of the palace kitchens, aged twelve",
+    "narrative": "They call me Mop. It is because of my hair, and also because of the mop.\n\nI am twelve. I work in the palace kitchens. Nobody ever looks at me. It is brilliant. I have seen a duke pick his nose. I have seen two bishops fight over a pie. I once stood in a corner for a whole secret meeting, and at the end they gave me the cups.\n\nTonight, Cook gave me the tray for upstairs. The BIG upstairs. She said, that is for the new King. Do not talk, do not trip, and do not touch the custard.\n\nThere are two hundred and six stairs. I touched the custard on the ninetieth.",
+    "narrativeVariants": {
+      "flags.succession_crisis_outcome == 'marrow_ascends'": "They call me Mop. It is because of my hair, and also because of the mop.\n\nI am twelve. I work in the palace kitchens. Nobody ever looks at me. It is brilliant. I have seen a duke pick his nose. I have seen two bishops fight over a pie. I once stood in a corner for a whole secret meeting, and at the end they gave me the cups.\n\nTonight, Cook gave me the tray for upstairs. The BIG upstairs. She said, that is for the new Queen. Do not talk, do not trip, and do not touch the custard.\n\nThere are two hundred and six stairs. I touched the custard on the ninetieth.",
+      "flags.succession_crisis_outcome == 'regency_council'": "They call me Mop. It is because of my hair, and also because of the mop.\n\nI am twelve. I work in the palace kitchens. Nobody ever looks at me. It is brilliant. I have seen a duke pick his nose. I have seen two bishops fight over a pie. I once stood in a corner for a whole secret meeting, and at the end they gave me the cups.\n\nTonight, Cook gave me the tray for the new Council. Seven of them, and they have been shouting since noon. She said, do not talk, do not trip, and do not touch the custard.\n\nThere are two hundred and six stairs. I touched the custard on the ninetieth.",
+      "flags.succession_crisis_outcome == 'civil_war'": "They call me Mop. It is because of my hair, and also because of the mop.\n\nI am twelve. I work in the palace kitchens. Nobody ever looks at me. It is brilliant. I have seen a duke pick his nose. I have seen two bishops fight over a pie. I once stood in a corner for a whole secret meeting, and at the end they gave me the cups.\n\nThen the shooting started in the Hall, and I was under a bench with a custard.\n\nI had been taking it to somebody. I do not remember who. There was a noise like the whole roof was coming down. I put my arms round the bowl. I do not know why. I thought, Cook will kill me."
+    },
+    "choices": [
+      {
+        "id": "eyes_crown_1",
+        "label": "Smooth over the custard with my thumb",
+        "outcomeSuccessNode": "eyes_crown_night",
+        "effects": {},
+        "aftermath": "You could hardly tell. It looked like a custard with a story."
+      },
+      {
+        "id": "eyes_crown_2",
+        "label": "Practise my bow on a suit of armour",
+        "outcomeSuccessNode": "eyes_crown_night",
+        "effects": {},
+        "aftermath": "It went very well. Then its arm fell off. I put it back. If anybody asks, it was already waving."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_crown_night",
+    "arcId": "through_their_eyes",
+    "narrative": "I knocked. Nobody answered. So I went in.\n\nKing Tobias was sitting on the floor. On the FLOOR. In the dark, behind the big bed, with his knees up. He had his crown-day coat on. He had been crying, and he had wiped it on the curtain.\n\nI know about hiding places. That was a good one. I nearly went out again.\n\n@Tobias: Is that custard?\n\nI said, yes, sire. I said, there is a thumb in it.\n\nHe looked at it. He looked at me. And he laughed, and it turned into the other thing, and then back again.\n\n@Tobias: What is your name? I have been King for nine hours, and nobody has told me one true thing. And you told me about the thumb.\n\nI said, Mop. I said, are you all right? You are not supposed to ask a king that. But he was on my side of the bed.\n\n@Tobias: I do not know how to do it, Mop. They all knelt down, and I thought, oh, no. They think that I know.",
+    "narrativeVariants": {
+      "flags.succession_crisis_outcome == 'marrow_ascends'": "I knocked. A voice said, come. So I went in.\n\nQueen Ysolde was at her desk. She had nine candles, and a hundred papers, and a very straight back. She did not look up. Nobody ever does.\n\nI put the tray down. And I saw her hand. It was flat on the desk, and she was pressing on it, hard, with the other one. It was shaking, and she was making it stop.\n\nI should have gone. I said, my gran does that. When she is frightened.\n\nIt was so quiet. I thought, well, that is my head gone.\n\n@Ysolde: And what does your gran do about it?\n\nI said, she has a pudding, ma'am.\n\nShe looked at the custard. She looked at the thumb. Then the Queen of the whole Realm let go of her own hand, and it shook, and she let it. She picked up the spoon.\n\n@Ysolde: I have wanted that chair for thirty years. I sat down in it this morning, and it was only a chair. You will not repeat that.",
+      "flags.succession_crisis_outcome == 'regency_council'": "They were all shouting. It was about salt. There was a lord on his feet, and a guild lady banging on the table with a shoe.\n\nI went round with the custard. Nobody looks at me. They held out their bowls, and they did not stop shouting.\n\nThen I got to the last one. He was by the window, all on his own. It was the man from the docks. He had come up to watch, and he had got lost, and he had been too shy to leave.\n\nI said, it is only salt. My mam puts it on the step when it is icy. Why are they so cross?\n\nI was not being quiet enough. It all stopped. Seven of the greatest people in the Realm turned round and looked at me. I wanted to be a curtain.\n\nAnd the guild lady put her shoe down.\n\n@Guild Lady: What does your mam pay for it? The salt.\n\nSo I told her. And they all went very quiet. Nobody had known. Nobody in that whole room had known.",
+      "flags.succession_crisis_outcome == 'civil_war'": "There was somebody else under the bench.\n\nHe was a soldier of the Fourth. He was huge. He had a moustache. He was lying flat on his belly with his hands over his head, and his eyes shut tight, and he was saying his prayers.\n\nThen the ceiling fell in, a bit. He grabbed hold of me and pulled me under him. All the bits came down on his back. I could hear them.\n\nIt went on for ever. He smelled of onions.\n\n@Soldier: I have a girl your age. I have a girl your age. I have a girl your age.\n\nHe was not telling me. He was holding on to it, like you hold on to a rail.\n\nWhen it stopped, we were both white with dust, like two ghosts. I still had the bowl. I do not know how. There was a thumb in it, and some ceiling.\n\nI held it out. I did not know what else to do. And that great big man sat down on the floor of the Hall, with his sword beside him, and he ate a spoonful, and he cried like anything."
+    },
+    "choices": [
+      {
+        "id": "eyes_crown_night_1",
+        "label": "Sit down on the floor and share the custard",
+        "outcomeSuccessNode": "eyes_crown_you",
+        "effects": {},
+        "aftermath": "We only had the one spoon. I said, Cook does not know how to do it either. She makes it up, and then she shouts. He said that was the best advice he had been given all day."
+      },
+      {
+        "id": "eyes_crown_night_2",
+        "label": "Tell him the truth: nobody downstairs knows what they are doing either",
+        "outcomeSuccessNode": "eyes_crown_you",
+        "effects": {},
+        "aftermath": "I told him about the duke, and the bishops, and the pie. He had to put his sleeve in his mouth. When I left, he was sitting on the bed. It was a start."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_crown_you",
+    "arcId": "through_their_eyes",
+    "viewpoint": "You",
+    "narrative": "You meet Mop on the kitchen steps, on your way out of the palace. The child is scraping a bowl with great attention.\n\n@Mop: You were in there with them. All the big ones. Do you know what? I used to think that there was a room.\n\n@Mop: I thought there was a room somewhere, and in it there were some grown-ups, and they knew what was going on. And I thought, when I am big, they will let me in.\n\nMop licks the spoon.\n\n@Mop: I have been in all the rooms now. It is not in any of them.\n\nYou want to say something wise. You sit down on the step instead. Mop passes you the bowl.\n\nWhat will you take with you from the palace?",
+    "choices": [
+      {
+        "id": "eyes_crown_you_1",
+        "label": "They are all afraid, right to the top. So it is all right that I am",
+        "outcomeSuccessNode": "event5_coda",
+        "effects": {
+          "lesson": "mask",
+          "world_flags.eyes_crown": true,
+          "run_history": "Learned from a kitchen child that everybody is a little afraid"
+        },
+        "aftermath": "You have spent such a long time waiting to feel ready. You thought that everybody else did.\n\nYou finish the custard. It is very good. You decide to go on without being ready."
+      },
+      {
+        "id": "eyes_crown_you_2",
+        "label": "It is only a chair. What matters is who it is for",
+        "outcomeSuccessNode": "event5_coda",
+        "effects": {
+          "lesson": "chair",
+          "world_flags.eyes_crown": true,
+          "run_history": "Learned from a kitchen child that a title is a job"
+        },
+        "aftermath": "All that blood and silver, over somewhere to sit. And the only useful thing that happened in the whole palace was somebody bringing somebody their supper.\n\nIf anyone ever hands you a chair, you will ask who is hungry."
+      },
+      {
+        "id": "eyes_crown_you_3",
+        "label": "The one person who saw everything was the one nobody looked at",
+        "outcomeSuccessNode": "event5_coda",
+        "effects": {
+          "lesson": "quiet",
+          "world_flags.eyes_crown": true,
+          "run_history": "Learned from a kitchen child to listen to the quiet ones"
+        },
+        "aftermath": "How many times have you held out your cup, and not looked to see who filled it?\n\nYou ask what Mop is short for. Nobody has ever asked before. It takes quite some time to tell, and you listen to all of it."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_ships",
+    "arcId": "through_their_eyes",
+    "viewpoint": "Sela, aged nine, from the red ships",
+    "narrative": "My name is Sela. I am nine. I was born in a house, but I do not remember it. I remember the ship.\n\nOur ship is called Full Bowl. We name them for what we have not got. My father painted it on the inside, where it is private. I am allowed to touch the letters before I go to sleep.\n\nAt home, it stopped raining. It stopped for four years. We ate the goats. Then we ate the seed. My little sister was called Enna. I am not going to talk about Enna.\n\nThen somebody said, there is land across the sea, and it is green.\n\nI had never seen green before. I thought they had made it up. And then one morning everyone ran to one side of the ship, and the whole ship leaned, and there it was.\n\nI cried. It was so beautiful. And there were people on it, and they were all running, and they were screaming.\n\nI looked behind me to see what was so frightening. There was only us.",
+    "choices": [
+      {
+        "id": "eyes_ships_1",
+        "label": "Ask Father why they are afraid of us",
+        "outcomeSuccessNode": "eyes_ships_after",
+        "effects": {},
+        "aftermath": "He was tying on his sword. He stopped. He did not answer me, and he did not look at me for the rest of that day."
+      },
+      {
+        "id": "eyes_ships_2",
+        "label": "Wave",
+        "outcomeSuccessNode": "eyes_ships_after",
+        "effects": {},
+        "aftermath": "There was a boy on the shore. He had a rope in his hands. He was about as big as me. I waved. He did not know what to do. He nearly waved. I saw his hand."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_ships_after",
+    "arcId": "through_their_eyes",
+    "narrative": "They have put sticks in the ground. This side is ours, and that side is theirs. I am not allowed past the sticks.\n\nThere is a tower on the other side. When the tide comes in, it goes bong, bong, bong. I like it. It is like a very big person saying, it is all right.\n\nI have a whistle made of bone. It was Enna's.\n\nSo one morning, when it went bong, bong, bong, I blew it. Three times. I only wanted to see.\n\nIt was quiet. I thought, now I am in trouble.\n\nAnd then the bell rang again. It was the wrong time! There was no tide! It just went bong. One little one. All on its own.\n\nIt was for ME.\n\nI ran up and down the beach. I could not stop. I was shouting, somebody said hello! Somebody said hello!",
+    "narrativeVariants": {
+      "flags.foreign_invasion_outcome == 'repelled'": "We did not get to land. There was a big chain, and there was fire. Father came back in the last boat. Uncle did not.\n\nNow we are going away again. It is getting smaller. All that green.\n\nNobody is talking. Mother is counting us. She counts us every hour, and she always gets the same number, and she always does it again.\n\nI have a whistle made of bone. It was Enna's. I stood at the back, and I blew it. Three times. It was only to say goodbye.\n\nWe were a long way out. It was foggy. And then I heard a bell. It was very, very small.\n\nOne. Two. Three.\n\nI thought they hated us. I do not know why anybody would ring back. But Mother heard it too. She stopped counting. She put her face in my hair.\n\nShe said, one day. She said, perhaps one day, if we ask.",
+      "flags.foreign_invasion_outcome == 'full_invasion'": "They gave us a house!\n\nIt has a door, and a bed, and a window with a pot in it. Mother walked round and round, touching the walls. She was laughing. She said, look, it does not move!\n\nI got into the bed. There was something under the pillow. It was a doll. It was made out of rope, and somebody had sewn a blue dress on it.\n\nIt was not a new doll. One of its hands was all chewed.\n\nI thought about it for a long time. I thought, nobody gives away a doll like that. I thought, you would only leave her behind if you had to run.\n\nI had a doll like that, in the house that I do not remember. Mother told me. She said that there was no time to go back.\n\nI went out to where Mother was laughing. I held it up. And she stopped laughing."
+    },
+    "choices": [
+      {
+        "id": "eyes_ships_after_1",
+        "label": "Blow the whistle again",
+        "outcomeSuccessNode": "eyes_ships_you",
+        "effects": {},
+        "aftermath": "We do it every day now. Morning and evening. I do not know who it is. I think it is the boy with the rope. I think that he is my friend."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_ships_you",
+    "arcId": "through_their_eyes",
+    "viewpoint": "You",
+    "narrative": "Sten Quill has started a new page in his ledger. He turns it round for you to see. The red ships have had a page to themselves since the first sail, and the column that says Whence has always been empty. Now there is something in it.\n\n@Sten: We pulled one of them out of the water. He has a few of our words. I asked where they came from. I expected a place.\n\nHe has written down the answer just as it was given. Four words, very neat.\n\n_Where it stopped raining._\n\n@Sten: I hated them, you know. It was a great comfort. I am rather annoyed about it.\n\nDown on the shingle, a small boy with a rope is staring out to sea.\n\nWhat will you take with you from the coast?",
+    "choices": [
+      {
+        "id": "eyes_ships_you_1",
+        "label": "They ran from something, just like us. I never thought to ask what",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "lesson": "stranger",
+          "world_flags.eyes_ships": true,
+          "run_history": "Learned from the red ships that nobody leaves home for fun"
+        },
+        "aftermath": "You had seen red sails, and you had seen fire. You had not seen a child who had never met the colour green.\n\nYou will meet other strangers. You decide that you will ask them the question while there is still time to be told."
+      },
+      {
+        "id": "eyes_ships_you_2",
+        "label": "Her home was a ship, and a mother who counted her every hour",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "lesson": "home",
+          "world_flags.eyes_ships": true,
+          "run_history": "Learned from the red ships that home is who counts you"
+        },
+        "aftermath": "You have been such a long time on the road. You used to think that you had no home at all.\n\nYou think about who would notice, if you did not come in by dark. There is a name. There are, when you are honest, several."
+      },
+      {
+        "id": "eyes_ships_you_3",
+        "label": "My heart breaks for her. And I would still stand on that wall",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "lesson": "boundary",
+          "world_flags.eyes_ships": true,
+          "run_history": "Learned from the red ships that kind can still say no"
+        },
+        "aftermath": "Both are true, and it hurts to hold them. It would be easier to hate her. It would be easier to open every gate.\n\nYou decide to do the hard thing. You will keep the wall, and you will ring the bell."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_legion",
+    "arcId": "through_their_eyes",
+    "viewpoint": "The dog at the Lamb and Latch",
+    "narrative": "I am the dog.\n\nI have a good fire. I have a good man. He smells of bread. His name is Bram, but he does not know that I know that.\n\nThere is also a girl. She is mine. I have had her since she was small enough to ride on me. She went away down the road with the others, and she smelled of being brave. She said, stay, and look after Da.\n\nSo I stay. I look after Da. It is a big job.\n\nThen the bad cold came. It came to the door, and it had her voice.\n\nIt said, Da, it is me. Open the door.\n\nAnd my man cried out, and he ran.\n\nBut it did not smell of her. It did not smell of anything. I have never been so frightened in my life.",
+    "choices": [
+      {
+        "id": "eyes_legion_1",
+        "label": "Lie down across the door",
+        "outcomeSuccessNode": "eyes_legion_after",
+        "effects": {},
+        "aftermath": "I am quite a heavy dog when I want to be. He pulled at me. He shouted at me. He has never shouted at me before. I shut my eyes, and I stayed."
+      },
+      {
+        "id": "eyes_legion_2",
+        "label": "Show all my teeth. Even to him",
+        "outcomeSuccessNode": "eyes_legion_after",
+        "effects": {},
+        "aftermath": "I did not like it. It is the worst thing I have ever done. He looked at me, and he looked at the door. And then he sat down on the floor, and he put his arms round my neck, and he shook. I put my teeth away."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_legion_after",
+    "arcId": "through_their_eyes",
+    "narrative": "Now it has gone away. I went round and smelled all the corners. It is all right.\n\nThey let the fires burn up big again. A man dropped a sausage. It was the best day.\n\nMy man still says her name, in the night. He says it to the ceiling. So I get up on the bed. I am not allowed on the bed. He moves over.\n\nEvery evening I go and sit at the end of the lane. I sit until it is dark. Then I go in, and look after Da. Then the next day I do it again.\n\nPeople say, poor old thing. She is still waiting. They do not understand.\n\nIt is not sad, waiting. You only have to know who for.\n\nTonight there is rain. My man has put the light on the sill. The one with the good hands is here, the one who helped us. There is a hand on my head. The fire is warm all down one side.\n\nI put my chin on a foot. I keep one ear up.\n\nYou never know.",
+    "narrativeVariants": {
+      "flags.dark_legion_outcome == 'bargained_with'": "Now it has gone away. Mostly. There is one night when it will come back, and they leave all the doors open. I do not agree with this. Nobody asked me.\n\nBut there are big fires again. A man dropped a sausage. It was the best day.\n\nMy man still says her name, in the night. He says it to the ceiling. So I get up on the bed. I am not allowed on the bed. He moves over.\n\nEvery evening I go and sit at the end of the lane. I sit until it is dark. Then I go in, and look after Da. Then the next day I do it again.\n\nPeople say, poor old thing. She is still waiting. They do not understand.\n\nIt is not sad, waiting. You only have to know who for.\n\nTonight there is rain. My man has put the light on the sill. The one with the good hands is here, the one who helped us. There is a hand on my head. The fire is warm all down one side.\n\nI put my chin on a foot. I keep one ear up.\n\nYou never know."
+    },
+    "choices": [
+      {
+        "id": "eyes_legion_after_1",
+        "label": "Sleep. But not with the ear",
+        "outcomeSuccessNode": "eyes_legion_you",
+        "effects": {},
+        "aftermath": "I dream about her. In the dream she is small, and she is riding on my back, and we are going very fast.\n\nMy feet go. Everybody laughs. I do not mind."
+      }
+    ]
+  },
+  {
+    "sceneId": "eyes_legion_you",
+    "arcId": "through_their_eyes",
+    "viewpoint": "You",
+    "narrative": "You have come back to the Lamb and Latch, because it is as near to home as you have. There is a dog asleep on your foot. She is running in her sleep. One ear is standing straight up.\n\n@Bram: She does that. She sits at the end of the lane every night, till dark. I tell her. I say, old girl, there is nobody coming.\n\nHe looks at the window when he says it. He has put a light in it.\n\nYou have a moment. It is only a small one. The fire is good. The bread is good. Nobody, for once, is dying. You stop, and you hold on to it.\n\nWhat have you learned from all this dark?",
+    "choices": [
+      {
+        "id": "eyes_legion_you_1",
+        "label": "This. Right now. This is the good part, and I nearly missed it",
+        "outcomeSuccessNode": "event7_survival_coda",
+        "effects": {
+          "lesson": "now",
+          "world_flags.eyes_legion": true,
+          "run_history": "Learned from an old dog to notice the good part"
+        },
+        "aftermath": "You had thought it would come later, with trumpets, when everything was finished. And here it is. It is on your foot, and it smells of wet dog.\n\nYou look round at all of it, slowly, like someone packing a bag."
+      },
+      {
+        "id": "eyes_legion_you_2",
+        "label": "She did not know what it was. She only knew not to leave",
+        "outcomeSuccessNode": "event7_survival_coda",
+        "effects": {
+          "lesson": "loyal",
+          "world_flags.eyes_legion": true,
+          "run_history": "Learned from an old dog not to leave when it is dark"
+        },
+        "aftermath": "Nor did you, most of the time. You never had a plan. You think about it, and all you ever really did was not go home.\n\nIt turns out to have been enough."
+      },
+      {
+        "id": "eyes_legion_you_3",
+        "label": "The thing at the door had her voice. It did not know her breakfast",
+        "outcomeSuccessNode": "event7_survival_coda",
+        "effects": {
+          "lesson": "attention",
+          "world_flags.eyes_legion": true,
+          "run_history": "Learned at the Lamb and Latch that love is paying attention"
+        },
+        "aftermath": "It could copy a face, and a word, and a cry. It could not copy the small things, because it had never cared to look.\n\nThat was all that saved them. Porridge, and salt, and somebody who had noticed."
+      }
+    ]
+  },
+  {
+    "sceneId": "fire_rafe",
+    "arcId": "through_their_eyes",
+    "narrative": "That night there is somebody else's fire beside the road, and one boy at it.\n\nHe is sixteen or so. He has a soldier's coat, and he has cut the badge off it. He jumps up when he hears you, and grabs a stick, and then he sees your face and does not know what to do with the stick.\n\n@Rafe: I have not got anything. You can look.\n\nYou sit down. After a while, so does he.\n\nIt comes out in bits. His name is Rafe. He ran. There was a day on the coast when it was all smoke and noise, and his friend was next to him, and then his friend was not. And his legs ran. He did not tell them to.\n\n@Rafe: Everybody says that you were there. At all of it. The road, and the war, and the dragon, and everything. And you just keep going.\n\nHe wipes his nose on his sleeve. He is trying very hard to sound as if it does not matter.\n\n@Rafe: How? I am not being clever. I really want to know. How do you keep going?",
+    "choices": [
+      {
+        "id": "fire_rafe_share",
+        "label": "\"Because I stopped doing it alone. Here. Eat.\"",
+        "condition": "lesson.share == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "share",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "You break your bread and give him the bigger half. You tell him about a village with one onion each, and a pot, and a fiddle.\n\nHe eats as if he had forgotten how. Halfway through, he stops, tears what is left in two, and holds out a piece to you.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_ask",
+        "label": "\"I ask for help. I am bad at it. I do it anyway.\"",
+        "condition": "lesson.ask == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "ask",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: From who?\n\nYou say, from whoever is there. You say, look at what you just did. You asked a stranger.\n\nHe thinks about that. His shoulders come down about an inch.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_small",
+        "label": "\"I do not do all of it. I do the next bit.\"",
+        "condition": "lesson.small == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "small",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: What is my next bit?\n\nYou look at the fire. It is nearly out. You say, that is.\n\nHe gets up and finds some wood. When he sits down again he is a little less grey.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_other_side",
+        "label": "\"I remember that they are frightened too.\"",
+        "condition": "lesson.other_side == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "other_side",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "He is quiet for a long time.\n\n@Rafe: There was one of them. He was right in front of me. He looked as if he was going to be sick. I have not told anybody that. I thought it was only me.\n\nYou say, it is never only you.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_speak_early",
+        "label": "\"I say things out loud before they grow. You just did it.\"",
+        "condition": "lesson.speak_early == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "speak_early",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: It does not feel better.\n\nYou say, give it a minute.\n\nHe gives it a minute. He tells you his friend's name. It was Col. He tells you what Col was like. Then he tells you some more.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_anger",
+        "label": "\"I let myself be angry. Then I put it down, and look at the map.\"",
+        "condition": "lesson.anger == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "anger",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: I am so angry. I am angry at everybody. I am angry at Col.\n\nYou say, good. That means that you are awake. Now. Where do you want to go?\n\nHe opens his mouth, and shuts it. Nobody had asked him that part.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_say_it",
+        "label": "\"I tell people that I love them. While they can hear it.\"",
+        "condition": "lesson.say_it == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "say_it",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: I never told him. Col. You do not say that. You punch each other on the arm.\n\nYou say, how often did you punch him on the arm?\n\nHe starts to laugh, and it breaks in the middle.\n\n@Rafe: All the time.\n\nThen he knew, you say.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_cost",
+        "label": "\"I ask what a thing will cost, and who pays. Then I choose.\"",
+        "condition": "lesson.cost == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "cost",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: Nobody told us what it would cost.\n\nYou say, no. They never do. So you will have to be the one who asks.\n\nHe nods slowly. You can see him putting it away somewhere safe.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_grief",
+        "label": "\"It hurts because you loved him. Give that somewhere to go.\"",
+        "condition": "lesson.grief == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "grief",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: Where?\n\nYou tell him about a woman in the north who had one supper too many, and gave it to the man at the door.\n\nHe looks at the fire. After a bit, he says that Col had a mother, and she lives in Marl, and somebody ought to go.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_doubt",
+        "label": "\"I do not know. I am not sure of much. I find it helps.\"",
+        "condition": "lesson.doubt == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "doubt",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "It is so far from what he expected that he laughs out loud.\n\n@Rafe: You are not sure?\n\nYou say, the ones who were sure did the most harm. You can be frightened, and not know, and still be kind. Try it. It is lighter.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_forgive",
+        "label": "\"I put things down. You could start with that day.\"",
+        "condition": "lesson.forgive == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "forgive",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: I ran away.\n\nYou say, yes. It happened. You do not have to say that it was all right. You only have to stop carrying it up every hill.\n\nHe does not put it down. You did not think he would, not tonight. But you see him look at it, and see how big it is, and how tired he is.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_differ",
+        "label": "\"I keep people. Even the ones who are wrong.\"",
+        "condition": "lesson.differ == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "differ",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: My brother stayed. He will say that I am a coward.\n\nYou say, he might. You tell him about an old man who was angry for twenty years, and swept a step every morning so that his enemy would not slip.\n\n@Rafe: He would, too. My brother. He would shout at me, and then he would give me his coat.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_ask_why",
+        "label": "\"I ask why. Why did your legs run?\"",
+        "condition": "lesson.ask_why == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "ask_why",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: Because I am a coward.\n\nYou say, that is a name. It is not a why.\n\nHe pulls at the grass. It takes him a long time.\n\n@Rafe: Because I wanted to live.\n\nYou say, well, then. That does not sound so terrible, does it?\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_guard",
+        "label": "\"I look for what is worth guarding, and I stand in front of it.\"",
+        "condition": "lesson.guard == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "guard",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: I have not got anything.\n\nYou say, who is at home?\n\n@Rafe: My sisters. There are four of them. They are awful.\n\nHe is smiling when he says it. He hears himself, and he stops, and looks north-east, where home is.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_taken",
+        "label": "\"I give back what is not mine. That guilt might not be yours.\"",
+        "condition": "lesson.taken == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "taken",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: What do you mean?\n\nYou say, you are carrying his death. Did you kill him?\n\n@Rafe: No.\n\nThen it belongs to somebody else, you say. Put it back where you found it.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_stay_close",
+        "label": "\"I do not know. But I will sit here with you.\"",
+        "condition": "lesson.stay_close == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "stay_close",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "So that is what you do. You do not say anything clever. You put another branch on the fire.\n\nSome time after midnight he starts to shake, and you move over, until your shoulder is against his. Neither of you mentions it.\n\nIn the morning he looks about sixteen. The night before, he had looked about fifty.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_rest",
+        "label": "\"I stop. When did you last sleep?\"",
+        "condition": "lesson.rest == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "rest",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: I do not know. When I shut my eyes, it is there.\n\nYou say, then shut them, and I will watch the road.\n\nHe says that he will not be able to. He is asleep before he has finished saying it. You watch the road. It is a quiet road. It is one of the best things you do all year.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_limits",
+        "label": "\"I lost people too. I did everything right, and I lost them.\"",
+        "condition": "lesson.limits == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "limits",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "He stares at you.\n\n@Rafe: You did?\n\nYou tell him some names. It takes a while.\n\n@Rafe: I thought that if I had stayed. If I had only stayed, and done it right.\n\nYou say, I know. I thought so too. He puts his face down on his knees, and cries, and it sounds like something letting go.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_mask",
+        "label": "\"I am frightened all the time. Look.\"",
+        "condition": "lesson.mask == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "mask",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "You hold out your hand over the fire, flat. It is not steady. It has not been steady for a year.\n\nHe looks at it for a long time. Then he holds out his own, next to it. They shake at slightly different speeds.\n\n@Rafe: Huh.\n\nIt is the best conversation you have had in weeks.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_chair",
+        "label": "\"People needed things. So I got up. It is only a job.\"",
+        "condition": "lesson.chair == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "chair",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: That is all?\n\nYou say, that is all. Nobody chose me. There was a bucket, and somebody had to carry it.\n\nHe looks at your water bucket. It is empty. He gets up, without being asked, and goes down to the stream.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_quiet",
+        "label": "\"Tell me about it. All of it. I am listening.\"",
+        "condition": "lesson.quiet == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "quiet",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: It is boring.\n\nYou say, I have all night.\n\nHe starts badly. He goes back, and starts again. You do not say anything. You only listen, with your whole face. By the time the moon is down, he has told it all the way to the end, and he looks as if he had put down a cart.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_stranger",
+        "label": "\"Nobody runs for fun. You ran from something real.\"",
+        "condition": "lesson.stranger == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "stranger",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "He had been waiting for you to shout. You see him wait for it, and wait, and then slowly work out that it is not coming.\n\n@Rafe: They will hang me.\n\nYou say, they are not here. I am. Do you like onions?\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_home",
+        "label": "\"There are people who would notice if I was gone. Who counts you?\"",
+        "condition": "lesson.home == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "home",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: My mam. She counts us every night. She does it on her fingers. There are five of us, so it is exactly one hand.\n\nHe looks down at his own hand. He folds in the thumb.\n\nHe sits there looking at it, four fingers and a gap. Then he gets up and starts to look for his boots.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_boundary",
+        "label": "\"I learned to say no. You were allowed to say no.\"",
+        "condition": "lesson.boundary == true",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "world_flags.taught_lesson": "boundary",
+          "world_flags.rafe_taught": true,
+          "reputation.honor": 1,
+          "run_history": "Told a runaway boy at a fire how to keep going"
+        },
+        "aftermath": "@Rafe: They said it was my duty.\n\nYou say, perhaps it was. And perhaps you were sixteen. You can love your home, and still tell it no.\n\nHe breathes out. It sounds as though he had been holding it since the coast.\n\nIn the morning he goes one way, and you go the other. He turns round twice to wave."
+      },
+      {
+        "id": "fire_rafe_none",
+        "label": "Tell him the truth: you do not know",
+        "outcomeSuccessNode": "event6_coda",
+        "effects": {
+          "world_flags.met_rafe": true,
+          "run_history": "Told a runaway boy at a fire that nobody knows"
+        },
+        "aftermath": "He nods. He does not look surprised.\n\n@Rafe: Thanks for not making something up.\n\nHe shares his fire with you all the same. In the morning he is gone, and he has left you the drier blanket."
+      }
+    ]
+  },
+  {
+    "sceneId": "rafe_letter",
+    "arcId": "through_their_eyes",
+    "narrative": "A letter catches up with you on the road back to the Cross. It has been in the rain, and in several pockets. The spelling is terrible.\n\n@Rafe's Letter: I hope this is the right person. I described you to the carter.\n\n@Rafe's Letter: I went home. My brother shouted at me for an hour, and then he would not let go of me. I went to see Col's mam. That was the worst day. I go every week now. I do her wood.\n\n@Rafe's Letter: When the cold came, and the knocking, everybody in our lane was screaming. And I was so scared. And I thought about what you told me.\n\n_{lesson}_\n\n@Rafe's Letter: So I said it. I just said it out loud, to all of them. It was not even mine. But it worked. There are thirty-one people in our lane, and there are still thirty-one.\n\n@Rafe's Letter: I thought that you would like to know the number.\n\nYou read it standing in the middle of the road. A cart has to go round you.",
+    "choices": [
+      {
+        "id": "rafe_letter_1",
+        "label": "Fold it up small, and keep it over your heart",
+        "outcomeSuccessNode": "event7_survival_coda",
+        "effects": {
+          "world_flags.rafe_answered": true,
+          "run_history": "Had a letter from a boy named Rafe: thirty-one people, all alive"
+        },
+        "aftermath": "You have been given silver for things, and once or twice a medal. You could not tell anybody where those are now."
+      },
+      {
+        "id": "rafe_letter_2",
+        "label": "Read the number out loud to the road",
+        "outcomeSuccessNode": "event7_survival_coda",
+        "effects": {
+          "world_flags.rafe_answered": true,
+          "run_history": "Had a letter from a boy named Rafe: thirty-one people, all alive"
+        },
+        "aftermath": "Thirty-one! you shout. A crow gets up out of the hedge. The carter looks back, and then, not knowing why, he takes off his hat and waves it."
+      }
+    ]
+  },
+  {
+    "sceneId": "rafe_walks",
+    "arcId": "through_their_eyes",
+    "narrative": "There is a boy waiting at the barn door. No. He is not a boy now. He has a coat with a new badge sewn on it, very badly.\n\n@Rafe: I heard that you were going in. I have come to go with you.\n\nYou say, you ran away once.\n\n@Rafe: I did. I was good at it, too.\n\nHis hands are shaking. He holds them up to show you, and he grins. Behind him there is a brother, and four awful sisters, and a woman from Marl who has nobody left, and most of a lane.\n\n@Rafe: I told them what you told me. I say it to them every morning. It has got us this far.\n\n_{lesson}_\n\nHe says it as if it were very old. As if everybody had always known it.\n\nYou had thought it was only a thing you said to a boy at a fire, one night, because he was crying.",
+    "choices": [
+      {
+        "id": "rafe_walks_1",
+        "label": "Straighten his badge",
+        "outcomeSuccessNode": "event8_walk",
+        "effects": {
+          "world_flags.rafe_answered": true,
+          "run_history": "Rafe, who once ran, came back to walk into the dark"
+        },
+        "aftermath": "It will not go straight. It is sewn on straight, and it is the coat that is crooked. You leave your hand on his shoulder for a moment longer than you need to."
+      },
+      {
+        "id": "rafe_walks_2",
+        "label": "\"Stay near me.\"",
+        "outcomeSuccessNode": "event8_walk",
+        "effects": {
+          "world_flags.rafe_answered": true,
+          "run_history": "Rafe, who once ran, came back to walk into the dark"
+        },
+        "aftermath": "@Rafe: That is what I came to say to you."
+      }
+    ]
+  }
+]

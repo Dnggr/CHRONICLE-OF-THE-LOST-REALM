@@ -1955,6 +1955,10 @@
           "run_history": "Opened the door of the Lamb and Latch to Jessa Oddy at the dark end of the year"
         }
       }
-    ]
+    ],
+    "redirects": {
+      "flags.eyes_legion == false && flags.rafe_answered == false && flags.rafe_taught == true": "rafe_letter",
+      "flags.eyes_legion == false": "eyes_legion"
+    }
   }
 ]

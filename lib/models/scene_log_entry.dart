@@ -102,6 +102,19 @@ class SceneLogEntry {
   /// widget, so leaving for the Pack or Journal keeps the place.
   int beatsShown = 1;
 
+  /// See SceneNode.viewpoint.
+  final String? viewpoint;
+
+  /// Choices the hero would have but for want of silver, with the price.
+  /// Shown greyed, so the reader learns what the silver was for.
+  final List<(SceneChoice, int)> outOfReach;
+
+  /// The lesson the chosen answer taught (lib/data/lessons.dart).
+  String? lesson;
+
+  /// The hero opened the book again here: say where they had got to.
+  final bool resumed;
+
   SceneLogEntry({
     required this.sceneId,
     required this.narrative,
@@ -110,5 +123,8 @@ class SceneLogEntry {
     this.chosenLabel,
     this.chosenAftermath,
     this.observation,
+    this.viewpoint,
+    this.outOfReach = const [],
+    this.resumed = false,
   });
 }

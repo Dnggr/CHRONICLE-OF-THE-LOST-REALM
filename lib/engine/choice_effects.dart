@@ -55,6 +55,11 @@ void applyChoiceEffects(
       // SOLUTION: appends a single item name to inventory, same
       // list Archetype/EquipmentKit starting gear already populates.
       character.take(value as String);
+    } else if (key == 'lesson') {
+      // What the hero takes from what they have seen. The flag lets later
+      // scenes quote the newest one with {lesson}.
+      character.learn(value as String);
+      world.worldFlags['last_lesson'] = value;
     } else if (key == 'health') {
       // A delta, like gold. Clamped to 0..max; at 0 the run ends (see
       // CharacterState.isDead), with the choice's fatalCause if it has one.

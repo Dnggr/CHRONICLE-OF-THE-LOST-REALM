@@ -14,6 +14,12 @@ class DeceasedHero {
   /// Reached an ending and died years later, at home.
   final bool outlived;
 
+  /// Ids of what their life taught them (lib/data/lessons.dart).
+  final List<String> lessons;
+
+  /// The one cut on their stone, for the next hero to begin with.
+  final String? stone;
+
   const DeceasedHero({
     required this.heroId,
     required this.name,
@@ -26,6 +32,8 @@ class DeceasedHero {
     required this.relicsLeft,
     required this.majorCanonEvents,
     this.outlived = false,
+    this.lessons = const [],
+    this.stone,
   });
 
   Map<String, dynamic> toJson() => {
@@ -40,6 +48,8 @@ class DeceasedHero {
         'relicsLeft': relicsLeft,
         'majorCanonEvents': majorCanonEvents,
         'outlived': outlived,
+        'lessons': lessons,
+        'stone': stone,
       };
 
   factory DeceasedHero.fromJson(Map<String, dynamic> json) {
@@ -55,6 +65,8 @@ class DeceasedHero {
       relicsLeft: (json['relicsLeft'] as List).cast<String>(),
       majorCanonEvents: (json['majorCanonEvents'] as List).cast<String>(),
       outlived: json['outlived'] as bool? ?? false,
+      lessons: (json['lessons'] as List?)?.cast<String>() ?? const [],
+      stone: json['stone'] as String?,
     );
   }
 }

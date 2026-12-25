@@ -11,6 +11,7 @@ import '../models/scene_node.dart';
 import '../models/world_history.dart';
 import '../data/enemies.dart';
 import '../data/items.dart';
+import '../data/lessons.dart';
 import 'audio.dart';
 import 'battle.dart';
 import 'condition_evaluator.dart';
@@ -172,6 +173,29 @@ class GameController extends ChangeNotifier {
         .toList();
   }
 
+  /// Choices kept back only by the hero's purse, with their price. One
+  /// that another open choice already offers in the same words is left out.
+  List<(SceneChoice, int)> get _outOfReach {
+    final scene = currentScene;
+    if (scene == null) return const [];
+    final open = availableChoices.map((c) => _bareLabel(c.label)).toSet();
+    final price = RegExp(r'^gold\s*>=\s*(\d+)$');
+    final out = <(SceneChoice, int)>[];
+    for (final c in scene.choices) {
+      final parts = (c.conditionExpression ?? '').split('&&');
+      final need = parts
+          .map((p) => price.firstMatch(p.trim())?.group(1))
+          .whereType<String>()
+          .firstOrNull;
+      if (need == null || character!.gold >= int.parse(need)) continue;
+      final rest = parts.where((p) => !price.hasMatch(p.trim()));
+      if (rest.every(_evaluator.evaluate) && open.add(_bareLabel(c.label))) {
+        out.add((c, int.parse(need)));
+      }
+    }
+    return out;
+  }
+
   /// Appends [currentScene] to the scroll as a fresh, not-yet-answered
   /// entry. Must be called AFTER `character` and `currentScene` are both
   /// set to their new values (relies on `_resolvedCurrentNarrative` and
@@ -193,7 +217,11 @@ class GameController extends ChangeNotifier {
       narrative: narrative,
       // Only a scene just walked into: a resumed game re-shows the
       // current scene and nobody should remark on the hero twice.
-      observation: arriving
+      viewpoint: scene.viewpoint,
+      outOfReach: _outOfReach,
+      resumed: !arriving,
+      // Nobody remarks on the hero in a scene the hero is not in.
+      observation: arriving && scene.viewpoint == null
           ? NpcMind.observe(character!, world, scene, narrative)
           : null,
       illustrationId: scene.illustrationId,
@@ -305,7 +333,10 @@ class GameController extends ChangeNotifier {
     int value(String item) =>
         Items.byName(item).rarity.index * 10 + Items.byName(item).worth;
     final ranked = [...left]..sort((a, b) => value(b).compareTo(value(a)));
-    grave = ranked.isEmpty ? null : last;
+    // The words on the stone are read by whoever stands there.
+    final words = last?.stone;
+    if (words != null) hero.learn(words);
+    grave = ranked.isEmpty && Lessons.byId(words) == null ? null : last;
     graveRelics = ranked.take(4).toList();
   }
 
@@ -413,6 +444,8 @@ class GameController extends ChangeNotifier {
             : choice.effects,
       );
       if (sceneLog.isNotEmpty) {
+        sceneLog.last.lesson =
+            activeCharacter.lessons.skip(before.lessons).firstOrNull;
         sceneLog.last.consequences = before.changesTo(activeCharacter,
             heard: '${sceneLog.last.narrative}\n${choice.aftermath ?? ''}');
       }
@@ -519,7 +552,9 @@ class GameController extends ChangeNotifier {
     final repBefore = before.reputation.entries
         .fold<int>(0, (a, e) => a + e.value * (e.key == 'infamy' ? -1 : 1));
     final arc = currentScene?.arcId;
-    if (currentScene?.nodeType == StoryNodeType.worldEvent &&
+    if (hero.lessons.length > before.lessons) {
+      Audio.later(beat, Sfx.heart);
+    } else if (currentScene?.nodeType == StoryNodeType.worldEvent &&
         arc != arcBefore) {
       Audio.later(beat, Sfx.arc);
     } else if (hearts is num &&
@@ -699,10 +734,12 @@ class _Snapshot {
   final Map<String, int> trust;
   final Map<String, int> reputation;
   final List<String> inventory;
+  final int lessons;
 
   _Snapshot(CharacterState hero)
       : health = hero.healthCurrent,
         gold = hero.gold,
+        lessons = hero.lessons.length,
         trust = Map.of(hero.npcTrust),
         reputation = Map.of(hero.reputation),
         inventory = List.of(hero.inventory);
@@ -804,7 +841,9 @@ class _Snapshot {
 String _bareLabel(String label) {
   var text = label
       .replaceAll(
-          RegExp(r'\s*\([A-Za-z ]*check\)\s*$', caseSensitive: false), '')
+          RegExp(r'\s*\([^()]*(check|silver|gold)\)(?="?\s*$)',
+              caseSensitive: false),
+          '')
       .trim();
   if (text.startsWith('"') && text.endsWith('"') && text.length > 1) {
     text = text.substring(1, text.length - 1);

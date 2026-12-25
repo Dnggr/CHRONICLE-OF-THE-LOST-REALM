@@ -1693,6 +1693,9 @@
           "run_history": "Stayed one last evening on the Salt Road before travelling north"
         }
       }
-    ]
+    ],
+    "redirects": {
+      "flags.eyes_road == false": "eyes_road"
+    }
   }
 ]

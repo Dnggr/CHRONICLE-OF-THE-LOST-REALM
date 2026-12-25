@@ -64,13 +64,29 @@
     "sceneId": "chapter1_harvest_fence_fixed",
     "illustrationId": null,
     "narrative": "Between the two of you, the post goes in clean on the second heave, packed earth tamped tight around its base. Mira tests it with a shove that would have dropped it an hour ago. It doesn't move.\n\nShe doesn't thank you in words. She just stops fighting the fence and looks at you properly for the first time - like the post was never really the thing she needed help with, and you passing this small test means she can stop pretending it was.\n\n@Mira: Huh. All right. You can stay long enough to hear the actual problem, then.",
-    "choices": [{"id":"fence_fixed_continue","label":"Ask her what the actual problem is","outcomeSuccessNode":"chapter1_harvest_mira_secret","effects":{"npc.mira_talbot.trust":2}}]
+    "choices": [
+      {
+        "id": "fence_fixed_continue",
+        "label": "Ask her what the actual problem is",
+        "outcomeSuccessNode": "chapter1_harvest_mira_secret",
+        "effects": {
+          "npc.mira_talbot.trust": 2
+        }
+      }
+    ]
   },
   {
     "sceneId": "chapter1_harvest_fence_failed",
     "illustrationId": null,
     "narrative": "The post slips sideways on your second heave and lands harder than either of you meant, taking a chunk of the rail with it. Mira watches it fall with the flat expression of someone recalculating how much worse her afternoon just got.\n\n@Mira: Right. Not a farm hand, then. Fine. Sit down before you break something that costs more than a fence.\n\nShe doesn't say it unkindly. She also doesn't offer to try again.",
-    "choices": [{"id":"fence_failed_continue","label":"Sit, and ask her what's really wrong","outcomeSuccessNode":"chapter1_harvest_mira_secret","effects":{}}]
+    "choices": [
+      {
+        "id": "fence_failed_continue",
+        "label": "Sit, and ask her what's really wrong",
+        "outcomeSuccessNode": "chapter1_harvest_mira_secret",
+        "effects": {}
+      }
+    ]
   },
   {
     "sceneId": "chapter1_harvest_mira_secret",
@@ -261,37 +277,97 @@
     "sceneId": "chapter1_harvest_elf_ward_success",
     "illustrationId": null,
     "narrative": "The old rite comes back to you like a half-remembered song - you draw the ward-lines your people used a hundred blights ago, and the soil beneath them cools, visibly, like a fever breaking under a cold cloth. The farmers watching don't fully understand what they've seen. They understand enough to go quiet.\n\nAn old woman touches the warded earth with two fingers, then touches her own chest, an old gesture you haven't seen a human make in decades.",
-    "choices": [{"id":"elf_ward_success_continue","label":"Leave the ward to hold what it can","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"elf_ward_success","reputation.commonfolk":2}}]
+    "choices": [
+      {
+        "id": "elf_ward_success_continue",
+        "label": "Leave the ward to hold what it can",
+        "outcomeSuccessNode": "chapter1_harvest_mira_check",
+        "effects": {
+          "world_flags.harvest_response": "elf_ward_success",
+          "reputation.commonfolk": 2
+        }
+      }
+    ]
   },
   {
     "sceneId": "chapter1_harvest_elf_ward_fail",
     "illustrationId": null,
     "narrative": "The rite resists you - too many centuries between the last time it was taught properly and this attempt, patched together from fragments. The ward-lines flare once, weakly, and fade before they finish forming. The soil stays exactly as sick as it was.\n\nA farmer who'd been watching with real hope looks away first, embarrassed for you both. You've cost them nothing but time, but time is the one thing this valley doesn't have to spare.",
-    "choices": [{"id":"elf_ward_fail_continue","label":"Leave before the failed ritual becomes the story they tell","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"elf_ward_fail"}}]
+    "choices": [
+      {
+        "id": "elf_ward_fail_continue",
+        "label": "Leave before the failed ritual becomes the story they tell",
+        "outcomeSuccessNode": "chapter1_harvest_mira_check",
+        "effects": {
+          "world_flags.harvest_response": "elf_ward_fail"
+        }
+      }
+    ]
   },
   {
     "sceneId": "chapter1_harvest_dwarf_mill_success",
     "illustrationId": null,
     "narrative": "The crack in the mill's grinding wheel is old and stubborn, but so are you. It takes an hour of careful work with tools that weren't quite meant for this stone, and then the wheel turns true again, grinding what little grain remains without wasting a scrap of it to the crack's uneven bite.\n\nThe miller runs his palm along the repaired seam like he's checking it's real.\n\n@Miller: That's a season's worth of spoilage, stopped. I don't know how to thank a stranger for that kind of thing.",
-    "choices": [{"id":"dwarf_mill_success_continue","label":"Tell him the thanks isn't necessary","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"dwarf_mill_success","reputation.commonfolk":2}}]
+    "choices": [
+      {
+        "id": "dwarf_mill_success_continue",
+        "label": "Tell him the thanks isn't necessary",
+        "outcomeSuccessNode": "chapter1_harvest_mira_check",
+        "effects": {
+          "world_flags.harvest_response": "dwarf_mill_success",
+          "reputation.commonfolk": 2
+        }
+      }
+    ]
   },
   {
     "sceneId": "chapter1_harvest_dwarf_mill_fail",
     "illustrationId": null,
     "narrative": "The crack runs deeper than it looked, and your third strike splits it clean through instead of closing it. The wheel judders to a stop, worse off than when you started. The miller doesn't shout. He just sits down heavily on an overturned bucket and stares at what's left of his livelihood.\n\n@Miller: Well. Guess we grind what we can by hand, then. Guess we find out how much that even is.",
-    "choices": [{"id":"dwarf_mill_fail_continue","label":"Leave the miller to the wreckage you made worse","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"dwarf_mill_fail","reputation.commonfolk":-1}}]
+    "choices": [
+      {
+        "id": "dwarf_mill_fail_continue",
+        "label": "Leave the miller to the wreckage you made worse",
+        "outcomeSuccessNode": "chapter1_harvest_mira_check",
+        "effects": {
+          "world_flags.harvest_response": "dwarf_mill_fail",
+          "reputation.commonfolk": -1
+        }
+      }
+    ]
   },
   {
     "sceneId": "chapter1_harvest_vampire_compel_success",
     "illustrationId": null,
     "narrative": "The hoarder's eyes go distant and pliable the moment you catch them, and hold. He unlocks his private stores himself, hands steady, voice flat, and doesn't remember afterward that he ever wanted to keep them locked. By the time the compulsion fades, the grain is already being carried out in sacks, and there's no version of events left for him to object to.\n\nNo one in the village will ever know exactly what happened in that storeroom. You will.",
-    "choices": [{"id":"vampire_compel_success_continue","label":"Let the grain move without your name attached to it","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"vampire_compel_success","reputation.commonfolk":1,"reputation.infamy":1}}]
+    "choices": [
+      {
+        "id": "vampire_compel_success_continue",
+        "label": "Let the grain move without your name attached to it",
+        "outcomeSuccessNode": "chapter1_harvest_mira_check",
+        "effects": {
+          "world_flags.harvest_response": "vampire_compel_success",
+          "reputation.commonfolk": 1,
+          "reputation.infamy": 1
+        }
+      }
+    ]
   },
   {
     "sceneId": "chapter1_harvest_vampire_compel_fail",
     "illustrationId": null,
     "narrative": "He shakes off the pull faster than you expected - some people just do, for reasons that have nothing to do with willpower and everything to do with luck - and what's left in his eyes when the moment passes isn't confusion. It's recognition. He knows exactly what you just tried to do to him.\n\n@Hoarder: Get out of my sight before I tell every soul in this village what you are.\n\nHe doesn't open the stores. He barricades them further, and he remembers your face.",
-    "choices": [{"id":"vampire_compel_fail_continue","label":"Leave before he makes good on the threat","outcomeSuccessNode":"chapter1_harvest_mira_check","effects":{"world_flags.harvest_response":"vampire_compel_fail","reputation.infamy":2}}]
+    "choices": [
+      {
+        "id": "vampire_compel_fail_continue",
+        "label": "Leave before he makes good on the threat",
+        "outcomeSuccessNode": "chapter1_harvest_mira_check",
+        "effects": {
+          "world_flags.harvest_response": "vampire_compel_fail",
+          "reputation.infamy": 2
+        }
+      }
+    ]
   },
   {
     "sceneId": "chapter1_harvest_mira_check",
@@ -386,7 +462,10 @@
           "world_flags.harvest_failure": "resolved_or_endured"
         }
       }
-    ]
+    ],
+    "redirects": {
+      "flags.eyes_harvest == false": "eyes_harvest"
+    }
   },
   {
     "sceneId": "chapter1_harvest_blight_lore",

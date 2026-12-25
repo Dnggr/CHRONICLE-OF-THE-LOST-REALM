@@ -1704,6 +1704,9 @@
           "world_flags.road_to": "event5_kings_health"
         }
       }
-    ]
+    ],
+    "redirects": {
+      "flags.eyes_plague == false": "eyes_plague"
+    }
   }
 ]

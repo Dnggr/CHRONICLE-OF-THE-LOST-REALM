@@ -11,6 +11,9 @@ class SceneRepository {
 
   static const List<String> sceneFiles = [
     'assets/scenes/prologue.json',
+    // Written by tool/story/eyes.py: each great event seen again through
+    // somebody else's eyes, and what the hero takes from it.
+    'assets/scenes/through_their_eyes.json',
     'assets/scenes/origin_prologues.json',
     'assets/scenes/crossroads.json',
     'assets/scenes/crossroads_reputation.json',

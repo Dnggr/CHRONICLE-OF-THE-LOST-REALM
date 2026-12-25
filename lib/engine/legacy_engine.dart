@@ -1,4 +1,5 @@
 import '../data/archetypes.dart';
+import '../data/lessons.dart';
 import '../models/character_state.dart';
 import '../models/world_history.dart';
 import 'save_manager.dart';
@@ -58,6 +59,11 @@ class LegacyEngine {
       relicsLeft: List<String>.from(character.inventory),
       majorCanonEvents: canonEvents,
       outlived: outlived,
+      lessons: List<String>.from(character.lessons),
+      // What they chose to tell somebody else, or else the last thing
+      // they learned.
+      stone: world.worldFlags['taught_lesson'] as String? ??
+          character.lessons.lastOrNull,
     );
 
     world.deceasedHeroes.add(hero);
@@ -249,6 +255,7 @@ class LegacyEngine {
   /// {last_fate} (how they died), {last_year} (year of death). Scenes
   /// using these should sit behind `legacy.heroes >= 1`; with no hero
   /// fallen yet they read as a stranger.
+  /// {lesson} is the lesson the hero last passed on, or last learned.
   /// Also {hero_of:<flag>} and {year_of:<flag>}: who settled that
   /// legacy fact (an event's outcome), and the year they did.
   static String fill(String text, WorldHistory world) {
@@ -265,7 +272,10 @@ class LegacyEngine {
     final last = world.mostRecentHero;
     String fate(String cause) =>
         cause.isEmpty ? cause : cause[0].toLowerCase() + cause.substring(1);
+    final lesson = Lessons.byId(
+        world.worldFlags['taught_lesson'] ?? world.worldFlags['last_lesson']);
     return text
+        .replaceAll('{lesson}', lesson?.line ?? 'Keep going.')
         .replaceAll('{last_hero}', last?.name ?? 'a stranger')
         .replaceAll('{last_hero_title}', last?.title ?? 'nobody in particular')
         .replaceAll('{last_grave}', last?.graveLocation ?? 'somewhere')

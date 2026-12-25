@@ -702,6 +702,18 @@
         }
       },
       {
+        "id": "demon_epitaph_lesson",
+        "label": "Write down what the road taught you",
+        "condition": "lessons >= 1",
+        "preview": "The one thing you would tell somebody else.",
+        "aftermath": "You write slowly. It does not take up the whole line.\n\n_{lesson}_\n\nTilde reads it. She reads it again. Then she holds the book tight against her front, with both arms, and does not say anything for quite a long time.\n\n@Tilde: Who told you that?\n\nYou think about it. A great many people, you say. It took all of them.",
+        "outcomeSuccessNode": "event8_walk",
+        "effects": {
+          "health": 15,
+          "run_history": "Wrote what the road had taught, on the last ruled line"
+        }
+      },
+      {
         "id": "demon_epitaph_blank",
         "label": "Give the pen back. \"Leave it ruled. Let whoever's left decide.\"",
         "preview": "Trust the living with it.",
@@ -734,7 +746,10 @@
           "run_history": "Led the survivors against the Demon Lord"
         }
       }
-    ]
+    ],
+    "redirects": {
+      "flags.rafe_answered == false && flags.rafe_taught == true": "rafe_walks"
+    }
   },
   {
     "sceneId": "event8_threshold",

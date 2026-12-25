@@ -48,6 +48,22 @@ class ConditionEvaluator {
     // brackets; write a second choice or variant for an alternative.
     if (expr.contains('&&')) return expr.split('&&').every(evaluate);
 
+    // What this life has taught: lesson.<id> == true, lessons >= n.
+    final lesson = RegExp(
+      r"^lesson\.(\w+)\s*==\s*(true|false)$",
+    ).firstMatch(expr);
+    if (lesson != null) {
+      return character.lessons.contains(lesson.group(1)) ==
+          (lesson.group(2) == 'true');
+    }
+    final lessonCount = RegExp(
+      r"^lessons\s*(>=|<=|>|<|==)\s*(\d+)$",
+    ).firstMatch(expr);
+    if (lessonCount != null) {
+      return _compareInt(character.lessons.length, lessonCount.group(1)!,
+          int.parse(lessonCount.group(2)!));
+    }
+
     final flagBool = RegExp(
       r"^flags\.(\w+)\s*==\s*(true|false)$",
     ).firstMatch(expr);

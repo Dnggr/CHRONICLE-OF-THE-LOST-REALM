@@ -1745,6 +1745,10 @@
           "world_flags.road_to": "event7_omens"
         }
       }
-    ]
+    ],
+    "redirects": {
+      "flags.eyes_ships == false": "eyes_ships",
+      "flags.met_rafe == false": "fire_rafe"
+    }
   }
 ]

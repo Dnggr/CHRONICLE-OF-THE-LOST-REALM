@@ -1523,6 +1523,9 @@
         "condition": "flags.vesper_met == false",
         "preview": "Heavy steps, square, with a knock of iron on every fourth one."
       }
-    ]
+    ],
+    "redirects": {
+      "flags.eyes_temple == false": "eyes_temple"
+    }
   }
 ]

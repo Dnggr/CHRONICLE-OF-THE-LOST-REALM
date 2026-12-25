@@ -6,6 +6,16 @@ import 'audio.dart';
 Track trackFor(String sceneId, [String arcId = '']) {
   bool on(List<String> starts) => starts.any(sceneId.startsWith);
 
+  // Seen through somebody else's eyes: the tune is theirs, and it turns
+  // where the night turns.
+  if (on(
+      const ['eyes_harvest_night', 'eyes_road', 'eyes_war', 'eyes_plague'])) {
+    return sceneId == 'eyes_road_you' ? Track.hearth : Track.elegy;
+  }
+  if (on(const ['eyes_dragon', 'eyes_ships', 'rafe_'])) return Track.love;
+  if (on(const ['eyes_crown'])) return Track.court;
+  if (on(const ['eyes_', 'fire_'])) return Track.hearth;
+
   // Graves and goodbyes, wherever they happen.
   if (sceneId.endsWith('_settled') ||
       sceneId.endsWith('_mourning') ||

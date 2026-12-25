@@ -6,7 +6,8 @@ class AppSettings {
   /// 1.0 = default. Kept to a sane 0.85-1.3 range by the settings UI.
   double textScale;
 
-  bool darkMode;
+  /// Which page the game is read on: an id from ui/page_themes.dart.
+  String pageTheme;
 
   /// Whether SceneScreen shows the "Roll: 14 + 2 = 16 vs DC 12" banner
   /// after a stat check, or just silently applies the outcome.
@@ -21,7 +22,7 @@ class AppSettings {
 
   AppSettings({
     this.textScale = 1.0,
-    this.darkMode = false,
+    this.pageTheme = 'parchment',
     this.showRollBanner = true,
     this.musicVolume = 0.55,
     this.sfxVolume = 0.8,
@@ -30,7 +31,7 @@ class AppSettings {
 
   Map<String, dynamic> toJson() => {
         'textScale': textScale,
-        'darkMode': darkMode,
+        'pageTheme': pageTheme,
         'showRollBanner': showRollBanner,
         'musicVolume': musicVolume,
         'sfxVolume': sfxVolume,
@@ -40,7 +41,9 @@ class AppSettings {
   factory AppSettings.fromJson(Map<String, dynamic> json) {
     return AppSettings(
       textScale: (json['textScale'] as num?)?.toDouble() ?? 1.0,
-      darkMode: json['darkMode'] as bool? ?? false,
+      // Before there were eight pages there was a dark switch.
+      pageTheme: json['pageTheme'] as String? ??
+          (json['darkMode'] == true ? 'night' : 'parchment'),
       showRollBanner: json['showRollBanner'] as bool? ?? true,
       musicVolume: (json['musicVolume'] as num?)?.toDouble() ?? 0.55,
       sfxVolume: (json['sfxVolume'] as num?)?.toDouble() ?? 0.8,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../data/lessons.dart';
 import '../../engine/game_controller.dart';
 import '../effects.dart';
 import '../pictures.dart';
@@ -94,11 +95,46 @@ class DeathScreen extends StatelessWidget {
                             child: Text(
                               deed,
                               textAlign: TextAlign.center,
-                              style: Px.body(
-                                  13, Px.vellum.withValues(alpha: 0.55)),
+                              style:
+                                  Px.body(14, Px.vellum.withValues(alpha: 0.7)),
                             ),
                           ),
                         ),
+                      if (hero.lessons.isNotEmpty) ...[
+                        const SizedBox(height: 18),
+                        PopIn(
+                          delay: next(),
+                          child: Text('WHAT THEIR LIFE TAUGHT THEM',
+                              style: Px.title(11, Px.gold)),
+                        ),
+                        for (final id in hero.lessons)
+                          if (Lessons.byId(id) case final lesson?)
+                            PopIn(
+                              delay: next(480),
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 4),
+                                child: Text(
+                                  lesson.line,
+                                  textAlign: TextAlign.center,
+                                  style: Px.body(16,
+                                      id == hero.stone ? Px.gold : Px.vellum,
+                                      weight: FontWeight.w600, height: 1.3),
+                                ),
+                              ),
+                            ),
+                        if (hero.stone != null)
+                          PopIn(
+                            delay: next(),
+                            child: Text(
+                              'The golden words are cut on their stone. The '
+                              'next hero will read them.',
+                              textAlign: TextAlign.center,
+                              style:
+                                  Px.body(13, Px.vellum.withValues(alpha: 0.7)),
+                            ),
+                          ),
+                      ],
                       const SizedBox(height: 14),
                       PopIn(
                         delay: next(),
@@ -139,7 +175,7 @@ class DeathScreen extends StatelessWidget {
                       child: Text(
                         'Their deeds are now canon. The world will remember.',
                         textAlign: TextAlign.center,
-                        style: Px.body(13, Px.vellum.withValues(alpha: 0.4))
+                        style: Px.body(13, Px.vellum.withValues(alpha: 0.65))
                             .copyWith(fontStyle: FontStyle.italic),
                       ),
                     ),

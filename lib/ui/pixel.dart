@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../engine/audio.dart';
+import 'page_themes.dart';
 import 'pixel_icons.dart';
 
 /// The whole pixel-art look lives here: one palette, two fonts, one
@@ -21,23 +22,12 @@ class Px {
   /// multiples of this so edges line up like sprite art.
   static const unit = 3.0;
 
-  /// Page colours for the current brightness.
-  static ({Color page, Color panel, Color text, Color muted}) of(
-      BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return dark
-        ? (
-            page: ink,
-            panel: inkPanel,
-            text: vellum,
-            muted: const Color(0xFFA89F8A),
-          )
-        : (
-            page: vellum,
-            panel: vellumShade,
-            text: ink,
-            muted: const Color(0xFF6B5F58),
-          );
+  /// The colours of the page the reader chose (page_themes.dart).
+  static PageTheme of(BuildContext context) {
+    final theme = Theme.of(context);
+    return theme.extension<PageTheme>() ??
+        PageTheme.byId(
+            theme.brightness == Brightness.dark ? 'night' : 'parchment');
   }
 
   /// Headings and labels: Cinzel, carved-inscription capitals. Prose and
@@ -47,8 +37,8 @@ class Px {
   static const _titleScale = 0.95;
   static const _bodyScale = 1.08;
 
-  static TextStyle title(double size, Color color) =>
-      titleFace(fontSize: size, color: color, height: 1.15);
+  static TextStyle title(double size, Color color) => titleFace(
+      fontSize: size, color: color, fontWeight: FontWeight.w600, height: 1.15);
 
   static TextStyle body(
     double size,
@@ -93,10 +83,8 @@ class Px {
         letterSpacing: letterSpacing ?? 0.1,
       );
 
-  static ThemeData theme({required bool dark}) {
-    final page = dark ? ink : vellum;
-    final panel = dark ? inkPanel : vellumShade;
-    final text = dark ? vellum : ink;
+  static ThemeData theme(PageTheme look) {
+    final PageTheme(:dark, :page, :panel, :text) = look;
     final base = ThemeData(
       useMaterial3: true,
       brightness: dark ? Brightness.dark : Brightness.light,
@@ -105,13 +93,15 @@ class Px {
         brightness: dark ? Brightness.dark : Brightness.light,
         surface: page,
         onSurface: text,
-        primary: dark ? gold : oxblood,
+        primary: look.accent,
       ),
       scaffoldBackgroundColor: page,
     );
     final edge = Border.all(color: text, width: unit);
     const square = RoundedRectangleBorder();
     return base.copyWith(
+      extensions: [look],
+      hintColor: look.muted,
       // The app bar's back arrow is drawn in pixels like everything else.
       actionIconTheme: ActionIconThemeData(
         backButtonIconBuilder: (_) =>

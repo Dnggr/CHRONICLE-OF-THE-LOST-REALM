@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lost_realm/data/archetypes.dart';
 import 'package:lost_realm/data/callings.dart';
 import 'package:lost_realm/data/enemies.dart';
+import 'package:lost_realm/data/lessons.dart';
 import 'package:lost_realm/data/scene_repository.dart';
 import 'package:lost_realm/engine/battle.dart';
 import 'package:lost_realm/engine/choice_effects.dart';
@@ -82,6 +83,23 @@ void main() {
     }
     return id;
   }
+
+  // Every doorway into somebody else's eyes, found by at least one of the
+  // lives below, and what the heroes who walked them came away with.
+  final everSeen = <String>{};
+  final everLearned = <String>{};
+  tearDownAll(() {
+    final missed = scenes.keys
+        .where((id) =>
+            id.startsWith('eyes_') ||
+            id.startsWith('rafe_') ||
+            id == 'fire_rafe')
+        .where((id) => !everSeen.contains(id));
+    expect(missed, isEmpty, reason: 'interludes no life ever reached');
+    expect(
+        Lessons.all.map((l) => l.id).toSet().difference(everLearned), isEmpty,
+        reason: 'lessons no life ever learned');
+  });
 
   for (final settledWorld in [false, true]) {
     for (final archetype in Archetypes.all) {
@@ -197,9 +215,11 @@ void main() {
           expect(ending, isNotNull,
               reason: 'no ending after 1500 choices, stuck near '
                   '${hero.currentSceneId} (seed $seed)');
+          everLearned.addAll(hero.lessons);
           final kind = ending!;
           endings[kind] = (endings[kind] ?? 0) + 1;
         }
+        everSeen.addAll(visited);
         // ignore: avoid_print
         print('${archetype.id}: $endings, ${visited.length} scenes seen, '
             '${(remarks / 300).toStringAsFixed(1)} remarks a run');

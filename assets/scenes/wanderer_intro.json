@@ -2,10 +2,10 @@
   {
     "sceneId": "wanderer_intro_01",
     "illustrationId": null,
-    "narrative": "You learned the road does not ask who your parents were. It asks who keeps walking after the fire goes out, after the last innkeeper says no, after a friend takes the easier path without you.\n\nYou still carry a button from the coat of Osric, who taught you that lesson. The metal has been rubbed smooth by bad weather and worse nights. You have never decided whether keeping it is loyalty or cowardice.\n\nAt the edge of another nameless village, a yellowed field catches your eye. You know the look of a place beginning to run out of chances - but that is tomorrow's problem. Tonight there is only the road, and the button, and the old habit of deciding, again, what to do with both.",
+    "narrative": "You learned the road does not ask who your parents were. It asks who keeps walking after the fire goes out, after the last innkeeper says no, after a friend takes the easier path without you.\n\nYou still carry a button from the coat of Osric, who taught you that lesson. The metal has been rubbed smooth by bad weather and worse nights. You have never decided whether keeping it is loyalty or cowardice.\n\nAt the edge of another nameless village, a yellowed field catches your eye. You know the look of a place beginning to run out of chances – but that is tomorrow's problem. Tonight there is only the road, and the button, and the old habit of deciding, again, what to do with both.",
     "narrativeVariants": {
-      "legacy.dragon_of_skell_outcome == 'slain' && legacy.heroes >= 1": "You learned the road does not ask who your parents were. It asks who keeps walking after the fire goes out, after the last innkeeper says no, after a friend takes the easier path without you.\n\nYou still carry a button from the coat of Osric, who taught you that lesson. The metal has been rubbed smooth by bad weather and worse nights. You have never decided whether keeping it is loyalty or cowardice.\n\nNobody has seen smoke over Skell Ridge since the dragon was killed. The drovers take the high road again and complain about the hills instead. It is the kind of peace you only notice by its grumbling.\n\nOn the mile-stone at the village edge somebody has scratched a name, not deep: {last_hero}. Under it, smaller, _{last_fate}_. Road people do this for road people. You add your scratch under the others, the way you are supposed to. Osric would have.\n\nAt the edge of another nameless village, a yellowed field catches your eye. You know the look of a place beginning to run out of chances - but that is tomorrow's problem. Tonight there is only the road, and the button, and the old habit of deciding, again, what to do with both.",
-      "legacy.heroes >= 1": "You learned the road does not ask who your parents were. It asks who keeps walking after the fire goes out, after the last innkeeper says no, after a friend takes the easier path without you.\n\nYou still carry a button from the coat of Osric, who taught you that lesson. The metal has been rubbed smooth by bad weather and worse nights. You have never decided whether keeping it is loyalty or cowardice.\n\nOn the mile-stone at the village edge somebody has scratched a name, not deep: {last_hero}. Under it, smaller, _{last_fate}_. Road people do this for road people. You add your scratch under the others, the way you are supposed to. Osric would have.\n\nAt the edge of another nameless village, a yellowed field catches your eye. You know the look of a place beginning to run out of chances - but that is tomorrow's problem. Tonight there is only the road, and the button, and the old habit of deciding, again, what to do with both."
+      "legacy.dragon_of_skell_outcome == 'slain' && legacy.heroes >= 1": "You learned the road does not ask who your parents were. It asks who keeps walking after the fire goes out, after the last innkeeper says no, after a friend takes the easier path without you.\n\nYou still carry a button from the coat of Osric, who taught you that lesson. The metal has been rubbed smooth by bad weather and worse nights. You have never decided whether keeping it is loyalty or cowardice.\n\nNobody has seen smoke over Skell Ridge since the dragon was killed. The drovers take the high road again and complain about the hills instead. It is the kind of peace you only notice by its grumbling.\n\nOn the mile-stone at the village edge somebody has scratched a name, not deep: {last_hero}. Under it, smaller, _{last_fate}_. Road people do this for road people. You add your scratch under the others, the way you are supposed to. Osric would have.\n\nAt the edge of another nameless village, a yellowed field catches your eye. You know the look of a place beginning to run out of chances – but that is tomorrow's problem. Tonight there is only the road, and the button, and the old habit of deciding, again, what to do with both.",
+      "legacy.heroes >= 1": "You learned the road does not ask who your parents were. It asks who keeps walking after the fire goes out, after the last innkeeper says no, after a friend takes the easier path without you.\n\nYou still carry a button from the coat of Osric, who taught you that lesson. The metal has been rubbed smooth by bad weather and worse nights. You have never decided whether keeping it is loyalty or cowardice.\n\nOn the mile-stone at the village edge somebody has scratched a name, not deep: {last_hero}. Under it, smaller, _{last_fate}_. Road people do this for road people. You add your scratch under the others, the way you are supposed to. Osric would have.\n\nAt the edge of another nameless village, a yellowed field catches your eye. You know the look of a place beginning to run out of chances – but that is tomorrow's problem. Tonight there is only the road, and the button, and the old habit of deciding, again, what to do with both."
     },
     "choices": [
       {
@@ -20,7 +20,7 @@
       },
       {
         "id": "osric_push_away",
-        "label": "Push the memory down - the past doesn't walk with you",
+        "label": "Push the memory down – the past doesn't walk with you",
         "aftermath": "You tuck the button back under your collar and make yourself look at the road instead. It works for about as long as it usually does, which is long enough to get walking.",
         "outcomeSuccessNode": "wanderer_intro_02",
         "effects": {
@@ -46,7 +46,7 @@
     "narrative": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why.\n\n@Denn: Denn Halloway, fastest legs this side of the river! Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following.",
     "narrativeVariants": {
       "flags.osric_memory == 'touch_button'": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why. Your hand is still half-raised from touching the button at your collar.\n\n@Denn: Denn Halloway, fastest legs this side of the river! Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following.",
-      "flags.osric_memory == 'push_away'": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why - a welcome enough interruption to whatever you were trying not to think about.\n\n@Denn: Denn Halloway, fastest legs this side of the river! Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following.",
+      "flags.osric_memory == 'push_away'": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why – a welcome enough interruption to whatever you were trying not to think about.\n\n@Denn: Denn Halloway, fastest legs this side of the river! Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following.",
       "flags.osric_memory == 'wonder'": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why, scattering the question you'd been turning over before you'd finished turning it.\n\n@Denn: Denn Halloway, fastest legs this side of the river! Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following."
     },
     "choices": [
@@ -83,7 +83,7 @@
   {
     "sceneId": "wanderer_denn_race_won",
     "illustrationId": null,
-    "narrative": "You beat him by a stride, maybe less, and he collapses against the well laughing too hard to be a good loser about it.\n\n@Denn: Nobody's done that in - actually, nobody's done that. Ever. I need a name to put on the loss so I can plan my revenge properly.\n\nHe means it as a joke. He also means it completely.",
+    "narrative": "You beat him by a stride, maybe less, and he collapses against the well laughing too hard to be a good loser about it.\n\n@Denn: Nobody's done that in – actually, nobody's done that. Ever. I need a name to put on the loss so I can plan my revenge properly.\n\nHe means it as a joke. He also means it completely.",
     "choices": [
       {
         "id": "denn_race_won_continue",
@@ -98,7 +98,7 @@
   {
     "sceneId": "wanderer_denn_race_lost",
     "illustrationId": null,
-    "narrative": "He beats you to the well by enough distance that there's no pretending otherwise, and turns around grinning, not even winded.\n\n@Denn: Gracious in defeat. I respect that. Wish I saw it more often, honestly - most people just accuse me of cheating, which, to be fair, I have done, but not this time.\n\nHe offers a hand up you didn't strictly need but take anyway.",
+    "narrative": "He beats you to the well by enough distance that there's no pretending otherwise, and turns around grinning, not even winded.\n\n@Denn: Gracious in defeat. I respect that. Wish I saw it more often, honestly – most people just accuse me of cheating, which, to be fair, I have done, but not this time.\n\nHe offers a hand up you didn't strictly need but take anyway.",
     "choices": [
       {
         "id": "denn_race_lost_continue",
@@ -114,7 +114,7 @@
   {
     "sceneId": "wanderer_denn_banter",
     "illustrationId": null,
-    "narrative": "@You: Buy your own first round. I didn't agree to anything.\n\n@Denn: Nobody ever does! That's what makes it a challenge and not a contract. Suit yourself, stranger - the offer stands whenever you change your mind.\n\nHe peels off toward the well anyway, in no real hurry now that there's no one to race.",
+    "narrative": "@You: Buy your own first round. I didn't agree to anything.\n\n@Denn: Nobody ever does! That's what makes it a challenge and not a contract. Suit yourself, stranger – the offer stands whenever you change your mind.\n\nHe peels off toward the well anyway, in no real hurry now that there's no one to race.",
     "choices": [
       {
         "id": "denn_banter_continue",
@@ -130,7 +130,7 @@
   {
     "sceneId": "wanderer_denn_ignored",
     "illustrationId": null,
-    "narrative": "You keep walking at your own pace. He glances back once, mid-stride, and something in his face flickers - not hurt exactly, more like a bet he'd made with himself and just lost.\n\nHe doesn't slow down to argue about it. By the time you reach the well yourself, he's long gone.",
+    "narrative": "You keep walking at your own pace. He glances back once, mid-stride, and something in his face flickers – not hurt exactly, more like a bet he'd made with himself and just lost.\n\nHe doesn't slow down to argue about it. By the time you reach the well yourself, he's long gone.",
     "choices": [
       {
         "id": "denn_ignored_continue",
@@ -143,7 +143,7 @@
   {
     "sceneId": "wanderer_intro_03",
     "illustrationId": null,
-    "narrative": "The village comes into view past a rise in the road, and with it the field you noticed from a distance - worse up close. Whole rows of what should be waist-high by now barely clear your ankle, yellowed at the tip like something's been drinking the color out of them from the inside.\n\nA farmer stands at the field's edge, not working it, just looking at it the way you look at a wound you're not ready to touch yet.",
+    "narrative": "The village comes into view past a rise in the road, and with it the field you noticed from a distance – worse up close. Whole rows of what should be waist-high by now barely clear your ankle, yellowed at the tip like something's been drinking the color out of them from the inside.\n\nA farmer stands at the field's edge, not working it, just looking at it the way you look at a wound you're not ready to touch yet.",
     "choices": [
       {
         "id": "field_read_soil",
@@ -159,7 +159,7 @@
       },
       {
         "id": "field_keep_walking",
-        "label": "This isn't your field, and there's a village to reach - keep walking",
+        "label": "This isn't your field, and there's a village to reach – keep walking",
         "aftermath": "You nod to the farmer as you pass. He doesn't nod back. He doesn't look away from the field, either.\n\nIt isn't your field. You tell yourself so for the next quarter mile, and it stays true the whole way, which is more than most things you tell yourself manage. Ahead, the first roofs of the village are close enough to count.",
         "outcomeSuccessNode": "wanderer_intro_04",
         "effects": {
@@ -171,7 +171,7 @@
   {
     "sceneId": "wanderer_field_read_success",
     "illustrationId": null,
-    "narrative": "It's not blight, not exactly - the soil's gone thin and starved, over-planted one season too many by people with no season to spare for letting it rest. You could tell the farmer that. You're not sure it would help him do anything differently, given what's coming either way.\n\nHe notices you crouched over his ruined rows and doesn't ask what you found. Just nods once, like confirming something he already suspected and didn't want confirmed.",
+    "narrative": "It's not blight, not exactly – the soil's gone thin and starved, over-planted one season too many by people with no season to spare for letting it rest. You could tell the farmer that. You're not sure it would help him do anything differently, given what's coming either way.\n\nHe notices you crouched over his ruined rows and doesn't ask what you found. Just nods once, like confirming something he already suspected and didn't want confirmed.",
     "choices": [
       {
         "id": "field_read_success_continue",
@@ -186,7 +186,7 @@
   {
     "sceneId": "wanderer_field_read_fail",
     "illustrationId": null,
-    "narrative": "You crouch, dig your fingers into the dirt, and come away with nothing more useful than dirty hands and a farmer watching you with the particular patience of someone who's seen a dozen strangers do exactly this and offer exactly nothing afterward.\n\n@Farmer: You're not the first to poke at it. Won't be the last, either. Dirt keeps its own counsel.",
+    "narrative": "You crouch, and dig your fingers into the dirt, and come away with nothing more useful than dirty hands. A farmer is watching you. He has a particular kind of patience. He has seen a dozen strangers do exactly this, and offer exactly nothing afterward.\n\n@Farmer: You're not the first to poke at it. Won't be the last, either. Dirt keeps its own counsel.",
     "choices": [
       {
         "id": "field_read_fail_continue",
@@ -199,7 +199,7 @@
   {
     "sceneId": "wanderer_intro_04",
     "illustrationId": null,
-    "narrative": "Something is sitting cross-legged on the fence post at the village edge that you'd swear wasn't there a moment ago - patched clothes in no pattern that matches any village you've passed through, mismatched boots, a grin that arrives before any reason for one.\n\n@Piebald Fool: -so I told the crow, the road never lies about the first thing it carried, only the last. You weren't listening. Were you listening?\n\nIt's unclear whether the conversation started before you arrived, or whether it started the moment you did.",
+    "narrative": "Something is sitting cross-legged on the fence post at the village edge. You'd swear it wasn't there a moment ago. It has patched clothes in no pattern you have seen in any village, and mismatched boots, and a grin that arrives before any reason for one.\n\n@Piebald Fool: -so I told the crow, the road never lies about the first thing it carried, only the last. You weren't listening. Were you listening?\n\nIt's unclear whether the conversation started before you arrived, or whether it started the moment you did.",
     "choices": [
       {
         "id": "fool_ask_direct",
@@ -238,8 +238,8 @@
     "illustrationId": null,
     "narrative": "The market square, such as it is, holds a handful of stalls selling less than they should this time of year. A vendor wrestles with a collapsing awning pole. Two old women trade what might be gossip and might be a coded argument they've been having for decades. You could be part of any of it, or none of it.",
     "narrativeVariants": {
-      "flags.fool_encounter == 'asked'": "The market square, such as it is, holds a handful of stalls selling less than they should this time of year. You're still turning the Fool's non-answer over in your head - _the road never lies about the first thing it carried_ - when a vendor wrestles with a collapsing awning pole nearby, entirely uninterested in your philosophical crisis.",
-      "flags.fool_encounter == 'listened'": "The market square, such as it is, holds a handful of stalls selling less than they should this time of year. Whatever the Fool was actually saying, you suspect you'll understand it later, the way you always seem to with people like that - in hindsight, uselessly. A vendor wrestles with a collapsing awning pole nearby.",
+      "flags.fool_encounter == 'asked'": "The market square, such as it is, holds a handful of stalls selling less than they should this time of year. You're still turning the Fool's non-answer over in your head – _the road never lies about the first thing it carried_ – when a vendor wrestles with a collapsing awning pole nearby, entirely uninterested in your philosophical crisis.",
+      "flags.fool_encounter == 'listened'": "The market square, such as it is, holds a handful of stalls selling less than they should this time of year. Whatever the Fool was actually saying, you suspect you'll understand it later, the way you always seem to with people like that – in hindsight, uselessly. A vendor wrestles with a collapsing awning pole nearby.",
       "flags.fool_encounter == 'avoided'": "The market square, such as it is, holds a handful of stalls selling less than they should this time of year. You don't look back to see if the Fool is still watching. A vendor wrestles with a collapsing awning pole nearby, blessedly, aggressively normal."
     },
     "choices": [
@@ -308,7 +308,7 @@
   {
     "sceneId": "wanderer_ferrick_bought",
     "illustrationId": null,
-    "narrative": "He counts the coin twice, out of habit rather than distrust, and hands over a whetstone worn smooth with use - his own, probably, or close enough to it that the difference doesn't matter.\n\n@Ferrick: Good edge on that. Keep it dry and it'll outlast you. Most things do, if you take care of them, which is more than most people manage.",
+    "narrative": "He counts the coin twice, out of habit rather than distrust, and hands over a whetstone worn smooth with use – his own, probably, or close enough to it that the difference doesn't matter.\n\n@Ferrick: Good edge on that. Keep it dry and it'll outlast you. Most things do, if you take care of them, which is more than most people manage.",
     "choices": [
       {
         "id": "ferrick_bought_continue",
@@ -344,7 +344,7 @@
   {
     "sceneId": "wanderer_ferrick_declined",
     "illustrationId": null,
-    "narrative": "@Ferrick: Suit yourself. Offer doesn't expire - I'll be here, or somewhere very like here, whenever you change your mind.\n\nHe doesn't seem offended. He's already appraising the next person down the road before you've fully turned away.",
+    "narrative": "@Ferrick: Suit yourself. Offer doesn't expire – I'll be here, or somewhere very like here, whenever you change your mind.\n\nHe doesn't seem offended. He's already appraising the next person down the road before you've fully turned away.",
     "choices": [
       {
         "id": "ferrick_declined_continue",
@@ -360,7 +360,7 @@
   {
     "sceneId": "wanderer_intro_07",
     "illustrationId": null,
-    "narrative": "A handful of other travelers have claimed a corner of the square for the night, a small fire, a pot that smells like more thought went into stretching it than flavoring it. One of them notices you hovering at the edge of the firelight and shifts over without being asked - the oldest rule of the road, older than any kingdom's law: you make room, and you are owed room in turn, and neither debt is ever spoken aloud.",
+    "narrative": "A handful of other travelers have claimed a corner of the square for the night, a small fire, a pot that smells like more thought went into stretching it than flavoring it. One of them notices you at the edge of the firelight and shifts over without being asked. It is the oldest rule of the road, older than any kingdom's law. You make room, and you are owed room in turn, and neither debt is ever spoken aloud.",
     "choices": [
       {
         "id": "road_share_food",
@@ -376,7 +376,7 @@
       },
       {
         "id": "road_keep_rations",
-        "label": "Keep your rations to yourself - you don't know these people",
+        "label": "Keep your rations to yourself – you don't know these people",
         "aftermath": "You eat your own bread at the edge of the light. Nobody says anything about it. Nobody needs to. The gap they left for you on the log closes, quietly, by about a hand's width.",
         "outcomeSuccessNode": "wanderer_intro_08",
         "effects": {
@@ -401,9 +401,9 @@
     "illustrationId": null,
     "narrative": "Talk around the fire turns, as road talk does, to what's ahead rather than what's behind. Someone mentions a stretch past the treeline where a self-appointed \"tollkeeper\" has taken to charging travelers for the privilege of a road that used to be free.",
     "narrativeVariants": {
-      "flags.road_law_response == 'shared'": "Talk around the fire turns, as road talk does, to what's ahead rather than what's behind - and having shared the pot, you're included in it properly now, not just tolerated at its edge. Someone mentions a stretch past the treeline where a self-appointed \"tollkeeper\" has taken to charging travelers for the privilege of a road that used to be free.",
-      "flags.road_law_response == 'kept'": "Talk around the fire turns, as road talk does, to what's ahead rather than what's behind, mostly among the others - you're listening from a slight remove, the room they made for you a little narrower now. Someone mentions a stretch past the treeline where a self-appointed \"tollkeeper\" has taken to charging travelers for the privilege of a road that used to be free.",
-      "flags.road_law_response == 'story'": "Talk around the fire turns, as road talk does, to what's ahead rather than what's behind - your story bought you real welcome, the kind that outlasts one meal. Someone mentions a stretch past the treeline where a self-appointed \"tollkeeper\" has taken to charging travelers for the privilege of a road that used to be free."
+      "flags.road_law_response == 'shared'": "Talk around the fire turns, as road talk does, to what's ahead rather than what's behind – and having shared the pot, you're included in it properly now, not just tolerated at its edge. Someone mentions a stretch past the treeline where a self-appointed \"tollkeeper\" has taken to charging travelers for the privilege of a road that used to be free.",
+      "flags.road_law_response == 'kept'": "Talk around the fire turns, as road talk does, to what's ahead rather than what's behind, mostly among the others – you're listening from a slight remove, the room they made for you a little narrower now. Someone mentions a stretch past the treeline where a self-appointed \"tollkeeper\" has taken to charging travelers for the privilege of a road that used to be free.",
+      "flags.road_law_response == 'story'": "Talk around the fire turns, as road talk does, to what's ahead rather than what's behind – your story bought you real welcome, the kind that outlasts one meal. Someone mentions a stretch past the treeline where a self-appointed \"tollkeeper\" has taken to charging travelers for the privilege of a road that used to be free."
     },
     "choices": [
       {
@@ -440,13 +440,13 @@
   {
     "sceneId": "wanderer_intro_09",
     "illustrationId": null,
-    "narrative": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out - dressed too well for a bandit, speaking too formally to be anything else.\n\n@Tollkeeper: You are, I regret to inform you, standing upon a toll road. Passage is ten silver. Refusal is also an option, of course. Every option is an option, until it isn't.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day.",
+    "narrative": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out – dressed too well for a bandit, speaking too formally to be anything else.\n\n@Tollkeeper: You are, I regret to inform you, standing upon a toll road. Passage is ten silver. Refusal is also an option, of course. Every option is an option, until it isn't.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day.",
     "narrativeVariants": {
-      "regard.the_tollkeeper >= 3 && origin.royal == true": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out - and something in his expression shifts the moment he sees your bearing, recognition curdling into something colder.\n\n@Tollkeeper: House Aldric. Of course. I once collected taxes in your father's name, you know, before your father's court decided my methods were beneath the crown's dignity. How amusing, to collect from you instead now. Passage is ten silver. Or something more interesting than silver, given who you are.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day.\n\nHis eyes stay on your face a beat too long.\n\n@Tollkeeper: Forgive me. A traveller called {last_hero} once paid this toll in conversation, and I have been overcharging everyone since to make up the loss. You have a little of the same look. It will not help you. I merely mention it.",
-      "regard.the_tollkeeper >= 3": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out - dressed too well for a bandit, speaking too formally to be anything else.\n\n@Tollkeeper: You are, I regret to inform you, standing upon a toll road. Passage is ten silver. Refusal is also an option, of course. Every option is an option, until it isn't.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day.\n\nHis eyes stay on your face a beat too long.\n\n@Tollkeeper: Forgive me. A traveller called {last_hero} once paid this toll in conversation, and I have been overcharging everyone since to make up the loss. You have a little of the same look. It will not help you. I merely mention it.",
-      "regard.the_tollkeeper <= -3 && origin.royal == true": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out - and something in his expression shifts the moment he sees your bearing, recognition curdling into something colder.\n\n@Tollkeeper: House Aldric. Of course. I once collected taxes in your father's name, you know, before your father's court decided my methods were beneath the crown's dignity. How amusing, to collect from you instead now. Passage is ten silver. Or something more interesting than silver, given who you are.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day.\n\n@Tollkeeper: The last person to look at me the way you are looking at me was {last_hero}. I attended the funeral. Not from grief. I wished to be certain.\n\nThe large man on the stump moves the cudgel to his other knee.",
-      "regard.the_tollkeeper <= -3": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out - dressed too well for a bandit, speaking too formally to be anything else.\n\n@Tollkeeper: You are, I regret to inform you, standing upon a toll road. Passage is ten silver. Refusal is also an option, of course. Every option is an option, until it isn't.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day.\n\n@Tollkeeper: The last person to look at me the way you are looking at me was {last_hero}. I attended the funeral. Not from grief. I wished to be certain.\n\nThe large man on the stump moves the cudgel to his other knee.",
-      "origin.royal == true": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out - and something in his expression shifts the moment he sees your bearing, recognition curdling into something colder.\n\n@Tollkeeper: House Aldric. Of course. I once collected taxes in your father's name, you know, before your father's court decided my methods were beneath the crown's dignity. How amusing, to collect from you instead now. Passage is ten silver. Or something more interesting than silver, given who you are.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day."
+      "regard.the_tollkeeper >= 3 && origin.royal == true": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out – and something in his expression shifts the moment he sees your bearing, recognition curdling into something colder.\n\n@Tollkeeper: House Aldric. Of course. I once collected taxes in your father's name, you know, before your father's court decided my methods were beneath the crown's dignity. How amusing, to collect from you instead now. Passage is ten silver. Or something more interesting than silver, given who you are.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day.\n\nHis eyes stay on your face a beat too long.\n\n@Tollkeeper: Forgive me. A traveller called {last_hero} once paid this toll in conversation, and I have been overcharging everyone since to make up the loss. You have a little of the same look. It will not help you. I merely mention it.",
+      "regard.the_tollkeeper >= 3": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out – dressed too well for a bandit, speaking too formally to be anything else.\n\n@Tollkeeper: You are, I regret to inform you, standing upon a toll road. Passage is ten silver. Refusal is also an option, of course. Every option is an option, until it isn't.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day.\n\nHis eyes stay on your face a beat too long.\n\n@Tollkeeper: Forgive me. A traveller called {last_hero} once paid this toll in conversation, and I have been overcharging everyone since to make up the loss. You have a little of the same look. It will not help you. I merely mention it.",
+      "regard.the_tollkeeper <= -3 && origin.royal == true": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out – and something in his expression shifts the moment he sees your bearing, recognition curdling into something colder.\n\n@Tollkeeper: House Aldric. Of course. I once collected taxes in your father's name, you know, before your father's court decided my methods were beneath the crown's dignity. How amusing, to collect from you instead now. Passage is ten silver. Or something more interesting than silver, given who you are.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day.\n\n@Tollkeeper: The last person to look at me the way you are looking at me was {last_hero}. I attended the funeral. Not from grief. I wished to be certain.\n\nThe large man on the stump moves the cudgel to his other knee.",
+      "regard.the_tollkeeper <= -3": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out – dressed too well for a bandit, speaking too formally to be anything else.\n\n@Tollkeeper: You are, I regret to inform you, standing upon a toll road. Passage is ten silver. Refusal is also an option, of course. Every option is an option, until it isn't.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day.\n\n@Tollkeeper: The last person to look at me the way you are looking at me was {last_hero}. I attended the funeral. Not from grief. I wished to be certain.\n\nThe large man on the stump moves the cudgel to his other knee.",
+      "origin.royal == true": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out – and something in his expression shifts the moment he sees your bearing, recognition curdling into something colder.\n\n@Tollkeeper: House Aldric. Of course. I once collected taxes in your father's name, you know, before your father's court decided my methods were beneath the crown's dignity. How amusing, to collect from you instead now. Passage is ten silver. Or something more interesting than silver, given who you are.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day."
     },
     "choices": [
       {
@@ -504,7 +504,7 @@
   {
     "sceneId": "wanderer_toll_talked",
     "illustrationId": null,
-    "narrative": "Something in what you say actually lands - or maybe he's just curious what a person who argues instead of paying or fighting looks like. He waves you past with visible reluctance.\n\n@Tollkeeper: Don't make a habit of talking your way past things that would rather be paid or fought. I'm told it gets people killed eventually, being that convincing.",
+    "narrative": "Something in what you say actually lands – or maybe he's just curious what a person who argues instead of paying or fighting looks like. He waves you past with visible reluctance.\n\n@Tollkeeper: Don't make a habit of talking your way past things that would rather be paid or fought. I'm told it gets people killed eventually, being that convincing.",
     "choices": [
       {
         "id": "toll_talked_continue",
@@ -602,7 +602,7 @@
   {
     "sceneId": "wanderer_toll_detour",
     "illustrationId": null,
-    "narrative": "Next morning you leave the road a quarter mile short of the treeline, where the shepherd's widow said, and find the sheep track exactly where she promised: a pale scratch through the gorse, climbing west round the shoulder of the hill and out of sight of the road.\n\nIt is a track for sheep. Sheep are lighter than you, and don't carry packs, and are never in a hurry. Somewhere below, through the trees, a man is whistling the same four notes over and over, the way a bored man does when he is paid by the day.",
+    "narrative": "Next morning you leave the road a quarter mile short of the treeline, where the shepherd's widow said. The sheep track is exactly where she promised. It is a pale scratch through the gorse, climbing west round the shoulder of the hill and out of sight of the road.\n\nIt is a track for sheep. Sheep are lighter than you, and don't carry packs, and are never in a hurry. Somewhere below, through the trees, a man is whistling the same four notes over and over, the way a bored man does when he is paid by the day.",
     "choices": [
       {
         "id": "detour_scramble",
@@ -687,7 +687,7 @@
   {
     "sceneId": "wanderer_intro_11",
     "illustrationId": null,
-    "narrative": "A woman is sitting very still at the next crossroads marker, in the way of someone who has been waiting exactly as long as she intended to and not a moment longer.\n\n@The woman: You've been walking since before the light went. Most people stop when they're tired. Why haven't you?\n\nShe doesn't introduce herself. She doesn't need to yet - the question matters more than her name does, for now.",
+    "narrative": "A woman is sitting very still at the next crossroads marker, in the way of someone who has been waiting exactly as long as she intended to and not a moment longer.\n\n@The woman: You've been walking since before the light went. Most people stop when they're tired. Why haven't you?\n\nShe doesn't introduce herself. She doesn't need to yet – the question matters more than her name does, for now.",
     "choices": [
       {
         "id": "saoirse_answer_honest",
@@ -724,10 +724,10 @@
   {
     "sceneId": "wanderer_intro_12",
     "illustrationId": null,
-    "narrative": "She gives you her name at last, Saoirse Bellwether, the way you'd settle a small debt you had been meaning to pay.\n\n@Saoirse: All right. You'll do. Sit - not to rest, to learn something. Most people walking a road this long never bother learning to read it. That's how it eats them.\n\nShe points out signs in the treeline, the dirt, the particular quality of silence that means something is wrong before you can say what.",
+    "narrative": "She gives you her name at last, Saoirse Bellwether, the way you'd settle a small debt you had been meaning to pay.\n\n@Saoirse: All right. You'll do. Sit – not to rest, to learn something. Most people walking a road this long never bother learning to read it. That's how it eats them.\n\nShe points out signs in the treeline, the dirt, the particular quality of silence that means something is wrong before you can say what.",
     "narrativeVariants": {
-      "regard.saoirse_bellwether >= 3": "She gives you her name at last, Saoirse Bellwether, the way you'd settle a small debt you had been meaning to pay.\n\n@Saoirse: All right. You'll do. Sit - not to rest, to learn something. Most people walking a road this long never bother learning to read it. That's how it eats them.\n\nShe points out signs in the treeline, the dirt, the particular quality of silence that means something is wrong before you can say what.\n\nShe hesitates over it, as if checking your face against another one.\n\n@Saoirse: I taught this to somebody before. {last_hero}. Quick learner. It didn't save them in the end, but I like to think it bought some time. So pay attention.",
-      "regard.saoirse_bellwether <= -3": "She gives you her name at last, Saoirse Bellwether, the way you'd settle a small debt you had been meaning to pay.\n\n@Saoirse: All right. You'll do. Sit - not to rest, to learn something. Most people walking a road this long never bother learning to read it. That's how it eats them.\n\nShe points out signs in the treeline, the dirt, the particular quality of silence that means something is wrong before you can say what.\n\n@Saoirse: Last person I sat down to teach was {last_hero}. Didn't listen to a word. They're {last_grave} now, which I could have told them. Let's see if you're any better."
+      "regard.saoirse_bellwether >= 3": "She gives you her name at last, Saoirse Bellwether, the way you'd settle a small debt you had been meaning to pay.\n\n@Saoirse: All right. You'll do. Sit – not to rest, to learn something. Most people walking a road this long never bother learning to read it. That's how it eats them.\n\nShe points out signs in the treeline, the dirt, the particular quality of silence that means something is wrong before you can say what.\n\nShe hesitates over it, as if checking your face against another one.\n\n@Saoirse: I taught this to somebody before. {last_hero}. Quick learner. It didn't save them in the end, but I like to think it bought some time. So pay attention.",
+      "regard.saoirse_bellwether <= -3": "She gives you her name at last, Saoirse Bellwether, the way you'd settle a small debt you had been meaning to pay.\n\n@Saoirse: All right. You'll do. Sit – not to rest, to learn something. Most people walking a road this long never bother learning to read it. That's how it eats them.\n\nShe points out signs in the treeline, the dirt, the particular quality of silence that means something is wrong before you can say what.\n\n@Saoirse: Last person I sat down to teach was {last_hero}. Didn't listen to a word. They're {last_grave} now, which I could have told them. Let's see if you're any better."
     },
     "choices": [
       {
@@ -755,7 +755,7 @@
   {
     "sceneId": "wanderer_saoirse_lesson_good",
     "illustrationId": null,
-    "narrative": "It takes longer than you expected, and she makes you repeat things twice, three times, until reading the signs stops being something she's telling you and starts being something you'd notice on your own.\n\n@Saoirse: There. Now you'll see it coming, half the time, instead of finding out the way most people do - after.\n\nShe says it like a small thing. It doesn't feel like a small thing.",
+    "narrative": "It takes longer than you expected, and she makes you repeat things twice, three times, until reading the signs stops being something she's telling you and starts being something you'd notice on your own.\n\n@Saoirse: There. Now you'll see it coming, half the time, instead of finding out the way most people do – after.\n\nShe says it like a small thing. It doesn't feel like a small thing.",
     "choices": [
       {
         "id": "lesson_good_continue",
@@ -771,7 +771,7 @@
   {
     "sceneId": "wanderer_saoirse_lesson_rushed",
     "illustrationId": null,
-    "narrative": "You nod along at the right moments, but half of it slides past you, and she notices - of course she notices, that's the entire point of her.\n\n@Saoirse: You're not listening. That's your business, not mine. Just don't come find me later surprised by something I already showed you once.\n\nShe doesn't repeat herself.",
+    "narrative": "You nod along at the right moments, but half of it slides past you, and she notices – of course she notices, that's the entire point of her.\n\n@Saoirse: You're not listening. That's your business, not mine. Just don't come find me later surprised by something I already showed you once.\n\nShe doesn't repeat herself.",
     "choices": [
       {
         "id": "lesson_rushed_continue",
@@ -801,7 +801,7 @@
   {
     "sceneId": "wanderer_intro_13",
     "illustrationId": null,
-    "narrative": "Saoirse makes camp without asking if you're staying, which is its own kind of invitation. Around a low fire, she trades stories with a couple of other road-worn travelers who drift in and out of the light - the kind of company that forms for one night and dissolves by morning, no obligation either way.\n\nSomeone asks what story you want to hear.",
+    "narrative": "Saoirse makes camp without asking if you're staying, which is its own kind of invitation. Around a low fire, she trades stories with a couple of other road-worn travelers who drift in and out of the light – the kind of company that forms for one night and dissolves by morning, no obligation either way.\n\nSomeone asks what story you want to hear.",
     "choices": [
       {
         "id": "lore_sun_temple",
@@ -832,7 +832,7 @@
   {
     "sceneId": "wanderer_lore_suntemple",
     "illustrationId": null,
-    "narrative": "One of the travelers goes quiet for a moment before answering, the way people do when a story used to be sacred and isn't anymore.\n\n@Traveler: Used to be you could see its towers from three villages over. Then one hero or another - stories don't agree which, don't agree why - burned it to the ground. Nobody agrees on that either: was it wrath, or was it mercy, put to the wrong use. My grandmother wouldn't say the hero's name out loud. Said naming it gave it more power than it already had.",
+    "narrative": "One of the travelers goes quiet for a moment before answering, the way people do when a story used to be sacred and isn't anymore.\n\n@Traveler: Used to be you could see its towers from three villages over. Then one hero or another – stories don't agree which, don't agree why – burned it to the ground. Nobody agrees on that either: was it wrath, or was it mercy, put to the wrong use. My grandmother wouldn't say the hero's name out loud. Said naming it gave it more power than it already had.",
     "choices": [
       {
         "id": "lore_suntemple_continue",
@@ -862,7 +862,7 @@
   {
     "sceneId": "wanderer_lore_monster",
     "illustrationId": null,
-    "narrative": "@Traveler: True enough that shepherds up past Skell Ridge have stopped grazing the high pastures. True enough that two of them aren't shepherding anything anymore, on account of not being alive to. Whether it's a dragon like the old stories or something that just wants people to think it's a dragon - that part, nobody's gotten close enough to confirm.\n\nSaoirse's expression doesn't change, but something behind it does, briefly.",
+    "narrative": "@Traveler: True enough that shepherds up past Skell Ridge have stopped grazing the high pastures. True enough that two of them aren't shepherding anything anymore, on account of not being alive to. Whether it's a dragon like the old stories or something that just wants people to think it's a dragon – that part, nobody's gotten close enough to confirm.\n\nSaoirse's expression doesn't change, but something behind it does, briefly.",
     "choices": [
       {
         "id": "lore_monster_continue",
@@ -877,10 +877,10 @@
   {
     "sceneId": "wanderer_intro_14",
     "illustrationId": null,
-    "narrative": "Come morning, the other travelers have scattered, but one figure remains at the cold fire pit, methodically checking a map worn soft at every fold - checking it the unhurried way of someone who's done it a thousand times without once finding what he's looking for.\n\n@Corwin: Morning. Corwin Ashe. Didn't mean to still be here. Map's not going to change if I stare at it, but I keep staring at it anyway.",
+    "narrative": "Come morning, the other travelers have scattered, but one figure remains at the cold fire pit. He is checking a map worn soft at every fold. He checks it in the unhurried way of someone who has done it a thousand times, and has never once found what he's looking for.\n\n@Corwin: Morning. Corwin Ashe. Didn't mean to still be here. Map's not going to change if I stare at it, but I keep staring at it anyway.",
     "narrativeVariants": {
-      "regard.corwin_ashe >= 3": "Come morning, the other travelers have scattered, but one figure remains at the cold fire pit, methodically checking a map worn soft at every fold - checking it the unhurried way of someone who's done it a thousand times without once finding what he's looking for.\n\n@Corwin: Morning. Corwin Ashe. Didn't mean to still be here. Map's not going to change if I stare at it, but I keep staring at it anyway.\n\n@Corwin: Asked a stranger called {last_hero} to help me look, once. They did. Walked three days out of their way for a map that still says nothing. I keep thinking I ought to have thanked them better.\n\nHe folds the map along its tired creases, carefully, as if it might remember them too.",
-      "regard.corwin_ashe <= -3": "Come morning, the other travelers have scattered, but one figure remains at the cold fire pit, methodically checking a map worn soft at every fold - checking it the unhurried way of someone who's done it a thousand times without once finding what he's looking for.\n\n@Corwin: Morning. Corwin Ashe. Didn't mean to still be here. Map's not going to change if I stare at it, but I keep staring at it anyway.\n\n@Corwin: Last stranger I showed this map to was {last_hero}. Laughed, more or less. So I'll understand if you'd rather not."
+      "regard.corwin_ashe >= 3": "Come morning, the other travelers have scattered, but one figure remains at the cold fire pit. He is checking a map worn soft at every fold. He checks it in the unhurried way of someone who has done it a thousand times, and has never once found what he's looking for.\n\n@Corwin: Morning. Corwin Ashe. Didn't mean to still be here. Map's not going to change if I stare at it, but I keep staring at it anyway.\n\n@Corwin: Asked a stranger called {last_hero} to help me look, once. They did. Walked three days out of their way for a map that still says nothing. I keep thinking I ought to have thanked them better.\n\nHe folds the map along its tired creases, carefully, as if it might remember them too.",
+      "regard.corwin_ashe <= -3": "Come morning, the other travelers have scattered, but one figure remains at the cold fire pit. He is checking a map worn soft at every fold. He checks it in the unhurried way of someone who has done it a thousand times, and has never once found what he's looking for.\n\n@Corwin: Morning. Corwin Ashe. Didn't mean to still be here. Map's not going to change if I stare at it, but I keep staring at it anyway.\n\n@Corwin: Last stranger I showed this map to was {last_hero}. Laughed, more or less. So I'll understand if you'd rather not."
     },
     "choices": [
       {
@@ -895,7 +895,7 @@
       },
       {
         "id": "corwin_leave_be",
-        "label": "Leave him to it - not every stranger's business is yours",
+        "label": "Leave him to it – not every stranger's business is yours",
         "aftermath": "You nod and start packing your own things. He goes on staring at the map. Then, without looking up, he starts talking anyway, the way people do when they've carried something alone too long and the nearest pair of ears will have to do.",
         "outcomeSuccessNode": "wanderer_intro_15",
         "effects": {
@@ -917,7 +917,7 @@
   {
     "sceneId": "wanderer_intro_15",
     "illustrationId": null,
-    "narrative": "@Corwin: My sister. Lost track of her three winters back. She'd have gone north, probably, if she went anywhere at all. I've been saying \"probably\" for three winters. I'm aware of how that sounds.\n\nHe says it flat, methodical, the way he says everything - like feeling it directly would cost more than he has left to spend.",
+    "narrative": "@Corwin: My sister. Lost track of her three winters back. She'd have gone north, probably, if she went anywhere at all. I've been saying \"probably\" for three winters. I'm aware of how that sounds.\n\nHe says it flat, methodical, the way he says everything – like feeling it directly would cost more than he has left to spend.",
     "choices": [
       {
         "id": "corwin_commit",
@@ -939,7 +939,7 @@
   {
     "sceneId": "wanderer_corwin_commit",
     "illustrationId": null,
-    "narrative": "Something in his face moves for the first time since you started talking to him - not hope exactly, he's too careful for that, but something adjacent to it.\n\n@Corwin: I won't pretend I wasn't hoping someone would say that eventually. Fair warning: I'm not good company when the trail goes cold, and it goes cold a lot.",
+    "narrative": "Something in his face moves for the first time since you started talking to him – not hope exactly, he's too careful for that, but something adjacent to it.\n\n@Corwin: I won't pretend I wasn't hoping someone would say that eventually. Fair warning: I'm not good company when the trail goes cold, and it goes cold a lot.",
     "choices": [
       {
         "id": "corwin_commit_continue",
@@ -972,7 +972,7 @@
   {
     "sceneId": "wanderer_corwin_skeptical",
     "illustrationId": null,
-    "narrative": "His jaw tightens, just slightly - the first crack you've seen in the careful flatness.\n\n@Corwin: You're not the first to say it. You won't be the last. I've had that conversation with myself more times than you'd believe, and I'm still here, still looking. So I'd appreciate it if you'd let me have this one.",
+    "narrative": "His jaw tightens, just slightly – the first crack you've seen in the careful flatness.\n\n@Corwin: You're not the first to say it. You won't be the last. I've had that conversation with myself more times than you'd believe, and I'm still here, still looking. So I'd appreciate it if you'd let me have this one.",
     "choices": [
       {
         "id": "corwin_skeptical_continue",
@@ -988,11 +988,11 @@
   {
     "sceneId": "wanderer_intro_16",
     "illustrationId": null,
-    "narrative": "The road forks here, more or less - not literally, but in every way that matters. One path stays with Corwin and whatever his search costs. The other keeps moving toward whatever this particular village's trouble turns out to be, the yellowed field and all it implies.",
+    "narrative": "The road forks here, more or less – not literally, but in every way that matters. One path stays with Corwin and whatever his search costs. The other keeps moving toward whatever this particular village's trouble turns out to be, the yellowed field and all it implies.",
     "choices": [
       {
         "id": "bridge_travel_with_corwin",
-        "label": "Travel with Corwin - his search starts now",
+        "label": "Travel with Corwin – his search starts now",
         "condition": "flags.corwin_committed == true",
         "outcomeSuccessNode": "wanderer_event_corwins_sister_01",
         "effects": {

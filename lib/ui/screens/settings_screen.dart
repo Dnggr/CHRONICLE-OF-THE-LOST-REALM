@@ -3,10 +3,11 @@ import 'package:provider/provider.dart';
 
 import '../../engine/game_controller.dart';
 import '../../engine/settings_controller.dart';
+import '../page_themes.dart';
 import '../pixel.dart';
 import '../pixel_icons.dart';
 
-/// Preferences, in the game's own look: page colour shown as two swatches,
+/// Preferences, in the game's own look: eight pages shown as swatches,
 /// text size with a live sample of story text, sound, and a reset that
 /// has to be typed out, because it erases the Chronicle of every hero.
 class SettingsScreen extends StatelessWidget {
@@ -28,29 +29,26 @@ class SettingsScreen extends StatelessWidget {
             children: [
               Text('Page', style: Px.body(15, c.text, weight: FontWeight.w600)),
               const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: _Swatch(
-                      label: 'Parchment',
-                      page: Px.vellum,
-                      ink: Px.ink,
-                      selected: !settings.darkMode,
-                      onTap: () => controller.setDarkMode(false),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _Swatch(
-                      label: 'Night',
-                      page: Px.ink,
-                      ink: Px.vellum,
-                      selected: settings.darkMode,
-                      onTap: () => controller.setDarkMode(true),
-                    ),
-                  ),
-                ],
-              ),
+              // Two by two; one column when the text is very large.
+              LayoutBuilder(builder: (context, box) {
+                final wide = box.maxWidth >= 280 && settings.textScale < 1.25;
+                final width = wide ? (box.maxWidth - 10) / 2 : box.maxWidth;
+                return Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    for (final look in PageTheme.all)
+                      SizedBox(
+                        width: width,
+                        child: _Swatch(
+                          look: look,
+                          selected: settings.pageTheme == look.id,
+                          onTap: () => controller.setPageTheme(look.id),
+                        ),
+                      ),
+                  ],
+                );
+              }),
               const SizedBox(height: 18),
               _SliderRow(
                 label: 'Text size',
@@ -277,17 +275,15 @@ class _Section extends StatelessWidget {
   }
 }
 
+/// One page to choose: its own paper, ink and accent, so it is seen
+/// before it is picked.
 class _Swatch extends StatelessWidget {
-  final String label;
-  final Color page;
-  final Color ink;
+  final PageTheme look;
   final bool selected;
   final VoidCallback onTap;
 
   const _Swatch({
-    required this.label,
-    required this.page,
-    required this.ink,
+    required this.look,
     required this.selected,
     required this.onTap,
   });
@@ -296,29 +292,41 @@ class _Swatch extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       selected: selected,
-      label: '$label page',
+      label: '${look.name} page. ${look.line}',
       child: PxButton(
         onTap: onTap,
         pressed: selected,
-        fill: page,
-        border: selected ? Px.gold : Px.of(context).text,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-        child: Row(
-          children: [
-            Text('Aa', style: Px.title(20, ink)),
-            const SizedBox(width: 10),
-            // Scaled down, never broken mid-word, at large text sizes.
-            Expanded(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(label,
-                    maxLines: 1,
-                    style: Px.body(15, ink, weight: FontWeight.w600)),
+        fill: look.page,
+        border: selected ? look.accent : Px.of(context).text,
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 10),
+        child: ExcludeSemantics(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text('Aa', style: Px.title(19, look.text)),
+                  const Spacer(),
+                  for (final colour in [look.panel, look.muted, look.accent])
+                    Container(
+                      width: 9,
+                      height: 9,
+                      margin: const EdgeInsets.only(left: 3),
+                      color: colour,
+                    ),
+                  if (selected) ...[
+                    const SizedBox(width: 6),
+                    PxIcon(PxGlyph.check, size: 14, color: look.accent),
+                  ],
+                ],
               ),
-            ),
-            if (selected) PxIcon(PxGlyph.check, size: 16, color: ink),
-          ],
+              const SizedBox(height: 4),
+              Text(look.name,
+                  style: Px.body(15, look.text,
+                      weight: FontWeight.w600, height: 1.15)),
+              Text(look.line, style: Px.body(12, look.muted, height: 1.2)),
+            ],
+          ),
         ),
       ),
     );

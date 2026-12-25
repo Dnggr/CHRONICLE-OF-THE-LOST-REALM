@@ -422,7 +422,7 @@
   {
     "sceneId": "prologue_hendrik_wheel_fixed",
     "illustrationId": null,
-    "narrative": "The rope binding is worse than it looked - someone tied it in the dark, in a hurry, and it shows. It takes both hands and a wedged shoulder, but the wheel finally sits true again, no longer fighting its own axle.\n\nHendrik crouches to check it himself before he'll believe you, running a scarred thumb along the rim. Then he looks up at you like he's recalculating something.\n\n@Hendrik: Well. That's two winters of my own bad knots undone in the time it took me to pour the tea. Sit, then. Properly this time. You've earned the good half of the awning.",
+    "narrative": "The rope binding is worse than it looked – someone tied it in the dark, in a hurry, and it shows. It takes both hands and a wedged shoulder, but the wheel finally sits true again, no longer fighting its own axle.\n\nHendrik crouches to check it himself before he'll believe you, running a scarred thumb along the rim. Then he looks up at you like he's recalculating something.\n\n@Hendrik: Well. That's two winters of my own bad knots undone in the time it took me to pour the tea. Sit, then. Properly this time. You've earned the good half of the awning.",
     "choices": [
       {
         "id": "wheel_fixed_continue",
@@ -437,7 +437,7 @@
   {
     "sceneId": "prologue_hendrik_wheel_failed",
     "illustrationId": null,
-    "narrative": "The rope slips wet through your fingers twice before you admit the knot is beyond you in this light, in this rain, with hands this cold. The wheel wobbles exactly as badly as it did before you started - maybe worse, now that you've disturbed whatever balance kept it turning at all.\n\nHendrik watches the whole attempt without saying a word, which is somehow worse than if he'd laughed.\n\n@Hendrik: Leave it. It's held two winters on stubbornness alone - it'll survive your good intentions too. Sit down before you catch something the wheel doesn't have.\n\nHe pours you tea anyway. If he's disappointed, he doesn't let it outlast the kettle.",
+    "narrative": "The rope slips wet through your fingers twice before you admit the knot is beyond you in this light, in this rain, with hands this cold. The wheel wobbles exactly as badly as it did before you started – maybe worse, now that you've disturbed whatever balance kept it turning at all.\n\nHendrik watches the whole attempt without saying a word, which is somehow worse than if he'd laughed.\n\n@Hendrik: Leave it. It's held two winters on stubbornness alone – it'll survive your good intentions too. Sit down before you catch something the wheel doesn't have.\n\nHe pours you tea anyway. If he's disappointed, he doesn't let it outlast the kettle.",
     "choices": [
       {
         "id": "wheel_failed_continue",

@@ -79,34 +79,55 @@ Found on 2026-12-25 by reading the main line, counting every scene
 
 ## Story
 
-- [ ] **T1. One pair of eyes.** Every event is seen by the hero. The boy on
+- [x] **T1. One pair of eyes.** Every event is seen by the hero. The boy on
       the ram, the raiders, the dragon and the hungry child are looked at,
       never looked out of.
-- [ ] **T2. One feeling.** The writing is dry and brave from the first page
+- [x] **T2. One feeling.** The writing is dry and brave from the first page
       to the last. There is little plain joy, plain fear or plain grief, so
       nothing rises and nothing falls.
-- [ ] **T3. No thread of meaning.** A life teaches the hero a great deal and
+- [x] **T3. No thread of meaning.** A life teaches the hero a great deal and
       the game never says so, never asks, and never uses it.
-- [ ] **T4. Easy to get lost.** Nine great events, sixty names, and nothing
+- [x] **T4. Easy to get lost.** Nine great events, sixty names, and nothing
       that says in plain words what is happening or why it matters. A
       reader who comes back after a week has no way in.
-- [ ] **T5. Hard to digest.** 470 paragraphs run past 60 words and 103
+- [x] **T5. Hard to digest.** 470 paragraphs run past 60 words and 103
       sentences run past 40.
-- [ ] **T6. The first chapter has no lift.** A whole village starves in one
+- [x] **T6. The first chapter has no lift.** A whole village starves in one
       paragraph ("Seasons turn slowly out here").
 
 ## Choices
 
-- [ ] **C1. A stray tap can choose for you.** The reader taps to read on;
+- [x] **C1. A stray tap can choose for you.** The reader taps to read on;
       the buttons then appear under the same thumb.
-- [ ] **C2. Buttons say things twice.** "(Strength check)" beside "ROLL STR",
+- [x] **C2. Buttons say things twice.** "(Strength check)" beside "ROLL STR",
       "(-15 Silver)" in the label.
-- [ ] **C3. Every button looks alike.** A fight, a gift, a word and a bare
+- [x] **C3. Every button looks alike.** A fight, a gift, a word and a bare
       "continue" are the same box with the same arrow.
-- [ ] **C4. What you cannot afford vanishes.** The choice is hidden, so the
+- [x] **C4. What you cannot afford vanishes.** The choice is hidden, so the
       player never learns that silver would have helped.
-- [ ] **C5. Hubs are walls.** The crossroads can show a page of buttons.
+- [x] **C5. Hubs are walls.** The crossroads can show a page of buttons.
 
 ## Look
 
-- [ ] **L1. Two page themes,** one light and one dark.
+- [x] **L1. Two page themes,** one light and one dark.
+
+## Fixed, and how
+
+- T1, T2, T3: `tool/story/eyes.py` writes `through_their_eyes.json`: eight
+  interludes in plain first-person words, each with a laugh, a fright and a
+  relief, each changed by how the event ended. 27 lessons
+  (`lib/data/lessons.dart`), three to an event, none of them "right".
+- T4: `lib/data/arcs.dart` says what is happening and what is at stake on
+  every chapter card, in the Journal, and when a saved game is opened. The
+  first chapter and the northern war had no chapter card at all; they do now.
+- T5: `beatsOf` breaks any paragraph over 48 words between sentences, and all
+  103 sentences over 40 words were rewritten by hand.
+- T6: the failed harvest is now seen: the lock, the counting, the back wall
+  of the granary, then the Thin Feast.
+- C1: choices do not answer for 450 ms after they appear.
+- C2, C3: `choice_button.dart`: an icon for each kind of choice, the price and
+  the odds as tags, and a slim button when there is only one way on.
+- C4: a choice out of reach only for want of silver is shown locked, with its
+  price.
+- C5: past six choices the rest fold behind "Look around".
+- L1: eight page themes, each tested for contrast.

@@ -11,6 +11,7 @@ import '../../engine/settings_controller.dart';
 import '../effects.dart';
 import '../fighter/stage.dart';
 import '../pictures.dart';
+import '../page_themes.dart';
 import '../pixel.dart';
 
 /// The fight, drawn with the same boxes as the story: the arena where it
@@ -315,8 +316,7 @@ class _BattleScreenState extends State<BattleScreen>
     );
   }
 
-  Widget _moves(
-      ({Color page, Color panel, Color text, Color muted}) c, bool short) {
+  Widget _moves(PageTheme c, bool short) {
     final live = !_busy;
     final read = battle.intentRead && live ? battle.intent : null;
     final salves = battle.hero.salves;

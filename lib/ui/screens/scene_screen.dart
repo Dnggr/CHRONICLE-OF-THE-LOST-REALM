@@ -12,10 +12,14 @@ import '../../models/scene_log_entry.dart';
 import '../../models/scene_node.dart';
 import '../../engine/dice_roller.dart';
 import '../../engine/npc_mind.dart';
+import '../../data/arcs.dart';
 import '../../data/items.dart';
+import '../../data/lessons.dart';
+import '../../models/character_state.dart';
 import '../effects.dart';
 import '../pictures.dart';
 import '../pixel.dart';
+import '../pixel_icons.dart';
 import '../widgets/choice_button.dart';
 import '../widgets/narrative_text.dart';
 import '../widgets/stat_bar.dart';
@@ -254,6 +258,15 @@ class _SceneScreenState extends State<SceneScreen> {
                                       onNarrativeReveal: _toBottom,
                                       onAdvance: () => _advance(controller),
                                       finished: _finished,
+                                      first: i == 0,
+                                      turnsView:
+                                          controller.sceneLog[i].viewpoint !=
+                                                  null &&
+                                              (i == 0 ||
+                                                  controller.sceneLog[i - 1]
+                                                          .viewpoint !=
+                                                      controller.sceneLog[i]
+                                                          .viewpoint),
                                     ),
                                 ],
                               ),
@@ -301,10 +314,18 @@ class _LogEntryView extends StatefulWidget {
     required this.onNarrativeReveal,
     required this.onAdvance,
     this.finished = 0,
+    this.first = false,
+    this.turnsView = false,
   });
 
   final VoidCallback onAdvance;
   final int finished;
+
+  /// The top of the scroll.
+  final bool first;
+
+  /// The eyes this scene is seen through are not the last scene's.
+  final bool turnsView;
 
   @override
   State<_LogEntryView> createState() => _LogEntryViewState();
@@ -313,10 +334,58 @@ class _LogEntryView extends StatefulWidget {
 /// A scene's paragraphs, the unit the reader taps through. A wall of
 /// text on a phone was skimmed or skipped; one paragraph at a time is
 /// read, and the pause before the next one is where the tension lives.
+/// A long paragraph comes in two or three taps, broken between sentences.
 List<String> beatsOf(String text) => [
       for (final b in text.split('\n\n'))
-        if (b.trim().isNotEmpty) b,
+        if (b.trim().isNotEmpty) ..._bites(b),
     ];
+
+/// The most words one tap brings, before a paragraph is broken.
+const _bite = 48;
+
+final _sentenceEnd =
+    RegExp(r"""[.!?]["'\u2019\u201d_]*\s+(?=["'\u2018\u201c_A-Z])""");
+final _speakerTag = RegExp(r'^@[^:]+:\s*');
+
+/// Breaks a long paragraph into even pieces at sentence ends, never
+/// inside a quotation or a run of italics. A long speech keeps its
+/// speaker on every piece.
+List<String> _bites(String paragraph) {
+  int words(String s) => s.trim().split(RegExp(r'\s+')).length;
+  final total = words(paragraph);
+  if (total <= _bite || paragraph.contains('\n')) return [paragraph];
+  final tag = _speakerTag.firstMatch(paragraph)?.group(0) ?? '';
+  final body = paragraph.substring(tag.length);
+  final sentences = <String>[];
+  var from = 0;
+  for (final m in _sentenceEnd.allMatches(body)) {
+    final sofar = body.substring(0, m.end);
+    if ('"'.allMatches(sofar).length.isOdd ||
+        '_'.allMatches(sofar).length.isOdd) {
+      continue;
+    }
+    // "Mr. Gull" and "St. Aldith" are not sentence ends.
+    if (RegExp(r'\b(Mr|Mrs|St|Lt|Dr)\.\s$').hasMatch(sofar)) continue;
+    sentences.add(body.substring(from, m.end).trim());
+    from = m.end;
+  }
+  sentences.add(body.substring(from).trim());
+  final pieces = (total / _bite).ceil();
+  final each = total / pieces;
+  final out = <String>[];
+  var piece = '';
+  for (final (i, s) in sentences.indexed) {
+    piece = piece.isEmpty ? s : '$piece $s';
+    final left = words(sentences.skip(i + 1).join(' '));
+    // A last scrap of a few words stays with what came before it.
+    if (i < sentences.length - 1 && words(piece) >= each * 0.8 && left >= 8) {
+      out.add('$tag$piece');
+      piece = '';
+    }
+  }
+  if (piece.isNotEmpty) out.add('$tag$piece');
+  return out;
+}
 
 /// How long [beat] takes to fade in on screen, matching how it is shown.
 int beatRevealTime(String beat) => _dramatic(beat)
@@ -387,8 +456,18 @@ class _LogEntryViewState extends State<_LogEntryView> {
         isLatest && controller.isSelectingChoice && entry.chosenLabel != null;
     final showingRecap = entry.chosenLabel != null && !isConfirming;
 
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+    // Somebody else's pages have a coloured rule down the side, so it is
+    // always clear whose head this is.
+    final theirs = entry.viewpoint != null && entry.viewpoint != 'You';
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: theirs ? const EdgeInsets.only(left: 12) : null,
+      decoration: theirs
+          ? BoxDecoration(
+              border: Border(
+                  left:
+                      BorderSide(color: Px.of(context).accent, width: Px.unit)))
+          : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -397,7 +476,19 @@ class _LogEntryViewState extends State<_LogEntryView> {
               from: 0.9,
               bounce: true,
               duration: const Duration(milliseconds: 520),
-              child: Glint(child: _ArcTitleCard(title: arcTitle!)),
+              child: Glint(
+                  child: _ArcTitleCard(
+                      title: arcTitle!, arc: Arcs.byTitle(arcTitle!))),
+            ),
+          if (entry.resumed && widget.first)
+            _StorySoFar(
+                hero: controller.character!,
+                chapterCardAbove: arcTitle != null),
+          if (entry.viewpoint case final who? when widget.turnsView)
+            PopIn(
+              from: 0.94,
+              duration: const Duration(milliseconds: 620),
+              child: _ViewpointCard(who: who),
             ),
           if (Pictures.all[entry.sceneId] case final weather? when showPicture)
             Padding(
@@ -433,7 +524,7 @@ class _LogEntryViewState extends State<_LogEntryView> {
                 curve: Curves.easeOutCubic,
                 builder: (context, t, child) => ClipRect(
                   child: Align(
-                    alignment: Alignment.topCenter,
+                    alignment: Alignment.topLeft,
                     heightFactor: t,
                     child: child,
                   ),
@@ -510,6 +601,8 @@ class _LogEntryViewState extends State<_LogEntryView> {
             // `@Name:` dialogue and `_emphasis_` markup as scenes do.
             NarrativeText(
                 text: entry.chosenAftermath!, moodOf: _aftermathMoodOf),
+          if (showingRecap && entry.lesson != null)
+            _LessonCard(Lessons.byId(entry.lesson)!, animate: !isLatest),
           if (showingRecap) const SizedBox(height: 14),
         ],
       ),
@@ -562,13 +655,39 @@ class _GraveCard extends StatelessWidget {
                 style: Px.body(14, c.text, height: 1.4)
                     .copyWith(fontStyle: FontStyle.italic),
               ),
+              if (Lessons.byId(dead.stone) case final lesson?) ...[
+                const SizedBox(height: 12),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    PxIcon(PxGlyph.lamp, size: 20, color: c.accent),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(lesson.line,
+                              style: Px.body(16, c.text,
+                                  weight: FontWeight.w600, height: 1.3)),
+                          Text(
+                            'It is cut into the stone. You read it twice, and '
+                            'you find that you know it now.',
+                            style: Px.body(13, c.muted, height: 1.35),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
               const SizedBox(height: 10),
-              Text(
-                'Before you set out, you stand at the grave a while. Some of '
-                'what ${dead.name} carried is still there. You may take up '
-                'one thing, and carry it on.',
-                style: Px.body(14, c.muted, height: 1.4),
-              ),
+              if (controller.graveRelics.isNotEmpty)
+                Text(
+                  'Before you set out, you stand at the grave a while. Some of '
+                  'what ${dead.name} carried is still there. You may take up '
+                  'one thing, and carry it on.',
+                  style: Px.body(14, c.muted, height: 1.4),
+                ),
               const SizedBox(height: 10),
               for (final relic in controller.graveRelics)
                 Padding(
@@ -609,7 +728,10 @@ class _GraveCard extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: controller.leaveGrave,
-                  child: Text('Leave it all for whoever comes after',
+                  child: Text(
+                      controller.graveRelics.isEmpty
+                          ? 'Walk on'
+                          : 'Leave it all for whoever comes after',
                       style: Px.body(14, c.muted)),
                 ),
               ),
@@ -643,7 +765,7 @@ class _TapOn extends StatelessWidget {
 /// see the doc comment on `SceneLogEntry.choices` for why that matters
 /// once the controller has already moved `currentScene` on to the next
 /// scene during the confirm beat.
-class _ChoiceList extends StatelessWidget {
+class _ChoiceList extends StatefulWidget {
   final SceneLogEntry entry;
   final GameController controller;
   final bool showRollBanner;
@@ -673,45 +795,202 @@ class _ChoiceList extends StatelessWidget {
   });
 
   @override
+  State<_ChoiceList> createState() => _ChoiceListState();
+}
+
+class _ChoiceListState extends State<_ChoiceList> {
+  SceneLogEntry get entry => widget.entry;
+  GameController get controller => widget.controller;
+  String? get eventNotice => widget.eventNotice;
+  bool get isConfirming => widget.isConfirming;
+  bool get stagger => widget.stagger;
+  int get lead => widget.lead;
+  int get generation => widget.generation;
+
+  /// The reader taps the page to read on, and the choices come up under
+  /// the same thumb. For a moment after they appear they do not answer,
+  /// so a tap meant for the page can never decide the story.
+  bool _live = false;
+  Timer? _wake;
+  static const _settle = 450;
+
+  /// A crowded place shows a handful of its choices until asked.
+  bool _all = false;
+  static const _most = 6;
+
+  void _hold() {
+    _live = false;
+    _wake?.cancel();
+    if (!stagger) {
+      _live = true;
+      return;
+    }
+    _wake = Timer(Duration(milliseconds: lead + _settle), () {
+      if (mounted) setState(() => _live = true);
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _hold();
+  }
+
+  @override
+  void didUpdateWidget(_ChoiceList old) {
+    super.didUpdateWidget(old);
+    if (old.generation != generation) _hold();
+  }
+
+  @override
+  void dispose() {
+    _wake?.cancel();
+    super.dispose();
+  }
+
+  /// The choices to draw: all of them, or in a crowd the ones that open
+  /// something new, with the way onward always last and always there.
+  List<SceneChoice> get _shown {
+    final choices = entry.choices;
+    if (_all || choices.length <= _most) return choices;
+    final onward = choices.last;
+    final rest = choices.take(choices.length - 1).toList();
+    final first = [
+      ...rest.where((c) => c.outcomeSuccessNode != entry.sceneId),
+      ...rest.where((c) => c.outcomeSuccessNode == entry.sceneId),
+    ].take(_most - 2).toSet();
+    return [...rest.where(first.contains), onward];
+  }
+
+  static ChoiceKind _kindOf(SceneChoice c, int? silver) => c.isFatal
+      ? ChoiceKind.deadly
+      : c.battle != null
+          ? ChoiceKind.fight
+          : c.hasStatCheck
+              ? ChoiceKind.roll
+              : silver != null && silver < 0
+                  ? ChoiceKind.pay
+                  : RegExp('^["\u201c]').hasMatch(c.label)
+                      ? ChoiceKind.speak
+                      : ChoiceKind.act;
+
+  Widget _enter(String key, int place, Widget child) => stagger
+      ? PopIn(
+          key: ValueKey('$key/$generation'),
+          delay: Duration(milliseconds: lead + min(place, 6) * 80),
+          rise: 14,
+          child: child,
+        )
+      : KeyedSubtree(key: ValueKey(key), child: child);
+
+  @override
   Widget build(BuildContext context) {
     final stillDeciding = entry.chosenLabel == null;
+    final c = Px.of(context);
+    final shown = _shown;
+    final folded = entry.choices.length - shown.length;
+    // One way on and nothing else in sight is a page turn.
+    final quiet = entry.choices.length == 1 &&
+        entry.outOfReach.isEmpty &&
+        !entry.choices.first.hasStatCheck &&
+        !entry.choices.first.isFatal &&
+        entry.choices.first.battle == null;
+
+    Widget option(SceneChoice choice) {
+      final isThisChosen = entry.chosenLabel == choice.label;
+      final read = readLabel(choice.label);
+      // The price, when the scene names it: in the label, or by asking
+      // for that much silver before it will let you.
+      final cost = choice.effects['gold'];
+      final silver = read.silver ??
+          (cost is num &&
+                  cost < 0 &&
+                  (choice.conditionExpression ?? '').contains('gold')
+              ? cost.toInt()
+              : null);
+      return ChoiceButton(
+        label: read.text,
+        preview: choice.preview,
+        kind: _kindOf(choice, silver),
+        quiet: quiet,
+        silver: silver,
+        check: choice.hasStatCheck ? choice.requiredAttribute : null,
+        chance: _chance(controller, choice),
+        onTap: entry.chosenLabel != null
+            ? null
+            : () {
+                if (_live) controller.selectChoice(choice);
+              },
+        isChosen: isConfirming && isThisChosen,
+        isDimmed: isConfirming && !isThisChosen,
+      );
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // The roll banner/world-event notice describe how the player
-        // ARRIVED at this entry, not the choice they're about to make -
-        // once a choice has actually been tapped, `lastCheckResult`
-        // will start describing the NEXT scene instead, so these are
-        // only shown while genuinely still deciding.
+        // The world-event notice describes how the player ARRIVED at this
+        // entry, not the choice they are about to make, so it is only
+        // shown while genuinely still deciding.
         if (stillDeciding) ...[
           if (eventNotice != null)
             _EntranceFade(child: _WorldEventNotice(text: eventNotice!)),
           const SizedBox(height: 8),
         ],
-        for (final (i, choice) in entry.choices.indexed)
-          () {
-            final isThisChosen = entry.chosenLabel == choice.label;
-            final button = ChoiceButton(
-              label: choice.label,
-              preview: choice.preview,
-              danger: choice.isFatal || choice.battle != null,
-              check: choice.hasStatCheck ? choice.requiredAttribute : null,
-              chance: _chance(controller, choice),
-              onTap: entry.chosenLabel != null
-                  ? null
-                  : () => controller.selectChoice(choice),
-              isChosen: isConfirming && isThisChosen,
-              isDimmed: isConfirming && !isThisChosen,
-            );
-            if (!stagger) return button;
-            return PopIn(
-              key: ValueKey('${choice.id}/$generation'),
-              delay: Duration(milliseconds: lead + i * 90),
-              rise: 14,
-              child: button,
-            );
-          }(),
+        for (final (i, choice) in shown.indexed) ...[
+          // What was folded away sits just above the way onward.
+          if (folded > 0 && i == shown.length - 1)
+            _enter(
+              'more',
+              i,
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Semantics(
+                  button: true,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: stillDeciding && _live
+                        ? () {
+                            Audio.play(Sfx.tap);
+                            setState(() => _all = true);
+                          }
+                        : null,
+                    child: SizedBox(
+                      height: 44,
+                      child: Row(
+                        children: [
+                          PxIcon(PxGlyph.plus, size: 14, color: c.accent),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Look around: $folded more '
+                              '${folded == 1 ? 'thing' : 'things'} to do here',
+                              style: Px.body(15, c.muted,
+                                  weight: FontWeight.w600, height: 1.2),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          _enter(choice.id, folded > 0 && i == shown.length - 1 ? i + 1 : i,
+              option(choice)),
+        ],
+        if (stillDeciding)
+          for (final (choice, need) in entry.outOfReach.take(2))
+            _enter(
+              'no/${choice.id}',
+              shown.length,
+              ChoiceButton(
+                label: readLabel(choice.label).text,
+                kind: ChoiceKind.locked,
+                needs: need,
+                onTap: null,
+              ),
+            ),
         if (controller.atEnding && entry.choices.isEmpty)
           PopIn(
             key: ValueKey('end/$generation'),
@@ -763,7 +1042,7 @@ class _RecapLine extends StatelessWidget {
           Text('> ', style: Px.title(12, Px.gold)),
           Expanded(
             child: Text(
-              entry.chosenLabel ?? '',
+              readLabel(entry.chosenLabel ?? '').text,
               style: Px.body(14, c.muted, weight: FontWeight.w600, height: 1.3),
             ),
           ),
@@ -778,7 +1057,10 @@ class _RecapLine extends StatelessWidget {
 class _ArcTitleCard extends StatelessWidget {
   final String title;
 
-  const _ArcTitleCard({required this.title});
+  /// What is happening and what is at stake, in plain words.
+  final Arc? arc;
+
+  const _ArcTitleCard({required this.title, this.arc});
 
   @override
   Widget build(BuildContext context) {
@@ -790,11 +1072,204 @@ class _ArcTitleCard extends StatelessWidget {
           fill: Px.ink,
           border: Px.gold,
           shadow: Px.unit,
-          child: Text(
-            title,
-            textAlign: TextAlign.center,
-            style: Px.title(13, Px.gold),
+          child: Column(
+            children: [
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: Px.title(14, Px.gold),
+              ),
+              if (arc case final arc?) ...[
+                const SizedBox(height: 8),
+                Text(
+                  arc.now,
+                  textAlign: TextAlign.center,
+                  style: Px.body(15, Px.vellum, height: 1.35),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  arc.stake,
+                  textAlign: TextAlign.center,
+                  style: Px.body(15, Px.gold,
+                          weight: FontWeight.w600, height: 1.35)
+                      .copyWith(fontStyle: FontStyle.italic),
+                ),
+              ],
+            ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Whose eyes the next pages are seen through.
+class _ViewpointCard extends StatelessWidget {
+  final String who;
+  const _ViewpointCard({required this.who});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Px.of(context);
+    final back = who == 'You';
+    return Padding(
+      padding: const EdgeInsets.only(top: 6, bottom: 16),
+      child: PxBox(
+        fill: c.panel,
+        border: c.accent,
+        shadow: Px.unit,
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+        child: Row(
+          children: [
+            PxIcon(PxGlyph.eye, size: 30, color: c.accent),
+            const SizedBox(width: 13),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(back ? 'YOUR OWN EYES AGAIN' : 'THROUGH THEIR EYES',
+                      style: Px.title(11, c.muted)),
+                  const SizedBox(height: 3),
+                  Text(
+                    back ? 'What do you take from it?' : who,
+                    style: Px.body(17, c.text,
+                        weight: FontWeight.w600, height: 1.2),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// What the hero has just learned, and what it is worth to them.
+class _LessonCard extends StatelessWidget {
+  final Lesson lesson;
+  final bool animate;
+  const _LessonCard(this.lesson, {required this.animate});
+
+  @override
+  Widget build(BuildContext context) {
+    final card = Padding(
+      padding: const EdgeInsets.only(top: 16, bottom: 4),
+      child: PxBox(
+        fill: Px.ink,
+        border: Px.gold,
+        shadow: Px.unit,
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Padding(
+              padding: EdgeInsets.only(top: 2),
+              child: PxIcon(PxGlyph.lamp, size: 28, color: Px.gold),
+            ),
+            const SizedBox(width: 13),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('LEARNED', style: Px.title(10, Px.gold)),
+                  const SizedBox(height: 4),
+                  Text(lesson.line,
+                      style: Px.body(17, Px.vellum,
+                          weight: FontWeight.w600, height: 1.3)),
+                  const SizedBox(height: 6),
+                  Text(
+                    '${lesson.attribute[0].toUpperCase()}'
+                    '${lesson.attribute.substring(1)} +1. '
+                    'It is written in your Journal.',
+                    style: Px.body(13, Px.vellum.withValues(alpha: 0.75),
+                        height: 1.25),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    return animate
+        ? PopIn(
+            delay: const Duration(milliseconds: 500),
+            duration: const Duration(milliseconds: 520),
+            from: 0.9,
+            bounce: true,
+            child: card)
+        : card;
+  }
+}
+
+/// For a reader opening the book again: where they are, why it matters,
+/// and the last things they did.
+class _StorySoFar extends StatelessWidget {
+  final CharacterState hero;
+
+  /// The chapter card has just said what the chapter is about.
+  final bool chapterCardAbove;
+  const _StorySoFar({required this.hero, required this.chapterCardAbove});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Px.of(context);
+    final title = hero.chapters.lastOrNull?.$2;
+    final arc = title == null || chapterCardAbove ? null : Arcs.byTitle(title);
+    final deeds = hero.runHistory.length > 3
+        ? hero.runHistory.sublist(hero.runHistory.length - 3)
+        : hero.runHistory;
+    if (arc == null && deeds.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 18),
+      child: PxBox(
+        fill: c.panel,
+        border: c.accent,
+        shadow: Px.unit,
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                PxIcon(PxGlyph.book, size: 18, color: c.accent),
+                const SizedBox(width: 9),
+                Text('THE STORY SO FAR', style: Px.title(12, c.text)),
+              ],
+            ),
+            if (arc != null) ...[
+              const SizedBox(height: 9),
+              Text('${arc.now} ${arc.stake}',
+                  style: Px.body(15, c.text, height: 1.4)),
+            ],
+            if (deeds.isNotEmpty) ...[
+              const SizedBox(height: 9),
+              Text('Lately, you:',
+                  style: Px.body(14, c.muted, weight: FontWeight.w600)),
+              for (final deed in deeds)
+                Padding(
+                  padding: const EdgeInsets.only(top: 3),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8, right: 8),
+                        child: Container(width: 5, height: 5, color: c.accent),
+                      ),
+                      Expanded(
+                        child: Text(
+                          deed.isEmpty
+                              ? deed
+                              : deed[0].toLowerCase() + deed.substring(1),
+                          style: Px.body(15, c.text, height: 1.35),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ],
         ),
       ),
     );

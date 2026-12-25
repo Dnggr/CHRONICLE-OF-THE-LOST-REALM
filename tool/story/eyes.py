@@ -126,7 +126,7 @@ scene('eyes_harvest_night', """
 scene('eyes_harvest_morning', """
     Da sat on the floor with his back to the stove, and Cob inside his shirt, and me against his side.
     He rubbed and rubbed. He said please. He was not talking to me. I have never heard my da say please like that.
-    Mira came, in her bare feet, in the frost. She had the last of her goat's milk. She did not ask if she would get it back.
+    Mira came, in her bare feet, in the frost. She had the last of her goat's milk. She said, I owe you more than that, Hob. I do not know what she meant. Da did. He nodded.
     We put it in him a drop at a time. Off a finger. All night.
     It got to be grey outside. Then it got to be pink.
     And Cob opened his mouth, and he SHOUTED.

@@ -25,8 +25,8 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> setDarkMode(bool value) async {
-    settings.darkMode = value;
+  Future<void> setPageTheme(String id) async {
+    settings.pageTheme = id;
     await SaveManager.saveSettings(settings);
     notifyListeners();
   }

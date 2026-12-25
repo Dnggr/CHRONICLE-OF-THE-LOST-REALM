@@ -8,6 +8,7 @@ import '../../data/callings.dart';
 import '../../data/portraits.dart';
 import '../../engine/game_controller.dart';
 import '../pictures.dart';
+import '../page_themes.dart';
 import '../pixel.dart';
 import '../pixel_icons.dart';
 
@@ -282,9 +283,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
 
   // ---------------------------------------------------------------- steps
 
-  List<Widget> _originStep(
-          ({Color page, Color panel, Color text, Color muted}) c) =>
-      [
+  List<Widget> _originStep(PageTheme c) => [
         const _Lead('Where do you come from?',
             'Your origin decides how the world greets you, and which story you begin in.'),
         _genderChips(),
@@ -305,9 +304,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
           ),
       ];
 
-  List<Widget> _whoStep(
-          ({Color page, Color panel, Color text, Color muted}) c) =>
-      [
+  List<Widget> _whoStep(PageTheme c) => [
         const _Lead('Who are you?', 'A name for the Chronicle.'),
         const _Label('Name'),
         Row(
@@ -362,9 +359,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         ],
       );
 
-  List<Widget> _pastStep(
-          ({Color page, Color panel, Color text, Color muted}) c) =>
-      [
+  List<Widget> _pastStep(PageTheme c) => [
         const _Lead('What shaped you?',
             'Where you grew up, what it made you good at, and what you carry.'),
         for (final p in Callings.all)
@@ -377,9 +372,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
           ),
       ];
 
-  List<Widget> _strengthStep(
-          ({Color page, Color panel, Color text, Color muted}) c) =>
-      [
+  List<Widget> _strengthStep(PageTheme c) => [
         const _Lead('What are you good at?',
             'Pick a shape, then adjust. Checks in the story roll a d20 plus these.'),
         Wrap(
@@ -425,8 +418,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         ),
       ];
 
-  Widget _statRow(
-      String s, ({Color page, Color panel, Color text, Color muted}) c) {
+  Widget _statRow(String s, PageTheme c) {
     final raw = _base + (_spent[s] ?? 0);
     final bonus = _bonus(s);
     final total = raw + bonus;

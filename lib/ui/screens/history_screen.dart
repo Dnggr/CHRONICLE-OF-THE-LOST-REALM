@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../data/lessons.dart';
 import '../../engine/game_controller.dart';
 import '../../engine/legacy_engine.dart';
 import '../../models/world_history.dart';
@@ -286,6 +287,8 @@ class _GraveState extends State<_Grave> {
                 if (widget.world.relicsTaken['${h.heroId}|$relic']
                     case final taker?)
                   _Fact('Carried on', '$relic, by $taker'),
+              if (Lessons.byId(h.stone) case final lesson?)
+                _Fact('Cut on the stone', lesson.line),
               const SizedBox(height: 8),
               if (deeds.isEmpty)
                 Text('No great deeds were written down.',

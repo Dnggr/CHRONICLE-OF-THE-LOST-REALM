@@ -907,7 +907,7 @@
     "sceneId": "road_bounty_won",
     "arcId": "road_crossroads",
     "illustrationId": null,
-    "narrative": "It is over quickly, at the end, as it usually is. You stand over what you have done with your arms shaking and your breath sawing, and feel nothing noble at all. Only alive, and for a moment almost sick with it.\n\nYou bring back the proof the notice asked for. People come out of their doors to look. Nobody cheers. A woman puts a purse in your hand and closes your fingers on it, and an old man who lost two lambs, or a cart, or a night's sleep, nods to you as he would nod to a neighbour who has mended his gate.\n\nThat nod is worth more than the purse. You know it, and you take the purse too.",
+    "narrative": "It is over quickly, at the end, as it usually is. You stand over what you have done with your arms shaking and your breath sawing, and feel nothing noble at all. Only alive, and for a moment almost sick with it.\n\nYou bring back the proof the notice asked for. People come out of their doors to look. Nobody cheers. A woman puts a purse in your hand and closes your fingers on it. An old man who lost two lambs, or a cart, or a night's sleep, nods to you as he would to a neighbour who has mended his gate.\n\nThat nod is worth more than the purse. You know it, and you take the purse too.",
     "choices": [
       {
         "id": "road_bounty_paid",

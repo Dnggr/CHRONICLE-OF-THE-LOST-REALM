@@ -619,18 +619,35 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _handleDeath(String cause) async {
+  /// True on the last page of a story: nothing left to choose.
+  bool get atEnding =>
+      character != null &&
+      currentScene != null &&
+      currentScene!.choices.isEmpty;
+
+  /// Closes the book on a hero who lived to an ending, so the Chronicle
+  /// and the next hero get everything a dead one would have left them.
+  Future<void> closeTheBook() async {
+    if (!atEnding || isDead) return;
+    await _handleDeath(null);
+  }
+
+  /// Ends the run. No [cause] means the hero lived to an ending.
+  Future<void> _handleDeath(String? cause) async {
     final activeCharacter = character;
     if (activeCharacter == null) return;
     isDead = true;
-    deathCause = cause;
-    Audio.play(Sfx.toll);
+    Audio.play(cause == null ? Sfx.arc : Sfx.toll);
     final knownBefore = LegacyEngine.remembered(world).toSet();
-    world = await LegacyEngine.recordDeath(
-      character: activeCharacter,
-      world: world,
-      causeOfDeath: cause,
-    );
+    world = cause == null
+        ? await LegacyEngine.recordLife(
+            character: activeCharacter, world: world)
+        : await LegacyEngine.recordDeath(
+            character: activeCharacter,
+            world: world,
+            causeOfDeath: cause,
+          );
+    deathCause = world.mostRecentHero?.causeOfDeath;
     // What this life changed for every life after it, for the death
     // screen: the realm's new facts and the people who will remember.
     deathLegacy = [

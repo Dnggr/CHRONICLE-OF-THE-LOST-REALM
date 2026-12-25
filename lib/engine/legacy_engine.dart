@@ -16,6 +16,8 @@ class LegacyEngine {
     String? title,
     String? alignment,
     String graveLocation = 'An unmarked grave',
+    int yearsAfter = 0,
+    bool outlived = false,
   }) async {
     // PROBLEM: this used to hardcode title: 'The Wanderer' for every
     // deceased hero, which was wrong the moment Archetypes shipped - a
@@ -47,24 +49,46 @@ class LegacyEngine {
       name: character.name,
       title: resolvedTitle,
       causeOfDeath: causeOfDeath,
-      yearOfDeath: world.currentYear,
-      ageAtDeath: character.age,
+      yearOfDeath: world.currentYear + yearsAfter,
+      ageAtDeath: character.age + yearsAfter,
       alignment: resolvedAlignment,
       graveLocation: graveLocation == 'An unmarked grave'
           ? graveFor(character.currentSceneId)
           : graveLocation,
       relicsLeft: List<String>.from(character.inventory),
       majorCanonEvents: canonEvents,
+      outlived: outlived,
     );
 
     world.deceasedHeroes.add(hero);
     carryForward(character, world);
-    world.currentYear += 1;
+    world.currentYear += yearsAfter + 1;
 
     await SaveManager.saveWorld(world);
     await SaveManager.clearRun();
 
     return world;
+  }
+
+  /// How long a hero who reached an ending lives on: long enough to have
+  /// had a life, short enough that the realm still knows their friends.
+  static const quietYears = 7;
+
+  /// Closes the book on a hero who lived to an ending. They go into the
+  /// Chronicle like everyone else, but from their own bed.
+  static Future<WorldHistory> recordLife({
+    required CharacterState character,
+    required WorldHistory world,
+  }) {
+    character.runHistory.add('Lived to see the end of it');
+    return recordDeath(
+      character: character,
+      world: world,
+      causeOfDeath: 'In bed, at home, years after it was over',
+      graveLocation: 'in the churchyard at home, under a stone with a name',
+      yearsAfter: quietYears,
+      outlived: true,
+    );
   }
 
   /// Story flags that are a hero's mark on the realm rather than on

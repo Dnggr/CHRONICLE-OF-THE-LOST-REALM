@@ -11,6 +11,9 @@ class DeceasedHero {
   final List<String> relicsLeft;
   final List<String> majorCanonEvents;
 
+  /// Reached an ending and died years later, at home.
+  final bool outlived;
+
   const DeceasedHero({
     required this.heroId,
     required this.name,
@@ -22,6 +25,7 @@ class DeceasedHero {
     required this.graveLocation,
     required this.relicsLeft,
     required this.majorCanonEvents,
+    this.outlived = false,
   });
 
   Map<String, dynamic> toJson() => {
@@ -35,6 +39,7 @@ class DeceasedHero {
         'graveLocation': graveLocation,
         'relicsLeft': relicsLeft,
         'majorCanonEvents': majorCanonEvents,
+        'outlived': outlived,
       };
 
   factory DeceasedHero.fromJson(Map<String, dynamic> json) {
@@ -49,6 +54,7 @@ class DeceasedHero {
       graveLocation: json['graveLocation'] as String,
       relicsLeft: (json['relicsLeft'] as List).cast<String>(),
       majorCanonEvents: (json['majorCanonEvents'] as List).cast<String>(),
+      outlived: json['outlived'] as bool? ?? false,
     );
   }
 }

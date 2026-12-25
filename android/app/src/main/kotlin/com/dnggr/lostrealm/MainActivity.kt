@@ -1,4 +1,4 @@
-package com.example.lost_realm
+package com.dnggr.lostrealm
 
 import io.flutter.embedding.android.FlutterActivity
 

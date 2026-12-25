@@ -62,12 +62,12 @@ is ticked when the fix is committed.
 
 ## The package
 
-- [ ] **P1. The app icon is Flutter's blue logo** and the app is called
+- [x] **P1. The app icon is Flutter's blue logo** and the app is called
       `lost_realm` on the phone. The launch screen is blank white.
-- [ ] **P2. Surviving is punished.** An ending has no way out: the hero is
+- [x] **P2. Surviving is punished.** An ending has no way out: the hero is
       never written into the Chronicle, the next hero inherits nothing from
       them, and "New" throws them away.
-- [ ] **P3. `com.example.lost_realm`** is a placeholder id that no store
+- [x] **P3. `com.example.lost_realm`** is a placeholder id that no store
       accepts, and the APK is signed with whichever debug key the building
       machine had, so an update from another machine will not install.
-- [ ] **P4. The app asks for internet access it does not use.**
+- [x] **P4. The app asks for internet access it does not use.**

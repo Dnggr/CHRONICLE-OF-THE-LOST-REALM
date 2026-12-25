@@ -18,6 +18,7 @@ class DeathScreen extends StatelessWidget {
     final deeds = hero?.majorCanonEvents ?? const <String>[];
     // Only the last few deeds: a long life would run off the screen.
     final shown = deeds.length > 6 ? deeds.sublist(deeds.length - 6) : deeds;
+    final lived = hero?.outlived ?? false;
     var beat = 0;
     Duration next([int ms = 700]) => Duration(milliseconds: 600 + beat++ * ms);
 
@@ -25,8 +26,10 @@ class DeathScreen extends StatelessWidget {
       backgroundColor: Px.ink,
       body: Stack(
         children: [
-          const Positioned.fill(
-            child: AmbientLayer(weather: Weather.ash, strength: 0.8),
+          Positioned.fill(
+            child: AmbientLayer(
+                weather: lived ? Weather.snow : Weather.ash,
+                strength: lived ? 0.5 : 0.8),
           ),
           SafeArea(
             child: Center(
@@ -69,9 +72,16 @@ class DeathScreen extends StatelessWidget {
                       PopIn(
                         delay: next(),
                         child: Text(
-                          hero.causeOfDeath,
+                          lived
+                              ? 'They lived. When they did die, it was '
+                                  '${hero.causeOfDeath[0].toLowerCase()}${hero.causeOfDeath.substring(1)}.'
+                              : hero.causeOfDeath,
                           textAlign: TextAlign.center,
-                          style: Px.body(16, const Color(0xFFD9756B),
+                          style: Px.body(
+                              16,
+                              lived
+                                  ? const Color(0xFF8FCBB4)
+                                  : const Color(0xFFD9756B),
                               weight: FontWeight.w600),
                         ),
                       ),

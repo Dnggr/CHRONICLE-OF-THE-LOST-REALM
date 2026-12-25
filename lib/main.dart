@@ -175,7 +175,11 @@ class _AppRoot extends StatelessWidget {
 /// fight's own theme in a fight, a lament over a death, and in the story
 /// whatever suits the scene (lib/engine/score.dart).
 Track _trackFor(GameController c) {
-  if (c.isDead) return Track.elegy;
+  if (c.isDead) {
+    return c.world.mostRecentHero?.outlived ?? false
+        ? Track.hearth
+        : Track.elegy;
+  }
   if (c.screen != AppScreen.playing) return Track.menu;
   final battle = c.battle;
   if (battle != null) {

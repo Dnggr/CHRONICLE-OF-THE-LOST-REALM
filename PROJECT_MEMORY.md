@@ -1382,3 +1382,20 @@ APK in the README at the end.
   against a bandit and 40 against the gate patrol; swinging blindly loses
   20-60% of hard fights. Change numbers only with that tool at hand.
 - Open: not yet felt on a phone (speed, vibration, sound together).
+
+## 2026-12-25 — Package: icon, name, id, signing, endings
+
+- Icon and launch picture come from `tool/make_icon.py`; the app is called
+  "Chronicle of the Lost Realm" on the phone and opens dark, not white.
+- Application id is now `com.dnggr.lostrealm` (was the placeholder
+  `com.example.lost_realm`), so it installs beside older builds and their
+  saves do not carry over. It must never change again.
+- Release builds are signed with the owner's keystore through
+  `android/key.properties` (both gitignored; the owner holds the only copy).
+  Without them a build falls back to the debug key and cannot update an
+  installed release.
+- No internet permission in release builds.
+- An ending now has "Close the book": the hero lives seven more years and
+  goes into the Chronicle (`LegacyEngine.recordLife`, `outlived`).
+- `prologue_start.png` was hand-repainted (blank white sign); running
+  `tool/make_art.py` over it would undo that.

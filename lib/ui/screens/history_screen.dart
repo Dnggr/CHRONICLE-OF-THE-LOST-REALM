@@ -68,7 +68,7 @@ class HistoryScreen extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 22),
-          Text('THE FALLEN', style: Px.title(12, c.muted)),
+          Text('THOSE WHO CAME BEFORE', style: Px.title(12, c.muted)),
           const SizedBox(height: 8),
           if (heroes.isEmpty)
             PxBox(
@@ -80,7 +80,7 @@ class HistoryScreen extends StatelessWidget {
                   PxIcon(PxGlyph.book, color: c.muted, size: 32),
                   const SizedBox(height: 10),
                   Text(
-                    'No hero has fallen yet. When one does, their name, '
+                    'No hero is written here yet. When one is, their name, '
                     'their deeds and what they left behind are written here, '
                     'and the next hero walks in a world that remembers them.',
                     textAlign: TextAlign.center,
@@ -138,7 +138,7 @@ class _Realm extends StatelessWidget {
           Row(
             children: [
               _Tally('${heroes.length}',
-                  heroes.length == 1 ? 'hero fallen' : 'heroes fallen'),
+                  heroes.length == 1 ? 'hero recorded' : 'heroes recorded'),
               _Tally('$deeds', deeds == 1 ? 'deed recorded' : 'deeds recorded'),
             ],
           ),
@@ -258,9 +258,11 @@ class _GraveState extends State<_Grave> {
                                 .copyWith(fontStyle: FontStyle.italic)),
                       const SizedBox(height: 4),
                       Text(
-                        'Fell in ${h.yearOfDeath}, aged ${h.ageAtDeath}: '
+                        '${h.outlived ? 'Died' : 'Fell'} in ${h.yearOfDeath}, '
+                        'aged ${h.ageAtDeath}: '
                         '${h.causeOfDeath}',
-                        style: Px.body(14, Px.oxblood,
+                        style: Px.body(
+                            14, h.outlived ? Px.verdigris : Px.oxblood,
                             weight: FontWeight.w600, height: 1.3),
                       ),
                     ],

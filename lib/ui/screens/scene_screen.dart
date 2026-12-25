@@ -556,7 +556,7 @@ class _GraveCard extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                '${dead.title}. Fell in ${dead.yearOfDeath}, aged '
+                '${dead.title}. ${dead.outlived ? 'Died' : 'Fell'} in ${dead.yearOfDeath}, aged '
                 '${dead.ageAtDeath}: ${lower(dead.causeOfDeath)}. '
                 'Buried ${dead.graveLocation}.',
                 style: Px.body(14, c.text, height: 1.4)
@@ -712,6 +712,35 @@ class _ChoiceList extends StatelessWidget {
               child: button,
             );
           }(),
+        if (controller.atEnding && entry.choices.isEmpty)
+          PopIn(
+            key: ValueKey('end/$generation'),
+            delay: Duration(milliseconds: lead + 900),
+            rise: 14,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 14, bottom: 8),
+              child: SizedBox(
+                width: double.infinity,
+                child: PxButton(
+                  onTap: controller.closeTheBook,
+                  fill: Px.gold,
+                  border: Px.ink,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  child: Column(
+                    children: [
+                      Text('Close the book', style: Px.title(15, Px.ink)),
+                      Text(
+                        '${controller.character!.name} goes into the Chronicle',
+                        textAlign: TextAlign.center,
+                        style: Px.body(13, Px.ink.withValues(alpha: 0.75)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
       ],
     );
   }

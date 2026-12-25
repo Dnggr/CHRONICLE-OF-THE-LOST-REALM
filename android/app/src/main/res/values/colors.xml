@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Px.ink in lib/ui/pixel.dart, so the launch runs into the menu. -->
+    <color name="ink">#1F1A24</color>
+</resources>

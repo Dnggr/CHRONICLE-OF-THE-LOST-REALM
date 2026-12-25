@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive/hive.dart';
 import 'package:lost_realm/engine/condition_evaluator.dart';
 import 'package:lost_realm/engine/legacy_engine.dart';
 import 'package:lost_realm/models/character_state.dart';
@@ -95,5 +98,27 @@ void main() {
     // Nobody settled the plague yet: the text still reads.
     expect(LegacyEngine.fill('{hero_of:plague_hollow_reaches_outcome}', world),
         'someone before you');
+  });
+
+  test('a hero who lives to an ending goes into the Chronicle', () async {
+    final dir = await Directory.systemTemp.createTemp('realm');
+    Hive.init(dir.path);
+    await Hive.openBox<String>('world_box');
+    await Hive.openBox<String>('run_box');
+    addTearDown(() async {
+      await Hive.close();
+      await dir.delete(recursive: true);
+    });
+    final world = WorldHistory()..worldFlags['dragon_outcome'] = 'slain';
+    final year = world.currentYear;
+    final hero = CharacterState(name: 'Kestrel', age: 30)..take('Iron Sword');
+    await LegacyEngine.recordLife(character: hero, world: world);
+    final last = WorldHistory.fromJson(world.toJson()).mostRecentHero!;
+    expect(last.outlived, isTrue);
+    expect(last.ageAtDeath, 30 + LegacyEngine.quietYears);
+    expect(last.yearOfDeath, lessThan(world.currentYear));
+    expect(world.currentYear, year + LegacyEngine.quietYears + 1);
+    expect(world.relicsAt(last), contains('Iron Sword'));
+    expect(world.legacy, contains('dragon_outcome'));
   });
 }

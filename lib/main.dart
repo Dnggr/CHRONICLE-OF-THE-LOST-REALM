@@ -47,6 +47,15 @@ Future<void> main() async {
     musicVolume: prefs.musicVolume,
     sfxVolume: prefs.sfxVolume,
   );
+  // The letters are ready before the first page is, so it never opens in
+  // one font and changes to another.
+  await GoogleFonts.pendingFonts([
+    for (final w in [FontWeight.w400, FontWeight.w600, FontWeight.w700]) ...[
+      GoogleFonts.alegreya(fontWeight: w),
+      GoogleFonts.cinzel(fontWeight: w),
+    ],
+    GoogleFonts.cinzelDecorative(),
+  ]);
   runApp(const LostRealmApp());
 }
 

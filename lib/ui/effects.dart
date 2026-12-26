@@ -59,17 +59,14 @@ class _AmbientLayerState extends State<AmbientLayer>
       child: RepaintBoundary(
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 1200),
-          child: AnimatedBuilder(
+          child: CustomPaint(
             key: ValueKey(widget.weather),
-            animation: _clock,
-            builder: (context, _) => CustomPaint(
-              size: Size.infinite,
-              painter: _MotePainter(
-                widget.weather,
-                _clock.value,
-                widget.strength,
-                Theme.of(context).brightness == Brightness.dark,
-              ),
+            size: Size.infinite,
+            painter: _MotePainter(
+              widget.weather,
+              _clock,
+              widget.strength,
+              Theme.of(context).brightness == Brightness.dark,
             ),
           ),
         ),
@@ -80,24 +77,24 @@ class _AmbientLayerState extends State<AmbientLayer>
 
 class _MotePainter extends CustomPainter {
   final Weather weather;
-  final double t;
+  final Animation<double> clock;
   final double strength;
   final bool dark;
-  _MotePainter(this.weather, this.t, this.strength, this.dark);
+  _MotePainter(this.weather, this.clock, this.strength, this.dark)
+      : super(repaint: clock);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final t = clock.value;
     const px = Px.unit;
     final paint = Paint()..isAntiAlias = false;
     final r = Random(7);
     final w = size.width, h = size.height;
     void dot(double x, double y, double s, Color c, double alpha) {
       paint.color = c.withValues(alpha: (alpha * strength).clamp(0.0, 1.0));
-      // Snap to the pixel grid so motes step rather than slide.
-      canvas.drawRect(
-        Rect.fromLTWH((x / px).floor() * px, (y / px).floor() * px, s, s),
-        paint,
-      );
+      // Square, but free to slide: snapped to the grid, slow motes jumped
+      // three pixels at a time.
+      canvas.drawRect(Rect.fromLTWH(x, y, s, s), paint);
     }
 
     // A loop of [t] must return every mote to where it started, so each
@@ -147,8 +144,7 @@ class _MotePainter extends CustomPainter {
           final y = (y0 + t * h * (10 + i % 4)) % h;
           paint.color = c.withValues(alpha: (0.30 * strength).clamp(0.0, 1.0));
           canvas.drawRect(
-            Rect.fromLTWH(((x0 - y * 0.2) / px).floor() * px,
-                (y / px).floor() * px, px, px * 4),
+            Rect.fromLTWH(x0 - y * 0.2, y, px, px * 4),
             paint,
           );
         }
@@ -157,7 +153,7 @@ class _MotePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_MotePainter old) =>
-      old.t != t || old.weather != weather || old.dark != dark;
+      old.weather != weather || old.dark != dark || old.strength != strength;
 }
 
 /// Reacts to a number changing (the hero's health): a drop shakes the
@@ -223,7 +219,7 @@ class _ImpactState extends State<Impact> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: Listenable.merge([_hit, _pulse]),
-      child: widget.child,
+      child: RepaintBoundary(child: widget.child),
       builder: (context, child) {
         final t = _hit.value;
         final live = t < 1;

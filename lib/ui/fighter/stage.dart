@@ -1361,7 +1361,7 @@ class Stage extends ChangeNotifier {
         final half = (w * (y == 1 ? 1 : 0.8)).floorToDouble();
         paint.color = Px.ink.withValues(alpha: 0.32);
         canvas.drawRect(
-            Rect.fromLTWH((f.x.floorToDouble() - half) * px,
+            Rect.fromLTWH((f.x - half) * px,
                 floor + (y - 1 - f.back) * px, half * 2 * px, px),
             paint);
       }
@@ -1374,7 +1374,7 @@ class Stage extends ChangeNotifier {
           m.color.withValues(alpha: m.color.a * a * 0.6));
     }
     for (final g in _ghosts) {
-      paintFigure(canvas, g.art, Offset(g.x.floorToDouble() * px, floor), px,
+      paintFigure(canvas, g.art, Offset(g.x * px, floor), px,
           flip: g.flip,
           flash: g.color,
           flashAmount: 0.75,
@@ -1386,7 +1386,7 @@ class Stage extends ChangeNotifier {
       paintFigure(
         canvas,
         f.body.art,
-        Offset(f.x.floorToDouble() * px, floor - f.back * px),
+        Offset(f.x * px, floor - f.back * px),
         px,
         flip: f.flipped,
         flash: behind
@@ -1436,7 +1436,7 @@ class Stage extends ChangeNotifier {
     for (final f in all) {
       if (f.gone) continue;
       paintFigure(ink.canvas, f.body.art,
-          Offset(f.x.floorToDouble() * px, floor - f.back * px), px,
+          Offset(f.x * px, floor - f.back * px), px,
           flip: f.flipped, flash: figure);
     }
     for (final f in _fx.where((f) => !f.under)) {

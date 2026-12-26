@@ -96,6 +96,9 @@ class Px {
         primary: look.accent,
       ),
       scaffoldBackgroundColor: page,
+      pageTransitionsTheme: PageTransitionsTheme(builders: {
+        for (final p in TargetPlatform.values) p: const _PageTurn(),
+      }),
     );
     final edge = Border.all(color: text, width: unit);
     const square = RoundedRectangleBorder();
@@ -131,6 +134,37 @@ class Px {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(shape: square),
+      ),
+    );
+  }
+}
+
+/// How one page covers another: it comes up a little and fades in. The
+/// page below stays as it is, so nothing has to be drawn twice at two
+/// sizes, which is what made the usual zoom stutter on a slow phone.
+class _PageTurn extends PageTransitionsBuilder {
+  const _PageTurn();
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 240);
+
+  @override
+  Widget buildTransitions<T>(
+      PageRoute<T> route,
+      BuildContext context,
+      Animation<double> animation,
+      Animation<double> secondaryAnimation,
+      Widget child) {
+    final t = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic);
+    return FadeTransition(
+      opacity: t,
+      child: SlideTransition(
+        position:
+            Tween(begin: const Offset(0, 0.035), end: Offset.zero).animate(t),
+        child: child,
       ),
     );
   }

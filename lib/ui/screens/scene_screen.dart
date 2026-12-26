@@ -71,7 +71,8 @@ class SceneScreen extends StatefulWidget {
   State<SceneScreen> createState() => _SceneScreenState();
 }
 
-class _SceneScreenState extends State<SceneScreen> {
+class _SceneScreenState extends State<SceneScreen>
+    with SingleTickerProviderStateMixin {
   final _scrollController = ScrollController();
   int _logLength = 0;
   bool _warm = false;
@@ -87,31 +88,40 @@ class _SceneScreenState extends State<SceneScreen> {
 
   @override
   void dispose() {
-    _follow?.cancel();
+    _follow.dispose();
     _scrollController.dispose();
     super.dispose();
   }
 
   /// The page never asks to be scrolled: each new paragraph lands at the
   /// bottom and everything above it glides up. While the paragraph opens
-  /// its space, the view eases a quarter of the way to the bottom every
-  /// frame, so it follows the growing page smoothly instead of jumping
-  /// to wherever the bottom was when the tap happened.
-  Timer? _follow;
+  /// its space, the view closes a part of the way to the bottom on every
+  /// frame the screen draws, so it follows the growing page smoothly
+  /// instead of jumping to wherever the bottom was when the tap happened.
+  late final _follow = createTicker(_glide);
+  Duration _glided = Duration.zero;
+  static const _followFor = Duration(milliseconds: 1400);
 
   void _toBottom() {
-    _follow?.cancel();
-    final until = DateTime.now().add(const Duration(milliseconds: 1400));
-    _follow = Timer.periodic(const Duration(milliseconds: 16), (t) {
-      if (!mounted || !_scrollController.hasClients) return t.cancel();
-      final position = _scrollController.position;
-      final gap = position.maxScrollExtent - position.pixels;
-      if (gap.abs() < 0.5) {
-        if (DateTime.now().isAfter(until)) t.cancel();
-        return;
-      }
-      _scrollController.jumpTo(position.pixels + gap * 0.18);
-    });
+    _follow.stop();
+    _glided = Duration.zero;
+    _follow.start();
+  }
+
+  void _glide(Duration elapsed) {
+    final dt = (elapsed - _glided).inMicroseconds / 1e6;
+    _glided = elapsed;
+    // Two pages for a moment, when one fades out as the next comes in.
+    if (_scrollController.positions.length != 1) return;
+    final position = _scrollController.position;
+    if (!position.hasContentDimensions) return;
+    final gap = position.maxScrollExtent - position.pixels;
+    if (gap.abs() < 0.5) {
+      if (elapsed > _followFor) _follow.stop();
+      return;
+    }
+    // The same glide at 60 frames a second and at 120.
+    _scrollController.jumpTo(position.pixels + gap * (1 - exp(-11 * dt)));
   }
 
   /// One tap, one paragraph. A long press shows the rest of the scene at
@@ -154,136 +164,162 @@ class _SceneScreenState extends State<SceneScreen> {
   @override
   Widget build(BuildContext context) {
     return Consumer<GameController>(
-      builder: (context, controller, _) {
-        if (controller.isDead) {
-          return const DeathScreen();
-        }
+      builder: (context, controller, _) => AnimatedSwitcher(
+        // A fight or a death comes up out of the page, never as a cut.
+        duration: const Duration(milliseconds: 320),
+        switchInCurve: Curves.easeOut,
+        switchOutCurve: const Interval(0.6, 1),
+        child: _screen(context, controller),
+      ),
+    );
+  }
 
-        final battle = controller.battle;
-        if (battle != null) return BattleScreen(battle: battle);
+  Widget _screen(BuildContext context, GameController controller) {
+    if (controller.isDead) {
+      return const DeathScreen(key: ValueKey('death'));
+    }
 
-        if (controller.currentScene == null || controller.sceneLog.isEmpty) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
+    final battle = controller.battle;
+    if (battle != null) {
+      return BattleScreen(key: ObjectKey(battle), battle: battle);
+    }
 
-        final showRollBanner =
-            context.watch<SettingsController>().settings.showRollBanner;
-        if (controller.sceneLog.length != _logLength) {
-          _logLength = controller.sceneLog.length;
-          final beats = beatsOf(controller.sceneLog.last.narrative);
-          if (beats.isNotEmpty) _arriving(beats.first);
-          _toBottom();
-        }
+    if (controller.currentScene == null || controller.sceneLog.isEmpty) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
 
-        final hero = controller.character!;
-        // The air on the page follows the last picture the reader saw:
-        // embers through the Dragon's chapters, ash under the Legion.
-        var air = Weather.none;
-        for (final entry in controller.sceneLog.reversed) {
-          final weather = Pictures.all[entry.sceneId];
-          if (weather != null) {
-            air = weather;
-            break;
-          }
-        }
+    final showRollBanner =
+        context.watch<SettingsController>().settings.showRollBanner;
+    if (controller.sceneLog.length != _logLength) {
+      _logLength = controller.sceneLog.length;
+      final beats = beatsOf(controller.sceneLog.last.narrative);
+      if (beats.isNotEmpty) _arriving(beats.first);
+      _toBottom();
+    }
 
-        return Scaffold(
-          body: Impact(
-            value: hero.healthCurrent,
-            danger: hero.healthCurrent * 4 <= hero.healthMax,
-            child: SafeArea(
-              child: Column(
-                children: [
-                  // Safe to force-unwrap: reaching this line means isDead
-                  // was false and sceneLog/currentScene were non-empty
-                  // above, and GameController only ever has those non-null
-                  // while character is also non-null.
-                  StatBar(character: controller.character!),
-                  Container(height: Px.unit, color: Px.of(context).text),
-                  Expanded(
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          child: AmbientLayer(weather: air, strength: 0.45),
-                        ),
-                        GestureDetector(
-                          behavior: HitTestBehavior.translucent,
-                          onTap: () => _advance(controller),
-                          onLongPress: () => _advance(controller, all: true),
-                          // A reader dragging the page takes over from the
-                          // auto-follow at once.
-                          child: NotificationListener<ScrollStartNotification>(
-                            onNotification: (n) {
-                              if (n.dragDetails != null) _follow?.cancel();
-                              return false;
-                            },
-                            child: SingleChildScrollView(
-                              controller: _scrollController,
-                              padding:
-                                  const EdgeInsets.fromLTRB(16, 18, 16, 28),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  if (controller.grave != null &&
-                                      controller.sceneLog.length == 1)
-                                    _GraveCard(controller: controller),
-                                  for (var i = 0;
-                                      i < controller.sceneLog.length;
-                                      i++)
-                                    _LogEntryView(
-                                      key: ObjectKey(controller.sceneLog[i]),
-                                      entry: controller.sceneLog[i],
-                                      isLatest:
-                                          i == controller.sceneLog.length - 1,
-                                      // A scene returned to (the crossroads) shows its
-                                      // picture once, not after every errand.
-                                      showPicture: i == 0 ||
-                                          controller.sceneLog[i - 1].sceneId !=
-                                              controller.sceneLog[i].sceneId,
-                                      arcTitle:
-                                          i == controller.sceneLog.length - 1 &&
-                                                  controller.currentScene
-                                                          ?.nodeType ==
-                                                      StoryNodeType.worldEvent
-                                              ? controller
-                                                  .currentScene?.arcTitle
-                                              : null,
-                                      animateNarrative:
-                                          i == controller.sceneLog.length - 1 &&
-                                              controller.sceneLog.length > 1,
-                                      controller: controller,
-                                      showRollBanner: showRollBanner,
-                                      onNarrativeReveal: _toBottom,
-                                      onAdvance: () => _advance(controller),
-                                      finished: _finished,
-                                      first: i == 0,
-                                      turnsView:
-                                          controller.sceneLog[i].viewpoint !=
-                                                  null &&
-                                              (i == 0 ||
-                                                  controller.sceneLog[i - 1]
-                                                          .viewpoint !=
-                                                      controller.sceneLog[i]
-                                                          .viewpoint),
-                                    ),
-                                ],
-                              ),
-                            ),
+    final hero = controller.character!;
+    // The air on the page follows the last picture the reader saw:
+    // embers through the Dragon's chapters, ash under the Legion.
+    var air = Weather.none;
+    for (final entry in controller.sceneLog.reversed) {
+      final weather = Pictures.all[entry.sceneId];
+      if (weather != null) {
+        air = weather;
+        break;
+      }
+    }
+
+    return Scaffold(
+      key: const ValueKey('page'),
+      body: Impact(
+        value: hero.healthCurrent,
+        danger: hero.healthCurrent * 4 <= hero.healthMax,
+        child: SafeArea(
+          child: Column(
+            children: [
+              // Safe to force-unwrap: reaching this line means isDead
+              // was false and sceneLog/currentScene were non-empty
+              // above, and GameController only ever has those non-null
+              // while character is also non-null.
+              StatBar(character: controller.character!),
+              Container(height: Px.unit, color: Px.of(context).text),
+              Expanded(
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: AmbientLayer(weather: air, strength: 0.45),
+                    ),
+                    GestureDetector(
+                      behavior: HitTestBehavior.translucent,
+                      onTap: () => _advance(controller),
+                      onLongPress: () => _advance(controller, all: true),
+                      // A reader dragging the page takes over from the
+                      // auto-follow at once.
+                      child: NotificationListener<ScrollStartNotification>(
+                        onNotification: (n) {
+                          if (n.dragDetails != null) _follow.stop();
+                          return false;
+                        },
+                        child: SingleChildScrollView(
+                          controller: _scrollController,
+                          padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (controller.grave != null &&
+                                  controller.sceneLog.length == 1)
+                                _GraveCard(controller: controller),
+                              for (var i = 0;
+                                  i < controller.sceneLog.length;
+                                  i++)
+                                _entry(controller, i, showRollBanner),
+                            ],
                           ),
                         ),
-                      ],
+                      ),
                     ),
-                  ),
-                  _BottomNav(),
-                ],
+                  ],
+                ),
               ),
-            ),
+              _BottomNav(),
+            ],
           ),
-        );
-      },
+        ),
+      ),
     );
+  }
+
+  /// Scenes further back than this are only looked at.
+  static const _awake = 2;
+
+  /// Pages already read, built once: nothing about them changes, and the
+  /// page is rebuilt with every choice.
+  final _read = <SceneLogEntry, Widget>{};
+  bool? _readWithRolls;
+
+  Widget _entry(GameController controller, int i, bool showRollBanner) {
+    final log = controller.sceneLog, entry = log[i];
+    if (_readWithRolls != showRollBanner) {
+      _readWithRolls = showRollBanner;
+      _read.clear();
+    }
+    if (log.length == 1) _read.clear();
+    final settled = i < log.length - 1 - _awake;
+    if (settled) {
+      if (_read[entry] case final page?) return page;
+    }
+    final latest = i == log.length - 1;
+    final before = i == 0 ? null : log[i - 1];
+    final page = RepaintBoundary(
+      key: ObjectKey(entry),
+      child: Awake(
+        on: !settled,
+        child: _LogEntryView(
+          entry: entry,
+          isLatest: latest,
+          // A scene returned to (the crossroads) shows its picture once,
+          // not after every errand.
+          showPicture: before?.sceneId != entry.sceneId,
+          arcTitle: latest &&
+                  controller.currentScene?.nodeType == StoryNodeType.worldEvent
+              ? controller.currentScene?.arcTitle
+              : null,
+          animateNarrative: latest && log.length > 1,
+          controller: controller,
+          showRollBanner: showRollBanner,
+          onNarrativeReveal: _toBottom,
+          onAdvance: () => _advance(controller),
+          finished: _finished,
+          first: i == 0,
+          turnsView: entry.viewpoint != null &&
+              (before == null || before.viewpoint != entry.viewpoint),
+        ),
+      ),
+    );
+    if (settled) _read[entry] = page;
+    return page;
   }
 }
 
@@ -303,7 +339,6 @@ class _LogEntryView extends StatefulWidget {
   final VoidCallback onNarrativeReveal;
 
   const _LogEntryView({
-    super.key,
     required this.entry,
     required this.isLatest,
     required this.showPicture,

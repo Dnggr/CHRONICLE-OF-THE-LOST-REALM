@@ -5,6 +5,21 @@ import 'package:flutter/material.dart';
 
 import 'pixel.dart';
 
+/// Whether the pictures and faces below it move. The page keeps every
+/// scene of a sitting; only the newest few are awake, or a long read
+/// would cost more to draw with every scene.
+class Awake extends InheritedWidget {
+  final bool on;
+  const Awake({super.key, required this.on, required super.child});
+
+  static bool of(BuildContext context) =>
+      !MediaQuery.disableAnimationsOf(context) &&
+      (context.dependOnInheritedWidgetOfExactType<Awake>()?.on ?? true);
+
+  @override
+  bool updateShouldNotify(Awake old) => old.on != on;
+}
+
 /// One frame of a sprite sheet whose frames sit side by side. The art
 /// is rendered by tool/blender_art.py (pictures) and
 /// tool/pixel_portraits.py (portraits); nearest-neighbour scaling keeps
@@ -197,7 +212,7 @@ class _PortraitState extends State<Portrait> {
   bool _in = false;
   bool _mouth = false;
 
-  bool get _still => MediaQuery.of(context).disableAnimations;
+  bool _still = false;
 
   void _scheduleBlink() {
     _blinkTimer = Timer(
@@ -243,6 +258,7 @@ class _PortraitState extends State<Portrait> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _stopAll();
+    _still = !Awake.of(context);
     if (_still) {
       _blink = _in = _mouth = false;
       return;
@@ -297,16 +313,18 @@ enum Weather { none, rain, snow, embers, ash }
 class Pictures {
   /// Loads every scene picture and portrait into memory, so a picture
   /// is already there when its scene arrives instead of filling in late.
-  static void warmUp(BuildContext context) {
-    for (final id in all.keys) {
-      precacheImage(AssetImage('assets/images/illustrations/$id.png'), context,
-          onError: (_, __) {});
-    }
-    for (final speaker in Portrait._speakers) {
-      precacheImage(
-          AssetImage(
-              'assets/images/portraits/${Portrait.forSpeaker(speaker)}.png'),
-          context,
+  ///
+  /// One at a time, once the page has settled: all of them at once made
+  /// the first moments of a game stutter.
+  static Future<void> warmUp(BuildContext context) async {
+    await Future<void>.delayed(const Duration(milliseconds: 900));
+    for (final file in [
+      for (final speaker in Portrait._speakers)
+        'portraits/${Portrait.forSpeaker(speaker)}',
+      for (final id in all.keys) 'illustrations/$id',
+    ]) {
+      if (!context.mounted) return;
+      await precacheImage(AssetImage('assets/images/$file.png'), context,
           onError: (_, __) {});
     }
   }
@@ -429,13 +447,20 @@ class PixelPicture extends StatefulWidget {
 
 class _PixelPictureState extends State<PixelPicture>
     with SingleTickerProviderStateMixin {
-  late final _clock =
-      AnimationController(vsync: this, duration: const Duration(seconds: 6));
+  late final AnimationController _clock =
+      AnimationController(vsync: this, duration: const Duration(seconds: 6))
+        ..addListener(
+            () => _frame.value = _flicker[(_clock.value * 8).floor() % 8]);
+
+  /// Eight beats in the loop: mostly frame 0, with an uneven flicker so
+  /// firelight does not tick like a clock.
+  static const _flicker = [0, 0, 1, 0, 1, 1, 0, 1];
+  final _frame = ValueNotifier<int>(0);
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (MediaQuery.of(context).disableAnimations) {
+    if (!Awake.of(context)) {
       _clock.stop();
     } else if (!_clock.isAnimating) {
       _clock.repeat();
@@ -445,50 +470,43 @@ class _PixelPictureState extends State<PixelPicture>
   @override
   void dispose() {
     _clock.dispose();
+    _frame.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final picture = RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _clock,
-        builder: (context, _) => Stack(
-          fit: StackFit.expand,
-          children: [
-            // Shows only until the picture has loaded (or if it never
-            // does): a dusk panel, never an empty frame.
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0xFF2B2A4A), Color(0xFF4A3220)],
-                ),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Shows only until the picture has loaded (or if it never
+          // does): a dusk panel, never an empty frame.
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFF2B2A4A), Color(0xFF4A3220)],
               ),
             ),
-            SheetFrame(
-              'assets/images/illustrations/${widget.id}.png',
-              // Eight beats in the loop: mostly frame 0, with an uneven
-              // flicker so firelight does not tick like a clock.
-              frame: const [
-                0,
-                0,
-                1,
-                0,
-                1,
-                1,
-                0,
-                1
-              ][(_clock.value * 8).floor() % 8],
-              fit: BoxFit.cover,
-              alignment: Alignment.bottomCenter,
+          ),
+          // Its own layer: it changes a few times a second, what drifts
+          // over it on every frame.
+          RepaintBoundary(
+            child: ValueListenableBuilder<int>(
+              valueListenable: _frame,
+              builder: (context, frame, _) => SheetFrame(
+                'assets/images/illustrations/${widget.id}.png',
+                frame: frame,
+                fit: BoxFit.cover,
+                alignment: Alignment.bottomCenter,
+              ),
             ),
-            if (widget.weather != Weather.none)
-              CustomPaint(
-                  painter: _WeatherPainter(widget.weather, _clock.value)),
-          ],
-        ),
+          ),
+          if (widget.weather != Weather.none)
+            CustomPaint(painter: _WeatherPainter(widget.weather, _clock)),
+        ],
       ),
     );
     if (!widget.framed) return picture;
@@ -503,11 +521,12 @@ class _PixelPictureState extends State<PixelPicture>
 
 class _WeatherPainter extends CustomPainter {
   final Weather weather;
-  final double t;
-  _WeatherPainter(this.weather, this.t);
+  final Animation<double> clock;
+  _WeatherPainter(this.weather, this.clock) : super(repaint: clock);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final t = clock.value;
     final px = size.width / _w;
     final rows = size.height / px;
     final paint = Paint()..isAntiAlias = false;
@@ -549,5 +568,5 @@ class _WeatherPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_WeatherPainter old) => old.t != t;
+  bool shouldRepaint(_WeatherPainter old) => old.weather != weather;
 }

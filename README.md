@@ -13,7 +13,7 @@ through the aftermath of the events they settled.
 
 ## Download
 
-**[⬇ Download the APK (v1.20.0, 74 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.20.0.apk)**
+**[⬇ Download the APK (v1.21.0, 75 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.21.0.apk)**
 
 Android 7.0 or newer. It plays offline and asks for no permissions.
 
@@ -31,13 +31,18 @@ developer. That is expected for a game that is not on the Play Store.
 own signing key, so it installs beside the old one and starts a fresh
 realm. Uninstall the old app when you are done with it.
 
-SHA-256: `e946947f664b24a24a29c3aa528fd24a40e99c28f77c51d3eca7526e0b1a2352`
+SHA-256: `d3a1839b122631a3fa0125c2ce7beaa75c71ff15ad4169bfc9c1e82b57ad45a9`
 
 Only the latest version is published. Older builds are not kept.
 
 ## Screenshots
 
 ![Six palace guards at a door: the hero gives ground, then answers with a great art](docs/screenshots/fight.gif)
+
+The dragon of Skell Ridge breathes. Break while she draws breath and it
+goes out; a guard only halves it:
+
+![A dragon in a burning yard: the hero swings and misses, and she answers with fire](docs/screenshots/dragon.gif)
 
 | Main menu | A new hero | The story | Through their eyes |
 |---|---|---|---|
@@ -113,6 +118,14 @@ Fifty of the people you meet:
 - **Arts worth saving for:** good answers build focus. Two points buy
   your origin's small art, three its great one. Weapons have traits,
   wounds bleed, and bosses change halfway.
+- **Bosses with a rule to work out:** a dragon whose fire a guard cannot
+  stop, an old friend who still fights by the book, and somebody at the
+  last door who does whatever you did last.
+- **What you did before a fight counts in it:** wound the dragon early
+  and she comes to the last fight wounded. The screen says what you
+  brought with you.
+- **Three levels of difficulty:** Gentle, Fair or Grim, in Settings, and
+  you can change it whenever you like.
 - **Things worth carrying:** 75 items, each drawn. Mail softens the first
   blow, an axe breaks guards, a cloak helps you run. Salve, lamp oil,
   quicklime, a smoke-pot and bitterroot go in a satchel you can open in a
@@ -120,7 +133,7 @@ Fifty of the people you meet:
 - **Fighters that move:** every hero and enemy is animated joint by
   joint, holding and wearing what is equipped, with anime-style speed
   lines, impact frames and close-ups.
-- **Pictures and faces:** 188 illustrations that live (fires breathe,
+- **Pictures and faces:** 191 illustrations that live (fires breathe,
   stars twinkle, birds cross) and about 160 animated
   portraits whose faces change with what they say.
 - **Smooth:** the page glides, screens fade into each other, and a long

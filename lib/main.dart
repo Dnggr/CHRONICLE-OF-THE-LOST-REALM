@@ -136,7 +136,7 @@ class _Column extends StatelessWidget {
     final media = MediaQuery.of(context);
     if (media.size.width <= width + 40) return child;
     return ColoredBox(
-      color: Color.lerp(Px.of(context).page, Px.ink, 0.35)!,
+      color: Color.lerp(Px.of(context).page, Px.ink, 0.88)!,
       child: Center(
         child: SizedBox(
           width: width,

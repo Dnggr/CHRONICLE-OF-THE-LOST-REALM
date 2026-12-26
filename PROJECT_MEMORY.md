@@ -1507,3 +1507,43 @@ APK in the README at the end.
 - The origins' gestures moved to `knackMotions` in `lib/ui/fighter/body.dart`,
   shared by battle and the new screens. New tests: `test/hero_stand_test.dart`.
 - Follow-up: still never seen on a real phone, and sound never checked by ear.
+
+## 2026-12-26 — v1.19.0: detail in the art, choices that come back
+
+- User asked: flag any new weaknesses and fix them one by one; add more
+  details to the arts.
+- Weaknesses found and fixed:
+  1. The world (flags, regard, legacy) was saved only when an item was found
+     or a hero died, so closing the app lost what choices had changed.
+     `GameController._save` writes world and hero after every choice and fight.
+  2. A damaged save stopped the game from opening. `SaveManager` keeps the
+     previous copy (`<key>.before`) and falls back to it; a save in a scene
+     that is gone opens at `road_crossroads`.
+  3. Android Back closed the app from anywhere. It now goes back a step in
+     character creation and from the story to the menu; a fight ignores it.
+  4. No limit on width or rotation: phones stay upright, tablets read in a
+     600-wide column (`_Column` in `lib/main.dart`).
+  5. Red and green text sank into dark pages: `PageTheme.good` / `.bad`.
+  6. 175 of 472 facts set by choices were never read again. 52 now return as
+     echoes (`lib/data/echoes.dart`), told at the crossroads: one on arriving,
+     one more after sleeping there. Owed to the hero who chose, not to the
+     world (`CharacterState.owed`).
+  7. Several origin openings had pages with one button only. Twelve now have
+     another real choice (`assets/scenes/origin_prologues.json`).
+  8. All pictures and faces were unpacked into memory at once. Only those a
+     choice away are loaded now (`Pictures.warmUp`, `GameController.comingUp`).
+- Art: small things (`Bits` in `tool/blender_art.py`) on every shared set:
+  faces, collars, boots, timber frames, tiles, floorboards, stone courses,
+  shelves, leaves, needles, flowers, pebbles, ruts, ripples, rigging, manes,
+  scales. They use their own dice, so no scenery moved. All 144 pictures
+  redrawn at 240x135 (was 160x90) in 72 colours picked so that small things
+  keep their hue (`tool/shrink.py`). `life.json` still counts in 160x90 units.
+  The unused table of camera angles (SHOTS) was removed: every shipped
+  picture uses the plain framing.
+- Horses redrawn: they had stilts for legs and the necks of giraffes.
+- Portraits: `tool/pixel_portraits.py` finishes each 48x48 bust on a 96x96
+  grid.
+- Rule kept: any new detail in a shared set must use `Bits` (own seed), never
+  `random`, or every picture built on it changes its layout.
+- Follow-up: about 120 facts are still set and never read, most of them
+  "you learned X" notes. Not yet tried on a real phone.

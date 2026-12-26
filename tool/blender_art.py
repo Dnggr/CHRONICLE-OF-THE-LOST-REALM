@@ -569,24 +569,44 @@ def sheep(x, y, wool, s=1.0, face=(0.08, 0.07, 0.07)):
 
 def horse(x, y, color, d=-1, s=1.0):
     m = mat(color)
-    ball((x, y, 1.15 * s), 0.5 * s, m, scale=(1.9, 0.9, 1.0))
-    cone((x + d * 0.95 * s, y, 1.6 * s), 0.3 * s, 0.18 * s, 0.9 * s, m, rot=(0, d * 0.7, 0))
-    ball((x + d * 1.45 * s, y, 1.95 * s), 0.2 * s, m, scale=(1.7, 0.8, 0.8), rot=(0, d * 0.5, 0))
-    for dx in (-0.7, -0.5, 0.5, 0.7):
-        box((x + dx * s, y, 0.4 * s), (0.12 * s, 0.12 * s, 0.8 * s), [m], bevel=0)
-    cone((x - d * 1.0 * s, y, 0.95 * s), 0.03, 0.1 * s, 0.7 * s, mat(tuple(c * 0.5 for c in color)))
+    for _ in range(4):  # the four throws the old legs took: see Bits
+        random.choice([m])
+    dark = tone(color, 0.38)
+    tail = mat(tuple(c * 0.5 for c in color))
+    dice = random.getstate()
+    at = lambda u, z, v=0.0: (x + d * u * s, y + v * s, z * s)
+    ball(at(0, 1.2), 0.42 * s, m, scale=(1.75, 0.86, 0.95))  # barrel
+    ball(at(-0.58, 1.27), 0.43 * s, m, scale=(1.0, 0.92, 1.05))  # haunch
+    ball(at(0.56, 1.2), 0.4 * s, m, scale=(0.95, 0.9, 1.1))  # chest
+    cone(at(0.84, 1.6), 0.33 * s, 0.17 * s, 0.85 * s, m, rot=(0, d * 0.72, 0))
+    ball(at(1.14, 1.96), 0.2 * s, m, scale=(1.15, 0.8, 1.0))  # cheek
+    cone(at(1.33, 1.82), 0.17 * s, 0.1 * s, 0.42 * s, m, rot=(0, d * 2.05, 0))  # muzzle
+    for u, lean in ((0.6, 0.06), (-0.66, -0.16)):
+        for v in (-0.17, 0.17):
+            step = 0.1 if v > 0 else -0.04
+            cone(at(u + step, 0.83, v), 0.09 * s, 0.17 * s, 0.6 * s, m, rot=(0, d * lean, 0))
+            cone(at(u + step * 1.2, 0.33, v), 0.055 * s, 0.085 * s, 0.6 * s, m, rot=(0, -d * lean * 0.6, 0))
+    cone(at(-1.05, 0.98), 0.03 * s, 0.13 * s, 0.85 * s, tail, rot=(0, -d * 0.22 + math.pi, 0))
+    random.setstate(dice)
     b = Bits('horse', x, y)
-    dark = tone(color, 0.4)
-    for i in range(6):  # mane
-        b.block((x + d * (0.68 + i * 0.1) * s, y - 0.12 * s, (1.62 + i * 0.09) * s), (0.13 * s, 0.1 * s, 0.24 * s), dark, rot=(0, d * 0.7, 0))
-    for k in (-0.06, 0.06):
-        b.block((x + d * 1.3 * s, y + k * s, 2.2 * s), (0.07 * s, 0.05 * s, 0.17 * s), color)
-    b.block((x + d * 1.5 * s, y - 0.17 * s, 2.0 * s), (0.06 * s, 0.03, 0.06 * s), (0.03, 0.02, 0.02))
-    b.block((x + d * 1.62 * s, y, 1.9 * s), (0.05 * s, 0.36 * s, 0.26 * s), (0.25, 0.13, 0.07))
-    for dx in (-0.7, -0.5, 0.5, 0.7):
-        b.block((x + dx * s, y, 0.06 * s), (0.15 * s, 0.15 * s, 0.12 * s), (0.08, 0.06, 0.06))
-    b.block((x, y - 0.02, 1.52 * s), (0.7 * s, 0.86 * s, 0.24 * s), (0.42, 0.14, 0.12))
-    b.block((x, y - 0.02, 1.66 * s), (0.42 * s, 0.5 * s, 0.12 * s), (0.22, 0.13, 0.08))
+    for i in range(7):  # mane
+        b.block(at(0.56 + i * 0.085, 1.68 + i * 0.075, -0.06), (0.17 * s, 0.16 * s, 0.24 * s), tone(dark, b.r.uniform(0.7, 1.4)), rot=(0, d * 0.72, 0))
+    b.block(at(1.24, 2.1), (0.12 * s, 0.1 * s, 0.14 * s), dark)  # forelock
+    for v in (-0.08, 0.08):
+        b.block(at(1.08, 2.2, v), (0.07 * s, 0.05 * s, 0.17 * s), color)
+    b.block(at(1.22, 1.99, -0.16), (0.06 * s, 0.04 * s, 0.07 * s), (0.03, 0.02, 0.02))
+    b.block(at(1.49, 1.74, -0.06), (0.08 * s, 0.14 * s, 0.13 * s), tone(color, 0.5))
+    b.block(at(1.34, 1.83, -0.12), (0.05 * s, 0.12 * s, 0.32 * s), (0.2, 0.1, 0.06))  # bridle and rein
+    b.block(at(0.92, 1.62, -0.24), (0.86 * s, 0.03 * s, 0.035 * s), (0.2, 0.1, 0.06), rot=(0, -d * 0.35, 0))
+    for u in (0.6, -0.66):
+        for v in (-0.17, 0.17):
+            step = 0.12 if v > 0 else -0.05
+            b.block(at(u + step, 0.17, v), (0.13 * s, 0.13 * s, 0.12 * s), tone(color, 1.5))
+            b.block(at(u + step + 0.02, 0.05, v), (0.16 * s, 0.15 * s, 0.11 * s), (0.07, 0.05, 0.05))
+    b.block(at(0, 1.5), (0.66 * s, 0.8 * s, 0.26 * s), (0.42, 0.14, 0.12))
+    b.block(at(0, 1.36, -0.37), (0.6 * s, 0.05 * s, 0.3 * s), (0.42, 0.14, 0.12))
+    b.block(at(0, 1.23, -0.39), (0.62 * s, 0.05 * s, 0.05 * s), (0.75, 0.6, 0.3))
+    b.block(at(0, 1.67), (0.44 * s, 0.46 * s, 0.13 * s), (0.22, 0.13, 0.08))
     b.done()
 
 

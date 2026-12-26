@@ -107,13 +107,20 @@ class MainMenuScreen extends StatelessWidget {
                       const SizedBox(height: 14),
                       PopIn(
                         delay: const Duration(milliseconds: 1300),
-                        child: Text(
-                          deceasedCount == 0
-                              ? 'No hero has yet fallen. The realm awaits its first.'
-                              : 'The realm remembers $deceasedCount who came before.',
-                          textAlign: TextAlign.center,
-                          style: Px.body(14, Px.vellum.withValues(alpha: 0.75))
-                              .copyWith(shadows: _inkShadow),
+                        // A dark strip: the picture behind can be as
+                        // bright as an open book.
+                        child: Container(
+                          color: Px.ink.withValues(alpha: 0.6),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 3),
+                          child: Text(
+                            deceasedCount == 0
+                                ? 'No hero has yet fallen. The realm awaits its first.'
+                                : 'The realm remembers $deceasedCount who came before.',
+                            textAlign: TextAlign.center,
+                            style: Px.body(14, Px.vellum.withValues(alpha: 0.9))
+                                .copyWith(shadows: _inkShadow),
+                          ),
                         ),
                       ),
                       if (controller.world.mostRecentHero case final last?)
@@ -125,7 +132,7 @@ class MainMenuScreen extends StatelessWidget {
                               'Last: ${last.name}. ${last.causeOfDeath}.',
                               textAlign: TextAlign.center,
                               style:
-                                  Px.body(13, Px.vellum.withValues(alpha: 0.5))
+                                  Px.body(13, Px.vellum.withValues(alpha: 0.75))
                                       .copyWith(shadows: _inkShadow),
                             ),
                           ),

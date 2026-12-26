@@ -428,7 +428,17 @@ def p_opendoor(c):
     for k in (-1, 1):
         box((k * 0.68, 0, 1.15), (0.16, 0.24, 2.3), w)
     box((0, 0, 2.35), (1.6, 0.26, 0.18), w)
-    box((0, 0.06, 1.12), (1.2, 0.05, 2.24), [mat(c or (1.0, 0.76, 0.42), emit=1.8)], bevel=0)
+    light = c or (1.0, 0.76, 0.42)
+    dim = lambda k: [mat(tuple(v * k for v in light[:3]), emit=1.0)]
+    box((0, 0.1, 1.12), (1.2, 0.05, 2.24), dim(0.8), bevel=0)
+    # A room, not a lit sheet: floor, a table with a jug, a shelf.
+    box((0, 0.06, 0.25), (1.2, 0.04, 0.5), dim(0.42), bevel=0)
+    box((0.22, 0.04, 0.72), (0.6, 0.03, 0.07), dim(0.2), bevel=0)
+    box((0.4, 0.04, 0.48), (0.07, 0.03, 0.46), dim(0.2), bevel=0)
+    box((0.12, 0.04, 0.84), (0.13, 0.03, 0.2), dim(0.2), bevel=0)
+    box((-0.2, 0.04, 1.62), (0.6, 0.03, 0.06), dim(0.3), bevel=0)
+    for x in (-0.36, -0.2, -0.02):
+        box((x, 0.04, 1.72), (0.09, 0.03, 0.16), dim(0.3), bevel=0)
     box((-1.1, -0.35, 1.12), (0.1, 1.0, 2.2), w, rot=(0, 0, 0.7))
     lamp((0, -0.8, 1.4), c or (1.0, 0.74, 0.42), 90, radius=0.6)
 
@@ -1532,6 +1542,14 @@ def w_workshop(s, h, r, v):
 def w_chapel(s, h, r, v):
     inn(s, h, 12, 12, 7.5, (0.6, 0.54, 0.46), (0.46, 0.42, 0.38), window_at=(-3.6, 3.6))
     cone((0, 11.7, 4.8), 1.3, 1.3, 0.1, mat((1.0, 0.8, 0.4), emit=1.6), rot=(math.pi / 2, 0, 0), verts=24)
+    # A rose window: a ring of coloured panes and eight stone bars.
+    for i in range(8):
+        t = (i + 0.5) * math.pi / 4
+        cone((math.cos(t) * 0.86, 11.62, 4.8 + math.sin(t) * 0.86), 0.24, 0.24, 0.06,
+             mat(((0.8, 0.26, 0.14), (0.2, 0.36, 0.62))[i % 2], emit=1.2), rot=(math.pi / 2, 0, 0), verts=12)
+        if i < 4:
+            box((0, 11.58, 4.8), (2.6, 0.06, 0.08), ROCK(0.5), rot=(0, i * math.pi / 4, 0), bevel=0)
+    cone((0, 11.56, 4.8), 0.32, 0.32, 0.06, mat((1.0, 0.86, 0.5), emit=1.6), rot=(math.pi / 2, 0, 0), verts=12)
     set_down(p_altar, 0, 10, 0, 1.2, 0, None)
     set_down(p_candles, 0, 9.8, 1.3, 1.6, 0, None)
     for k in (-1, 1):

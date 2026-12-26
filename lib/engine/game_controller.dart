@@ -178,6 +178,17 @@ class GameController extends ChangeNotifier {
         .toList();
   }
 
+  /// The pages that the open choices lead to.
+  List<SceneNode> get comingUp => [
+        for (final id in {
+          for (final c in availableChoices) ...[
+            c.outcomeSuccessNode,
+            if (c.outcomeFailNode != null) c.outcomeFailNode!,
+          ],
+        })
+          if (sceneRepository.hasScene(id)) sceneRepository.getScene(id),
+      ];
+
   /// Choices kept back only by the hero's purse, with their price. One
   /// that another open choice already offers in the same words is left out.
   List<(SceneChoice, int)> get _outOfReach {

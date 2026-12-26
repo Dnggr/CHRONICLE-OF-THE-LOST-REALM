@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../models/scene_node.dart';
 import 'pixel.dart';
 
 /// Whether the pictures and faces below it move. The page keeps every
@@ -345,18 +346,27 @@ enum Weather { none, rain, snow, embers, ash }
 /// Pictures by the scene they open, with the weather that falls across
 /// them. The image is assets/images/illustrations/<scene id>.png.
 class Pictures {
-  /// Loads every scene picture and portrait into memory, so a picture
-  /// is already there when its scene arrives instead of filling in late.
+  static final _speaker = RegExp(r'^@([^:\n]+):', multiLine: true);
+
+  /// The pictures and faces of the pages a choice away, so they are there
+  /// when the page is instead of filling in late.
   ///
-  /// One at a time, once the page has settled: all of them at once made
-  /// the first moments of a game stutter.
-  static Future<void> warmUp(BuildContext context) async {
+  /// It used to be every one in the game, unpacked, for as long as it ran:
+  /// more than a small phone can hold. One at a time, once the page has
+  /// settled, so that nothing stutters.
+  static Future<void> warmUp(
+      BuildContext context, Iterable<SceneNode> next) async {
+    final files = <String>{
+      for (final s in next) ...[
+        if (all.containsKey(s.illustrationId ?? s.sceneId))
+          'illustrations/${s.illustrationId ?? s.sceneId}',
+        for (final m in _speaker.allMatches(s.narrative))
+          if (Portrait.forSpeaker(m[1]!.trim()) case final face?)
+            'portraits/$face',
+      ],
+    };
     await Future<void>.delayed(const Duration(milliseconds: 900));
-    for (final file in [
-      for (final speaker in Portrait._speakers)
-        'portraits/${Portrait.forSpeaker(speaker)}',
-      for (final id in all.keys) 'illustrations/$id',
-    ]) {
+    for (final file in files) {
       if (!context.mounted) return;
       await precacheImage(AssetImage('assets/images/$file.png'), context,
           onError: (_, __) {});

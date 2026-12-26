@@ -77,17 +77,6 @@ class _SceneScreenState extends State<SceneScreen>
     with SingleTickerProviderStateMixin {
   final _scrollController = ScrollController();
   int _logLength = 0;
-  bool _warm = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_warm) {
-      _warm = true;
-      Pictures.warmUp(context);
-    }
-  }
-
   @override
   void dispose() {
     _follow.dispose();
@@ -218,6 +207,7 @@ class _SceneScreenState extends State<SceneScreen>
       final beats = beatsOf(controller.sceneLog.last.narrative);
       if (beats.isNotEmpty) _arriving(beats.first);
       _toBottom();
+      Pictures.warmUp(context, controller.comingUp);
     }
 
     final hero = controller.character!;

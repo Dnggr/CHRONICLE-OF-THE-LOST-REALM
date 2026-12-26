@@ -58,8 +58,7 @@ def cut(raw, name, out=OUT):
     for i, path in enumerate((first, second if second.exists() else first)):
         im = Image.open(path).convert('RGB').resize((W, H), Image.BOX)
         sheet.paste(grade(im), (i * W, 0))
-    # Shipped as plain RGB, like the rest.
-    sheet.quantize(palette=palette(sheet), dither=Image.Dither.NONE).convert('RGB').save(out / f'{name}.png', optimize=True)
+    sheet.quantize(palette=palette(sheet), dither=Image.Dither.NONE).save(out / f'{name}.png', optimize=True)
 
 
 if __name__ == '__main__':

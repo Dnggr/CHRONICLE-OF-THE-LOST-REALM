@@ -10,7 +10,11 @@ halfway down the head, the eyes are one eye apart, the nose ends halfway
 between eyes and chin, the neck is short and about half the head's width,
 and the shoulders are a little over two heads across.
 
-A sheet holds six frames side by side (288x48):
+The bust is laid out on that small grid, then finished on one twice as fine
+(96x96, see finish()): edges are rounded, and hair gets its strands, eyes
+their irises, coats their seams and stitches.
+
+A sheet holds six frames side by side (576x96) for each mood:
     0 rest   1 blink   2 talk        (breathing out)
     3 rest   4 blink   5 talk        (breathing in: the figure rises 1px)
 The game picks eye/mouth state + 3 * breath. A hand-drawn PNG in the same
@@ -27,7 +31,7 @@ import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, '..', 'assets', 'images', 'portraits')
+OUT = os.environ.get('FACES') or os.path.join(HERE, '..', 'assets', 'images', 'portraits')
 N = 48
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
 
@@ -61,6 +65,13 @@ def shade(c, amount):
 def ramp(c):
     """Four steps, dark to light."""
     return [shade(c, -0.24), shade(c, -0.12), c, shade(c, 0.11)]
+
+
+def flesh(c):
+    """Skin's own ramp: its shadows turn to rose and brown, never orange."""
+    deep = sum(c) < 330
+    return [mix(shade(c, -0.1), rgb('#4A2230'), 0.42 if not deep else 0.3),
+            mix(c, rgb('#8A4038'), 0.33 if not deep else 0.28), c, shade(c, 0.09)]
 
 
 def mix(a, b, t):
@@ -622,78 +633,302 @@ def hair_layer(cv, p, skin, hair, cloth, trim, rnd, back):
             cv.set(x2, y, h[1], HR); cv.set(x2 - 1, y, h[0], HR)
 
 
-def portrait(p, frame, breath):
-    cv = Canvas()
-    rnd = random.Random(p['name'])
+F = N * 2  # the finished size
+
+
+def backdrop(p):
+    """Bands of colour, a soft light behind the head, and what falls there."""
     bg_top, bg_low = rgb(p['bg'][0]), rgb(p['bg'][1])
-    steps = [mix(bg_top, bg_low, i / 4) for i in range(5)]
-    for y in range(N):  # four bands, Bayer-dithered only where they meet
-        t = y / (N - 1) * 4
-        for x in range(N):
-            i = int(t)
-            f = t - i
-            i += 1 if f > 0.75 and BAYER[y % 4, x % 4] < (f - 0.75) * 4 else 0
-            cv.px[y, x] = steps[min(4, i)]
-    halo = mix(bg_low, rgb(p.get('halo', '#F6E7B0')), 0.5)
-    for y in range(N):  # soft light behind the head
-        for x in range(N):
-            d = math.hypot(x - CX, (y - 20) * 1.1) / 22
-            if d < 1 and BAYER[y % 4, x % 4] < (1 - d) * 0.8:
-                cv.px[y, x] = mix(cv.get(x, y), halo, 0.5 * (1 - d) + 0.15)
-    mrnd = random.Random(p['name'] + 'motif')
-    if p.get('motif') == 'stars':
-        for _ in range(12):
-            cv.set(mrnd.randrange(N), mrnd.randrange(22), rgb('#F6F1E0'))
-    if p.get('motif') == 'embers':
-        for _ in range(12):
-            cv.set(mrnd.randrange(N), mrnd.randrange(N - 4), rgb('#E07B2E'))
-    if p.get('motif') == 'rain':
-        for _ in range(16):
-            x, y = mrnd.randrange(N), mrnd.randrange(N - 6)
-            cv.set(x, y, shade(bg_low, 0.12)); cv.set(x, y + 1, shade(bg_low, 0.12))
-    background = cv.px.copy()
+    y, x = np.mgrid[0:F, 0:F]
+    bayer = BAYER[y % 4, x % 4]
+    steps = np.array([mix(bg_top, bg_low, i / 6) for i in range(7)], float)
+    t = y / (F - 1) * 6
+    i = t.astype(int)
+    f = t - i
+    i = np.minimum(6, i + ((f > 0.6) & (bayer < (f - 0.6) * 2.5)))
+    px = steps[i]
+    halo = np.array(mix(bg_low, rgb(p.get('halo', '#F6E7B0')), 0.5), float)
+    d = np.hypot(x / 2 - CX, (y / 2 - 20) * 1.1) / 22
+    lit = (d < 1) & (bayer < (1 - d) * 0.8)
+    k = np.where(lit, 0.42 * (1 - d) + 0.1, 0)[..., None]
+    px = px + (halo - px) * k
+    r = random.Random(p['name'] + 'motif')
+    motif = p.get('motif')
+    for _ in range({'stars': 26, 'embers': 24, 'rain': 30}.get(motif, 0)):
+        a, b = r.randrange(F), r.randrange(F // 2 if motif == 'stars' else F - 10)
+        if motif == 'stars':
+            px[b, a] = rgb('#F6F1E0')
+            if r.random() < 0.3 and 0 < a < F - 1 and b:
+                for u, v in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    px[b + v, a + u] = mix(tuple(px[b + v, a + u]), rgb('#F6F1E0'), 0.4)
+        elif motif == 'embers':
+            px[b, a] = rgb(r.choice(('#E07B2E', '#F2B04A', '#B5442E')))
+        else:
+            px[b:b + 5, a] = shade(bg_low, 0.12)
+    return px
 
-    skin = ramp(rgb(SKIN[p.get('skin', 'warm')]))
+
+def finer(px, tag):
+    """Scale2x: twice the pixels, with the stairs on every slope filled."""
+    key = (px.astype(int) * (1, 256, 65536)).sum(axis=2)
+    pad = np.pad(key, 1, mode='edge')
+    up, down, left, right = pad[:-2, 1:-1], pad[2:, 1:-1], pad[1:-1, :-2], pad[1:-1, 2:]
+    y, x = np.mgrid[0:N, 0:N]
+    src = np.zeros((F, F, 2), int)
+    for (dy, dx), a, b, c, d, (sy, sx) in (
+            ((0, 0), left, up, down, right, (-1, 0)), ((0, 1), up, right, left, down, (-1, 0)),
+            ((1, 0), down, left, right, up, (1, 0)), ((1, 1), right, down, up, left, (1, 0))):
+        take = (a == b) & (a != c) & (b != d)
+        src[dy::2, dx::2, 0] = np.where(take, np.clip(y + sy, 0, N - 1), y)
+        src[dy::2, dx::2, 1] = np.where(take, np.clip(x + sx, 0, N - 1), x)
+    return px[src[..., 0], src[..., 1]].astype(float), tag[src[..., 0], src[..., 1]]
+
+
+def finish(p, cv, frame):
+    """The bust on the fine grid, with everything the small one cannot hold."""
+    px, tag = finer(cv.px, cv.tag)
+    r = random.Random(p['name'] + 'fine')
+    y, x = np.mgrid[0:F, 0:F]
+    skin = flesh(rgb(SKIN[p.get('skin', 'warm')]))
     hair = ramp(rgb(HAIR[p.get('hair', 'brown')]))
-    cloth = ramp(rgb(p.get('cloth', '#3F7D6E')))
     trim = rgb(p.get('trim', '#C9A227'))
+    old, fem, wear, hs = p.get('age') == 'old', p.get('fem'), p.get('wear', 'tunic'), p.get('hairstyle', 'short')
 
-    hair_layer(cv, p, skin, hair, cloth, trim, rnd, back=True)
-    body(cv, p, cloth, trim, skin, rnd)
-    head(cv, p, skin, hair, frame)
-    hair_layer(cv, p, skin, hair, cloth, trim, rnd, back=False)
-    if p.get('gauntlet') or p.get('hand'):
-        hand(cv, p, skin)
+    def dot(a, b, c, k=1.0, on=None):
+        a, b = int(a), int(b)
+        if 0 <= a < F and 0 <= b < F and tag[b, a] and (on is None or tag[b, a] == on):
+            px[b, a] = px[b, a] * (1 - k) + np.array(c, float) * k
 
-    # Outline: background pixels touching the figure take a dark tint of
-    # it; a rim of the halo light catches the far edge.
-    out = cv.px.copy()
-    rim = mix(bg_low, rgb('#F6E7B0'), 0.55)
-    for y in range(N):
-        for x in range(N):
-            if cv.tag[y, x]:
-                if x + 1 < N and not cv.tag[y, x + 1] and y < 36:
-                    out[y, x] = mix(cv.get(x, y), rim, 0.45)
-                continue
-            for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-                if 0 <= nx < N and 0 <= ny < N and cv.tag[ny, nx]:
-                    out[y, x] = mix(shade(cv.get(nx, ny), -0.38), rgb('#1F1A24'), 0.35)
-                    break
-    # Breathing in: the figure rises one pixel over the same background.
-    if breath:
-        fig = cv.tag > 0
-        lifted = background.copy()
-        outline = (cv.tag == 0) & np.any(out != background, axis=2)
-        mask = fig | outline
-        ys, xs = np.nonzero(mask)
-        for y, x in zip(ys, xs):
-            if y - 1 >= 0:
-                lifted[y - 1, x] = out[y, x]
-        for x in range(N):  # the bottom row keeps the body to the frame edge
-            if mask[N - 1, x]:
-                lifted[N - 1, x] = out[N - 1, x]
-        out = lifted
-    return out
+    # Skin and cloth: a half tone wherever two tones of one thing meet.
+    for part in (SK, CL, MT):
+        me = tag == part
+        total, count = np.zeros_like(px), np.zeros((F, F))
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            near, there = np.roll(px, (dy, dx), (0, 1)), np.roll(me, (dy, dx), (0, 1))
+            close = there & (np.abs(near - px).sum(axis=2) < 130)
+            total += near * close[..., None]
+            count += close
+        soft = me & (count > 0)
+        px[soft] = px[soft] * 0.55 + (total[soft] / count[soft][:, None]) * 0.45
+
+    # Hair: strands from the crown down, and a band of shine.
+    me = tag == HR
+    crown = (CX * 2 + 3, TOP * 2 - 2)
+    angle = np.arctan2(x - crown[0], y - crown[1] + 26)
+    cap = y < 2 * EYE_Y
+    lane = np.where(cap, (angle * 21).round(), ((x + np.sin(y / 5.0 + r.random() * 6) * 1.3) / 1.6).round()).astype(int)
+    beard = me & (y > 2 * 24) & (np.abs(x - CX * 2) < 17) & bool(p.get('beard'))
+    lane = np.where(beard, ((x + np.sin(y / 2.5) * 1.1) / 1.4).round(), lane).astype(int)
+    luck = np.array([r.uniform(-1, 1) for _ in range(509)])
+    k = luck[(lane * 7 + np.where(cap, 0, y // 11)) % 509]
+    amount = np.where(k > 0.45, 0.24, np.where(k < -0.35, -0.3, 0.0))
+    amount = amount + np.where(cap & (np.abs(np.hypot(x - crown[0], (y - crown[1]) * 1.05) - 13) < 2.6) & (x < CX * 2 + 4) & (k > -0.35), 0.2, 0)
+    light_, dark_ = np.array(shade(hair[3], 0.09), float), np.array(shade(hair[0], -0.05), float)
+    a = np.clip(amount, 0, 1)[..., None], np.clip(-amount, 0, 1)[..., None]
+    px[me] = (px + (light_ - px) * a[0] + (dark_ - px) * a[1])[me]
+    if hs not in ('bald', 'hood', 'helm') and not p.get('veil'):  # stray hairs on the brow
+        for _ in range(5):
+            a0, b0 = r.randint(34, 60), r.randint(24, 28)
+            for q in range(r.randint(3, 6)):
+                dot(a0 + q // 2 * (1 if a0 > 47 else -1), b0 + q, hair[1], 0.55, SK)
+
+    # Eyes, unless something hides them.
+    masked = p.get('mask')
+    eye = rgb(p.get('eyes', '#3A2A20'))
+    felt = p.get('felt')
+    ey = EYE_Y * 2
+    if frame != 1 and not masked and felt not in ('sad', 'warm') and not p.get('dim_eyes'):
+        for n, ex in enumerate(EYES):
+            x0 = ex * 2 + 2
+            for j in range(4):
+                for i in range(4):
+                    if (i in (0, 3)) and j == 3:
+                        c = shade(eye, -0.06)
+                    elif i in (1, 2) and j in (1, 2):
+                        c = rgb('#120E16')
+                    else:
+                        c = shade(eye, (-0.2, -0.04, 0.12, 0.2)[j])
+                    dot(x0 + i, ey + j, c)
+            dot(x0 + 1, ey, rgb('#FFFFFF')); dot(x0 + 1, ey + 1, rgb('#FFFFFF')); dot(x0 + 3, ey + 3, shade(eye, 0.3), 0.7)
+            for i in (-2, -1, 4, 5):  # the lid's shadow on the white
+                dot(x0 + i, ey, mix(rgb('#F2EDE0'), skin[0], 0.45))
+            dot(x0 + (5 if n == 0 else -2), ey + 1, mix(skin[2], rgb('#C4605A'), 0.5))  # inner corner
+    if not masked:
+        for n, ex in enumerate(EYES):
+            for i in range(8):
+                dot(ex * 2 + i, ey - 5 if 1 < i < 6 else ey - 4, skin[1], 0.55, SK)  # the fold above the lid
+                if 0 < i < 7:
+                    dot(ex * 2 + i, ey + 4, skin[1], 0.6, SK)
+            if fem and frame != 1:
+                s = -1 if n == 0 else 1
+                x1 = ex * 2 - 1 if n == 0 else ex * 2 + 8
+                dot(x1, ey - 2, hair[0], 0.8); dot(x1 + s, ey - 3, hair[0], 0.8)
+        # Brows are hairs, not bars.
+        for n, ex in enumerate(EYES):
+            for i in range(0, 8, 2):
+                for j in range(-3, 4):
+                    yy, xx = BROW_Y * 2 + j, ex * 2 + i + (n ^ (j & 1))
+                    if tag[yy, xx] == SK and px[yy, xx].sum() < sum(skin[1]) - 60:
+                        px[yy, xx] = px[yy, xx] * 0.72 + np.array(skin[1], float) * 0.28
+        # Nose: a lit tip, and two nostrils.
+        ny = NOSE_Y * 2
+        dot(46, ny - 2, skin[3], 0.8, SK); dot(47, ny - 2, skin[3], 0.8, SK); dot(46, ny - 3, skin[3], 0.6, SK)
+        dot(45, ny + 1, shade(skin[0], -0.1), 0.8, SK); dot(50, ny + 1, shade(skin[0], -0.12), 0.8, SK)
+        # Lips: light on the lower one, the groove above the upper.
+        my = MOUTH_Y * 2
+        if frame != 2 and felt in (None, 'stern', 'sad') and not p.get('beard'):
+            line = mix(skin[0], rgb('#3A1A24'), 0.45)
+            for i in range(43, 52):
+                dot(i, my + 1, line, 0.75, SK)
+            if p.get('lips') or fem:
+                for i in (45, 46, 47):
+                    dot(i, my + 3, mix(skin[3], rgb('#E08A86'), 0.5), 0.6, SK)
+            dot(47, my - 3, skin[1], 0.5, SK); dot(47, my - 2, skin[1], 0.5, SK)
+        if old:
+            ink = skin[0]
+            for i in range(38, 58):  # the brow
+                dot(i, 25 + (i % 7 == 0), ink, 0.4, SK)
+                if 41 < i < 55:
+                    dot(i, 22 + (i % 5 == 0), ink, 0.32, SK)
+            for s, x1 in ((-1, 35), (1, 60)):  # corners of the eyes, and cheeks
+                for i in range(3):
+                    dot(x1 + s * i, ey - i, ink, 0.45, SK); dot(x1 + s * i, ey + 2 + i, ink, 0.45, SK)
+                for i in range(7):
+                    dot(47.5 + s * (6 + i * 0.6), ny + 1 + i, ink, 0.42, SK)
+        else:
+            for i in range(9):  # colour in the cheek
+                for x1 in (35, 57):
+                    if (i + i // 3) % 2 == 0:
+                        dot(x1 + i % 3, 45 + i // 3, mix(skin[2], rgb('#D0605A'), 0.5), 0.28, SK)
+    if tag[46, 28] == SK and fem and hs not in ('long', 'hood', 'helm', 'bob') and not p.get('veil'):
+        dot(28, 47, trim); dot(29, 47, shade(trim, 0.2)); dot(28, 48, shade(trim, -0.15)); dot(29, 48, trim)
+
+    # Clothes.
+    def line(points, c, k, every=1, on=CL):
+        n = 0
+        for (x0, y0), (x1, y1) in zip(points, points[1:]):
+            m = int(max(abs(x1 - x0), abs(y1 - y0), 1))
+            for i in range(m):
+                if n % (every + 1) != every or every == 1 and n % 2 == 0:
+                    dot(x0 + (x1 - x0) * i / m, y0 + (y1 - y0) * i / m, c, k, on)
+                n += 1
+
+    cloth = ramp(rgb(p.get('cloth', '#3F7D6E')))
+    for s in (-1, 1):  # folds falling from the shoulder
+        for i in range(4):
+            a0 = CX * 2 + s * (17 + i * 6 + r.randint(-1, 1))
+            line([(a0, 78 + r.randint(-3, 3)), (a0 - s * 2, 87), (a0 - s * r.randint(2, 5), F)], cloth[0], 0.35, every=9)
+            line([(a0 + 1, 80), (a0 - s * 2 + 1, 88), (a0 - s * 3 + 1, F)], cloth[3], 0.22, every=9)
+        if wear not in ('armor', 'fur', 'cloak', 'nun'):  # the seam of the sleeve
+            line([(CX * 2 + s * 29, 72), (CX * 2 + s * 27, 84), (CX * 2 + s * 27, F)], cloth[0], 0.6, every=9)
+            line([(CX * 2 + s * 31, 73), (CX * 2 + s * 29, 84), (CX * 2 + s * 29, F)], mix(cloth[3], trim, 0.35), 0.6)
+    me = tag == CL
+    weave = ((x // 2 + y) % 3 == 0) & (np.abs(x - CX * 2) > 14) & me
+    px[weave] *= 0.955
+    if wear in ('tunic', 'apron'):  # an embroidered edge to the neck, and laces
+        for i in range(9):
+            for s in (-1, 1):
+                dot(47.5 + s * (9.5 - i), 72 + i, trim if i % 2 else shade(trim, 0.18), 0.85, CL)
+        if wear == 'tunic':
+            for i in range(3):
+                dot(46 + i % 2, 82 + i * 4, trim); dot(48 - i % 2, 82 + i * 4, trim); dot(47, 83 + i * 4, shade(trim, -0.2))
+            line([(47, 80), (47, F)], cloth[0], 0.7, every=9)
+    if wear == 'apron':
+        a = ramp(rgb('#D3C59B'))
+        line([(33, 86), (62, 86)], a[0], 0.7)
+        line([(34, 84), (34, F)], a[1], 0.8, every=9)
+        for a0, b0 in ((35, 77), (60, 77)):
+            dot(a0, b0, rgb('#6E5A3A')); dot(a0, b0 + 1, rgb('#4A3A26'))
+        if r.random() < 0.6:  # a mended place
+            for i in range(6):
+                for j in range(5):
+                    dot(52 + i, 89 + j, mix(a[2], cloth[2], 0.45), 1, CL)
+            line([(51, 88), (58, 88)], a[0], 0.9); line([(58, 88), (58, F)], a[0], 0.9)
+    if wear in ('shirt', 'robe'):
+        line([(47, 80), (47, F)], cloth[0], 0.8, every=9)
+        if not p.get('tie'):
+            for i in range(3):
+                dot(48, 80 + i * 6, shade(trim, 0.15), 1, CL); dot(48, 81 + i * 6, shade(trim, -0.2), 1, CL)
+    if wear == 'robe':
+        for i in range(12):
+            dot(41 + i // 2, 70 + i * 2, shade(trim, 0.2), 0.8, CL); dot(54 - i // 2, 70 + i * 2, shade(trim, 0.1), 0.8, CL)
+    if wear == 'armor':
+        for s in (-1, 1):  # rivets, a second plate, and a scratch or two
+            for i in range(5):
+                a0 = CX * 2 + s * (22 + i * 4)
+                dot(a0, 84, rgb('#E9E4DA'), 0.8, MT); dot(a0, 85, rgb('#3A3642'), 0.7, MT)
+            line([(CX * 2 + s * 21, 79), (CX * 2 + s * 40, 81)], rgb('#4A4652'), 0.55, every=9, on=MT)
+            line([(CX * 2 + s * 21, 80), (CX * 2 + s * 40, 82)], rgb('#D8D3DC'), 0.35, every=9, on=MT)
+            a0 = CX * 2 + s * r.randint(24, 34)
+            line([(a0, 74), (a0 + 4, 78)], rgb('#D8D3DC'), 0.6, every=9, on=MT)
+        for i in range(3):
+            dot(44, 80 + i * 6, trim, 0.9, CL); dot(51, 80 + i * 6, shade(trim, -0.1), 0.9, CL)
+    if wear == 'fur':
+        for _ in range(260):
+            a0, b0 = r.randrange(6, 90), r.randrange(68, 84)
+            c = shade(rgb('#B8A68C'), r.choice((-0.2, -0.1, 0.12, 0.18)))
+            if tag[b0, a0] == CL and np.abs(px[b0, a0] - np.array(rgb('#B8A68C'))).sum() < 120:
+                dot(a0, b0, c, 0.8); dot(a0 + (1 if a0 > 47 else -1), b0 + 1, c, 0.6)
+    if wear == 'cloak':
+        for i in range(8, 88):  # stitching along the hem
+            if i % 3 and not 41 < i < 54:
+                dot(i, 76 + int(abs(i / 2 - CX)) // 5 * 2, mix(cloth[3], trim, 0.5), 0.7, CL)
+    if hs == 'hood':
+        for q in range(0, 64):
+            th = q / 63 * math.pi * 1.24 - math.pi * 0.12
+            dot(CX * 2 + math.cos(th) * 22.5, 42 - math.sin(th) * 30, mix(cloth[3], trim, 0.4), 0.55 if q % 3 else 0, CL)
+    if hs == 'helm':
+        for i in range(28, 68, 5):
+            dot(i, 31, rgb('#E9E4DA'), 0.8, MT); dot(i, 32, rgb('#3A3642'), 0.7, MT)
+    return px, tag
+
+
+def portrait(p, frame, breath, done={}):
+    key = (p['name'], p.get('felt'), frame)
+    if key not in done:
+        done.clear()
+        rnd = random.Random(p['name'])
+        cv = Canvas()
+        skin = flesh(rgb(SKIN[p.get('skin', 'warm')]))
+        hair = ramp(rgb(HAIR[p.get('hair', 'brown')]))
+        cloth = ramp(rgb(p.get('cloth', '#3F7D6E')))
+        trim = rgb(p.get('trim', '#C9A227'))
+        hair_layer(cv, p, skin, hair, cloth, trim, rnd, back=True)
+        body(cv, p, cloth, trim, skin, rnd)
+        head(cv, p, skin, hair, frame)
+        hair_layer(cv, p, skin, hair, cloth, trim, rnd, back=False)
+        if p.get('gauntlet') or p.get('hand'):
+            hand(cv, p, skin)
+        done[key] = finish(p, cv, frame)
+    px, tag = done[key]
+    out = backdrop(p)
+    fig = tag > 0
+    y, x = np.mgrid[0:F, 0:F]
+    # The far edge catches the light behind; the outline is a dark tint of
+    # whatever it goes round.
+    px = px.copy()
+    rim = np.array(mix(rgb(p['bg'][1]), rgb('#F6E7B0'), 0.55), float)
+    edge = fig & ~np.roll(fig, -1, 1) & (y < 72) & (x < F - 1)
+    px[edge] = px[edge] * 0.5 + rim * 0.5
+    ink = np.array(rgb('#1F1A24'), float)
+    line = np.zeros((F, F), bool)
+    tint = np.zeros((F, F, 3))
+    for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+        by = np.roll(fig, (dy, dx), (0, 1)) & ~fig & ~line
+        tint[by] = np.roll(px, (dy, dx), (0, 1))[by]
+        line |= by
+    line[0] &= fig[1]  # np.roll comes round again at the edges
+    px[line] = tint[line] * 0.3 + ink * 0.55
+    mask = fig | line
+    # Breathing in: the figure rises over the same background, and the
+    # bottom rows keep the body to the frame's edge.
+    lift = 2 if breath else 0
+    if lift:
+        out[:-lift][mask[lift:]] = px[lift:][mask[lift:]]
+        out[-lift:][mask[-lift:]] = px[-lift:][mask[-lift:]]
+    else:
+        out[mask] = px[mask]
+    return out.clip(0, 255).astype(np.uint8)
 
 
 # What a face can do besides its own look, in the order the app counts.
@@ -702,9 +937,13 @@ MOODS = [None, 'warm', 'sad', 'stern', 'shock']
 
 def sheet(p):
     """Six frames for each mood, in one long row."""
-    frames = [portrait({**p, 'mood': m or p.get('mood', 'calm'), 'felt': m}, f, b)
-              for m in MOODS for b in (0, 1) for f in (0, 1, 2)]
-    return Image.fromarray(np.concatenate(frames, axis=1), 'RGB')
+    frames = {}
+    for i, m in enumerate(MOODS):
+        for f in (0, 1, 2):
+            for b in (0, 1):
+                frames[i, b, f] = portrait({**p, 'mood': m or p.get('mood', 'calm'), 'felt': m}, f, b)
+    im = Image.fromarray(np.concatenate([frames[k] for k in sorted(frames)], axis=1), 'RGB')
+    return im.quantize(160, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
 
 
 def main():
@@ -723,16 +962,16 @@ def main():
     print(len(faces), 'portraits')
     if '--sheet' in sys.argv:
         out = sys.argv[sys.argv.index('--sheet') + 1]
-        cols, s = 8, 4
+        cols, s = 8, 2
         rows = (len(faces) + cols - 1) // cols
-        big = Image.new('RGB', (cols * (N * s + 4), rows * (N * s + 4)), (20, 18, 28))
+        big = Image.new('RGB', (cols * (F * s + 4), rows * (F * s + 4)), (20, 18, 28))
         for i, (_, f) in enumerate(faces):
-            big.paste(f.crop((0, 0, N, N)).resize((N * s, N * s), Image.NEAREST),
-                      ((i % cols) * (N * s + 4), (i // cols) * (N * s + 4)))
+            big.paste(f.crop((0, 0, F, F)).resize((F * s, F * s), Image.NEAREST),
+                      ((i % cols) * (F * s + 4), (i // cols) * (F * s + 4)))
         big.save(os.path.join(out, 'faces.png'))
-        strip = Image.new('RGB', (30 * N * s, min(4, len(faces)) * N * s))
+        strip = Image.new('RGB', (30 * F, min(4, len(faces)) * F))
         for i, (_, f) in enumerate(faces[:4]):
-            strip.paste(f.resize((30 * N * s, N * s), Image.NEAREST), (0, i * N * s))
+            strip.paste(f, (0, i * F))
         strip.save(os.path.join(out, 'frames.png'))
 
 

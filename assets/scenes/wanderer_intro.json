@@ -985,7 +985,7 @@
   },
   {
     "sceneId": "wanderer_intro_13",
-    "illustrationId": null,
+    "illustrationId": "wanderer_saoirse_camp_night",
     "narrative": "Saoirse makes camp without asking if you're staying, which is its own kind of invitation. Around a low fire, she trades stories with a couple of other road-worn travelers who drift in and out of the light – the kind of company that forms for one night and dissolves by morning, no obligation either way.\n\nSomeone asks what story you want to hear.",
     "choices": [
       {

@@ -505,7 +505,7 @@
   {
     "sceneId": "home_royal_after",
     "arcId": "somebody_from_home",
-    "illustrationId": null,
+    "illustrationId": "royal_birthright",
     "narrative": "That night you open your mother's book. You have read it so often that it falls open by itself.\n\n_A child should know the world has air in it before they are taught it has walls._\n\nYou had always thought that it was about you. A thing she wished for you.\n\nNow you think of all the people you have met on this road, and who shut them in. You turn to the back, where there is one clean page. You had been saving it. You did not know for what.",
     "choices": [
       {

@@ -227,9 +227,13 @@ class GameController extends ChangeNotifier {
     final slept = last != null &&
         last.choices
             .any((c) => c.id == 'road_rest' && c.label == last.chosenLabel);
-    // Coming back from a side visit is not arriving.
-    if (world.worldFlags['road_stopped'] == true && !slept) return null;
     if (last?.sceneId == scene.sceneId && !slept) return null;
+    // One finds the hero on arriving, one after a night's sleep, and one
+    // on coming back from a side visit: the first of them only. With
+    // arrivals alone, half of what was owed was never told.
+    final back = world.worldFlags['road_stopped'] == true && !slept;
+    if (back && world.worldFlags['road_told'] == true) return null;
+    if (!slept) world.worldFlags['road_told'] = back;
     for (final id in [...hero.owed]) {
       final echo = Echo.byId(id);
       final when = echo?.when;

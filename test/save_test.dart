@@ -114,6 +114,30 @@ void main() {
     expect(CharacterState.fromJson(c.character!.toJson()).owed, isEmpty);
   });
 
+  test('one more echo waits for a hero back from a side visit', () async {
+    final hero = CharacterState(
+        name: 'Test Hero', currentSceneId: 'road_crossroads', gold: 50);
+    hero.owed.addAll(['elf_warning_song', 'denn_tie', 'toll_receipt']);
+    await SaveManager.saveRun(hero);
+    final c = await open();
+    c.resumeGame();
+    Future<void> visitPedlar() async {
+      await c.selectChoice(
+          c.availableChoices.firstWhere((x) => x.id == 'road_pedlar'));
+      for (var i = 0; i < 9; i++) {
+        if (c.currentScene!.sceneId == 'road_crossroads') return;
+        await c.selectChoice(c.availableChoices.last);
+      }
+    }
+
+    final owed = c.character!.owed.length;
+    await visitPedlar();
+    expect(c.currentScene!.sceneId, 'road_crossroads');
+    expect(c.character!.owed.length, owed - 1);
+    await visitPedlar();
+    expect(c.character!.owed.length, owed - 1, reason: 'one a stop');
+  });
+
   test('every echo answers a choice that is in the story', () async {
     final repo = SceneRepository();
     await repo.loadAll();

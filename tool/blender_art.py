@@ -2,6 +2,7 @@
 down to pixel art.  Run:  blender -b -P tool/blender_art.py -- [name ...]
 Output: assets/images/illustrations/<name>.png (pixelating is done by
 tool/pixelate.py, which needs Pillow and so runs outside Blender)."""
+import pathlib
 import math
 import random
 import sys
@@ -765,9 +766,14 @@ def tent(x, y, cloth, r=1.6, h=2.2):
 
 def wagon(x, y, wood, cover):
     box((x, y, 0.75), (2.6, 1.3, 0.35), wood)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.72, depth=2.4, location=(x, y, 1.25),
-                                        rotation=(0, math.pi / 2, 0))
-    bpy.context.object.data.materials.append(random.choice(cover))
+    if cover is None:  # an open cart
+        for k in (-1, 1):
+            box((x, y + k * 0.62, 1.1), (2.6, 0.08, 0.4), wood)
+            box((x + k * 1.27, y, 1.1), (0.08, 1.3, 0.4), wood)
+    else:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.72, depth=2.4, location=(x, y, 1.25),
+                                            rotation=(0, math.pi / 2, 0))
+        bpy.context.object.data.materials.append(random.choice(cover))
     for dx in (-0.85, 0.85):
         bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.5, depth=0.12, location=(x + dx, y - 0.72, 0.5),
                                             rotation=(math.pi / 2, 0, 0))
@@ -2411,6 +2417,648 @@ def three_maps(s):
     lamp((0, -2.6, 3.0), (1.0, 0.74, 0.5), 220, radius=0.8)
     haze(0.014, (1.0, 0.78, 0.54), size=40)
     camera(s, (0, -5.0, 1.9), (0, 4, 1.7), lens=28)
+
+
+# --- the next pages, by how many roads lead to them ---------------------------
+
+
+def well_hour(s, after=False):
+    """The Dun Well at dusk: two queues, no iron, and nobody looking."""
+    countryside(s, 'dusk')
+    ground(shades((0.3, 0.28, 0.2), n=1, grain=0.4), size=40, bumps=0.1)
+    meadow((0.34, 0.32, 0.18), area=(-26, 26, 2, 40), n=6000)
+    stone, wood = shades((0.46, 0.43, 0.44), grain=0.35), shades((0.34, 0.23, 0.14), grain=0.4)
+    for r in range(2):
+        for i in range(14):
+            a = i / 14 * math.tau
+            box((math.cos(a) * 1.05, 4.6 + math.sin(a) * 1.05, 0.2 + r * 0.36), (0.5, 0.34, 0.35), stone, rot=(0, 0, a + math.pi / 2), bevel=0.06)
+    for k in (-1, 1):
+        box((k * 1.2, 4.6, 1.3), (0.16, 0.16, 2.6), wood)
+    cone((0, 4.6, 2.3), 0.14, 0.14, 2.4, wood[0], rot=(0, math.pi / 2, 0))
+    box((0, 4.6, 1.8), (0.05, 0.05, 1.0), [mat((0.7, 0.58, 0.36))], bevel=0)
+    blue, grey = (0.2, 0.3, 0.56), (0.5, 0.42, 0.34)
+    for k, c in ((-1, blue), (1, grey)):
+        for i in range(0 if after and k > 0 else 5):
+            x = k * (2.0 + i * 0.95)
+            person(x, 4.4 + (i % 2) * 0.25, c, h=1.7)
+            cone((x - k * 0.42, 4.2 + (i % 2) * 0.25, 0.55), 0.13, 0.18, 0.32, wood[0], verts=10)
+        for i in range(0 if after and k > 0 else 7):  # the picket fires, far off
+            ball((k * (9 + i * 3.2), 34 + (i % 3) * 3, 0.9), 0.32, mat((1.0, 0.55, 0.2), emit=6))
+    if after:
+        for i in range(6):  # a guard set on it
+            person(-1.6 + i * 0.66 + (0.4 if i > 2 else 0), 6.9, blue, h=1.75, tool=2.6)
+        box((-3.4, 7.4, 3.0), (0.09, 0.09, 6), wood, bevel=0)
+        box((-2.5, 7.4, 5.2), (1.8, 0.05, 1.1), [mat((0.2, 0.32, 0.66))], bevel=0)
+        for i in range(4):
+            box((3.6 + i * 1.1, 4.0 + (i % 2), 0.2), (0.9, 0.12, 0.1), wood, rot=(0, 0.3 * (i % 3), i))
+    figure(-0.6, -0.8, HERO, h=1.75)
+    disk((14, 250, 26), 11, (1.0, 0.55, 0.3), 8)
+    for i in range(5):
+        cloud(-80 + i * 40, 210, 58 + (i % 2) * 20, 11, (1.0, 0.5, 0.36), emit=0.9)
+    lamp((0, -3, 4), (1.0, 0.74, 0.66), 300, radius=1.0)
+    haze(0.006, (1.0, 0.62, 0.5), size=260)
+    camera(s, (0, -7.4, 2.3), (0, 6, 2.0), lens=30)
+
+
+def crown_well(s):
+    well_hour(s, after=True)
+
+
+def door_street(s, night=False):
+    """Every door in the lane hung the wrong way, and children drilling the cat."""
+    countryside(s, 'night' if night else 'gold')
+    ground(shades((0.36, 0.33, 0.36) if night else (0.5, 0.42, 0.33), n=1, grain=0.4), size=40, bumps=0.06)
+    plaster, wood = shades((0.4, 0.38, 0.46) if night else (0.7, 0.58, 0.42), grain=0.3), shades((0.3, 0.2, 0.12), grain=0.4)
+    roof = shades((0.2, 0.18, 0.28) if night else (0.42, 0.26, 0.18))
+    doors = [(0.55, 0.2, 0.14), (0.2, 0.36, 0.48), (0.5, 0.36, 0.14), (0.28, 0.4, 0.22)]
+    for k in (-1, 1):
+        for i in range(5):
+            y, x = 3.0 + i * 4.6, k * (5.4 - i * 0.25)
+            z = i * 0.55
+            box((k * 7.6, y, 2.0 + z), (4.4, 4.4, 4.0 + z), plaster, bevel=0)
+            for t in (-1, 1):
+                box((k * 7.6 + t * 1.25, y, 4.9 + z * 1.5), (3.2, 4.8, 0.25), roof, rot=(0, t * 0.75, 0))
+            top = 4.0 + z * 1.5
+            mesh([(k * 7.6 - 2.2, y - 2.2, top - 0.1), (k * 7.6 + 2.2, y - 2.2, top - 0.1), (k * 7.6, y - 2.2, top + 1.95)], [(0, 1, 2)], plaster[0])
+            box((x, y - 0.5, 1.1 + z), (0.12, 1.1, 2.2), [mat(doors[(i + (k > 0) * 2) % 4], grain=0.3)], rot=(0, 0, k * 0.6))  # a little proud
+            box((x + k * 0.06, y - 0.3, 1.15 + z), (0.1, 1.2, 2.3), [mat((1.0, 0.7, 0.32), emit=3.0 if night else 0.4)], bevel=0)
+            box((x, y + 1.15, 2.1 + z), (0.1, 0.75, 0.8), [mat((1.0, 0.72, 0.34), emit=6 if night else 0.8)], bevel=0)
+            if night:
+                ball((x - k * 0.18, y + 1.15, 1.66 + z), 0.13, mat((1.0, 0.8, 0.45), emit=12))
+                lamp((x - k * 0.9, y + 0.8, 1.8 + z), (1.0, 0.66, 0.3), 55, radius=0.3)
+    b = Bits('hill', 3)
+    if night:  # and on up the hill, as fire runs up a fuse
+        for i in range(120):
+            y = 27 + b.r.random() * 60
+            x = b.r.uniform(-1, 1) * (9 + (y - 27) * 0.55)
+            b.block((x, y, 2.5 + (y - 27) * 0.24 + b.r.random()), (0.34, 0.2, 0.42), (1.0, 0.72, 0.34), emit=6)
+        hill = mat((0.1, 0.1, 0.18))
+        ball((0, 78, -22), 42, hill, scale=(1.7, 1.2, 1.0))
+    b.done()
+    tower(0, 30, 1.7, 13, plaster, lit=night, roof=roof)
+    if night:
+        stars(140)
+        for x, y in ((-2.2, 5), (2.0, 7), (-1.4, 10), (1.2, 13)):
+            person(x, y, random.choice(DRAB), h=1.6)
+    else:
+        for x, y, h in ((1.0, 3.4, 1.0), (1.9, 3.6, 1.15), (0.6, 4.2, 0.9)):
+            person(x, y, random.choice([(0.7, 0.3, 0.2), (0.24, 0.42, 0.56), (0.7, 0.54, 0.2)]), h=h)
+        ball((1.3, 2.7, 0.16), 0.13, mat((0.12, 0.1, 0.1)), scale=(1.7, 0.8, 1.0))  # the cat, being questioned
+        ball((1.52, 2.66, 0.32), 0.09, mat((0.12, 0.1, 0.1)))
+        person(-3.3, 3.0, (0.42, 0.3, 0.2), h=1.75)
+        box((-2.3, 2.6, 0.75), (1.9, 0.75, 0.1), [mat((0.5, 0.36, 0.14), grain=0.3)])
+        for x in (-3.0, -1.6):
+            box((x, 2.6, 0.36), (0.12, 0.6, 0.7), wood)
+        for i in range(9):
+            box((-2.8 + i * 0.22, 2.2 + (i % 3) * 0.3, 0.03), (0.16, 0.05, 0.03), [mat((0.85, 0.68, 0.42))], rot=(0, 0, i), bevel=0)
+        disk((-6, 250, 40), 10, (1, 0.84, 0.5), 8)
+    figure(-0.5, -1.0, HERO, h=1.75)
+    haze(0.006, (0.5, 0.52, 0.85) if night else (1.0, 0.8, 0.55), size=260)
+    camera(s, (0, -7.6, 2.6), (0, 8, 2.9), lens=27)
+
+
+def ram_through(s):
+    """The ram through the wagons, the gatepost down, and the road deep in seed."""
+    countryside(s, 'grey')
+    ground(shades((0.36, 0.31, 0.27), n=1, grain=0.4), size=40, bumps=0.12)
+    stone, wood = shades((0.42, 0.4, 0.42), grain=0.35), shades((0.36, 0.24, 0.14), grain=0.4)
+    for k in (-1, 1):
+        tower(k * 7.2, 13, 1.8, 7.5, stone, lit=False, flag=(0.2, 0.3, 0.6))
+        wall(k * 9, k * 26, 14, 0.4, 5, stone)
+    box((2.6, 10.5, 0.5), (4.6, 0.8, 0.8), stone, rot=(0, 0.1, 0.4))
+    ram = mat((0.3, 0.2, 0.12), grain=0.4)
+    cone((-0.6, 7.2, 1.75), 0.42, 0.42, 6.0, ram, rot=(math.pi / 2, 0, 0.2), verts=12)
+    cone((-0.05, 4.4, 1.75), 0.5, 0.42, 0.8, mat((0.25, 0.25, 0.3), rough=0.35), rot=(math.pi / 2, 0, 0.2), verts=12)
+    for y in (5.6, 8.8):
+        for k in (-1, 1):
+            wheel(-0.6 + k * 1.1 - (y - 7) * 0.2, y, 0.7, 0.65, wood[0])
+            box((-0.6 + k * 0.6 - (y - 7) * 0.2, y, 1.6), (0.14, 0.14, 2.2), wood, rot=(0, -k * 0.35, 0))
+    box((3.4, 4.2, 0.95), (2.6, 1.6, 0.9), wood, rot=(0, 1.05, 0.3))  # a seed wagon, over
+    wheel(4.5, 3.4, 1.4, 0.75, wood[0])
+    wheel(2.6, 3.2, 0.4, 0.7, wood[0])
+    grain = [mat((0.95, 0.6, 0.2), grain=0.5)]
+    for i in range(16):
+        blob((0.6 + (i % 6) * 0.75 + random.uniform(-0.3, 0.3), 1.9 + (i // 6) * 0.9, 0.05), 0.85, grain, squash=0.22)
+    for i in range(6):
+        box((1.0 + i * 0.7, 2.6 + (i % 3) * 0.5, 0.35), (0.6, 0.4, 0.5), shades((0.74, 0.64, 0.46)), rot=(0.4 * (i % 3), 0.3, i), bevel=0.14)
+    blue = (0.2, 0.28, 0.5)
+    for x, y in ((-4.6, 5.0), (-5.4, 6.2), (-3.6, 6.8), (-6.4, 4.6), (2.0, 9)):
+        person(x, y, blue, h=1.7, tool=2.4)
+    for x, y in ((2.2, 5.6), (3.4, 5.9), (4.6, 5.6), (6.0, 4.6), (6.8, 5.4)):
+        person(x, y, random.choice(DRAB), h=1.65)
+    horse(-2.6, 9.6, (0.3, 0.2, 0.14))  # Vell, who never drew
+    person(-2.6, 9.6, (0.24, 0.34, 0.62), h=1.5, z=1.35)
+    figure(-1.8, -0.7, HERO, h=1.75)
+    for i in range(6):
+        cloud(-90 + i * 38, 205, 70 + (i % 2) * 18, 14, (0.5, 0.5, 0.55))
+    haze(0.009, (0.85, 0.82, 0.8), size=260)
+    camera(s, (0, -7.8, 2.8), (0.2, 6, 1.9), lens=28)
+
+
+def chestnuts(s):
+    """Inside the gate: a brazier, a handcart, and her third war."""
+    countryside(s, 'dusk')
+    ground(shades((0.34, 0.31, 0.34), n=1, grain=0.4), size=30, bumps=0.06)
+    stone, wood = shades((0.4, 0.36, 0.4), grain=0.35), shades((0.38, 0.25, 0.14), grain=0.4)
+    box((-5.4, 8, 3.2), (7, 1.6, 6.4), stone, bevel=0)
+    box((5.8, 8, 3.2), (7, 1.6, 6.4), stone, bevel=0)
+    box((0.2, 8, 5.6), (5, 1.6, 1.6), stone, bevel=0)
+    for k in range(5):  # the portcullis, up
+        box((-1.4 + k * 0.8, 7.6, 4.5), (0.1, 0.1, 0.9), [mat((0.12, 0.11, 0.14))], bevel=0)
+    box((0.4, 3.4, 0.85), (2.4, 1.1, 0.16), wood)
+    box((0.4, 2.9, 0.62), (2.4, 0.1, 0.4), wood)
+    wheel(0.4, 2.8, 0.5, 0.5, wood[0])
+    for x in (-0.6, 1.4):
+        box((x, 3.7, 0.4), (0.1, 0.1, 0.8), wood, bevel=0)
+    cone((0.1, 3.3, 1.18), 0.5, 0.62, 0.45, mat((0.14, 0.13, 0.15), rough=0.4), verts=14)
+    b = Bits('nuts', 2)
+    for i in range(46):
+        a, d = b.r.random() * math.tau, 0.52 * b.r.random() ** 0.5
+        hot = i % 3 == 0
+        b.block((0.1 + math.cos(a) * d, 3.3 + math.sin(a) * d, 1.43 + 0.04 * (i % 2)), (0.1, 0.1, 0.08), (1.0, 0.42, 0.1) if hot else (0.42, 0.2, 0.1), rot=(0, 0, a), emit=3.5 if hot else 0)
+    b.done()
+    lamp((0.1, 2.9, 1.9), (1.0, 0.5, 0.2), 170, radius=0.3)
+    for i in range(5):
+        cone((1.0 + (i % 3) * 0.24, 3.2 + (i // 3) * 0.3, 1.04), 0.03, 0.12, 0.26, mat((0.92, 0.88, 0.76)), verts=8)
+    person(2.1, 3.3, (0.5, 0.2, 0.18), h=1.55, hair=(0.86, 0.86, 0.86), skirt=True)
+    figure(-1.9, 1.0, HERO, h=1.75)
+    for x, y in ((-4.6, 5.6), (4.2, 5.4), (5.2, 6.0), (0.3, 11), (-0.8, 14)):
+        person(x, y, random.choice(DRAB), h=1.7, tool=2.5 if y > 10 else 0)
+    torch(-2.6, 7.0, 2.6)
+    torch(3.0, 7.0, 2.6)
+    for i in range(4):
+        cloud(-60 + i * 40, 210, 60 + (i % 2) * 22, 11, (1.0, 0.5, 0.4), emit=0.8)
+    lamp((-2, -3, 3.6), (0.95, 0.68, 0.7), 300, radius=1.0)
+    haze(0.009, (0.95, 0.62, 0.58), size=260)
+    camera(s, (-0.3, -5.6, 2.0), (0, 4, 1.8), lens=29)
+
+
+def thin_mutton(s):
+    """A table for six on a darned cloth, and the good cup at the empty place."""
+    stone, wood = shades((0.36, 0.33, 0.34), grain=0.35), shades((0.3, 0.19, 0.11), grain=0.4)
+    room(s, 11, 6.5, 4.2, stone[:1], shades((0.3, 0.21, 0.14), n=1, grain=0.4), y0=-9)
+    hearth(0, 6.3, stone, 520)
+    box((-0.6, 5.62, 2.36), (0.42, 0.04, 0.32), [mat((0.98, 0.95, 0.84), emit=0.5)], bevel=0)  # his daughter's letter
+    table(0, 3.2, 5.2, 1.4, wood)
+    box((0, 3.2, 0.87), (5.3, 1.5, 0.05), [mat((0.84, 0.81, 0.74))], bevel=0)
+    for i in range(6):
+        box((-2.2 + i * 0.85, 2.44, 0.7), (0.24, 0.02, 0.16), [mat((0.66, 0.64, 0.66) if i % 2 else (0.74, 0.7, 0.58))], bevel=0)  # darned
+    for x in (-1.9, -0.5, 0.9):
+        cone((x, 2.85, 0.92), 0.2, 0.2, 0.03, mat((0.6, 0.58, 0.56), rough=0.35), verts=14)
+    ball((0.1, 3.4, 1.02), 0.24, mat((0.5, 0.24, 0.14)), scale=(1.5, 0.9, 0.7))
+    cone((2.3, 3.1, 1.06), 0.07, 0.15, 0.3, mat((0.9, 0.72, 0.28), rough=0.25), verts=12)
+    box((3.1, 3.2, 1.0), (0.12, 0.8, 1.9), wood)  # and nobody in the chair
+    person(0.1, 4.4, (0.22, 0.26, 0.36), h=1.75, hair=(0.5, 0.48, 0.46))
+    box((0.36, 3.95, 1.2), (0.5, 0.05, 0.06), [mat((0.86, 0.88, 0.92), rough=0.3)], rot=(0, 0.3, 0), bevel=0)
+    seated(-1.5, 4.2, (0.36, 0.32, 0.26), h=1.6, z=0.45)
+    seated(1.4, 4.2, (0.4, 0.34, 0.24), h=1.6, z=0.45)
+    seated(-3.1, 3.3, (0.06, 0.06, 0.08), h=1.75, hair=(0.24, 0.2, 0.18), z=0.45)  # Reyes, in black
+    candle(-0.9, 3.4, 0.9, 110)
+    candle(1.5, 3.3, 0.9, 110)
+    figure(-0.9, -0.3, HERO, h=1.7, staff=False)
+    lamp((0, -2.6, 3.6), (1.0, 0.78, 0.56), 300, radius=1.0)
+    haze(0.012, (1.0, 0.78, 0.56), size=40)
+    camera(s, (0, -5.4, 2.4), (0.1, 4, 1.4), lens=28)
+
+
+def folded_table(s):
+    """The Inquisitor's table, one leg on a folded paper."""
+    land(s, 'predawn', grass=(0.24, 0.26, 0.3), road=(0.42, 0.4, 0.44), trees=())
+    stone, wood = shades((0.5, 0.48, 0.52), grain=0.35), shades((0.3, 0.2, 0.13), grain=0.4)
+    for k in (-1, 1):
+        box((k * 2.7, 8, 2.2), (1.1, 1.1, 4.4), stone)
+        wall(k * 3.2, k * 22, 8, 0.3, 2.6, stone)
+    box((0, 8, 4.7), (7, 1.2, 0.7), stone)
+    ball((0, 7.5, 4.75), 0.42, mat((0.95, 0.74, 0.3), rough=0.35), scale=(1, 0.3, 1))
+    for i in range(5):  # what is left of the temple
+        column(-8 + i * 4, 22, 3 + (i * 7 % 4) * 1.4, stone, r=0.6)
+    table(1.0, 3.4, 2.4, 1.0, wood)
+    box((-0.05, 3.05, 0.03), (0.3, 0.3, 0.07), [mat((0.96, 0.93, 0.82))], bevel=0)
+    box((0.9, 3.3, 0.88), (0.7, 0.5, 0.06), [mat((0.95, 0.92, 0.82))], rot=(0, 0, 0.1), bevel=0)
+    cone((1.7, 3.3, 0.95), 0.09, 0.06, 0.2, mat((0.06, 0.05, 0.07)), verts=10)
+    seated(1.0, 4.3, (0.42, 0.43, 0.48), h=1.8, hair=(0.62, 0.62, 0.64), z=0.45)
+    ball((0.68, 3.85, 1.08), 0.09, mat((0.08, 0.06, 0.07)))  # one glove, on the left
+    person(3.2, 4.4, (0.3, 0.18, 0.18), h=1.8, tool=2.3)
+    box((-0.9, 1.9, 0.5), (1.3, 0.45, 0.1), wood)
+    for x in (-1.4, -0.4):
+        box((x, 1.9, 0.24), (0.1, 0.4, 0.48), wood)
+    figure(-0.9, 0.6, HERO, h=1.75)
+    lantern(1.95, 3.6, 0.95, watts=160)
+    haze(0.012, (0.7, 0.74, 0.95), size=260)
+    camera(s, (0.2, -5.6, 1.9), (0.3, 4, 1.8), lens=30)
+
+
+def sea_road(s):
+    """A mile of fitted stone across the sea floor, to a rock with forty houses."""
+    countryside(s, 'day')
+    water(-20, 400, (0.24, 0.46, 0.56), level=0.02, width=400)
+    ground(shades((0.52, 0.46, 0.38), n=1, grain=0.35), size=26, bumps=0.1)
+    b = Bits('causeway', 1)
+    for y in range(46):
+        w = 3.6 - y * 0.02
+        for i in range(4):
+            c = 0.46 + 0.14 * b.r.random()
+            b.block((-w / 2 + (i + 0.5) * w / 4 + math.sin(y * 0.12) * 0.7, -4 + y * 1.0, 0.3), (w / 4 - 0.05, 0.94, 0.36), (c, c * 0.97, c * 0.94))
+        for k in (-1, 1):
+            b.block((k * (w / 2 + 0.3) + math.sin(y * 0.12) * 0.7, -4 + y, 0.2), (0.7, 0.8, 0.25), (0.22, 0.32 + 0.1 * b.r.random(), 0.14))
+    b.done()
+    wood = shades((0.4, 0.3, 0.2), grain=0.4)
+    for i in range(9):
+        box((-2.4 + math.sin(i * 0.5) * 0.7, 1 + i * 4.4, 1.2), (0.1, 0.1, 2.3), wood, rot=(0, 0.08, 0), bevel=0)
+    rock = shades((0.36, 0.35, 0.37), grain=0.4)
+    for x, y, r in ((0, 50, 10), (-8, 52, 7), (9, 53, 8), (2, 56, 11)):
+        ball((x, y, -1), r, rock[0], scale=(1.1, 0.8, 0.62))
+    pal = [(0.86, 0.82, 0.74), (0.66, 0.74, 0.78), (0.82, 0.68, 0.5)]
+    for i in range(19):  # built close, the way sheep stand in rain
+        x = -11 + (i % 7) * 3.5
+        hut(x, 42 + (i // 7) * 4, 2.2 + (i // 7) * 2.1 - abs(x) * 0.12, 3, 3, 2.2, shades(pal[i % 3], n=1), shades((0.3, 0.24, 0.26)), lit=i % 4 == 0)
+    tower(3.5, 48, 1.8, 13, shades((0.7, 0.68, 0.66), grain=0.3), lit=True)
+    person(1.0, 9, random.choice(DRAB), h=1.1)
+    for x, y in ((-7, 10), (7.5, 14), (-9, 20)):
+        ball((x, y, 0.5), 1.1, wood[0], scale=(2.2, 0.8, 0.6))
+    figure(0.3, -0.7, HERO, h=1.75)
+    disk((50, 250, 80), 8, (1, 0.98, 0.9), 7)
+    for i in range(5):
+        cloud(-80 + i * 42, 210, 76 + (i % 2) * 20, 13, (1, 1, 1), emit=0.8)
+    haze(0.004, (0.85, 0.94, 1.0), size=260)
+    camera(s, (0, -8, 2.9), (0.2, 8, 2.9), lens=30)
+
+
+def roll_room(s):
+    """Nine hundred years of paper, a stick of beeswax, and a mended glove."""
+    stone, wood = shades((0.32, 0.29, 0.32), grain=0.35), shades((0.3, 0.19, 0.11), grain=0.4)
+    room(s, 10, 9, 4.6, stone[:1], shades((0.26, 0.2, 0.17), n=1, grain=0.4), y0=-9)
+    b = Bits('rolls', 6)
+    for k in (-1, 1):
+        for y in range(6):
+            for z in range(6):
+                for t in range(4):
+                    if b.r.random() < 0.88:
+                        c = b.r.choice(((0.82, 0.74, 0.56), (0.7, 0.6, 0.42), (0.88, 0.82, 0.68), (0.5, 0.18, 0.14)))
+                        b.block((k * 4.3, 1.0 + y * 1.35 + t * 0.29, 0.45 + z * 0.68), (0.9, 0.24, 0.26), c)
+    for x in range(12):
+        for z in range(6):
+            for t in range(2):
+                if b.r.random() < 0.9:
+                    c = b.r.choice(((0.82, 0.74, 0.56), (0.7, 0.6, 0.42), (0.88, 0.82, 0.68)))
+                    b.block((-3.6 + x * 0.62 + t * 0.28, 8.5, 0.45 + z * 0.68), (0.25, 0.8, 0.26), c)
+    b.done()
+    for z in range(7):
+        box((0, 8.6, 0.14 + z * 0.68), (8, 0.9, 0.07), wood, bevel=0)
+        for k in (-1, 1):
+            box((k * 4.3, 4.7, 0.14 + z * 0.68), (0.95, 8.4, 0.07), wood, bevel=0)
+    table(0.4, 3.6, 2.8, 1.1, wood)
+    for k in (-1, 1):  # white kid, darned at every finger
+        box((0.95 + k * 0.17, 3.35, 0.88), (0.2, 0.32, 0.06), [mat((0.97, 0.96, 0.92), emit=0.2)], rot=(0, 0, k * 0.15))
+        for f in range(4):
+            box((0.88 + k * 0.17 + f * 0.05, 3.12, 0.88), (0.035, 0.16, 0.05), [mat((0.97, 0.96, 0.92), emit=0.2)], bevel=0)
+    seated(-0.5, 4.5, (0.5, 0.12, 0.16), h=1.75, hair=(0.86, 0.86, 0.86), z=0.45)
+    box((-0.5, 4.0, 1.15), (3.4, 0.09, 0.09), [mat((0.72, 0.5, 0.2), rough=0.35)], rot=(0, 0.06, 0), bevel=0)  # the staff
+    ball((1.25, 4.0, 1.05), 0.14, mat((0.95, 0.76, 0.3), rough=0.3))
+    candle(1.7, 3.6, 0.84, 170)
+    candle(-0.8, 3.4, 0.84, 120)
+    lantern(-2.6, 6.4, 2.6, watts=200)
+    box((2.9, 5.6, 1.6), (0.1, 0.1, 3.4), wood, rot=(0.25, 0, 0), bevel=0)
+    figure(-1.5, 0.0, HERO, h=1.7, staff=False)
+    lamp((0, -2.6, 3.4), (1.0, 0.78, 0.52), 220, radius=0.8)
+    haze(0.016, (1.0, 0.8, 0.56), size=40)
+    camera(s, (0, -5.6, 2.1), (0, 4, 1.7), lens=28)
+
+
+def under_gallery(s):
+    """A foot of oak across Lady Marrow, and her daughter's hands under it."""
+    stone, wood = shades((0.44, 0.4, 0.46), grain=0.35), shades((0.32, 0.2, 0.12), grain=0.4)
+    room(s, 14, 9, 7, stone[:1], shades((0.36, 0.33, 0.36), n=1, grain=0.35), y0=-9)
+    for x in (-5.4, 5.4):
+        for y in (3.5, 7.5):
+            column(x, y, 6.6, stone, r=0.45)
+    for x in (-3.4, 3.4):  # tall windows, one broken
+        box((x, 8.9, 4.2), (1.4, 0.1, 3.2), [mat((0.7, 0.8, 1.0), emit=1.5)], bevel=0)
+    box((0.2, 3.5, 1.65), (7.6, 0.5, 0.5), wood, rot=(0, 0.4, 0))  # the main beam
+    box((-3.3, 3.5, 4.2), (0.1, 0.12, 2.6), [mat((0.1, 0.1, 0.12))], bevel=0)  # one iron strap
+    for i in range(8):  # the rest of it, sagging
+        box((-4.6 + i * 0.85, 5.6 + (i % 2) * 0.3, 4.3 - i * 0.36 + random.uniform(-0.2, 0.2)), (0.75, 2.4, 0.14), wood, rot=(random.uniform(-0.2, 0.2), 0.45, random.uniform(-0.2, 0.2)))
+    for i in range(20):
+        box((random.uniform(-3, 5), random.uniform(1.8, 6), 0.1), (random.uniform(0.3, 1.2), 0.14, 0.12), wood, rot=(0, 0, random.uniform(0, 3)))
+    red = mat((0.46, 0.08, 0.14))
+    box((2.5, 3.3, 0.3), (2.1, 0.75, 0.42), [red], bevel=0.16)  # Lady Marrow
+    ball((3.75, 3.2, 0.4), 0.17, mat(SKINS[2]))
+    ball((3.88, 3.3, 0.45), 0.18, mat((0.6, 0.6, 0.62)))
+    person(0.9, 3.0, (0.42, 0.12, 0.26), h=1.65, hair=(0.2, 0.08, 0.06), skirt=True)
+    stroke('lift', [(1.05, 2.75, 1.2, 0.07), (1.5, 2.95, 1.15, 0.06)], SKINS[2])
+    figure(-1.6, 0.3, HERO, h=1.75, staff=False)
+    for x, y in ((-3.9, 7.4), (-2.9, 7.8), (4.4, 7.2)):  # the fight goes on behind
+        person(x, y, random.choice([(0.2, 0.3, 0.56), (0.5, 0.12, 0.16)]), h=1.7, tool=1.9)
+    lamp((1.6, 0.6, 4.4), (1.0, 0.86, 0.7), 420, radius=0.8)
+    lamp((-3, -2.6, 4.4), (0.75, 0.8, 1.0), 260, radius=1.0)
+    haze(0.022, (0.9, 0.86, 0.88), size=50)
+    camera(s, (0, -6.6, 2.3), (0.3, 4, 1.9), lens=28)
+
+
+def doors_yard(s):
+    """The dead on the Hall's own doors, and a strip of felt on each."""
+    countryside(s, 'grey')
+    ground(shades((0.38, 0.37, 0.41), n=1, grain=0.4), size=40, bumps=0.05)
+    stone, wood = shades((0.44, 0.42, 0.47), grain=0.35), shades((0.3, 0.2, 0.13), grain=0.4)
+    box((0, 17, 4), (19, 3, 8), stone, bevel=0)
+    for x in (-6, -2.6, 2.6, 6):
+        box((x, 15.4, 4.6), (1.2, 0.2, 2.6), [mat((0.14, 0.15, 0.22))], bevel=0)
+    box((0, 15.4, 1.9), (2.8, 0.2, 3.8), [mat((0.02, 0.02, 0.03))], bevel=0)  # and no doors in it
+    for x in (-9.5, 9.5):
+        tower(x, 16, 1.7, 11, stone, lit=False, roof=shades((0.2, 0.2, 0.27)))
+    for r in range(3):
+        for i in range(7):
+            x, y = -5.1 + i * 1.7, 3.6 + r * 2.5
+            box((x, y, 0.22), (1.1, 2.0, 0.14), wood, bevel=0.03)
+            for k in (-0.6, 0.6):
+                box((x, y + k, 0.31), (1.1, 0.1, 0.05), [mat((0.14, 0.13, 0.15))], bevel=0)
+            box((x, y, 0.44), (0.62, 1.7, 0.26), [mat((0.74, 0.73, 0.76))], bevel=0.12)
+            box((x, y + 0.3, 0.6), (0.5, 0.18, 0.05), [mat((0.05, 0.05, 0.07))], bevel=0)
+    person(-1.7, 5.0, (0.45, 0.2, 0.16), h=1.55, hair=(0.75, 0.74, 0.72), skirt=True)  # Nan Pellow
+    person(2.6, 7.4, (0.26, 0.28, 0.38), h=1.7)
+    box((2.45, 7.05, 1.15), (0.4, 0.05, 0.5), [mat((0.2, 0.22, 0.26))], bevel=0)
+    box((6.6, 2.8, 0.7), (0.24, 0.24, 1.4), wood)  # the pump
+    box((6.35, 2.6, 1.2), (0.6, 0.08, 0.08), wood, rot=(0, 0.4, 0), bevel=0)
+    box((6.4, 2.3, 0.2), (1.0, 0.6, 0.4), stone)
+    figure(3.0, -0.4, HERO, h=1.75)
+    for i in range(6):
+        cloud(-90 + i * 38, 205, 74 + (i % 2) * 18, 14, (0.52, 0.52, 0.58))
+    haze(0.009, (0.8, 0.83, 0.92), size=260)
+    camera(s, (0, -7.2, 3.4), (0, 6, 1.9), lens=28)
+
+
+def first_bread(s):
+    """The Capital goes back to work, by a bell that rings."""
+    countryside(s, 'gold')
+    ground(shades((0.5, 0.44, 0.4), n=1, grain=0.4), size=40, bumps=0.05)
+    wood = shades((0.36, 0.23, 0.13), grain=0.4)
+    tint = [(0.74, 0.62, 0.46), (0.66, 0.5, 0.42), (0.6, 0.62, 0.62), (0.76, 0.68, 0.54)]
+    for k in (-1, 1):
+        for i in range(5):
+            house(k * (7.4 + (i % 2) * 0.5), 5 + i * 5.4, 4.6, 5, 4.2 + (i * 5 % 3), shades(tint[(i + (k > 0)) % 4], grain=0.3), shades((0.44, 0.22, 0.16)), lit=i % 2 == 0)
+    tower(0, 34, 2.4, 17, shades((0.66, 0.6, 0.58), grain=0.3), lit=False, roof=shades((0.24, 0.3, 0.42)))
+    bell_shape(0, 31.2, 12.2, 1.1, mat((0.8, 0.56, 0.2), rough=0.35))
+    table(-3.4, 3.8, 2.8, 1.0, wood)
+    for k in range(6):
+        box((-4.7 + k * 0.52, 4.1, 2.45), (0.5, 1.9, 0.06), [mat((0.72, 0.2, 0.16) if k % 2 else (0.94, 0.9, 0.8))], rot=(0.25, 0, 0), bevel=0)
+    for k in (-1, 1):
+        box((-3.4 + k * 1.4, 4.5, 1.2), (0.09, 0.09, 2.4), wood, bevel=0)
+    for i in range(12):
+        ball((-4.5 + (i % 6) * 0.44, 3.55 + (i // 6) * 0.4, 0.95), 0.17, mat((0.84, 0.54, 0.22), grain=0.2), scale=(1.3, 1.0, 0.7))
+    person(-3.4, 4.7, (0.94, 0.92, 0.86), h=1.7)
+    for x, y, h in ((-1.4, 3.6, 1.65), (-0.6, 5.4, 1.1), (2.4, 5.0, 1.7), (3.1, 5.3, 1.6), (0.9, 9, 1.7), (-1.6, 11, 1.65), (1.8, 14, 1.7)):
+        person(x, y, random.choice(DRAB + [(0.6, 0.24, 0.18), (0.22, 0.38, 0.52)]), h=h, skirt=random.random() < 0.4)
+    wagon(3.0, 9.4, wood, None)
+    dog(0.4, 2.6, d=-1)
+    figure(1.6, -0.7, HERO, h=1.75)
+    disk((-10, 250, 44), 10, (1, 0.86, 0.55), 8)
+    haze(0.006, (1.0, 0.82, 0.6), size=260)
+    camera(s, (0, -7.6, 2.5), (0, 8, 3.1), lens=28)
+
+
+def tool_row(s):
+    """An old man's tools along the blanket, in the order he was given them."""
+    wood = shades((0.34, 0.23, 0.14), grain=0.4)
+    room(s, 9, 6, 3.8, shades((0.36, 0.28, 0.21), n=1, grain=0.4), shades((0.3, 0.22, 0.14), n=1, grain=0.4), y0=-8)
+    beams(9, 3.8, wood, range(-6, 6, 2))
+    window(-2.4, 5.8, 2.0, 1.2, 1.1, glow=0.3)
+    straw = shades((0.66, 0.52, 0.26))
+    box((0.3, 3.4, 0.3), (4.4, 1.7, 0.5), straw, bevel=0.14)
+    box((0.5, 3.2, 0.62), (4.0, 1.5, 0.2), [mat((0.4, 0.26, 0.24), grain=0.3)], bevel=0.08)
+    seated(-1.3, 3.9, (0.72, 0.68, 0.6), h=1.75, hair=(0.86, 0.86, 0.86), z=0.75)
+    box((-2.5, 3.3, 0.85), (0.8, 0.5, 0.5), wood)  # the chest, no bigger than a crock
+    box((-2.5, 3.3, 1.18), (0.5, 0.07, 0.12), [mat((0.06, 0.05, 0.05))])
+    iron, ash = mat((0.66, 0.68, 0.74), rough=0.3), mat((0.72, 0.5, 0.28), grain=0.3)
+    box((-0.35, 2.75, 0.78), (0.44, 0.07, 0.06), [iron], bevel=0)  # spokeshave
+    for k in (-1, 1):
+        box((-0.35 + k * 0.3, 2.75, 0.78), (0.2, 0.08, 0.08), [ash])
+    box((0.55, 2.78, 0.78), (0.6, 0.1, 0.05), [iron], bevel=0)  # draw-knife
+    for k in (-1, 1):
+        box((0.55 + k * 0.32, 2.62, 0.79), (0.08, 0.36, 0.08), [ash])
+    box((1.25, 2.72, 0.79), (0.42, 0.2, 0.1), [mat((0.5, 0.52, 0.54))])  # whetstone
+    cone((1.85, 2.72, 0.85), 0.15, 0.17, 0.34, ash, rot=(math.pi / 2, 0, 0.3), verts=10)  # mallet
+    box((1.95, 2.45, 0.8), (0.07, 0.6, 0.07), [ash], rot=(0, 0, 0.3), bevel=0)
+    wheel(3.3, 4.9, 0.95, 0.9, wood[0])
+    lantern(2.6, 3.4, 0.95, watts=110)
+    candle(-3.0, 2.3, 0.05, 60)
+    figure(2.9, 0.4, HERO, h=1.6, staff=False)
+    lamp((0.4, 1.4, 2.7), (1.0, 0.8, 0.58), 260, radius=0.5)
+    haze(0.014, (1.0, 0.76, 0.52), size=40)
+    camera(s, (0, -4.6, 2.2), (0, 4, 1.05), lens=30)
+
+
+def carts_in(s):
+    """The north gate, and a queue of carts coming the wrong way."""
+    land(s, 'grey', grass=(0.3, 0.3, 0.2), road=(0.42, 0.37, 0.32), leaf=(0.4, 0.26, 0.12), trees=((-14, 16, 7), (15, 22, 7.5)))
+    stone, wood = shades((0.52, 0.48, 0.46), grain=0.35), shades((0.34, 0.24, 0.15), grain=0.4)
+    for k in (-1, 1):
+        tower(k * 4.0, 26, 1.8, 8, stone, lit=True, flag=(0.92, 0.72, 0.25))
+        wall(k * 5.5, k * 40, 27, 0.4, 5, stone)
+    box((0, 26, 6.4), (7, 1.4, 1.4), stone)
+    for i in range(3):
+        y, x = 5.0 + i * 6.2, 1.5 - i * 0.4
+        wagon(x, y, wood, None)
+        for k in range(4):  # lying down
+            box((x - 0.6 + k * 0.4, y + 0.1, 1.42), (0.34, 1.5, 0.26), [mat((0.24, 0.32, 0.5) if k % 2 else (0.5, 0.47, 0.42))], bevel=0.1)
+            ball((x - 0.6 + k * 0.4, y - 0.75, 1.5), 0.13, mat(random.choice(SKINS)))
+        horse(x - 3.0, y + 0.4, random.choice([(0.4, 0.26, 0.17), (0.3, 0.2, 0.14), (0.55, 0.5, 0.46)]), d=-1, s=0.95)
+        person(x + 2.0, y - 0.4, (0.26, 0.32, 0.46), h=1.65)
+    person(-3.6, 5.2, (0.86, 0.76, 0.5), h=1.6, skirt=True)  # somebody will have to
+    person(-4.4, 5.8, (0.86, 0.76, 0.5), h=1.15)
+    for i in range(3):
+        box((-4.0 + i * 0.3, 4.7, 0.2 + i * 0.12), (0.6, 0.4, 0.12), [mat((0.95, 0.94, 0.9))])
+    figure(-1.2, -0.8, HERO, h=1.75)
+    for i in range(6):
+        cloud(-90 + i * 38, 205, 72 + (i % 2) * 18, 14, (0.56, 0.55, 0.57))
+    haze(0.009, (0.85, 0.85, 0.88), size=260)
+    camera(s, (0, -8, 2.7), (0, 8, 2.4), lens=29)
+
+
+def new_timber(s):
+    """The gate with new wood in it, pale as a loaf, and wagons going through."""
+    land(s, 'gold', grass=(0.36, 0.38, 0.16), road=(0.54, 0.43, 0.3), trees=((-15, 14, 7.5), (17, 18, 7)))
+    stone, wood, pale = shades((0.56, 0.5, 0.44), grain=0.35), shades((0.36, 0.24, 0.14), grain=0.4), shades((0.92, 0.76, 0.5), grain=0.2)
+    for k in (-1, 1):
+        tower(k * 4.2, 17, 1.8, 8.5, stone, lit=True, flag=(0.2, 0.32, 0.64))
+        wall(k * 5.8, k * 34, 18, 0.4, 5.4, stone)
+        box((k * 2.4, 15.6, 2.0), (0.3, 2.0, 4.0), pale, rot=(0, 0, k * 0.5))
+    box((0, 17, 6.6), (7, 1.5, 1.3), stone)
+    box((-2.55, 15.2, 2.2), (0.5, 0.5, 4.4), pale)  # the post they had to replace
+    for i in range(3):
+        wagon(1.5 - i * 0.2, 7.0 + i * 5.2, wood, shades((0.8, 0.72, 0.56)))
+    horse(-2.6, 5.6, (0.24, 0.15, 0.1), d=-1)  # the crown messenger
+    person(-2.6, 5.6, (0.22, 0.34, 0.66), h=1.5, z=1.35)
+    hut(9.5, 10, 0, 4.6, 4, 2.8, shades((0.66, 0.54, 0.38), grain=0.3), shades(THATCH), lit=True)
+    for i in range(5):  # smoke: somebody has kept it in
+        blob((9.8 + i * 0.35, 10.4, 5.0 + i * 0.8), 0.4 + i * 0.14, [mat((0.86, 0.84, 0.84))])
+    for x, y in ((3.6, 6.4), (4.3, 8.0), (-1.2, 13.4)):
+        person(x, y, random.choice(DRAB), h=1.65)
+    figure(0.2, -0.9, HERO, h=1.75)
+    disk((-34, 250, 42), 10, (1, 0.86, 0.55), 8)
+    haze(0.005, (1.0, 0.86, 0.65), size=260)
+    camera(s, (0, -8.4, 2.7), (0, 8, 2.8), lens=29)
+
+
+def wheels_at_dawn(s):
+    """Wheels, curses, bread, and the road being itself again."""
+    land(s, 'red', grass=(0.3, 0.28, 0.2), road=(0.5, 0.38, 0.32), trees=((-13, 12, 7), (13, 20, 6.5)))
+    wood, canvas = shades((0.34, 0.23, 0.14), grain=0.4), shades((0.86, 0.72, 0.52))
+    for i in range(6):
+        y = 6 + i * 6.4
+        wagon(1.0 + math.sin(i * 0.8) * 1.2, y, wood, canvas)
+        person(-1.1 + math.sin(i * 0.8) * 1.2, y - 0.6, random.choice(DRAB), h=1.65)
+    fire(-4.6, 4.6, 0.26, 200)
+    person(-5.4, 5.0, (0.6, 0.28, 0.2), h=1.55, skirt=True)
+    ball((-4.6, 4.5, 0.75), 0.24, mat((0.1, 0.1, 0.11), rough=0.4))
+    dog(-3.4, 3.8, d=-1)
+    figure(-0.7, -0.8, HERO, h=1.75)
+    disk((4, 250, 22), 13, (1.0, 0.62, 0.34), 9)
+    for i in range(5):
+        cloud(-80 + i * 40, 210, 52 + (i % 2) * 20, 11, (1.0, 0.6, 0.46), emit=1.0)
+    haze(0.006, (1.0, 0.68, 0.52), size=260)
+    camera(s, (0, -8, 2.5), (0, 8, 2.4), lens=30)
+
+
+def courier_hedge(s):
+    """The first hedge in days, and a courier who looks at your boots."""
+    land(s, 'day', grass=(0.34, 0.48, 0.2), road=(0.56, 0.46, 0.33), trees=((-12, 12, 6.5), (14, 16, 7.5), (-20, 26, 7)))
+    b = Bits('hedge', 2)
+    for k in (-1, 1):
+        for i in range(620):
+            y = b.r.uniform(2, 44)
+            g = 0.7 + 0.5 * b.r.random()
+            c = (0.2 * g, 0.38 * g, 0.12 * g) if b.r.random() > 0.05 else (0.8, 0.16, 0.12)
+            b.block((k * (4.6 + b.r.uniform(-0.5, 0.5) + y * 0.02), y, b.r.uniform(0.15, 1.5)), (0.42, 0.42, 0.34), c, rot=(0, 0, b.r.random() * 3))
+    b.done()
+    horse(1.3, 5.2, (0.46, 0.28, 0.16), d=-1)
+    person(1.3, 5.2, (0.62, 0.2, 0.18), h=1.5, z=1.35)
+    box((1.8, 4.8, 1.2), (0.6, 0.24, 0.5), [mat((0.42, 0.27, 0.15))], bevel=0.08)
+    box((1.8, 4.66, 1.34), (0.34, 0.04, 0.22), [mat((0.97, 0.94, 0.84))], bevel=0)
+    for i in range(6):
+        sheep(-9 - (i % 3) * 1.6, 10 + (i // 3) * 2.2, shades((0.92, 0.9, 0.86)), s=0.9)
+    figure(-0.9, -0.5, HERO, h=1.75)
+    disk((-46, 250, 86), 8, (1, 0.98, 0.9), 7)
+    for i in range(5):
+        cloud(-80 + i * 42, 210, 74 + (i % 2) * 20, 13, (1, 1, 1), emit=0.8)
+    haze(0.004, (0.88, 0.94, 1.0), size=260)
+    camera(s, (0, -7.2, 2.3), (0, 6, 2.1), lens=30)
+
+
+def twists_off(s):
+    """Morning, and every door on the causeway being knocked at and opened."""
+    countryside(s, 'gold')
+    ground(shades((0.48, 0.42, 0.34), n=1, grain=0.4), size=30, bumps=0.06)
+    water(26, 400, (0.4, 0.5, 0.5), level=0.05, width=400)
+    wood = shades((0.34, 0.22, 0.13), grain=0.4)
+    cols = [(0.78, 0.68, 0.5), (0.66, 0.56, 0.42), (0.74, 0.7, 0.6)]
+    dc = [(0.5, 0.2, 0.14), (0.24, 0.4, 0.46), (0.46, 0.36, 0.16), (0.3, 0.4, 0.22)]
+    for i in range(4):
+        x = -8.1 + i * 5.4
+        box((x, 8, 1.7), (4.6, 4, 3.4), shades(cols[i % 3], grain=0.3), bevel=0)
+        for t in (-1, 1):
+            box((x, 8 + t * 1.2, 4.1), (5.0, 3.0, 0.3), shades(THATCH, grain=0.4), rot=(-t * 0.7, 0, 0))
+        box((x, 5.94, 1.1), (1.1, 0.14, 2.2), [mat((0.05, 0.04, 0.05))], bevel=0)
+        box((x - 0.5, 5.5, 1.1), (0.12, 1.0, 2.1), [mat(dc[i], grain=0.3)], rot=(0, 0, -0.3))
+        box((x + 1.4, 5.95, 1.8), (0.8, 0.12, 0.7), [mat((1.0, 0.86, 0.6), emit=0.7)], bevel=0)
+        person(x + 0.15, 5.4, DRAB[(i * 2) % 5], h=1.6, skirt=i % 2 == 0)
+        person(x + 0.9, 4.4, [(0.62, 0.3, 0.2), (0.26, 0.4, 0.5)][i % 2], h=(1.3, 1.65)[i % 2])
+        if i % 2:  # the last of the black, in a hand
+            box((x + 0.62, 4.15, 0.75), (0.09, 0.05, 0.5), [mat((0.02, 0.02, 0.03))], rot=(0, 0.2, 0), bevel=0)
+    b = Bits('off', 1)
+    for i in range(11):
+        b.block((b.r.uniform(-6, 6), b.r.uniform(1.6, 3.6), 0.05), (0.34, 0.08, 0.04), (0.03, 0.03, 0.04), rot=(0, 0, b.r.random() * 3))
+    b.done()
+    person(4.6, 2.4, (0.5, 0.46, 0.54), h=1.7, hair=(0.42, 0.4, 0.4), skirt=True)  # the Warden, and her rope
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.26, minor_radius=0.06, location=(4.3, 2.1, 0.95), rotation=(1.4, 0, 0))
+    bpy.context.object.data.materials.append(mat((0.78, 0.62, 0.36)))
+    figure(-0.4, -0.8, HERO, h=1.75)
+    disk((-30, 250, 50), 10, (1, 0.88, 0.6), 8)
+    for i in range(4):
+        cloud(-70 + i * 44, 210, 66 + (i % 2) * 20, 12, (1.0, 0.86, 0.72), emit=0.9)
+    haze(0.005, (1.0, 0.88, 0.68), size=260)
+    camera(s, (0, -7.4, 2.4), (0, 6, 2.2), lens=28)
+
+
+def ring_of_things(s, night=False):
+    """A box, a ring of small things, and each giver come to lift their own."""
+    countryside(s, 'night' if night else 'grey')
+    ground(shades((0.34, 0.33, 0.36), n=1, grain=0.4), size=40, bumps=0.05)
+    stone, wood = shades((0.5, 0.48, 0.5), grain=0.35), shades((0.4, 0.27, 0.16), grain=0.4)
+    for i, (x, y, h) in enumerate(((-9, 14, 5), (-4.5, 17, 7), (4, 17, 3), (8.5, 14, 6), (0, 21, 6))):
+        column(x, y, h, stone, r=0.6)
+    if night:
+        for k in (-1, 1):
+            table(k * 3.6, 5.4, 3.4, 1.0, wood)
+            for i in range(4):
+                seated(k * 3.6 - 1.3 + i * 0.85, 6.2, DRAB[(i + k) % 5], h=1.6, z=0.45)
+            candle(k * 3.6 - 0.7, 5.0, 0.84, 50)
+            candle(k * 3.6 + 0.9, 5.0, 0.84, 50)
+        stars(120)
+    box((0, 4.2, 0.62), (0.9, 2.1, 0.55), wood)
+    for k in (-0.7, 0.7):
+        box((0, 4.2 + k, 0.2), (1.3, 0.14, 0.4), wood)
+    box((0.95, 4.6, 0.45), (0.12, 2.2, 0.9), wood, rot=(0, 0.35, 0))  # the lid, not down yet
+    b = Bits('gifts', 3)
+    pal = ((0.8, 0.2, 0.16), (0.2, 0.4, 0.7), (0.9, 0.75, 0.3), (0.85, 0.84, 0.8), (0.3, 0.55, 0.3), (0.5, 0.3, 0.16))
+    for i in range(26):
+        a = i / 26 * math.tau
+        b.block((math.cos(a) * 2.5, 4.2 + math.sin(a) * 1.9, 0.09), (0.12 + 0.1 * b.r.random(), 0.12, 0.12), pal[i % 6], rot=(0, 0, a))
+    b.done()
+    ball((-0.15, 3.0, 1.14), 0.1, mat((0.95, 0.95, 0.92)), scale=(1.8, 1.4, 0.5))  # the salt dish
+    person(-0.5, 2.95, (0.3, 0.3, 0.36), h=1.6, hair=(0.6, 0.58, 0.56), skirt=True)  # Ansa Pell
+    if not night:
+        for i in range(11):
+            a = math.pi * (0.04 + i * 0.092)
+            person(math.cos(a) * 4.3, 4.6 + math.sin(a) * 2.6, DRAB[i % 5] if i % 4 else (0.6, 0.24, 0.2), h=1.5 + (i % 3) * 0.12, skirt=i % 2 == 0)
+        person(2.5, 2.7, (0.24, 0.42, 0.6), h=1.15, skirt=True)  # the dyer's girl
+    else:
+        lantern(0.75, 2.7, 1.0, watts=90)
+    person(-4.4, 3.2, (0.42, 0.32, 0.22), h=1.8)  # Bellik, and his broom
+    box((-4.0, 3.0, 0.9), (0.06, 0.06, 1.9), wood, rot=(0, 0.1, 0), bevel=0)
+    cone((-3.92, 3.0, 0.14), 0.24, 0.08, 0.34, mat((0.6, 0.46, 0.24), grain=0.4), verts=9)
+    figure(1.9, -0.6, HERO, h=1.75)
+    haze(0.009, (0.55, 0.6, 0.9) if night else (0.8, 0.82, 0.9), size=260)
+    camera(s, (0, -7.0, 2.7), (0, 5, 1.6), lens=29)
+
+
+def only_wood_and_iron(s):
+    """The door is only wood and iron. They sit down where they are."""
+    countryside(s, 'gold')
+    ground(shades((0.56, 0.52, 0.5), n=1, grain=0.35), size=50, bumps=0.03)
+    stone, wood = shades((0.6, 0.5, 0.52), n=1, grain=0.25), shades((0.36, 0.23, 0.13), grain=0.4)
+    box((0, 19, 5), (24, 4, 10), stone, bevel=0)
+    for x in (-9, -5.6, 5.6, 9):
+        box((x, 16.9, 5.6), (1.3, 0.2, 3.2), [mat((0.95, 0.86, 0.66), emit=0.6)], bevel=0)
+    for x in (-12.5, 12.5):
+        tower(x, 18, 2.0, 14, stone, lit=False, roof=shades((0.3, 0.34, 0.46)), flag=(0.92, 0.72, 0.25))
+    for i in range(5):
+        box((0, 15.6 - i * 0.7, 1.5 - i * 0.3), (9 + i * 0.9, 0.8, 0.32), stone, bevel=0)
+    for k in (-1, 1):
+        box((k * 1.25, 16.8, 4.0), (2.4, 0.3, 4.8), wood)
+        for z in (2.6, 5.4):
+            box((k * 1.25, 16.6, z), (2.3, 0.1, 0.22), [mat((0.14, 0.13, 0.15))], bevel=0)
+    for k in (-1, 1):
+        box((k * 2.8, 16.7, 4.2), (0.6, 0.6, 5.4), stone)
+    box((0, 16.7, 6.8), (6.4, 0.7, 0.6), stone)
+    dark = (0.1, 0.1, 0.14)
+    for i in range(34):  # an hour ago they were the enemy
+        k = -1 if i % 2 else 1
+        x, y = k * (1.9 + (i // 2 % 5) * 1.35 + (i % 3) * 0.2), 4.4 + (i // 10) * 2.1
+        seated(x, y, dark if i % 5 < 3 else DRAB[i % 5], h=1.6, z=0.0, hair=random.choice([(0.5, 0.36, 0.2), (0.2, 0.14, 0.1), (0.7, 0.55, 0.3)]))
+    for x, y in ((-3.4, 3.4), (2.6, 3.2), (4.6, 5.6), (-5.2, 5.2)):  # helms, put down
+        ball((x, y, 0.16), 0.2, mat((0.12, 0.12, 0.16), rough=0.35))
+    for k in (-1, 1):  # lamps lit, though it is broad day
+        box((k * 6.2, 8.5, 1.7), (0.12, 0.12, 3.4), [mat((0.1, 0.1, 0.12))], bevel=0)
+        ball((k * 6.2, 8.5, 3.55), 0.24, mat((1.0, 0.75, 0.35), emit=7))
+    person(-5.6, 8.2, (0.2, 0.24, 0.42), h=1.75, tool=3.2)
+    person(0.2, 6.2, (0.6, 0.3, 0.2), h=1.65, skirt=True)  # somebody shares out bread
+    ball((0.45, 5.9, 1.05), 0.2, mat((0.84, 0.56, 0.26)), scale=(1.5, 0.9, 0.7))
+    figure(-0.8, -0.4, HERO, h=1.75)
+    disk((-30, 250, 60), 10, (1, 0.9, 0.62), 8)
+    for i in range(4):
+        cloud(-70 + i * 46, 210, 74 + (i % 2) * 18, 12, (1.0, 0.9, 0.78), emit=0.9)
+    haze(0.005, (1.0, 0.88, 0.7), size=260)
+    camera(s, (0, -8, 2.9), (0, 8, 3.2), lens=28)
 
 
 # --- moments inside the events ---------------------------------------------
@@ -6951,6 +7599,28 @@ SETS = {
     'love_orin_4': half_struck,
     'civilian_return_fields': yellow_rows,
     'civilian_aldenmoor_dilemma': two_promises,
+    'event3_procession': ring_of_things,
+    'event3_wake_after': lambda s: ring_of_things(s, night=True),
+    'harem_end_square': only_wood_and_iron,
+    'event2_well_hour': well_hour,
+    'event2_crown_victory': crown_well,
+    'event7_last_evening': door_street,
+    'event7_strike': lambda s: door_street(s, night=True),
+    'event1_crushed': ram_through,
+    'event2_veteran': chestnuts,
+    'event1_collector_table': thin_mutton,
+    'event3_rane': folded_table,
+    'event6_cairnwake': sea_road,
+    'event5_rolls': roll_room,
+    'event5_war_gallery': under_gallery,
+    'event5_war_after': doors_yard,
+    'event5_coda': first_bread,
+    'event4_last_story': tool_row,
+    'event3_coda': carts_in,
+    'event1_coda': new_timber,
+    'salt_road_departure': wheels_at_dawn,
+    'event4_mira_check': courier_hedge,
+    'event4_contained': twists_off,
     'event6_coda': shingle_market,
     'event8_gathering': who_came,
     'epilogue_tidings': tidings,
@@ -7034,4 +7704,6 @@ for i, name in enumerate(NAMES or SETS):
             o.data.energy *= random.uniform(0.5, 0.8)
         scene.render.filepath = f'{RAW}/{name}_b.png'
         bpy.ops.render.render(write_still=True)
+    else:  # never pair this with the second frame of an older render
+        pathlib.Path(f'{RAW}/{name}_b.png').unlink(missing_ok=True)
     depth_pass(scene, f'{RAW}/{name}_z.png')

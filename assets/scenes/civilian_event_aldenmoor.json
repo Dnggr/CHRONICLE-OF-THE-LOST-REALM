@@ -294,7 +294,7 @@
   },
   {
     "sceneId": "civilian_aldenmoor_joss_visit",
-    "illustrationId": null,
+    "illustrationId": "civilian_return_fields",
     "narrative": "Joss finds you mid-effort, wiping mud on trousers that have clearly given up looking presentable days ago.\n\n@Joss: Look who couldn't stay away. I'm not going to make this weird by admitting I'm glad. So I won't. I'm just going to hand you this shovel and let the gladness stay implied.",
     "choices": [
       {

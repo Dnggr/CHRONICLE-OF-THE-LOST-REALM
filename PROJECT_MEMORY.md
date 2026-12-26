@@ -1687,5 +1687,26 @@ v1.22.0+22, build, verify, and replace the APK.
 5. **A slip in the royal route.** Leaving the tavern before the fight led to
    the page about the fight, bruise included. It now leads north.
 
-Open: never played on a real phone; audio not judged by ear; about 530
-scenes still have no picture; about 115 facts are still never read.
+### Second round, same day, same branch
+
+6. **A tap on the empty page did nothing.** The tap area was only as tall
+   as the words, so on a short page (the first of a new game, any page just
+   resumed) tapping below them had no effect, with no cue to explain it.
+   This is in the released v1.21.0. Fixed, with a test
+   (`test/smooth_test.dart`). There is still no arrow cue, by the owner's
+   earlier decision.
+7. **Half of what a hero was owed was never told.** Echoes were told only on
+   arriving at a crossroads: about 4.5 told a run, 5 left at the ending. One
+   more is now told on coming back from the first side visit of each stop
+   (`road_told`): about 8 told, 2.6 left. New echoes are worth writing only
+   while this holds, so measure before adding many more.
+8. **15 more echoes** (Lowfold's ewes, Fen and the boots, Corvin, Garrow,
+   Saoirse's blue thread). Some say the hero was right and it still hurt.
+9. **22 more pictures (232 in all)**, by the same count of incoming roads,
+   and 8 pages sharing one that fits.
+10. **A picture's two frames must show one place.** A re-render without
+   lamps used to keep the second frame of the render before it. The tool
+   now deletes it, and `test/living_art_test.dart` compares the frames.
+
+Open: never played on a real phone; audio not judged by ear; about 505
+scenes still have no picture; about 100 facts are still never read.

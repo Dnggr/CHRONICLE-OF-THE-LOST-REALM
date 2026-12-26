@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
+import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lost_realm/ui/fighter/body.dart';
@@ -36,6 +38,44 @@ void main() {
     final life = _json('assets/images/illustrations/life.json');
     expect(Pictures.all.keys.where((id) => !life.containsKey(id)), isEmpty,
         reason: 'run tool/find_lights.py');
+  });
+
+  testWidgets('both frames of a picture show the same scene', (tester) async {
+    // The second frame is the first with its lights guttering. Once it was
+    // left over from another render, and the page flickered between two
+    // places. Lights dim; what stands where does not change.
+    final odd = <String>[];
+    await tester.runAsync(() async {
+      for (final id in Pictures.all.keys) {
+        final bytes =
+            File('assets/images/illustrations/$id.png').readAsBytesSync();
+        final codec = await instantiateImageCodec(bytes);
+        final image = (await codec.getNextFrame()).image;
+        final px = (await image.toByteData())!;
+        final w = image.width ~/ 2;
+        var n = 0, a = 0.0, b = 0.0, aa = 0.0, bb = 0.0, ab = 0.0;
+        for (var y = 0; y < image.height; y += 2) {
+          for (var x = 0; x < w; x += 2) {
+            double lum(int at) =>
+                (px.getUint8(at) + px.getUint8(at + 1) + px.getUint8(at + 2)) /
+                3;
+            final p = lum((y * image.width + x) * 4);
+            final q = lum((y * image.width + x + w) * 4);
+            n++;
+            a += p;
+            b += q;
+            aa += p * p;
+            bb += q * q;
+            ab += p * q;
+          }
+        }
+        final match =
+            (n * ab - a * b) / sqrt((n * aa - a * a) * (n * bb - b * b));
+        if (match < 0.85) odd.add('$id ${match.toStringAsFixed(2)}');
+        image.dispose();
+      }
+    });
+    expect(odd, isEmpty);
   });
 
   test('a face sheet holds six frames for every mood', () {

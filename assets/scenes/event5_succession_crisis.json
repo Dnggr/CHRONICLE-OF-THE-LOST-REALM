@@ -344,7 +344,7 @@
   },
   {
     "sceneId": "event5_precinct_back",
-    "illustrationId": null,
+    "illustrationId": "event5_kings_health",
     "narrative": "You come back up to the Vael Gate as the hour thuds. The woman with the needle has moved on to the next tower. In the outer court the queue of petitioners has not grown shorter. It has only learned to sit.\n\nLady Marrow is still on the bench with her book. Her daughter still stands one pace behind and to the left. The Regent-Marshal has got as far as the south wall, where he is counting buckets.\n\n@Pie-seller: You've been down the hill. You've ash on your hem. Well, he's not died while you were gone, if that's what you ran for. Bench, ledger, or the gate. It's all there is.",
     "choices": [
       {
@@ -454,7 +454,7 @@
   },
   {
     "sceneId": "event5_king_maud",
-    "illustrationId": null,
+    "illustrationId": "event5_king",
     "narrative": "The light goes orange on the wall. The King has stopped looking at the map. He is looking at the window, and his hands have begun to move on the coverlet as if sorting something.\n\n@King Aldric: Can anybody here whistle?\n\nNobody can, or nobody will. The physician snores.\n\n@King Aldric: Through the teeth. Not the lips. She did it through the teeth, you could hear it in the stable yard. They said it wasn't. They said a girl who.\n\nThe poppy has him. The words come soft and run together like ink on a wet page. You catch a name. You catch _fourteen_. You hear the Regent-Marshal's pen, which has not stopped, and which is the only steady sound in the room.\n\n@King Aldric: Asked me. In front of all of them. And I said.\n\nHe is crying, without any fuss, the way an old man's eyes water in wind. He does not seem to know it. He turns his head on the pillow and looks straight at you. He is trying with everything he has left to hand you something, and his mouth will not carry it.",
     "choices": [
       {

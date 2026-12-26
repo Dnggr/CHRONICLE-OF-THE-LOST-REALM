@@ -776,5 +776,167 @@ class Echo {
             'each other.\n\nHe sighs. He dips his pen. He begins a third '
             'line.',
         gives: {'reputation.crown': 1}),
+    Echo(
+        'dragon_tally',
+        'A drover is telling the inn about Lowfold, and nobody will '
+            'believe him.\n\n@Drover: I\'m saying it was lent. The whole '
+            'flock. A ewe here, two there. I asked who\'d lent the first, '
+            'and they all looked at their boots.\n\n@Innkeeper: Somebody must '
+            'have started it.\n\n@Drover: They said that somebody had the '
+            'sense to keep quiet.',
+        value: 'village',
+        gives: {'reputation.commonfolk': 1}),
+    Echo(
+        'dragon_tally',
+        'There is a crate by the inn door with your name on it. It is '
+            'shouting.\n\nInside are three lambs, very clean, and very angry. '
+            'The label is tied on with wool.\n\n_Three of the best. I said I '
+            'would. W. Calloway._\n\nYou cannot take three lambs where you '
+            'are going. You sell them to a widow with a good field, and you '
+            'make her promise about the field.\n\n+18 Silver',
+        value: 'bought',
+        when: "npc.wren_calloway.status != 'dead'",
+        gives: {'gold': 18}),
+    Echo(
+        'dragon_tally',
+        'An old man at the fire has come from the Tally at Lowfold. '
+            'They read the whole book out, he says, every year, and it '
+            'takes till dark.\n\n@Old man: There\'s one in it now that\'s not '
+            'sheep. _Calloway, Tam. One soul._ They all stop for him. You '
+            'could hear the wind.\n\nHe looks into his cup.\n\n@Old man: I went '
+            'home and asked my lad to write mine down. Just so it\'s '
+            'somewhere.',
+        value: 'tam',
+        gives: {'reputation.honor': 1}),
+    Echo(
+        'plague_corvin',
+        'A man is sitting by himself on the grass, with a loaf. The '
+            'buttons of his coat are done up right.\n\n@Corvin: Maud. Peter. '
+            'And I called the little one Anna. I thought, somebody might '
+            'ask me again.\n\nHe breaks the loaf, and holds out '
+            'half.\n\n@Corvin: I don\'t preach now. I say them, mornings. It '
+            'isn\'t an answer. It\'s only true.',
+        value: 'named',
+        gives: {'health': 8}),
+    Echo(
+        'plague_corvin',
+        'The carters are laughing about a mad preacher in the Reaches, '
+            'who stood on a block in the rain shouting about somebody who '
+            'laughed in chapel.\n\n@Carter: One house, he had. One! And he\'d '
+            'been giving it out as the whole Realm. Somebody told them, '
+            'right to his face.\n\nThey think that it is a very good story. '
+            'You had been right. You had been right in front of forty '
+            'people.\n\nYou find that you do not want the rest of your '
+            'supper.',
+        value: 'exposed',
+        gives: {'reputation.honor': -1}),
+    Echo(
+        'plague_fen',
+        'Two boys go past the well in a hurry, one behind the other. '
+            'The one in front has boots that are much too big for him. He '
+            'has stuffed them with straw, and he walks like a '
+            'king.\n\n@Second boy: It\'s my turn at the ford! You said! '
+            'They\'re half mine!\n\nYou know those boots. You bought them '
+            'once, for more than they were worth. You had wondered if you '
+            'were being a fool.',
+        value: 'paid',
+        gives: {'health': 6}),
+    Echo(
+        'plague_fen',
+        'There is a small packet for you behind the bar. It holds a '
+            'silver ring, worn very thin, and a scrap of paper. The '
+            'spelling is his own.\n\n_You never said. So I thort about it. I '
+            'took the rest back, the ones I new. This one I dont no whose. '
+            'You are good at asking peple. F._\n\nYou give it to the clerk of '
+            'the parish, with the date and the place. It takes him nine '
+            'days to find her.',
+        value: 'kept',
+        gives: {'reputation.honor': 2}),
+    Echo(
+        'plague_fen',
+        'The lad has walked from Withy End. It is a long way. He has a '
+            'spade on his back, and a question, and he has been getting it '
+            'ready the whole time.\n\n@Fen: You said put it back, so I did. '
+            'And nobody\'s sisters ate it. So who was it for?\n\nYou think '
+            'about it honestly, and it takes a while. You say that you are '
+            'not sure. You say that you had soup inside you when you said '
+            'it.\n\n@Fen: All right.\n\nHe nods slowly. It seems to be the '
+            'first answer anyone has given him that he can use. You buy him '
+            'his dinner, and one to carry.',
+        value: 'shamed',
+        gives: {'gold': -2, 'reputation.commonfolk': 1}),
+    Echo(
+        'plague_line',
+        'Your arms ache before you know why. Then you see it. The baker '
+            'at the crossroads is passing loaves up to a wagon on a peel, '
+            'nine foot of ash, wagging like a fishing rod.\n\n@Baker: It\'s '
+            'how they did it in the Reaches. Bread down the pole, so that '
+            'nobody need touch. It saved a deal of folk. I don\'t know whose '
+            'idea it was.\n\nIt was the baker\'s. You only held on.\n\nShe '
+            'throws you a roll. You catch it. You are rather proud of that.',
+        value: 'fed',
+        gives: {'health': 8}),
+    Echo(
+        'schism_garrow',
+        'A man with a cough is mending the inn wall. He is slow, and he '
+            'is doing it well. He sees you, and puts down the '
+            'trowel.\n\n@Garrow: I brought my mam\'s ribbon back. I\'d had it '
+            'all this time. I put it with the others. The one that sweeps, '
+            'he went round it.\n\nHe looks at the wall for a bit.\n\n@Garrow: '
+            'I\'d have hanged for that plate. I had soup.',
+        value: 'fed',
+        gives: {'reputation.honor': 1}),
+    Echo(
+        'schism_garrow',
+        'There is a list on the notice post, from the assize. Such '
+            'lists are always short, and always neat.\n\n_Garrow, labourer. '
+            'Of the temple vault, by night, with a copied key. Two years at '
+            'the quarries. He named nobody._\n\nWhoever gave him the key is '
+            'not on the list. You had both known that he would not be.\n\nYou '
+            'took a thief to the watch. It was the right thing, and it was '
+            'the whole of the law. You read it again, to see if that helps.',
+        value: 'watch',
+        gives: {'reputation.crown': 1}),
+    Echo(
+        'schism_parting_gift',
+        'A child sits down across from you at the trestle, and '
+            'stares.\n\n@Child: My gran left a button there, and there was a '
+            'thing next to it. She said that somebody had only just put it '
+            'down, because it was still warm. She said, that\'s '
+            'company.\n\nYou ask what sort of thing it was.\n\nThe child tells '
+            'you. You had missed it on the road, now and then. You find '
+            'that you have stopped.',
+        gives: {'health': 6}),
+    Echo(
+        'orc_truth_oath',
+        'A rider with ash on her thumb is letting her horse drink. She '
+            'does not greet you. She looks at your hand, where you once '
+            'closed it on a token.\n\n@Rider: Kesh asks nothing. She said to '
+            'say so. She said, tell them that I am not asking.\n\nShe '
+            'tightens a girth which was already tight.\n\n@Rider: She has '
+            'kept your place at the fire. She says it is because nobody '
+            'else fits in it.',
+        gives: {'health': 8}),
+    Echo(
+        'mira_valley_coop',
+        'An assessor is having trouble with his dinner. He has a paper '
+            'beside his plate, and he keeps on reading it.\n\n@Assessor: They '
+            'all have one now. Every valley from here to the ford. _Terms._ '
+            'They make you write it yourself, in front of them, and they '
+            'watch your hand.\n\nHe turns it over, as if there might be a '
+            'mistake on the back.\n\n@Assessor: The worst of it is that they '
+            'are perfectly fair.',
+        value: 'recognized',
+        gives: {'reputation.commonfolk': 2}),
+    Echo(
+        'saoirse_indirect_contact',
+        'You have gone past the waymarker before you stop, and go '
+            'back.\n\nThere is a blue thread round it, low down, where only '
+            'somebody who was looking would look. It is tied in a hurry. It '
+            'is quite new.\n\nIt says one word, and the word is _alive._ You '
+            'leave it where it is. A mile further on, you notice that you '
+            'are whistling.',
+        when: "npc.saoirse_bellwether.status != 'dead'",
+        gives: {'health': 10}),
   ];
 }

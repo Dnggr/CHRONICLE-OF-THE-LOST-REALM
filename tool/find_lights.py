@@ -36,7 +36,10 @@ def airs():
     for line in (ROOT / 'tool/stages.txt').read_text().splitlines():
         if '|' in line and line[0] != '#':
             name, place, hour = (c.strip() for c in line.split('|')[:3])
-            out[name] = 'dust' if place.split()[0] in inside else air.get(hour, 'none')
+            kind = place.split()[0]
+            # Birds would cross the walls of an alley or a gate.
+            walled = kind in ('alley', 'gate', 'wall', 'courtyard', 'belfry') and air.get(hour) == 'birds'
+            out[name] = 'dust' if kind in inside else 'none' if walled else air.get(hour, 'none')
     return out
 
 

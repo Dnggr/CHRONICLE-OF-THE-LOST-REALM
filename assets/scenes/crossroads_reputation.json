@@ -53,6 +53,16 @@
         "effects": {
           "reputation.infamy": -1
         }
+      },
+      {
+        "id": "notice_altered_go_or",
+        "label": "Leave the one true line as it was",
+        "aftermath": "You had one more change in mind. You could have scratched out what they say you did.\n\nYou leave that. You can lie about your height to forty people, and sleep. The other thing is written down because it happened.\n\nYou go to fill your bottle. You remember, just in time, to limp.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "reputation.infamy": -1,
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -70,6 +80,17 @@
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "reputation.infamy": 1
+        }
+      },
+      {
+        "id": "notice_seen_go_or",
+        "label": "Sign the second sheet yourself. It is true",
+        "aftermath": "You borrow the innkeeper's pencil. She lets you, chiefly out of surprise. Under _Tampers with notices_ you write _Yes. Sorry about the paper,_ and your name.\n\n@Innkeeper: That's the first honest thing that's been on that post all year.\n\nShe does not take it down. But she sells you breakfast.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "reputation.infamy": 1,
+          "reputation.honor": 1,
+          "health": 5
         }
       }
     ]
@@ -1859,6 +1880,20 @@
           "reputation.infamy": 3,
           "reputation.honor": -1,
           "run_history": "Drew on the reckoner Halla Wend, and ran"
+        }
+      },
+      {
+        "id": "fled_go_or",
+        "label": "Shout back what the money was for, and then run",
+        "aftermath": "You stop at the edge of the firelight, and you tell her. It takes one breath. It is not an excuse. It is only the part that is not in her book.\n\nHer pen stops.\n\n@Halla: There is no column for that.\n\nA moment later, as you go over the wall, you hear it start again. You could swear that she is ruling a new line.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.halla_wend.status": "hunted",
+          "world_flags.reckoner": "hunted",
+          "reputation.infamy": 3,
+          "reputation.honor": -1,
+          "run_history": "Drew on the reckoner Halla Wend, and ran",
+          "npc.halla_wend.trust": 1
         }
       }
     ]

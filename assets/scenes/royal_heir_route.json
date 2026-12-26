@@ -14,6 +14,17 @@
           "world_flags.royal_mothers_notebook": true,
           "run_history": "Remembered the private notebook left by the royal mother"
         }
+      },
+      {
+        "id": "royal_birthright_continue_or",
+        "label": "Turn to the last page she wrote on",
+        "aftermath": "It is only half full. It is a list, in a hurry.\n\n@Mother's hand: Boots, they are through at the toe again. Ask cook about the honey. The window.\n\nThat is all. You used to be angry that there was nothing more. You had wanted a message.\n\nYou are older now. You see that you were in every line of it.",
+        "outcomeSuccessNode": "royal_childhood_fenn",
+        "effects": {
+          "world_flags.royal_mothers_notebook": true,
+          "run_history": "Remembered the private notebook left by the royal mother",
+          "health": 5
+        }
       }
     ]
   },

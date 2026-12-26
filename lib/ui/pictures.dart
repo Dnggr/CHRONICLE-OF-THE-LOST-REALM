@@ -608,6 +608,26 @@ class Pictures {
     'dragon_tally_count': Weather.none,
     'wanderer_saoirse_return': Weather.none,
     'wanderer_saoirse_camp_night': Weather.embers,
+    // The pages every road passes through.
+    'event6_coda': Weather.none,
+    'event8_gathering': Weather.embers,
+    'epilogue_tidings': Weather.embers,
+    'chapter1_harvest_mira_check': Weather.none,
+    'event4_eve': Weather.none,
+    'event5_unfelting': Weather.none,
+    'event1_last_bell': Weather.none,
+    'dragon_eve': Weather.none,
+    'event1_closed_doors': Weather.embers,
+    'event2_fenn_falls': Weather.embers,
+    'event5_king': Weather.embers,
+    'event6_net_loft': Weather.none,
+    'event6_long_net': Weather.none,
+    'dragon_wren_farewell': Weather.snow,
+    'event4_coda': Weather.none,
+    'event7_occupation': Weather.none,
+    'event2_coda': Weather.none,
+    'dragon_quill': Weather.none,
+    'event7_last_road': Weather.none,
   };
 }
 

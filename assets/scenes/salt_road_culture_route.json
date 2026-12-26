@@ -159,6 +159,16 @@
         "effects": {
           "run_history": "Left the Salt Road carrying its people, customs, and hard lessons"
         }
+      },
+      {
+        "id": "salt_road_to_north_or",
+        "label": "Walk the first mile beside the last wagon, and push where it sticks",
+        "outcomeSuccessNode": "event2_envoy",
+        "effects": {
+          "run_history": "Left the Salt Road carrying its people, customs, and hard lessons",
+          "reputation.commonfolk": 1
+        },
+        "aftermath": "It sticks twice. The second time you go in to the shin.\n\nThe carter does not say thank you. He says _left a bit,_ and _now,_ and, when it is out, he throws you the heel of a loaf without looking round.\n\nIt comes to you some way further on that he never asked who you were. You had been about to tell him. You are glad that you did not."
       }
     ]
   }

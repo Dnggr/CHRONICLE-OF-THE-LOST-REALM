@@ -577,5 +577,204 @@ class Echo {
             'thirty years I never saw that man off duty. He had his boots '
             'off. He looked at me as if to say, well, somebody told me I '
             'could.'),
+
+    // ---- Added later: facts that had been noted and never used ----
+    Echo(
+        'dragon_cairn',
+        'A shepherd is telling the potboy the way over the ridge, and '
+            'drawing it in spilt ale.\n\n@Shepherd: Left at the cairn. '
+            'There\'s a bell on top. You\'ll hear it before you see it, if '
+            'there\'s wind.\n\nHe says that everyone who goes by puts a stone '
+            'on. It is over his head now. He does not know who started it.',
+        value: 'built',
+        gives: {'reputation.commonfolk': 1}),
+    Echo(
+        'dragon_cairn',
+        'There is a stone on the well-kerb with a bit of wool tied '
+            'round it, and your name.\n\nWren has sent it, by three carters. '
+            'There is no letter. There is only a smudged label.\n\n_This one '
+            'went nearly as far as the first wall. I have been practising._',
+        value: 'thrown',
+        when: "npc.wren_calloway.status != 'dead'",
+        gives: {'health': 6}),
+    Echo(
+        'dragon_cairn',
+        'Somebody in the camp is singing a shearing song, the kind with '
+            'forty verses, and singing it properly.\n\nYou heard it once in a '
+            'voice that could not hold the tune. You had stood at a wall '
+            'with your back turned, and waited.\n\nYou find that you know all '
+            'the words. You find that you like the other version better.',
+        value: 'alone',
+        gives: {'health': 5}),
+    Echo(
+        'dragon_water_filled',
+        'A thatcher at the next fire is complaining about '
+            'Lowfold.\n\n@Thatcher: Half the north side never burned. I\'d '
+            'counted on the north side. Somebody\'d gone and filled the '
+            'butts.\n\nHe asks why you are smiling. Your shoulders, all at '
+            'once, remember every bucket.',
+        gives: {'reputation.commonfolk': 1}),
+    Echo(
+        'dragon_village_knows',
+        'Two children by the well are playing at dragons. One of them '
+            'roars. The other one puts up a hand.\n\n@Girl: No. Pip from '
+            'Lowfold says that\'s wrong. He says you have to be _looking_ '
+            'for something.\n\nThe first one thinks about it. Then she goes '
+            'round the well again, very slowly, with her arms out, turning '
+            'over stones.',
+        gives: {'reputation.honor': 1}),
+    Echo(
+        'plague_garrick_word',
+        'A lad with a spade over his shoulder stops to fill his bottle. '
+            'He digs graves, he says. He is not ashamed of it.\n\n@Fen: Six '
+            'foot. All of them, all through the worst. They said go '
+            'shallow, and I said no, my da sent word.\n\nHe looks at you a '
+            'second time.\n\n@Fen: It was you brought it. You sat down with '
+            'him. He\'d been asking people all day.',
+        gives: {'reputation.commonfolk': 2}),
+    Echo(
+        'plague_medicine_secured',
+        'A man you do not know comes across the grass and holds out his '
+            'left hand. The right one shakes.\n\n@Man: I was the ninth tin. '
+            'She told me. She said there were twelve, and I was the '
+            'ninth.\n\nHe does not seem to have planned what to say after '
+            'that. He goes on shaking your hand.',
+        gives: {'health': 8}),
+    Echo(
+        'plague_ruin_looted',
+        'There is a new notice on the post, in a neat physician\'s hand. '
+            '_Any person who bought lead, or a jar, from the carter of '
+            'Factor Pryce: do not keep it in the house. Do not let children '
+            'handle it._\n\nBelow, in another hand: _Too late for ours._\n\nYou '
+            'read it twice. You had wondered, from time to time, where it '
+            'had all gone.',
+        gives: {'reputation.honor': -1}),
+    Echo(
+        'mira_estranged_letter_sent',
+        'There is a letter for you at the hedge-inn. It has been there '
+            'for some time.\n\nIt is three lines. The first is about the '
+            'weather. The second says that somebody left the gate on the '
+            'latch, and she has not got round to shutting it.\n\nThe third '
+            'line has been crossed out. You hold it up to the light for a '
+            'good while. It might be _come_. It might be only _cows_.',
+        gives: {'npc.mira_talbot.trust': 1}),
+    Echo(
+        'schism_returned_silver',
+        'A woman is eating soup by the wayside with great attention, as '
+            'if somebody might ask her about it later.\n\n@Woman: It\'s from '
+            'the temple kitchen. They send a cart now. It goes out as far '
+            'as this. Somebody put thirty silver in the crock, all at once, '
+            'and the cook sat down on the floor.\n\nShe holds out the bowl. '
+            'It wants salt. It is the best thing that you have eaten for a '
+            'month.',
+        gives: {'health': 10}),
+    Echo(
+        'tollkeeper_watched_hostages',
+        'An old woman sits down beside you on the kerb without asking, '
+            'and pats your knee.\n\n@Old woman: I was looking at the trees on '
+            'the left. I looked and I looked. I thought, if one person here '
+            'has the sense to watch _me_.\n\nShe gives you an apple. She has '
+            'polished it on her shawl.',
+        gives: {'health': 5, 'reputation.commonfolk': 1}),
+    Echo(
+        'event5_felt_kept',
+        'You feel in your pocket for a coin, and find a strip of black '
+            'felt.\n\nA groom is watering horses at the trough. He sees it. '
+            'He does not say anything. He opens his own coat, only a little '
+            'way, and there is a strip like it, pinned on the inside.\n\nHe '
+            'goes back to the horses. That is all. You are both a little '
+            'less alone about it.',
+        gives: {'health': 4}),
+    Echo(
+        'event5_maud_recorded',
+        'A very small girl is being dragged past the crossroads by the '
+            'hand.\n\n@Girl: Maud. MAUD. It\'s my name. It\'s a '
+            'queen\'s.\n\n@Mother: She wasn\'t a queen, lovey.\n\n@Girl: She was '
+            '_going_ to be. They wrote it down.\n\nThere have been four Mauds '
+            'christened in this parish since the spring. For seventy years '
+            'before that, there was not one.',
+        gives: {'reputation.crown': 1}),
+    Echo(
+        'event5_stood_with_corenna',
+        'A rider hands you a flat parcel, and does not wait for an '
+            'answer. It holds one kid glove, for the left hand. The '
+            'shoulder seam of something has been cut up to line it.\n\n_From '
+            'the coat I wore that night,_ says the card. _I had thought it '
+            'was the stone that held me up. I should like it known that I '
+            'do know the difference. C. M._',
+        gives: {'npc.corenna_marrow.trust': 1}),
+    Echo(
+        'corwin_still_searching',
+        'There is a new sheet on the notice post, in a hand you know. '
+            'It has been written out many times, and it has got '
+            'shorter.\n\n_Elsa. If you are well, you need not write. If you '
+            'are not, I am at the milestone inn, most winters. C._\n\nIt is a '
+            'much better notice than the old one. You stand and look at it '
+            'for longer than you can explain to the potboy.',
+        gives: {'reputation.honor': 1}),
+    Echo(
+        'harvest_cause_known',
+        'There is a field by the crossroads with nothing in it but '
+            'clover. Somebody has put up a board.\n\n_NOT IDLE. RESTING. (Ask '
+            'at the inn.)_\n\nYou ask at the inn. It turns out that a farmer '
+            'told a farmer, who told them. It is all over the valley now. '
+            'No one can say who had it first.',
+        gives: {'reputation.commonfolk': 1}),
+    Echo(
+        'prologue_asked_stray',
+        'There is a cat on the well-kerb, or something that has read '
+            'about cats.\n\n@Stray: You asked what the other lines said. '
+            'Hardly anyone does. They ask what _theirs_ will.\n\nIt washes '
+            'one paw, for the look of the thing.\n\n@Stray: I went back and '
+            'read yours. As far as it goes. I had to read it twice.\n\nWhen '
+            'you look again there is only a wet place on the stone, and the '
+            'wrong number of footprints.',
+        gives: {'health': 5}),
+    Echo(
+        'mercenary_protected_granary',
+        'A carter counts his sacks at the well, aloud, and gets to the '
+            'end, and looks surprised.\n\n@Carter: All there. That\'s twice '
+            'this month. There used to be a company worked this road. They '
+            'say that somebody of theirs turned round and stood in front of '
+            'a granary, and after that the rest hadn\'t the face for '
+            'it.\n\nThe old badge is in your pocket. For once it does not '
+            'weigh anything.',
+        gives: {'reputation.commonfolk': 1}),
+    Echo(
+        'aldenmoor_sent_word_outcome',
+        'A parcel has come from Aldenmoor. It has been a long time on '
+            'the road. There is a pair of socks in it, and a drawing.\n\nThe '
+            'drawing is of a house with four people outside. One of them is '
+            'much taller than the door. Under it, Nessa has written: _I '
+            'have left you in. So that you know there is a place._',
+        gives: {'health': 8}),
+    Echo(
+        'aldenmoor_survived_without_you',
+        'A pedlar has come through Aldenmoor. You ask, as if it did not '
+            'matter much, how they are getting on.\n\n@Pedlar: Oh, grand. '
+            'They\'ve a girl there who runs the whole place. Nessa '
+            'something. She\'s a terror.\n\nHe scratches his ear.\n\n@Pedlar: '
+            'She asked me the same about you. In just that voice.',
+        gives: {'health': 6}),
+    Echo(
+        'war_hawk',
+        'A woman in a grey shawl is asking everybody at the crossroads '
+            'the same thing. She comes to you last.\n\n@Woman: Were you at '
+            'the front? They said one blow. They said home for the sowing. '
+            'I\'ve sown it myself. I only want to know when to start '
+            'looking.\n\nYou had stood in a tent, and somebody had asked what '
+            'you thought. You had said it as well.\n\nYou tell her what you '
+            'know. She thanks you. It is very hard to be thanked.',
+        gives: {'reputation.honor': 1}),
+    Echo(
+        'event1_saw_letters',
+        'The clerk of the parish has a new rule, and he has nailed it '
+            'over his desk. _EVERY LETTER WILL BE ANSWERED IN MORE THAN TWO '
+            'LINES._\n\n@Clerk: It came down from the gate. Some bailiff had '
+            'been keeping his replies. He laid them out in a row, they say, '
+            'and read them to a roomful of people, and nobody could look at '
+            'each other.\n\nHe sighs. He dips his pen. He begins a third '
+            'line.',
+        gives: {'reputation.crown': 1}),
   ];
 }

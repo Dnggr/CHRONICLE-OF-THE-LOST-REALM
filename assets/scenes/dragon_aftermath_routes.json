@@ -152,6 +152,17 @@
           "npc.corenna_marrow.trust": 1,
           "run_history": "Failed to free the dragon's egg from Lady Marrow's winter garden"
         }
+      },
+      {
+        "id": "dragon_court_refused_on_or",
+        "label": "Stay until the clock strikes. Somebody should see her turn it",
+        "aftermath": "You stand in the wet hedge and wait. When the hour strikes the humming stops. She turns the egg a quarter round, and checks it with the back of her hand, as you would a child's forehead.\n\nThen she looks up. You do not know how long she has known that you were there.\n\nShe lays one finger to her lips. You nod. It is a promise, of a sort, though you could not say which of you has made it.",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.dragon_egg_fate": "marrow",
+          "npc.corenna_marrow.trust": 2,
+          "run_history": "Failed to free the dragon's egg from Lady Marrow's winter garden"
+        }
       }
     ]
   },

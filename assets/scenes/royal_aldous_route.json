@@ -20,7 +20,7 @@
         "label": "Leave before the stranger decides what he knows",
         "preview": "Avoid the fight, but leave the townsfolk to wonder why you fled.",
         "aftermath": "You and Aldous rise without finishing the tea. The stranger watches you leave, and the room exhales only after the door closes.",
-        "outcomeSuccessNode": "royal_tavern_after",
+        "outcomeSuccessNode": "event2_envoy",
         "effects": {
           "run_history": "Left the Salt Road tavern before trouble began"
         }
@@ -72,6 +72,16 @@
         "effects": {
           "run_history": "Left the Salt Road with Aldous's hard-earned counsel"
         }
+      },
+      {
+        "id": "royal_tavern_north_or",
+        "label": "Pay the cooper for the table before you go",
+        "outcomeSuccessNode": "event2_envoy",
+        "effects": {
+          "run_history": "Left the Salt Road with Aldous's hard-earned counsel",
+          "reputation.commonfolk": 2
+        },
+        "aftermath": "He will not take it. You put the coins down anyway, and he pushes them back, and it goes on for some time.\n\n@Cooper: It was a bad table. It's been a bad table since my father made it.\n\nIn the end you find the hammer, and hold the leg while he knocks it in. It still rocks. Nobody in the room says _Highness_. But one of the cart boys has brought you a stool.\n\n@Aldous: Your father would have called that disorder, too.\n\nHe sounds rather pleased."
       }
     ]
   },
@@ -118,6 +128,18 @@
           "run_history": "Asked Dowager Regent Elowen for honest counsel before the succession",
           "world_flags.road_to": "event5_kings_health"
         }
+      },
+      {
+        "id": "royal_elowen_continue_or",
+        "label": "Take up the other glove, and a needle",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.dowager_regent_elowen.trust": 3,
+          "run_history": "Asked Dowager Regent Elowen for honest counsel before the succession",
+          "world_flags.road_to": "event5_kings_health",
+          "health": 6
+        },
+        "aftermath": "She looks at the glove in your hands, and then at you.\n\n@Elowen: Who taught you to do that?\n\nNobody did. It shows. She lets you go wrong for three whole inches before she reaches across and moves your thumb.\n\nYou do not talk about the crown again. It gets late. It is quite possible that this is the last evening in your life when nobody will want anything from you, and you spend it on a glove."
       }
     ]
   },

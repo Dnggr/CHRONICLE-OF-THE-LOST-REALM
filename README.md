@@ -133,7 +133,7 @@ Fifty of the people you meet:
 - **Fighters that move:** every hero and enemy is animated joint by
   joint, holding and wearing what is equipped, with anime-style speed
   lines, impact frames and close-ups.
-- **Pictures and faces:** 191 illustrations that live (fires breathe,
+- **Pictures and faces:** 210 illustrations that live (fires breathe,
   stars twinkle, birds cross) and about 160 animated
   portraits whose faces change with what they say.
 - **Smooth:** the page glides, screens fade into each other, and a long

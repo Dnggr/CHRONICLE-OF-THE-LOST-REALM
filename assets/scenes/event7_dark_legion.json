@@ -1967,6 +1967,41 @@
           "world_flags.epi_named_liv_iska": false,
           "run_history": "Opened the door of the Lamb and Latch to Jessa Oddy at the dark end of the year"
         }
+      },
+      {
+        "id": "legion_coda_fire_or",
+        "label": "Go and stand by Bram, so that he is not alone when it opens",
+        "aftermath": "You put your shoulder next to his. He is shaking, very slightly, all the way down.\n\nIt opens. She is thin, and soaked, and furious. She looks from one of you to the other.\n\n@Jessa: What? What are you both _staring_ at?\n\nBram makes a sound. Then he has got hold of her, wet coat and all, and over his shoulder she pulls a face at you, a stranger, that says: _is he always like this?_\n\nYes, you think. From now on I should think he will be.",
+        "outcomeSuccessNode": "epilogue_jessa",
+        "effects": {
+          "world_flags.epi_names_begun": false,
+          "world_flags.epi_told_us": false,
+          "world_flags.epi_told_road": false,
+          "world_flags.epi_told_temple": false,
+          "world_flags.epi_told_ridge": false,
+          "world_flags.epi_told_reaches": false,
+          "world_flags.epi_told_chair": false,
+          "world_flags.epi_told_coast": false,
+          "world_flags.epi_named_hendrik": false,
+          "world_flags.epi_named_aldous": false,
+          "world_flags.epi_named_marit": false,
+          "world_flags.epi_named_dessa": false,
+          "world_flags.epi_named_farrant": false,
+          "world_flags.epi_named_ash": false,
+          "world_flags.epi_named_ysolde": false,
+          "world_flags.epi_named_tobias": false,
+          "world_flags.epi_named_halvern": false,
+          "world_flags.epi_named_iska": false,
+          "world_flags.epi_named_king": false,
+          "world_flags.epi_named_lowfold": false,
+          "world_flags.epi_named_unknown": false,
+          "world_flags.epi_named_liv_hendrik": false,
+          "world_flags.epi_named_liv_marit": false,
+          "world_flags.epi_named_liv_aldous": false,
+          "world_flags.epi_named_liv_iska": false,
+          "run_history": "Opened the door of the Lamb and Latch to Jessa Oddy at the dark end of the year",
+          "health": 6
+        }
       }
     ],
     "redirects": {

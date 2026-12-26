@@ -1971,6 +1971,18 @@
           "inventory_add": "The King's Last Page",
           "reputation.infamy": 2
         }
+      },
+      {
+        "id": "word_seized_go_or",
+        "label": "Say to the girl with the eels, \"You never saw me. Are you all right?\"",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.event5_kings_word": "kept",
+          "inventory_add": "The King's Last Page",
+          "reputation.infamy": 2,
+          "reputation.commonfolk": 1
+        },
+        "aftermath": "@Girl: Me?\n\nShe has to think. You can see that it is not a thing people ask on that stair.\n\n@Girl: I'm all right. You're dripping.\n\nShe puts down the basket, and wipes the step behind you with her apron, twice, down to the last red spot. Then she picks up the eels and goes on, as if she had never stopped."
       }
     ]
   },
@@ -1986,6 +1998,16 @@
         "effects": {
           "world_flags.event5_kings_word": "burned"
         }
+      },
+      {
+        "id": "word_lost_go_or",
+        "label": "Say the words over, out loud, until you are sure of them",
+        "outcomeSuccessNode": "event5_mourning",
+        "effects": {
+          "world_flags.event5_kings_word": "burned",
+          "reputation.honor": 1
+        },
+        "aftermath": "You say them to a wet wall. You get one wrong, and go back, and say it again.\n\nA lamplighter stops at the corner with his pole. He does not ask. He waits till you have got to the end, and takes off his cap, because it sounded to him like something you would take your cap off for.\n\nSo that is two of you who have heard it."
       }
     ]
   }

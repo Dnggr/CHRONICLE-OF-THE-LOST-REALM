@@ -108,6 +108,17 @@
           "world_flags.war_rumor_heard": true,
           "run_history": "Carried Tamsin's warning toward the Northern Reach"
         }
+      },
+      {
+        "id": "interlude_tamsin_continue_or",
+        "label": "Ask her why she stopped smiling",
+        "outcomeSuccessNode": "salt_road_bell_custom",
+        "effects": {
+          "world_flags.war_rumor_heard": true,
+          "run_history": "Carried Tamsin's warning toward the Northern Reach",
+          "health": 5
+        },
+        "aftermath": "@Tamsin: Did I?\n\nShe turns the cup round.\n\n@Tamsin: I count things. It's a habit. A bolt of that cloth does eleven. They have ordered four hundred bolts.\n\nYou do the sum. You see her watch you do it.\n\n@Tamsin: There. Now you've stopped too. It's better with two, I find. Not good. Better."
       }
     ]
   }

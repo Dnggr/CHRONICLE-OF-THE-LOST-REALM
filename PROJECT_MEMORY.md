@@ -1664,3 +1664,28 @@ boss about 1 time in 100; someone who only swings, 48 to 75.
 
 Open: never played on a real phone; the audio was checked by measurement,
 not by ear; about 550 scenes still have no picture of their own.
+
+## 2026-12-26 — On the branch, not released: the busiest pages painted, forgotten choices answered
+
+**Decision (owner):** work stays on `claude/nifty-hamilton-ms06rc`. Nothing
+goes to `main` until the owner says to merge. `main`, the README's APK link
+and the version number stay at v1.21.0 until then. At the merge: bump to
+v1.22.0+22, build, verify, and replace the APK.
+
+1. **The pages most roads lead to had no picture.** Counted by how many
+   choices lead into each: `event6_coda` 33, `event8_gathering` 32,
+   `epilogue_tidings` 24. 19 new pictures (210 in all), and four pages now
+   share a picture that already fitted, through `illustrationId`.
+2. **139 of the story's 491 facts were set and never read.** 22 of them now
+   come back at a crossroads (`lib/data/echoes.dart`): the cairn, the thirty
+   silver, the woman asking after the campaign the hero argued for. Not all
+   of them are kind.
+3. **The hero's shadow was faced, then forgotten.** `event8_closing` now
+   reads `demon_self`: met, owned or carried, each helps shut the door.
+4. **One-button pages.** 13 more have a second, real answer. Only the six
+   `eyes_` pages are left, and they are memories.
+5. **A slip in the royal route.** Leaving the tavern before the fight led to
+   the page about the fight, bruise included. It now leads north.
+
+Open: never played on a real phone; audio not judged by ear; about 530
+scenes still have no picture; about 115 facts are still never read.

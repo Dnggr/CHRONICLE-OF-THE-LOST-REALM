@@ -133,6 +133,17 @@ void main() {
     }
   });
 
+  test('no page has only one button, bar the memories', () {
+    // Someone else's memory (eyes_) cannot be changed, so it may have one.
+    expect([
+      for (final f in Directory('assets/scenes').listSync().whereType<File>())
+        for (final s in jsonDecode(f.readAsStringSync()) as List)
+          if ((s['choices'] as List).length == 1 &&
+              !(s['sceneId'] as String).startsWith('eyes_'))
+            s['sceneId']
+    ], isEmpty);
+  });
+
   test('every picture and hero portrait has its image file', () {
     for (final id in Pictures.all.keys) {
       expect(File('assets/images/illustrations/$id.png').existsSync(), isTrue,

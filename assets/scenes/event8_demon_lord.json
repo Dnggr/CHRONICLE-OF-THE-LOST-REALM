@@ -585,7 +585,7 @@
   {
     "sceneId": "event8_names",
     "arcId": "arc8_demon_lord",
-    "illustrationId": null,
+    "illustrationId": "event8_chorus",
     "narrative": "You open the Chronicle at the back, where the ink is newest and the pages have not yet begun to go.\n\nThe barn comes to you. Nobody calls it. The small fires are left to themselves, and the whole of what remains of the realm draws in round an upturned trough and a lantern, and waits.\n\nThe page-girl, Tilde, is awake. She has the pen. Whatever is said tonight she will write, so that it is in the book as well as in the air.\n\nThis is not a ceremony anyone has performed before. There is no form for it. There is only the oldest thing people do when someone is gone, which is to say who they were.\n\nYou are the one standing at the book. They are waiting for you to begin.",
     "narrativeVariants": {
       "flags.demon_names_spoken == true": "The lantern has been trimmed once already. Tilde's pen has not stopped.\n\nAround the trough they are saying their own, now, each in turn, quietly, to whoever is next to them. A cooper names his master. A lamplighter names three streets that burned. The man with the goose, it turns out, is naming the goose.\n\nThe book lies open under your hands. The page you are on is full. You turn it, and the next is ruled and clean."
@@ -758,6 +758,17 @@
         "effects": {
           "world_flags.demon_lord": "confrontation",
           "run_history": "Led the survivors against the Demon Lord"
+        }
+      },
+      {
+        "id": "demon_walk_last_or",
+        "label": "Stop by the young standard-bearer. Listen for the word",
+        "aftermath": "You stop the cart. You bend your head down close to his.\n\n_Davin,_ he is saying. _Davin. Davin. Davin._ He has nothing else left, and he has not once put it down.\n\n@You: Davin. I have it too, now. You can breathe.\n\nHe does breathe. It goes in like a man coming up from under water. Then he takes hold of the word again, and you walk on.",
+        "outcomeSuccessNode": "event8_shadow",
+        "effects": {
+          "world_flags.demon_lord": "confrontation",
+          "run_history": "Led the survivors against the Demon Lord",
+          "health": 5
         }
       }
     ],
@@ -995,7 +1006,12 @@
         },
         "condition": "flags.household >= 2"
       }
-    ]
+    ],
+    "narrativeVariants": {
+      "flags.demon_self == 'met'": "It goes slowly. You had imagined, if you had imagined anything, a great slam and a light.\n\nIt is more like closing a door in a house where someone is ill. A little, and wait. A little more.\n\nThe gap is a doorway. Then the width of a man's shoulders. The towers of the Capital come upright by degrees, with a long grinding of stone that goes on like something clearing its throat. The river lies down in its bed. Behind you a bell that was swinging in silence is suddenly, startlingly, loud.\n\nAt a hand's breadth it stops.\n\nThen somebody sets their hands on the edge of the door, next to yours.\n\nThey are your hands. It has your coat on, and your way of standing. You do not look round. You know what it is made of: every one of the things that you put down and walked away from. It has come back to help you push.\n\n@Your Own Voice: Not this one. We are not leaving this one.\n\nYou have nothing left. Your voice is a rasp. The slope is still there, slight, patient. It can wait. It has all the time there is, and you are one person at the end of your breath.\n\n@A Voice: Davin.\n\nTen paces off, among the kneeling ranks, a young standard-bearer has got to his feet.\n\n@Standard-Bearer: Davin. He whittled spoons. The bowls split. Our mother had a drawer of them.\n\nThe soldier beside him lifts his head, and says a woman's name. And the one beyond him. It goes back through the Dark Legion like wind through wheat: ten thousand of the enemy rising one by one, each with the single name he had managed to keep.\n\nYou did not close it. You held it nearly shut for long enough, and then everyone else arrived.\n\nThere is no slam. There is only, where it was, the palace steps, and morning.",
+      "flags.demon_self == 'owned'": "It goes slowly. You had imagined, if you had imagined anything, a great slam and a light.\n\nIt is more like closing a door in a house where someone is ill. A little, and wait. A little more.\n\nThe gap is a doorway. Then the width of a man's shoulders. The towers of the Capital come upright by degrees, with a long grinding of stone that goes on like something clearing its throat. The river lies down in its bed. Behind you a bell that was swinging in silence is suddenly, startlingly, loud.\n\nAt a hand's breadth it stops.\n\nYour shadow is on the door in front of you, long and black in that light. You see it lift its arms a moment before you do.\n\nIt has never been behind you, you think. Not since you said it aloud. It was only ever waiting to be asked.\n\nYou both push.\n\nYou have nothing left. Your voice is a rasp. The slope is still there, slight, patient. It can wait. It has all the time there is, and you are one person at the end of your breath.\n\n@A Voice: Davin.\n\nTen paces off, among the kneeling ranks, a young standard-bearer has got to his feet.\n\n@Standard-Bearer: Davin. He whittled spoons. The bowls split. Our mother had a drawer of them.\n\nThe soldier beside him lifts his head, and says a woman's name. And the one beyond him. It goes back through the Dark Legion like wind through wheat: ten thousand of the enemy rising one by one, each with the single name he had managed to keep.\n\nYou did not close it. You held it nearly shut for long enough, and then everyone else arrived.\n\nThere is no slam. There is only, where it was, the palace steps, and morning.",
+      "flags.demon_self == 'carried'": "It goes slowly. You had imagined, if you had imagined anything, a great slam and a light.\n\nIt is more like closing a door in a house where someone is ill. A little, and wait. A little more.\n\nThe gap is a doorway. Then the width of a man's shoulders. The towers of the Capital come upright by degrees, with a long grinding of stone that goes on like something clearing its throat. The river lies down in its bed. Behind you a bell that was swinging in silence is suddenly, startlingly, loud.\n\nAt a hand's breadth it stops.\n\nThere is still a hand in yours. You had forgotten it. It has not let go once, in all of this. It is quite a small hand, and it is shaking, and it does not know any more than you do.\n\nIt gives you a squeeze. It is the sort that means, _well, go on._\n\nYou have nothing left. Your voice is a rasp. The slope is still there, slight, patient. It can wait. It has all the time there is, and you are one person at the end of your breath.\n\n@A Voice: Davin.\n\nTen paces off, among the kneeling ranks, a young standard-bearer has got to his feet.\n\n@Standard-Bearer: Davin. He whittled spoons. The bowls split. Our mother had a drawer of them.\n\nThe soldier beside him lifts his head, and says a woman's name. And the one beyond him. It goes back through the Dark Legion like wind through wheat: ten thousand of the enemy rising one by one, each with the single name he had managed to keep.\n\nYou did not close it. You held it nearly shut for long enough, and then everyone else arrived.\n\nThere is no slam. There is only, where it was, the palace steps, and morning."
+    }
   },
   {
     "sceneId": "event8_dragon_door",

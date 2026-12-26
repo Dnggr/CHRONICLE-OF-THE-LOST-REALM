@@ -178,7 +178,7 @@
   },
   {
     "sceneId": "civilian_return_convergence",
-    "illustrationId": null,
+    "illustrationId": "civilian_return_fields",
     "narrative": "Nessa is exactly where everyone said she'd be, kneeling in the yellowed rows doing something that looks equal parts determined and completely ineffective. She doesn't hear you approach until you're right beside her.\n\n@Nessa: You came back. I knew you would, I told everyone you would, nobody believed me.\n\nThen, more quietly:\n\n@Nessa: Can you actually fix it, or did you just come back to watch it happen with the rest of us?\n\nIt's not really a fair question. She asks it anyway, because she's nine years younger and hasn't learned yet which questions aren't fair.",
     "choices": [
       {

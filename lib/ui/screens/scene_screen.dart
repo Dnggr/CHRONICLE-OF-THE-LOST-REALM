@@ -244,7 +244,11 @@ class _SceneScreenState extends State<SceneScreen>
                     Positioned.fill(
                       child: AmbientLayer(weather: air, strength: 0.45),
                     ),
-                    GestureDetector(
+                    // The whole page, not only as far down as the words go:
+                    // a short page has empty room under it, and that is
+                    // where the thumb is.
+                    Positioned.fill(
+                        child: GestureDetector(
                       behavior: HitTestBehavior.translucent,
                       onTap: () => _advance(controller),
                       onLongPress: () => _advance(controller, all: true),
@@ -272,7 +276,7 @@ class _SceneScreenState extends State<SceneScreen>
                           ),
                         ),
                       ),
-                    ),
+                    )),
                   ],
                 ),
               ),

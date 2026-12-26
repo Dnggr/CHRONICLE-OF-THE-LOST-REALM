@@ -52,15 +52,36 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
   }
 
-  testWidgets('a long read costs no more to draw than a short one',
-      (tester) async {
-    await boot(tester, const Size(390, 844), 1);
+  Future<void> begin(WidgetTester tester) async {
     await tapText(tester, 'New Game');
     await tester.tap(find.textContaining('Wanderer').hitTestable().first);
     await tester.pump(const Duration(milliseconds: 300));
     for (final b in ['NEXT', 'NEXT', 'NEXT', 'BEGIN']) {
       await tapText(tester, b);
     }
+  }
+
+  testWidgets('a tap on the empty page below the words reads on',
+      (tester) async {
+    // Taller than any first paragraph, like a page just resumed.
+    await boot(tester, const Size(390, 1600), 1);
+    await begin(tester);
+    await tester.pump(const Duration(seconds: 4));
+    final page = game(tester).sceneLog.last;
+    final before = page.beatsShown;
+    // The first tap may only finish the words still fading in.
+    for (var i = 0; i < 2; i++) {
+      await tester.tapAt(const Offset(195, 1500));
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(page.beatsShown, greaterThan(before));
+    await tester.pump(const Duration(seconds: 6));
+  });
+
+  testWidgets('a long read costs no more to draw than a short one',
+      (tester) async {
+    await boot(tester, const Size(390, 844), 1);
+    await begin(tester);
     final c = game(tester);
     final random = Random(4);
 

@@ -1435,23 +1435,19 @@ class _CheckResultBanner extends StatelessWidget {
             shadow: Px.unit,
             child: Row(
               children: [
-                Transform.rotate(
-                  angle: landed ? 0 : sin(t * 40) * 0.25,
-                  child: Container(
-                    width: 34,
-                    height: 34,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: Px.vellum,
-                      border: Border.all(color: Px.ink, width: Px.unit),
-                    ),
-                    child: Text('$face', style: Px.title(14, Px.ink)),
+                SizedBox(
+                  width: 46,
+                  height: 46,
+                  child: CustomPaint(
+                    painter: _DiePainter(t, face,
+                        success: success, best: success && result.roll == 20),
                   ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Opacity(
-                    opacity: landed ? 1 : 0.55,
+                    // The sum would give the roll away while it still turns.
+                    opacity: landed ? 1 : 0,
                     child: Text(
                       '${result.roll} ${mod < 0 ? '-' : '+'} ${mod.abs()} = '
                       '${result.total}  against ${result.difficultyClass}',
@@ -1480,6 +1476,112 @@ class _CheckResultBanner extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A twenty-sided die that comes tumbling in, bounces twice and settles
+/// on its number. A pass throws off light; a fail cracks the face.
+class _DiePainter extends CustomPainter {
+  final double t;
+  final int face;
+  final bool success, best;
+  const _DiePainter(this.t, this.face,
+      {required this.success, required this.best});
+
+  static double _hop(double s) => s < 0.45
+      ? sin(s / 0.45 * pi) * 20
+      : s < 0.8
+          ? sin((s - 0.45) / 0.35 * pi) * 9
+          : sin((s - 0.8) / 0.2 * pi) * 3;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final roll = (t / 0.6).clamp(0.0, 1.0);
+    final after = ((t - 0.6) / 0.4).clamp(0.0, 1.0);
+    final center = size.center(Offset.zero);
+    final slow = Curves.easeOutQuad.transform(roll);
+    final at =
+        center.translate((1 - slow) * 150, -(roll < 1 ? _hop(roll) : 0.0));
+    final r = size.width * 0.46;
+    final paint = Paint();
+
+    canvas.drawOval(
+        Rect.fromCenter(
+            center: Offset(at.dx, center.dy + r * 0.95),
+            width: r * 1.5,
+            height: r * 0.3),
+        paint..color = const Color(0x55000000));
+
+    if (after > 0 && after < 1 && success) {
+      paint.color = (best ? Px.gold : Px.vellum).withValues(alpha: 1 - after);
+      final many = best ? 14 : 8;
+      for (var i = 0; i < many; i++) {
+        final a = i * 2 * pi / many;
+        final d = r * (1 + after * (best ? 1.5 : 0.8));
+        canvas.drawRect(
+            Rect.fromCenter(
+                center: center + Offset(cos(a), sin(a)) * d,
+                width: 3,
+                height: 3),
+            paint);
+      }
+    }
+
+    canvas
+      ..save()
+      ..translate(at.dx, at.dy)
+      ..rotate((1 - slow) * 11);
+    Offset p(double turn, double far) =>
+        Offset(sin(turn * pi / 3), -cos(turn * pi / 3)) * (r * far);
+    void side(List<Offset> points, Color color) =>
+        canvas.drawPath(Path()..addPolygon(points, true), paint..color = color);
+    final rim = [for (var i = 0; i < 6; i++) p(i.toDouble(), 1)];
+    final top = [p(0, 0.62), p(2, 0.62), p(4, 0.62)];
+    side(rim, Px.ink);
+    final edge = [for (final o in rim) o * 0.93];
+    const lit = Color(0xFFF2EBDD),
+        mid = Color(0xFFCFC3A8),
+        dim = Color(0xFFA6977C);
+    side([edge[5], edge[0], top[0]], lit);
+    side([edge[0], edge[1], top[0]], mid);
+    side([edge[1], top[0], top[1]], mid);
+    side([edge[1], edge[2], top[1]], dim);
+    side([edge[2], edge[3], top[1]], dim);
+    side([edge[3], top[1], top[2]], dim);
+    side([edge[3], edge[4], top[2]], dim);
+    side([edge[4], edge[5], top[2]], mid);
+    side([edge[5], top[2], top[0]], lit);
+    side(top, best ? const Color(0xFFFFE08A) : const Color(0xFFFFF9EA));
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1
+      ..color = Px.ink.withValues(alpha: 0.5);
+    canvas.drawPath(Path()..addPolygon(top, true), line);
+    for (var i = 0; i < 6; i++) {
+      canvas.drawLine(edge[i], top[(i ~/ 2) % 3], line);
+      if (i.isOdd) canvas.drawLine(edge[i], top[((i + 1) ~/ 2) % 3], line);
+    }
+    if (!success && after > 0) {
+      canvas.drawPath(
+          Path()
+            ..moveTo(-r * 0.5 * after, -r * 0.75 * after)
+            ..lineTo(-r * 0.34, -r * 0.3)
+            ..lineTo(-r * 0.5, 0)
+            ..lineTo(-r * 0.28 * after, r * 0.5 * after),
+          line
+            ..strokeWidth = 2
+            ..color = Px.oxblood);
+    }
+    final text = TextPainter(
+      text: TextSpan(text: '$face', style: Px.title(12, Px.ink)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    text.paint(canvas, Offset(-text.width / 2, -text.height / 2 + r * 0.06));
+    text.dispose();
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_DiePainter old) => old.t != t || old.face != face;
 }
 
 /// Someone in the scene has noticed something about the hero. Set apart

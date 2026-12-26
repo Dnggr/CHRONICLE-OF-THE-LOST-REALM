@@ -7,10 +7,12 @@ import '../../data/archetypes.dart';
 import '../../data/callings.dart';
 import '../../data/portraits.dart';
 import '../../engine/game_controller.dart';
+import '../../models/character_state.dart';
 import '../pictures.dart';
 import '../page_themes.dart';
 import '../pixel.dart';
 import '../pixel_icons.dart';
+import '../widgets/hero_stand.dart';
 
 /// Making a hero, in four short steps: where you come from, who you are,
 /// what shaped you, and what you are good at. It was one long form of
@@ -214,6 +216,12 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                 if (i < _step || _archetype != null) _go(i);
               },
             ),
+            // Stays put, so each kit is seen on them as it is picked.
+            if (_step == 2)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+                child: _standing(c, height: 124),
+              ),
             Expanded(
               child: ListView(
                 controller: _scroll,
@@ -301,6 +309,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                 'Carries: ${a.startingInventory.join(', ')}',
             ].join('\n'),
             more: _archetype?.id == a.id ? a.description : null,
+            show: _archetype?.id == a.id ? _standing(c, height: 124) : null,
           ),
       ];
 
@@ -345,8 +354,38 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         const _Label('You are'),
         _genderChips(),
         const SizedBox(height: 18),
-        Center(child: Portrait(_face, size: 128)),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(child: Portrait(_face, size: 120)),
+              const SizedBox(width: 12),
+              Expanded(child: _standing(c)),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text('Tap them to see them move.', style: Px.body(13, c.muted)),
       ];
+
+  /// The hero as chosen so far, on their feet.
+  Widget _standing(PageTheme c, {double height = 156}) => PxBox(
+        fill: Px.ink,
+        border: c.text,
+        padding: const EdgeInsets.all(Px.unit),
+        child: HeroStand(hero: _draft(), height: height),
+      );
+
+  CharacterState _draft() => CharacterState.fromCreationData(
+        name: '',
+        gender: _gender,
+        portraitId: _face,
+        archetype: _archetype ?? Archetypes.wanderer,
+        background: _past.background,
+        trait: _past.trait,
+        equipmentKit: _past.kit,
+        baseAttributes: const {},
+      );
 
   Widget _genderChips() => Wrap(
         spacing: 8,
@@ -584,6 +623,9 @@ class _Pick extends StatelessWidget {
   final String detail;
   final String? more;
 
+  /// Shown under the words, once picked.
+  final Widget? show;
+
   const _Pick({
     required this.selected,
     required this.onTap,
@@ -592,6 +634,7 @@ class _Pick extends StatelessWidget {
     this.detail = '',
     this.leading,
     this.more,
+    this.show,
   });
 
   @override
@@ -631,12 +674,21 @@ class _Pick extends StatelessWidget {
                     if (detail.isNotEmpty) ...[
                       const SizedBox(height: 4),
                       Text(detail,
-                          style: Px.body(13, Px.verdigris,
-                              weight: FontWeight.w600, height: 1.3)),
+                          style: Px.body(
+                              13,
+                              c.page.computeLuminance() < 0.3
+                                  ? const Color(0xFF8FCBB4)
+                                  : Px.verdigris,
+                              weight: FontWeight.w600,
+                              height: 1.3)),
                     ],
                     if (more != null) ...[
                       const SizedBox(height: 6),
                       Text(more!, style: Px.body(14, c.text, height: 1.35)),
+                    ],
+                    if (show != null) ...[
+                      const SizedBox(height: 10),
+                      show!,
                     ],
                   ],
                 ),

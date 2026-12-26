@@ -6,6 +6,7 @@ import '../../data/weapons.dart';
 import '../../engine/game_controller.dart';
 import '../pixel.dart';
 import '../sprites.dart';
+import '../widgets/hero_stand.dart';
 
 const _rarityColor = {
   Rarity.common: Color(0xFF8C8791),
@@ -91,6 +92,13 @@ class PackScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         children: [
+          const SizedBox(height: 6),
+          PxBox(
+            fill: Px.ink,
+            border: c.text,
+            padding: const EdgeInsets.all(Px.unit),
+            child: HeroStand(hero: hero),
+          ),
           heading('Wearing'),
           for (final slot in _slotNames.keys)
             Padding(

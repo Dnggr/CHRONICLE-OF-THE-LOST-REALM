@@ -31,6 +31,20 @@ enum Motion {
   fling
 }
 
+/// How each origin does its small art, in the order of the knacks
+/// in lib/data/arts.dart.
+const knackMotions = [
+  Motion.stride,
+  Motion.digIn,
+  Motion.salute,
+  Motion.crouch,
+  Motion.stamp,
+  Motion.unfurl,
+  Motion.kick,
+  Motion.dare,
+  Motion.fling,
+];
+
 /// Ways it stands until told otherwise.
 enum Stance {
   ready,

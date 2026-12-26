@@ -1485,3 +1485,25 @@ APK in the README at the end.
 - Animation: each origin does its small art with its own gesture, and the
   hero walks the road on every chapter card (`lib/ui/widgets/road_walk.dart`).
 - Open: nobody has yet judged it on a real phone, by eye or by ear.
+
+## 2026-12-26 — The hero in person (v1.18.0)
+
+- The user asked to continue and add more art and animation.
+- 26 more illustrations (140 in all), put where the story had none: the first
+  pages of the demon, orc, royal and wanderer roads, and turning points of
+  every arc (the treaty well, the ward, the opened door, the lit sills, the
+  morning after the dragon, the fourth bowl). Rule kept while framing them:
+  the hero never stands in front of what the picture is about.
+- `lib/ui/widgets/hero_stand.dart`: the hero on their feet, in what they wear,
+  breathing and answering a tap. Shown on the picked origin, on "Who are
+  you?", pinned over "What shaped you?" so each kit is seen on them, and at
+  the top of the Pack, where changing gear changes them at once.
+- `lib/ui/widgets/grave_scene.dart`: the end of a run is now a scene. The
+  stone rises, its words are cut, a candle catches, flowers come up. Night for
+  the fallen, morning for those who lived.
+- Checks throw a real twenty-sided die that tumbles in; it throws light on a
+  pass and cracks on a fail. The sum stays hidden until it lands.
+- Fixed: stat lines on character creation were nearly unreadable on Night.
+- The origins' gestures moved to `knackMotions` in `lib/ui/fighter/body.dart`,
+  shared by battle and the new screens. New tests: `test/hero_stand_test.dart`.
+- Follow-up: still never seen on a real phone, and sound never checked by ear.

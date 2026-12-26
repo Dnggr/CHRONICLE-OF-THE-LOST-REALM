@@ -6,6 +6,7 @@ import '../../engine/game_controller.dart';
 import '../effects.dart';
 import '../pictures.dart';
 import '../pixel.dart';
+import '../widgets/grave_scene.dart';
 
 /// The end of a run. Ash falls, and what the Chronicle will keep of the
 /// hero is set down one line at a time, slowly enough to be read.
@@ -49,7 +50,12 @@ class DeathScreen extends StatelessWidget {
                         style: Px.title(22, Px.gold),
                       ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 18),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 420),
+                      child: GraveScene(lived: lived),
+                    ),
+                    const SizedBox(height: 18),
                     if (hero != null) ...[
                       PopIn(
                         delay: next(),

@@ -876,26 +876,13 @@ class Stage extends ChangeNotifier {
   // -------------------------------------------------------------- the arts
 
   /// No cut-in and no banner: a breath, a glow, and the word for it.
-  /// How each origin does its small art, in the order of [Knack].
-  static const _gestures = [
-    Motion.stride,
-    Motion.digIn,
-    Motion.salute,
-    Motion.crouch,
-    Motion.stamp,
-    Motion.unfurl,
-    Motion.kick,
-    Motion.dare,
-    Motion.fling,
-  ];
-
   double _knackBegins(Beat b, double c) {
     _at(c, () {
       onBeat(b);
       _dimTo = 0.3;
       _gather(hero, _artColor, 0.3);
       hero.flare(_artColor, 0.4);
-      hero.body.begin(_gestures[battle.knack.index], 0.62);
+      hero.body.begin(knackMotions[battle.knack.index], 0.62);
       Audio.play(Sfx.artReady, volume: 0.7, pitch: 1.2);
       _say(hero, battle.knack.label, _artColor);
     });

@@ -1688,6 +1688,57 @@ def arena(s, kind):
     camera(s, (0, -14, 2.4), (0, 4, 4.4), lens=30)
 
 
+def arena_hall(s):
+    """The King's bedchamber door: columns, banners, a strip of carpet."""
+    stone = shades((0.40, 0.37, 0.36), n=4, grain=0.3)
+    room(s, 40, 12, 11, stone, shades((0.30, 0.25, 0.22), n=2, grain=0.3), y0=-14)
+    box((0, -2, 0.02), (40, 3.4, 0.03), [mat((0.42, 0.06, 0.09))], bevel=0)
+    for y in (-3.6, -0.4):
+        box((0, y, 0.03), (40, 0.18, 0.03), [mat((0.7, 0.5, 0.15))], bevel=0)
+    for i, x in enumerate((-13.5, -6.5, 6.5, 13.5)):
+        column(x, 6, 11, stone, r=0.8)
+        box((x, 5.1, 0.35), (2.2, 2.2, 0.7), stone)
+        fire(x, 4.6, 0.12, 420, z=4.4)
+        box((x, 4.8, 4.1), (0.35, 0.5, 0.5), [mat((0.2, 0.14, 0.08))])
+    for x in (-10, 10):  # his colours, either side
+        box((x, 11.4, 6.6), (3.0, 0.08, 5.6), [mat((0.13, 0.2, 0.46))], bevel=0)
+        box((x, 11.3, 6.9), (1.2, 0.08, 1.2), [mat((0.8, 0.6, 0.2))], rot=(0, 0.785, 0), bevel=0)
+    wood = shades((0.26, 0.15, 0.08), n=4, grain=0.4)
+    for sx in (-1, 1):  # the door, shut
+        box((sx * 1.3, 11.4, 3.4), (2.4, 0.3, 6.8), wood)
+        for z in (1.6, 3.4, 5.2):
+            box((sx * 1.3, 11.2, z), (2.3, 0.12, 0.22), [mat((0.5, 0.36, 0.14))], bevel=0)
+    box((0, 11.4, 7.2), (6.2, 0.6, 0.7), stone)
+    for sx in (-1, 1):
+        box((sx * 2.9, 11.4, 3.6), (0.6, 0.6, 7.2), stone)
+    lamp((0, -4, 9), (1.0, 0.8, 0.55), 1500, radius=2.0)
+    lamp((0, 4, 8), (0.6, 0.65, 1.0), 700, radius=2.0)
+    camera(s, (0, -14, 2.4), (0, 4, 4.4), lens=30)
+
+
+def arena_street(s):
+    """A street two carts wide, shuttered, in the rain and somebody's lamp."""
+    countryside(s, 'night')
+    ground(shades((0.17, 0.16, 0.18), n=2, grain=0.4))
+    b = Bits('cobbles', 5)
+    for x in range(-34, 35):
+        for y in range(-12, 7):
+            c = 0.16 + 0.07 * b.r.random()
+            b.block((x * 0.75 + (y % 2) * 0.37, y * 0.75, 0.38), (0.66, 0.62, 0.05), (c, c * 0.97, c * 1.1))
+    b.done()
+    walls = shades((0.30, 0.27, 0.27), n=3, grain=0.3)
+    roof = shades((0.16, 0.13, 0.17), n=4, grain=0.4)
+    for i, x in enumerate((-19, -11.5, -4, 4, 11.5, 19)):
+        house(x, 11 + (i % 2) * 0.8, 6.6, 6, 5.0 + (i * 7 % 3) * 0.7, walls, roof, lit=i in (1, 4))
+    for x in (-8, 8):
+        box((x, 6.4, 2.2), (0.18, 0.18, 4.4), [mat((0.14, 0.1, 0.07))])
+        lantern(x, 6.3, 4.6, watts=500, r=0.3)
+    stars(160)
+    disk((45, 250, 100), 9, (0.9, 0.93, 1.0), 6)
+    haze(0.005, (0.6, 0.65, 0.8), size=260)
+    camera(s, (0, -14, 2.4), (0, 4, 4.4), lens=30)
+
+
 # --- moments inside the events ---------------------------------------------
 
 HERO = (0.1, 0.3, 0.3)
@@ -6054,6 +6105,8 @@ SETS = {
     'arena_wild': lambda s: arena(s, 'wild'),
     'arena_coast': lambda s: arena(s, 'coast'),
     'arena_night': lambda s: arena(s, 'night'),
+    'arena_hall': arena_hall,
+    'arena_street': arena_street,
     'prologue_village': waystone,
     'prologue_roadside_camp': smithy_camp,
     'chapter1_harvest_event': granary,

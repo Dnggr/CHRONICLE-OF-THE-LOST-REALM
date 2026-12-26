@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lost_realm/data/archetypes.dart';
 import 'package:lost_realm/data/enemies.dart';
+import 'package:lost_realm/data/items.dart';
 import 'package:lost_realm/engine/battle.dart';
 import 'package:lost_realm/models/character_state.dart';
 import 'package:lost_realm/ui/fighter/stage.dart';
@@ -53,13 +54,19 @@ void main() {
           if (turn == 1) battle.focus = 3;
           if (turn == 3) battle.focus = 2;
           seen.clear();
-          battle.artReady
-              ? battle.useArt()
-              : turn == 3
-                  ? battle.useKnack()
-                  : turn.isEven
-                      ? battle.strike()
-                      : battle.guard();
+          final item = Items.supplies[i % Items.supplies.length];
+          if (turn == 2) battle.hero.take(item);
+          turn == 2
+              ? battle.use(item)
+              : turn == 4
+                  ? battle.crush()
+                  : battle.artReady
+                      ? battle.useArt()
+                      : turn == 3
+                          ? battle.useKnack()
+                          : turn.isEven
+                              ? battle.strike()
+                              : battle.guard();
           stage.play(battle.beats);
           run();
           expect(seen, battle.beats, reason: 'every beat is shown once');

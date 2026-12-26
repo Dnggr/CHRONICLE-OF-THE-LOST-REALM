@@ -1,4 +1,5 @@
 import '../engine/battle.dart' show Intent;
+import 'items.dart';
 
 /// How a kind of enemy fights when it is not thinking about you: the
 /// weights it picks its moves by.
@@ -21,6 +22,33 @@ enum Nature {
 
   final Map<Intent, int> habits;
   const Nature(this.habits);
+}
+
+/// The one rule each enemy brings with it. It is told to the player from
+/// the first turn, because a rule nobody knows is only bad luck.
+enum Quirk {
+  lightFingers('Light fingers',
+      'A trick that works costs you silver. Win and it comes back, unless he gets away with it.'),
+  bloodScent('Smells blood', 'While you are bleeding, it bites for 3 more.'),
+  opportunist('Kicks the fallen',
+      'Once you are under half your health, he hits for 3 more.'),
+  slowTurner('Slow to turn', 'Break does 4 more to him. He is a big target.'),
+  desperate(
+      'Nothing to lose', 'The less blood he has left, the harder he hits.'),
+  closedRanks('Closed ranks',
+      'Strikes do 3 less until you have broken their guard once.'),
+  longSteel('Long steel', 'Miss them, and the points find you for 3.'),
+  faintHearts('Faint hearts',
+      'Turn any blow of theirs on your guard and the front rank loses heart: 3 damage.'),
+  mailed('Good mail', 'Strikes do 2 less. Break does not care about mail.'),
+  sourBite('Sour bite', 'It gets in the blood. Salve gives back only half.'),
+  restless('Never still', 'He never makes the same move twice running.'),
+  tireless('Tireless', 'It mends 3 health on any turn you do not hurt it.'),
+  ledger('Writes it down',
+      'Your great art works on her once. After that it does half.');
+
+  final String label, rule;
+  const Quirk(this.label, this.rule);
 }
 
 /// Who the hero can be killed by. `defense` is the number a strike must
@@ -63,6 +91,13 @@ class Enemy {
   /// There is nothing in it to bleed.
   final bool bloodless;
 
+  final Quirk quirk;
+
+  /// What the winner finds, besides [loot]: about this much silver, and
+  /// often enough one of [drops].
+  final int silver;
+  final List<String> drops;
+
   const Enemy({
     required this.id,
     required this.name,
@@ -83,6 +118,9 @@ class Enemy {
     this.secondLine,
     this.bleeds = false,
     this.bloodless = false,
+    required this.quirk,
+    this.silver = 3,
+    this.drops = const [],
   });
 }
 
@@ -96,6 +134,9 @@ class Enemies {
   static const all = <String, Enemy>{
     'cutpurse': Enemy(
       id: 'cutpurse',
+      quirk: Quirk.lightFingers,
+      silver: 3,
+      drops: [Items.lime, Items.smoke],
       name: 'Road Cutpurse',
       intro:
           'Thin, quick, and more frightened of you than you are of the knife.',
@@ -119,6 +160,9 @@ class Enemies {
     ),
     'wolf': Enemy(
       id: 'wolf',
+      quirk: Quirk.bloodScent,
+      silver: 2,
+      drops: [Items.root],
       name: 'Starved Wolf',
       intro:
           'All ribs and patience. It has followed the smell of you for a mile.',
@@ -139,6 +183,9 @@ class Enemies {
     ),
     'bandit': Enemy(
       id: 'bandit',
+      quirk: Quirk.opportunist,
+      silver: 5,
+      drops: [Items.oil, Items.salve],
       name: 'Salt Road Bandit',
       intro:
           'A farmer\'s billhook, a soldier\'s stance. Hunger taught him both.',
@@ -159,6 +206,9 @@ class Enemies {
     ),
     'toll_bruiser': Enemy(
       id: 'toll_bruiser',
+      quirk: Quirk.slowTurner,
+      silver: 6,
+      drops: [Items.salve, Items.root],
       name: "The Tollkeeper's Man",
       intro: 'Big, bored, and paid to make refusing cost more than paying.',
       hp: 18,
@@ -179,6 +229,9 @@ class Enemies {
     ),
     'hungry_levyman': Enemy(
       id: 'hungry_levyman',
+      quirk: Quirk.desperate,
+      silver: 1,
+      drops: [Items.root],
       name: 'Hungry Levyman',
       intro: "A farmer's billhook, a soldier's stance. Hunger taught him both.",
       hp: 20,
@@ -198,10 +251,13 @@ class Enemies {
     ),
     'gate_patrol': Enemy(
       id: 'gate_patrol',
+      quirk: Quirk.closedRanks,
+      silver: 9,
+      drops: [Items.oil, Items.salve],
       name: 'Crown Gate Patrol',
       intro:
           'Six pikes in a street two carts wide, and a bailiff holding the lantern.',
-      hp: 42,
+      hp: 36,
       defense: 13,
       attack: 4,
       minDamage: 5,
@@ -223,6 +279,9 @@ class Enemies {
     ),
     'palace_halberdiers': Enemy(
       id: 'palace_halberdiers',
+      quirk: Quirk.longSteel,
+      silver: 9,
+      drops: [Items.salve],
       name: 'Halberdiers of the Bedchamber',
       intro:
           'Six of them through one door, in the King\'s colours, with a dying man two rooms away. They do not shout.',
@@ -250,6 +309,9 @@ class Enemies {
     ),
     'lamp_mob': Enemy(
       id: 'lamp_mob',
+      quirk: Quirk.faintHearts,
+      silver: 0,
+      drops: [Items.oil],
       name: "The Night's Forty",
       intro:
           'Forty people with off-cuts of gate-chain, who were carrying lamps on Tuesday. The ones at the front do not want to do this.',
@@ -278,6 +340,9 @@ class Enemies {
     ),
     'caravan_guard': Enemy(
       id: 'caravan_guard',
+      quirk: Quirk.mailed,
+      silver: 8,
+      drops: [Items.salve, Items.smoke],
       name: 'Caravan Guard',
       intro: 'Paid to stand between you and the wagon. He means to earn it.',
       hp: 24,
@@ -297,6 +362,9 @@ class Enemies {
     ),
     'deserter': Enemy(
       id: 'deserter',
+      quirk: Quirk.mailed,
+      silver: 4,
+      drops: [Items.salve, Items.lime],
       name: 'Northern Deserter',
       intro: 'Good mail, no badge, and nothing left that he is afraid to lose.',
       hp: 26,
@@ -317,6 +385,9 @@ class Enemies {
     ),
     'blight_hound': Enemy(
       id: 'blight_hound',
+      quirk: Quirk.sourBite,
+      silver: 0,
+      drops: [Items.root],
       name: 'Blight Hound',
       intro: 'It was a sheepdog once. The grey has got into its eyes.',
       hp: 22,
@@ -336,6 +407,9 @@ class Enemies {
     ),
     'sea_raider': Enemy(
       id: 'sea_raider',
+      quirk: Quirk.restless,
+      silver: 7,
+      drops: [Items.oil, Items.smoke],
       name: 'Salt Sea Raider',
       intro: 'Tarred braids, a boarding axe, and the calm of long practice.',
       hp: 28,
@@ -358,6 +432,9 @@ class Enemies {
     ),
     'legion_soldier': Enemy(
       id: 'legion_soldier',
+      quirk: Quirk.tireless,
+      silver: 5,
+      drops: [Items.lime, Items.root],
       name: 'Soldier of the Dark Legion',
       intro: 'It does not hurry, and it does not blink.',
       hp: 30,
@@ -384,6 +461,9 @@ class Enemies {
     ),
     'reckoner': Enemy(
       id: 'reckoner',
+      quirk: Quirk.ledger,
+      silver: 10,
+      drops: [Items.smoke, Items.salve],
       name: 'Halla Wend, Reckoner',
       intro:
           'She has read everything written about you, and she is in no hurry.',

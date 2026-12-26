@@ -1556,7 +1556,7 @@ APK in the README at the end.
 ## 2026-12-26 — v1.20.0: repainted, with Pinterest as the reference
 
 **Asked for:** flag new weaknesses and fix them one by one; improve the art
-more; use Pinterest as reference.
+more; use Pinterest as reference; improve the combat and the items.
 
 **Weaknesses found and fixed**
 - The hero had no face on their own 149 lines, and 110 speakers had none.
@@ -1588,8 +1588,39 @@ more; use Pinterest as reference.
 - Several scenes may share a picture through `illustrationId`
   (`halla_last`, `interlude_salt_road_letters`).
 
-**Checked and left alone:** long paragraphs (the reader already splits them),
-fight balance (nobody dies who reads the enemy).
+**Combat: what was weak, and what it is now**
+- A set guard had no answer but waiting. `Battle.crush()` (the *Break*
+  button) goes through it, costs the enemy its turn and leaves it off
+  balance; against anything else it is easier to miss with and to be hit
+  during. Each of the four enemy moves now has one right answer.
+- Reading well was only ever defence. Right answers in a row (`flow`) add 1
+  damage each up to 4; one wrong answer ends it. A strike at somebody off
+  balance cannot miss and does 1.4 times as much.
+- Every enemy played by the same rules. Each has one of its own now
+  (`Quirk` in `lib/data/enemies.dart`), told to the player from turn one.
+- Palace guards were fought in a forest. New arenas: hall and street.
+- A boss is harder to read in its second half. Health scale 1.45 to 1.65 to
+  pay for the new damage. Measured with `tool/balance.dart`, 2000 fights an
+  enemy: reading the enemy loses at most 1 in 100 anywhere; only striking
+  loses 0 to 22 in 100 to ordinary enemies and 31 to 69 to four of the five
+  bosses.
+
+**Items: what was weak, and what it is now**
+- Two coats with the same number were the same coat. Every piece of armour,
+  every off-hand thing, the better weapons and three keepsakes have a
+  `Power`. `hero.has(Power.x)` asks for one.
+- One thing could be used up. `ItemSlot.supply` holds five: salve, lamp oil,
+  quicklime, a smoke-pot, bitterroot. In a fight they are in the *Satchel*;
+  every kit starts with one.
+- After the first win over a kind of enemy, a fight gave nothing. `Spoils`
+  gives silver and often a supply, shown on the victory screen.
+- Silver and spare gear had no use. The pedlar's cart (`TradeScreen`) sells
+  supplies, buys gear and improves what is worn (+1, three times;
+  `CharacterState.worked`, absent in old saves).
+- Every sword had the same picture. `tool/item_icons.py` draws all 75.
+- The pack compares a thing with what is worn in its place.
+
+**Checked and left alone:** long paragraphs (the reader already splits them).
 
 **Still open**
 - About 115 pages elsewhere still have one button; about 550 scenes still

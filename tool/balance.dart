@@ -11,6 +11,7 @@ import 'dart:math';
 import 'package:lost_realm/data/archetypes.dart';
 import 'package:lost_realm/data/callings.dart';
 import 'package:lost_realm/data/enemies.dart';
+import 'package:lost_realm/data/items.dart';
 import 'package:lost_realm/engine/battle.dart';
 import 'package:lost_realm/models/character_state.dart';
 
@@ -42,12 +43,24 @@ void reads(Battle f, int turn) {
     f.useArt();
   } else if (f.offBalance || read == Intent.feint) {
     f.strike();
-  } else if (read == Intent.heavy || read == Intent.brace) {
+  } else if (read == Intent.brace) {
+    f.crush();
+  } else if (read == Intent.heavy) {
     f.guard();
   } else {
     f.opening ? f.strike() : f.guard();
   }
 }
+
+/// The same, and throws whatever is in the satchel.
+void packed(Battle f, int turn) {
+  for (final item in const [Items.lime, Items.oil, Items.root]) {
+    if (f.hero.carries(item) > 0 && !f.artReady) return f.use(item);
+  }
+  reads(f, turn);
+}
+
+void smash(Battle f, int turn) => f.crush();
 
 CharacterState hero(Archetype a, int seed) {
   final past = Callings.all[seed % Callings.all.length];
@@ -101,11 +114,16 @@ void main(List<String> args) {
     }
     return;
   }
-  print(
-      '${''.padRight(19)} ${'swings'.padRight(36)} ${'by rote'.padRight(36)} reads');
+  print('${''.padRight(19)} ${[
+    'swings',
+    'only breaks',
+    'by rote',
+    'reads',
+    'reads, uses the satchel',
+  ].map((n) => n.padRight(36)).join(' ')}');
   for (final e in Enemies.all.values) {
     print('${e.id.padRight(19)} ${[
-      for (final p in [swing, rote, reads]) run(null, e, p)
+      for (final p in [swing, smash, rote, reads, packed]) run(null, e, p)
     ].join(' | ')}');
   }
 }

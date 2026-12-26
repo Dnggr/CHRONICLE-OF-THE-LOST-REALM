@@ -49,26 +49,52 @@ class CharacterState {
   String? take(String name) {
     inventory.add(name);
     final item = Items.byName(name);
-    if (item.slot == ItemSlot.keepsake) return null;
+    if (!item.isGear) return null;
     final worn = equipped[item.slot.name];
-    if (worn != null && item.worth <= Items.byName(worn).worth) return null;
+    if (worn != null && item.worth <= owned(worn).worth) return null;
     equipped[item.slot.name] = name;
     return worn ?? '';
   }
 
   int get salves => inventory.where((i) => i == Items.salve).length;
 
-  /// Uses up a pot. Returns the health it gave back.
-  int useSalve() {
-    if (!inventory.remove(Items.salve)) return 0;
+  int carries(String item) => inventory.where((i) => i == item).length;
+
+  /// How much a pot of salve is worth to this hero.
+  int get salveHeals =>
+      Items.salveHeals +
+      (has(Power.hands) ? 10 : 0) +
+      (has(Power.medic) ? 10 : 0);
+
+  /// Gives back up to [points] of health, and says how many it was.
+  int mend(int points) {
     final before = healthCurrent;
-    healthCurrent = (healthCurrent + Items.salveHeals).clamp(0, healthMax);
+    healthCurrent = (healthCurrent + points).clamp(0, healthMax);
     return healthCurrent - before;
   }
 
+  /// Uses up a pot. Returns the health it gave back. [part] is how much of
+  /// its strength is left to it.
+  int useSalve({double part = 1}) =>
+      inventory.remove(Items.salve) ? mend((salveHeals * part).round()) : 0;
+
+  /// Rounds of a smith's work in each piece of gear, by name.
+  Map<String, int> worked;
+
+  /// The thing as this hero owns it, a smith's work included.
+  Item owned(String name) => Items.byName(name).worked(worked[name] ?? 0);
+
   /// Sum of one bonus across everything worn.
   int gear(int Function(Item) stat) =>
-      equipped.values.fold(0, (sum, name) => sum + stat(Items.byName(name)));
+      equipped.values.fold(0, (sum, name) => sum + stat(owned(name)));
+
+  /// Whether something worn, or carried for luck, does [power].
+  bool has(Power power) =>
+      equipped.values.any((i) => Items.byName(i).power == power) ||
+      inventory.any((i) {
+        final item = Items.byName(i);
+        return item.power == power && !item.isGear;
+      });
   List<String> statusEffects;
 
   /// Set once at character creation from Archetype + Background + Trait
@@ -139,6 +165,7 @@ class CharacterState {
     this.gold = 10,
     List<String>? inventory,
     Map<String, String>? equipped,
+    Map<String, int>? worked,
     List<String>? statusEffects,
     List<String>? originTags,
     Map<String, int>? reputation,
@@ -165,6 +192,7 @@ class CharacterState {
             },
         inventory = inventory ?? [],
         equipped = equipped ?? {},
+        worked = worked ?? {},
         statusEffects = statusEffects ?? [],
         originTags = originTags ?? [],
         reputation = reputation ??
@@ -263,6 +291,7 @@ class CharacterState {
         'gold': gold,
         'inventory': inventory,
         'equipped': equipped,
+        'worked': worked,
         'statusEffects': statusEffects,
         'originTags': originTags,
         'reputation': reputation,
@@ -298,6 +327,7 @@ class CharacterState {
       gold: json['gold'] as int,
       inventory: (json['inventory'] as List).cast<String>(),
       equipped: (json['equipped'] as Map?)?.cast<String, String>() ?? {},
+      worked: (json['worked'] as Map?)?.cast<String, int>() ?? {},
       statusEffects: (json['statusEffects'] as List).cast<String>(),
       originTags: (json['originTags'] as List?)?.cast<String>() ?? [],
       reputation: (json['reputation'] as Map?)?.cast<String, int>() ??

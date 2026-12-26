@@ -1,7 +1,7 @@
 name: lost_realm
 description: "Chronicle of the Lost Realm - a branching dark-fantasy text RPG."
 publish_to: 'none'
-version: 1.19.0+19
+version: 1.20.0+20
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -28,6 +28,7 @@ flutter:
     - assets/scenes/
     - assets/images/illustrations/
     - assets/images/portraits/
+    - assets/images/items/
     - assets/audio/ambience/
     - assets/audio/music/
     - assets/audio/sfx/

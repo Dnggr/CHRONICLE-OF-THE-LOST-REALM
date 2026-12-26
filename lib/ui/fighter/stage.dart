@@ -4,6 +4,7 @@ import 'package:flutter/material.dart' hide Ink, Intent;
 import 'package:flutter/services.dart';
 
 import '../../data/arts.dart';
+import '../../data/items.dart';
 import '../../engine/audio.dart';
 import '../../engine/battle.dart';
 import '../pixel.dart';
@@ -63,7 +64,13 @@ class Stage extends ChangeNotifier {
   /// What lasts, as of the last turn seen: the rules are a turn ahead.
   int foeBleeding = 0, heroBleeding = 0, rage = 0, stone = 0;
   bool frenzied = false, second = false, known = false;
-  bool _artReady = false;
+  bool _artReady = false, _foeBurns = false;
+
+  /// What is running out of the enemy, for the bar above the fight.
+  bool get foeBurns => _foeBurns;
+
+  /// Right answers in a row, as of the last blow seen.
+  int flow = 0;
 
   Offset get shake =>
       Offset(sin(now * 91) * _shake, cos(now * 73) * _shake * 0.6);
@@ -333,6 +340,8 @@ class Stage extends ChangeNotifier {
     frenzied = battle.frenzied;
     second = battle.second;
     known = battle.outguessed >= 2;
+    _foeBurns = battle.foeBurns;
+    flow = battle.flow;
     _artReady = battle.artReady;
     foe.body.tired = 1 - battle.enemyHp / battle.enemyMax;
     hero.body.tired = 1 - battle.hero.healthCurrent / battle.hero.healthMax;
@@ -442,9 +451,36 @@ class Stage extends ChangeNotifier {
           }
         });
         return c + 0.45;
+      case BeatKind.supply:
+        return _supply(b, c);
+      case BeatKind.quirk || BeatKind.charm:
+        final whose = b.kind == BeatKind.charm ? hero : foe;
+        final light = b.kind == BeatKind.charm
+            ? const Color(0xFF9ADFBE)
+            : const Color(0xFFE8A05A);
+        show(c, () {
+          Audio.play(Sfx.focus,
+              volume: 0.6,
+              pitch: whose == hero ? 1.25 : 0.8,
+              pan: whose.side * -0.3);
+          whose.flare(light, 0.3);
+          _rings.add(_Ring(whose.middle, 24, 0.34, light));
+          _say(whose, b.note!.toLowerCase(), light, small: true);
+          if (b.note == 'not yet') {
+            // The blow that should have been the last one.
+            _strikeFrame(0.2);
+            _fx
+              ..add(GroundWave(hero.x, 60, light.withValues(alpha: 0.8)))
+              ..add(Rays(hero.middle, 60, light, n: 20, life: 0.5));
+            for (var i = 0; i < 20; i++) {
+              _rise(hero, i.isEven ? light : Px.gold);
+            }
+          }
+        });
+        return c + (b.note == 'not yet' ? 0.9 : 0.42);
       case BeatKind.heroBleeds || BeatKind.foeBleeds:
         final who = b.kind == BeatKind.heroBleeds ? hero : foe;
-        final fire = battle.art == Art.demon && (who == foe || b.ofArt);
+        final fire = who == foe ? _foeBurns : b.ofArt;
         show(c, () {
           Audio.play(fire ? Sfx.burn : Sfx.bleed,
               volume: 0.8, pan: who.side * -0.3);
@@ -555,6 +591,108 @@ class Stage extends ChangeNotifier {
     }
   }
 
+  /// Something thrown, or drunk, out of the satchel.
+  double _supply(Beat b, double c) {
+    final item = b.note;
+    if (item == Items.root) {
+      _at(c, () {
+        onBeat(b);
+        hero.body.begin(Motion.command, 0.7);
+        Audio.play(Sfx.heal, volume: 0.6, pitch: 0.8, pan: -0.3);
+        Audio.play(Sfx.artReady, volume: 0.6);
+        _gather(hero, Px.gold, 0.4);
+        hero.flare(Px.gold, 0.4);
+        for (var i = 0; i < 12; i++) {
+          _rise(hero, i.isEven ? Px.gold : const Color(0xFFC2D08A));
+        }
+        _say(hero, 'clear-headed', Px.gold);
+      });
+      return c + 0.6;
+    }
+    // Thrown: up out of the hand, over, and down.
+    final down = item == Items.smoke;
+    const flight = 0.26;
+    _at(c, () {
+      hero.body.begin(Motion.command, 0.6);
+      Audio.play(Sfx.swingLight, pan: -0.3);
+    });
+    final leaves = c + 0.24;
+    _at(leaves, () {
+      _shot = Shot(hero.middle + const Offset(8, -8),
+          down ? Offset(hero.x + 6, -2) : foe.middle, down ? 0.14 : flight,
+          lob: down ? 4 : 22,
+          color: switch (item) {
+            Items.oil => const Color(0xFFF0A040),
+            Items.lime => const Color(0xFFE8E4DA),
+            _ => const Color(0xFF6B5636),
+          });
+    });
+    final lands = leaves + (down ? 0.14 : flight);
+    _at(lands, () {
+      onBeat(b);
+      _shake = max(_shake, 5);
+      switch (item) {
+        case Items.oil:
+          _foeBurns = true;
+          Audio.play(Sfx.artFire, pan: 0.3);
+          Audio.play(Sfx.burn, pan: 0.3);
+          _flash = 0.45;
+          flashColor = const Color(0xFFF0A040);
+          _fx
+            ..add(
+                ImpactStar(foe.middle, 34, const Color(0xFFF0A040), life: 0.24))
+            ..add(
+                Rays(foe.middle, 50, const Color(0xFFFFE9A0), n: 16, life: 0.4))
+            ..add(GroundWave(foe.x, 50, const Color(0xCCE07B2E)));
+          for (final (n, color) in const [
+            (24, Color(0xFFFFE9A0)),
+            (30, Color(0xFFF0A040)),
+            (24, Color(0xFFB03A2A)),
+          ]) {
+            _burst(foe.middle, n, color, speed: 90, life: 0.8, fall: -60);
+          }
+          foe.flare(const Color(0xFFF0A040), 0.5);
+          foe.body.begin(Motion.hurtHard, 0.7);
+          foe.shove(6);
+          _voice(foe);
+          _stop = 0.1;
+          _say(foe, '${b.amount}', const Color(0xFFF0A040), big: true);
+        case Items.lime:
+          Audio.play(Sfx.artDirt, pan: 0.3);
+          _puff(foe.middle + const Offset(0, -10), 46, const [
+            Color(0xFFF4F1E8),
+            Color(0xFFD8D2C4),
+          ]);
+          foe.flare(Px.vellum, 0.4);
+          foe.body.begin(Motion.hurt, 0.5);
+          foe.body.stance = Stance.dazed;
+          _voice(foe);
+          _say(foe, 'blinded', Px.vellum);
+        case _:
+          Audio.play(Sfx.artDirt, pan: -0.3);
+          Audio.play(Sfx.burn, volume: 0.5, pan: -0.3);
+          _puff(Offset(hero.x, -16), 90, const [
+            Color(0xFF8C8791),
+            Color(0xFF6A6470),
+            Color(0xFF4B4750),
+          ]);
+          hero.haunt = true;
+      }
+      HapticFeedback.mediumImpact();
+    });
+    return lands + (item == Items.oil ? 0.6 : 0.45);
+  }
+
+  /// A cloud that hangs where it was made.
+  void _puff(Offset at, int n, List<Color> colors) {
+    for (var i = 0; i < n; i++) {
+      final a = _r.nextDouble() * 2 * pi, v = 8 + _r.nextDouble() * 46;
+      motes.add(Mote(at, Offset(cos(a) * v, sin(a) * v * 0.7 - 6),
+          0.6 + _r.nextDouble() * 0.8, colors[i % colors.length],
+          size: 2.0 + _r.nextInt(3), fall: -14));
+    }
+  }
+
   void _celebrate() {
     hero.body.begin(Motion.cheer, 0.8);
     Audio.duck(const Duration(seconds: 3));
@@ -585,7 +723,12 @@ class Stage extends ChangeNotifier {
     final body = by.body;
     final hold = body is PersonBody ? body.look.hold : null;
     final big = mine
-        ? b.crit || b.riposte || ends || (b.ofArt && battle.art != Art.elf)
+        ? b.crush ||
+            b.finish ||
+            b.crit ||
+            b.riposte ||
+            ends ||
+            (b.ofArt && battle.art != Art.elf)
         : b.intent == Intent.heavy;
     if (b.ofArt && (battle.art == Art.demon || battle.art == Art.royalHeir) ||
         b.knack && battle.knack == Knack.demon) {
@@ -726,6 +869,13 @@ class Stage extends ChangeNotifier {
   void _land(Beat b, Fighter by, Fighter to, Hold? hold,
       {required bool big, required bool ends}) {
     onBeat(b);
+    if (b.flow > flow && b.flow > 1) {
+      // Each right answer rings a little higher than the one before it.
+      Audio.play(Sfx.focus, volume: 0.7, pitch: 0.9 + b.flow * 0.12);
+      _say(hero, b.flow >= Battle.flowMax ? 'untouchable' : 'read x${b.flow}',
+          const Color(0xFF9ADFBE));
+    }
+    flow = b.flow;
     final mine = by == hero;
     final pan = to.side * -0.3;
     final where = to.middle + Offset(-to.side * -3.0, 0);
@@ -800,6 +950,30 @@ class Stage extends ChangeNotifier {
       Audio.play(Sfx.crit, pan: pan);
     } else if (hard) {
       Audio.play(Sfx.heavy, volume: 0.8, pan: pan);
+    }
+    if (b.crush && b.intent == Intent.brace) {
+      // The guard goes to pieces before the person does.
+      final shield = to.middle + Offset(to.side * 10, -6);
+      Audio.play(Sfx.clang, volume: 0.9, pitch: 0.7, pan: pan);
+      _spark(to, 24);
+      for (var i = 0; i < 26; i++) {
+        motes.add(Mote(
+            shield + Offset(0, _r.nextDouble() * 20 - 10),
+            Offset(by.side * (30 + _r.nextDouble() * 120),
+                -90 + _r.nextDouble() * 90),
+            0.7 + _r.nextDouble() * 0.5,
+            const [
+              Color(0xFF9FB6D8),
+              Color(0xFFE4ECF6),
+              Color(0xFF5B6C8C)
+            ][i % 3],
+            size: 1.0 + _r.nextInt(3),
+            fall: 300));
+      }
+      _fx.add(Rays(shield, 58, const Color(0xFF9FB6D8), n: 18, life: 0.4));
+      _say(to, 'guard broken', const Color(0xFFBBD0EE));
+    } else if (b.finish) {
+      _say(to, 'wide open', Px.gold, small: true);
     }
     _wound(to, hard ? 20 : 11, away: by.side.toDouble());
     _rings.add(_Ring(where, hard ? 17 : 11, 0.14, Px.vellum,
@@ -1490,7 +1664,11 @@ class Stage extends ChangeNotifier {
     }
 
     final d = (s.to - s.from) / max(1, (s.to - s.from).distance);
-    if (s.magic) {
+    if (s.lob > 0) {
+      cell(s.at, 5, s.color);
+      cell(s.at - const Offset(1, 1), 2, Px.vellum);
+      cell(s.at - const Offset(0, 4), 2, Px.ink);
+    } else if (s.magic) {
       for (var i = 6; i >= 0; i--) {
         cell(s.at - d * (i * 3.0), i == 0 ? 5 : 4 - i * 0.45,
             (i == 0 ? Px.vellum : s.color).withValues(alpha: 1 - i * 0.13));
@@ -1746,10 +1924,16 @@ class Shot {
   final double life;
   final bool magic;
   final Color color;
+
+  /// How high it is thrown; nothing but a pot or a flask is.
+  final double lob;
   double age = 0;
   Shot(this.from, this.to, this.life,
-      {required this.magic, required this.color});
-  Offset get at => Offset.lerp(from, to, (age / life).clamp(0.0, 1.0))!;
+      {this.magic = false, required this.color, this.lob = 0});
+  Offset get at {
+    final t = (age / life).clamp(0.0, 1.0);
+    return Offset.lerp(from, to, t)! - Offset(0, sin(t * pi) * lob);
+  }
 }
 
 /// A number or a word that rises off a fighter; a [banner] stands across

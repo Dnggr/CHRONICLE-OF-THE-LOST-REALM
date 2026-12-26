@@ -15,6 +15,7 @@ import '../../engine/dice_roller.dart';
 import '../../engine/npc_mind.dart';
 import '../../data/arcs.dart';
 import '../../data/items.dart';
+import '../widgets/item_icon.dart';
 import '../../data/lessons.dart';
 import '../../models/character_state.dart';
 import '../effects.dart';
@@ -29,6 +30,7 @@ import 'battle_screen.dart';
 import 'death_screen.dart';
 import 'journal_screen.dart';
 import 'pack_screen.dart';
+import 'trade_screen.dart';
 import 'settings_screen.dart';
 
 /// PROBLEM: this used to show exactly one scene at a time - picking a
@@ -684,13 +686,6 @@ class _GraveCard extends StatelessWidget {
   final GameController controller;
   const _GraveCard({required this.controller});
 
-  static const _rarity = {
-    Rarity.common: Color(0xFF8C8791),
-    Rarity.fine: Px.verdigris,
-    Rarity.rare: Color(0xFF5B6C8C),
-    Rarity.legendary: Px.gold,
-  };
-
   @override
   Widget build(BuildContext context) {
     final c = Px.of(context);
@@ -762,16 +757,12 @@ class _GraveCard extends StatelessWidget {
                   child: PxButton(
                     onTap: () => controller.claimRelic(relic),
                     fill: c.page,
-                    border: _rarity[Items.byName(relic).rarity]!,
+                    border: rarityColor[Items.byName(relic).rarity]!,
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
                     child: Row(
                       children: [
-                        Container(
-                          width: 8,
-                          height: 8,
-                          color: _rarity[Items.byName(relic).rarity],
-                        ),
+                        ItemIcon(Items.byName(relic), size: 36),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Column(
@@ -1004,6 +995,42 @@ class _ChoiceListState extends State<_ChoiceList> {
             _EntranceFade(child: _WorldEventNotice(text: eventNotice!)),
           const SizedBox(height: 8),
         ],
+        if (stillDeciding && controller.canTrade)
+          _enter(
+            'trade',
+            0,
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              child: PxButton(
+                onTap: _live
+                    ? () => Navigator.of(context).push(MaterialPageRoute<void>(
+                        builder: (_) => const TradeScreen()))
+                    : null,
+                fill: Px.gold,
+                border: c.text,
+                child: Row(
+                  children: [
+                    ItemIcon(Items.byName(Items.oil), size: 24, framed: false),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Buy, sell, or have something worked on',
+                              style: Px.body(16, Px.ink,
+                                  weight: FontWeight.w700, height: 1.2)),
+                          Text(
+                              'You have ${controller.character?.gold ?? 0} silver.',
+                              style:
+                                  Px.body(13, Px.ink.withValues(alpha: 0.75))),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         for (final (i, choice) in shown.indexed) ...[
           // What was folded away sits just above the way onward.
           if (folded > 0 && i == shown.length - 1)

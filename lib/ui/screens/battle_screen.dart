@@ -4,15 +4,17 @@ import 'package:flutter/material.dart' hide Intent;
 import 'package:flutter/scheduler.dart';
 import 'package:provider/provider.dart';
 
-import '../../data/arts.dart';
+import '../../data/items.dart';
 import '../../engine/battle.dart';
 import '../../engine/game_controller.dart';
 import '../../engine/settings_controller.dart';
+import '../../models/character_state.dart';
 import '../effects.dart';
 import '../fighter/stage.dart';
 import '../pictures.dart';
 import '../page_themes.dart';
 import '../pixel.dart';
+import '../widgets/item_icon.dart';
 
 /// The fight, drawn with the same boxes as the story: the arena where it
 /// is played out, what the enemy means to do, both fighters' health, and
@@ -36,10 +38,10 @@ class _BattleScreenState extends State<BattleScreen>
   // What has been seen so far of the turn being played.
   late int _heroHp = battle.hero.healthCurrent;
   late int _foeHp = battle.enemyHp;
-  int _lines = 1;
+  int _lines = 2;
   late int _focus = battle.focus;
   bool _busy = true;
-  bool _teaching = false;
+  bool _teaching = false, _rummaging = false;
 
   @override
   void initState() {
@@ -92,6 +94,7 @@ class _BattleScreenState extends State<BattleScreen>
       return;
     }
     if (battle.over) return;
+    _rummaging = false;
     context.read<GameController>().battleAct(move);
     if (battle.beats.isEmpty) return;
     setState(() => _busy = true);
@@ -120,6 +123,7 @@ class _BattleScreenState extends State<BattleScreen>
     final keep = tight ? 1 : 2;
     final lines = seen.length > keep ? seen.sublist(seen.length - keep) : seen;
     final done = battle.over && !_busy;
+    final spoils = context.select((GameController g) => g.spoils);
 
     final page = Scaffold(
       body: Stack(
@@ -143,13 +147,19 @@ class _BattleScreenState extends State<BattleScreen>
                       text: Px.vellum,
                       half: battle.enemy.secondLine != null,
                       tags: [
+                        // Its rule, always in sight where there is room.
+                        if (!tight)
+                          (
+                            battle.enemy.quirk.label.toLowerCase(),
+                            const Color(0xFFF0C48A)
+                          ),
                         if (stage.frenzied) ('frenzied', Px.gold),
                         if (stage.second) ('second wind', Px.gold),
                         if (stage.known)
                           ('knows your rhythm', const Color(0xFFD9BDEB)),
                         if (stage.foeBleeding > 0)
                           (
-                            battle.art == Art.demon
+                            stage.foeBurns
                                 ? 'burning ${stage.foeBleeding}'
                                 : 'bleeding ${stage.foeBleeding}',
                             const Color(0xFFF0B9A8)
@@ -174,18 +184,25 @@ class _BattleScreenState extends State<BattleScreen>
                   const SizedBox(height: 8),
                   // One box, two uses: what it is about to do while there
                   // is a choice to make, what just happened otherwise.
-                  AnimatedOpacity(
-                    duration: const Duration(milliseconds: 160),
-                    opacity: done
-                        ? 0
-                        : _busy
-                            ? 0.35
-                            : 1,
-                    child: _Tell(
-                      key: ValueKey(_busy ? -1 : battle.turn),
-                      battle: battle,
-                      hidden: _busy || done,
-                    ),
+                  Stack(
+                    children: [
+                      AnimatedOpacity(
+                        duration: const Duration(milliseconds: 160),
+                        opacity: done
+                            ? 0
+                            : _busy
+                                ? 0.35
+                                : 1,
+                        child: _Tell(
+                          key: ValueKey(_busy ? -1 : battle.turn),
+                          battle: battle,
+                          hidden: _busy || done,
+                        ),
+                      ),
+                      // Won: what is lying there takes its place.
+                      if (done && spoils != null)
+                        Positioned.fill(child: _SpoilsBox(spoils)),
+                    ],
                   ),
                   const SizedBox(height: 8),
                   PxBox(
@@ -247,6 +264,11 @@ class _BattleScreenState extends State<BattleScreen>
                                 : Px.verdigris,
                             text: c.text,
                             tags: [
+                              if (stage.flow > 1)
+                                (
+                                  'reading x${stage.flow}: +${stage.flow - 1}',
+                                  Px.verdigris
+                                ),
                               if (stage.heroBleeding > 0)
                                 (
                                   'bleeding ${stage.heroBleeding}',
@@ -307,7 +329,13 @@ class _BattleScreenState extends State<BattleScreen>
                 setState(() => _teaching = false);
               },
             ),
-          if (!_teaching && !done)
+          if (_rummaging && !done)
+            _Satchel(
+              hero: battle.hero,
+              onUse: (item) => _act((b) => b.use(item)),
+              onClose: () => setState(() => _rummaging = false),
+            ),
+          if (!_teaching && !_rummaging && !done)
             Positioned(
               right: 18,
               top: MediaQuery.paddingOf(context).top + (short ? 62 : 74),
@@ -342,7 +370,8 @@ class _BattleScreenState extends State<BattleScreen>
   Widget _moves(PageTheme c, bool short, bool tight) {
     final live = !_busy;
     final read = battle.intentRead && live ? battle.intent : null;
-    final salves = battle.hero.salves;
+    final hero = battle.hero;
+    final packed = hero.inventory.where(Items.supplies.contains).length;
     Widget row(List<Widget> kids) => Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -362,20 +391,32 @@ class _BattleScreenState extends State<BattleScreen>
                 : battle.offBalance && live
                     ? 'It is wide open'
                     : battle.opening && live
-                        ? 'Through the gap you saw'
-                        : 'Goes through a feint',
+                        ? 'Through the gap'
+                        : 'Beats a feint',
             fill: c.panel,
             live: live,
             tight: tight,
             onTap: () => _act((b) => b.strike()),
           ),
           _Move(
+            label: 'Break',
+            hint: short
+                ? null
+                : read == Intent.brace
+                    ? 'Through that guard'
+                    : 'Beats a set guard',
+            fill: c.panel,
+            live: live,
+            tight: tight,
+            onTap: () => _act((b) => b.crush()),
+          ),
+          _Move(
             label: 'Guard',
             hint: short
                 ? null
                 : read == Intent.heavy
-                    ? 'Turn that blow aside'
-                    : 'Halves a blow, finds a gap',
+                    ? 'Turn it aside'
+                    : 'Turns big blows',
             fill: c.panel,
             live: live,
             tight: tight,
@@ -418,16 +459,19 @@ class _BattleScreenState extends State<BattleScreen>
         const SizedBox(height: 6),
         row([
           _Move(
-            label: salves > 1 ? 'Salve ($salves)' : 'Salve',
+            label: packed > 0 ? 'Satchel ($packed)' : 'Satchel',
             hint: short
                 ? null
-                : salves == 0
-                    ? 'None left'
-                    : '30 health back',
+                : packed == 0
+                    ? 'Nothing left in it'
+                    : 'Salve, and things to throw',
             fill: c.panel,
-            live: live && salves > 0,
+            live: live && packed > 0,
             tight: tight,
-            onTap: salves == 0 ? null : () => _act((b) => b.salve()),
+            onTap: packed == 0
+                ? null
+                : () =>
+                    _busy ? _stage?.hurry() : setState(() => _rummaging = true),
           ),
           _Move(
             label: 'Flee',
@@ -456,14 +500,13 @@ class _Arena extends StatelessWidget {
     'sea_raider': 'coast',
     'legion_soldier': 'night',
     'hungry_levyman': 'night',
-    'gate_patrol': 'night',
-    'palace_halberdiers': 'night',
-    'lamp_mob': 'night',
+    'gate_patrol': 'street',
+    'palace_halberdiers': 'hall',
+    'lamp_mob': 'street',
   };
   static const _weather = {
     'legion_soldier': Weather.ash,
     'blight_hound': Weather.ash,
-    'palace_halberdiers': Weather.embers,
     'lamp_mob': Weather.embers,
     'sea_raider': Weather.rain,
     'gate_patrol': Weather.rain,
@@ -912,7 +955,10 @@ class _Lesson extends StatelessWidget {
       Intent.heavy,
       'Slow and hard. Guard: you turn it aside and leave it open.'
     ),
-    (Intent.brace, 'Waiting for you. Swing into it and pay. Guard, and wait.'),
+    (
+      Intent.brace,
+      'Waiting for you. Strike and you pay. Break goes through it.'
+    ),
     (Intent.feint, 'A trick for people who guard. Strike straight through.'),
   ];
 
@@ -977,6 +1023,15 @@ class _Lesson extends StatelessWidget {
                           'Good answers fill your focus. Two points buy ${battle.knack.label}. Hold on for a third, and it buys ${battle.art.label}: ${battle.art.hint}',
                           style: Px.body(14, c.text, height: 1.35)),
                       const SizedBox(height: 8),
+                      Text(
+                          'Every right answer in a row adds 1 damage, up to ${Battle.flowMax - 1}. One wrong answer and you start again.',
+                          style: Px.body(14, c.text, height: 1.35)),
+                      const SizedBox(height: 8),
+                      Text(
+                          '${battle.enemy.quirk.label}. ${battle.enemy.quirk.rule}',
+                          style: Px.body(14, Px.oxblood,
+                              weight: FontWeight.w600, height: 1.35)),
+                      const SizedBox(height: 8),
                       Text('${battle.weapon.label}. ${battle.weapon.trait}',
                           style: Px.body(14, c.muted, height: 1.35)),
                       const SizedBox(height: 14),
@@ -991,6 +1046,154 @@ class _Lesson extends StatelessWidget {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// What there is to use up, one tap each. The fight waits.
+class _Satchel extends StatelessWidget {
+  final CharacterState hero;
+  final void Function(String item) onUse;
+  final VoidCallback onClose;
+  const _Satchel(
+      {required this.hero, required this.onUse, required this.onClose});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Px.of(context);
+    return Positioned.fill(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onClose,
+        child: ColoredBox(
+          color: Px.ink.withValues(alpha: 0.6),
+          child: SafeArea(
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(12),
+                child: PopIn(
+                  rise: 24,
+                  duration: const Duration(milliseconds: 200),
+                  child: PxBox(
+                    fill: c.page,
+                    border: c.text,
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text('Satchel', style: Px.title(16, c.text)),
+                        Text('One thing, and it takes your turn.',
+                            style: Px.body(13, c.muted)),
+                        const SizedBox(height: 8),
+                        for (final item in Items.supplies)
+                          if (hero.carries(item) > 0)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 6),
+                              child: PxButton(
+                                onTap: () => onUse(item),
+                                fill: c.panel,
+                                border: c.text,
+                                padding: const EdgeInsets.all(8),
+                                child: Row(
+                                  children: [
+                                    ItemIcon(Items.byName(item), size: 36),
+                                    const SizedBox(width: 10),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                              hero.carries(item) > 1
+                                                  ? '$item ×${hero.carries(item)}'
+                                                  : item,
+                                              style: Px.body(15, c.text,
+                                                  weight: FontWeight.w600,
+                                                  height: 1.2)),
+                                          Text(
+                                              item == Items.salve
+                                                  ? '${hero.salveHeals} health back, and the bleeding stops'
+                                                  : Items.inFight[item]!,
+                                              style: Px.body(13, c.muted,
+                                                  height: 1.25)),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        _Move(
+                            label: 'Not now',
+                            fill: c.page,
+                            live: true,
+                            tight: true,
+                            onTap: onClose),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// What the fight leaves on the ground.
+class _SpoilsBox extends StatelessWidget {
+  final Spoils spoils;
+  const _SpoilsBox(this.spoils);
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Px.of(context);
+    final things = [
+      if (spoils.gear case final gear?) gear,
+      ...spoils.supplies,
+    ];
+    final words = [
+      ...things,
+      if (spoils.silver + spoils.returned > 0)
+        '${spoils.silver + spoils.returned} silver',
+    ].join(', ');
+    return PopIn(
+      rise: 10,
+      bounce: true,
+      child: PxBox(
+        fill: c.panel,
+        border: Px.gold,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        child: Row(
+          children: [
+            for (final name in things.take(2))
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ItemIcon(Items.byName(name), size: 36),
+              ),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Spoils', style: Px.title(11, c.text)),
+                  Flexible(
+                    child: Text(
+                        words.isEmpty ? 'Nothing. You are alive.' : words,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Px.body(13.5, c.text, height: 1.25)),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

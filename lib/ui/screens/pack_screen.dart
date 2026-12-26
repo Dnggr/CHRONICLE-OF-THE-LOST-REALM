@@ -5,58 +5,8 @@ import '../../data/items.dart';
 import '../../data/weapons.dart';
 import '../../engine/game_controller.dart';
 import '../pixel.dart';
-import '../sprites.dart';
 import '../widgets/hero_stand.dart';
-
-const _rarityColor = {
-  Rarity.common: Color(0xFF8C8791),
-  Rarity.fine: Px.verdigris,
-  Rarity.rare: Color(0xFF5B6C8C),
-  Rarity.legendary: Px.gold,
-};
-
-const _icons = {
-  ItemSlot.weapon: Sprite([
-    '.....kkk',
-    '....kCCk',
-    '...kCCCk',
-    'kk.kCCk.',
-    '.kkCCk..',
-    '..kkk...',
-    '.kokkk..',
-    'kok..k..',
-  ]),
-  ItemSlot.armor: Sprite([
-    'kk....kk',
-    'kCkkkkCk',
-    'kCCCCCCk',
-    '.kCCCCk.',
-    '.kCwCCk.',
-    '.kCCCCk.',
-    '.kCCCCk.',
-    '..kkkk..',
-  ]),
-  ItemSlot.artifact: Sprite([
-    '...kk...',
-    '..kCCk..',
-    '.kCwCCk.',
-    '.kCCCCk.',
-    '..kCCk..',
-    '.kykkyk.',
-    '.ky..yk.',
-    '..kkkk..',
-  ]),
-  ItemSlot.keepsake: Sprite([
-    '........',
-    'kkkkkkkk',
-    'kCkvvkCk',
-    'kvCkkCvk',
-    'kvvCCvvk',
-    'kvvvvvvk',
-    'kkkkkkkk',
-    '........',
-  ]),
-};
+import '../widgets/item_icon.dart';
 
 const _slotNames = {
   ItemSlot.weapon: 'Weapon',
@@ -75,7 +25,10 @@ class PackScreen extends StatelessWidget {
     final c = Px.of(context);
     final found = controller.world.collected;
     final carried = hero.inventory.toSet().map(Items.byName).toList()
-      ..sort((a, b) => b.rarity.index.compareTo(a.rarity.index));
+      ..sort((a, b) {
+        final slot = a.slot.index.compareTo(b.slot.index);
+        return slot != 0 ? slot : b.rarity.index.compareTo(a.rarity.index);
+      });
     final total = [
       ('to hit', hero.gear((i) => i.hit)),
       ('damage', hero.gear((i) => i.damage)),
@@ -86,6 +39,34 @@ class PackScreen extends StatelessWidget {
           padding: const EdgeInsets.only(top: 22, bottom: 8),
           child: Text(text, style: Px.title(15, c.text)),
         );
+
+    List<Widget> cards(String title, bool Function(Item) which) {
+      final items = carried.where(which).toList();
+      return [
+        if (items.isNotEmpty) heading(title),
+        for (final item in items)
+          ItemCard(
+            item: hero.owned(item.name),
+            worn: hero.equipped[item.slot.name] == item.name,
+            against: switch (hero.equipped[item.slot.name]) {
+              final worn? when worn != item.name => hero.owned(worn),
+              _ => null,
+            },
+            count: hero.carries(item.name),
+            work: hero.worked[item.name] ?? 0,
+            action: item.isGear
+                ? (hero.equipped[item.slot.name] == item.name ? 'Worn' : 'Wear')
+                : controller.canUse(item.name)
+                    ? 'Use'
+                    : null,
+            onTap: item.isGear
+                ? () => controller.equip(item.name)
+                : controller.canUse(item.name)
+                    ? () => controller.useSupply(item.name)
+                    : null,
+          ),
+      ];
+    }
 
     return Scaffold(
       appBar: AppBar(title: const Text('Pack')),
@@ -101,50 +82,28 @@ class PackScreen extends StatelessWidget {
           ),
           heading('Wearing'),
           for (final slot in _slotNames.keys)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: 84,
-                    child:
-                        Text(_slotNames[slot]!, style: Px.title(11, c.muted)),
-                  ),
-                  Expanded(
-                    child: Text(
-                      hero.equipped[slot.name] ?? 'Nothing',
-                      style: Px.body(15, c.text),
-                    ),
-                  ),
-                ],
-              ),
+            _Worn(
+              slot: _slotNames[slot]!,
+              item: switch (hero.equipped[slot.name]) {
+                final name? => hero.owned(name),
+                _ => null,
+              },
+              work: hero.worked[hero.equipped[slot.name]] ?? 0,
             ),
           const SizedBox(height: 6),
           Text(
             total.isEmpty
                 ? 'Nothing you wear helps in a fight.'
-                : 'In a fight: $total.',
+                : 'In a fight: $total. Health ${hero.healthCurrent} of ${hero.healthMax}.',
             style: Px.body(14, c.muted),
           ),
-          heading('Carrying'),
-          if (carried.isEmpty)
+          if (carried.isEmpty) ...[
+            heading('Carrying'),
             Text('Nothing but the road.', style: Px.body(15, c.muted)),
-          for (final item in carried)
-            _ItemCard(
-              item: item,
-              worn: hero.equipped[item.slot.name] == item.name,
-              count: hero.inventory.where((i) => i == item.name).length,
-              action: item.name == Items.salve
-                  ? (hero.healthCurrent < hero.healthMax ? 'Use' : null)
-                  : null,
-              onTap: item.name == Items.salve
-                  ? (hero.healthCurrent < hero.healthMax
-                      ? controller.useSalve
-                      : null)
-                  : item.slot == ItemSlot.keepsake
-                      ? null
-                      : () => controller.equip(item.name),
-            ),
+          ],
+          ...cards('Satchel', (i) => i.slot == ItemSlot.supply),
+          ...cards('Gear', (i) => i.isGear),
+          ...cards('Kept', (i) => i.slot == ItemSlot.keepsake),
           heading('Collection'),
           Text(
             'Found ${Items.all.where((i) => found.contains(i.name)).length} '
@@ -153,22 +112,16 @@ class PackScreen extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: 6,
+            runSpacing: 6,
             children: [
               for (final item in Items.all)
                 Tooltip(
                   message:
                       found.contains(item.name) ? item.name : 'Not found yet',
                   triggerMode: TooltipTriggerMode.tap,
-                  child: PxBox(
-                    fill: found.contains(item.name) ? c.panel : c.page,
-                    border: found.contains(item.name)
-                        ? _rarityColor[item.rarity]!
-                        : c.muted,
-                    padding: const EdgeInsets.all(6),
-                    child: _Icon(item, known: found.contains(item.name)),
-                  ),
+                  child: ItemIcon(item,
+                      size: 36, known: found.contains(item.name)),
                 ),
             ],
           ),
@@ -178,31 +131,77 @@ class PackScreen extends StatelessWidget {
   }
 }
 
-class _Icon extends StatelessWidget {
-  final Item item;
-  final bool known;
-  const _Icon(this.item, {this.known = true});
+/// One slot of what is worn: the thing, its numbers, and what it does.
+class _Worn extends StatelessWidget {
+  final String slot;
+  final Item? item;
+  final int work;
+  const _Worn({required this.slot, required this.item, required this.work});
 
   @override
-  Widget build(BuildContext context) => SpriteView(
-        _icons[item.slot]!.recolor({'C': _rarityColor[item.rarity]!}),
-        pixel: 3,
-        flash: known ? null : Px.of(context).muted.withValues(alpha: 0.35),
-      );
+  Widget build(BuildContext context) {
+    final c = Px.of(context);
+    final item = this.item;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (item == null)
+            Container(
+              width: 58,
+              height: 58,
+              decoration:
+                  BoxDecoration(border: Border.all(color: c.muted, width: 2)),
+            )
+          else
+            ItemIcon(item),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(slot, style: Px.title(10, c.muted)),
+                Text(item == null ? 'Nothing' : named(item, work),
+                    style: Px.body(16, c.text, weight: FontWeight.w600)),
+                if (item != null) ItemNumbers(item),
+                if (item?.power case final power?)
+                  Text(power.text, style: Px.body(13, c.muted, height: 1.3)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
-class _ItemCard extends StatelessWidget {
+/// "Iron Sword, twice worked".
+String named(Item item, int work) => switch (work) {
+      0 => item.name,
+      1 => '${item.name}, worked once',
+      2 => '${item.name}, worked twice',
+      _ => '${item.name}, fully worked',
+    };
+
+/// Everything there is to know about one thing in the pack, and one thing
+/// to do with it.
+class ItemCard extends StatelessWidget {
   final Item item;
   final bool worn;
-  final int count;
+  final int count, work;
 
-  /// What a tap does, when it is not wearing the thing.
+  /// What is worn in its place now, to compare with.
+  final Item? against;
   final String? action;
   final VoidCallback? onTap;
-  const _ItemCard({
+  const ItemCard({
+    super.key,
     required this.item,
-    required this.worn,
+    this.worn = false,
     this.count = 1,
+    this.work = 0,
+    this.against,
     this.action,
     this.onTap,
   });
@@ -210,65 +209,59 @@ class _ItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Px.of(context);
-    final color = _rarityColor[item.rarity]!;
+    final color = rarityColor[item.rarity]!;
+    final does = [
+      if (item.slot == ItemSlot.weapon) Hold.of(item.name).trait,
+      if (item.power case final power?) power.text,
+    ].join(' ');
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
-      child: GestureDetector(
-        onTap: onTap,
-        child: PxBox(
-          fill: c.panel,
-          border: worn ? color : c.text,
-          padding: const EdgeInsets.all(10),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 2, right: 10),
-                child: _Icon(item),
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(count > 1 ? '${item.name} ×$count' : item.name,
-                        style: Px.body(16, c.text, weight: FontWeight.w600)),
-                    const SizedBox(height: 3),
-                    Row(
-                      children: [
-                        Container(
-                          color: color,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 5, vertical: 1),
-                          child: Text(item.rarity.name,
-                              style: Px.title(9, Px.ink)),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(item.bonus, style: Px.body(13, c.text)),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(item.lore, style: Px.body(13, c.muted, height: 1.35)),
-                    if (item.slot == ItemSlot.weapon)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text(Hold.of(item.name).trait,
-                            style: Px.body(13, c.text, height: 1.35)),
-                      ),
+      child: PxBox(
+        fill: c.panel,
+        border: worn ? color : c.text,
+        padding: const EdgeInsets.all(10),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ItemIcon(item),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                      count > 1
+                          ? '${named(item, work)} ×$count'
+                          : named(item, work),
+                      style: Px.body(16, c.text,
+                          weight: FontWeight.w600, height: 1.2)),
+                  if (item.isGear) ...[
+                    const SizedBox(height: 2),
+                    ItemNumbers(item, against: against),
                   ],
-                ),
+                  if (does.isNotEmpty) ...[
+                    const SizedBox(height: 3),
+                    Text(does, style: Px.body(13, c.text, height: 1.35)),
+                  ],
+                  const SizedBox(height: 3),
+                  Text(item.lore, style: Px.body(13, c.muted, height: 1.35)),
+                ],
               ),
-              if (onTap != null)
-                Padding(
-                  padding: const EdgeInsets.only(left: 8),
-                  child: Text(
-                    action ?? (worn ? 'Worn' : 'Wear'),
-                    style: Px.title(10, worn ? c.muted : c.text),
-                  ),
-                ),
+            ),
+            if (action != null) ...[
+              const SizedBox(width: 8),
+              PxButton(
+                onTap: onTap,
+                fill: worn ? c.panel : c.page,
+                border: onTap == null || worn ? c.muted : c.text,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                child: Text(action!,
+                    style:
+                        Px.title(11, onTap == null || worn ? c.muted : c.text)),
+              ),
             ],
-          ),
+          ],
         ),
       ),
     );

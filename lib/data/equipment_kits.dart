@@ -26,35 +26,35 @@ class EquipmentKits {
     id: 'wizard',
     displayName: 'Wizard',
     description: 'Trained in the old theory, light on the practice.',
-    items: ["Apprentice's Spellbook", 'Wooden Wand'],
+    items: ["Apprentice's Spellbook", 'Wooden Wand', 'Bitterroot Draught'],
   );
 
   static const warrior = EquipmentKit(
     id: 'warrior',
     displayName: 'Warrior',
     description: 'You\'d rather solve it with steel.',
-    items: ['Iron Sword', 'Wooden Shield'],
+    items: ['Iron Sword', 'Wooden Shield', 'Flask of Lamp Oil'],
   );
 
   static const rogue = EquipmentKit(
     id: 'rogue',
     displayName: 'Rogue',
     description: 'Quiet feet, quicker hands.',
-    items: ['Twin Daggers', 'Lockpicks'],
+    items: ['Twin Daggers', 'Lockpicks', 'Pouch of Quicklime'],
   );
 
   static const ranger = EquipmentKit(
     id: 'ranger',
     displayName: 'Ranger',
     description: 'More comfortable under open sky than a roof.',
-    items: ['Hunting Bow', 'Quiver of Arrows'],
+    items: ['Hunting Bow', 'Quiver of Arrows', 'Flask of Lamp Oil'],
   );
 
   static const pilgrim = EquipmentKit(
     id: 'pilgrim',
     displayName: 'Pilgrim',
     description: 'You travel light, and trust to something larger.',
-    items: ["Traveler's Staff", 'Holy Symbol'],
+    items: ["Traveler's Staff", 'Holy Symbol', 'Bitterroot Draught'],
     goldBonus: 5,
   );
 
@@ -62,7 +62,7 @@ class EquipmentKits {
     id: 'trader',
     displayName: 'Trader',
     description: 'A good coat and a short knife: enough to be taken seriously.',
-    items: ["Cutpurse's Knife", "Traveler's Cloak"],
+    items: ["Cutpurse's Knife", "Traveler's Cloak", 'Pitch Smoke-Pot'],
   );
 
   static const List<EquipmentKit> all = [

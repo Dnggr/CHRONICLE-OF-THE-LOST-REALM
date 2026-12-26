@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 
 import '../data/archetypes.dart';
@@ -619,8 +621,17 @@ class GameController extends ChangeNotifier {
     final fight = battle;
     if (fight == null || fight.over) return;
     action(fight);
+    if (fight.won && spoils == null) {
+      spoils = Spoils.of(fight, character!, _luck);
+    }
     notifyListeners();
   }
+
+  final _luck = Random();
+
+  /// What the fight just won leaves on the ground, from the moment it is
+  /// won until [finishBattle] picks it up.
+  Spoils? spoils;
 
   /// Wears [item] in its slot. Tapping what is already worn takes it off.
   Future<void> equip(String item) async {
@@ -636,14 +647,94 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Opens a pot of salve outside a fight.
-  Future<void> useSalve() async {
+  /// What a supply does outside a fight, or null when it only does
+  /// something inside one.
+  bool canUse(String item) {
     final hero = character;
-    if (hero == null || hero.salves == 0) return;
-    if (hero.healthCurrent >= hero.healthMax) return;
-    hero.useSalve();
+    return hero != null &&
+        hero.healthCurrent < hero.healthMax &&
+        (item == Items.salve || item == Items.root) &&
+        hero.carries(item) > 0;
+  }
+
+  /// Uses up a supply outside a fight.
+  Future<void> useSupply(String item) async {
+    final hero = character;
+    if (hero == null || !canUse(item)) return;
+    if (item == Items.salve) {
+      hero.useSalve();
+    } else {
+      hero.inventory.remove(item);
+      hero.mend(8);
+    }
     Audio.play(Sfx.heal);
     await SaveManager.saveRun(hero);
+    notifyListeners();
+  }
+
+  /// Where somebody with a cart, scales and a small anvil is standing.
+  static const _traders = {'road_pedlar'};
+  bool get canTrade => _traders.contains(currentScene?.sceneId);
+
+  Future<void> buy(String item) async {
+    final hero = character, price = Items.prices[item];
+    if (hero == null || price == null || hero.gold < price) return;
+    hero.gold -= price;
+    hero.take(item);
+    Audio.play(Sfx.coinLoss);
+    await _save(hero);
+    notifyListeners();
+  }
+
+  /// Gear that is not being worn, one of each, and worth something to a
+  /// stranger.
+  List<Item> get spares {
+    final hero = character;
+    if (hero == null) return const [];
+    return [
+      for (final name in hero.inventory.toSet())
+        if (Items.byName(name) case final item
+            when item.isGear &&
+                Items.resale(item) > 0 &&
+                (hero.equipped[item.slot.name] != name ||
+                    hero.carries(name) > 1))
+          item,
+    ];
+  }
+
+  /// A smith's work in a thing goes with it, and is paid for by half.
+  int resaleOf(Item item) {
+    final level = character?.worked[item.name] ?? 0;
+    var spent = 0;
+    for (var i = 0; i < level; i++) {
+      spent += Items.workCost(i);
+    }
+    return Items.resale(item) + spent ~/ 2;
+  }
+
+  Future<void> sell(Item item) async {
+    final hero = character;
+    if (hero == null || !spares.contains(item)) return;
+    // With two of a kind it is the plain one that goes.
+    final last = hero.carries(item.name) == 1;
+    hero.gold += last ? resaleOf(item) : Items.resale(item);
+    hero.inventory.remove(item.name);
+    if (last) hero.worked.remove(item.name);
+    Audio.play(Sfx.coin);
+    await _save(hero);
+    notifyListeners();
+  }
+
+  /// Another round of a smith's work in something the hero is wearing.
+  Future<void> work(String item) async {
+    final hero = character;
+    if (hero == null || !hero.equipped.containsValue(item)) return;
+    final level = hero.worked[item] ?? 0;
+    if (level >= Items.workMax || hero.gold < Items.workCost(level)) return;
+    hero.gold -= Items.workCost(level);
+    hero.worked[item] = level + 1;
+    Audio.play(Sfx.clang);
+    await _save(hero);
     notifyListeners();
   }
 
@@ -676,25 +767,42 @@ class GameController extends ChangeNotifier {
       await _handleDeath(fight.enemy.deathCause);
       return;
     }
-    final loot = fight.enemy.loot;
-    final looted =
-        fight.won && loot != null && !activeCharacter.inventory.contains(loot);
+    final won = spoils;
+    spoils = null;
+    final loot = won?.gear;
+    final looted = loot != null;
     final replaced = looted ? activeCharacter.take(loot) : null;
+    if (won != null) {
+      won.supplies.forEach(activeCharacter.take);
+      activeCharacter.gold += won.silver;
+      fight.reclaim();
+    }
     if (sceneLog.isNotEmpty) {
       final authored = fight.won
           ? choice.aftermath
           : (choice.aftermathFailure ?? choice.aftermath);
       final aftermath =
           authored == null ? null : LegacyEngine.fill(authored, world);
-      sceneLog.last.chosenAftermath = looted
-          ? '${aftermath ?? ''}\n\n${switch (replaced) {
-              null => 'You take the $loot. It is in your pack.',
-              '' => 'You take the $loot and put it to use.',
-              _ => 'You take the $loot. It is better than your $replaced, '
-                  'so the $replaced goes in the pack.',
-            }}'
-              .trim()
-          : aftermath;
+      sceneLog.last.chosenAftermath = [
+        if (aftermath != null) aftermath,
+        if (won != null && !won.isEmpty)
+          [
+            if (looted)
+              switch (replaced) {
+                null => 'You take the $loot. It is in your pack.',
+                '' => 'You take the $loot and put it to use.',
+                _ => 'You take the $loot. It is better than your $replaced, '
+                    'so the $replaced goes in the pack.',
+              },
+            if (won.rest.isNotEmpty)
+              looted
+                  ? 'There is ${won.rest} besides.'
+                  : 'There is ${won.rest} to be had, and you have it.',
+          ].join(' '),
+      ].join('\n\n');
+      if (sceneLog.last.chosenAftermath!.isEmpty) {
+        sceneLog.last.chosenAftermath = null;
+      }
     }
     activeCharacter.currentSceneId = fight.won
         ? choice.outcomeSuccessNode
@@ -775,6 +883,47 @@ class GameController extends ChangeNotifier {
     screen = AppScreen.mainMenu;
     notifyListeners();
   }
+}
+
+/// What a won fight leaves behind. The first win over a kind of enemy
+/// gives their gear; after that there used to be nothing at all.
+class Spoils {
+  final String? gear;
+  final List<String> supplies;
+  final int silver;
+
+  /// Of the hero's own, taken by a thief and taken back.
+  final int returned;
+  const Spoils(this.gear, this.supplies, this.silver, [this.returned = 0]);
+
+  factory Spoils.of(Battle fight, CharacterState hero, Random luck) {
+    final enemy = fight.enemy, loot = enemy.loot;
+    final fresh = loot != null && !hero.inventory.contains(loot);
+    return Spoils(
+      fresh ? loot : null,
+      [
+        if (enemy.drops.isNotEmpty && luck.nextInt(fresh ? 3 : 4) != 0)
+          enemy.drops[luck.nextInt(enemy.drops.length)],
+      ],
+      // Somebody who ran took his purse with him.
+      fight.routed || enemy.silver == 0
+          ? 0
+          : max(1, enemy.silver - 1 + luck.nextInt(3)) +
+              (loot != null && !fresh
+                  ? Items.resale(Items.byName(loot)) ~/ 2
+                  : 0),
+      fight.routed ? 0 : fight.stolen,
+    );
+  }
+
+  bool get isEmpty => gear == null && rest.isEmpty;
+
+  /// Everything but the gear, as people say it.
+  String get rest => [
+        for (final s in supplies) 'a $s',
+        if (silver > 0) '$silver silver',
+        if (returned > 0) 'the $returned silver he had off you',
+      ].join(' and ');
 }
 
 /// The hero's visible numbers at one moment, to tell the player what a

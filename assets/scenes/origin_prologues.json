@@ -45,6 +45,20 @@
           "world_flags.civilian_debt_names": true,
           "run_history": "Carried the names of indebted Salt Road families toward the crisis"
         }
+      },
+      {
+        "id": "civilian_pay_ribbon",
+        "label": "Pay for the smallest ribbon yourself, and take it down (-3 Silver)",
+        "preview": "You cannot do all three. You can do that one.",
+        "aftermath": "Three silver. It was meant to last you to the next town. Nera counts it twice, and then, very quietly, she unpins the ribbon and gives it to you instead of putting it back in the box.\n\nBehind the door somebody has started to cry. You leave before they can open it.",
+        "outcomeSuccessNode": "civilian_intro_06",
+        "effects": {
+          "gold": -3,
+          "reputation.commonfolk": 1,
+          "world_flags.civilian_paid_ribbon": true,
+          "run_history": "Paid off one neighbour's debt with the road money"
+        },
+        "condition": "gold >= 3"
       }
     ]
   },
@@ -62,6 +76,17 @@
         "effects": {
           "world_flags.elf_blighthistory": true,
           "run_history": "Learned that the elven elders recognize the returning blight"
+        }
+      },
+      {
+        "id": "elf_refuse_pear",
+        "label": "Leave the pear in her hand. \"How long have you known?\"",
+        "preview": "You are too angry to eat with her.",
+        "aftermath": "She lowers the pear.\n\n@Sael: Eleven winters. We voted to wait and see.\n\nShe does not defend it. She looks, for the first time in your life, old.\n\n@Sael: I voted with them. Go on. Be angry. One of us should have been.",
+        "outcomeSuccessNode": "origin_elf_reedboat",
+        "effects": {
+          "world_flags.elf_refused_pear": true,
+          "run_history": "Refused the boundary fruit, and learned the elders had known for eleven winters"
         }
       }
     ]
@@ -82,6 +107,17 @@
           "world_flags.elf_warning_song": true,
           "run_history": "Passed an old blight warning into the reed settlements"
         }
+      },
+      {
+        "id": "elf_take_boat",
+        "label": "Lift the boat out. \"The river is slow. Shall I carry it to him?\"",
+        "preview": "You promise a small thing, and will have to keep it.",
+        "aftermath": "The child looks at you for a long time, the way people look at a horse they might buy.\n\n@Child: You have to keep it dry. But it has to get wet at the _end_.\n\nYou agree to the terms. You put it in the safest part of your pack, on top of the arrows.",
+        "outcomeSuccessNode": "origin_elf_parting",
+        "effects": {
+          "world_flags.elf_carries_boat": true,
+          "run_history": "Promised a reed-child to carry a paper boat to the king"
+        }
       }
     ]
   },
@@ -99,6 +135,17 @@
         "effects": {
           "world_flags.elf_left_council": true,
           "run_history": "Left the elven boundary to warn the lowlands in person"
+        }
+      },
+      {
+        "id": "elf_ask_sael",
+        "label": "\"Come with me. You taught me the road. You could walk it.\"",
+        "preview": "You ask, though you think you know the answer.",
+        "aftermath": "She opens her mouth. For one moment you see her say yes.\n\n@Sael: Somebody has to be here to be shouted at.\n\nShe pulls the red thread tight, and holds on to your wrist a little longer than the knot needs.\n\n@Sael: Ask me again some time. I would like to be asked again.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "world_flags.elf_asked_sael": true,
+          "run_history": "Asked Sael to come to the lowlands, and went alone"
         }
       }
     ]
@@ -118,6 +165,19 @@
           "world_flags.dwarf_tunnel_marked": true,
           "run_history": "Left a mountain warning behind to answer the miller's call"
         }
+      },
+      {
+        "id": "dwarf_go_down",
+        "label": "Take a lamp down the dark stair first, and look for yourself (-5 Health)",
+        "preview": "The courier can wait. Rock does not.",
+        "aftermath": "The crack is as long as your arm, and it is talking. You cut a prop and set it, with the grit coming down on your neck the whole time. Something falls. It is mostly your shoulder that it falls on.\n\nIt will hold for a week. You write that on the wall, with the date, and _then_ you take the miller's job.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "health": -5,
+          "attributes.constitution": 1,
+          "world_flags.dwarf_saw_crack": true,
+          "run_history": "Propped a failing tunnel by hand before leaving the mountain"
+        }
       }
     ]
   },
@@ -135,6 +195,17 @@
         "effects": {
           "world_flags.vampire_tomas_button": true,
           "run_history": "Carried an innkeeper's button while searching for a missing farm boy"
+        }
+      },
+      {
+        "id": "vampire_leave_button",
+        "label": "Close her fingers over it. \"Keep it. He can take it from you himself.\"",
+        "preview": "You will not carry a thing you may have to bring back.",
+        "aftermath": "She understands what you did not say. She puts the button in her apron pocket, and keeps her hand there, over it.\n\n@Sella: Then I'll keep the soup on, too.",
+        "outcomeSuccessNode": "origin_vampire_well",
+        "effects": {
+          "world_flags.vampire_tomas_button": false,
+          "run_history": "Told an innkeeper that her boy would come home for his button himself"
         }
       }
     ]
@@ -154,6 +225,33 @@
           "reputation.honor": 1,
           "world_flags.vampire_spared_tomas": true,
           "run_history": "Helped Tomas flee the sick farm without giving in to hunger"
+        },
+        "condition": "flags.vampire_tomas_button == true"
+      },
+      {
+        "id": "vampire_send_tomas_home",
+        "label": "Give Tomas water, send him to Sella, and follow the sickness alone",
+        "preview": "You choose distance where hunger would make closeness dangerous.",
+        "aftermath": "You tell him there is soup, and a button, and someone holding both. He runs. You wait until his heartbeat is gone before facing the farm road.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "reputation.honor": 1,
+          "world_flags.vampire_spared_tomas": true,
+          "run_history": "Helped Tomas flee the sick farm without giving in to hunger"
+        },
+        "condition": "flags.vampire_tomas_button == false"
+      },
+      {
+        "id": "vampire_carry_tomas",
+        "label": "He will not get there on those legs. Carry him home yourself (-5 Health)",
+        "preview": "Four miles, with his pulse against your neck.",
+        "aftermath": "It is four miles. You do not breathe in once. He talks the whole way, about a dog, and you hold on to every word about that dog as if it were a rail.\n\nSella opens the door. You put him in her arms, and you are back in the dark before she can thank you. Your hands shake until morning.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "health": -5,
+          "reputation.honor": 2,
+          "world_flags.vampire_carried_tomas": true,
+          "run_history": "Carried a feverish boy four miles home, hungry the whole way"
         }
       }
     ]
@@ -174,6 +272,18 @@
           "world_flags.mercenary_granary_warned": true,
           "run_history": "Read the signs around a threatened granary and organized its civilians"
         }
+      },
+      {
+        "id": "mercenary_follow_prints",
+        "label": "Say \"maybe\", and follow the bootprints before they go cold",
+        "preview": "You would rather know who is out there than guess.",
+        "aftermath": "Two miles on, you find him: one man, eating an onion under a hedge, with a notched stick beside him. You watch him for an hour. He is somebody's son and he is good at his job. You go back without him ever knowing how close it was.\n\nHe knew. He left the onion.",
+        "outcomeSuccessNode": "origin_mercenary_badge",
+        "effects": {
+          "world_flags.mercenary_followed_watchers": true,
+          "attributes.dexterity": 1,
+          "run_history": "Tracked the man who was counting the granary, and let him live"
+        }
       }
     ]
   },
@@ -192,6 +302,18 @@
           "world_flags.mercenary_grey_vetch_seen": true,
           "run_history": "Revealed the Grey Vetch Company's involvement to a frightened town guard"
         }
+      },
+      {
+        "id": "mercenary_teach_guard",
+        "label": "Hold very still. \"Your finger is on the trigger. Take it off, and then shout at me.\"",
+        "preview": "He is one loud noise away from killing somebody. It might be you.",
+        "aftermath": "He looks down. His finger is white. He moves it, one joint at a time, and then he starts to tremble all over.\n\n@Guard: I nearly.\n\nYou tell him that you know. You show him where the finger goes: outside, until you mean it. You let him point it at you again to practise. Then you tell him about the badge.",
+        "outcomeSuccessNode": "origin_mercenary_broken_company",
+        "effects": {
+          "world_flags.mercenary_taught_guard": true,
+          "reputation.commonfolk": 1,
+          "run_history": "Taught a frightened young guard to keep his finger off the trigger"
+        }
       }
     ]
   },
@@ -209,6 +331,18 @@
         "effects": {
           "world_flags.mercenary_protected_granary": true,
           "run_history": "Left the granary guarded and pursued the hunger driving the threat"
+        }
+      },
+      {
+        "id": "mercenary_teach_gate",
+        "label": "Stay one more night, and teach the town to hold its own gate",
+        "preview": "They should not need somebody like you.",
+        "aftermath": "Four people, one gate, eleven words of command. You drill them until midnight. The baker is the best of them, and is appalled to find that she likes it.\n\nIn the morning nobody asks you to stay. That is how you know it worked.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "world_flags.mercenary_taught_gate": true,
+          "reputation.commonfolk": 1,
+          "run_history": "Stayed a night to teach a town to hold its own gate"
         }
       }
     ]
@@ -333,6 +467,18 @@
           "world_flags.demon_ember_direction": true,
           "run_history": "Followed an infernal disturbance toward the Salt Road"
         }
+      },
+      {
+        "id": "demon_ask_warden",
+        "label": "\"What is it you are so afraid of?\" Ask it kindly",
+        "preview": "Nobody has asked him in years.",
+        "aftermath": "He was ready for anger. You can see him look for the insult, and not find one.\n\n@Warden: Go, I said.\n\nBut his voice has a crack down it. He is still standing in the gate when you look back, turning his keys over, as if one of them were the answer.",
+        "outcomeSuccessNode": "origin_demon_departure",
+        "effects": {
+          "world_flags.demon_asked_warden": true,
+          "attributes.wisdom": 1,
+          "run_history": "Asked a frightened warden what he was afraid of"
+        }
       }
     ]
   },
@@ -350,6 +496,17 @@
         "effects": {
           "world_flags.demon_chose_road": true,
           "run_history": "Took the Salt Road despite the danger of being blamed for what waited there"
+        }
+      },
+      {
+        "id": "demon_tie_knot",
+        "label": "Tie a knot of your own, for the apprentice who ran",
+        "preview": "It does not have to be a prayer.",
+        "aftermath": "Your hands are the wrong shape for thread. It takes you four tries. It is an ugly knot, and it holds.\n\nYou do not say anything. You stand there for about as long as a prayer would have taken.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "world_flags.demon_tied_knot": true,
+          "run_history": "Tied a knot at a roadside shrine for a boy who got away"
         }
       }
     ]

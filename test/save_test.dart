@@ -1,7 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
+import 'package:lost_realm/data/echoes.dart';
 import 'package:lost_realm/data/scene_repository.dart';
+import 'package:lost_realm/engine/choice_effects.dart';
 import 'package:lost_realm/engine/game_controller.dart';
 import 'package:lost_realm/engine/save_manager.dart';
 import 'package:lost_realm/models/character_state.dart';
@@ -74,6 +78,57 @@ void main() {
     expect(c.isLoaded, isTrue);
     expect(c.character, isNull);
     expect(SaveManager.loadSettings().textScale, 1);
+  });
+
+  test('somebody at the crossroads remembers, once', () async {
+    // The road's own flags, as a real arrival leaves them.
+    Future<GameController> arrive(CharacterState hero) async {
+      await SaveManager.saveRun(hero);
+      final c = await open();
+      c.resumeGame();
+      return c;
+    }
+
+    final hero =
+        CharacterState(name: 'Test Hero', currentSceneId: 'event6_settled');
+    applyChoiceEffects(hero, WorldHistory(), {
+      'world_flags.elf_warning_song': true,
+      'world_flags.prologue_cutpurse': 'shared',
+    });
+    expect(hero.owed, ['elf_warning_song', 'prologue_cutpurse=shared']);
+    hero.owed.insert(0, 'an_echo_since_taken_out');
+
+    var c = await arrive(hero);
+    final silver = c.character!.gold;
+    await c.selectChoice(c.availableChoices
+        .firstWhere((x) => x.outcomeSuccessNode == 'road_crossroads'));
+    expect(c.currentScene!.sceneId, 'road_crossroads');
+    expect(c.sceneLog.last.narrative, contains('added a duck'));
+    expect(c.character!.owed, ['prologue_cutpurse=shared']);
+
+    await c.selectChoice(
+        c.availableChoices.firstWhere((x) => x.id == 'road_rest'));
+    expect(c.sceneLog.last.narrative, contains('half of the pins'));
+    expect(c.character!.gold, silver + 4);
+    expect(c.character!.owed, isEmpty);
+    expect(CharacterState.fromJson(c.character!.toJson()).owed, isEmpty);
+  });
+
+  test('every echo answers a choice that is in the story', () async {
+    final repo = SceneRepository();
+    await repo.loadAll();
+    final paid = <String>{};
+    for (final f in SceneRepository.sceneFiles) {
+      for (final s in jsonDecode(await rootBundle.loadString(f)) as List) {
+        for (final c in s['choices'] as List) {
+          paid.addAll(
+              Echo.of(((c['effects'] as Map?) ?? {}).cast<String, dynamic>())
+                  .map((e) => e.id));
+        }
+      }
+    }
+    expect(Echo.all.map((e) => e.id).toSet().difference(paid), isEmpty);
+    expect(Echo.all.map((e) => e.id).toSet().length, Echo.all.length);
   });
 
   test('a cleared run does not come back', () async {

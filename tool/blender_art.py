@@ -124,10 +124,14 @@ def blob(loc, r, mats, squash=0.75):
 
 
 def foliage(center, spread, n, r, mats):
+    clumps = []
     for _ in range(n):
         p = Vector(center) + Vector((random.gauss(0, spread[0]), random.gauss(0, spread[1]),
                                      random.gauss(0, spread[2])))
-        blob(p, r * random.uniform(0.5, 1.2), mats)
+        k = r * random.uniform(0.5, 1.2)
+        blob(p, k, mats)
+        clumps.append((p, k))
+    leaves(clumps, [paint_of(m) for m in mats], max(0.07, min(0.2, r * 0.085)))
 
 
 def vine(x, y, z, length, mats):
@@ -319,7 +323,6 @@ def tree(x, y, h, bark, leaf, r=None):
         bpy.context.object.data.materials.append(random.choice(bark))
     foliage((x, y, h * 0.82), (r * 0.5, r * 0.5, r * 0.3), 16, r * 0.55, leaf)
     if y < FAR:
-        leaves((x, y - r * 0.2, h * 0.84), (r * 1.15, r * 1.1, r * 0.8), 420, [paint_of(m) for m in leaf], size=max(0.1, h * 0.018))
         b = Bits('roots', x, y)
         c = paint_of(bark[0])
         for k in range(5):
@@ -1133,17 +1136,22 @@ def flowers(color, area):
     b.done()
 
 
-def leaves(center, spread, n, colors, size=0.16):
-    """Single leaves over a canopy, light on the side the light is."""
-    b = Bits('leaves', center, n)
+def leaves(clumps, colors, size):
+    """Single leaves standing on every clump, lighter towards the top."""
+    if clumps[0][0].y > FAR:
+        return
+    b = Bits('leaves', tuple(clumps[0][0]), len(clumps))
     r = b.r
-    for _ in range(n):
-        a, u = r.uniform(0, 6.283), r.uniform(-0.6, 1)
-        q = math.sqrt(max(0, 1 - u * u))
-        p = (center[0] + math.cos(a) * q * spread[0], center[1] - abs(math.sin(a)) * q * spread[1], center[2] + u * spread[2])
-        s = size * r.uniform(0.6, 1.3)
-        c = tone(r.choice(colors), (0.6 + 0.55 * (u + 0.6)) * r.uniform(0.8, 1.35))
-        b.slip([(p[0] - s, p[1], p[2]), (p[0], p[1] - 0.03, p[2] - s * 0.7), (p[0] + s, p[1], p[2]), (p[0], p[1] + 0.03, p[2] + s * 0.7)], c)
+    low = min(p.z for p, _ in clumps)
+    tall = max(0.5, max(p.z for p, _ in clumps) - low)
+    for p, k in clumps:
+        for _ in range(int(26 + 700 / len(clumps) * 0.5)):
+            a, u = r.uniform(0, 6.283), r.uniform(-0.75, 1)
+            q = math.sqrt(1 - u * u) * k * r.uniform(0.85, 1.1)
+            x, y, z = p.x + math.cos(a) * q, p.y - abs(math.sin(a)) * q, p.z + u * k * 0.75
+            s = size * r.uniform(0.6, 1.3)
+            c = tone(r.choice(colors), (0.62 + 0.5 * (z - low) / tall + 0.22 * u) * r.uniform(0.75, 1.4))
+            b.slip([(x - s, y, z), (x, y - 0.03, z - s * 0.7), (x + s, y, z), (x, y + 0.03, z + s * 0.7)], c)
     b.done()
 
 
@@ -1558,10 +1566,19 @@ def chronicle(s):
     wood = shades((0.18, 0.12, 0.08), grain=0.4)
     box((0, 0, 0.75), (0.5, 0.5, 1.5), wood)
     box((0, 0, 1.6), (1.7, 0.12, 1.0), wood, rot=(-0.45, 0, 0))
-    page = [mat((1.0, 0.92, 0.7), emit=7)]
+    page = [mat((0.9, 0.78, 0.54), emit=0.75)]
     box((-0.42, -0.1, 1.62), (0.75, 0.06, 0.85), page, rot=(-0.45, 0, 0.12), bevel=0)
     box((0.42, -0.1, 1.62), (0.75, 0.06, 0.85), page, rot=(-0.45, 0, -0.12), bevel=0)
-    lamp((0, -1.2, 2.3), (1.0, 0.85, 0.55), 220, radius=0.4)
+    b = Bits('book')
+    for k in (-1, 1):
+        for i in range(6):  # lines of writing, up the tilted page
+            u = 0.3 - i * 0.12
+            w = 0.56 if i < 5 else 0.3
+            b.block((k * 0.42 - (0.56 - w) / 2, -0.17 - u * 0.43, 1.63 + u * 0.9), (w, 0.02, 0.045), (0.12, 0.06, 0.05), rot=(-0.45, 0, -0.12 * k))
+    b.block((0, -0.2, 1.62), (0.05, 0.05, 0.95), (0.55, 0.08, 0.1), rot=(-0.45, 0, 0))
+    b.block((0.05, -0.12, 1.0), (0.07, 0.03, 0.4), (0.65, 0.1, 0.12))
+    b.done()
+    lamp((0, -1.2, 2.3), (1.0, 0.85, 0.55), 60, radius=0.4)
     rocks((-8, 8, -6, 6), 16, 0.35, shades((0.1, 0.1, 0.14)))
     for x in range(-28, 30, 4):
         pine(x + (x % 3), 16 + (x % 8), 9, bark, leaf)
@@ -1975,7 +1992,7 @@ def nest(s):
     ball((-0.8, 3.1, 0.95), 0.6, egg, scale=(1, 1, 1.35))
     ball((0.5, 3.6, 0.9), 0.56, egg, scale=(1, 1, 1.35), rot=(0.3, 0.2, 0))
     ball((1.3, 2.6, 0.42), 0.5, mat((0.01, 0.01, 0.01)), scale=(1, 1, 0.15))  # where the third lay
-    glow = [mat((1.0, 0.45, 0.1), emit=10)]
+    glow = [mat((1.0, 0.45, 0.1), emit=2.6)]
     for x in (-5.2, 4.8):
         box((x, 2, 0.3), (0.16, 9, 0.06), glow, bevel=0)  # old casting channels, still warm
     box((0, 6.6, 0.3), (10, 0.16, 0.06), glow, bevel=0)
@@ -2182,7 +2199,7 @@ def barn(s):
     wood = shades((0.22, 0.14, 0.08), grain=0.4)
     box((0, 6, -0.1), (24, 50, 0.2), shades((0.24, 0.19, 0.11), n=1, grain=0.4), bevel=0)
     box((0, 25, 5.5), (24, 0.4, 11), wood, bevel=0)
-    box((0, 24.7, 2.2), (1.4, 0.1, 4.4), [mat((0.35, 0.45, 0.8), emit=4)], bevel=0)  # the door, a crack open
+    box((0, 24.7, 2.2), (1.4, 0.1, 4.4), [mat((0.35, 0.45, 0.8), emit=1.6)], bevel=0)  # the door, a crack open
     lamp((0, 23, 2.5), (0.5, 0.6, 1.0), 800, radius=0.5)
     for sx in (-1, 1):
         box((sx * 11.5, 6, 3), (0.4, 50, 6), wood, bevel=0)
@@ -2229,7 +2246,7 @@ def last_walk(s):
     box((0.3, 3, 0.75), (1.7, 2.4, 0.3), wood)  # the cart
     for sx in (-1, 1):
         box((0.3 + sx * 0.95, 3, 0.5), (0.12, 1.0, 1.0), wood)
-    box((0.3, 2.6, 1.1), (0.8, 0.6, 0.26), [mat((1.0, 0.92, 0.7), emit=7)], bevel=0)  # the Chronicle
+    box((0.3, 2.6, 1.1), (0.8, 0.6, 0.26), [mat((1.0, 0.92, 0.7), emit=1.0)], bevel=0)  # the Chronicle
     lamp((0.3, 2.2, 1.7), (1.0, 0.85, 0.55), 160, radius=0.3)
     horse(0.3, 5.4, (0.16, 0.11, 0.08), s=0.9)
     figure(-1.6, 1.4, HERO)
@@ -2661,7 +2678,7 @@ def chapel(s):
     for y in (-2, 4, 10):
         for sx in (-1, 1):
             column(sx * 4.6, y, 7.6, stone, r=0.5)
-    box((0, 13.7, 5.2), (1.6, 0.1, 6.4), [mat((0.45, 0.55, 0.9), emit=5)], bevel=0)  # the east window
+    box((0, 13.7, 5.2), (1.6, 0.1, 6.4), [mat((0.45, 0.55, 0.9), emit=1.7)], bevel=0)  # the east window
     for z in (3.6, 5.2, 6.8):
         box((0, 13.6, z), (1.7, 0.12, 0.1), stone, bevel=0)
     box((0, 13.6, 5.2), (0.1, 0.12, 6.4), stone, bevel=0)
@@ -2720,7 +2737,7 @@ def forge(s):
     iron = mat((0.07, 0.07, 0.08), rough=0.4)
     room(s, 14, 6, 4.2, shades((0.22, 0.21, 0.23), n=1, grain=0.4), shades((0.14, 0.13, 0.13), n=1, grain=0.5), y0=-10)
     box((-3.4, 4.6, 0.6), (3.2, 2.2, 1.2), stone)  # the hearth
-    box((-3.4, 4.5, 1.24), (2.4, 1.5, 0.1), [mat((1.0, 0.35, 0.05), emit=10)], bevel=0)
+    box((-3.4, 4.5, 1.24), (2.4, 1.5, 0.1), [mat((1.0, 0.35, 0.05), emit=2.6)], bevel=0)
     cone((-3.4, 4.8, 3.2), 1.9, 0.5, 2.0, stone[0], verts=4, rot=(0, 0, math.pi / 4))  # the hood
     lamp((-3.0, 2.6, 2.2), (1.0, 0.45, 0.15), 500, radius=0.5)
     box((0.6, 2.2, 0.35), (0.6, 0.5, 0.7), wood)  # anvil on its block
@@ -2782,7 +2799,7 @@ def family_table(s):
     wood = shades((0.3, 0.2, 0.11), grain=0.4)
     room(s, 11, 5.5, 3.2, shades((0.5, 0.44, 0.34), n=1, grain=0.3), shades((0.24, 0.17, 0.1), n=1, grain=0.4), y0=-9)
     beams(11, 3.2, wood, range(-6, 6, 2))
-    box((2.6, 5.25, 1.9), (1.3, 0.1, 1.1), [mat((0.95, 0.9, 0.7), emit=6)], bevel=0)  # morning in the window
+    box((2.6, 5.25, 1.9), (1.3, 0.1, 1.1), [mat((0.95, 0.9, 0.7), emit=1.5)], bevel=0)  # morning in the window
     box((2.6, 5.2, 1.9), (0.08, 0.12, 1.1), wood, bevel=0)
     box((2.6, 5.2, 1.9), (1.3, 0.12, 0.08), wood, bevel=0)
     lamp((2.2, 3.2, 2.4), (1.0, 0.92, 0.75), 220, radius=0.5)
@@ -3229,7 +3246,7 @@ def stove_morning(s):
     beams(8, 3, wood, range(-4, 5, 2))
     iron = mat((0.09, 0.09, 0.1), rough=0.5)
     box((0, 3.6, 0.75), (1.4, 1.0, 1.3), [iron])
-    box((0, 3.08, 0.8), (0.7, 0.06, 0.5), [mat((1.0, 0.45, 0.12), emit=10)], bevel=0)
+    box((0, 3.08, 0.8), (0.7, 0.06, 0.5), [mat((1.0, 0.45, 0.12), emit=2.6)], bevel=0)
     lamp((0, 2.3, 0.9), (1.0, 0.5, 0.2), 170, radius=0.4)
     cone((0.3, 3.8, 2.2), 0.13, 0.13, 1.8, iron)
     seated(-0.75, 2.2, (0.36, 0.3, 0.24), h=2.0, hair=(0.2, 0.12, 0.07))
@@ -4226,7 +4243,7 @@ def night_row(s):
                 box((k * 2.78, y + d, h - 1.4), (0.1, 0.14, 2.8), wood, bevel=0)
             mesh([(k * 2.4, y - 2.3, h), (k * 2.4, y + 2.3, h), (k * 5.6, y + 2.3, h + 2.6), (k * 5.6, y - 2.3, h + 2.6)],
                  [(0, 1, 2, 3)], wood[0])
-    box((-2.72, 2.2, 4.0), (0.1, 1.0, 1.1), [mat((1.0, 0.65, 0.28), emit=5)], bevel=0)  # the open window
+    box((-2.72, 2.2, 4.0), (0.1, 1.0, 1.1), [mat((1.0, 0.65, 0.28), emit=1.7)], bevel=0)  # the open window
     lamp((-2.2, 2.0, 4.0), (1.0, 0.65, 0.3), 90)
     box((-2.4, 1.5, 4.0), (0.6, 0.06, 1.1), wood, bevel=0)
     seated(-1.6, 1.8, (0.34, 0.24, 0.42), h=1.6, hair=(0.4, 0.2, 0.08), z=0.0)
@@ -5160,33 +5177,6 @@ SETS = {
     'eyes_ships': full_bowl,
 }
 
-SHOTS = {
-    'prologue_ruin_visit': 'low', 'prologue_start': 'low', 'chapter1_harvest_intro': 'wide',
-    'event1_toll_trouble': 'left', 'event2_envoy': 'high', 'event3_empty_ground': 'low',
-    'dragon_smoke': 'wide', 'event4_cough': 'right', 'event5_kings_health': 'low',
-    'event6_strange_sails': 'wide', 'event7_omens': 'low', 'event8_revealed': 'low',
-    'event8_survived': 'wide', 'event7_survival_coda': 'high', 'road_crossroads': 'high',
-    'arena_road': 'wide', 'arena_wild': 'wide', 'arena_coast': 'wide', 'arena_night': 'wide',
-    'prologue_village': 'low', 'prologue_roadside_camp': 'right', 'chapter1_harvest_event': 'left',
-    'event1_barricade': 'dutch', 'event2_march': 'high', 'event2_burning': 'low',
-    'event2_mara_grave': 'close', 'event3_vault': 'dutch', 'dragon_lowfold': 'high',
-    'dragon_night_raid': 'low', 'dragon_climb': 'high', 'dragon_truth': 'low',
-    'dragon_reckoning': 'low', 'event4_pit': 'high', 'event4_hendrik_passing': 'close',
-    'event5_mourning': 'high', 'event6_beachhead': 'right', 'event6_tide_turns': 'wide',
-    'event7_first_knock': 'dutch', 'event7_bridge': 'left', 'event8_barn': 'low',
-    'event8_walk': 'wide', 'event1_carrier_table': 'low', 'event1_uprising': 'right',
-    'event3_preacher': 'low', 'event3_lodge': 'left', 'event5_winter_garden': 'right',
-    'event5_claims': 'low', 'wanderer_intro_07': 'high', 'corwin_river_crossing': 'wide',
-    'corwin_bakery_found': 'left', 'wanderer_tollkeeper_approach': 'low', 'civilian_intro_07': 'right',
-    'civilian_return_home_01': 'high', 'royal_birthright': 'wide', 'royal_salt_road_tavern': 'close',
-    'royal_last_vigil': 'low', 'origin_elf_boundary': 'low', 'origin_dwarf_forge': 'right',
-    'origin_orc_border': 'left', 'origin_demon_name': 'dutch', 'origin_civilian_table': 'close',
-    'mira_return_home': 'right', 'salt_road_petra_roof': 'eye',
-    'wanderer_intro_03': 'eye', 'wanderer_intro_06': 'eye', 'wanderer_intro_09': 'eye',
-    'civilian_intro_01': 'eye', 'harem_rhosyn_meet': 'eye', 'love_orin_1': 'eye',
-    'salt_road_yeva_market': 'eye', 'rep_notice': 'eye',
-}
-
 import json
 from bpy_extras.object_utils import world_to_camera_view
 
@@ -5220,7 +5210,7 @@ def depth_pass(scene, path):
 
 
 for i, name in enumerate(NAMES or SETS):
-    shot = name.split(':')[1] if ':' in name else SHOTS.get(name, 'eye')
+    shot = name.split(':')[1] if ':' in name else 'eye'
     name = name.split(':')[0]
     SHOT[0] = shot
     scene = reset(sum(map(ord, name)))

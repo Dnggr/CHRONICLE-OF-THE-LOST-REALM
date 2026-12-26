@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../data/archetypes.dart';
 import '../data/backgrounds.dart';
+import '../data/echoes.dart';
 import '../data/equipment_kits.dart';
 import '../data/scene_repository.dart';
 import '../data/traits.dart';
@@ -200,6 +201,30 @@ class GameController extends ChangeNotifier {
     return out;
   }
 
+  /// Somebody at the crossroads who remembers something this hero did: one
+  /// on arriving there, and one more after a night's sleep.
+  String? _echo(SceneNode scene) {
+    final hero = character;
+    if (hero == null || scene.sceneId != 'road_crossroads') return null;
+    final last = sceneLog.isEmpty ? null : sceneLog.last;
+    final slept = last != null &&
+        last.choices
+            .any((c) => c.id == 'road_rest' && c.label == last.chosenLabel);
+    // Coming back from a side visit is not arriving.
+    if (world.worldFlags['road_stopped'] == true && !slept) return null;
+    if (last?.sceneId == scene.sceneId && !slept) return null;
+    for (final id in [...hero.owed]) {
+      final echo = Echo.byId(id);
+      final when = echo?.when;
+      if (when != null && !_evaluator.evaluate(when)) continue;
+      hero.owed.remove(id);
+      if (echo == null) continue;
+      applyChoiceEffects(hero, world, echo.gives);
+      return LegacyEngine.fill(echo.text, world);
+    }
+    return null;
+  }
+
   /// Appends [currentScene] to the scroll as a fresh, not-yet-answered
   /// entry. Must be called AFTER `character` and `currentScene` are both
   /// set to their new values (relies on `_resolvedCurrentNarrative` and
@@ -215,7 +240,10 @@ class GameController extends ChangeNotifier {
         (hero.chapters.isEmpty || hero.chapters.last.$2 != title)) {
       hero.chapters.add((hero.runHistory.length, title));
     }
-    final narrative = _resolvedCurrentNarrative;
+    final echo = arriving ? _echo(scene) : null;
+    final narrative = echo == null
+        ? _resolvedCurrentNarrative
+        : '$_resolvedCurrentNarrative\n\n$echo';
     sceneLog.add(SceneLogEntry(
       sceneId: scene.sceneId,
       narrative: narrative,

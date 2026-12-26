@@ -1,5 +1,6 @@
 import '../models/character_state.dart';
 import '../models/world_history.dart';
+import '../data/echoes.dart';
 import 'legacy_engine.dart';
 
 /// Applies one choice's `effects` map to the run. Lives outside
@@ -10,6 +11,9 @@ void applyChoiceEffects(
   WorldHistory world,
   Map<String, dynamic> effects,
 ) {
+  for (final echo in Echo.of(effects)) {
+    if (!character.owed.contains(echo.id)) character.owed.add(echo.id);
+  }
   effects.forEach((key, value) {
     if (key.startsWith('world_flags.')) {
       final flagKey = key.substring('world_flags.'.length);

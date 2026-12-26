@@ -16,7 +16,8 @@ from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ART = ROOT / 'assets/images/illustrations'
-W, H = 160, 90
+W, H = 240, 135
+UNIT = W / 160  # the app places its lights and stars on a grid of 160x90
 
 
 def airs():
@@ -26,7 +27,7 @@ def airs():
     air = {'day': 'birds', 'gold': 'birds', 'predawn': 'birds', 'grey': 'mist', 'night': 'fireflies',
            'dusk': 'fireflies', 'rain_dusk': 'none', 'red': 'none', 'raid': 'none', 'last': 'none'}
     out = {}
-    for name, fn in re.findall(r"^    '(\w+)': (?:lambda s: )?(\w+)", src[src.index('\nSETS = {'):src.index('\nSHOTS = {')], re.M):
+    for name, fn in re.findall(r"^    '(\w+)': (?:lambda s: )?(\w+)", src[src.index('\nSETS = {'):], re.M):
         b = body.get(fn, '')
         hour = re.search(r"(?:countryside|wellside)\(s, '(\w+)'", b)
         out[name] = air[hour[1]] if hour else 'dust' if 'room(' in b or '0.003, 0.003' in b else 'none'
@@ -42,13 +43,13 @@ def lights(a, b):
     found = []
     while len(found) < 4 and score.max() > 0:
         y, x = np.unravel_index(score.argmax(), score.shape)
-        y0, y1, x0, x1 = max(0, y - 6), y + 7, max(0, x - 6), x + 7
+        y0, y1, x0, x1 = max(0, y - 9), y + 10, max(0, x - 9), x + 10
         near = score[y0:y1, x0:x1]
         n = int((near > 0).sum())
-        if n >= 3 and change[y0:y1, x0:x1].max() > 40:
+        if n >= 6 and change[y0:y1, x0:x1].max() > 40:
             ys, xs = np.nonzero(near)
-            found.append([int(xs.mean() + x0), int(ys.mean() + y0), min(4, 1 + n // 12)])
-        score[max(0, y - 11):y + 12, max(0, x - 11):x + 12] = 0
+            found.append([int((xs.mean() + x0) / UNIT), int((ys.mean() + y0) / UNIT), min(4, 1 + n // 27)])
+        score[max(0, y - 16):y + 17, max(0, x - 16):x + 17] = 0
     return found
 
 
@@ -61,7 +62,7 @@ def stars(a):
         for x in range(1, W - 1):
             ring = [g[y + i, x + j] for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j]
             if g[y, x] > max(ring) + 30 and np.mean(ring) < 330 and a[y, x].min() > 90:
-                out.append([x, y])
+                out.append([int(x / UNIT), int(y / UNIT)])
     return out[:: max(1, len(out) // 24)]
 
 

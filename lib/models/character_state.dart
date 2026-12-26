@@ -102,6 +102,10 @@ class CharacterState {
   /// screen and to decide what gets written into WorldHistory on death.
   List<String> runHistory;
 
+  /// Echoes this hero's choices will bring back and have not yet
+  /// (lib/data/echoes.dart), oldest first.
+  List<String> owed;
+
   /// Ids of what this life has taught them, in order (Lessons.all).
   List<String> lessons;
 
@@ -141,6 +145,7 @@ class CharacterState {
     Map<String, int>? npcTrust,
     Map<String, String>? npcStatus,
     List<String>? runHistory,
+    List<String>? owed,
     List<String>? lessons,
     List<(int, String)>? chapters,
     this.currentSceneId = 'prologue_start',
@@ -167,6 +172,7 @@ class CharacterState {
         npcTrust = npcTrust ?? {},
         npcStatus = npcStatus ?? {},
         runHistory = runHistory ?? [],
+        owed = owed ?? [],
         lessons = lessons ?? [],
         chapters = chapters ?? [];
 
@@ -263,6 +269,7 @@ class CharacterState {
         'npcTrust': npcTrust,
         'npcStatus': npcStatus,
         'runHistory': runHistory,
+        'owed': owed,
         'lessons': lessons,
         'chapters': [
           for (final (at, title) in chapters) {'at': at, 'title': title},
@@ -298,6 +305,7 @@ class CharacterState {
       npcTrust: (json['npcTrust'] as Map?)?.cast<String, int>() ?? {},
       npcStatus: (json['npcStatus'] as Map?)?.cast<String, String>() ?? {},
       runHistory: (json['runHistory'] as List).cast<String>(),
+      owed: [...?(json['owed'] as List?)?.cast<String>()],
       lessons: (json['lessons'] as List?)?.cast<String>() ?? [],
       chapters: [
         for (final c in (json['chapters'] as List?) ?? const [])

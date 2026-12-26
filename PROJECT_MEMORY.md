@@ -1552,3 +1552,46 @@ APK in the README at the end.
   `random`, or every picture built on it changes its layout.
 - Follow-up: about 120 facts are still set and never read, most of them
   "you learned X" notes. Not yet tried on a real phone.
+
+## 2026-12-26 — v1.20.0: repainted, with Pinterest as the reference
+
+**Asked for:** flag new weaknesses and fix them one by one; improve the art
+more; use Pinterest as reference.
+
+**Weaknesses found and fixed**
+- The hero had no face on their own 149 lines, and 110 speakers had none.
+  38 people were added to `tool/cast.json`; a line by `You` now shows the
+  hero's own portrait; the journal shows faces beside "People who remember
+  you" (dimmed if dead).
+- 156 pages had a single button. The 40 in the openings got a second, real
+  answer; nine of those come back at the crossroads (`lib/data/echoes.dart`).
+- 607 of 747 scenes had no picture, with runs of up to 49 pages. 42 new
+  pictures cover the openings, the toll road, the crossroads, settled events
+  and the quiet pages after the dragon.
+- The pictures looked like toy blocks under one flat light.
+
+**How the art is made now**
+- `tool/blender_art.py`: people are soft bodies (waist, neck, bent arms,
+  pleated cloaks and skirts, long hair); trees carry thousands of leaves,
+  cool below and warm above; every render also writes a depth picture.
+- `tool/paint.py` (new) paints over the render with that depth: lit clouds,
+  sun and moon, fading distance, dark outlines, rim light, glow, shafts,
+  blue shadows, tufts of grass in front. `tool/shrink.py` calls it and keeps
+  88 colours instead of 72.
+- Pinterest pins were looked at for style only (framing, warm light on cool
+  shadow, big clouds, shafts). None was copied, traced or kept in the repo.
+
+**Rules to keep**
+- New detail in a shared set draws from `Bits` (its own dice), never from
+  `random`, or every set after it moves. `body()` and `seated()` still throw
+  the old number of dice for the same reason.
+- Several scenes may share a picture through `illustrationId`
+  (`halla_last`, `interlude_salt_road_letters`).
+
+**Checked and left alone:** long paragraphs (the reader already splits them),
+fight balance (nobody dies who reads the enemy).
+
+**Still open**
+- About 115 pages elsewhere still have one button; about 550 scenes still
+  have no picture of their own, though never for as long a stretch.
+- Never tried on a real phone; the sound has never been judged by ear.

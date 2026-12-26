@@ -42,7 +42,7 @@
   },
   {
     "sceneId": "wanderer_intro_02",
-    "illustrationId": null,
+    "illustrationId": "wanderer_intro_02",
     "narrative": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why.\n\n@Denn: Denn Halloway, fastest legs this side of the river! Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following.",
     "narrativeVariants": {
       "flags.osric_memory == 'touch_button'": "A shape peels off the treeline ahead of you at a dead run, laughing before you can even ask why. Your hand is still half-raised from touching the button at your collar.\n\n@Denn: Denn Halloway, fastest legs this side of the river! Last one to the market well buys the first round! Not that you agreed to this. Doesn't matter. You're in it now.\n\nHe's already ten strides ahead and not looking back to see if you're following.",
@@ -251,7 +251,7 @@
   },
   {
     "sceneId": "wanderer_intro_04",
-    "illustrationId": null,
+    "illustrationId": "wanderer_intro_04",
     "narrative": "Something is sitting cross-legged on the fence post at the village edge. You'd swear it wasn't there a moment ago. It has patched clothes in no pattern you have seen in any village, and mismatched boots, and a grin that arrives before any reason for one.\n\n@Piebald Fool: -so I told the crow, the road never lies about the first thing it carried, only the last. You weren't listening. Were you listening?\n\nIt's unclear whether the conversation started before you arrived, or whether it started the moment you did.",
     "choices": [
       {
@@ -288,7 +288,7 @@
   },
   {
     "sceneId": "wanderer_intro_05",
-    "illustrationId": null,
+    "illustrationId": "wanderer_intro_05",
     "narrative": "The market square, such as it is, holds a handful of stalls selling less than they should this time of year. A vendor wrestles with a collapsing awning pole. Two old women trade what might be gossip and might be a coded argument they've been having for decades. You could be part of any of it, or none of it.",
     "narrativeVariants": {
       "flags.fool_encounter == 'asked'": "The market square, such as it is, holds a handful of stalls selling less than they should this time of year. You're still turning the Fool's non-answer over in your head – _the road never lies about the first thing it carried_ – when a vendor wrestles with a collapsing awning pole nearby, entirely uninterested in your philosophical crisis.",
@@ -728,7 +728,7 @@
   },
   {
     "sceneId": "wanderer_toll_detour",
-    "illustrationId": null,
+    "illustrationId": "wanderer_toll_detour",
     "narrative": "Next morning you leave the road a quarter mile short of the treeline, where the shepherd's widow said. The sheep track is exactly where she promised. It is a pale scratch through the gorse, climbing west round the shoulder of the hill and out of sight of the road.\n\nIt is a track for sheep. Sheep are lighter than you, and don't carry packs, and are never in a hurry. Somewhere below, through the trees, a man is whistling the same four notes over and over, the way a bored man does when he is paid by the day.",
     "choices": [
       {
@@ -787,7 +787,7 @@
   },
   {
     "sceneId": "wanderer_intro_10",
-    "illustrationId": null,
+    "illustrationId": "wanderer_intro_10",
     "narrative": "The road opens up again past the treeline, and for a while there's nothing to do but walk it. The light goes gold, then grey, then the particular blue that means the day is deciding to be done with you whether you're ready or not.\n\nYou've had worse days on this road. You've had better ones too, though fewer than you'd like.\n\nAbout a mile on, you notice the thing in the bracken. Grey, low, keeping pace twenty yards off the road and stopping when you stop. A wolf, and a thin one: the kind that has stopped being afraid of people because it has run out of other ideas.",
     "choices": [
       {
@@ -826,7 +826,7 @@
   },
   {
     "sceneId": "wanderer_intro_11",
-    "illustrationId": null,
+    "illustrationId": "wanderer_intro_11",
     "narrative": "A woman is sitting very still at the next crossroads marker, in the way of someone who has been waiting exactly as long as she intended to and not a moment longer.\n\n@The woman: You've been walking since before the light went. Most people stop when they're tired. Why haven't you?\n\nShe doesn't introduce herself. She doesn't need to yet – the question matters more than her name does, for now.",
     "choices": [
       {
@@ -1082,7 +1082,7 @@
   },
   {
     "sceneId": "wanderer_intro_14",
-    "illustrationId": null,
+    "illustrationId": "wanderer_intro_14",
     "narrative": "Come morning, the other travelers have scattered, but one figure remains at the cold fire pit. He is checking a map worn soft at every fold. He checks it in the unhurried way of someone who has done it a thousand times, and has never once found what he's looking for.\n\n@Corwin: Morning. Corwin Ashe. Didn't mean to still be here. Map's not going to change if I stare at it, but I keep staring at it anyway.",
     "narrativeVariants": {
       "regard.corwin_ashe >= 3": "Come morning, the other travelers have scattered, but one figure remains at the cold fire pit. He is checking a map worn soft at every fold. He checks it in the unhurried way of someone who has done it a thousand times, and has never once found what he's looking for.\n\n@Corwin: Morning. Corwin Ashe. Didn't mean to still be here. Map's not going to change if I stare at it, but I keep staring at it anyway.\n\n@Corwin: Asked a stranger called {last_hero} to help me look, once. They did. Walked three days out of their way for a map that still says nothing. I keep thinking I ought to have thanked them better.\n\nHe folds the map along its tired creases, carefully, as if it might remember them too.",
@@ -1228,7 +1228,7 @@
   },
   {
     "sceneId": "wanderer_intro_16",
-    "illustrationId": null,
+    "illustrationId": "wanderer_intro_16",
     "narrative": "The road forks here, more or less – not literally, but in every way that matters. One path stays with Corwin and whatever his search costs. The other keeps moving toward whatever this particular village's trouble turns out to be, the yellowed field and all it implies.",
     "choices": [
       {

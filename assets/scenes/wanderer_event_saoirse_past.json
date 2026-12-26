@@ -113,7 +113,7 @@
   },
   {
     "sceneId": "wanderer_saoirse_watcher",
-    "illustrationId": null,
+    "illustrationId": "wanderer_saoirse_watcher",
     "narrative": "Saoirse has him now too. She doesn't look straight at him, but she goes rigid all the same, the way a hare goes rigid in a field.\n\n@Saoirse: That's one of Marrow's. I'd know that stillness anywhere – they train it into you like a discipline. He won't move until he's certain, and he won't be certain until he's sure I'm alone enough not to have help.",
     "choices": [
       {
@@ -211,7 +211,7 @@
   },
   {
     "sceneId": "wanderer_saoirse_flee",
-    "illustrationId": null,
+    "illustrationId": "wanderer_saoirse_flee",
     "narrative": "You don't wait to find out if he's as patient as Saoirse thinks – camp is broken and the two of you are three miles gone before full dark, moving fast and quiet through terrain that doesn't forgive mistakes. Whether he ever picked up the trail again, you won't know for certain. That not-knowing has its own particular weight.\n\n@Saoirse: Running's not cowardice. I want to be clear about that, in case you're deciding it was. Sometimes the smartest fight is the one you don't have.",
     "choices": [
       {
@@ -492,7 +492,7 @@
   },
   {
     "sceneId": "wanderer_saoirse_prep_tactics",
-    "illustrationId": null,
+    "illustrationId": "wanderer_saoirse_watcher",
     "narrative": "You see him before Saoirse does, for once – a figure too still at the treeline's edge, watching the camp with the particular patience of someone paid well enough to be patient. There's a moment, just a moment, before Saoirse notices him too, where the choice of how to handle this is entirely yours to shape.",
     "choices": [
       {

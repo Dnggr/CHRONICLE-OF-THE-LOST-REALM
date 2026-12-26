@@ -14,9 +14,11 @@ import sys
 import numpy as np
 from PIL import Image, ImageEnhance, ImageFilter
 
+from paint import paint
+
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'assets/images/illustrations'
 W, H = 240, 135
-COLOURS = 72
+COLOURS = 88
 
 
 def grade(im):
@@ -53,10 +55,9 @@ def palette(sheet):
 
 
 def cut(raw, name, out=OUT):
-    first, second = raw / f'{name}.png', raw / f'{name}_b.png'
     sheet = Image.new('RGB', (W * 2, H))
-    for i, path in enumerate((first, second if second.exists() else first)):
-        im = Image.open(path).convert('RGB').resize((W, H), Image.BOX)
+    for i, im in enumerate(paint(raw, name)):
+        im = im.resize((W, H), Image.BOX)
         sheet.paste(grade(im), (i * W, 0))
     sheet.quantize(palette=palette(sheet), dither=Image.Dither.NONE).save(out / f'{name}.png', optimize=True)
 

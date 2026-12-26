@@ -185,7 +185,7 @@
   {
     "sceneId": "rep_dispute",
     "arcId": "road_crossroads",
-    "illustrationId": null,
+    "illustrationId": "rep_dispute",
     "narrative": "They have been at it since noon, and the whole camp has stopped pretending not to listen.\n\nThere is a wagon of seed barley with river mud to the axles. Beside it stands a carter of sixty with a face like a boot, whose name is Hobb Tarrant. Facing him is a woman half his age with her sleeves rolled, whose name is Jessamy Crane. Behind her is an ox, standing on three legs.\n\n@Jessamy: He was sunk to the bed at the Harrow ford. I put my team on and I pulled him out, and Bren tore a shoulder doing it. Road custom's plain. Who pulls you out takes a third of the load.\n\n@Hobb: I never asked. I'd a lad gone for the smith's chain. She'd hitched on before I'd my mouth open.\n\n@Jessamy: The river was rising!\n\n@Hobb: And it's not my load. It's Oxley parish's seed. Forty sacks, pooled for, counted twice. A third of it is thirteen households with nothing to put in the ground.\n\nThey both turn to you. Somebody has told them about you. They have agreed on one thing all day, which is that they will take your word for it.\n\n@Jessamy: An ox is my whole living.\n\n@Hobb: A sowing's theirs.\n\nThe ox shifts its weight and lets out a long breath. It is the only one here with no opinion, and it is the one that is hurt.",
     "choices": [
       {
@@ -419,7 +419,7 @@
   {
     "sceneId": "rumour_salt_road",
     "arcId": "road_crossroads",
-    "illustrationId": null,
+    "illustrationId": "rumour_salt_road",
     "narrative": "The middle fire is the one for talk. A drover is holding forth at it, a long man with a pipe he never lights, and he has the Salt Road for his subject. You sit down at the edge, where the light is poor. Nobody here knows you. That is the whole pleasure of it.\n\n@Drover: Spring terms, they got. No rams, no rope, the toll at the old rate till the thaw. And it was a stranger did the talking. Sat the Captain-Reeve down, and the guild woman, and the little clerk with the ledger, and talked eleven hours without water, till they'd have signed their own mothers away to make it stop.\n\n@Carter: I heard it was the little clerk did it, with sums.\n\n@Drover: Sums. Nobody ever ended a rising with sums.\n\nYou remember it as mostly sums. You remember saying rather little. But the fire wants a talker, and you are the only stranger the story has.",
     "narrativeVariants": {
       "flags.event1_farrant_fate == 'hanged'": "The middle fire is the one for talk. A drover is holding forth at it, a long man with a pipe he never lights, and he has the Salt Road for his subject. You sit down at the edge, where the light is poor. Nobody here knows you. That is the whole pleasure of it.\n\n@Drover: Hanged him off his own toll arch. The clerk, Farrant. And I'll tell you who gave the word for it. A stranger. Came up the road out of nowhere, ate at the clerk's own table the night before, mutton it was, and then stood in the street and lifted one finger. Like that. And up he went.\n\n@Carter: I heard the stranger never moved.\n\n@Drover: That's the same thing, with a finger.\n\nYou sit with your bowl and hear yourself hang a man. You did not lift a finger. That was the whole of what you did, and the drover has got it nearly right by getting it wrong.",
@@ -899,7 +899,7 @@
   {
     "sceneId": "halla_second",
     "arcId": "road_crossroads",
-    "illustrationId": null,
+    "illustrationId": "halla_second",
     "narrative": "She is at the same well, on the same kerb, and for a moment it seems that she has not moved since. But the mule has new shoes, and the ledger is a finger thicker.\n\nThere is a board scratched into the well-cover: three squares, one inside another, the lines worn pale. Merels. She has nine black pebbles and nine white beans laid out on it, and she is playing both sides, without haste, and losing to herself.\n\n@Halla: Sit. Take white. I am tired of knowing what my opponent is going to do.\n\nYou sit. She places a pebble.\n\n@Halla: I have read on since we spoke. You have not been idle, and you have not been consistent, which I asked for. I did not expect it. Nobody ever is.\n\nShe places another pebble while she says it. You look down, and find that she has two in a row and that you have been listening instead of playing.",
     "narrativeVariants": {
       "flags.dragon_of_skell_outcome == 'slain'": "She is at the same well, on the same kerb, and for a moment it seems that she has not moved since. But the mule has new shoes, and the ledger is a finger thicker.\n\nThere is a board scratched into the well-cover: three squares, one inside another, the lines worn pale. Merels. She has nine black pebbles and nine white beans laid out on it, and she is playing both sides, without haste, and losing to herself.\n\n@Halla: Sit. Take white. I am tired of knowing what my opponent is going to do.\n\nYou sit. She places a pebble.\n\n@Halla: Skell Ridge. I have it now. The dragon dead in Lowfold yard, of a ballista bolt in the throat, loosed by the Gilt Lances on your nod. You chose the place and the moment. It was well chosen. It is the outcome a commissioner would have signed for without reading the second page, and I notice that you did not stay for the feast.\n\nShe places another pebble while she says it. You look down, and find that she has two in a row and that you have been listening instead of playing.",
@@ -931,7 +931,7 @@
   {
     "sceneId": "halla_second_board",
     "arcId": "road_crossroads",
-    "illustrationId": null,
+    "illustrationId": "halla_second",
     "narrative": "The game goes on. She is good at it, as people are good at things they do alone.\n\n@Halla: You are waiting for me to say what I think of it all. I do not think of it. I enter it. Thinking is how a reckoner comes to like people, and liking them is how she comes to misread a seal.\n\nShe takes one of your beans off the board and sets it with the others.\n\nThen she says, in the same level voice, the thing that you will remember afterward.\n\n@Halla: I am thorough for a reason. In eleven years I have not once brought in the wrong name. Not once. It is the only boast I allow myself.\n\nIt comes out easily. It has the smoothness of a coin that has been through a great many hands.",
     "narrativeVariants": {
       "flags.dragon_pip == 'burned'": "The game goes on. She is good at it, as people are good at things they do alone.\n\n@Halla: There was a boy at Lowfold. Pip Calloway. He was burned in the night raid, because there was a bell that would have cleared the houses and an engine that might have ended it, and one pair of hands. You put yours to the engine.\n\nShe does not look up from the board.\n\n@Halla: I am not charging you with it. Nobody could. I only wish you to know that I know which you chose, when both could not be had. Most people's books do not have that page in them. Yours has several.\n\nThen she says, in the same level voice, the thing that you will remember afterward.\n\n@Halla: I am thorough for a reason. In eleven years I have not once brought in the wrong name. Not once. It is the only boast I allow myself.\n\nIt comes out easily. It has the smoothness of a coin that has been through a great many hands.",
@@ -1908,7 +1908,7 @@
   {
     "sceneId": "halla_last_ally",
     "arcId": "road_crossroads",
-    "illustrationId": null,
+    "illustrationId": "halla_last",
     "narrative": "She is waiting at the well with the mule loaded, and that alone tells you something. You have never seen the mule loaded. There are two ledgers on it, and a roll of oilcloth, and the bag of merels.\n\n@Halla: I am going west. I want that entered, before you look at me in that fashion. I am not running. I am moving the book.\n\nShe hands you a packet. It is three writs, each crossed through from corner to corner and signed, with a space left beside her name.\n\n@Halla: Those wanted a second reader. I read them twice, as you would have, and struck them. Sign when you have a moment. It is only form. I find that I have come to like the form.\n\nThe east road is empty behind her. It has been empty for nine days.\n\n@Halla: I have had nothing out of the east since the new moon. No debts, no notices, not so much as a strayed heifer. I have been a reckoner eleven years, and I know what it means when people stop owing one another. It means that there are no people.\n\nShe looks at you. For once she is not reading. She is only looking.\n\n@Halla: Whatever is there does not take silver and cannot be served. I am no use against it. You may be. I do not know; I have nothing on it. But when it is over, somebody will have to say who stood and who did not, and there will be a great many liars. I mean to have it written down properly. That is what I am for.\n\nShe takes something from her coat. It is a single leaf, cut from the ledger and folded once.",
     "choices": [
       {
@@ -1942,7 +1942,7 @@
   {
     "sceneId": "halla_last_bought",
     "arcId": "road_crossroads",
-    "illustrationId": null,
+    "illustrationId": "halla_last",
     "narrative": "She is at the well with the mule loaded for travel. She sees you, and does not take out the ledger, and it is a moment before you understand why. There is nothing in it for you. You paid.\n\n@Halla: I have something of yours. Sit. It will not take long.\n\nShe brings out a slip of paper no longer than a hand, and a single silver bit, and lays them on the well-cover.\n\n@Halla: A receipt. I give one for everything; you did not wait for yours. And a silver bit. I had costed you a bit too dear. It has been on my conscience, in so far as I keep one.\n\nYou look at the coin. She appears to be entirely serious.\n\n@Halla: I have had nothing out of the east since the new moon. No debts, no notices, not so much as a strayed heifer. I have been a reckoner eleven years, and I know what it means when people stop owing one another. It means that there are no people.\n\n@Halla: You are going that way. Of course you are. I had it down in the first week.\n\nShe gets up, and loops the rein over her wrist.\n\n@Halla: You are a person who pays when the bill is put in front of them. I have that in ink. It is not the grandest thing that can be said of anybody. But where you are going there will be a bill, and I should not care to be the one presenting it.",
     "choices": [
       {
@@ -1972,7 +1972,7 @@
   {
     "sceneId": "halla_last_owed",
     "arcId": "road_crossroads",
-    "illustrationId": null,
+    "illustrationId": "halla_last",
     "narrative": "She is at the well, and the writ is on the well-cover in front of her with its red wax whole.\n\n@Halla: I said that I should call it in once. I am calling it.\n\nYou sit. You had half forgotten, and you see her note that you had, and that you sat down regardless.\n\n@Halla: I have had nothing out of the east since the new moon. No debts, no notices, not so much as a strayed heifer. I have been a reckoner eleven years, and I know what it means when people stop owing one another. It means that there are no people.\n\nShe brings out a second paper. It is a long list in her small hand, closely written on both sides.\n\n@Halla: These are the names I hold east of here. Debtors. Sureties. Two absconders and a bigamist. Three hundred and twelve people who are in my book, and so are my charge, and I cannot reach one of them.\n\nShe pushes it across.\n\n@Halla: You are going that way. Do not tell me otherwise; I have read you. Take it. Where you find one living, tell them that the reckoner says their account is suspended until the roads are open. Where you find one dead, put a stroke by the name. That is all. It is not heroic. It is a thing somebody ought to do, and nobody is paid to.\n\nShe puts her thumb on the red wax of your writ.\n\n@Halla: Do it, and I break this the other way.",
     "choices": [
       {
@@ -2027,7 +2027,7 @@
   {
     "sceneId": "halla_last_open",
     "arcId": "road_crossroads",
-    "illustrationId": null,
+    "illustrationId": "halla_last",
     "narrative": "She is at the well, alone, with the mule loaded. There is no ledger on her knee. She has, you realise, simply been waiting, and charging the time to nobody.\n\n@Halla: I have no business with you. This is the other thing.\n\nShe holds out a paper, folded small and sealed with a plain blob of candle wax. There is no ribbon. It is not the Exchequer's seal. Her thumb-print is in it.\n\n@Halla: I have had nothing out of the east since the new moon. No debts, no notices, not so much as a strayed heifer. I have been a reckoner eleven years, and I know what it means when people stop owing one another. It means that there are no people.\n\n@Halla: You are going there in any case. I had that down in the first week.\n\nShe turns the paper over in her fingers.\n\n@Halla: I could not finish your page as I should have liked. So I have done the only other thing that I know how to do. I have written how I think it ends for you. Not what I hope. What I think. Three lines, with my reasons.\n\n@Halla: It is sealed because a prediction that has been read is only advice. Open it after. If I am right, you will know that somebody saw you clearly, once, which is more than most people get. If I am wrong...\n\nShe very nearly smiles.\n\n@Halla: If I am wrong, I should like to be told. In person. I have a great deal of practice at being right, and I find lately that I am tired of it.",
     "choices": [
       {

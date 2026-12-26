@@ -4,7 +4,7 @@
     "arcId": "arc1_salt_road_rebellion",
     "arcTitle": "Arc II · The Salt Road, Afterward",
     "nodeType": "world",
-    "illustrationId": null,
+    "illustrationId": "event1_settled",
     "narrative": "The Salt Road gate stands where it always has, and the wagons go through it. Whatever happened here happened before you came. The carriers talk about it the way people talk about weather that has already passed: with relish, and without any wish to see it again.",
     "narrativeVariants": {
       "flags.settled1_beat == true": "The queue shuffles forward a wagon's length. The bell on the way-house strikes the hour, three, and the gate-ward opens his book for the next name.\n\nThe north road is waiting. It has been waiting since before you were born, and it can spare another minute.",
@@ -158,7 +158,7 @@
     "arcId": "arc3_sun_temple_schism",
     "arcTitle": "Arc IV · The Sun Temple, Afterward",
     "nodeType": "world",
-    "illustrationId": null,
+    "illustrationId": "event3_settled",
     "narrative": "The old precinct gate hangs by its top hinge. Beyond it the forty-nine pillar stumps stand in their seven rows, black to the height of a man. What the faithful quarrelled over here was settled before you came.",
     "narrativeVariants": {
       "flags.settled3_beat == true": "A pigeon walks the length of a pillar stump and looks down at you with one eye and then the other.\n\nOutside the gate, the Capital goes about its business. The north gate is a queue of carts, and the carters are talking about the wool road, and the hills, and something the shepherds have seen there.",
@@ -315,7 +315,7 @@
     "arcId": "arc4_hollow_plague",
     "arcTitle": "Arc V · The Hollow Reaches, Afterward",
     "nodeType": "world",
-    "illustrationId": null,
+    "illustrationId": "event4_settled",
     "narrative": "Withy End sits on its causeway with marsh on either hand. The inn is called the Eel and Lantern, and it smells of peat smoke and river mud. The sickness that came here was over before you came.",
     "narrativeVariants": {
       "flags.settled4_beat == true": "The taproom of the Eel and Lantern fills up at dusk. Somebody lights the lantern over the door.\n\nThe talk at the long table is of the Capital: the King is failing, they say, and the court has begun counting who stands where.",
@@ -460,7 +460,7 @@
     "arcId": "arc6_salt_sea_invasion",
     "arcTitle": "Arc VII · The Salt Sea Coast, Afterward",
     "nodeType": "world",
-    "illustrationId": null,
+    "illustrationId": "event6_settled",
     "narrative": "The road ends at Brinehithe because everything does. Past the last house there is a shingle bank, a stone mole, and the Salt Sea. Whatever came across that water came before you.",
     "narrativeVariants": {
       "flags.settled6_beat == true": "The tide bell rings from above the roofs, two strokes and a pause. Nobody looks up.\n\nThe carters going inland are uneasy. There is talk of omens to the east: wells gone sour, sheep that stand all facing one way, a bell at Cawdle Cross that rang nine at six.",
@@ -606,7 +606,7 @@
     "arcId": "arc8_demon_lord",
     "arcTitle": "Arc IX · The Door, Afterward",
     "nodeType": "world",
-    "illustrationId": null,
+    "illustrationId": "event8_settled",
     "narrative": "In the Capital square there is a door. It is shut. Somebody shut it before you came.",
     "narrativeVariants": {
       "flags.settled8_beat == true": "The square empties as the light goes. A lamplighter comes by and lights the lamps, and stops at the door, and lights the small lamp that hangs from its lintel, as if it were anybody's door.\n\nThere is nothing in the realm left for you to put right. Others did it, and paid, and their names are read. What is left is the rest of your life.",
@@ -656,7 +656,7 @@
     "arcId": "epilogue_settled",
     "arcTitle": "Epilogue · The Long Quiet",
     "nodeType": "world",
-    "illustrationId": null,
+    "illustrationId": "chronicle_settled_end",
     "narrative": "You find a roof. Then work under it, and then people to share both with, the ordinary way.\n\nThe great troubles of your age were met before you came of age to meet them. The rebellion, the war, the fire on the ridge, the fever, the empty chair, the sails, the Legion: each one has a name beside it in the Chronicle, and none of them is yours. You used to mind that. You find, as the years go, that you mind it less.\n\nWhat the Chronicle does not have a line for is the rest of it. The roofs mended. The fences. The children taught their letters by somebody, because somebody has to. The quarrels that were not allowed to become anything worse. A realm that was saved still has to be lived in, every day, by people who were not there when it was saved.\n\nYou are one of them. It turns out to be enough work for a life.",
     "narrativeVariants": {
       "legacy.dark_legion_outcome == 'bargained_with'": "You find a roof. Then work under it, and then people to share both with, the ordinary way.\n\nThe great troubles of your age were met before you came of age to meet them. Each one has a name beside it in the Chronicle, and none of them is yours.\n\nOnce a year, on the night no bell is rung and no latch is dropped, you sit up with the lamp out and the door unbarred, as everyone does, and listen to the road. Nothing comes. Nothing has come in all the years of the bargain. You still do not sleep that night, and nor does anyone, and in the morning you all meet at the well and do not mention it.\n\nThe rest of the year belongs to you. The roofs mended. The fences. The children taught their letters. A realm that was bought still has to be lived in, every day, by people who did not set the price.\n\nYou are one of them. It turns out to be enough work for a life.",

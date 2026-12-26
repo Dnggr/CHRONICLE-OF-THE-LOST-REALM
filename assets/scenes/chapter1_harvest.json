@@ -28,7 +28,7 @@
   },
   {
     "sceneId": "chapter1_harvest_meet_mira",
-    "illustrationId": null,
+    "illustrationId": "chapter1_harvest_meet_mira",
     "narrative": "A woman is fighting a losing battle with a fence post, swearing at it like it can be shamed into standing straight. She looks up when your shadow crosses her, sizes you up in about a second, and goes back to the post.\n\n@Mira: You're not from around here. Good. Means you probably don't owe anybody money in this village yet. I'm Mira Talbot, and this is my fence, for now.\n\nShe nods at the post. _It's not going to hold itself._",
     "narrativeVariants": {
       "regard.mira_talbot >= 3 && origin.civilian == true": "A woman is fighting a losing battle with a fence post, swearing at it like it can be shamed into standing straight. She looks up when your shadow crosses her, and something in how you stand makes her relax half a step.\n\n@Mira: You've got farm hands. I can tell. Good. Means you probably know a stubborn post when you see one. Mira Talbot. Grab the other side.\n\nShe nods at it. _It's not going to hold itself._\n\nThen she looks at you properly, and something goes out of her face.\n\n@Mira: Sorry. You stood like somebody I knew. {last_hero}. Helped me with this same post, as it happens. It didn't hold then either.\n\nShe goes back to it a little harder than it needs.",
@@ -162,7 +162,7 @@
   },
   {
     "sceneId": "chapter1_harvest_time_passes",
-    "illustrationId": null,
+    "illustrationId": "chapter1_harvest_time_passes",
     "narrative": "It starts with a few sickly fields. Then it is every field.\n\nThe swallows leave early. The miller sends his apprentice home. A woman who has never locked her door in her life buys a lock, and then sits looking at it, ashamed.\n\nPeople begin to count. You see their lips move. They count sacks, and then mouths, and then weeks, and then they start again, in case it comes out different.\n\nIt does not come out different. The harvest has failed, and winter has not even begun.",
     "choices": [
       {
@@ -530,7 +530,7 @@
   },
   {
     "sceneId": "chapter1_harvest_end",
-    "illustrationId": null,
+    "illustrationId": "chapter1_harvest_end",
     "narrative": "The village goes quiet with winter, the way it does every year. But this year the quiet has an edge to it. Everyone is counting what is left, and how long it will hold.\n\nThen, across the lane, a baby starts to shout, and people look up from their counting. Somebody laughs. It is a small thing to go on with. It is enough to go on with.",
     "narrativeVariants": {
       "flags.harvest_failure_outcome == 'resolved'": "The village goes quiet with winter, the way it does every year. But this year there's less fear in it. The granary held. People will say later it was luck. Mira will know better, and so will you.",

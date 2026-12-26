@@ -134,7 +134,7 @@
   {
     "sceneId": "love_orin_2_clerk",
     "arcId": "road_crossroads",
-    "illustrationId": null,
+    "illustrationId": "love_orin_2_clerk",
     "narrative": "A horse stops in the lane. Not a cart: one horse, shod for roads, and a man getting down from it carefully, as people do who ride for a living and dislike it.\n\n@Orin: The lieutenant's cousin has a clerk. I wondered how long.\n\nHe does not look at the back of the tent. That is how you come to look there. The horse blanket hangs on its rope. Something behind it coughs, and stops itself.\n\n@Orin: Two. A Reach woman off the charcoal steadings, burned, who cannot go home because it is not there. And a crown pikeman who walked out of the saps in the autumn with the cough already in him. Either one is a rope for somebody.\n\nThe clerk comes in under the flap with a writing-case and the manner of a man who has been told to be civil. He looks at the door on its barrels, the brazier, the folded linen. He does not look at the blanket. He has not thought of it yet.\n\n@Clerk: Commission of inquiry into the medical train at the Lathe. Persons in enemy grey, treated at crown expense. I have Mr Vasse's statement, which is that he treated what was put on the door.\n\nHe turns to you. He has your name. He has it written down.\n\n@Clerk: You served in that tent. You were seen to carry. I ask you plainly, and I shall write what you say. What was behind the blanket?\n\nOrin has picked up a bandage and begun to roll it. He does not look at you. You understand that he is refusing to make your answer for you, and that it is costing him the roll. He has to start it twice.",
     "choices": [
       {
@@ -358,7 +358,7 @@
   {
     "sceneId": "love_orin_4",
     "arcId": "road_crossroads",
-    "illustrationId": null,
+    "illustrationId": "love_orin_4",
     "narrative": "The tilt is half struck. One cart is loaded: the door, the barrels, the brazier gone cold, the linen in oilcloth. The other stands empty with its shafts down.\n\n@Orin: I am going on ahead. Hear the whole of it before you answer any part.\n\nHe has a carter's slate: where every cart of hurt people on this road has come from this month.\n\n@Orin: All from the one side. Whatever is next is there, larger than the Lathe. When it breaks there will be one road out, and a ford on it. I mean to be at the ford before the first cart.\n\n@Orin: You will tell me it is the worst place in the realm to stand. It is. That is the diagnosis, not an objection. I am not asking you to come. You have a road of your own, and I should no more take you off it than take a bearer off a stretcher.\n\nHe opens the book with the fives on its cover, at the back, at a page you have not seen.\n\n@Orin: The medical train keeps a form for its own people. Trade, parish, wounds. And a line: _to be told._ Mine has stood empty nineteen years. I used to think that was tidy.\n\nHe turns the book round. Your name is on the line in the hand he keeps for statements.\n\n@Orin: It binds you to nothing. If I am put on a door somewhere, they send to you, and you are told the truth by somebody who was there. I had not the words, so I have used the crown's.\n\n@Orin: I have a knife for vellum, if I have read you wrong. I have been wrong about you before. Never yet, I think, in this direction.",
     "choices": [
       {

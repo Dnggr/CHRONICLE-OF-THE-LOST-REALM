@@ -1,7 +1,7 @@
 [
   {
     "sceneId": "interlude_salt_road_letters",
-    "illustrationId": null,
+    "illustrationId": "interlude_salt_road_letters",
     "narrative": "The Salt Road is quiet in the particular way a place becomes quiet after deciding it has survived. A cooper is fitting a new hoop around a cracked barrel. Two children are trying to ring the broken bell with a spoon. Nobody stops them.\n\nAt the inn, three messages wait on the same table. One is Yeva Solt's precise account of the winter stores. One is an unsigned note from Petra Voss, asking whether victory ever feels less lonely. The last is Tamsin's rumor that the Northern Reach has begun buying black cloth by the mile.\n\nFor one evening, no one needs you to save anything. The road only asks what you will carry from it.",
     "choices": [
       {
@@ -45,7 +45,7 @@
   },
   {
     "sceneId": "interlude_yeva_letter",
-    "illustrationId": null,
+    "illustrationId": "interlude_salt_road_letters",
     "narrative": "Yeva's letter lists grain, wages, roofs, and the names of workers who will need winter advances. Only at the bottom, after the arithmetic, does she write one line without a number beside it.\n\n@Yeva: I do not know whether I did right by them. I know what it cost. There is a difference, and I am tired of pretending there is not.\n\nThe ink has smudged once, then been blotted carefully dry. Her vulnerability arrives disguised as bookkeeping, because that is the language she trusts.",
     "choices": [
       {
@@ -60,7 +60,7 @@
   },
   {
     "sceneId": "interlude_petra_letter",
-    "illustrationId": null,
+    "illustrationId": "interlude_salt_road_letters",
     "narrative": "Petra's note contains no signature, but the last line gives her away.\n\n@Petra: I have spent so long making certain no one could leave me first that I may have become very good at leaving. Do not mistake this for an apology. I have standards.\n\nOutside, the broken bell finally rings once. It is not a beautiful sound. It is a sound made by someone refusing to let silence win.",
     "choices": [
       {

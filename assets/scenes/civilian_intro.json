@@ -78,7 +78,7 @@
   },
   {
     "sceneId": "civilian_intro_03",
-    "illustrationId": null,
+    "illustrationId": "civilian_intro_03",
     "narrative": "Nessa is nine years younger than you and has spent the whole week pretending this morning wasn't coming, which means she's had a week's head start on being angry about it and hasn't used any of that time productively.\n\n@Nessa: You could just not go. People do that. Staying is allowed, you know. It's not a rule that you have to leave just because you technically could.\n\nShe says it like an argument. It's closer to a question.",
     "choices": [
       {
@@ -148,7 +148,7 @@
   },
   {
     "sceneId": "civilian_intro_05",
-    "illustrationId": null,
+    "illustrationId": "civilian_intro_05",
     "narrative": "Joss is leaning on the village gatepost like he's been there for hours, which, knowing him, he probably has. You have known him since before either of you could tie your own boots. He has worn the same face at every important goodbye you two have ever had. He is trying too hard to look as if it does not matter.\n\n@Joss: Figured someone should see you off who isn't going to cry about it. Your mother's got that covered for the whole village already.",
     "choices": [
       {
@@ -183,7 +183,7 @@
   },
   {
     "sceneId": "civilian_intro_06",
-    "illustrationId": null,
+    "illustrationId": "civilian_intro_06",
     "narrative": "The gate is nothing special to look at – two posts and a crossbeam, the same one that's marked the edge of Aldenmoor since before your grandparents were born. It has never once, in your whole life, felt like a threshold. It does now.",
     "choices": [
       {
@@ -357,7 +357,7 @@
   },
   {
     "sceneId": "civilian_intro_10",
-    "illustrationId": null,
+    "illustrationId": "civilian_intro_10",
     "narrative": "The road winds past a smallholding where a farmer is losing an argument with a goat that has apparently decided the vegetable patch belongs to it now. It's not your farm, your goat, or technically your problem.",
     "choices": [
       {
@@ -473,7 +473,7 @@
   },
   {
     "sceneId": "civilian_intro_12",
-    "illustrationId": null,
+    "illustrationId": "civilian_intro_12",
     "narrative": "A family's cart has thrown a wheel at the worst possible bend in the road, contents spilling, a mother trying to keep three children calm while her husband swears at an axle that isn't listening. Nobody else on the road has stopped.",
     "choices": [
       {
@@ -509,7 +509,7 @@
   },
   {
     "sceneId": "civilian_intro_13",
-    "illustrationId": null,
+    "illustrationId": "civilian_intro_13",
     "narrative": "Past the family's mended cart, the road runs beside the burned-out shell of a mill. It was no accident, from the look of the scorching. It is not recent, either. Nobody is still looking for who did it. Nobody you pass mentions it. Nobody has to. Everyone already knows the shape of that particular story.",
     "choices": [
       {
@@ -545,7 +545,7 @@
   },
   {
     "sceneId": "civilian_intro_14",
-    "illustrationId": null,
+    "illustrationId": "civilian_intro_14",
     "narrative": "The first real town since Aldenmoor announces itself with noise before it does so with buildings. There are more people here than you have ever seen outside a harvest festival. Not one of them knows your name, or your family, or that your father deals fairly.",
     "choices": [
       {
@@ -580,7 +580,7 @@
   },
   {
     "sceneId": "civilian_intro_15",
-    "illustrationId": null,
+    "illustrationId": "civilian_intro_15",
     "narrative": "You take a room at the town's one inn, for more coin than you are used to spending. You sit a moment with the last several days. They are not a story yet, not the kind Aldenmoor tells about people who leave. They are only a stretch of road, with a beginning and no clear middle.",
     "choices": [
       {

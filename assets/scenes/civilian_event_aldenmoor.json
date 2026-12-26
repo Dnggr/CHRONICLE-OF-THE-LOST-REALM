@@ -36,7 +36,7 @@
   },
   {
     "sceneId": "civilian_aldenmoor_dilemma",
-    "illustrationId": null,
+    "illustrationId": "civilian_aldenmoor_dilemma",
     "narrative": "A stranger's messenger is waiting for you on the next road over, where the fields are sick. You gave your word that you would come.\n\nNow your own valley needs the same help, in the same week.\n\nThere are two roads out of this town. You stand where they meet. You have only the one pair of hands.",
     "choices": [
       {
@@ -131,7 +131,7 @@
   },
   {
     "sceneId": "civilian_return_fields",
-    "illustrationId": null,
+    "illustrationId": "civilian_return_fields",
     "narrative": "The east field is worse than you let yourself imagine on the road back – not ruined yet, but close enough that 'the same as everywhere else' stops being comforting the moment it's your own family's harvest doing the failing.",
     "choices": [
       {

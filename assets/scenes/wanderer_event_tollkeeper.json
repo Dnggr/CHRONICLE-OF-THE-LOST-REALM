@@ -158,7 +158,7 @@
   },
   {
     "sceneId": "wanderer_tollkeeper_contact",
-    "illustrationId": null,
+    "illustrationId": "wanderer_tollkeeper_contact",
     "narrative": "Up close, he looks less like the composed extortionist from your first meeting and more like a man who's gambled everything on a play he's no longer sure was wise. The formal phrasing is still there, but it's fraying at the edges.\n\n@Tollkeeper: Ah. You. I confess I hoped it might be you, and dreaded it in equal measure. Circumstances have escalated somewhat since our last transaction, as I'm sure you've noticed.",
     "narrativeVariants": {
       "flags.toll_detoured == true": "Up close, he looks less like a composed extortionist than a man who's gambled everything on a play he's no longer sure was wise. The formal phrasing is still there, but it's fraying at the edges.\n\n@Tollkeeper: Ah. We have never been introduced, and yet I know you. My man found threads of your sleeve on the gorse above the trees, last time, and a boot-print in the scree. I confess I hoped it might be you, and dreaded it in equal measure. Circumstances have escalated somewhat since you went round me, as I'm sure you've noticed.",
@@ -285,7 +285,7 @@
   },
   {
     "sceneId": "wanderer_tollkeeper_standoff",
-    "illustrationId": null,
+    "illustrationId": "wanderer_tollkeeper_contact",
     "narrative": "Whatever composure existed at this roadblock is gone now, replaced with the particular chaos of a situation nobody, including the man who started it, still has full control over. A hostage cries out. A guard's crossbow wavers between targets that keep moving. The Tollkeeper himself looks less like a schemer now and more like a man watching his own plan become something he never actually wanted it to be.",
     "choices": [
       {
@@ -297,7 +297,7 @@
   },
   {
     "sceneId": "wanderer_tollkeeper_hostages_freed",
-    "illustrationId": null,
+    "illustrationId": "wanderer_tollkeeper_hostages_freed",
     "narrative": "The hostages scatter gratitude and shaken nerves in roughly equal measure. Ferrick finds you specifically before the others, uncharacteristically sincere for exactly as long as it takes to say what he means.\n\n@Ferrick: Owe you for this one properly. Not the kind of debt I'm in the habit of paying, so treasure it.\n\nWhich leaves the matter of the Tollkeeper himself, however this particular version of him ended up – alive, disarmed, and very much still your problem to decide.",
     "narrativeVariants": {
       "npc.the_tollkeeper.status == 'dead'": "The hostages scatter gratitude and shaken nerves in roughly equal measure – and a quieter relief, too, at not having to decide what happens next to the man behind the rope barrier, since that decision already made itself. Ferrick finds you before the others.\n\n@Ferrick: Owe you for this one properly. Didn't expect it to end quite that finally, but I suppose a settled debt is a settled debt, one way or another."

@@ -31,6 +31,12 @@ def airs():
         b = body.get(fn, '')
         hour = re.search(r"(?:countryside|wellside|land)\(s, '(\w+)'", b)
         out[name] = air[hour[1]] if hour else 'dust' if 'room(' in b or '0.003, 0.003' in b else 'none'
+    inside = {'inn', 'barn', 'stable', 'kitchen', 'cottage', 'chapel', 'tent', 'study', 'workshop', 'hall',
+              'corridor', 'chamber', 'warehouse', 'vault', 'infirmary', 'cellar', 'cave', 'library', 'still'}
+    for line in (ROOT / 'tool/stages.txt').read_text().splitlines():
+        if '|' in line and line[0] != '#':
+            name, place, hour = (c.strip() for c in line.split('|')[:3])
+            out[name] = 'dust' if place.split()[0] in inside else air.get(hour, 'none')
     return out
 
 

@@ -1728,3 +1728,22 @@ The owner asked for the two open points of the last entry.
    - The four left unread are bookkeeping, not choices:
      `succession_process`, `dark_legion=omens`, `demon_lord=revealed`,
      `settled_demon`.
+2. **Every page now has a picture of its own: 505 more, 737 in all.**
+   - `tool/stage.py` builds a set from one line of `tool/stages.txt`
+     (`page | place | hour | people | props | shot`). To change a picture,
+     change its line and render that id: `SKY=1 SAMPLES=10`, then
+     `tool/shrink.py`, `tool/find_lights.py`.
+   - A lit doorway, an open barn door and the chapel window were flat bright
+     panels at first. Each now has something behind it. Avoid plain
+     glowing sheets: they read as a missing texture.
+   - Weather for each is in `Pictures.all`, and the air (dust, birds,
+     fireflies) comes from the place and hour in the line.
+   - All 737 were cut again. Each frame used to decide for itself whether its
+     sky was bright, so white clouds turned purple with every flicker, and
+     a guttering lamp darkened a whole tent. In 71 pictures the walls or sky
+     strobed; now frame one decides for both and wide changes are held back
+     (`steady` in `tool/shrink.py`). `test/living_art_test.dart` guards it.
+   - Cost: about 11 MB more in the app.
+
+Open: never played on a real phone; audio not judged by ear. Not merged to
+`main` and no new APK: the owner will say when.

@@ -44,7 +44,8 @@ void main() {
     // The second frame is the first with its lights guttering. Once it was
     // left over from another render, and the page flickered between two
     // places. Lights dim; what stands where does not change.
-    final odd = <String>[];
+    // Nor does a whole sky or tent turn dark and bright again: a strobe.
+    final odd = <String>[], strobe = <String>[];
     await tester.runAsync(() async {
       for (final id in Pictures.all.keys) {
         final bytes =
@@ -53,6 +54,7 @@ void main() {
         final image = (await codec.getNextFrame()).image;
         final px = (await image.toByteData())!;
         final w = image.width ~/ 2;
+        var jumps = 0, high = 0;
         var n = 0, a = 0.0, b = 0.0, aa = 0.0, bb = 0.0, ab = 0.0;
         for (var y = 0; y < image.height; y += 2) {
           for (var x = 0; x < w; x += 2) {
@@ -62,6 +64,10 @@ void main() {
             final p = lum((y * image.width + x) * 4);
             final q = lum((y * image.width + x + w) * 4);
             n++;
+            if (y < image.height ~/ 3) {
+              high++;
+              if ((p - q).abs() > 30) jumps++;
+            }
             a += p;
             b += q;
             aa += p * p;
@@ -72,10 +78,12 @@ void main() {
         final match =
             (n * ab - a * b) / sqrt((n * aa - a * a) * (n * bb - b * b));
         if (match < 0.85) odd.add('$id ${match.toStringAsFixed(2)}');
+        if (jumps > high * 0.15) strobe.add(id);
         image.dispose();
       }
     });
     expect(odd, isEmpty);
+    expect(strobe, isEmpty);
   });
 
   test('a face sheet holds six frames for every mood', () {

@@ -177,6 +177,10 @@ def paint(raw, name):
     # Without single blades of grass, or every one would get an outline.
     v = np.stack([moved(logs, dx, dy) for dx in (-2, 0, 2) for dy in (-2, 0, 2)])
     logs = np.median(v, axis=0)
+    # What is decided about a picture (is it bright? where is the lamp?) is
+    # decided once, by its first frame. A frame that chose for itself could
+    # tip over a limit, and white clouds went purple with every flicker.
+    once = {}
     for path in (first, second if second.exists() else first):
         r = random.Random(name)
         img = np.asarray(Image.open(path).convert('RGB').resize((W, H)), np.float32) / 255
@@ -187,7 +191,8 @@ def paint(raw, name):
             horizon = float(np.percentile(cols[cols > 0], 70))
             tint = img[max(0, int(horizon) - 8):int(horizon) + 1][skyish[max(0, int(horizon) - 8):int(horizon) + 1]]
             tint = tint.mean(axis=0) if len(tint) else img[skyish].mean(axis=0)
-            bright = float(img[skyish].mean()) > 0.42
+            bright = once.setdefault('bright', float(img[skyish].mean()) > 0.42)
+            tint = once.setdefault('tint', tint)
             far = np.clip((deep - 18) / 140, 0, 1)[..., None] ** 0.8 * (1 - sky)
             img = mix(img, np.broadcast_to(tint, img.shape), far * 0.36)
             sun = suns[0] if suns else [0.2, 1.2]
@@ -199,8 +204,8 @@ def paint(raw, name):
                 img = shafts(img, sky, sun, 1.0 if bright else 0.55)
         # Where the light comes from: the lamps if any, else the sun.
         hot = np.clip((img[..., 0] - img[..., 2] - 0.3) * 2, 0, 1) * np.clip((img.max(axis=2) - 0.72) * 4, 0, 1) * (1 - sky[..., 0])
-        lamps = hot.sum() > 25
-        cx = float((hot.sum(axis=0) * np.arange(W)).sum() / hot.sum()) if lamps else (suns[0][0] * W if suns else W * 0.2)
+        lamps = once.setdefault('lamps', bool(hot.sum() > 25))
+        cx = once['cx'] if 'cx' in once else float((hot.sum(axis=0) * np.arange(W)).sum() / hot.sum()) if lamps else (suns[0][0] * W if suns else W * 0.2)
         gold = np.array([1.0, 0.78, 0.45]) if lamps else mix(np.array(suns[0][3:6]), np.ones(3), 0.3) if suns and len(suns[0]) > 5 else np.array([1.0, 0.95, 0.85])
         # Edges of what stands in front.
         near = (deep < 34)[..., None]
@@ -209,10 +214,11 @@ def paint(raw, name):
         img = img * (1 - 0.42 * line)
         to = np.where(np.arange(W)[None, :] < cx, 1.0, 0.0)
         rim = (to * ahead(2, 0) + (1 - to) * ahead(-2, 0)) + 0.6 * ahead(0, -2)
-        lum = float(np.median(img))
+        once['cx'] = cx
+        lum = once.setdefault('lum', float(np.median(img)))
         img = img + np.clip(rim, 0, 1)[..., None] * near * gold * (0.34 if lum < 0.4 else 0.24)
         # A lit room is bright by its lamp and dim in its corners.
-        if hot.sum() > 25 and lum < 0.5:
+        if lamps and lum < 0.5:
             pool = np.zeros((H, W))
             for s in (30, 80):
                 k = soft(hot, s)

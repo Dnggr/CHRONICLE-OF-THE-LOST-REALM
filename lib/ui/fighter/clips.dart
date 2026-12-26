@@ -856,6 +856,200 @@ class Moves {
         Key(1, ready),
       ], 0.38);
 
+  // ---- the small arts: one gesture each, so no two origins move alike
+
+  Clip<Pose> _gesture(Pose gather, Pose strike, {Pose? hold}) => _clip([
+        Key(0, ready),
+        Key(0.3, gather, _out),
+        Key(0.5, strike, _over),
+        Key(0.82, hold ?? strike),
+        Key(1, ready),
+      ], 0.5);
+
+  /// One long low step, ready to be somewhere else.
+  Clip<Pose> stride() => _gesture(
+      ready.copy(x: -4, lean: -6, nThigh: 6, nShin: -50, fThigh: 10),
+      ready.copy(
+          x: 6,
+          lean: 30,
+          nod: -12,
+          nThigh: 62,
+          nShin: 10,
+          fThigh: -46,
+          fShin: -60,
+          fArm: -40,
+          fFore: -10));
+
+  /// Bent over, a hand on the knee, then up behind the guard.
+  Clip<Pose> digIn() => _gesture(
+      ready.copy(
+          lean: 38,
+          nod: 24,
+          fArm: 18,
+          fFore: 24,
+          nThigh: 34,
+          nShin: -30,
+          fThigh: 40,
+          fShin: -34,
+          weapon: 60),
+      ready.copy(
+          lean: -4, nod: -10, nArm: 40, nFore: 110, fArm: 50, fFore: 120));
+
+  /// Heels together, chin up, the blade raised in salute.
+  Clip<Pose> salute() => _gesture(
+      ready.copy(
+          lean: 0,
+          nod: 6,
+          nArm: 10,
+          nFore: 120,
+          nThigh: 0,
+          nShin: 0,
+          fThigh: 2,
+          fShin: 0,
+          weapon: 176),
+      ready.copy(
+          lean: -8,
+          nod: -20,
+          nArm: 70,
+          nFore: 170,
+          weapon: 184,
+          fArm: -24,
+          fFore: -10,
+          nThigh: 2,
+          nShin: 0,
+          fThigh: 0,
+          fShin: 0));
+
+  /// Down among the ferns, the blade held back.
+  Clip<Pose> crouch() => _gesture(
+      ready.copy(
+          lean: 34, nod: -16, nThigh: 60, nShin: -60, fThigh: 58, fShin: -70),
+      ready.copy(
+          lean: 52,
+          nod: -38,
+          nArm: -50,
+          nFore: -30,
+          weapon: -60,
+          fArm: 60,
+          fFore: 80,
+          nThigh: 82,
+          nShin: -58,
+          fThigh: -14,
+          fShin: -86));
+
+  /// A knee brought up, and a boot put down like a cornerstone.
+  Clip<Pose> stamp() => _gesture(
+      ready.copy(
+          lean: -10,
+          nThigh: 88,
+          nShin: 0,
+          fThigh: 4,
+          fShin: 0,
+          nArm: 30,
+          fArm: 60,
+          fFore: 110),
+      ready.copy(
+          lean: 16,
+          nod: 8,
+          nThigh: 48,
+          nShin: -18,
+          fThigh: -34,
+          fShin: -30,
+          nArm: 34,
+          nFore: 70,
+          fArm: 20,
+          fFore: 70));
+
+  /// Arms wide and up on the toes, going to nothing.
+  Clip<Pose> unfurl() => _gesture(
+      ready.copy(lean: 26, nod: 26, nArm: 24, nFore: 130, fArm: 30, fFore: 140),
+      ready.copy(
+          lean: -16,
+          nod: -24,
+          air: 5,
+          nArm: -70,
+          nFore: -50,
+          fArm: 104,
+          fFore: 120,
+          nThigh: -12,
+          nShin: -34,
+          fThigh: 6,
+          fShin: -30));
+
+  /// A boot to the back of the knee.
+  Clip<Pose> kick() => _gesture(
+      ready.copy(lean: -4, x: -2, fThigh: 60, fShin: -50, nThigh: 0, nShin: 0),
+      ready.copy(
+          x: 5,
+          lean: -26,
+          nod: 10,
+          fThigh: 74,
+          fShin: 62,
+          nThigh: -8,
+          nShin: -16,
+          fArm: -20,
+          fFore: 30,
+          nArm: -30,
+          nFore: 30));
+
+  /// Fist on the chest: hit it, then.
+  Clip<Pose> dare() => _gesture(
+      ready.copy(
+          lean: -6,
+          fArm: 70,
+          fFore: 40,
+          nThigh: 34,
+          nShin: 0,
+          fThigh: -34,
+          fShin: -8),
+      ready.copy(
+          lean: 12,
+          nod: -14,
+          fArm: 26,
+          fFore: 140,
+          nArm: -40,
+          nFore: 10,
+          weapon: 40,
+          nThigh: 36,
+          nShin: 0,
+          fThigh: -36,
+          fShin: -8));
+
+  /// Cupped low, then flung from an open hand.
+  Clip<Pose> fling() => _gesture(
+      ready.copy(lean: 18, nod: 14, fArm: -50, fFore: 10, x: -3),
+      ready.copy(
+          x: 5,
+          lean: 20,
+          nod: -8,
+          fArm: 124,
+          fFore: 108,
+          nArm: -40,
+          nFore: -20,
+          nThigh: 40,
+          nShin: 0,
+          fThigh: -40,
+          fShin: -30));
+
+  /// Walking, [phase] in strides: upright, in no hurry.
+  Pose walk(double phase) {
+    final s = sin(phase * 2 * pi), c = cos(phase * 2 * pi);
+    return ready.copy(
+      lean: 7,
+      nod: -2,
+      air: c.abs() * 0.8,
+      nThigh: s * 27,
+      nShin: s * 25 - 6 - 26 * max(0, c),
+      fThigh: -s * 27,
+      fShin: -s * 25 - 6 - 26 * max(0, -c),
+      nArm: -s * 20,
+      nFore: -s * 16 + 20,
+      fArm: s * 24,
+      fFore: s * 22 + 20,
+      weapon: 24 - s * 6,
+    );
+  }
+
   /// Running, [phase] in strides.
   Pose run(double phase, {double lean = 22}) {
     final s = sin(phase * 2 * pi), c = cos(phase * 2 * pi);

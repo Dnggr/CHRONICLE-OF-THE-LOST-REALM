@@ -310,6 +310,27 @@ def head(cv, p, skin, hair, frame):
         cv.set(ex + (2 if n == 0 else 1), EYE_Y, rgb('#FFFFFF') if not p.get('dim_eyes') else eye)
         cv.set(ex + (3 if n == 0 else 0), EYE_Y - 1, skin[1])
         cv.set(ex + (0 if n == 0 else 3), EYE_Y - 2, lash)
+        felt = p.get('felt')
+        if felt == 'warm':  # cheeks push the lower lids up
+            for i in range(4):
+                cv.set(ex + i, EYE_Y + 1, skin[1] if i in (0, 3) else shade(eye, -0.1))
+                cv.set(ex + i, EYE_Y + 2, skin[3])
+        elif felt == 'sad':  # lids heavy, looking down, one eye wet
+            for i in range(4):
+                cv.set(ex + i, EYE_Y - 1, skin[1])
+                cv.set(ex + i, EYE_Y, lash)
+                cv.set(ex + i, EYE_Y + 1, shade(eye, -0.1) if 0 < i < 3 else white)
+            cv.set(ex + (0 if n == 0 else 3), EYE_Y - 2, skin[2])
+            if n == 0:
+                cv.set(ex + 1, EYE_Y + 3, rgb('#DCEBF5'))
+        elif felt == 'stern':  # lids pressed flat under the brow
+            for i in range(4):
+                cv.set(ex + i, EYE_Y - 1, lash)
+            cv.set(ex + (3 if n == 0 else 0), EYE_Y, lash)
+        elif felt == 'shock':  # wide: white shows above the iris
+            for i in range(4):
+                cv.set(ex + i, EYE_Y - 2, lash if 0 < i < 3 else skin[2])
+                cv.set(ex + i, EYE_Y - 1, white if 0 < i < 3 else lash)
         if fem:  # a flick of lash at the outer corner
             cv.set(ex - 1 if n == 0 else ex + 4, EYE_Y - 1, lash)
         if old:
@@ -325,6 +346,8 @@ def head(cv, p, skin, hair, frame):
             ys = (BROW_Y + 1, BROW_Y + 1, BROW_Y, BROW_Y)
         elif mood == 'sad':
             ys = (BROW_Y - 1, BROW_Y, BROW_Y, BROW_Y + 1)
+        elif mood == 'shock':
+            ys = (BROW_Y - 2, BROW_Y - 2, BROW_Y - 2, BROW_Y - 1)
         elif mood == 'wry' and n == 1:
             ys = (BROW_Y - 1, BROW_Y - 1, BROW_Y - 1, BROW_Y)
         else:
@@ -363,9 +386,26 @@ def head(cv, p, skin, hair, frame):
                 cv.set(21, MOUTH_Y - 1, lipc)
         if mood in ('sad', 'stern'):
             cv.set(21, MOUTH_Y + 1, skin[1]); cv.set(26, MOUTH_Y + 1, skin[0])
+        if p.get('felt') == 'warm':
+            smile = mix(lipc, dark, 0.45)
+            for x, y in ((20, -1), (21, 0), (26, 0), (27, -1)):
+                cv.set(x, MOUTH_Y + y, smile)
+            cv.set(21, MOUTH_Y - 1, skin[2]); cv.set(26, MOUTH_Y - 1, skin[1])
+            for x in range(22, 26):
+                cv.set(x, MOUTH_Y, rgb('#F2EDE0') if x < 25 else mix(rgb('#F2EDE0'), skin[1], 0.4))
+                cv.set(x, MOUTH_Y + 1, smile)
+        if p.get('felt') == 'sad':
+            cv.set(21, MOUTH_Y, skin[2]); cv.set(26, MOUTH_Y, skin[1])
+            cv.set(21, MOUTH_Y + 1, lipc); cv.set(26, MOUTH_Y + 1, lipc)
+        if p.get('felt') == 'shock':
+            for x in range(21, 27):
+                cv.set(x, MOUTH_Y, skin[2])
+            for x in (23, 24):
+                cv.set(x, MOUTH_Y, dark); cv.set(x, MOUTH_Y + 1, dark)
+            cv.set(22, MOUTH_Y, lipc); cv.set(25, MOUTH_Y, lipc)
         cv.set(23, MOUTH_Y + 2, skin[1]); cv.set(24, MOUTH_Y + 2, skin[1])
     # Details.
-    if young or p.get('blush'):
+    if young or p.get('blush') or p.get('felt') == 'warm':
         b = mix(skin[2], rgb('#D0505A'), 0.35)
         for x in (17, 18, 29, 30):
             cv.set(x, 23, b)
@@ -656,8 +696,14 @@ def portrait(p, frame, breath):
     return out
 
 
+# What a face can do besides its own look, in the order the app counts.
+MOODS = [None, 'warm', 'sad', 'stern', 'shock']
+
+
 def sheet(p):
-    frames = [portrait(p, f, b) for b in (0, 1) for f in (0, 1, 2)]
+    """Six frames for each mood, in one long row."""
+    frames = [portrait({**p, 'mood': m or p.get('mood', 'calm'), 'felt': m}, f, b)
+              for m in MOODS for b in (0, 1) for f in (0, 1, 2)]
     return Image.fromarray(np.concatenate(frames, axis=1), 'RGB')
 
 
@@ -684,9 +730,9 @@ def main():
             big.paste(f.crop((0, 0, N, N)).resize((N * s, N * s), Image.NEAREST),
                       ((i % cols) * (N * s + 4), (i // cols) * (N * s + 4)))
         big.save(os.path.join(out, 'faces.png'))
-        strip = Image.new('RGB', (6 * N * s, min(4, len(faces)) * N * s))
+        strip = Image.new('RGB', (30 * N * s, min(4, len(faces)) * N * s))
         for i, (_, f) in enumerate(faces[:4]):
-            strip.paste(f.resize((6 * N * s, N * s), Image.NEAREST), (0, i * N * s))
+            strip.paste(f.resize((30 * N * s, N * s), Image.NEAREST), (0, i * N * s))
         strip.save(os.path.join(out, 'frames.png'))
 
 

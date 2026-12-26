@@ -876,13 +876,26 @@ class Stage extends ChangeNotifier {
   // -------------------------------------------------------------- the arts
 
   /// No cut-in and no banner: a breath, a glow, and the word for it.
+  /// How each origin does its small art, in the order of [Knack].
+  static const _gestures = [
+    Motion.stride,
+    Motion.digIn,
+    Motion.salute,
+    Motion.crouch,
+    Motion.stamp,
+    Motion.unfurl,
+    Motion.kick,
+    Motion.dare,
+    Motion.fling,
+  ];
+
   double _knackBegins(Beat b, double c) {
     _at(c, () {
       onBeat(b);
       _dimTo = 0.3;
       _gather(hero, _artColor, 0.3);
       hero.flare(_artColor, 0.4);
-      hero.body.begin(Motion.command, 0.55);
+      hero.body.begin(_gestures[battle.knack.index], 0.62);
       Audio.play(Sfx.artReady, volume: 0.7, pitch: 1.2);
       _say(hero, battle.knack.label, _artColor);
     });
@@ -1361,8 +1374,8 @@ class Stage extends ChangeNotifier {
         final half = (w * (y == 1 ? 1 : 0.8)).floorToDouble();
         paint.color = Px.ink.withValues(alpha: 0.32);
         canvas.drawRect(
-            Rect.fromLTWH((f.x - half) * px,
-                floor + (y - 1 - f.back) * px, half * 2 * px, px),
+            Rect.fromLTWH((f.x - half) * px, floor + (y - 1 - f.back) * px,
+                half * 2 * px, px),
             paint);
       }
     }
@@ -1435,8 +1448,8 @@ class Stage extends ChangeNotifier {
     focusLines(ink, _eye, figure, seed: light ? 3 : 8, strength: 1.2);
     for (final f in all) {
       if (f.gone) continue;
-      paintFigure(ink.canvas, f.body.art,
-          Offset(f.x * px, floor - f.back * px), px,
+      paintFigure(
+          ink.canvas, f.body.art, Offset(f.x * px, floor - f.back * px), px,
           flip: f.flipped, flash: figure);
     }
     for (final f in _fx.where((f) => !f.under)) {

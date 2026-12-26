@@ -47,6 +47,7 @@ Future<void> main() async {
     musicVolume: prefs.musicVolume,
     sfxVolume: prefs.sfxVolume,
   );
+  await LiveArt.load();
   // The letters are ready before the first page is, so it never opens in
   // one font and changes to another.
   await GoogleFonts.pendingFonts([

@@ -1461,3 +1461,27 @@ APK in the README at the end.
   visited late by somebody from its first page (`tool/story/home.py`).
 - `releases/` holds v1.16.0 (build 16), same signing key.
 - Open follow-up: still unheard and unplayed on a real phone.
+
+## 2026-12-26 — Smoother, and more of it moves (v1.17.0)
+
+- The user asked for more art and animations, and for the app to feel smooth.
+  Smoothness came first: more movement on a stuttering app is worse.
+- Smoothness: only the newest scenes on the page are awake (`Awake` in
+  `lib/ui/pictures.dart`); older ones are built once and kept. The page
+  follows new text on the screen's own beat, chapter cards are held a moment
+  first, screens fade into each other, buttons spring back, and
+  `MainActivity.kt` asks the phone for its fastest screen rate.
+  `test/smooth_test.dart` fails if a long read gets dear to draw.
+- Rule found the hard way: animate with a painter's `repaint:` or a `Flow`,
+  never with a `Transform` rebuilt on every frame inside the page.
+- Art: 25 new illustrations (`tool/blender_art.py`): the nine visits from
+  home and sixteen story moments. Every picture now lives: fires breathe,
+  stars twinkle, birds, fireflies, mist or dust, a slow camera
+  (`tool/find_lights.py` writes `life.json` from the pictures; run it after
+  adding one).
+- Faces: every portrait sheet has five moods (`tool/pixel_portraits.py`).
+  Which line gets which is in `assets/images/portraits/moods.json`, chosen by
+  reading the lines. A word rule was tried and rejected: it smiled at graves.
+- Animation: each origin does its small art with its own gesture, and the
+  hero walks the road on every chapter card (`lib/ui/widgets/road_walk.dart`).
+- Open: nobody has yet judged it on a real phone, by eye or by ear.

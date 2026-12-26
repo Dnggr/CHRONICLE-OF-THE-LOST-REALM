@@ -19,11 +19,31 @@ enum Motion {
   dieBack,
   cheer,
   roar,
-  command
+  command,
+  stride,
+  digIn,
+  salute,
+  crouch,
+  stamp,
+  unfurl,
+  kick,
+  dare,
+  fling
 }
 
 /// Ways it stands until told otherwise.
-enum Stance { ready, guard, windup, brace, feint, press, dazed, run, tired }
+enum Stance {
+  ready,
+  guard,
+  windup,
+  brace,
+  feint,
+  press,
+  dazed,
+  run,
+  tired,
+  walk
+}
 
 /// A body on the stage: plays motions, blends between them, and knows
 /// where its middle and the end of its weapon are. Coordinates are art
@@ -155,6 +175,15 @@ class PersonBody extends Body<Pose> {
         Motion.cheer => moves.cheer(),
         Motion.roar => moves.roar(),
         Motion.command => moves.command(),
+        Motion.stride => moves.stride(),
+        Motion.digIn => moves.digIn(),
+        Motion.salute => moves.salute(),
+        Motion.crouch => moves.crouch(),
+        Motion.stamp => moves.stamp(),
+        Motion.unfurl => moves.unfurl(),
+        Motion.kick => moves.kick(),
+        Motion.dare => moves.dare(),
+        Motion.fling => moves.fling(),
       };
 
   @override
@@ -170,9 +199,14 @@ class PersonBody extends Body<Pose> {
           0.25 + 0.25 * sin(time * 3.4)),
       Stance.dazed => moves.dazed(time),
       Stance.run => moves.run(time * 2.6),
+      Stance.walk => moves.walk(time * 0.95),
       Stance.tired => moves.ready,
     };
-    if (stance == Stance.run || stance == Stance.dazed) return base;
+    if (stance == Stance.run ||
+        stance == Stance.walk ||
+        stance == Stance.dazed) {
+      return base;
+    }
     return Moves.breathe(base, time, tired * 0.8);
   }
 
@@ -216,7 +250,19 @@ class BeastBody extends Body<BeastPose> {
         Motion.light => variant.isEven ? BeastMoves.bite : BeastMoves.claw,
         Motion.heavy => BeastMoves.pounce,
         Motion.die || Motion.dieBack => BeastMoves.die,
-        Motion.roar || Motion.cheer || Motion.command => BeastMoves.howl,
+        Motion.roar ||
+        Motion.cheer ||
+        Motion.command ||
+        Motion.stride ||
+        Motion.digIn ||
+        Motion.salute ||
+        Motion.crouch ||
+        Motion.stamp ||
+        Motion.unfurl ||
+        Motion.kick ||
+        Motion.dare ||
+        Motion.fling =>
+          BeastMoves.howl,
         Motion.hurt ||
         Motion.hurtHard ||
         Motion.parry ||
@@ -228,7 +274,7 @@ class BeastBody extends Body<BeastPose> {
   BeastPose standing() => switch (stance) {
         Stance.windup => BeastMoves.pounce.at(0.5),
         Stance.dazed => BeastMoves.dazed(time),
-        Stance.run => BeastMoves.run(time * 2.4),
+        Stance.run || Stance.walk => BeastMoves.run(time * 2.4),
         Stance.press || Stance.feint || Stance.brace => BeastMoves.stalk(time),
         _ => BeastMoves.breathe(time, tired),
       };

@@ -169,6 +169,7 @@ class NarrativeText extends StatelessWidget {
                   ),
                   startAt: at,
                   talk: talk,
+                  felt: LiveArt.moodOf(speaker, said),
                   shout: said.contains('!'),
                   // Once per speaker per block: a mood on every line of a
                   // shouting match read as a stuck label.
@@ -355,7 +356,11 @@ class _DialogueLine extends StatelessWidget {
   /// A line with "!" in it: the face jolts as the shout starts.
   final bool shout;
 
+  /// What their face does with this line.
+  final Mood felt;
+
   const _DialogueLine({
+    this.felt = Mood.own,
     required this.speaker,
     required this.words,
     this.mood,
@@ -403,12 +408,13 @@ class _DialogueLine extends StatelessWidget {
               child: speaking
                   ? _Speaker(
                       face: face,
+                      felt: felt,
                       plate: plate,
                       startAt: startAt,
                       talk: talk,
                       shout: shout,
                     )
-                  : Portrait(face, size: 52),
+                  : Portrait(face, mood: felt, size: 52),
             ),
           Expanded(child: _speech(context, plate)),
         ],
@@ -613,6 +619,7 @@ class _Illustration extends StatelessWidget {
 /// pixel steps as they speak, and a shout jolts it sideways.
 class _Speaker extends StatefulWidget {
   final String face;
+  final Mood felt;
   final Color plate;
   final int startAt;
   final int talk;
@@ -620,6 +627,7 @@ class _Speaker extends StatefulWidget {
 
   const _Speaker({
     required this.face,
+    required this.felt,
     required this.plate,
     required this.startAt,
     required this.talk,
@@ -695,6 +703,8 @@ class _SpeakerState extends State<_Speaker>
               children: [
                 Portrait(
                   widget.face,
+                  // The feeling comes as they begin to speak.
+                  mood: ms >= talkFrom ? widget.felt : Mood.own,
                   size: 52,
                   speaking: talking,
                   talkFor: Duration(milliseconds: widget.talk),

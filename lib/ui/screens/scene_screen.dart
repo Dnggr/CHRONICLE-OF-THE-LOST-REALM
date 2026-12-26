@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
@@ -22,6 +23,7 @@ import '../pixel.dart';
 import '../pixel_icons.dart';
 import '../widgets/choice_button.dart';
 import '../widgets/narrative_text.dart';
+import '../widgets/road_walk.dart';
 import '../widgets/stat_bar.dart';
 import 'battle_screen.dart';
 import 'death_screen.dart';
@@ -102,6 +104,10 @@ class _SceneScreenState extends State<SceneScreen>
   Duration _glided = Duration.zero;
   static const _followFor = Duration(milliseconds: 1400);
 
+  /// The newest chapter card, and how many seconds are left to look at it.
+  BuildContext? _card;
+  double _cardFor = 0;
+
   void _toBottom() {
     _follow.stop();
     _glided = Duration.zero;
@@ -115,9 +121,23 @@ class _SceneScreenState extends State<SceneScreen>
     if (_scrollController.positions.length != 1) return;
     final position = _scrollController.position;
     if (!position.hasContentDimensions) return;
-    final gap = position.maxScrollExtent - position.pixels;
+    // A chapter card is looked at first, then the page moves on to the
+    // words. A tap moves it on at once.
+    final card = _card;
+    _cardFor -= dt;
+    final held = card != null && _cardFor > 0;
+    var to = position.maxScrollExtent;
+    if (held && card.mounted) {
+      final box = card.findRenderObject();
+      if (box != null && box.attached) {
+        final top =
+            RenderAbstractViewport.of(box).getOffsetToReveal(box, 0).offset;
+        to = min(to, top - 10);
+      }
+    }
+    final gap = to - position.pixels;
     if (gap.abs() < 0.5) {
-      if (elapsed > _followFor) _follow.stop();
+      if (!held && elapsed > _followFor) _follow.stop();
       return;
     }
     // The same glide at 60 frames a second and at 120.
@@ -133,6 +153,7 @@ class _SceneScreenState extends State<SceneScreen>
     if (controller.sceneLog.isEmpty) return;
     final entry = controller.sceneLog.last;
     if (entry.chosenLabel != null) return;
+    _cardFor = 0;
     if (DateTime.now().isBefore(_busyUntil)) {
       setState(() {
         _busyUntil = DateTime(0);
@@ -291,6 +312,11 @@ class _SceneScreenState extends State<SceneScreen>
       if (_read[entry] case final page?) return page;
     }
     final latest = i == log.length - 1;
+    final arcTitle =
+        latest && controller.currentScene?.nodeType == StoryNodeType.worldEvent
+            ? controller.currentScene?.arcTitle
+            : null;
+    if (latest && arcTitle == null) _card = null;
     final before = i == 0 ? null : log[i - 1];
     final page = RepaintBoundary(
       key: ObjectKey(entry),
@@ -302,10 +328,12 @@ class _SceneScreenState extends State<SceneScreen>
           // A scene returned to (the crossroads) shows its picture once,
           // not after every errand.
           showPicture: before?.sceneId != entry.sceneId,
-          arcTitle: latest &&
-                  controller.currentScene?.nodeType == StoryNodeType.worldEvent
-              ? controller.currentScene?.arcTitle
-              : null,
+          arcTitle: arcTitle,
+          onCard: (card) {
+            if (_card == card) return;
+            _card = card;
+            _cardFor = 3.2;
+          },
           animateNarrative: latest && log.length > 1,
           controller: controller,
           showRollBanner: showRollBanner,
@@ -338,7 +366,11 @@ class _LogEntryView extends StatefulWidget {
   final bool showRollBanner;
   final VoidCallback onNarrativeReveal;
 
+  /// Told where this entry's chapter card stands, if it has one.
+  final void Function(BuildContext card) onCard;
+
   const _LogEntryView({
+    required this.onCard,
     required this.entry,
     required this.isLatest,
     required this.showPicture,
@@ -511,9 +543,14 @@ class _LogEntryViewState extends State<_LogEntryView> {
               from: 0.9,
               bounce: true,
               duration: const Duration(milliseconds: 520),
-              child: Glint(
-                  child: _ArcTitleCard(
-                      title: arcTitle!, arc: Arcs.byTitle(arcTitle!))),
+              child: Glint(child: Builder(builder: (context) {
+                widget.onCard(context);
+                return _ArcTitleCard(
+                    title: arcTitle!,
+                    arc: Arcs.byTitle(arcTitle!),
+                    hero: controller.character,
+                    chapter: entry.sceneId.split('_').first);
+              })),
             ),
           if (entry.viewpoint case final who? when widget.turnsView)
             PopIn(
@@ -1100,7 +1137,11 @@ class _ArcTitleCard extends StatelessWidget {
   /// What is happening and what is at stake, in plain words.
   final Arc? arc;
 
-  const _ArcTitleCard({required this.title, this.arc});
+  final CharacterState? hero;
+  final String chapter;
+
+  const _ArcTitleCard(
+      {required this.title, this.arc, this.hero, required this.chapter});
 
   @override
   Widget build(BuildContext context) {
@@ -1114,6 +1155,10 @@ class _ArcTitleCard extends StatelessWidget {
           shadow: Px.unit,
           child: Column(
             children: [
+              if (hero case final hero?) ...[
+                RoadWalk(hero: hero, chapter: chapter),
+                const SizedBox(height: 12),
+              ],
               Text(
                 title,
                 textAlign: TextAlign.center,

@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'pixel.dart';
 
@@ -64,11 +66,42 @@ class SheetFrame extends StatelessWidget {
   }
 }
 
+/// What a face shows. The order is that of the sheets, which
+/// tool/pixel_portraits.py draws.
+enum Mood { own, warm, sad, stern, shock }
+
+/// What moves in the pictures and how the faces take their lines. Read
+/// once when the app starts; without it everything still shows, stiller.
+class LiveArt {
+  static Map<String, dynamic> _life = const {}, _moods = const {};
+
+  static Future<void> load() async {
+    try {
+      _life = jsonDecode(await rootBundle.loadString(
+          'assets/images/illustrations/life.json')) as Map<String, dynamic>;
+      _moods = jsonDecode(
+              await rootBundle.loadString('assets/images/portraits/moods.json'))
+          as Map<String, dynamic>;
+    } catch (_) {}
+  }
+
+  /// The key a line has in moods.json. Each was chosen by reading it:
+  /// guessing from words put smiles on people at a grave.
+  static String keyOf(String speaker, String line) =>
+      '$speaker|${line.length > 36 ? line.substring(0, 36) : line}';
+
+  static Mood moodOf(String speaker, String line) =>
+      Mood.values.asNameMap()[_moods[keyOf(speaker, line)]] ?? Mood.own;
+}
+
 /// A face that breathes, blinks and, while [speaking], talks. [id] is a
 /// portrait file name without extension. The sheet has six frames:
 /// rest, blink, talk, then the same three breathing in.
+///
+/// The sheet holds those six once for each [Mood].
 class Portrait extends StatefulWidget {
   final String id;
+  final Mood mood;
   final double size;
   final bool speaking;
 
@@ -77,6 +110,7 @@ class Portrait extends StatefulWidget {
   final Duration talkFor;
   const Portrait(this.id,
       {super.key,
+      this.mood = Mood.own,
       this.size = 48,
       this.speaking = false,
       this.talkFor = const Duration(milliseconds: 1650)});
@@ -299,8 +333,8 @@ class _PortraitState extends State<Portrait> {
       ),
       child: SheetFrame(
         'assets/images/portraits/${widget.id}.png',
-        frame: face + (_in ? 3 : 0),
-        frames: 6,
+        frame: widget.mood.index * 6 + face + (_in ? 3 : 0),
+        frames: 30,
       ),
     );
   }
@@ -330,6 +364,31 @@ class Pictures {
   }
 
   static const all = <String, Weather>{
+    'home_civilian': Weather.none,
+    'home_elf': Weather.none,
+    'home_dwarf': Weather.none,
+    'home_vampire': Weather.none,
+    'home_mercenary': Weather.none,
+    'home_orc': Weather.none,
+    'home_demon': Weather.none,
+    'home_royal': Weather.none,
+    'home_wanderer': Weather.none,
+    'event2_skirmish': Weather.rain,
+    'event4_market': Weather.none,
+    'event6_evacuation': Weather.none,
+    'event7_farms': Weather.none,
+    'event8_dragon_door': Weather.none,
+    'love_mira_1': Weather.none,
+    'love_karr_2': Weather.none,
+    'love_corenna_2': Weather.none,
+    'harem_vesper_meet': Weather.none,
+    'dragon_burial': Weather.none,
+    'event3_coffin': Weather.none,
+    'event1_courier': Weather.none,
+    'event6_northwatch': Weather.none,
+    'dragon_old_forge': Weather.none,
+    'dragon_ilse_ask': Weather.none,
+    'corwin_fishing_village': Weather.none,
     'prologue_start': Weather.none,
     'prologue_ruin_visit': Weather.none,
     'chapter1_harvest_intro': Weather.none,
@@ -448,9 +507,9 @@ class PixelPicture extends StatefulWidget {
 class _PixelPictureState extends State<PixelPicture>
     with SingleTickerProviderStateMixin {
   late final AnimationController _clock =
-      AnimationController(vsync: this, duration: const Duration(seconds: 6))
+      AnimationController(vsync: this, duration: const Duration(seconds: 48))
         ..addListener(
-            () => _frame.value = _flicker[(_clock.value * 8).floor() % 8]);
+            () => _frame.value = _flicker[(_clock.value * 64).floor() % 8]);
 
   /// Eight beats in the loop: mostly frame 0, with an uneven flicker so
   /// firelight does not tick like a clock.
@@ -491,18 +550,34 @@ class _PixelPictureState extends State<PixelPicture>
               ),
             ),
           ),
-          // Its own layer: it changes a few times a second, what drifts
-          // over it on every frame.
-          RepaintBoundary(
-            child: ValueListenableBuilder<int>(
-              valueListenable: _frame,
-              builder: (context, frame, _) => SheetFrame(
-                'assets/images/illustrations/${widget.id}.png',
-                frame: frame,
-                fit: BoxFit.cover,
-                alignment: Alignment.bottomCenter,
+          // The camera leans a little one way and back. The picture is
+          // its own layer, so that only moves it; nothing is redrawn.
+          Flow(
+            delegate: _Drift(_clock),
+            children: [
+              RepaintBoundary(
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    ValueListenableBuilder<int>(
+                      valueListenable: _frame,
+                      builder: (context, frame, _) => SheetFrame(
+                        'assets/images/illustrations/${widget.id}.png',
+                        frame: frame,
+                        fit: BoxFit.cover,
+                        alignment: Alignment.bottomCenter,
+                      ),
+                    ),
+                    if (LiveArt._life[widget.id] case final Map life?)
+                      if (widget.framed)
+                        RepaintBoundary(
+                          child:
+                              CustomPaint(painter: _LifePainter(life, _clock)),
+                        ),
+                  ],
+                ),
               ),
-            ),
+            ],
           ),
           if (widget.weather != Weather.none)
             CustomPaint(painter: _WeatherPainter(widget.weather, _clock)),
@@ -514,9 +589,159 @@ class _PixelPictureState extends State<PixelPicture>
       decoration: BoxDecoration(
         border: Border.all(color: Px.of(context).text, width: Px.unit),
       ),
-      child: AspectRatio(aspectRatio: _w / _h, child: picture),
+      child: AspectRatio(aspectRatio: _w / _h, child: ClipRect(child: picture)),
     );
   }
+}
+
+/// Leans the picture a little one way and back while it is painted. A
+/// Transform would do the same, but it also asks for the page's whole
+/// reading order to be worked out again on every frame.
+class _Drift extends FlowDelegate {
+  final Animation<double> clock;
+  _Drift(this.clock) : super(repaint: clock);
+
+  @override
+  void paintChildren(FlowPaintingContext context) {
+    const more = 0.06;
+    final a = clock.value * 2 * pi;
+    final x = -context.size.width * more * (0.5 + 0.5 * sin(a * 2));
+    final y = -context.size.height * more * (0.6 + 0.4 * cos(a));
+    context.paintChild(0,
+        transform: Matrix4.translationValues(x, y, 0)
+          ..multiply(Matrix4.diagonal3Values(1 + more, 1 + more, 1)));
+  }
+
+  @override
+  BoxConstraints getConstraintsForChild(int i, BoxConstraints constraints) =>
+      BoxConstraints.tight(constraints.biggest);
+
+  @override
+  bool shouldRepaint(_Drift old) => old.clock != clock;
+}
+
+/// The small things that move in a picture: light breathing over its
+/// fires with sparks and smoke going up, stars that twinkle, and whatever
+/// the air of the place holds. Where they are comes from
+/// tool/find_lights.py, which reads it off the picture itself.
+class _LifePainter extends CustomPainter {
+  final Map life;
+  final Animation<double> clock;
+  _LifePainter(this.life, this.clock) : super(repaint: clock);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Whole turns only of anything over the 48 seconds, or it would jump
+    // when the clock starts again.
+    final t = clock.value;
+    final px = size.width / _w;
+    final rows = size.height / px;
+    final paint = Paint()..isAntiAlias = false;
+    void dot(double x, double y, double w, double h, Color c, double a) {
+      if (a <= 0) return;
+      paint.color = c.withValues(alpha: a.clamp(0.0, 1.0));
+      canvas.drawRect(Rect.fromLTWH(x * px, y * px, w * px, h * px), paint);
+    }
+
+    double wave(double turns, [double at = 0]) =>
+        sin((t * turns + at) * 2 * pi);
+    canvas.clipRect(Offset.zero & size);
+
+    for (final (i, star) in (life['stars'] as List).indexed) {
+      final x = (star[0] as int).toDouble(), y = (star[1] as int).toDouble();
+      final a = wave(9.0 + i * 5 % 13, i * 0.37);
+      // Out for a moment, or flaring into a small cross.
+      if (a < -0.4) dot(x, y, 1, 1, const Color(0xFF141830), (-a - 0.4) * 1.3);
+      if (a > 0.75) {
+        final f = (a - 0.75) * 3;
+        dot(x - 1, y, 3, 1, Px.vellum, f);
+        dot(x, y - 1, 1, 3, Px.vellum, f);
+      }
+    }
+
+    for (final (i, light) in (life['lights'] as List).indexed) {
+      final x = (light[0] as int) + 0.5, y = (light[1] as int) + 0.5;
+      final big = (light[2] as int).toDouble();
+      final breath = 0.5 + 0.28 * wave(37, i * 0.31) + 0.22 * wave(83, i * 0.7);
+      final at = Offset(x * px, y * px), r = (7 + big * 5 + breath * 2.5) * px;
+      canvas.drawCircle(
+        at,
+        r,
+        Paint()
+          ..blendMode = BlendMode.plus
+          ..shader = RadialGradient(colors: [
+            const Color(0xFFFFA04A).withValues(alpha: 0.13 + 0.13 * breath),
+            const Color(0x00FF8A3A),
+          ]).createShader(Rect.fromCircle(center: at, radius: r)),
+      );
+      // A lamp keeps to itself; a fire throws sparks and smoke.
+      if (big < 2) continue;
+      for (var k = 0; k < 5; k++) {
+        final p = (t * (20 + k * 3) + k * 0.23 + i * 0.4) % 1;
+        dot(
+            x + sin(p * 7 + k * 2) * (1.5 + p * 4),
+            y - 2 - p * (16 + big * 4),
+            1,
+            1,
+            k.isEven ? const Color(0xFFFFC46B) : const Color(0xFFE8742C),
+            1.2 * (1 - p));
+      }
+      if (life['air'] == 'dust') continue;
+      for (var k = 0; k < 4; k++) {
+        final p = (t * 9 + k / 4 + i * 0.17) % 1;
+        dot(x - 2 + p * 9 + sin(p * 5 + k) * 1.5, y - 8 - p * 28, 2 + p * 4,
+            2 + p * 3, const Color(0xFFB9B3BE), 0.2 * sin(p * pi));
+      }
+    }
+
+    final r = Random(5);
+    switch (life['air']) {
+      case 'dust':
+        for (var i = 0; i < 16; i++) {
+          final x = r.nextDouble() * _w, y = r.nextDouble() * rows;
+          final n = 1.0 + r.nextInt(2);
+          dot(x + wave(n, i * 0.3) * 6, (y - t * rows * n) % rows, 1, 1,
+              const Color(0xFFF3DDA8), 0.22 + 0.22 * wave(n * 5, i * 0.17));
+        }
+      case 'birds':
+        // Now and then a few cross the sky together.
+        for (var i = 0; i < 5; i++) {
+          final p = (t * 2 + 0.55) % 1;
+          final x = p * (_w + 90) - 40 - i % 3 * 7.0 - i * 3;
+          final y = rows * 0.2 + (i - 2).abs() * 3.0 + wave(6, i * 0.1) * 1.5;
+          final up = wave(96, i * 0.21) > 0;
+          const c = Color(0xFF2B2430);
+          dot(x, y, 1, 1, c, 0.85);
+          dot(x - 1, y + (up ? -1 : 0), 1, 1, c, 0.85);
+          dot(x + 1, y + (up ? -1 : 0), 1, 1, c, 0.85);
+          dot(x - 2, y + (up ? -1 : 1), 1, 1, c, 0.7);
+          dot(x + 2, y + (up ? -1 : 1), 1, 1, c, 0.7);
+        }
+      case 'fireflies':
+        for (var i = 0; i < 14; i++) {
+          final x = r.nextDouble() * _w,
+              y = rows * (0.6 + 0.36 * r.nextDouble());
+          final n = 2.0 + r.nextInt(3);
+          final a = wave(n * 6, i * 0.29);
+          final at =
+              Offset(x + wave(n, i * 0.4) * 7, y + wave(n + 1, i * 0.7) * 4);
+          dot(at.dx - 1, at.dy - 1, 3, 3, const Color(0xFFD8E86A), a * 0.2);
+          dot(at.dx, at.dy, 1, 1, const Color(0xFFF2F5A0), a);
+        }
+      case 'mist':
+        for (var i = 0; i < 5; i++) {
+          final w = 60.0 + r.nextInt(50), y = rows * (0.56 + i * 0.07);
+          final x = (r.nextDouble() * 260 + t * 260 * (1 + i % 2)) % 260 - 100;
+          for (var k = 0; k < 3; k++) {
+            dot(x + k * 7, y + k - 1, w - k * 14, 3.0 - k * 0.6,
+                const Color(0xFFDDE2E6), 0.07);
+          }
+        }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_LifePainter old) => old.life != life;
 }
 
 class _WeatherPainter extends CustomPainter {
@@ -526,7 +751,7 @@ class _WeatherPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final t = clock.value;
+    final t = clock.value * 8 % 1;
     final px = size.width / _w;
     final rows = size.height / px;
     final paint = Paint()..isAntiAlias = false;

@@ -280,18 +280,26 @@ class _PxButtonState extends State<PxButton> {
         },
         onTapUp: (_) => setState(() => _down = false),
         onTapCancel: () => setState(() => _down = false),
-        child: Padding(
-          // Same outer size either way, so pressing never shifts layout.
-          padding: down
-              ? const EdgeInsets.only(left: Px.unit, top: Px.unit)
-              : EdgeInsets.zero,
-          child: PxBox(
-            fill: widget.fill,
-            border: widget.border,
-            padding: widget.padding,
-            shadow: down ? 0 : Px.unit,
-            child: widget.child,
-          ),
+        // Down at once, so the thumb feels it, and back up on a spring.
+        // Same outer size throughout: pressing never shifts the layout.
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(end: down ? 1 : 0),
+          duration: Duration(milliseconds: down ? 45 : 170),
+          curve: down ? Curves.easeOut : Curves.easeOutBack,
+          child: widget.child,
+          builder: (context, t, child) {
+            final in_ = Px.unit * t.clamp(0.0, 1.0);
+            return Padding(
+              padding: EdgeInsets.only(left: in_, top: in_),
+              child: PxBox(
+                fill: widget.fill,
+                border: widget.border,
+                padding: widget.padding,
+                shadow: Px.unit - in_,
+                child: child!,
+              ),
+            );
+          },
         ),
       ),
     );

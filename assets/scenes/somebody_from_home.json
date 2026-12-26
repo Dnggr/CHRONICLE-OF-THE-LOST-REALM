@@ -42,6 +42,13 @@
     "arcId": "somebody_from_home",
     "illustrationId": null,
     "narrative": "You put her on a carter's wagon in the morning. He is going her way and he has daughters.\n\n@Nessa: Joren the miller says to tell you. That list you made, of the doors with red ribbons? He took it to the grain office. He read every name out loud. It took all day. They took the ribbons down to make him stop.\n\nThe wagon moves off. She waves until the bend. Then you see one arm come out past the bend, still waving.\n\nYou had thought you left home with nothing. You left with a list of names, and somebody read it.",
+    "remembers": [
+      {
+        "when": "flags.aldenmoor_knowledge_applied == true",
+        "after": "@Nessa: Joren the miller",
+        "text": "@Nessa: And we rested the east field. The whole field, like you showed us. Everybody said we'd gone soft in the head. There's clover on it now. There's bees."
+      }
+    ],
     "choices": [
       {
         "id": "home_civilian_after_1",
@@ -102,6 +109,13 @@
     "arcId": "somebody_from_home",
     "illustrationId": null,
     "narrative": "There is a pear on your pack when you come back to it. It is a winter pear, cut in half with a small bone knife. The other half is gone.\n\nYou look at the trees for a long time. Nothing moves. She would be disappointed in herself if it did.\n\nSael always said that the young kingdoms forget everything. She said that telling them was like writing on water.\n\nShe has come nine days on foot to hear nine children sing. She has not said that you were right. She has left you half a pear, and among your people that is a long speech.",
+    "remembers": [
+      {
+        "when": "flags.elf_left_council == true",
+        "after": "Sael always said",
+        "text": "The bow is on your back, with her red thread still round the grip. It has gone pink with rain. You wonder if she saw it, from the trees. You think that she sees everything."
+      }
+    ],
     "choices": [
       {
         "id": "home_elf_after_1",
@@ -222,6 +236,13 @@
     "arcId": "somebody_from_home",
     "illustrationId": null,
     "narrative": "You cannot eat the soup. All three of you know it. You sit with the bowl in your lap, because it is warm, and because it was made for you.\n\nNobody has cooked for you in two hundred years. There was never any point.\n\nWhen they go, the boy runs back. He has pulled the button off its string.\n\n@Tomas: You should have it. It's for looking for people. I've been found.\n\nYou have another button like it, in a small box, that you have never explained to anyone. It belonged to somebody you did not find in time.\n\nYou put the two of them together. They do not match. They sound nice, though, one against the other.",
+    "remembers": [
+      {
+        "when": "flags.vampire_spared_tomas == true",
+        "after": "@Tomas: You should have it.",
+        "text": "@Tomas: You gave me water, and then you sent me away from you. I was angry. I thought you did not want me. Sella told me why, when I was older. It was last week."
+      }
+    ],
     "choices": [
       {
         "id": "home_vampire_after_1",
@@ -282,6 +303,13 @@
     "arcId": "somebody_from_home",
     "illustrationId": null,
     "narrative": "The baker will not take money for the loaf. She did not last time, either. You had called it pay, that day. It was easier to carry if it was pay.\n\n@Baker: The iron pot at the granary. We bang it three times for breakfast now. The boy said you'd told him about it. He said you'd like to know there was one.\n\nThat night you wake before dawn, as you always do, waiting for the ladle.\n\nIt is quiet. Then, a long way off across the fields, somebody hits a pot. Once. Twice. Three times.\n\nIt cannot be theirs. It is miles too far. Some other kitchen has the same habit, that is all.\n\nYou get up anyway. For the first time in years, it is only breakfast.",
+    "remembers": [
+      {
+        "when": "flags.mercenary_grey_vetch_seen == true",
+        "after": "@Baker: The iron pot",
+        "text": "@Baker: And nobody watches the granary now. You told the boy who had trained those men, so he knew where they'd stand. He went and stood there first. He offered them soup. Two of them live here."
+      }
+    ],
     "choices": [
       {
         "id": "home_mercenary_after_1",
@@ -408,6 +436,13 @@
     "arcId": "somebody_from_home",
     "illustrationId": null,
     "narrative": "He walks with you as far as the last fence. He has something to ask, and he goes all round it first.\n\n@Pim: Back then I asked if you were one of them. And you said, _I am the person who stopped you. Start there._\n\n@Pim: I did start there. I wrote it over my bed. When somebody tells me what I am, I think of what I've done that day, and I start there.\n\nYou were given three names. A command, and an insult, and one that you chose alone, into a rain barrel, with nobody to hear it.\n\n@Pim: So what is it? Your name. You told the warden, or somebody did. I never heard it.",
+    "remembers": [
+      {
+        "when": "flags.demon_claimed_name == true",
+        "after": "You were given three names.",
+        "text": "You did say it aloud, once. You gave it to the warden like a coin on a counter, and told him to look after a boy. You did not think that the boy was listening for it."
+      }
+    ],
     "choices": [
       {
         "id": "home_demon_after_1",

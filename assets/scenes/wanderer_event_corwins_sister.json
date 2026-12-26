@@ -514,6 +514,13 @@
     "sceneId": "elsa_reveals",
     "illustrationId": null,
     "narrative": "Whatever you say, her hands go still on the counter, flour and all.\n\n@Elsa: Three years. I suppose that tracks – he'd have looked, wouldn't he. He always did think looking after me was the same thing as actually listening to me.\n\nShe doesn't sound angry, exactly. More like someone setting down a weight she's carried so long she'd half-forgotten it was heavy.\n\n@Elsa: He knew about the marriage. He didn't stop it. I needed to be somewhere he couldn't decide things for me anymore, even with the best intentions in the world. Especially with the best intentions in the world, honestly – those are so much harder to argue with.",
+    "remembers": [
+      {
+        "when": "flags.corwin_sister_path == 'confirm_first'",
+        "after": "She doesn't sound angry",
+        "text": "@Elsa: You came in by yourself first. He'd have come straight through that door with his arms out. So either he has learned something in three years, or that was you."
+      }
+    ],
     "choices": [
       {
         "id": "elsa_reveals_continue",
@@ -610,6 +617,13 @@
     "sceneId": "ending_privacy_protected",
     "illustrationId": null,
     "narrative": "You tell Corwin the trail went cold in Millhaven – a dead end, like all the others, worse luck than usual. He takes it hard, harder than the others somehow, like some part of him had let himself hope this time.\n\nYou carry the truth alone from here. It's not a comfortable weight. It's also, you're fairly sure, the right one – Elsa didn't ask to be found, and being found by someone who loves you isn't automatically a kindness, whatever the person doing the finding believes about their own intentions.\n\n@Corwin: Guess we keep looking, then. Or – guess I keep looking. You've done more than enough already.",
+    "remembers": [
+      {
+        "when": "flags.elsa_side_heard == true",
+        "after": "You carry the truth alone",
+        "text": "You asked her what she wanted. She had to put down the dough to think. Nobody had asked her before, she said. Then she told you, and it was so small: to be let alone until she was ready. You are keeping it for her."
+      }
+    ],
     "choices": [
       {
         "id": "privacy_protected_continue",
@@ -767,6 +781,18 @@
     "sceneId": "corwin_watch_decision",
     "illustrationId": null,
     "narrative": "@Corwin: I keep going back and forth. She's clearly built something real here. Showing up might undo that, just by existing near it. Not showing up means I found her and said nothing, which feels like its own kind of betrayal, just a quieter one.\n\nHe looks at you like the decision genuinely isn't only his to make anymore – which, three winters and a river crossing later, it probably isn't.",
+    "remembers": [
+      {
+        "when": "flags.corwin_knows_elsa_hid == true",
+        "after": "@Corwin: I keep going back",
+        "text": "@Corwin: She used another name. I've had days to get used to that, and I haven't. You don't take another name to get lost. You take it so that a particular person can't find you. I'm the particular person."
+      },
+      {
+        "when": "flags.corwin_truth_response == 'pressed'",
+        "after": "@Corwin: I keep going back",
+        "text": "@Corwin: You asked me if I ever tried to stop it. One sentence, at supper. I've been thinking what the second sentence would have been. It isn't even a hard one."
+      }
+    ],
     "choices": [
       {
         "id": "watch_decide_tell",

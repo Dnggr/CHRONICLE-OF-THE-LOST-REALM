@@ -1708,5 +1708,23 @@ v1.22.0+22, build, verify, and replace the APK.
    lamps used to keep the second frame of the render before it. The tool
    now deletes it, and `test/living_art_test.dart` compares the frames.
 
-Open: never played on a real phone; audio not judged by ear; about 505
-scenes still have no picture; about 100 facts are still never read.
+Open: never played on a real phone; audio not judged by ear.
+
+## 2026-12-26: every recorded fact is read, every page gets a picture (branch only)
+
+The owner asked for the two open points of the last entry.
+
+1. **109 of the 113 unread facts now come back.** A scene can carry
+   `remembers`: `[{"when": condition, "text": passage, "after": opening}]`.
+   The passage is told straight after the paragraph that starts with
+   `after`, on a later page where the old choice would come to mind.
+   - `after` may be a list, one opening for each variant of the page. A
+     variant holding none of them tells of another outcome, so the passage
+     stays away. Put the variants through this check when writing one, or
+     a dead man speaks.
+   - 116 passages in 17 scene files. In random lives about 9 are met a run,
+     and each one was reached. `test/remembers_test.dart`,
+     `test/scene_graph_test.dart` and `test/reading_test.dart` cover them.
+   - The four left unread are bookkeeping, not choices:
+     `succession_process`, `dark_legion=omens`, `demon_lord=revealed`,
+     `settled_demon`.

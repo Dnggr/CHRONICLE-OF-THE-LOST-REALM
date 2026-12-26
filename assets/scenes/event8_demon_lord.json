@@ -94,6 +94,18 @@
     "arcId": "arc8_demon_lord",
     "illustrationId": null,
     "narrative": "The tithe barn at Sallow Ford was built to hold a tenth of everything three parishes could grow. It holds people now, and it is not full.\n\nNobody has lit the big fire. A dozen small ones burn along the threshing floor, and from each knot of survivors comes the same low sound. At first you take it for prayer. It is not. They are telling each other who they are.\n\n@A Mother: You're Anwen. You're six. You don't like the skin on milk. Say it back.\n\n@A Child: I'm Anwen. I'm six.\n\nIska's doing. She went down the carts with her pencil, and by nightfall the whole column was at it.\n\nAt the far end, on an upturned trough, lies a book.\n\nYou know it, as everyone in the realm does: the Chronicle. Boards of black oak, a spine as thick as a man's forearm, a thousand years of who lived and how they ended. It was kept in the palace archive. A girl of fourteen, a page, went back in for it when the roof was already burning, and carried it out wrapped in a curtain. She is asleep against the trough with both arms still round the curtain.\n\n@Iska: It's lighter. Weighed at the gate and again here, it's lost a pound on the road.\n\nShe opens it near the front. The vellum is there. The ruled lines are there, page after page in a clerk's good ink, and nothing written on them.\n\n@Iska: It's going from the oldest end. The ones nobody alive has said.\n\nShe closes it.\n\n@Iska: That door is a day's walk off, and it'll be wider tomorrow. I can give you one night. Find out who we've got. Then somebody has to carry this back to it and read.",
+    "remembers": [
+      {
+        "when": "flags.hendrik_dead == true",
+        "after": "Nobody has lit the big fire.",
+        "text": "Three taps and a pause. You have turned round before you can stop yourself. It is a stranger with a cartwheel, somebody's uncle, setting a spoke. Someone must have taught him, or taught the man who did. You stand and listen until it is finished."
+      },
+      {
+        "when": "flags.settled_invasion == true",
+        "after": "At the far end, on an upturned",
+        "text": "Three women from the coast have hung a net along the wall, to keep off the draught. Every knot in it is somebody. You came to that shore after the ships had gone. They show you an empty mesh all the same, and put the twine into your hand."
+      }
+    ],
     "choices": [
       {
         "id": "demon_barn_who",
@@ -260,6 +272,18 @@
     "narrativeVariants": {
       "origin.royal == true": "Ser Aldous Fenn has taken the stool nearest the barn doors, as he has taken the place nearest every door in every room you have ever been in since you were small enough to be lifted over a threshold. His sword is across his knees. He is putting an edge on it with small, even strokes.\n\nHe is old. You had somehow not let yourself know it. What is left of him is very upright and very thin, like a fence post after the fence is gone.\n\n@Aldous: There you are.\n\nHe says it exactly as he said it when you were seven and late to lessons, and something in your chest gives way.\n\n@Aldous: I've been making an inventory of my oaths. To your grandfather, who is dead. To your house, which is ash. To a throne. I am told there is a tithe barn.\n\nThe whetstone goes on.\n\n@Aldous: I find none of them is discharged. You were the last of them, you know. The others I swore kneeling, in a hall, with people watching. You I swore in a nursery, to nobody, with one finger held in your fist because you wouldn't let it go.\n\nHe tests the edge on his thumbnail and does not look up.\n\n@Aldous: I can't promise you a victory. There is nothing in that square a sword is for.\n\n@Aldous: But no one faces this alone. Least of all you. I have had that one in hand for a very long time, and I should like, if it's all the same, to see it through."
     },
+    "remembers": [
+      {
+        "when": "flags.war_fenn_saved == true",
+        "after": "The whetstone goes on.",
+        "text": "@Aldous: You carried a pikeman on your back while I carried a bedsheet. I think of it more than of any charge I was ever in. He has a daughter. She is called Turnip, at home. He assures me it is affectionate."
+      },
+      {
+        "when": "flags.lore_ward_used_in_battle == true",
+        "after": "He tests the edge",
+        "text": "There is a mark on the blade near the hilt, a white fern that will not polish out. It is your frost, from the barn at Aske.\n\n@Aldous: I leave it. I like to be reminded that I was once rescued by something I could not explain."
+      }
+    ],
     "choices": [
       {
         "id": "demon_aldous_stand",
@@ -373,6 +397,18 @@
     "arcId": "arc8_demon_lord",
     "illustrationId": null,
     "narrative": "@Dagna: Two hundred and four. Two hundred and five. Harl, stand still, you've been counted twice and you're not worth it.\n\nRidge-Warden Dagna Holt is doing a Tally in a tithe barn at the end of the world, because it is the day for it. She has the great book open on a hay-bale and the green cloak-pin in her empty sleeve.\n\nLowfold is here. All of it. They walked down off Skell Ridge behind their sheep, and the sheep are outside in the lee of the wall, and it is the only livestock in the camp nobody has suggested eating.\n\nA tall girl in a man's coat, patched at both elbows, is at the far side of the fire with a small boy asleep across her knees. She looks up. She does not get up; she cannot, without waking him. She simply looks at you, and her whole face says: _you, here, of course._\n\n@Wren: We brought the book. Every name counted in Lowfold since the first wall. Dagna says the one in there's losing pages.\n\n@Wren: Ours isn't. I've looked. I think it's because we say it. Every year, every name, out loud, in the yard, whether anybody wants to or not.\n\n@Dagna: Two hundred and nine. Counted.\n\nShe shuts the book and regards you over it.\n\n@Dagna: Well. You've the look of somebody who's found out what a count is for. Took you long enough. Sit down, you make the place untidy.",
+    "remembers": [
+      {
+        "when": "flags.dragon_pip_forgave == true",
+        "after": "A tall girl in a man",
+        "text": "The boy comes round the fire and pats your knee, twice, with the scarred hand.\n\n@Pip: Are you still being daft about it?\n\nYou say that you are, a bit.\n\n@Pip: Well, stop it. I'm nine."
+      },
+      {
+        "when": "flags.dragon_tally_attended == true",
+        "after": "She shuts the book",
+        "text": "@Dagna: You're in it. Since you stood in the yard that day. One soul, no sheep. I've had to give you a page to yourself, and it plays merry hell with my columns."
+      }
+    ],
     "choices": [
       {
         "id": "demon_lowfold_ask",
@@ -456,6 +492,13 @@
     "arcId": "arc8_demon_lord",
     "illustrationId": null,
     "narrative": "At the east end of the barn somebody has stretched a wagon tilt between two posts, and under it is a door laid across two barrels. It smells of vinegar and hot iron. There is a line, and nobody in it is being asked for a chit.\n\nOrin Vasse does not look up.\n\n@Orin: Forty-one. Forty-two with the one by the fire who thinks I have not seen him. You. Are you hurt? Do not answer, I can see. Sit.\n\nThere is no crown mark anywhere on him. Legion men and crown men lie side by side on his floor, and a bearer with a white band goes between them with a bucket.\n\nWhen the line is done he takes out his book. You know the cover: a tally, in fives, a great many fives.\n\n@Orin: I never told you what these were. Each stroke is a person I treated who could not be written down. Deserters. The Reach. A fever that resolved. A name in my book would have hanged them, so I kept none, and I was proud of the precaution.\n\nHe turns the cover to the lantern. The fives nearest the spine are faint. Some are only a dent in the leather where a stroke used to be.\n\n@Orin: A hundred and thirty-one, at the Lathe. I make it a hundred and nineteen tonight. That thing takes what is not kept, and I have kept them nowhere. I hid them so well from the provost that I have hidden them from everyone.\n\nHis face does nothing whatever. It is how he says the worst thing he knows.\n\n@Orin: I can save a man from a rope. I do not know the treatment for this.",
+    "remembers": [
+      {
+        "when": "flags.war_orin_inquiry_known == true",
+        "after": "@Orin: I never told you",
+        "text": "@Orin: They did hold the inquiry. I said that I treated what was put on the door. They asked me nine times, and I said it nine times. In the end the clerk stopped writing it down, and asked me to look at his foot."
+      }
+    ],
     "choices": [
       {
         "id": "demon_orin_love",
@@ -518,6 +561,13 @@
     "arcId": "arc8_demon_lord",
     "illustrationId": null,
     "narrative": "Yeva Solt and Petra Voss are bent over the same map from opposite sides of the same barrel, and they are being very civil.\n\n@Yeva: The east bell-line is intact as far as Cray. That's eleven towers.\n\n@Petra: Nine. Two of yours are guild towers, and the guild's keys are with me.\n\n@Yeva: Then eleven, with your keys.\n\n@Petra: I didn't say you couldn't have them.\n\nThey see you at the same moment, and both straighten. For an instant they look like what they were on the Salt Road: two women who each believe the other nearly ruined everything. Each of them is perhaps a quarter right.\n\n@Yeva: The bell codes. You remember. Three and two for a closed road, long peal for fever. The carrier families have rung news down that road for two hundred years. A message leaves the coast at dawn, it's in the hills by dark.\n\n@Petra: She wants to ring the Chronicle.\n\n@Yeva: I want every tower between here and the sea to take up whatever name is being read at that door, and pass it on. So it isn't a few hundred people saying them in one square. So it's the whole road.\n\n@Petra: It's an absurd idea. It needs every ringer on the line to stay at a rope through whatever comes. For an hour, perhaps more.\n\nShe unhooks a ring of keys from her belt and puts it on the map, between them.\n\n@Petra: I've already sent riders.",
+    "remembers": [
+      {
+        "when": "flags.settled_salt_road == true",
+        "after": "They see you at the same moment",
+        "text": "You came late to the Salt Road. It had all been settled by then, by somebody else with a pack.\n\n@Petra: You've the same look they had. As if you were about to go.\n\n@Yeva: They did go. It was afterwards that we noticed what they had done."
+      }
+    ],
     "choices": [
       {
         "id": "demon_road_both",
@@ -552,6 +602,28 @@
     "arcId": "arc8_demon_lord",
     "illustrationId": null,
     "narrative": "Relic-Keeper Sorne sits where no firelight reaches, with a plain deal box on their knees, and does not get up.\n\n@Sorne: Do you know why a temple has a door?\n\nYou have learned not to answer Sorne's questions. They are not asked in order to be answered.\n\n@Sorne: Not to keep people out. Any fool can keep people out; you build a wall. A door is for the other thing. A door is a promise that what is on the far side can be _shut away again._\n\nThe box opens. Inside, on a bed of dry moss, lies a disk of dark metal the size of your palm. It has no mark on it. It seems to weigh less the longer you look.\n\n@Sorne: When the Sun Temple fell, every faction came to me for this. They thought it was power. I let them think so. It was easier to hide a thing people wanted for the wrong reason.\n\n@Sorne: What would you say a hinge is?\n\nA thing a door turns on, you say, before you can stop yourself.\n\n@Sorne: Good. You do answer, when it matters.\n\nThey lift the disk out and hold it toward you on a flat hand.\n\n@Sorne: The Temple was never guarding the world against what is behind that door. It couldn't have. It was keeping the one part without which the door cannot be closed from this side, and teaching nine hundred years of children not to open what they could not shut.\n\n@Sorne: They forgot the lesson and kept the building. Then they lost the building. Here is the part. Have you somewhere to put it?",
+    "remembers": [
+      {
+        "when": "flags.sun_temple_lore_known == true",
+        "after": "@Sorne: When the Sun Temple fell",
+        "text": "@Sorne: You said that you had no use for it. Do you remember? You asked for the warning, and not for the thing. I went down my stair that night and sat on the bottom step and laughed. I had waited twenty years to hear it."
+      },
+      {
+        "when": "flags.schism_not_mine == true",
+        "after": "They lift the disk out",
+        "text": "@Sorne: Once I asked whether you wanted to know, and you said that it was not yours. And I said, what if a day came when it was? You said that then you would ask.\n\nTheir hand is shaking.\n\n@Sorne: Well? Would you ask? I have walked such a long way to hear it.\n\nYou ask."
+      },
+      {
+        "when": "flags.schism_saw_disk == true",
+        "after": "The box opens.",
+        "text": "You have seen it before, on an upturned bucket in the nettles, with the two of you tying the twine with your teeth. You did not know what it was. You said so. It is the only right answer that anybody ever gave."
+      },
+      {
+        "when": "flags.settled_sun_temple == true",
+        "after": "@Sorne: Good. You do answer",
+        "text": "@Sorne: You came to that ground when the quarrel was over. Does it trouble you, to be handed something by people whose worst day you missed? It should not. Somebody always has to be the one who comes after."
+      }
+    ],
     "choices": [
       {
         "id": "demon_relic_continue",
@@ -681,6 +753,13 @@
     "arcId": "arc8_demon_lord",
     "illustrationId": null,
     "narrative": "There is an hour left before the grey. You are made to lie down. Iska is firm about it: she has a line on her list that says _reader, 1 hr,_ and she stands over you until it can be ticked.\n\nYou do not sleep. But you are warm, and someone has put half a loaf by your head, and the murmur of the barn goes over you like water over a stone.\n\nNear morning Tilde comes and sits by you with the book in her lap.\n\n@Tilde: I've been looking at how they're written. The old entries. There's the name, and the year, and then there's always one line. Just one. _Held the ford at Cray. Was kind to horses. Ruled through fear, not law._\n\n@Tilde: I think the clerks chose. I think somebody a long time ago sat with a pen and decided what each person was _for._\n\nShe turns to the last written page. Below the final entry there is a ruled line, empty.\n\n@Tilde: I don't want to choose yours. I don't know you well enough, and I think I'd get it wrong, and then that's what you'd be for a thousand years.\n\nShe holds out the pen, the wrong way round, feather first, the way a child offers a knife.\n\n@Tilde: You don't have to. It's only that you might not get to, after.",
+    "remembers": [
+      {
+        "when": "flags.settled_dragon == true",
+        "after": "You do not sleep.",
+        "text": "Somebody is humming, over among the sheep. It is a low thing, with hardly any tune. A shepherd tells you that her gran had it from the ridge. You only ever walked past that ridge, when the hills were green and it was over. You are glad that somebody stopped."
+      }
+    ],
     "choices": [
       {
         "id": "demon_epitaph_stood",
@@ -748,6 +827,29 @@
     "narrativeVariants": {
       "flags.demon_ally_any == false": "You go back at first light, with the Chronicle on a cart.\n\nYou had not looked for company. There was nobody at those fires who owed you a mile. You made this road by yourself, mostly; you were always just leaving somewhere.\n\nYou come out of the barn and the whole camp is standing in the road.\n\n@Iska: I told them it was volunteers. I've a line here that says _rear party, 40, to hold the ford,_ and I can't get one soul to be it.\n\nThey do not know you. They are coming anyway. Carters and coopers, children on shoulders, the man with the goose, all walking west into the place everyone else has fled, saying their names as they go.\n\nNot for you. You understand that. For the book on the cart. It is a strange comfort, and it is a real one: you never gathered these people, and here they are, because the thing you are doing is worth doing whoever does it.\n\nThe gap is the width of a doorway now. The Capital leans toward it. The Legion is still kneeling; the column goes down the long street between ten thousand bowed backs.\n\nThen the square, and the cart stops, and there is nothing left between you and it but forty yards of paving."
     },
+    "remembers": [
+      {
+        "when": "flags.demon_ember_direction == true",
+        "after": [
+          "It is wider.",
+          "The gap is the width"
+        ],
+        "text": "The ember at your throat is warm. It pulled you once before, out of a city and on to the Salt Road, and you never knew what it was pointing at. It is pointing now. It has only ever had one direction."
+      },
+      {
+        "when": "flags.demon_saw_name_hold == true",
+        "after": "No. One turns.",
+        "text": "Davin. He whittled spoons, and the bowls split, and their mother kept a drawer of them. You knelt and asked, and it came back to him. He is still saying it. It has held all night, in the worst place in the world, one name about the size of a spoon."
+      },
+      {
+        "when": "flags.settled_plague == true",
+        "after": [
+          "So the last of the realm",
+          "They do not know you."
+        ],
+        "text": "A boy with a slate walks near you, beside another boy with a barrow. They are from the Reaches. They tell you about someone who carried water there, in the bad time. It was not you. They describe the pack, and the boots. You walk a little straighter."
+      }
+    ],
     "choices": [
       {
         "id": "demon_walk_last",

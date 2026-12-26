@@ -191,6 +191,13 @@
     "narrativeVariants": {
       "flags.toll_response == 'dwarf_exposed'": "Auditor Cassin Hollis does not look up until he has finished the column. He is here to audit the gate, he says, not to defend it. Then he turns the ledger round so you can see.\n\n@Cassin: The great houses compound. One sum a year, paid at the Capital, on paper. A small carrier pays by the axle, at every gate, in coin. There are seven gates between the coast and the hills.\n\nHis finger moves down the page.\n\n@Cassin: Nine silver, two axles, seven gates. A hundred and twenty-six silver a journey. A load of seed grain clears a hundred and thirty-two in a good week. This is not a good week.\n\n@Cassin: And the coin goes north to pay garrisons, and does not come back down. So the guild pays its people in paper, and the gate may not take paper. Each gate is assessed a sum by the quarter. Whatever the clerk fails to collect, the clerk owes.\n\nHe closes the ledger and squares it to the table's edge. Then he looks at you properly for the first time.\n\n@Cassin: You turned over the hundredweight this afternoon. I have it here.\n\nIt is under the table in a sack. He has had the plug out. The wood was painted to match the iron, carefully, by somebody with time on their hands.\n\n@Cassin: Capital-stamped. Cast light, issued light, and signed for every quarter by a clerk with no scale to check it on. So somebody is stealing after all. Only not on this road, and not in any coin I can count from here. I have written to say so. I expect to be noted."
     },
+    "remembers": [
+      {
+        "when": "flags.lore_burned_mill_known == true",
+        "after": "He closes the ledger",
+        "text": "You tell him about a mill, burned at night, over a baron's new fee. He writes the baron's name down, small, in the margin.\n\n@Cassin: That is not in my book. That is what troubles me about my book."
+      }
+    ],
     "choices": [
       {
         "id": "levy_who_set_it",
@@ -689,6 +696,13 @@
     "arcId": "arc1_salt_road_rebellion",
     "illustrationId": null,
     "narrative": "Thursday. The petition is received. That is the word the under-clerk uses on the levy-house step: _received_. He takes four hundred names, lays them in a deal box, and shuts the lid.\n\nBy noon the Row is full from wall to wall. It is not a mob. Carriers stand as they queue, in order of arrival, and somehow that is worse. Yeva Solt gets up on the mounting block.\n\n@Yeva: A hearing! Under chapter two! We ask for nothing that is not written!\n\nOn the step Reyes has the statute book open, and nine guards in a line that does not reach both walls. Farrant is at the upper window, not hiding, with one hand flat on the glass.\n\nThe Captain-Reeve came in the night. Osgar Vell is grey and upright, and has brought forty garrison lads who have never held a street. He looks over the crowd as a man looks over a kit inspection.\n\n@Vell: Bailiff. Why are these people still here? You, in front, stand up straight. Somebody tell that woman to come down before she falls.\n\nAt the back Petra Voss has her arms folded and is counting. Pikes, then heads, then pikes again. Up in the tower Marit Kirren is at the slit window, with her hands on nothing yet.\n\nNobody has thrown anything. There is still a minute in which words would matter. You can feel it, the way you feel for the tread of a stair in the dark.",
+    "remembers": [
+      {
+        "when": "flags.event1_knows_forgery == true",
+        "after": "Thursday. The petition",
+        "text": "Four hundred names, and you know that one of them belongs to a man who died of fever before he could sign. Dessa is by the wall. She is watching the box, not the clerk. If he opens it, he will read that name first."
+      }
+    ],
     "choices": [
       {
         "id": "broker_unrest",
@@ -1524,6 +1538,13 @@
     "narrativeVariants": {
       "flags.rebellion_courier_reported == true": "Chapter nine, clause six. It has been there all along.\n\n_Save where the ringer hold the rope by right of inheritance older than the grant of toll; in which case, forfeiture of the rope, and of the ringing, for the term of her life._\n\nReyes reads it out at noon, at the gate, where the other thing was to have been. His mouth makes hard work of it. He reads every word.\n\nThey take the tower key from Marit's neck. An under-clerk is sent to do it. He cannot manage the knot, and she undoes it for him.\n\n@Marit: They've left me my neck and taken what I used it for. That's the Crown all over. Very fair.\n\nShe does not weep. She puts her curled hands into her apron, where nobody need look at them.\n\nClause six does not reach chapter six. Dessa Kirren is not hanged, for the Captain-Reeve will not hang a girl on the same morning he has spared her grandmother. She is bound a year to the gate-house, to carry the Crown's letters on the road she carried the guild's. She comes out limping and goes straight to Marit. Over the old woman's shoulder she looks at you.\n\nThe key goes to Tamsin, since there must be a ringer and she has no inheritance to forfeit. She holds it as you would hold something hot.\n\n@Vell: I would have hanged her. I want that understood. I would have done it, and slept. I am not sorry to be spared.\n\nReyes paints paste over the last sheet and lays a clean one on top. Then he looks at you, as far as the swelling allows.\n\n@Reyes: Nobody had asked me to read that far."
     },
+    "remembers": [
+      {
+        "when": "flags.event1_marit_vow == true",
+        "after": "@Marit: They",
+        "text": "She finds you in the crowd. She had it all arranged, that night in the tower. It was to be her neck and not the girl's. She looks almost cross. She will have to go on living now, and she had not planned for it."
+      }
+    ],
     "choices": [
       {
         "id": "commuted_marit",
@@ -1569,6 +1590,13 @@
     "narrativeVariants": {
       "flags.rebellion_courier_reported == true": "They do it at noon, at the gate, from the lamp-iron that holds the rate board.\n\nMarit Kirren walks from the gate-house on her own feet, in her good coat. She stops at the way-house door. The two guards let her. She looks in, to see that the fire is banked.\n\nUnder the arch she takes the key from her neck and puts it over Tamsin's head.\n\n@Marit: Three, girl. Not three and two. Only three. You'll have to do it with your hand. I've broke the rope.\n\n@Tamsin: I can't.\n\n@Marit: You can. You'd ring through your own funeral, you would. Ring through mine.\n\nReyes reads the sentence. He reads all of it. When he comes to her name he stops, and for a moment you think something. Then he goes on, because the page is the same for everyone.\n\nIt is crown rope, new, and still stiff.\n\nVell stands to attention through the whole of it with his hat off. It is the one courtesy he has, and he gives it entire.\n\nThen they bring Dessa. She is seventeen. She cannot walk it without help, and she will not take the guard's arm, so it is slow.\n\n@Dessa: I held the pen. Same as the others. Put that.\n\nShe looks for you, and finds you. Then she looks at the tower instead, and keeps looking at it.\n\nAfterwards, from the tower: three. Flat and small, struck with the heel of a hand on cold bronze. You would not hear it at the next tower. Every carrier on the Row hears it. They have their caps off already.\n\nFarrant has sat at his table through it, as he was told. When it is done he gets up, without leave, and goes across to the way-house, and banks the fire."
     },
+    "remembers": [
+      {
+        "when": "flags.event1_marit_vow == true",
+        "after": "Under the arch",
+        "text": "Mine has had its use, she told you, up there by the south slit. She asked you not to tell them, and you did not. You are the only one in the yard who is not surprised, and it is a dreadful thing to be."
+      }
+    ],
     "choices": [
       {
         "id": "gallows_stand",
@@ -1677,6 +1705,17 @@
       "flags.rebellion_salt_road_outcome == 'concessions_won'": "On the north road a crown messenger passes you at a hard canter, with a signed paper in his cuff. Four silver till spring, and one line about carters and the defense of roads that somebody in a warm room is going to read twice.\n\nBehind you the gate stands where it stood. The crown banner is still on it. Under the banner a toll-clerk is holding a slip of guild scrip up to the light, and a carrier is waiting, not patiently, for his receipt.\n\nAhead, the Northern Reach will hear that House Aldric was made to bargain on its own road, and by whom.\n\nBehind you, very faint, somebody is hitting a bell with something that is not a rope. It is not a code. It is not anything. It is only a sound made by people who will not leave a bell alone.",
       "flags.rebellion_salt_road_outcome == 'regime_change'": "On the north road a crown messenger passes you at a hard canter. He carries the Captain-Reeve's surrender, in Petra Voss's neat hand, and a folded banner that was not let touch the ground.\n\nBehind you the guild-council's flag hangs over the arch, still creased from the box it came in. Under it nine people are trying to agree what an axle costs. They have found out already that it costs something.\n\nAhead, the Northern Reach will hear that House Aldric lost a road without losing a war.\n\nBehind you, very faint, somebody is hitting a bell with something that is not a rope. It is not a code. It is not anything. It is only a sound made by people who will not leave a bell alone."
     },
+    "remembers": [
+      {
+        "when": "flags.event1_coalgate_advice == true",
+        "after": [
+          "The gate behind you",
+          "Behind you the gate stands",
+          "Behind you the guild-council"
+        ],
+        "text": "The chestnut man is packing up his brazier. Three ways, he had said, for a silver bit, and you have now seen which. He gives you a last hot one for nothing.\n\n@Coalgate: Told you. It's never the way that costs least."
+      }
+    ],
     "choices": [
       {
         "id": "rebellion_to_royal_route",

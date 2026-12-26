@@ -1314,6 +1314,13 @@
       "flags.heart_vesper == true": "It starts, as these things do, with a remark about a stew.\n\nMira Talbot has been at the inn's hearth since noon with a pot of mutton and barley. The cook has a fever, and somebody has to. Besides, she says, she has seen what passes for food on that road, and you look thin. At four Rhosyn Vale comes in with a brace of wood-pigeons, sniffs the pot, and remarks to nobody that some people boil things because they're frightened of fire.\n\nBy five there are two suppers going. Mira's, in the pot, slow, smelling of thyme and patience. Rhosyn's, on a griddle she is heating with her bare hand, fast, smelling of char and pride, and of one pigeon that has gone up entirely and is being denied.\n\nBy six the whole inn is watching. Sister Vesper Ashdown sits in the corner with a book held four inches from her spectacles, and has not turned a page in an hour.\n\n@Mira: You'll have to do it, then.\n\n@Rhosyn: Yes. You. Go on. Taste. Be honest. I want honesty. Unless it's for her.",
       "flags.heart_corenna == true": "It starts, as these things do, with a remark about a stew.\n\nMira Talbot has been at the inn's hearth since noon with a pot of mutton and barley. The cook has a fever, and somebody has to. Besides, she says, she has seen what passes for food on that road, and you look thin. At four Rhosyn Vale comes in with a brace of wood-pigeons, sniffs the pot, and remarks to nobody that some people boil things because they're frightened of fire.\n\nBy five there are two suppers going. Mira's, in the pot, slow, smelling of thyme and patience. Rhosyn's, on a griddle she is heating with her bare hand, fast, smelling of char and pride, and of one pigeon that has gone up entirely and is being denied.\n\nBy six the whole inn is watching. Corenna Marrow, who has never cooked anything in her life, is drawing up a scoring card at the end of the table, with a ruler.\n\n@Mira: You'll have to do it, then.\n\n@Rhosyn: Yes. You. Go on. Taste. Be honest. I want honesty. Unless it's for her."
     },
+    "remembers": [
+      {
+        "when": "flags.harem == 'household'",
+        "after": "By six the whole inn",
+        "text": "There are bowls on the table already. Mira put them out before the shouting started. She has counted past four. She has not looked at the number, or said anything about it, and one of them is chipped, and it is yours."
+      }
+    ],
     "choices": [
       {
         "id": "kitchen_mira",

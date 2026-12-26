@@ -346,6 +346,13 @@
       "regard.old_ferrick >= 3": "A cart loaded with more goods than should physically fit sits pulled off at the square's edge. A wiry old man perches on the tailgate, watching you approach with the frank appraisal of someone doing math.\n\n@Ferrick: Ferrick. Old Ferrick, to anyone who's bought from me twice. That's a few days of dust on you. Costs nothing to look. Costs a story or a coin to leave with something.\n\nHe pats the tailgate beside him. _Everything on this cart has a price. Some of it isn't coin._\n\nHe squints, as if you were a coin he half recognised.\n\n@Ferrick: You put me in mind of a customer. {last_hero}. Paid in coin and in stories, and both of them good. I'd a soft spot. Cost me nothing, which is the best kind of soft spot to have.",
       "regard.old_ferrick <= -3": "A cart loaded with more goods than should physically fit sits pulled off at the square's edge. A wiry old man perches on the tailgate, watching you approach with the frank appraisal of someone doing math.\n\n@Ferrick: Ferrick. Old Ferrick, to anyone who's bought from me twice. That's a few days of dust on you. Costs nothing to look. Costs a story or a coin to leave with something.\n\nHe pats the tailgate beside him. _Everything on this cart has a price. Some of it isn't coin._\n\n@Ferrick: Last one who looked at my cart like that was called {last_hero}. Still owes me, wherever they are. Lying {last_grave}, I heard. I'm not one to dig, but I do think about it."
     },
+    "remembers": [
+      {
+        "when": "flags.village_gossip_known == true",
+        "after": "@Ferrick: Ferrick.",
+        "text": "The old women at the well told you about him. He is honest about the goods, they said, and never about the weather. Count your fingers, and buy the soap."
+      }
+    ],
     "choices": [
       {
         "id": "ferrick_buy",
@@ -551,6 +558,13 @@
       "regard.the_tollkeeper <= -3": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out – dressed too well for a bandit, speaking too formally to be anything else.\n\n@Tollkeeper: You are, I regret to inform you, standing upon a toll road. Passage is ten silver. Refusal is also an option, of course. Every option is an option, until it isn't.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day.\n\n@Tollkeeper: The last person to look at me the way you are looking at me was {last_hero}. I attended the funeral. Not from grief. I wished to be certain.\n\nThe large man on the stump moves the cudgel to his other knee.",
       "origin.royal == true": "The treeline the travelers mentioned narrows the road ahead into something a person could block without much effort. Sure enough, a figure steps out – and something in his expression shifts the moment he sees your bearing, recognition curdling into something colder.\n\n@Tollkeeper: House Aldric. Of course. I once collected taxes in your father's name, you know, before your father's court decided my methods were beneath the crown's dignity. How amusing, to collect from you instead now. Passage is ten silver. Or something more interesting than silver, given who you are.\n\nBehind him, on a stump by the verge, sits a very large man with a cudgel across his knees, watching the pair of you with the patience of somebody paid by the day."
     },
+    "remembers": [
+      {
+        "when": "flags.toll_forewarned == true",
+        "after": "Behind him, on a stump",
+        "text": "It is all just as the carter said. The ten silver. The sigh, ever so sorry. The big lad on the stump. It is easier to be frightened of a thing that you have not had described to you."
+      }
+    ],
     "choices": [
       {
         "id": "toll_pay_token",
@@ -712,6 +726,13 @@
     "sceneId": "wanderer_toll_backed_off",
     "illustrationId": null,
     "narrative": "A furlong back down the road, out of sight of the trees, you stop and take stock. You still need to be on the far side of that toll. He knows it. You know he knows it.\n\nThere is a stream here, running west through the alders toward a ford the carts stopped using when the road was made. It looks cold. It looks long.",
+    "remembers": [
+      {
+        "when": "flags.toll_avoid_planned == true",
+        "after": "There is a stream here",
+        "text": "And there is the gorse, on the far bank, and a thread of bare earth going into it: the shepherd's widow's sheep track. She did say to mind your boots."
+      }
+    ],
     "choices": [
       {
         "id": "toll_backed_pay",

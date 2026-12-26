@@ -158,12 +158,17 @@ class GameController extends ChangeNotifier {
   String get _resolvedCurrentNarrative {
     final scene = currentScene;
     if (scene == null) return '';
+    var told = scene.narrative;
     for (final entry in scene.narrativeVariants.entries) {
       if (_evaluator.evaluate(entry.key)) {
-        return LegacyEngine.fill(entry.value, world);
+        told = entry.value;
+        break;
       }
     }
-    return LegacyEngine.fill(scene.narrative, world);
+    for (final m in scene.remembers) {
+      if (_evaluator.evaluate(m.when)) told = m.into(told);
+    }
+    return LegacyEngine.fill(told, world);
   }
 
   /// Choices filtered down to only the ones whose condition currently

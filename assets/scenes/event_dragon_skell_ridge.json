@@ -13,6 +13,18 @@
       "legacy.heroes >= 1": "The wool road climbs for two days before the Hollow Reaches, and on the second morning it smells wrong. Not woodsmoke. Something fattier, like a lamp left burning in a shut room.\n\nA girl of perhaps sixteen is driving sheep down the hill toward you. She has a crook too long for her and a dog that keeps looking back the way they came. You count the flock without meaning to. Eleven. Several are scorched along the spine, the fleece crisped to black curls that break off when they shoulder each other.\n\nShe is counting too, under her breath, in the old shepherds' count.\n\n@Girl: Yan, tan, tethera, methera, pip. Sethera, lethera, hovera, dovera, dick. Yan-a-dick.\n\nShe reaches eleven and starts again, as if the number might be kinder the second time.\n\nWhen she has finished counting she looks you over, from the boots up.\n\n@Girl: You've the look of the last one. {last_hero}. Came up here to sort the ridge out, the last time it burned. We still count them, some evenings, in with the sheep. Yan-a-dick and one stranger.",
       "flags.lore_dragon_rumor_known == true": "The wool road climbs for two days before the Hollow Reaches, and on the second morning it smells wrong. Not woodsmoke. Something fattier, like a lamp left burning in a shut room.\n\nYou heard a name for this once, from a traveler at a fire who was pleased with himself for knowing it. Skell Ridge. Two shepherds who were not shepherding anything anymore. You kept the name the way you keep a stone in a pocket, and here is the hill it belongs to.\n\nA girl of perhaps sixteen is driving sheep down toward you. Eleven of them, several scorched along the spine. She is counting under her breath in the old shepherds' count.\n\n@Girl: Yan, tan, tethera, methera, pip. Sethera, lethera, hovera, dovera, dick. Yan-a-dick.\n\nShe reaches eleven and starts again, as if the number might be kinder the second time."
     },
+    "remembers": [
+      {
+        "when": "flags.war_dragon_marked == true",
+        "after": "The wool road climbs",
+        "text": "South and west, the dragon went, that night, over the burning trees. It never hurried. You marked the line of it. It passes over this hill."
+      },
+      {
+        "when": "flags.war_high_forests_burned == true",
+        "after": "The wool road climbs",
+        "text": "You know that smell. You carried water to people who smelled of it, all one night, while the high forests went. Something else lived up there. You had not thought, until now, to ask where it would go."
+      }
+    ],
     "redirects": {
       "legacy.dragon_of_skell_outcome == true": "dragon_settled"
     },
@@ -981,6 +993,13 @@
     "arcId": "arc_dragon_skell_ridge",
     "illustrationId": null,
     "narrative": "You meet the Gilt Lances at the third wall, coming up.\n\nThey have the last ballista on a sledge, forty riders dismounted and hauling, and Karr at the front with a coil of rope over her shoulder like any of them.\n\n@Karr: You look like you've been up a chimney. Well?\n\nYou tell her what you have: a nest in the old casting-floor, two eggs gone cold, and a dragon that came home early.\n\nShe goes still.\n\n@Karr: Two. Cold. You're sure of the number.\n\nYou are sure. Something crosses her face and is put away, quickly, the way a card is put back in a hand. She turns and looks down the hill at Lowfold, small and smoking in its valley, and at the stone stable on the edge of it.\n\n@Karr: Then she won't sleep tonight. She'll come down. All right. Change of plan. We don't take the engine up. We set it in the village and we let her come to it.\n\n@Wren: You're using Lowfold for bait.\n\n@Karr: Girl, Lowfold's been bait for six weeks. I'm only the first one to put a hook in it.\n\nShe has decided. Whatever she knows that you do not, she has put it away, and you come down the mountain behind a siege engine with a question you never learned how to ask.",
+    "remembers": [
+      {
+        "when": "flags.dragon_ballista_lost == true",
+        "after": "They have the last ballista",
+        "text": "Ruddock is hauling one-handed, with the wrist that you held for the surgeon strapped across his chest. He nods to you. He is grey with it. Nobody has told him that he may stop, and he would not have listened."
+      }
+    ],
     "choices": [
       {
         "id": "dragon_blind_warn",
@@ -1093,6 +1112,13 @@
     "arcId": "arc_dragon_skell_ridge",
     "illustrationId": null,
     "narrative": "You find her at the stone stable, alone, sitting on the wagon's tailboard with her hand flat on the canvas.\n\nYou do not accuse her. You tell her what is on the casting-floor. Two cold, one cracked. A third hollow scraped down to slag. Sheep's fleeces carried up the mountain one at a time and trodden into a bed.\n\nThen you say: a mated pair, on the Carrow contract. The Guild told you one beast.\n\n@Karr: Don't.\n\n@Karr: The factor came to me with it. Not the other way. He had a buyer at court, some lady with a cold voice, who wanted a live one. He said: take the egg first, then take the contract to kill the mother, and be paid twice. He said it was only arithmetic.\n\nShe laughs, once, badly.\n\n@Karr: I told myself it was the vineyard. But I've been sat here an hour with my hand on this thing, and it _moves_, did you know that? When she's close. It turns over in there, toward her.\n\nShe takes her hand off the canvas and looks at the palm as if it had been burned again.\n\n@Karr: I had a pair of wyverns kill forty-one of mine because somebody lied about what they were to each other. And then I went and did this.\n\nShe unlashes the canvas herself.",
+    "remembers": [
+      {
+        "when": "flags.dragon_karr_doubts == true",
+        "after": "@Karr: Don",
+        "text": "@Karr: You asked me that at the fire. What are they telling you now, you said. I whittled that peg down to a toothpick. I knew. I think I knew before you had finished the question."
+      }
+    ],
     "choices": [
       {
         "id": "dragon_yields_take",
@@ -1423,6 +1449,13 @@
     "narrativeVariants": {
       "flags.dragon_egg_in_hand == true": "She leaves the way a tenant leaves who has been turned out: slowly, and looking back.\n\nShe circles Lowfold once, high up. You can hear her, a thin worn sound falling from a long way off. And against your chest, in the sling, the egg turns and turns and knocks, answering, and you stand in the yard with your arms round it, having driven off the one creature in the world it was calling for.\n\nShe swings north, toward the peaks where the war burned the forests last year, and dwindles, and is gone. The knocking goes on a little longer. Then it stops.\n\nThe village comes up out of its cellars. Somebody laughs. Somebody cries. It is over, and nobody else died, and you did that.\n\nBrother Quill finds you standing where you were.\n\n@Quill: It will need heat. Constant, dry, like a hearthstone. A baker's oven, banked. I can keep it alive, I think. I don't know for what.\n\nHe takes it from you as gently as if it were glass.\n\n@Quill: She'll come back for it. Not this year. But they don't forget. Somebody will be standing here in thirty years asking why it's happening again, and I should like, this time, for there to be an answer written down."
     },
+    "remembers": [
+      {
+        "when": "flags.dragon_forge_cold == true",
+        "after": "It is over. Nobody else died.",
+        "text": "Your hands are black to the wrist from the sluice-rings. You put out a fire that had burned since the dwarves left. It was the only warm floor she had. You did it, and it worked, and you would do it again. You wash them twice at the pump."
+      }
+    ],
     "choices": [
       {
         "id": "dragon_fled_on_egg",
@@ -1539,6 +1572,17 @@
       "flags.dragon_of_skell_outcome == 'bound'": "You leave Lowfold on a morning of hard frost. They are already re-thatching.\n\nWren walks you to the second wall. The dog comes too. She has her father's coat on, with the sleeves turned back twice.\n\n@Wren: Quill's copying your stones. All three, every line. He's going to have it cut over the Tally door in our own letters, so the next ones can read it. He cried a bit. Don't tell him I said.\n\nShe leans on the wall and looks up. On the crown of the ridge a thread of pale vapour rises straight into the cold, as from a chimney.\n\n@Wren: She flew over the folds last night, low, the whole length of the valley, and never touched a thing. The warden says she was beating the bounds. Like a parson does.\n\nA pause.\n\n@Wren: You said words at her and she said them back. My da never got to know she could be spoken to. Nobody did. I'm going to make sure Pip knows it before he knows his letters.\n\nShe puts a twist of raw wool in your hand, greasy and grey, tied with a red thread.\n\n@Wren: So you can count. If you forget how.\n\nYan, tan, tethera. You are a mile down the wool road before you realise you have been saying it under your breath.",
       "flags.dragon_of_skell_outcome == 'slain'": "You leave Lowfold on a morning of hard frost. They are already re-thatching.\n\nThe Guild's men came for the carcass with saws and salt-barrels. The hide alone will pay for the contract twice over. Dagna Holt made them leave the skull. It sits on the Tally tower now, facing the ridge, and the crows will not go near it.\n\nWren walks you to the second wall. She has her father's coat on, with the sleeves turned back twice.\n\n@Wren: I thought I'd feel it. When she went down. I thought there'd be something for Da in it.\n\nShe leans on the wall.\n\n@Wren: There was for about as long as it took her to cross the yard. Then I saw where she was going.\n\nShe does not say whether you were right. She is sixteen, and three days ago she would have given anything for that dragon dead, and she has not finished learning what she feels about having got it.\n\n@Wren: The hill's safe. I can take the eleven up in spring. That's real. I'm not saying it isn't.\n\nShe puts a twist of raw wool in your hand, greasy and grey, tied with a red thread.\n\n@Wren: So you can count. If you forget how.\n\nYan, tan, tethera. You are a mile down the wool road before you realise you have been saying it under your breath."
     },
+    "remembers": [
+      {
+        "when": "flags.dragon_dagna_confessed == true",
+        "after": [
+          "@Wren: Tally's in five weeks.",
+          "@Wren: The hill's safe.",
+          "She leans on the wall and looks up."
+        ],
+        "text": "@Wren: The warden told us, you know. What she did when she was nineteen, with the mattock. She told all of us, in the yard, in her Tally voice. She said you had asked her, so she had got it out once already, and the second time was easier."
+      }
+    ],
     "choices": [
       {
         "id": "dragon_farewell_keep",

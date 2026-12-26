@@ -516,6 +516,13 @@
     "arcId": "through_their_eyes",
     "viewpoint": "You",
     "narrative": "You pass the inn at Withy End on your way out. The barrow is in the yard. Somebody has oiled the wheel.\n\nThrough the window you can see the boy. He is asleep with his head on the table and his mouth open. There is a blanket on him. It has fallen off one shoulder. As you watch, Tob comes and puts it back.\n\nHe sees you at the glass. He writes on his slate, and holds it up.\n\n@Tob: 14 HOURS SO FAR.\n\nYou had walked past that boy with his barrow every day. You had thought, how brave he is. You had not thought to ask him if he was all right.\n\nWhat will you take with you from the Reaches?",
+    "remembers": [
+      {
+        "when": "flags.plague_fen_goods_known == true",
+        "after": "You had walked past",
+        "text": "There is a knife on the table by his hand. It was Jed Carse's. He had meant to sell it before anybody could take it from him. There is a loaf beside it, and he has cut two slices, both thick, one for each side of the table."
+      }
+    ],
     "choices": [
       {
         "id": "eyes_plague_you_1",

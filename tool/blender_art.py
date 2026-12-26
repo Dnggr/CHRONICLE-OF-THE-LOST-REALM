@@ -22,7 +22,7 @@ def reset(seed):
     s.render.engine = 'CYCLES'
     s.cycles.device = 'CPU'
     # A picture shrunk to 240x135 (SKY=1) has no use for fine grain.
-    s.cycles.samples = 24 if KEEP_SKY else 64
+    s.cycles.samples = int(__import__('os').environ.get('SAMPLES', 24)) if KEEP_SKY else 64
     s.render.threads_mode = 'AUTO'
     s.cycles.use_denoising = True
     s.render.resolution_x, s.render.resolution_y = (480, 270) if KEEP_SKY else (768, 432)
@@ -7677,6 +7677,11 @@ def depth_pass(scene, path):
     scene.render.image_settings.color_depth = '16'
     scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
+
+
+# Every other page: one line each in tool/stages.txt.
+_stage = pathlib.Path(__file__).with_name('stage.py')
+exec(compile(_stage.read_text(), str(_stage), 'exec'), globals())
 
 
 for i, name in enumerate(NAMES or SETS):

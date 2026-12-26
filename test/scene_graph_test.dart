@@ -62,6 +62,24 @@ void main() {
       for (final key in (s['narrativeVariants'] as Map? ?? {}).keys) {
         if (!readable(key as String)) problems.add('$id: variant "$key"');
       }
+      // A remembered passage that cannot be read, or has lost the
+      // paragraph it follows, would vanish or land in the wrong place.
+      for (final m in s['remembers'] as List? ?? const []) {
+        if (!readable(m['when'] as String)) {
+          problems.add('$id: remembers "${m['when']}"');
+        }
+        final after = m['after'];
+        for (final opening in [
+          if (after is List) ...after else if (after != null) after
+        ]) {
+          final found = [
+            s['narrative'] as String,
+            ...(s['narrativeVariants'] as Map? ?? {}).values.cast<String>(),
+          ].any((n) =>
+              n.split('\n\n').any((p) => p.startsWith(opening as String)));
+          if (!found) problems.add('$id: nothing starts with "$opening"');
+        }
+      }
       (s['redirects'] as Map? ?? {}).forEach((key, target) {
         if (!readable(key as String)) problems.add('$id: redirect "$key"');
         if (!scenes.containsKey(target)) {

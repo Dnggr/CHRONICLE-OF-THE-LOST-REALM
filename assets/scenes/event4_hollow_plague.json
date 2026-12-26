@@ -308,6 +308,13 @@
     "sceneId": "event4_ruin",
     "illustrationId": null,
     "narrative": "The plank walk runs out from the end of the Staithe across a quarter mile of reeds. It is sound for most of its length, and then it is not, and somebody has laid a fresh board over the gap.\n\nThe old stones stand on a hump of ground hardly higher than the water. They are not a chapel. They are a low square building of blocks as long as a man, fitted without mortar and so closely that you could not get a knife between them. Whoever built it had finished and gone before there was a causeway, or a Withy End, or a word for either.\n\nAround the doorway, cut deep into the stone, are hands. Dozens of them, palm outward, the size of your own. Later people have added to them in red ochre, less skilfully. And nailed across the lintel is a board in a hand you recognise from a slate: KEEP OUT. BY ORDER OF THE ELDER. THIS MEANS YOU.\n\nThere is a pry-bar lying in the reeds by the step. Along the door-jamb, a seam of old lead has been chiselled out for the length of an arm. The cuts are bright. A month old, perhaps.\n\nInside, the upper room is dry. Its north wall is furred with something grey-green, and there are niches cut in the others, each holding a squat jar stoppered with black wax. In the middle of the floor a stair goes down into water as flat and dark as a slate.\n\nCold air is coming up that stair. It smells sweet, like pears kept too long. On the top step your lamp flame leans toward the dark, and shrinks, and turns blue at its root.",
+    "remembers": [
+      {
+        "when": "flags.plague_moss_known == true",
+        "after": "Inside, the upper room",
+        "text": "Grey-green, north-facing, stone. Nella wrote it out for you, because she cannot leave a thing half explained. A knife. Never your fingers. She underlined _never_ so hard that the nib went through."
+      }
+    ],
     "choices": [
       {
         "id": "plague_ruin_study",
@@ -495,6 +502,13 @@
     "narrativeVariants": {
       "flags.hendrik_prepared == true": "Elder Pella dies on the fourth night, between the first stroke of the ferry bell and the last.\n\nWithy End has no other bell to ring for sickness. When it stops, Dorrie finds Tob in the kitchen filling the pot for a cup his grandmother will not be drinking. He goes on filling it. In the end Dorrie drinks the tea herself, standing up, with her eyes shut.\n\nBy morning there is black cloth on the inn door, and by noon the stable is full. Yssa Coombe meets each newcomer at the lye bucket with the same eleven words.\n\nHendrik's cough turned in the night. You and Dorrie carry him across in a chair, and he apologises the whole way for the state of her handcart. There is blood on his cloth, folded so the clean side shows.\n\n@Yssa: It's the same sickness. And he's had something else on his chest since the spring, whatever he tells you about weather. The two together.\n\nShe lays two fingers on his wrist, and her face shifts, a very little.\n\n@Yssa: But he's had bark in him. Days of it. Who saw to that?\n\nHendrik points at you with his chin. She puts him on the pallet nearest the door.\n\n@Yssa: Don't make me sorry for it. Keep him upright and keep him drinking.\n\nIn the inn yard a thin, clean, bare-headed man stands on the mounting block, and forty frightened people have gone quiet to hear him.\n\n@Corvin: Ask yourselves why. It came to the Staithe first. Ask why. It came to the old before the young. Ask why. A thing with a reason can be answered, friends. The physic will not answer it. The lye will not answer it. Only you can, by asking what you have done."
     },
+    "remembers": [
+      {
+        "when": "flags.plague_pella_count_known == true",
+        "after": "Withy End has no other bell",
+        "text": "Thirteen days. She had told you nine, and asked you not to say so in front of the boy. He is standing there with the slate. He has found the small marks in the corner, among the reed-cutting. He is counting them."
+      }
+    ],
     "choices": [
       {
         "id": "plague_watch_corvin",
@@ -707,6 +721,13 @@
     "sceneId": "event4_hendrik_night",
     "illustrationId": null,
     "narrative": "He cannot sleep lying flat, so you build him a slope out of your pack and his coat and a horse blanket, and he lies on it watching the lantern.\n\nIn the small hours you learn his breathing. There is a catch in it, like a spoke clicking in a hub, and three breaths after the catch the coughing comes. If you roll him onto his left side before the third breath, it passes off. If you do not, it takes him for a quarter of an hour and leaves blood on the blanket. By the fourth time, you are moving before you are properly awake.\n\n@Hendrik: Did I ever tell you about the miller's mule?\n\nHe has not. He tells it badly, forgets the mule's name, and puts the ending in the middle. It does not matter. It is about a mule that would not cross a bridge, and a man who carried it over on his back.\n\nThen, in the same voice, with no change at all:\n\n@Hendrik: There was a physician at Millbeck, in the spring. A proper one, with a brass plate. He said a year, or less, and I should put my affairs in order, and I said my affairs were forty barrows on a causeway and I'd best get on with them.\n\nThe lantern hisses.\n\n@Hendrik: I've not told Ansa. She'd come. She's a mill to run and a husband who can't find his own boots, and she'd leave all of it and come, and sit there being brave at me. I'd sooner she heard after. From somebody. Not a letter. A letter's a cold thing to get, off a stranger.\n\nThe catch comes in his breathing. You have him over on his left side before the third breath.",
+    "remembers": [
+      {
+        "when": "flags.plague_hendrik_spring_known == true",
+        "after": "@Hendrik: I've not told Ansa.",
+        "text": "@Hendrik: You I told, on the first day. I don't know why. You'd only asked about the wheel. I think it was that you said it sounded bad. Everybody else says it sounds better."
+      }
+    ],
     "choices": [
       {
         "id": "plague_night_promise",
@@ -1043,6 +1064,18 @@
       "flags.hendrik_prepared == true && flags.plague_moss_gathered == true": "At midnight Nella Vey brings the physic down: a flask no bigger than a pear, the colour of weak tea. Bettina Grask, who has the only key, opens the medicine chest to receive it.\n\n@Nella: One household. Five persons at most. It cannot be divided further.\n\n@Yssa: Then come and look at them. You're not choosing off a list.\n\nFirst, the net-loft: the Sedges, bargefolk off the _Patient Anne_, tied up the day before the gate shut. A grandfather, three children on one pallet, and the mother, Annet, with the smallest across her lap. All five have the wet cough. Their barge pole leans in the corner.\n\nThen the wagons, where Factor Halden Pryce's boy, seven years old, lies on the wool bales, bright-eyed with fever. Pryce has his purse out already.\n\n@Pryce: Thirty-five. It's what I have by me. Make him well, the Warden signs a clean bill, and the Reeve's clerk passes us through the gate by first light.\n\nLast, a pallet in the stable: an old man with his eyes shut and his tools in a row.\n\nYssa says it flatly.\n\n@Yssa: He's had bark in him for days. In him, it would take. I'm not saying it should be him. One instead of five. That's the sum.\n\nThrough the door one finger is tapping the blanket, in threes. He has heard every word.\n\n@Nella: There is also the measure over, from the moss. It takes only in a body full of bark, and here that is one man. A chance at the third night, not a promise. I should like that written down.\n\n@Yssa: You're not from here, and I have to live here after. Vey says choosing isn't her trade. That leaves you.\n\n@Bettina: Procedure only says I must write down what you decide.",
       "flags.hendrik_prepared == true": "At midnight Nella Vey brings the physic down: a flask no bigger than a pear, the colour of weak tea. Bettina Grask, who has the only key, opens the medicine chest to receive it.\n\n@Nella: One household. Five persons at most. It cannot be divided further.\n\n@Yssa: Then come and look at them. You're not choosing off a list.\n\nFirst, the net-loft: the Sedges, bargefolk off the _Patient Anne_, tied up the day before the gate shut. A grandfather, three children on one pallet, and the mother, Annet, with the smallest across her lap. All five have the wet cough. Their barge pole leans in the corner.\n\nThen the wagons, where Factor Halden Pryce's boy, seven years old, lies on the wool bales, bright-eyed with fever. Pryce has his purse out already.\n\n@Pryce: Thirty-five. It's what I have by me. Make him well, the Warden signs a clean bill, and the Reeve's clerk passes us through the gate by first light.\n\nLast, a pallet in the stable: an old man with his eyes shut and his tools in a row.\n\nYssa says it flatly.\n\n@Yssa: He's had bark in him for days. In him, it would take. I'm not saying it should be him. One instead of five. That's the sum.\n\nThrough the door one finger is tapping the blanket, in threes. He has heard every word.\n\n@Yssa: You're not from here, and I have to live here after. Vey says choosing isn't her trade. That leaves you.\n\n@Bettina: Procedure only says I must write down what you decide."
     },
+    "remembers": [
+      {
+        "when": "flags.plague_lore_known == true",
+        "after": "@Nella: One household.",
+        "text": "You asked her once what it would take to make more. She does not look at you. You both know where the moss is, and how long it takes to dry, and that there is not that long."
+      },
+      {
+        "when": "flags.plague_nella_ill_known == true",
+        "after": "@Nella: One household.",
+        "text": "Her hand shakes, and she puts it in her apron. You had said, days ago, that she was coughing. She has counted the household on the dry end as four, and not five. Nobody else has noticed who she left out."
+      }
+    ],
     "choices": [
       {
         "id": "plague_medicine_hendrik",
@@ -1310,6 +1343,13 @@
       "flags.plague_dose == 'strangers'": "The rope comes down on the nineteenth day. Bettina Grask unties it herself, knot by knot, and enters it in the ledger: _one rope, returned._\n\nThen the knocking begins.\n\nAll morning Withy End goes door to door, undoing its neighbours' black twists and knocking after, as the custom is. The Widow Carse's grandsons do the whole of the dry end at a run. Fen does the inn. He unpicks the knot with his thumbnail, and knocks, and Tob opens the door with the brown teapot in his hand.\n\n@Fen: You're clear.\n\n@Tob: I know. I counted.\n\nBy dusk nine twists are left, on doors nobody is going to come to. Bettina takes them down herself, and knocks each time, and waits the proper while on each step.\n\nYssa Coombe sleeps through all of it, sitting against the stable wall beside the lye bucket with her mask still on. People step round her feet.\n\nFactor Pryce's two wagons go out that afternoon. Pryce sits in the back of the first among the wool, his arms round a horse blanket, and from the causeway you cannot see whether there is anything in it.\n\nToward evening Annet Sedge comes down the net-loft ladder and sets a sack of barge coal, the good hard kind, at the stable door. All five of hers are alive, and you can hear the grandfather up there telling the children to mind the pole.\n\n@Annet: It burns clean. That's all it is.\n\nShe looks past you at a pallet by the wall with a rolled coat on it and nobody lying there. She does not say she is sorry, and she does not say thank you. Either would be a kind of lie about what was done. She goes back up the ladder to her children.",
       "flags.plague_dose == 'both'": "The rope comes down on the nineteenth day. Bettina Grask unties it herself, knot by knot, and enters it in the ledger: _one rope, returned._\n\nThen the knocking begins.\n\nAll morning Withy End goes door to door, undoing its neighbours' black twists and knocking after, as the custom is. The Widow Carse's grandsons do the whole of the dry end at a run. Fen does the inn. He unpicks the knot with his thumbnail, and knocks, and Tob opens the door with the brown teapot in his hand.\n\n@Fen: You're clear.\n\n@Tob: I know. I counted.\n\nBy dusk nine twists are left, on doors nobody is going to come to. Bettina takes them down herself, and knocks each time, and waits the proper while on each step.\n\nYssa Coombe sleeps through all of it, sitting against the stable wall beside the lye bucket with her mask still on. People step round her feet.\n\nFactor Pryce's two wagons go out that afternoon. Pryce sits in the back of the first among the wool, his arms round a horse blanket, and from the causeway you cannot see whether there is anything in it.\n\nToward evening Annet Sedge comes down the net-loft ladder and sets a sack of barge coal, the good hard kind, at the stable door. All five of hers are alive, and you can hear the grandfather up there telling the children to mind the pole.\n\n@Annet: It burns clean. That's all it is.\n\nShe looks past you at a pallet by the wall with a rolled coat on it and nobody lying there. She does not say she is sorry, and she does not say thank you. Either would be a kind of lie about what was done. She goes back up the ladder to her children."
     },
+    "remembers": [
+      {
+        "when": "flags.plague_bettina_secret_known == true",
+        "after": "The rope comes down",
+        "text": "Her hands stop on the last knot. She lifted it once, for thirty-five silver, and told you so, and asked you not to be kind. You are not kind. You hold the other end of it while she coils."
+      }
+    ],
     "choices": [
       {
         "id": "plague_record_contained",
@@ -1655,6 +1695,13 @@
     "narrativeVariants": {
       "npc.old_hendrik.status == 'dead'": "Mira's handwriting has gotten faster since the last letter, like she's stopped worrying about how it looks.\n\n@Mira: Tovin's grown two inches and lost a tooth, in case you were tracking either. The coop held through the worst of winter. But Old Rennick's holding a debt over Farmer Dessa's head. Foreclosure by spring, unless someone finds coin she doesn't have. She's too proud to ask the coop directly. So I am asking on her behalf, badly, in writing, because I couldn't say this to your face without it sounding like begging.\n\n@Mira: I'm not asking you to fix everything. I'm asking because you're the only person I know who might actually be positioned to.\n\nThere is a line squeezed in sideways up the margin, added after the rest, in different ink.\n\n@Mira: If you pass Uncle Hendrik on the road, tell him the wheel he roped on our hay cart is still holding, and that I have stopped being angry about it. He was down in the Reaches doing barrows, last anyone heard. He never writes. He thinks nobody notices.\n\nThe letter ends the way her letters always end now: no flourish, just her name, like she still isn't sure how much of herself to put on a page that might not be read the way it was meant.\n\nShe does not know. The letter was written weeks ago, in a valley where he was still an uncle who never wrote.\n\nYou read the line in the margin twice. The whetstone is in your pocket. It has a hollow worn in one side by fifty years of the same thumb, and yours is resting in it now."
     },
+    "remembers": [
+      {
+        "when": "flags.mira_route_act2 == 'friendship'",
+        "after": "@Mira: I'm not asking you",
+        "text": "@Mira: You took my words north when you did not have to. A man from the Reach came to the gate last month. He had them by heart, a bit wrong. He wanted to see the pear tree."
+      }
+    ],
     "choices": [
       {
         "id": "mira_letter_send_coin",

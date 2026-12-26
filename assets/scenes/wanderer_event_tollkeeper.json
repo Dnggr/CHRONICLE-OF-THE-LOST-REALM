@@ -240,6 +240,13 @@
     "sceneId": "wanderer_tollkeeper_infiltrate_win",
     "illustrationId": null,
     "narrative": "You circle wide while attention is elsewhere, and the hired guards – never as committed to this as their employer – don't put up much of a fight when you cut the hostages loose from the blind side. Ferrick, of all of them, is the one who keeps his composure best, already halfway to a joke about the situation before he's even fully free.\n\n@Ferrick: Knew keeping an eye out for interesting company would pay off eventually. Wasn't expecting quite this literally.",
+    "remembers": [
+      {
+        "when": "flags.tollkeeper_plan == 'target_guards'",
+        "after": "You circle wide",
+        "text": "You had picked the two of them out from the trees: the one who kept looking at the road out, and the one who yawned. The first is already running down it. The second hands you his crossbow, politely, as if you had come to relieve him."
+      }
+    ],
     "choices": [
       {
         "id": "infiltrate_win_continue",
@@ -393,6 +400,13 @@
     "sceneId": "ending_tollkeeper_crown_justice",
     "illustrationId": null,
     "narrative": "Reyes takes custody without ceremony, reading him rights and charges in the same flat voice he uses for everything. Whether that's justice or just paperwork depends entirely on who you ask.\n\n@Bailiff Reyes: Trial, not an execution. I know what people expect from me. I try not to always give it to them.\n\nIt's the closest thing to hope you've heard from him yet.",
+    "remembers": [
+      {
+        "when": "flags.tollkeeper_reyes_mercy_asked == true",
+        "after": "@Bailiff Reyes: Trial",
+        "text": "@Bailiff Reyes: You asked me to consider mercy. I said that I consider everything. I would like you to know that it was not a figure of speech. I have written it down as a request, with your name to it."
+      }
+    ],
     "choices": [
       {
         "id": "crown_justice_continue",

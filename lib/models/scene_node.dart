@@ -81,6 +81,43 @@ class SceneChoice {
   bool get hasStatCheck => requiredAttribute != null && difficultyClass != null;
 }
 
+/// A passage a scene gains when [when] holds: the choice was made long
+/// before, and this is where it is remembered. It goes in straight after
+/// the paragraph that starts with one of [after], or at the end when that
+/// is empty.
+class SceneMemory {
+  final String when;
+  final String text;
+  final List<String> after;
+
+  const SceneMemory(
+      {required this.when, required this.text, this.after = const []});
+
+  /// `after` is one opening, or a list with one for each variant.
+  factory SceneMemory.fromJson(Map<String, dynamic> json) => SceneMemory(
+        when: json['when'] as String,
+        text: json['text'] as String,
+        after: switch (json['after']) {
+          null => const [],
+          final List<dynamic> many => many.cast<String>(),
+          final one => [one as String],
+        },
+      );
+
+  /// [narrative] with this passage in its place. A variant that holds none
+  /// of the paragraphs tells of another outcome, where the passage would be
+  /// untrue: it is left as it was.
+  String into(String narrative) {
+    if (after.isEmpty) return '$narrative\n\n$text';
+    final pages = narrative.split('\n\n');
+    for (final opening in after) {
+      final i = pages.indexWhere((p) => p.startsWith(opening));
+      if (i >= 0) return (pages..insert(i + 1, text)).join('\n\n');
+    }
+    return narrative;
+  }
+}
+
 /// The scale of a story node. A world event begins/ends an arc; common events
 /// are the relationship, travel, conversation, and consequence beats inside it.
 enum StoryNodeType { worldEvent, commonEvent }
@@ -102,6 +139,10 @@ class SceneNode {
   String get picture => illustrationId ?? sceneId;
   final String narrative;
   final Map<String, String> narrativeVariants;
+
+  /// What the scene knows about this hero: small things they did or were
+  /// told, coming back where they matter. See [SceneMemory].
+  final List<SceneMemory> remembers;
   final List<SceneChoice> choices;
 
   /// Condition -> scene id, checked in order the moment the scene is
@@ -121,6 +162,7 @@ class SceneNode {
     this.illustrationId,
     required this.narrative,
     this.narrativeVariants = const {},
+    this.remembers = const [],
     required this.choices,
     this.redirects = const {},
     this.viewpoint,
@@ -138,6 +180,10 @@ class SceneNode {
           : StoryNodeType.commonEvent,
       illustrationId: json['illustrationId'] as String?,
       narrative: json['narrative'] as String,
+      remembers: [
+        for (final m in json['remembers'] as List? ?? const [])
+          SceneMemory.fromJson((m as Map).cast<String, dynamic>())
+      ],
       narrativeVariants: variantsJson.cast<String, String>(),
       choices: choicesJson
           .map((c) => SceneChoice.fromJson(c as Map<String, dynamic>))

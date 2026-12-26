@@ -1,0 +1,541 @@
+# One picture to a line: page | place | hour | people | props | shot
+# What the words mean is at the top of tool/stage.py.
+
+# --- the openings ---
+prologue_altar_blessing | road | gold | noble#6a5030@1.2,3; carter@3.6,5; carter@-3.8,6 | wagon@3.4,7; crate@0.4,5; crate@1.3,5.6; crate@0.6,5.1,.72; coins@1.2,2.4,.3 | eye
+prologue_altar_curse | road | day | boy@0.6,15:back; carter@3,4.6:arm; carter@4.2,5.4 | wagon@3.6,7.4; crate@-3.4,5; sack@-2.6,4.4 | eye
+prologue_cutpurse_caught | meadow | day | lad@0.8,3:sit | knife@2,2.2; sack@1.9,3.2*.5; stalks#4f7a35@-3,5; stalks#4f7a35@3.6,5 | near
+prologue_civilian_intro | cottage | dusk | rider@1.6,3.6 | puddle#5a4630@1.4,2.6*.5; opendoor#7a7aa0@3.4,6; sack@-3.4,3; basket@-2.6,3.4 | eye
+prologue_elf_intro | moor | dusk | man@1.6,4.6; woman@2.5,4.5 | baretree@0.6,6; marker#b02020@-0.4,5; thread@1.2,4.4,.6 | eye
+prologue_dwarf_intro | workshop | dusk | hero#6b4020@-1.2,0.4 | opendoor@2.4,6.6; anvil@0.6,3.6 | eye
+prologue_vampire_intro | inn | night | child@1.8,3.4:chair; woman@3.2,3.8:chair; hero#241c30@-2,0.2 | table@2.4,2.7*.8; bread@1.7,2.6,.66; sack@-3.6,3.6; sack@-3,4 | eye
+prologue_mercenary_intro | camp | predawn | hero@-1.2,1.2:sit | cauldron@1.2,3; log@-1.2,1; sword@2.8,2.4,.2 | eye
+prologue_hendrik_wheel_fixed | road | rain_dusk | hendrik@1.6,3:sit | wagon@2.8,5; wheel@0.6,3.4; jug@2.6,2.6; lantern@3.2,3.2; rope@-0.4,2.6 | near
+prologue_hendrik_wheel_failed | road | rain_dusk | hendrik@2.4,3.2 | wagon#8a7a60@2.6,5.2; wheel@0.4,2.8~50; rope@-0.4,2.4; lantern@3.6,3.4 | eye
+prologue_hendrik_warning | still earth | night |  | boots@1.4,1.8; ring#55585f@-0.1,0.6; glove#a86a44@0.0,0.35; jug@-1.1,1.1*1.2; cup@-0.8,0.6*1.3; candle@1.1,0.9 |
+origin_civilian_debt | village | day | lady#5a2030@1.2,4; man@-0.8,4.4:arm; woman@3.6,5.6; child@4.2,5.4 | door#5a3320@2.4,5.4; cloth#b01818@2.4,5.2,1.7*.5 | eye
+origin_elf_reedboat | river | dusk | child@1.2,4:sit; hero#2e5a40 | smallbox#e8e0c8@0.2,5.2,.2*.7; stalks#6a7a3a@3.4,4.6; stalks#6a7a3a@-3.6,4.6 | near
+origin_elf_parting | grove | dusk | sael@0.9,3.2; hero#2e5a40 | thread@-0.1,2.4,.2; marker@3.4,6 | eye
+origin_vampire_inn | stable | night | sella@1,3.2; hero#241c30 | lantern@2.2,3; hay@-3.4,4.4 | eye
+origin_vampire_well | road | rain_dusk | tomas@0.6,3.4:kneel; hero#241c30 | well@2.6,4.6; bucket@1.2,2.8; puddle@-0.4,2.6 | eye
+origin_mercenary_scout | yard | day | baker@2.2,4.4; hero@-1.4,1.6:kneel | sack@3.6,4; boots@0.4,2.4*.7; barrel@4.6,5 | high
+origin_mercenary_badge | alley | grey | guard@1.2,4 | crate@2.8,5.4; barrel@-1.9,4.6; coins#c89038@-0.4,2*.8 | near
+origin_mercenary_broken_company | village | dusk | guard@1.8,4; baker@2.8,3.8:carry | map@0.6,2.8; fence@-4,5 | eye
+origin_demon_suspicion | chapel | dusk | monk@0.9,3.6; hero#4a1a1a | candles@2.6,3.4*1.2 | eye
+origin_demon_departure | road | rain_dusk | hero#4a1a1a@-0.8,2.2:sit | statue@1.8,4.2*.7; cloth#c02020@1.9,3.6,1.5*.3; smoke@-6,24 | eye
+# --- the harvest ---
+chapter1_harvest_fence_fixed | field | day | mira@1.4,3.4 | fence@0.4,4.4; spade@2.6,3.2 | near
+chapter1_harvest_fence_failed | field | dusk | mira@2.2,3.4 | fence@3.6,4.6; log@-0.2,2.6~20; log@0.4,3.1~-30; spade@1.2,3.4 | eye
+chapter1_harvest_mira_secret | yard | dusk | mira@0.9,2.8 | sack@2,3.4; sack@2.6,3.2; barrel@3.6,4.4; basket@-0.2,3.4 | near
+chapter1_harvest_elf_ward_success | field blight | gold | oldwoman@0.8,3:kneel; farmer@3,5; woman@4,5.4; man@-3.4,5; hero#2e5a40 | orb#60ffb0@-0.6,3.2,.0*.7; orb#60ffb0@0.4,4.4*.7; orb#60ffb0@1.8,4*.7; glow#60ffb0@0.4,3.6 | eye
+chapter1_harvest_elf_ward_fail | field blight | grey | farmer@1.6,4:back; woman@3,4.6; hero#2e5a40@-1.2,1.6:sit | orb#5a7a68@0.2,3,.0*.5; stalks#6a6030@2.6,3 | eye
+chapter1_harvest_dwarf_mill_success | workshop | gold | miller@1.6,3.6; hero#6b4020 | wheel#8a8680@0.2,4*1.9; sack@3,3.4; sack@3.6,3.8; tools@0,6.8 | eye
+chapter1_harvest_dwarf_mill_fail | workshop | grey | miller@1.8,3:sit; hero#6b4020 | rubble@0,3.6*.9; wheel#8a8680@-0.8,4.2*1.7~40; bucket@3,3 | eye
+chapter1_harvest_vampire_compel_success | cellar | night | man@0.9,3; hero#241c30 | sack@-3,4; sack@-2.4,4.3; chest@2.2,3.6; orb#d02030@0.9,2.4,1.3*.3 | near
+chapter1_harvest_vampire_compel_fail | barn | night | man@1.2,3.6:arm; hero#241c30 | sack@2.6,4; sack@3.2,4.4; sack@2.9,4,.6; barrier#6a4a2a@1.6,5 | eye
+chapter1_harvest_mira_intervention | yard | dusk | mira@0.6,3.2 |  | near
+chapter1_harvest_blight_lore | village | day | oldwoman@0.8,3.4 | well@2.6,4.8; stalks#5a5030@-0.3,2.8*.4; bucket@1.7,3.4 | eye
+# --- a farm child leaves home ---
+civilian_intro_02 | yard | predawn | aveline@0.7,3 | sack@-0.6,2.6*.7; opendoor@-4,7.6; hen@2.4,3.4; hen@3,3 | near
+civilian_intro_04 | road | gold | oldwoman#5a6a4a@1,3.4 | marker@2.4,4.6*1.3; signpost@-3.4,6; flowers@2.4,3.8 | eye
+civilian_gate_look_back_good | village | predawn | aveline@0.6,9:arm; girl@1.9,9.2; hero@-1.5,1.4:face | gate@0,6; smoke@-6,16,3*.7 | far
+civilian_gate_look_back_rushed | road | predawn | hero@0.2,3 | signpost@-2.4,5; gate@2,14 | far
+civilian_intro_08 | highroad | day | hero@-0.6,1.4 | marker@1.6,3*1.4~8 | sky
+civilian_intro_09 | road | day | hazel@1,3:chair | crate@1,3.2*.7; boots@2,2.6; signpost@3,6 | near
+civilian_farm_skill_success | yard | day | farmer@2,3.8 | lamb@0.2,3*1.5; fence@0,4.8; hen@3.4,3 | eye
+civilian_farm_skill_fail | yard | day | farmer@2.4,3.6:sit; hero@-1.6,1.4:sit | lamb@0.6,4*1.5; basket@1.2,2.4; stalks#4c7a30@-2.8,4; bucket@0,2.4~70 | high
+civilian_intro_11 | meadow | night | hero@-0.9,2:sit | fire@0.6,3 | sky
+civilian_aldenmoor_news | highroad | grey | carter@1.4,4:ride | cart#8a6a40@4,6 | eye
+civilian_return_aveline | yard | dusk | aveline@0.1,2.2; nessa@2.8,5 | opendoor@-4,7.6; basket@1.6,3 | near
+civilian_return_maren | village | grey | oldwoman#5a6a4a@0.9,3.4 | bench@2.4,4; flowers@3.4,4.2 | eye
+civilian_aldenmoor_knowledge | field blight | day | nessa@1.2,3; hero@-0.9,2:kneel | spade@2.4,3; bucket@0.3,2.6 | near
+civilian_aldenmoor_honest | field blight | dusk | nessa@0.6,2.6:sit; hero@-0.8,2:sit | fence@0,5 | near
+civilian_aldenmoor_resolution | village | gold | aveline@0.8,3.2; nessa@2,3.6:arm; oldwoman#5a6a4a@3.4,5 | gate@0,7; smoke@-6,16,3*.6 | eye
+civilian_continue_road_01 | moor | night | hero@0.3,3 |  | far
+civilian_continue_road_02 | inn | night | hero@-0.4,2:chair; carter@1.4,3.2:chair | table@0.6,3.2*.8; cup@0.2,2.9,.66; cup@1.2,2.9,.66 | near
+civilian_send_word_01 | road | dusk | rider@1.2,9:ride | signpost@3,6; coins@-0.6,1.8,.3 | eye
+civilian_send_word_02 | still | dusk |  | letter@0,0.6*2.2; candle@1.4,1; cup@-1.4,1*1.4; feather@1.1,0.2 |
+# --- the road, first days ---
+wanderer_denn_race_won | village | day | denn@1.8,3.6:sit | well@2.8,4.8; bucket@0.8,3.2 | eye
+wanderer_denn_race_lost | village | day | denn@0.6,3.2:arm; hero@-1.2,1.4:sit | well@2.4,4.8; bucket@3.6,3.6 | near
+wanderer_denn_banter | road | day | denn@0.6,3.4:arm | well@3.4,8; signpost@-3,6 | eye
+wanderer_denn_ignored | road | day | denn@1.2,10:back | well@3,14 | far
+wanderer_field_read_success | field blight | grey | farmer@1.6,3.8; hero@-0.9,1.8:kneel | stalks#6a5a28@0.8,2.6 | near
+wanderer_field_read_fail | field bare | grey | farmer@2,4.4; hero@-0.9,1.6:kneel | spade@3,4.2 | eye
+wanderer_ferrick_bought | road | day | ferrick@0.8,3 | cart#a06a3a@3,5; coins@0,2.3,.4; rock#8a8f98@-0.6,2.6,.0*.4; jug@3.4,3.6 | near
+wanderer_ferrick_betrayed | road | dusk | boy@2,4.2 | cart@3.2,6; lamb@3.2,3.6*1.4; boots@0.4,3*.6 | eye
+wanderer_ferrick_declined | road | day | ferrick@1.6,4:arm; traveler@-2.6,9 | cart#a06a3a@3.6,5.6; barrel@2.4,5.4 | eye
+wanderer_intro_08 | meadow | night | carter@-1.8,4:sit; traveler@0.6,4.8:sit; woman@2.4,4:sit; oldman@3.4,3.2:sit; hero@-0.6,1.4:sit | fire@0.6,3; wagon@-4.4,7; wagon@4.6,8 | eye
+wanderer_toll_paid | road | day | tollkeeper@0.7,3; man@3.2,4:sit | barrier@-0.2,5; coins@-0.2,2.2,.5; stump@3.2,4.2 | near
+wanderer_toll_talked | road | day | tollkeeper@1.6,3.8:arm; man@3.6,4.6:sit | barrier@3,5~40; stump@3.6,4.8 | eye
+wanderer_toll_refused_tense | road | grey | tollkeeper@0.4,3.4; man@2.4,3.6:spear | barrier@0,4.8; stump@3.6,4.6 | near
+wanderer_toll_forced | road | day | tollkeeper@2.4,4; man@0.6,3:sit | barrier@1.6,5.4~60; log@-0.6,2.4~40 | eye
+wanderer_toll_backed_off | river | grey | hero@-0.8,2:sit | rock@0.9,3; stalks#5a7a3a@3,4.6; baretree@-5,7 | eye
+wanderer_toll_detour_through | forest | gold | hero@0.1,2.6 | flowers@2,3.4; barrier@7,18 | far
+wanderer_intro_12 | forest | dusk | saoirse@1.2,3:sit:arm; hero@-0.9,1.8:sit | log@1.2,3.2; feather@0.3,2.4,.1 | near
+wanderer_saoirse_lesson_good | forest | gold | saoirse@0.9,3.4:arm | crow@2.6,4.6,.5; rock@2.6,4.6*.8; boots@-0.2,2.8*.6 | eye
+wanderer_saoirse_lesson_rushed | forest | grey | saoirse@1.6,4:back | log@-0.4,3 | eye
+wanderer_saoirse_lesson_partial | road | dusk | saoirse@1.4,3 | roses#4a7a3a@3.2,4; roses#4a7a3a@4.6,4.4; roses#4a7a3a@-3.6,5 | near
+wanderer_lore_suntemple | meadow | night | traveler@1,3.4:sit; saoirse@2.6,3:sit; hero@-1,1.6:sit | fire@0.2,2.8; brokencolumn@-4,8; column@4.4,10 | eye
+wanderer_lore_king | meadow | night | traveler@1.2,3:sit; saoirse@2.8,3.4:sit; hero@-1.2,1.8:sit | fire@0.1,3; crown@0.1,4.4,1.8*3 | near
+wanderer_lore_monster | meadow | night | traveler@1,3.2:sit; saoirse@2.6,3.4:sit; hero@-1.2,1.6:sit | fire@0.1,2.8; sheep@-3.4,5; sheep@-4.4,6; dragon#2a1420@8,38,14*1.6 | sky
+wanderer_intro_15 | meadow | night | corwin@0.9,3:sit; hero@-1,1.8:sit | fire@-0.1,3.6; map@1,2.2,.05*.7 | near
+wanderer_corwin_commit | road | predawn | corwin@0.8,3.2 | map@0.6,2.4,.9*.4~20; signpost@3,5 | near
+wanderer_corwin_decline | road | grey | corwin@1.4,6:back | signpost@-2.6,5; map@0,2,.1*.6 | eye
+wanderer_corwin_skeptical | meadow | night | corwin@0.5,2.6 | fire@2.2,3.6 | face
+# --- the Tollkeeper ---
+wanderer_tollkeeper_news | road | grey | traveler@0.8,3 | horse@2.8,4; signpost@-3,6 | near
+wanderer_tollkeeper_scouted | forest | dusk | tollkeeper@1,8; guard@3.4,9; guard@-1,9.4; ferrick@2,10.6:sit; woman@3,10.6:sit; man@4,10.8:sit; hero@-1.4,1.4:kneel | barrier@0.4,11; roses#3f6a35@0,2.6*.8; roses#3f6a35@2.4,3*.8 | low
+wanderer_tollkeeper_spotted | road | dusk | guard@1,4.4:arm; guard@2.4,5; tollkeeper@3.6,6.4 | barrier@0.6,6 | near
+wanderer_tollkeeper_reyes | street | day | reyes@0.7,3; soldier@2.2,4.4; soldier@3.2,4.8; soldier@4.2,5.2 | horse@-3.4,5 | near
+wanderer_tollkeeper_negotiate_win | road | gold | tollkeeper@0.8,2.8:sit; hero@-0.9,2:sit | knife@0.1,2.2,.05; barrier@1,5.4~20 | near
+wanderer_tollkeeper_negotiate_fail | road | red | tollkeeper@0.6,3:arm; guard@2.6,4.4 | knife@1.4,2.4,1.2; barrier@1,5 | near
+wanderer_tollkeeper_infiltrate_win | forest | dusk | ferrick@0.8,3; woman@2,3.6; man@3,4.2; guard@-3.6,9:back | rope@0.2,2.6; cloth#a08858@1.6,2.6*.6 | near
+wanderer_tollkeeper_infiltrate_fail | road | dusk | tollkeeper@1.4,4; guard@-0.4,5; guard@3,4.8; ferrick@4,6.4:sit | rock@-0.4,1.8*.5; lantern@2.2,3.8 | low
+wanderer_tollkeeper_assault_win | road | dusk | tollkeeper@0.8,2.8:kneel; ferrick@2.8,4.2:arm; guard@-3,14:back; guard@-1.4,16:back | sword@0,2.2,.1~50; barrier@2,6~70 | eye
+wanderer_tollkeeper_assault_fail | road | red | guard@0.4,3; guard@1.8,3.4; tollkeeper@3.6,5:arm; hero@-1.2,1.4:kneel | sword@-0.2,2.2,.1~70; barrel@3,6; cloth#8a1414@0.8,2.2*.6 | near
+ending_tollkeeper_crown_justice | highroad | grey | reyes@0.4,3.4; tollkeeper@1.6,3.6; soldier@3,4.4; soldier@-0.8,4.6 | horse@4.4,6; openbook@0.4,2.9,1*.5 | eye
+ending_tollkeeper_released | road | gold | tollkeeper@0.8,3.2 | rope@1.6,2.6; barrier@3.6,6~80 | near
+ending_tollkeeper_redeemed | road | predawn | tollkeeper@0.8,3.4 | scales@2.2,3,.3*1.3; books@2.8,3.2,.3; crate@2.4,3.2*.4 | near
+ending_tollkeeper_dead | road | dusk | nohero | barrier@0.6,5; stump@2.8,4.6; woodgrave@-2,5.6; crow@0.8,4.9,1.1 | far
+wanderer_tollkeeper_dread | road | grey | hero@0.1,2.4 | barrier@0.6,16; baretree@-4,8; baretree@4.4,9 | sky
+wanderer_tollkeeper_reyes_history | highroad | day | reyes@0.8,3:back; hero@-0.7,2.6 | horse@3.4,6 | eye
+wanderer_tollkeeper_prep | road | dusk | tollkeeper@0.5,2.8:arm | barrier@0.6,5; swordup@-1.1,1.6,-.4 | face
+wanderer_tollkeeper_tactic_choice | road | dusk | tollkeeper@1.4,5; guard@-0.6,6; guard@3.2,6.2; ferrick@4.6,7.4:sit | barrier@1,7 | high
+wanderer_tollkeeper_grievance | road | dusk | tollkeeper@0.8,2.8:sit; hero@-1,1.8:sit | openbook@0,2.2,.05*.8; coins@0.9,2,.05; stump@0.8,3 | near
+wanderer_tollkeeper_guards_texture | road | dusk | guard@0.8,3.2 | coins@0.2,2.4,.05; barrier@3,6~60; helm@1.8,2.8 | near
+wanderer_tollkeeper_violence_aftermath | road | dusk | tollkeeper@0.7,2.4:kneel; hero@-0.7,1.8:kneel | rope@0.1,2,.05*.7; sword@2,2.6,.1~60; helm@2.8,3.4 | near
+wanderer_tollkeeper_standoff_moment | road | red | tollkeeper@1,5; guard@-1.4,5.6; guard@3,5.4; ferrick@2.2,7:sit; reyes@-3.4,4 | barrier@1,6.4 | low
+wanderer_tollkeeper_disposition | road | grey | tollkeeper@0.9,3.4:sit | stump@0.9,3.6; rope@0.2,2.8; barrier@0.6,6 | eye
+wanderer_tollkeeper_ferrick_reflects | road | gold | ferrick@0.8,2.8:sit | cart#a06a3a@2.8,5; cup@0.2,2.3,.1*1.4 | near
+wanderer_tollkeeper_redeemed_where | highroad | gold | tollkeeper@0.8,3.2:arm | signpost@2.4,4.4 | eye
+wanderer_tollkeeper_reyes_word | highroad | dusk | reyes@0.8,3.2; tollkeeper@2.6,6:back; soldier@3.6,6.4:back | horse@4.6,5 | near
+# --- Corwin's sister ---
+wanderer_event_corwins_sister_01 | highroad | predawn | corwin@0.9,3:back; hero@-0.7,2.2 |  | far
+wanderer_corwin_rumors | village | grey | corwin@0.2,3.6; woman@1.8,4 | stall@4,7; basket@2.6,3.6 | eye
+wanderer_corwin_waypoints | inn | night | corwin@0.2,3; innkeeper@1.8,3.6 | table@1.2,2.4*.8; cup@1.4,2.3,.66; map@0.4,2.3,.68*.5 | near
+wanderer_corwin_retrace | river | gold | corwin@1,3.6:back; hero@-1,1.8 | marker@3,4 | far
+wanderer_event_corwins_sister_02 | forest | night | corwin@2.6,3.6:sit; hero@-1.4,1.6:sit | fire@-0.2,3; coins@2,2.8,.1*.6 | eye
+wanderer_event_corwins_sister_03 | forest | night | corwin@1,3.4:sit; hero@-1.6,1.8:lie | fire@2.4,4; map@0.4,2.6,.1*.7 | high
+corwin_river_crossed_safe | river | grey | corwin@0.9,3 | puddle@0.9,2.6*.8; rope@2.2,3.2 | near
+corwin_river_crossed_rough | river | rain_dusk | corwin@0.9,3:sit; hero@-1,1.8:sit | map@0.5,2.3,.05*.6; boots@2.4,3; puddle@0.9,2.6; sack@-2.6,3~80 | near
+corwin_millhaven_reveal | harbour | dusk | net_mender@1.8,3:chair; corwin@-0.1,3.6 | net@3,3.8*.8; basket@0.9,2.6 | near
+corwin_millhaven_travel | road | grey | corwin@1,8:back; hero@-0.6,2.4 |  | far
+corwin_millhaven_arrival | village | day | corwin@0.9,2.4:back; crowd5@2,9; hero@-0.9,2 | wheel@-3.4,8*3; ox@4,8 | eye
+corwin_the_truth | street | grey | corwin@0.6,2.8 | barrel@2.4,4 | near
+corwin_talk_to_elsa | kitchen | day | elsa@0.9,3.6 | longtable@1,2.8*.8; bread@0.2,2.7,.66; bread@1.8,2.8,.66; bread@2.5,2.7,.66; sack@4,4 | near
+elsa_reveals | still white | day |  | bread@-0.9,1*1.3; bread@0.9,1.3*1.3; glove#e8c8a0@-0.25,0.4; glove#e8c8a0@0.35,0.45; bowl@1.4,0.5*1.4; spoon@-1.4,0.4 |
+corwin_elsa_choice | kitchen | dusk | elsa@0.6,3 | longtable@1,2.4*.7; bread@1.6,2.3,.58 | face
+ending_privacy_protected | road | dusk | corwin@0.9,3:sit | map@0.8,2.2,.1*.7; signpost@2.6,4.6 | eye
+ending_told_directly | kitchen | day | elsa@1.8,3.6:arm; corwin@0,3.4:arm | table@2,2.8*.8; bread@2,2.7,.66; bowl@0.8,2.4~60 | near
+corwin_immediate_reunion | kitchen | day | elsa@2,3.6; corwin@-0.2,3; hero@-2.2,0.4 | opendoor#cfe0ff@-3.6,5.4; bread@0.8,2.6*1; bread@1.4,2.4 | eye
+ending_reunion_messy | street | dusk | elsa@2.4,5.4; corwin@0.4,3:sit | opendoor@2.6,6; crate@0.4,3.2*.6 | eye
+corwin_watch_elsa | street | day | corwin@0.2,1.8:back; hero@-1.2,1.4; elsa@2.4,8; woman@3.4,8.2 | stall#c88a4a@3,9; barrel@-2.4,3 | eye
+corwin_watch_decision | alley | day | corwin@0.6,2.6 | barrel@1.8,4; crate@-1.9,4 | near
+ending_watched_told | still | dusk |  | letter@0,0.6*2; ink@1.1,0.8*1.6; map@-1.3,1.5*.8; candle@1.7,1.3 |
+ending_watched_let_go | road | gold | corwin@0.9,3:back; hero@-0.7,2.4 | map@0.9,1.4,.1*.6; signpost@-2.8,5 | far
+# --- Saoirse's past ---
+wanderer_saoirse_explains | road | grey | saoirse@0.6,2.8 | marker@2.2,4 | near
+wanderer_saoirse_history | corridor | night | saoirse#2a3a6a@0.8,4:spear; ysolde@-0.6,8:hood; nohero |  | eye
+wanderer_saoirse_confront_won | forest | dusk | man#26222e@0.6,2.8:lie; saoirse@2.2,3.4:arm | sword@-0.2,2.2,.1~60 | near
+wanderer_saoirse_trap_won | forest | night | man#26222e@0.8,3:kneel; saoirse@1.6,3.8 | rope@0,2.6; lantern@2.6,3; log@-2.8,4~50 | near
+wanderer_saoirse_confront_hurt | forest | dusk | man#26222e@1.6,3.4:lie; saoirse@0,2.8; hero@-1.4,1.8:kneel | sword@0.8,2.2,.1; cloth#9a1414@-0.6,1.8,.1*.4 | near
+wanderer_saoirse_aftermath | still earth | night |  | ring@0,0.6*2.4; thread#6a1a3a@-1.2,1; knife@1.2,0.5*1.5; candle@1.4,1.4 |
+wanderer_saoirse_full_truth | forest | night | saoirse@0.8,2.6:sit; hero@-0.9,2:sit | fire@0.1,3.8 | near
+wanderer_saoirse_decision | road | night | saoirse@0.7,3 | signpost@2,4.4; lantern@1.6,3 | eye
+ending_saoirse_disappeared | road | predawn | saoirse@0.9,11:hood |  | far
+ending_saoirse_confronts | meadow | night | saoirse@0.9,3 | map@0.6,2,.1; candle@1.6,2.4,.1; swordup@2.4,3.4,-.3 | near
+ending_saoirse_stays | highroad | gold | saoirse@0.8,2.8:back; hero@-0.6,2.6 |  | sky
+wanderer_saoirse_approach | highroad | dusk | saoirse@1.4,8 | marker@2.4,8*1.4 | far
+wanderer_saoirse_trust_test | road | dusk | saoirse@0.4,2.4 |  | face
+wanderer_saoirse_court_lore | hall | night | saoirse#2a3a6a@2.8,4:spear; nobles7@0,8; nohero |  | eye
+wanderer_saoirse_marrow_methods | study | night | ysolde@0.6,4:chair; nohero | desk@0.6,3.2; letter@0.3,3,.84; candle@1.4,3.2,.84; ink@0.9,3.2,.84 | near
+wanderer_saoirse_flee_texture | moor | gold | saoirse@0.9,3.2:sit; hero@-0.9,2.2:sit | rock@0.9,3.5; sack@2,3 | eye
+wanderer_saoirse_interrogation_lore | forest | night | man#26222e@0.8,3:sit; saoirse@2.4,3.8 | rope@0.3,2.4*.8; lantern@-0.4,2.8; pine@0.9,4.4*.8 | near
+wanderer_saoirse_disappear_prep | road | night | saoirse@0.5,2.6 | broom@1.8,3; lantern@-0.4,3 | near
+wanderer_saoirse_stays_terms | forest | gold | saoirse@0.8,3:arm | log@2,3.6 | near
+wanderer_saoirse_watcher_person | forest | night | man#26222e@0.6,2.4:sit | rope@0.2,1.8*.6; lantern@1.6,2.2 | face
+# --- the crossroads ---
+road_bounty_won | village | dusk | woman@1.2,4; carter@2.6,5; oldman@-3,5; crowd5@1,9 | sack@-0.4,2.4; bread@1.1,3.6,1; signpost@3.8,4 | eye
+road_bounty_fled | forest | night | hero@-0.4,2:sit | roses#33553a@1.4,3*.8; roses#33553a@-2.4,3*.8; orb#ffb060@3,14,1*.4 | high
+road_rob_won | road | dusk | guard@0.6,2.8:lie; man#5a5a66@2.6,5,1.2:sit | wagon#4a5a7a@2.8,5.6; chest@1,4; cloth#3a5a8a@-0.4,3.4; cloth#8a3a4a@0.2,4 | eye
+road_rob_fled | forest | dusk | guard@3,9:arm; hero@-1.6,1 | baretree@1,6; wagon#4a5a7a@5,14 | low
+love_mira_2 | barn | rain_dusk | mira@0.8,2.8:sit; hero@-1,2:sit | basket#a8743c@0,2.6; basket#a8743c@1.9,2.8; sack@2.7,3.4; lantern@1.4,3.6 | near
+love_karr_1 | camp lances | day | karr@0.9,3:sit | bucket@0.9,3.2*1.2; boots@2,2.6; thread#8a8a90@0.2,2.6,.1; tent@2.8,6 | near
+love_karr_3 | tent | night | karr@0.7,3.6:chair | table@0.7,2.8*.8; paper@0.5,2.6,.68*1.3; candle@1.5,2.8,.68 | near
+rep_notice_altered | still white | night |  | paper@0,0.6*3; feather@1.3,0.5*1.2; lantern@1.5,1.5; glove#d8a880@-1.2,0.5 |
+rep_notice_seen | village | night | potboy@1.2,4:carry | signpost@0,3.4; paper@0,3.2,1.2*.7; lantern@1.7,3.8,1; bucket@2.2,4 | near
+rep_inn_barred | inn | night | innkeeper@0.4,3.2; crowd4@1.4,6.4:sit | jar@3,4; spoon@1,2.8,1*1.4 | near
+rep_inn_welcome | inn | night | innkeeper@0.8,4:arm; potboy@-0.6,2.6; man@3,4.6 | cauldron@2,5.2; bench@-1.8,3.4; bowl@-1.4,3.2,.5 | eye
+rep_dispute_terms | inn | night | hobb@-0.4,3.6:chair; jessamy@1.8,3.6:chair | table@0.7,2.8; paper@0.6,2.6,.84; candle@1.2,2.8,.84; ink@0.1,2.8,.84 | near
+rep_dispute_botched | road | grey | hobb@-0.2,3.8:arm; jessamy@1.8,3.8 | ox@4.4,5; sack@0.8,4.4; sack@1.2,4.2; wagon@-4,7 | eye
+rep_dispute_return | road | grey | carter@2.4,5 | signpost@0.6,3.4; paper@0.7,3.2,1.2*.6; stalks#5a7a3a@-2.6,5 | eye
+rumour_dragon | road | predawn | old_woman@0.2,3.8; woman@1.6,3.6; oldwoman@3.2,3.8 | well@1.7,5; bucket@0.8,3; bucket@2.4,3; bucket@-0.9,2 | eye
+rumour_plague | meadow | dusk | pedlar@0.8,3.4:arm; crowd4@3.6,8:sit | fire@-1.4,5; thread@0.4,2.8,1; thread#3060a0@0.9,2.8,1; basket@1.8,3 | near
+rumour_court | inn | night | widow@0.9,3.4; carter@2.6,3.6:chair; carter@-0.9,4.6:chair; crowd4@1,6:sit | table@1.6,2.6*.8; goblet#9a9aa2@0.8,2.6,.66; crown@2.2,2.6,.66*.5 | near
+rumour_coast | road | rain_dusk | net_mender@0.8,3.6; carter@-0.8,4.8; carter@2.4,4.6; woman@3.4,4 | well@3,6; net@-3.6,6*.8; sack@1.4,3 | eye
+halla_first_reading | road | dusk | halla@0.8,3.4:chair | openbook@0.8,2.8,.7*.8; well@3,4.8; horse#5a4030@-3.4,5*.9 | near
+halla_first_page_two | still white | dusk |  | openbook@0,0.6*2.4; ink@1.5,0.9*1.5; candle@-1.6,1.3 |
+halla_first_stance | road | dusk | halla@0.5,2.4:chair | openbook@0.4,1.9,.7*.6 | face
+halla_second_caught | still white | night |  | openbook@0,0.6*2.4; thread#101014@0.7,0.5,.15*1.3; knife@1.6,0.5*1.4; candle@-1.7,1.2 |
+halla_second_missed | still stone | night |  | bowl@1.6,1*1.2; coins#15151a@-0.7,0.6*1.8; coins#f0ead8@0.5,0.5*1.8; coins#f0ead8@0,1.1*1.5; candle@-1.7,1.3 |
+halla_second_case | road | night | halla@0.8,3:chair | well@2.6,4.4; paper@0.4,2.4,.75*.7; lantern@1.6,2.8,.6 | near
+halla_second_mule | village | grey | woman#2a2a30@1.4,4; halla@-0.4,3.8 | horse#5a4030@3.6,4.6*.9; coins@0.5,3,.5 | eye
+halla_third | inn | rain_dusk | halla@0.9,3.4:chair | horse#5a4030@3.4,3.8*.9; book#2a2a34@0.9,2.8,.72; signpost@4.6,5 | eye
+halla_third_table | still white | dusk |  | openbook#a01818@0,0.6*2.6; ink@1.6,0.8*1.6 |
+halla_bought | still | night |  | paper@-0.5,0.6*2.2; knife@0.5,0.6*2; coins@1.3,0.7*1.6; book#2a2a34@-1.8,1.3; candle@1.6,1.5 |
+halla_parole | inn | night | halla@0.6,2.8:chair | book#2a2a34@0.6,2.2,.72; candle@1.6,2.6,.6 | near
+halla_outthought | still white | night |  | openbook@0,0.6*2.4; feather#e8e8f0@0.05,0.5,.16*1.8; candle@1.6,1.4; ink@-1.6,0.8*1.4 |
+halla_argument_failed | inn | night | halla@0.4,2.4:chair | openbook@0.4,1.8,.72*.6; ink@1.1,2,.7 | face
+halla_test_failed | still | night |  | letter@-0.7,0.6*1.9; letter#601010@0.7,0.6*1.9; candle@0,1.4; book#2a2a34@1.8,1.4 |
+halla_ally | inn | dusk | halla@0.9,3.2:chair | table@0.7,2.4*.7; openbook@0.6,2.3,.6*.8; horse#5a4030@4,4.4*.9 | near
+halla_parted | road | predawn | halla@0.9,3.4 | horse#5a4030@2.8,4*.9; book#2a2a34@0.7,2.7,1*.7 | eye
+halla_ran | road | dusk | halla@2.4,7:chair; hero@-1.2,1 | house@6,11; horse#5a4030@4,7*.9; paper@2.4,6.4,.7*.6 | far
+halla_fought_fled | road | night | halla@1.6,7:arm | well@3.6,8; lantern@2.6,6.4; knife@1.2,2.4,.1 | eye
+halla_slain | road | grey | halla@0.6,2.8:sit; carter@-2.8,8; carter@3.6,8.4; woman@2.4,9 | knife@1.8,2.4,.05; book#2a2a34@-0.4,3; horse#5a4030@4.4,6*.9; papers@-0.4,2.4,.05 | near
+halla_last_hunted | highroad | dusk | halla@0.8,3.4:sit | marker@0.8,3.7*1.1; horse#5a4030@2.8,4.2*.9; letter@0.6,2.6,.6 | near
+halla_last_slipped | highroad | gold |  | signpost@1.4,4*1.2; paper@1.5,3.7,1.4*.8 | near
+halla_last_distrained | forest | dusk | hero@-0.6,2.6:lie | rail#6a5238@0.4,3.6,-.5; pine@-2.2,3.8; pine@2.9,3.8; letter@1.2,2.2,.05*1.3 | high
+halla_last_slain | road | grey | innkeeper@3,6.6:back | horse#5a4030@1.4,4*1; signpost@-1,4.4; paper@-0.9,4.2,1.3*.7; house@5,9.6 | eye
+# --- the Salt Road rebellion ---
+event1_levy_lore | study | day | cassin@0.8,4:chair | desk@0.8,3.2; openbook@0.8,3,.84; books@1.8,3.2,.84; coins@0,3,.84 | near
+event1_courier_away | street | night | dessa@0.8,3.4 | lineofwash@0,6; lineofwash@1,9; tower@4,16; basket@2,3.6 | eye
+event1_courier_broke_off | alley | rain_dusk | hero@-1,2.2:sit | opendoor@1.6,12; barrel@1.8,4; puddle@0.4,2.4; cloth#9a1414@-1.4,1.8,.1*.4 | far
+event1_courier_caught | alley | night | reyes@0.6,3; guard@1.8,4.2; dessa@-1.4,4.6:sit; hero@-0.8,1:sit | lantern@0.1,2.6,1.2 | low
+event1_courier_reward | street | night | reyes@0.8,3.4; dessa@2.2,3.8; guard@3.4,4.4 | smallbox@1.4,3,1*.7; brazier@-2.4,6 | eye
+event1_courier_aside | alley | night | guard@1,8; reyes@-0.2,8.6 | boots@0.3,3*.6; lantern@0.4,7.6,1.2; doorway#251a30@-1.9,3; barrel@1.9,5 | eye
+event1_bell_codes | belfry | night | marit@0.8,2.6 | bellrope@-0.2,3.2; rope@-0.2,3; lantern@1.8,2.6 | eye
+event1_road_morning | highroad | grey | tull@0.9,3.2; carter@3.2,6 | cart#a88848@2.6,4.6; wagon@-3,8; wagon@2.8,9; wagon@-2.4,13; wagon@2.4,16; sack@0,3 | eye
+event1_guild_office | study | night | yeva@0.9,4:chair; petra@3,4.2:chair; tamsin@-2.6,4.6 | desk@0.9,3.2; desk@3,3.4*.8; papers@0.6,3,.84; candle@1.6,3.2,.84; paper@3,3.3,.7 | eye
+event1_unrest | street | day | yeva@0.6,6.4; crowd18@0,9; guards5@0,15 | crate@0.6,6.6*.7; paper@1,6,1.4*.6 | high
+event1_brokered | hall | day | yeva@-1.8,4.4:chair; petra@-2.9,5.2; farrant@2,4.4:chair; reyes@3.8,4.4:chair; vell@0.4,7:back | longtable@0,3.6; papers@-1,3.4,.84; openbook@3,3.4,.84*.7; jug@0.4,3.6,.84 | eye
+event1_brokered_cost | gate | dusk | farrant@1.2,4; tull@2.4,4.4 | desk@1.4,3.2; openbook@1.4,3,.84*.7; wheel@-3,4~60; wagon@-1,10; wagon@0.4,15 | eye
+event1_broker_failed | street | day | vell@1.4,6; soldier@0.2,4; soldier@-1.6,5.4; farrant@3,6.4 | stairs@1.6,7*1.2 | near
+event1_slow_carry | gate | day | tull@-0.2,4.2; farrant@1.6,4.4:chair | table@1.4,3.6; coins@0.9,3.4,.84*1.3; coins@1.6,3.4,.84*1.3; wagon@-3,6; wagon@-3.6,10; wagon@-2.8,14 | eye
+event1_three_and_two | highroad | day | carter@-1,8; carter@2.4,9; carter@1.8,5 | wagon@-3,6; wagon@3.4,7; wagon@-2.6,12; tower@6,20; tower@-9,34 | sky
+event1_grain_thief | highroad | night | man@1.2,3.8:back | wagon@2.8,4.6; sack@1.9,3.6; hay@1,3.2*.35; orb#ffa040@-3,22,.4*.5 | near
+event1_thief_down | highroad | night | man@1.4,3.2:sit; marit@-0.2,4; tull@2.8,4.4 | wagon@3,6; lantern@0.4,3.8,1; jug@-0.5,3.4,.8*1.2; sack@1.9,2.6~70 | near
+event1_thief_fled | highroad | night | carter@1.2,5; tull@2.6,5.4; hero@-1.4,1.6:kneel | wagon@3.4,6.6; lantern@1.8,4.8,1; hay@1,3*.4; boots@-0.2,3*.6 | eye
+event1_eve | cottage | night | marit@0.4,3:kneel; tamsin@2.6,4:chair; hero@-0.8,2:chair | table@2.8,3.4*.7; rope@2.7,3.3,.6*.8; bowl@0.9,2.4,.05; cloth#4060a0@-0.2,2,.1*.5 | near
+event1_ram | gate | grey | soldiers8@0.4,3.2:back; vell@4,5:ride | log@0,5.4,1.2*2.2~90; wheel@-1,4.4; wheel@1.2,4.4 | low
+event1_between_lines | highroad | grey | reyes@-3.4,5; soldiers6@0,14 | wagon@3.4,3; wagon@-3.8,2.6; log@0,12.6,1*2 | far
+event1_regime_change | gate | gold | soldier@0.4,4:arm; soldier@1.8,4.6; soldier@3,5; vell@-1.8,7:ride; crowd8@3,8 | spears@0,3,-.8~80; spears@1.4,3.4,-.8~80 | eye
+event1_council_night | gate | night | farrant@0.6,3.4; carter@2,4:arm; crowd10@0.4,8 | table@1.6,3.4*.8; rope@0.6,3.9,1.9; book@0.6,3,1.1; torch@-3,5; torch@4,6 | near
+event1_farrant_spared | road | dusk | farrant@0.9,5:back | book@1.2,4.8,1; gate@4,16; signpost@-3,6 | far
+event1_farrant_hanged | gate | grey | yeva@1.6,4.6; petra@2.7,5; marit@3.6,5.4; reyes@-0.4,3:kneel | openbook@0.4,2.3; rope@0.2,5,2.4; papers@1,2.4 | near
+event1_last_compromise | highroad | dusk | vell@0.3,4; petra@1.8,4.4; yeva@2.9,4.6; soldiers4@-3.4,8 | desk@1.4,3.4; paper@1.2,3.2,.84*1.4; ink@1.9,3.3,.84; wagon@4.4,8 | eye
+event1_compromise_cost | highroad | grey | petra@0.8,3:sit; marit@3,5 | paper@0.2,2.4*1.4; tower@4.4,12; wheel@-3,5~60 | eye
+event1_sentences | street | rain_dusk | reyes@0.6,4:back | paper@-0.2,4.6,1.5*1.4; paper@0.7,4.6,1.5*1.4; paper@1.6,4.6,1.5*1.4; bucket@1.4,3.6; book@-0.6,2.4*.8 | near
+event1_commuted | gate | day | reyes@0.6,3.6; marit@2,4.2; tamsin@2.9,4.6; crowd6@0,8 | openbook@0.5,3.1,1.1*.8 | near
+event1_gallows | gate | grey | nohero; marit@0.2,5; tamsin@1.4,5.4; guard@-1.2,5.6; guard@3,5.8; crowd8@4,8 | lantern@0.2,5.6,2.8; rope@0.2,5.5,2.2; doorway#ffb060@-4,7 | far
+
+# --- the northern war ---
+event2_envoy_private | warehouse | grey | sera_vaun@0.8,3.4; boy@-3,6; clerk@3.2,4.6 | scales@2.2,3.4,.84*2; table@2.2,3.6*.8; jug@2.9,3.4,.84; banner@-3.4,6.2*.8 | near
+event2_envoy_claim | gate | grey | sera_vaun@0.6,3.2; boy@1.8,3.8; guard@-0.8,5 | banner#4a6a8a@2.2,4*.9; wagon@-3.4,8; horse@4,5 | near
+event2_envoy_spurned | gate | grey | sera_vaun@0.8,5:ride; boy@2.8,4.2; crowd6@-3,7 | banner#4a6a8a@3.2,4.4*.9; rubble@3,3.4*.5 | eye
+event2_recruitment | market | day | clerk@-0.4,5:chair; clerk@1,5:chair; clerk@2.4,5:chair; farmers5@1,8; soldier@4.2,4.4 | longtable@1,4.4; papers@0.4,4.2,.84; coins@1.6,4.2,.84; paper@-0.4,2.4*1.4; bell#a03020@4.2,3.8,.7*1.2 | eye
+event2_brewing | tent crown | day | aldous@2,4.4; noble@0.6,4.8; soldier@-0.8,4.4 | table@0.6,3.6; map@0.6,3.4,.84*1.7; candle@1.4,3.8,.84 | near
+event2_deserter_posted | camp crown | grey | jory@-0.4,3.4; soldier#7a2424@1.4,3.8 | cart@3.2,5; paper@0.5,3,1.1*.9; rail@-3.4,5 | near
+event2_provost | camp crown | rain_dusk | jory@-0.6,4; man@0.4,4.4; man@1.2,4.6; man@2,4.8; soldier#7a2424@3.4,4 | cart@4.4,6; rope@4,4.4,1; column#5a4630@4.6,6.6 | eye
+event2_eve | camp crown | night | soldier@1.2,3.2:sit; soldier@2.6,4:sit; soldier@-3,5:sit; hero@-0.8,1.6:sit | fire@0.3,3.4; paper@1,2.6,.3*.8; fire@4.4,9; fire@-5,10; jug@2,2.8 | eye
+event2_active | battle | predawn | soldiers6@-3.4,8; reachmen6@4,12 | spears@0.8,3.6; crow@0.9,3.5,1.4*1.6; house@1,16; smoke@-6,20 | eye
+event2_fenn_out | barn | day | aldous@0.6,4; soldier@2.4,3.6:sit; soldier@3.4,4:lie; soldier@-3.2,4:sit; soldiers5@1,7 | sword@1.3,3.6,.7; broom@-1.9,4; hen@0,2.2; hen@1.6,2 | near
+event2_rescue_fails | field | grey | aldous@0.4,3:kneel; hero@-1,1.8:sit | spears@1.6,3.2,-.6*.7; spears@-2.6,3,-.6*.7; house@4,13; wall@2,10 | low
+war_wanderer_reach | field bare | grey | reachmen4@4,13; hero@-0.4,2.4:kneel | puddle@0.2,3.6; stalks#7a5a2a@1.6,3; stalks#7a5a2a@-1.8,3.4; house@2,14; banner@6,18*1.4 | low
+war_wanderer_fail | field bare | rain_dusk | hero@-0.3,2.6:sit | puddle@-0.2,3*1.6; puddle@0.6,4.6*1.6; stalks#7a5a2a@2,3.4; stalks#7a5a2a@-2.4,3.6; house@3,15 | high
+war_civilian_organize | camp crown | day | smith@0.6,4; woman@1.6,4.4; carter@2.6,4; woman@3.6,4.8; boy@-3,4.6 | cart@4.6,6.6; bucket@0.9,3.2; bucket@1.9,3.4; rope@2.8,3.2; banner@-5,9 | eye
+war_civilian_fail | camp crown | grey | soldier#7a2424@0.6,3.2:arm; carter@2.2,4.4; woman@3.2,4.8 | cart@4.2,7; bucket@2,3.4 | near
+war_elf_ward_attempt | battle | red | hero#2e5a40@-0.6,1.8 | orb#60ffb0@-0.8,4,1.2*.6; orb#60ffb0@0.1,4,1.9*.6; orb#60ffb0@1.1,4,2.1*.6; orb#60ffb0@2,4,1.7*.6; orb#60ffb0@2.7,4,1*.6; bigfire@1.4,12; house@4,13 | eye
+war_elf_fail | field bare | red | hero#2e5a40@-0.9,2:kneel; reachmen4@4,13 | orb#406a50@0.2,3,.05*.4; orb#406a50@0.9,3.6,.05*.4; bigfire@1,14; spade@-0.2,2.6 | eye
+war_dwarf_engineer | battle | day | hero#6b4020@-1.2,1.6; reachmen4@5,12 | rubble@1,5*2; rubble@2.8,5.4*2; rubble@-0.6,6*1.5; rail@0.2,3; house@3,9*1.3; smoke@1.6,7*.5 | eye
+war_dwarf_fail | battle | grey | hero#6b4020@-1,1.8:sit | rubble@0.6,3.6*1.8; rubble@2,4.4*2.4; house@2,8*1.3; rail@-0.2,2.4; rubble@-2.4,4*1.4 | near
+war_vampire_extract | battle | grey | hero#241c30@-1.2,1.4; soldier@1,3.8:lie; soldier@2.4,4.2:sit; aldous@3.4,4.6 | sword@0.2,3.4,1.8~20; sword@1.4,4.6,2.2~20; sword@2.4,5,1.7~20; house@4,10*1.3; hen@0.4,2.4 | eye
+war_vampire_fail | barn | red | hero#241c30@-1.2,1.4:kneel; soldier@0.8,3.6:sit; soldier@2,4:lie; soldier@3.2,4.4:sit; soldiers4@0,7 | cloth#8a1414@0.6,2.6*.6; cloth#8a1414@2,3*.6 | eye
+war_mercenary_exploit | battle | grey | casswell@0.8,3.2; reachmen8@4,14 | wagon@-2.6,8; spears@2.4,4; banner@5,16 | near
+war_mercenary_fail | camp crown | grey | casswell@0.8,3.2:arm; soldier#7a2424@2.2,4; soldier#7a2424@3.2,4.4; soldiers5@-3,9:back | banner@4.6,7 | near
+event2_treaty | village | grey | threska@0,4.4; aldous@2.4,4.4; clerk@1.2,5.4; soldier@4,6; reach@-3.4,6 | well@1.2,4.2; map@1.2,3.9,1*1.2 | eye
+event2_northern_victory | field bare | dusk | reachmen6@-3,7; soldiers5@3,6:back; threska@4.4,4.4 | marker@0.6,4.4*1.8~18; rope@1.6,4; banner#4a6a8a@5,8; house@-6,16 | eye
+event2_road_home | ford | grey | soldiers6@0,11:back; soldier@2.6,4:sit | wagon@-2.4,9; wagon@3.6,14; wheel@1.6,6.4,-.4 | eye
+event2_salt_road_checkin | still | day |  | letter@-0.4,0.6*2.4; paper@0.8,0.8*1.9; sack@1.8,1.7*.5; cup@-1.6,1.1*1.4 |
+event2_salt_road_checkin_end | road | gold | hero@-0.3,2.2:face | letter@0.2,1.5,1*.7; wagon@4,12; signpost@2.6,6 | near
+
+# --- the Sun Temple ---
+event3_sweeping | ruin | day | bellik@1,3.8; hero@-1,2:nostaff | broom@-0.4,2.2; broom@1.6,3.6; stalks@3.6,5 | near
+event3_offerings | ruin | gold | woman#5a5468@0.6,3.6:back | spoonhorse@1.6,3; roses@2.4,3.4*.5; thread@1,2.6; egg@2,2.6*.5; bowl@3,3; boots@1.8,3.8*.5 | near
+event3_lore | ruin burnt | dusk | ithrenel@0.9,3.4:sit | rubble@2.6,4.4; column@3.6,6 | near
+event3_vault_dust | vault | night | sorne@0.6,3.4 | shelf@2.4,5; books@2,4.8,1*.7; bell@3,4.8,1*.7; candle@1.2,2.8,1 | near
+event3_vault_shown_out | cellar | night | sorne@0.8,3.6; soldier@-3,4.6:lie; woman@3.2,4.6:sit; child@3.8,4.8:sit | barrier@1.6,5; cauldron@-0.6,5; lantern@1.4,3.4,.9 | eye
+event3_rane_dismissed | ruin | day | rane@1.2,7:chair; coyle@3,6 | table@1.2,6.2; candle@0.8,6,.84; lantern@1.6,6,.84; papers@1.2,6,.84; wall@-4,4 | far
+event3_rane_doubts | wall | grey | coyle@0.4,3.4:arm; rane@2,4 | cloth@1.2,2.4*1.4; boots@0.9,2.3,.1; coins@1.6,2.3,.1; knife@1.3,2.1,.1; letter@1.8,2.5,.1 | near
+event3_night_vault | cellar | night | man#3a3a30@1,5:back; hero@-1.6,1.2:sit; woman@3.4,4.4:lie | lantern@1.6,4.8,.9; barrier@1,5.8; brazier@-3,5 | eye
+event3_finder_caught | vault | night | sorne@-0.2,3.6; soldier@1.2,3.2:sit | stairs@2,5; candle@-0.6,3,1; shelf@-3,5 | near
+event3_finder_gone | vault | night | sorne@0.6,4:back | bell@-0.6,2.6*1.4; book@1.4,2.8*1.4; paper@2.2,3.2; shelf@2,5.4; candle@1.1,3.6,1 | eye
+event3_ash_doubt | courtyard | dusk | ash_speaker@0.4,3.4; tansy@1.8,3.2:sit | jar@1.8,3.4*1.4; jar@3,4*1.6; jar@3.6,3.6*1.4; barrel@-3.6,5 | near
+event3_mourning | ruin | night | coyle@0.6,3; ashes6@3.4,7:sit; monks4@-3.4,8:sit | paper@1.6,2.4; paper@2.2,2.8; candle@2.6,5; candle@3.4,5.4; candle@4.2,5; candle@-3,6; candle@-4,6.4; coins@0,2.6,.7 | near
+event3_heap_searched | ruin | night | guard@0,3.6; guard@1.6,3.8:kneel; sorne@3.2,4.4 | lantern@0.4,3.2,1; boots@0.9,2.6*.6; spoon@1.4,2.4*1.6; orb#6a8ac0@0.4,2.4*.3; thread@2,2.6 | near
+event3_gathering | ruin | predawn | bellik@0.4,4:arm; ashes6@2.6,7 | broom@0.9,3.9; basket@2.4,5.8*1.4; altar@-1,5.4 | eye
+event3_box_clear | kitchen | grey | sorne@0.9,3.4 | cauldron@2.2,4*1.2; ring#c8c0b0@-0.4,2.4*2 | near
+event3_box_seen | ruin | grey | coyle@0.2,3.8; sorne@2.2,3.8; rane@3.4,4.6; crowd8@0,8 | cauldron@1.2,3.4*1.1; smallbox@1.2,3.3,.8; spears@-0.4,4 | near
+event3_split | ruin | grey | bellik@0.6,4.4:back; ash@-0.4,5.4:back; ash@2,5.4:back; crowd8@3.6,8 | coffin@0.8,6,.7; broom@1.1,4.2; candle@-3,5; candle@-3,6 | eye
+event3_ash_stand | graveyard fresh | grey | ash_speaker@0.8,4; girl@1.8,3.8; bellik@3.4,5 | coffin@0.8,5; chain@3,4; candle@-0.4,4; candle@-1,4.6 | eye
+event3_unify_held | ruin | day | bellik@1,4; crowd10@0,8:sit | bench@-3,6; bench@-1.4,6; bench@0.4,6; bench@2.2,6; bench@4,6; chain@1.6,3.4; column@-5,6 | eye
+event3_unify_broke | ruin burnt | red | woman@0.6,4; boy@3.4,5.4:arm; crowd10@0,9 | bigfire@0.4,3.4*.5; fire@1.4,3; rubble@2.2,3*.4; rock@-0.4,3,2.2*.25 | near
+event3_chains | ruin | dusk | rane@0.2,4; bellik@1.8,4; monks4@4,7 | coffin@3.4,5; chain@0.8,3; chain@2.4,3; paper@1,3.6,1.1; doorway@-4,6 | eye
+event3_new_orthodoxy | courtyard | gold | crowd5@1.8,5:sit; tansy@0.6,4:sit | cauldron@-0.6,4.4; cauldron@-2.4,5; bench@1.2,4.4; bench@2.8,4.4; bowl@1.8,4.2,.5 | eye
+event3_zealots | ruin | grey | ansa@1.8,4; coyle@0.4,4.4:chair; crowd5@4,8 | table@0.6,3.6*.8; cloth#c8c0b0@-1,5*2; candle@-0.4,4.6; paper@0.6,3.4,.68 | near
+event3_abandoned | ruin | rain_dusk |  | stalks#5a8a3a@1,4; stalks#5a8a3a@-2.4,5; flowers@2,3.6; flowers@0,5; bench@2.8,5; broom@3.2,5.4 | far
+
+# --- Skell Ridge ---
+dragon_supper | cottage | night | ilse@2.6,4.4; pip@0.4,3.8:chair; wren@1.8,4.4:chair; hero@-0.8,2:chair | table@0.8,3.2; bowl@0.4,3.1,.84; bowl@1.4,3.2,.84; bowl@-0.2,2.8,.84; cauldron@3.6,4.6; dog@-2.6,3.4 | eye
+dragon_warden | moor | grey | dagna@1,3.4 | signpost@2.4,4; paper@2.4,3.8,1.2*1.4; wall@-4,7; sheep@4.4,8 | near
+dragon_shearing | barn | day | oldwoman@1.4,3.8:chair; man@2.8,4.2; woman@-3,5:chair; hero@-0.9,1.8:kneel | sheep@0.2,3; jar@0.8,2.4; cup@1.9,3.2,.5*1.4; broom@3.6,4.6 | near
+dragon_quill_lore | inn | night | quill@0.8,3.6 | table@1,2.8; map@0.9,2.6,.84*1.5; candle@1.8,2.8,.84; cup@0,2.8,.84; egg#c06a30@1.4,2.9,.84*.4 | near
+dragon_gilt_lances | village slate | grey | lance@0,6:ride; lance@1.8,6.4:ride; karr@0.9,4:ride; lances6@0.8,12 | wagon@4,12 | eye
+dragon_wagon_seen | yard | dusk | guard@2.6,4 | wagon@3.4,5.4; horse@0.4,4.4; horse@-0.6,5; smoke@0.6,5,1.6*.2 | eye
+dragon_wagon_rebuffed | yard | night | guard@1,3.6:chair; karr@3.4,6:back | wagon@2.2,5.6; crate@1,3.8*.7; hammer#8a8f98@1,3.1,.7*1.4; fire@4.2,7 | near
+dragon_karr_fire | camp lances | night | karr@1,3.4:sit; lances4@4,8:sit; hero@-0.8,1.8:sit | bucket@1,3.7*1.2; bucket@-0.8,2*1.2; fire@0.1,3.8; spoon#b08850@0.8,2.7,.6 | near
+dragon_raid_pip_saved | cottage | red | pip@0.8,3.4:sit; hero@-1,1.8:kneel | table@0.8,3.6; dog@1.4,3.2; cloth#4a3a2a@0.7,3.2*1.2; chair@2.6,3; bigfire@-3,6*.6; bigfire@3.4,6*.6 | low
+dragon_raid_pip_burned | cottage | red | pip@0.8,3:lie; hero@-0.8,1.8:kneel | log@0.6,4,.8~30; log@2,4.2,.4~-20; bigfire@2.8,5*.7; bigfire@-2.8,5*.7; dog@1.8,2.6; rubble@3,3.4 | near
+dragon_raid_bell | belfry | raid | hero@0.1,3:nostaff | bellrope@0.3,3.2; dragon#2a1420@6,30,6*1.2 | eye
+dragon_raid_ballista_hit | village slate | raid | lance@-0.6,4:back; lance@0.6,4.4:back; lance@2,4.2:back; karr@3.4,4:arm | ballista@0.8,5.2; dragon#5a6068@3,24,9*1.3; spears@3.2,22,9 | eye
+dragon_raid_ballista_miss | village slate | raid | lance@0.6,3.4:lie; lance@2.4,4:kneel; hero@-1.2,1.6:sit | ballista@1,6; bigfire@1,6.6*.9; bigfire@-4,9; dragon#2a1420@-4,30,12 | low
+dragon_cairn | meadow | grey | wren@0.8,3.8:kneel | shadow#101010@1.6,4; dog@1.7,4; cairn@2.8,4.6*.7; wall@-4,8 | near
+dragon_wardstones | ridge | dusk | wren@3.4,6 | marker@0.4,4.4*1.5~10; marker@1.2,4.7*1.5~-6; marker@2,4.4*1.5~-12; orb#ff9040@0.4,4.1,.7*.3; orb#ff9040@1.2,4.4,.8*.3; orb#ff9040@2,4.1,.7*.3 | near
+dragon_tunnels | cave forge | night | wren@1.8,4; hero#6b4020@-1.2,1.4 | rift@0.4,3.8; hammer@0,2.6*1.4; column@-3.6,6; column@3.8,6; glow#ff8030@0.4,4.4 | high
+dragon_nest_fail | cave forge | night | wren@0.4,3.4; hero@-0.9,2 | dragon#3a4048@3,13*1.2; egg#8a4a30@-2.6,5; egg#8a4a30@-3.2,5.4; orb#ffb030@1.6,11,4*.5 | low
+dragon_descent_blind | ridge | grey | karr@0.8,3.6; wren@-0.4,4.2; lances6@3,8 | ballista@3,6.4; rope@1.2,3.2,1 | eye
+dragon_karr_law | stable | night | dagna@0.2,4; karr@1.8,4.2; wren@0.9,5; crowd5@-3,7 | wagon@3.6,5.6; egg#c06a30@2.8,4,.9*.8; book@0,3.6,1; glow#ff8030@2.8,4 | near
+dragon_karr_yields | stable | night | karr@1.2,3.6:sit | wagon@1.8,5; egg#c06a30@2.2,3.8,.9*.8; cloth#c8b890@1.9,3.4,.5; glow#ff8030@2.2,3.8; lantern@0,3.4 | near
+dragon_karr_refuses | stable | night | karr@0.8,3.4:arm; guard@2,4; guard@3,4.2; guard@-0.4,4.6 | wagon@3.6,6; lantern@1.4,3.4,1.2 | near
+dragon_egg_taken | meadow | night | wren@0.8,3.2:kneel; hero@-0.9,2:kneel | egg#d07030@0.1,2.8*.8; glow#ff8030@0.1,2.8; cloth#6a5a4a@0.1,2.6; house@5,12 | near
+dragon_egg_caught | stable | night | guard@1.2,3.4:chair; hero@-1.4,1.4:kneel | lantern@0.6,3,.9; wagon@3,5; hammer#8a8f98@1.2,2.9,.7*1.4; hay@-3,4 | near
+dragon_end_appeased | village slate | raid | hero@-0.4,2.2:kneel; karr@-3.4,5 | egg#d07030@0.3,3.2*.7; cloth#1f6a60@0.3,3; dragon#7a8088@2,11*1.3; glow#ff8030@0.3,3.2 | low
+dragon_end_fled | village slate | predawn | wren@0.8,4:back; pip@1.6,4.2:back; dagna@2.8,4.6:back | dragon#4a5058@-2,40,18*1.1; smoke@6,14*.5; burnthouse@5,8 | sky
+dragon_end_slain | village slate | raid | karr@-0.6,5; lances4@-3.6,8; wren@4.4,5.6 | dragon#6a7078@2,8*1.2; spears@1.4,6.6,1.6; tower@4,13; rubble@0,5.4*1.4; rubble@3.4,5 | eye
+dragon_end_slain_without | village slate | predawn | karr@-0.6,6; hero@-1.6,1.4:kneel | well@-0.2,3; dragon#6a7078@3,9*1.2; rubble@1,5.4; smoke@-4,12*.5; shield@1.8,4.4 | eye
+dragon_coda | marsh | rain_dusk | carter@1.4,5:ride | house@4,9; signpost@-3,6; cloth#101014@-3,5.8,1.2*.4 | far
+
+# --- what the dragon left behind ---
+dragon_court_karr | inn | night | karr@1,3.4:chair | table@0.9,2.6*.8; jug@1.4,2.6,.66; cup@0.2,2.4,.66*1.2; cup@1.1,2.4,.66*1.2 | near
+dragon_court_freed | street | night | quill@0.8,3.6 | egg#d07030@0,2.4,.9*.6; glow#ff8030@0,2.4,.9; gate@2.4,9; lantern@2,3.8 | near
+dragon_court_refused | garden | dusk | ysolde@1.4,10 | window#ffd890@0.4,9,1*1.6; window#ffd890@2.4,9,1*1.6; cage#d8a040@2.2,9.4; tree@-3.4,6*.6; wall@-5,4 | far
+dragon_court_quill | kitchen | day | quill@0.8,3.6:sit | sack@0.8,3.8; dragon#c06a30@1.6,3.2,.4*.09; bread@2.6,3.4; sack@-3,4; smoke@1.8,3,1*.12 | near
+dragon_court_footnote | kitchen | night | quill@1.6,3.8; hero@-0.4,2.2:face | dragon#c06a30@-0.2,2.3,1.35*.08; hearth@3,5; bread@2.4,3 | near
+dragon_tally_pip | meadow | dusk | pip@0.6,3:sit; hero@-0.9,2:sit | wall@1,4; sheep@3,5; sheep@4.4,7; house@-6,14 | near
+dragon_tally_leave | village slate | dusk | dagna@1,3.6:arm; ilse@2,4.2; pip@2.8,4.2; wren@3.6,4.6; crowd6@-3,10 | fire@-2.6,8; sheep@5,8; lamb@5.4,7.4; basket@1.8,3.6 | eye
+
+# --- the plague ---
+event4_stove | inn | day | hendrik@0.8,3.6:chair; tob@-0.6,3; pella@2.4,3.8:chair; dorrie@3.4,4.8 | wheel@0.6,2.8,.4; jug@-0.8,2.6,.9; stove@-3,5; paper#30343a@2.2,3.2,.8 | eye
+event4_lore | workshop | grey | nella@0.9,4 | longtable@0.9,3.2*.8; scales@0.9,3,.66*1.6; jars@2.2,3.2,.66; jar@-0.4,3.2,.66; shelf@3.4,5 | near
+event4_rumors | stable empty | grey | yssa@1,3.6 | cot@2.8,4.4; cot@2.8,6; cot@-3,4.6; hay@0,3; hay@-3.4,6.4 | near
+event4_water | village | grey | fen@0.6,4:back; hero@-0.9,2 | bucket@1.1,3.6,.4; bucket@-0.2,2.4,.3; puddle@1,2.8; cloth#101014@3.4,6,1.2*.4; cloth#101014@-3.4,6,1.2*.4; well@3,9 | eye
+event4_ruin | marsh | dusk |  | stairs@1,8; wall@-1.2,8.6; wall@3,8.6; doorway#080810@1,8.4; candle#6090ff@0.6,2.6,.9; stalks@3,5; stalks@-3,5 | eye
+event4_ruin_ok | still stone | night |  | knife@0.9,0.6*2; cloth#e8e0d0@-0.4,0.6*1.6; hay#3a5a3a@-0.4,0.6,.1*.3; lantern@1.6,1.5*.7 |
+event4_ruin_bad | cellar | night | hero@-0.7,2.2:kneel | jar@0.6,2.8*1.3~80; smoke#d8d0b0@0.8,3,.2*.25; lantern@1.8,3.2; rubble@3,4.4; column@-3.4,5 | near
+event4_outbreak | kitchen | night | dorrie@1.4,3.8; tob@-0.2,3.4 | table@0.8,2.8*.8; jug@0.2,2.7,.66*1.3; cup@1,2.6,.66*1.4; cup@1.8,2.7,.66*1.4; chair@3,3 | near
+event4_corvin_grief | chapel | grey | corvin@0.8,4.4:arm; woman@-0.6,6:chair:back; crowd6@2.8,6.4:sit | candles@1.8,4.4; ring#c8a040@1.3,4,1.1; altar@0.8,5.4 | near
+event4_corvin_wall | village | grey | corvin@0,4.4; woman@1.4,4; oldwoman@2.1,3.9; crowd5@4,8 | rock@0,4.6; doorway@4.4,6; cloth#d08080@2.1,3.5,1.1*.2 | eye
+event4_hendrik_night | stable | night | hendrik@0.8,3.2:lie; hero@-0.8,2.2:sit | sack@1.6,3.4; lantern@0.4,4; hay@2.6,4.4; cot@-3,5 | near
+event4_rest | barn | night | hero@-0.2,3:lie | hay@0.6,3.4; hay@-1.6,3.8; hay@2,4; boots@0.8,2.2*.7; lantern@3.4,5 | high
+event4_line_held | village | dusk | dorrie@-0.6,3.4; hob@1.6,9; crowd4@-3.6,6 | rope@0.4,5.4,.9*1.4; stump@-1.6,5.4; stump@2.6,5.4; basket@0.6,5; barrel@3,9 | eye
+event4_line_broke | village | dusk | dorrie@0.8,8; hob@1.4,8.6:kneel; hendrik@-0.4,4:arm; crowd4@-3.6,6 | rope@0.4,5.4,.4*1.4; stump@-1.6,5.4; stump@2.6,5.4 | eye
+event4_quarantine | stable empty | night | nella@-0.4,4; yssa@0.9,4.4; bettina@2.2,4 | chest@1,3; jug#a8783a@1,2.9,.6*.8; cot@-3.4,5; cot@4,5; lantern@1.8,3 | near
+event4_crisis | stable empty | night | hendrik@0.6,3:lie; hero@-0.8,2:sit; yssa@2.4,4.4:back | lantern@1.6,3.4; bucket@-0.2,3.4; cot@-3.4,5; cot@3.8,5 | near
+event4_crisis_turn | stable | predawn | hendrik@0.8,3.2:sit; hero@-0.8,2.2:sit | hay@1,3.6; cup@0.2,2.4,.05*1.5; lantern@2.2,4 | near
+event4_crisis_slip | stable empty | night | hendrik@0.4,2.8:lie; hero@-0.4,2.2:kneel; man@3.2,4.4:sit | lantern@1.2,3.4; bucket@1.6,2.8; cot@-3.4,5 | near
+event4_spreads | village | predawn | yssa@0.9,3.6; tob@-3,5 | cart@4,9; boat@-4,11; rope@0.4,5.6,.3*1.4; barrier@1.6,6~60; smoke@6,20*.6 | eye
+event4_mystery | marsh | day | tob@0.8,4:arm | paper#30343a@0.8,3.7,1.7*1.6; boat@3,6; wall@1,22; doorway#080810@1.4,21.6*1.4 | eye
+event4_hendrik_aftermath | infirmary empty | day | hendrik@0.8,3.4:bed; yssa@2.4,4.4 | bed@0.8,3.6; bucket@-0.6,3; cup@1.8,3,.5 | near
+event4_hendrik_lesson | infirmary empty | gold | hendrik@1,3.6:sit; hero@-0.9,2:chair | bed@1,3.8; wheel@0,3,.2; knife@0.5,2.8,.5*1.4; rock#8a8f98@0.4,2.6,.4*.3 | near
+event4_hendrik_rest_easy | infirmary | dusk | hendrik@1,3.6:bed; yssa@3,5:back | bed@1,3.8; candle@2,3.4,.6 | near
+event4_hendrik_grief_stay | infirmary empty | dusk | yssa@2.4,4.4; hero@-0.7,2.4:chair | bed@0.8,3.6; cloth#6a5030@0.8,3.2,.6*1.2; rock#8a8f98@0.2,2.8,.6*.3; candle@1.8,3.4,.6 | near
+event4_hendrik_grief_go | infirmary empty | grey | yssa@0.8,3.4:arm | chest@2,3.4*.8; letter@0.3,3,1; bed@3.4,5 | near
+event4_mira_letter_friend | road | gold | hero@-0.4,2.2:face:sit | letter@0.1,1.7,.7*.9; marker@1.6,3.4; flowers@2.4,3.4; hen@1,2.8 | near
+event4_mira_letter_estranged | still | grey |  | paper@0,0.6*2.4; cup@1.3,1*1.4; glove@-1.4,0.6 |
+
+# --- the succession ---
+event5_halvern_table | study | day | halvern@1,4.2:chair | longtable@0.8,3.4; papers@-0.6,3.2,.84; papers@0,3.2,.84; papers@0.6,3.2,.84; papers@1.2,3.2,.84; papers@1.8,3.2,.84; ink@2.3,3.4,.84 | near
+event5_marrow | courtyard | day | ysolde@0.8,4:chair; corenna@1.8,4.4; clerk@3.4,5 | bench@0.8,4.2; book@0.7,3.6,.7*.7; flowers@-3,6 | near
+event5_belltower | gate | dusk | guard@0.3,3.8; guard@1.6,3.8; guards4@-3.4,7 | ring#c8a040@0.9,3.5,1.1*1.2; tower@-6,16; torch@3.4,5 | near
+event5_precinct | ruin | day | sorne@1,4.6:sit; crowd6@2.8,5:sit; sweeper@-3,6 | cauldron@-0.6,4.6; cauldron@-1.6,5; bench@1.4,4.8; bench@3.4,4.8; bowl@0.4,4.4,.5 | eye
+event5_precinct_ansa | market | day | ansa@0.8,3.6:sit | bucket@0.8,3.8*1.2; paper#30343a@0.6,3,.6*1.2; paper@2,5,1.8*2; sack@2.4,4; sack@3,4.2 | near
+event5_precinct_rane | courtyard | grey | rane@0.8,4.2:chair; coyle@2.6,4.4 | table@0.8,3.4*.8; openbook@0.8,3.2,.66*.8; ink@1.4,3.4,.66; door@1.6,6.4 | near
+event5_king_clear | chamber | night | king_aldric@0.9,3.6:bed; hero@-0.8,2.2:chair | bed@0.9,3.8; boots@-0.2,2.8; map@0.4,2.8,.6*.7; candle@2.2,3.6,.7 | near
+event5_king_muddled | chamber | night | king_aldric@0.9,3.6:lie; man@3.4,5:chair | bed@0.9,3.8; candle@2.2,3.4,.7; bowl@-0.2,3,.5; crown@-3,5.4,1 | eye
+event5_kings_word | corridor | night | halvern@0.8,3.2; guards6@1,8 | table@0.6,2.6*.8; paper@0.4,2.5,.66*1.3; candle@1.1,2.6,.66 | near
+event5_eulogy | chapel | night | aldous@-0.2,4.6; crowd12@0,2.6:back; wexler@2.6,5.6 | coffin@1,5.4,.7; candle@0.2,5.2,.9; candle@1.8,5.2,.9; candle@0.2,6,.9; candle@1.8,6,.9 | high
+event5_wake | chapel | night | wexler@1.6,4.2; ysolde@-0.6,5; tobias@3.2,5 | coffin@0.6,5.6,.7; candle@-0.2,5.4,.9; candle@1.4,5.4,.9; rail@1.9,4,.2 | near
+event5_wake_small_hours | chapel | night | ysolde@2,5; wexler@-2.6,5.4; hero@-0.4,2.6:nostaff | coffin@0.8,6,.7; candle@0,5.8,.9; candle@1.6,5.8,.9 | low
+event5_wake_held | chapel | predawn | tobias@0.8,3.4; wexler@2.6,5; ysolde@-3,6:back; corenna@-2.4,5.4 | coffin@0.8,6.4,.7; candle@0,6.2,.9 | eye
+event5_wake_fell | chapel | night | tobias@0.2,2.8:arm; wexler@2.4,4.6; hero@-0.9,2:kneel | coffin@1,6,.7; candle@0.2,5.8,.9; candle@1.8,5.8,.9; book@2.2,4.2,1.1*.4 | near
+event5_cookshop | alley | day | corenna@0.4,3:sit; mother_hask@1.8,4.8 | bench@0.4,3.2*.7; bowl@0,2.6,.6*1.2; smoke@2,5,1.8*.2; barrel@-1.8,4 | near
+event5_rolls_found | vault | night | wexler@0.9,3.6 | table@0.8,2.9*.8; paper#e8dcb0@0.5,2.8,.66*1.7; smallbox@1.4,2.9,.66*1.2; candle@1.9,2.8,.66 | near
+event5_rolls_stub | still | night |  | openbook@0,0.6*2.4; paper@0.05,0.6,.18*.7; candle@1.4,1.2; knife@-1.5,0.7*1.5 |
+event5_eve | study | night | halvern@0.9,4:chair | longtable@0.8,3.2; papers@-0.6,3,.84; papers@0,3,.84; papers@1.4,3,.84; papers@2,3,.84; openbook@0.7,2.9,.84*.8; lantern@2.6,3.2,.84 | eye
+event5_aldric | hall throne | day | ysolde@0.4,3.6:kneel; tobias@0,7; wexler@2,6; nobles5@-3.6,6; nobles5@4,6 | crown@0,6.7,1.8 | eye
+event5_aldric_after | corridor | grey | corenna@0.7,3.2 | stairs@0.7,4.6; banner@-1.9,5; banner@2.6,6~60 | near
+event5_marrow_ascends | hall throne | day | ysolde@0.2,5.6:back; tobias@3,5:chair; oldwoman@-2.6,3.4:chair; nobles6@-3.6,6; nobles5@4,6.6 | crown@0.2,7,1.3 | eye
+event5_marrow_after | courtyard | dusk | aldous@0.8,3.6:chair | bench@0.6,2.8; helm@-0.1,2.7,.5; glove@0.5,2.7,.5; shield@2.4,3.6; armour@1.2,2.8,.5*.6 | near
+event5_council_after | corridor | day | ysolde@0.4,3.4; nobles4@2,8:back | chair@-1.8,5; chair@-1.8,6; chair@-1.8,7; chair@-1.8,8 | near
+event5_civil_war | hall | red | guards5@-2.6,6:arm; soldiers5@2.8,6:arm; hob@0.4,4.4:arm; wexler@0,9 | banner@-1,5.4~40; chair@1.4,3.6~80; rubble@-0.6,3.6*.5 | low
+event5_war_mercy | hall | grey | ysolde@0.6,3:sit; corenna@1.5,3.4:kneel; captain@3,5 | log@-0.4,3.8*2~30; rubble@2.4,4.4; rubble@-2.6,4; banner@3.4,6~60 | near
+event5_war_death | hall | grey | ysolde@0.6,3:lie; corenna@0.9,3.8:kneel | log@0.4,3.3,.4*2~12; rubble@2.4,4.2; rubble@-2.4,4; glove@1.7,2.6 | near
+event5_word_seized | alley | night | girl@1.2,4 | basket@1.3,3.6,.6; paper@-0.5,1.9,.9*.7; stairs@-1.8,5; lantern@2,5,1.6 | near
+event5_word_lost | gate | night | hero@-0.4,2.4:face; guard@1,9; guard@-1,9 | cloth#8a1414@-0.3,2,.9*.25; torch@-2.4,8; torch@2.4,8 | near
+
+# --- the red sails ---
+event6_sten_lore | harbour | day | sten@0.8,3.2 | ship#a02818@4,34*.7; ship#a02818@-3,38*.7; openbook@0.7,2.7,1*.7 | near
+event6_harbour_office | study | grey | pask@0.9,4:chair | desk@0.8,3.3; openbook@0.7,3.1,.84; ink@1.3,3.2,.84; window@-2,6,1.4 | near
+event6_torvald_yard | harbour | predawn | torvald@0.6,3.6 | boat@2.8,6*1.6; boat@-3.4,7*1.6; logs@1.6,3.6; tools@-0.4,2.8 | near
+event6_unify | warehouse | day | torvald@0.4,4.4; maren@1.6,3.8:chair; captain@-0.8,5; sten@3,4.8; sailors6@0.8,7 | boat@-3.4,6; cup@1.5,3.4,.7*1.4; map@0.4,3*2 | eye
+event6_one_plan | harbour | day | torvald@0.8,4:arm; soldier@2.4,4.4; soldier@3.2,4.8 | wagon@-3.4,6; barrel@-2,5; barrel@-1.4,5.2; chain@1.4,3; wheel@2.8,5.6*1.4 | eye
+event6_chain_work | harbour | grey | child@0.4,3.6:kneel; girl@1.4,3.8:kneel; torvald@3,4.8 | chain@0.6,3*1.4; bucket@1.9,3.2; logs@-3,5; coins@-0.4,2.4*1.2 | near
+event6_council_breaks | warehouse | dusk | captain@-1,5:back; clerk@0.6,4.4:back; torvald@2.4,4; sailors4@3,8:back | chair@0.4,3.4~70; map@1.4,3*1.4; doorway#ffd090@0,9 | eye
+event6_own_shores | shore | grey | maren@0.8,3.4 | boat@3,7; boat@4.4,8; wagon@-4,9; wagon@-5.4,11; barrier@-1,10; barrier@0.4,10 | near
+event6_cairnwake_bell | belfry | day | hesper@0.9,2.8 | bellrope@-0.2,3.4; ship#a02818@-4,60*.5; boat@3,40 | eye
+event6_yannic_map | harbour | dusk | yannic@0.9,3.6:arm | cart@2.4,4.4; map@0.6,2.8,.8*1.8; coins@-0.4,2.4,.6 | near
+event6_blue_cord | road | grey | reyva@0.8,3.8; raider@2.4,4.6; raider@3.2,5 | signpost@1.4,4.2; barrel@0,3.6; barrel@-0.6,4; thread#3060d0@0,3.4,1*1.6; sack@2,3.4 | near
+event6_cord_caught | road | grey | reyva@2.6,4.8:back; raider@-0.2,3:arm; raider@0.9,3.4; hero@-0.8,2:kneel | signpost@2,4.6; barrel@1.8,5; thread#3060d0@1.8,4.8,1*1.6; spoon@0.4,2.2*1.6 | near
+event6_chain_holds | harbour | dusk | torvald@2.6,4:arm; sailor@-0.4,3.6:back; sailor@0.4,3.8:back; soldier@1.2,3.6:back; hero@-1.2,3:back | wheel@0.6,4.6,.5*1.4; chain@0.4,6,.2*2; chain@2,7*2; ship#a02818@6,34*.6 | eye
+event6_chain_hurt | harbour | dusk | torvald@0.8,3.4:kneel; hero@-0.5,2.6:lie; sailors4@3,6 | wheel@2,5,.5*1.4; chain@0.4,5*1.4; rail@-1.8,3.4~50 | high
+event6_ebb | shore | night | ineke@1,4; man@1.8,4.4:back; sailors8@0.4,9:back | rock@-2,5; rock@3.4,6; net@3,3.6*.7 | far
+event6_slack_water | warehouse | gold | maren@1.2,4:chair; hero@-0.4,2.6:lie | net@-0.4,3,.4*1.2; net@2.8,5; net@-3,5; basket@2,3.4 | near
+event6_levy | highroad | dusk | halvern@0.8,4.6:ride; soldiers12@1.4,12 | book@1.2,3.8,1.4*.8; banner@3.6,9; smoke#c8b090@0,30*.8 | eye
+event6_cairnwake_stand | village burnt | raid | raider@0.8,5; raider@1.8,5.4; raiders6@1,9; torvald@-2.6,4:arm | bigfire@4,8; barrel@-0.4,4; tower@-3,14 | low
+event6_northwatch_stand | harbour | raid | sailor@0.8,4.6:arm; ineke@2,4.4; sailor@-2.8,5 | boat@-3,8; boat@0,9; boat@3,9; bigfire@-3,8.4; bigfire@3,9.4; tower@6,14 | eye
+event6_under | breath | night | hero@0,3.4:lie | boat@0,9,6; orb#70c0d0@0.6,3.4,2*.4; orb#70c0d0@0.9,3.6,3*.3; orb#70c0d0@0.4,3.4,3.8*.2; rock@-3,5; chain@2,4 | low
+event6_gave_ground | alley | raid | raider@0.6,3.4; raider@1.4,5; hero@-1,2:kneel | shield@0.2,3; spears@1,3.2*.8; fire@-1.6,6 | near
+event6_last_charge | harbour | raid | maren@0.9,3.4:chair; torvald@-0.2,4.8:back; sailor@2.4,4:back | rail@1.2,3,.4; boat@0.6,3.6*1.8; bigfire@-3.4,14; bigfire@4,16; ship#a02818@-1,30*1.1; ship#a02818@7,32*1.1 | low
+event6_repelled | shore | day | maren@0.8,3.6; torvald@-3,8:back; sailor@2.6,5:sit; woman@3.4,5.4:sit | cup@0.6,3.2,.95*1.4; log@-0.6,3.6~30; log@1.6,3*1.2~-20; cloth#a02818@0.2,4.4*1.4; smoke@6,34 | eye
+event6_partial | shore | grey | maren@0.8,3.4 | fence@2,8; fence@3.8,8; fence@0.2,8; burnthouse@5,12; ship#a02818@-3,34*.8; ship#a02818@3,38*.8 | near
+event6_full | harbour | dusk | reyva@2.4,5; woman#7a4a5a@0.8,6:chair; raider@-0.2,6; raider@1.8,6.4; child@3.2,5.4 | ship#a02818@-2,22*1.2; ship#a02818@6,26*1.2; barrel@-2.8,5; fence@4,6 | eye
+event6_other_name | highroad | grey | maren@0.8,3.6; hesper@2,4 | cart@3.2,5.6; hay@3.2,5.4,.8*.7; rope@0.4,3,.9*1.2; orb#b08850@0.1,3,.9*.25; orb#b08850@0.5,2.9,.8*.25; smoke@-8,30 | near
+
+# --- the Dark Legion ---
+event7_fool | square | dusk | piebald_fool@0.8,3.4:sit | bread@0.3,2.9,.3; crow@-0.4,2.8*.4; coins#d8c090@-0.2,2.8; coins#d8c090@0.2,2.5; well@3,5.6 | near
+event7_iska_doors | alley | day | iska@0.9,3.2 | opendoor@-1.4,3.8; door@0.6,3.8; tools@1.6,2.8; hammer@0.2,2.8 | near
+event7_inn_night | inn | night | bram@0.9,3.8; crowd5@2,7:sit | table@0.6,2.8*.8; bread#6a4a2a@0.5,2.7,.66*1.4~20; candle@1.4,2.8,.66; dog@-2.6,4 | near
+event7_knock_stopped | street | night | marn@1.8,4.6; iska@0.6,4 | door@2.4,5; puddle@1.4,3.6*.8; puddle@0.4,3.2*.3; puddle@-0.2,3.8*.3; puddle@0.6,4.6*.3; candle@2.9,4.8,1.4 | eye
+event7_weight | study | night | iska@1,3.8 | table@0.8,3; map@0.8,2.8,.84*1.8; smallbox@0,2.8,.84*.7; smallbox@1.6,2.8,.84*.7; candle@1.2,3.1,.84; shelf@3.4,5 | near
+event7_aldous_arrives | road | day | aldous@0.6,5; girl@1.6,4.6; guards8@0.8,8 | banner@3,8; dog@3,4.4 | eye
+event7_iska_keys | barn | night | iska@0.8,3.2:sit | boots@1.6,2.8; ring#c8a040@0.3,2.6*.9; shelf@0.8,4.2; candle@-0.2,3 | near
+event7_mira_kitchen | kitchen | night | mira@2.6,4.8; tovin@1.4,3.8:chair; dessa@0.4,4:chair; farmer@-0.6,4:chair; farmer@-2.6,5; farmer@3.6,5 | table@0.6,3.2; bowl@1.3,3.1,.84*1.2; bowl@0.3,3.1,.84; bowl@-0.4,3.1,.84; boots@-2.2,3 | eye
+event7_farms_refused | road | night | hero@0,3:ride | house@4,9; marker@-2.4,6; candle@2.9,7.4,1.3*1.4 | far
+event7_hendrik_tools | workshop | dusk | man@2.2,4 | table@0.6,2.8*.8; rock#8a8f98@0.4,2.7,.66*.45; knife@0.9,2.6,.66*1.4; knife@1.3,2.7,.66*1.4; door@3.4,5; wheel@-3,5 | near
+event7_sorne_steps | street | grey | sorne@0.8,3.6 | cart@2.2,4.4*.8; hay@2.2,4.2,.7*.5; smallbox@2.2,4.1,1; jar@1.6,3.8,.7; jar@2.7,3.8,.7; stairs@-3,6 | near
+event7_incursion | wall | dusk | iska@0.9,3.4 | torch@-3,4; banner#0a0a10@4,40*3; banner#0a0a10@-3,44*3 | sky
+event7_parley | highroad | night | herald_unbound@0.5,4; legionaries8@0.5,7 | wall@-5,5; wall@5.4,5; banner#0a0a10@2.6,7*1.2 | near
+event7_evacuation | alley | night | iska@0.8,3.2; crowd6@0.2,8:back | paper#30343a@0.6,2.7,1.1*1.2; lantern@-0.6,3.4,1; cloth@1.9,5,1.4*.4 | near
+event7_evac_routes | cottage | night | oldman@0.9,3.6:chair; iska@-0.4,3.4:arm | door@2.8,5.4; candle@1.9,3,.8; table@2,3*.5 | near
+event7_evac_doors | yard | night | girl@0.8,3.4 | door@1.6,4.6; spears@1.2,3.3*.5; candle@2.4,4.6,1.3; bucket@-0.2,3.4 | near
+event7_evac_caught | alley | night | hero@-0.6,2:sit; woman#20222c@0.4,4.4; man#20222c@1.3,5; shadows6@0.2,8 | basket#20222c@0.7,4,.7; puddle@0.4,3 | low
+event7_bridge_aldous | alley | night | iska@0.8,4:back; oldwoman@1.7,4.4:back; man@0.2,4.6:back | lantern@1.2,3.8,1; orb#6080c0@0,26,2*1.4; cart@-0.6,6 | far
+event7_bridge_held | highroad | predawn | legionaries10@0.6,8; dockworker@0.4,3.2:back; carter@1.4,3.4:back; hero@-0.6,2.8:back:nostaff | wall@-5,5; wall@5.4,5; cart@3.2,4.4; shield@2.2,3.4 | eye
+event7_bridge_lost | highroad | night | legionaries10@0.6,6; hero@-1,2:sit; carter@-3.6,4:back | wagon@3,4.6~20; wheel@0.6,3~80; wall@-5,6; wall@5.4,6 | low
+event7_bridge_cut | river | night | legionaries8@0,12; carter@1.4,4:arm; iska@2.6,4.4 | log@-0.4,3.6*1.4~30; log@0.6,3,.1*1.4~-40; tools@1.8,3; torch@3.6,4 | eye
+event7_once_aldous | square | night | once_ser_aldous@0.7,4 | puddle#a8c0e0@0.7,3.8*1.4; candle@-3,6,1.4 | near
+event7_echo_remembers | square | night | once_ser_aldous@0.4,2.8 | candle#ffd080@1.6,3,1 | face
+event7_echo_strikes | square | night | once_ser_aldous@0.5,3:arm; hero@-1,1.8:kneel | puddle#a8c0e0@0,2.4*1.6; sword#a8c0e0@0.1,2.6,1.2~30 | low
+event7_aldous_offer | square | day | aldous@0.8,4:back | door#3a2414@0.6,8*2; door#3a2414@1.9,8*2; dog@2.6,4.4 | eye
+event7_strike_fails | square | night | herald_unbound@0.4,8; legionaries6@0.4,10 | candle@-3.4,5,1.5*1.4; candle@-3.8,7,1.5*1.4; candle@3.8,9,1.5*1.4 | eye
+event7_bargained | highroad | dusk | herald_unbound@0.6,4; legionaries6@0.6,8 | sack@-0.4,3.4; sack@1.8,3.6; wall@-5,5; wall@5.4,5; paper@0.3,3.2,1.1 | eye
+event7_realm_falls | village | red | bram@0.8,4 | doorway#ffb060@1.6,5; dog@1.6,3.6; stalks@-2.6,5; stalks@-3.8,7; banner#0a0a10@-1,18*1.6; smoke@4,24 | eye
+event7_epilogue_farm | village | day | mira@0.8,3.6; tovin@1.9,4.2:arm | gate@0.4,5; candle@3.6,6,1.3*1.2; dog@-0.4,3.4; bread@0.6,3.1,1 | near
+event7_epilogue_road | highroad | gold | tamsin@0.9,3.6; carter@3,5 | house@5,8; bell@1.8,4,2*1.6; column#5a4630@1.8,4.4; wagon@-3.6,8 | eye
+event7_epilogue_tower | belfry | gold | tamsin@0.9,2.8 | bellrope#3060a0@-0.1,2.8; rope@-0.2,3 | near
+event7_epilogue_row | inn | night | marit@2.8,4.6:chair; tamsin@0.6,4.6; boy@-0.4,3; carter@-2.6,4.6:chair; carter@1.6,3.8:chair | longtable@0.4,3.6*.9; bowl@0.2,3.4,.76*1.2; bread@1.2,3.5,.76; spoon#b0b4bc@2.6,4,1*1.6; cauldron@-1.4,5.4 | eye
+event7_epilogue_lowfold | village slate | dusk | wren@0.8,3.6; pip@1.9,4 | sheep@-3,6; sheep@-2,7; sheep@3.6,6; lamb@0.2,3.4; opendoor@2.8,5; gate@-1,8 | eye
+
+# --- the open door ---
+event8_unnamed | alley | dusk | iska@0.4,3; hero@-0.8,2.4 | paper@0.8,2.6,1.1; stairs@-1.8,5; orb#8060c0@0.4,24,6*2 | near
+event8_ally_aldous | barn | night | aldous@0.9,3.6:chair | sword@0.9,3.1,.7*1.2; rock#8a8f98@0.4,3,.7*.25; doorway#20285a@2.6,6; lantern@-0.2,4 | near
+event8_ally_mira | camp | dusk | mira@0.8,3.6 | wagon@3.4,6; wagon@-4,8; horse#6a5a4a@2,4.6; sack@3,4.4,1; sack@-0.2,3 | eye
+event8_ally_hendrik | barn | night | hendrik@0.9,3.4:sit | wheel@0.5,2.9,.1; fire@2.4,4.4; hammer@1.6,2.8 | near
+event8_ally_lowfold | barn | night | dagna@0.7,3.8; harl@2.2,4.4; wren@-0.6,4.6; pip@3.2,4.4; crowd6@1,8 | hay@1.4,3.2*.5; openbook@1.4,3,.6; sheep@3.8,3.6; sheep@-3.4,5 | eye
+event8_ally_karr | camp lances | night | karr@1,3.8 | horse@2,4.4; horse@3.2,5.4; horse@4.6,6.4; rail@2.6,3.8,.4; fire@-2.6,6 | near
+event8_ally_orin | barn | night | orin@0.8,3.8; soldier@1.4,3:lie; woman@-2.8,5; man@-2.2,5.6 | table@1.4,3.2*.9; bowl@2.2,3,.8; cloth@0.6,3,.8; curtain#c8b890@1.4,5.4; lantern@2.4,4,1.4 | near
+event8_ally_road | barn | night | yeva@-0.1,3.8; petra@1.8,3.8 | barrel@0.9,3.2*1.1; map@0.9,3,1*1.2; ring#c8a040@1.2,2.9,1.05*.8; candle@0.5,3.2,1 | near
+event8_relic | barn | night | sorne@0.9,3.6:sit | smallbox@0.8,3.1,.35*1.2; thread@0.8,3,.6; fire@-4,9 | near
+event8_night | barn | night | tilde@0.8,3:sit; hero@-0.6,2.4:lie; iska@2.8,5 | knife@0.3,2.5,.5*1.3; bread@-1.4,2.4; book@0.2,2.2; fire@2.4,4 | near
+event8_threshold | square | night | hero@0,3.4:nostaff | rift@0,9*1.6; rubble@1.6,6,1.2*.5; rubble@-1.4,6.6,2*.4; rubble@0.8,8,3*.4; sword@2,5,1.6~40 | eye
+event8_closing | square | predawn | hero@-0.3,3:arm:nostaff; tilde@1.2,3.2 | doorway#ffd890@0,8*1.4; stairs@0,8.6; orb#ffd890@0,8,2*.8; openbook@0.8,2.4*.8 | far
+event8_inside | square | last | tilde@0.8,3:arm; hero@0,5.4:back:nostaff | rift@0,8*1.8; book@0.6,2.6,.9 | eye
+event8_fallen | square | night | hero@-0.2,3:face:nostaff; crowd10@0,10 | openbook@0.4,2.4; thread#d02828@-0.6,2.4*1.6 | near
+event8_counted_back | square | predawn | hero@-0.4,2.8:kneel; tilde@0.4,2.8:kneel; iska@1.6,4:arm; crowd12@0.6,8:arm | openbook@0.6,2 | near
+
+# --- through their eyes ---
+eyes_harvest | village | grey | hob@0.2,3.8; girl@-0.7,3.4; crowd6@2.6,5:back; woman@1.4,4 | sack@3.6,6; sack@4.2,6; sack@3.9,6,.6 | low
+eyes_harvest_night | cottage cold | night | girl@0.2,3:sit; nohero | bed@0.6,3.4; cloth#e0d0c0@1,3,.6*.6; window@-2.4,6,1.4 | near
+eyes_harvest_you | village | day | hob@0.9,3.8 | door@1.6,4.6; tools@0.4,3.2; hammer@0,3; flowers@2.8,4.6 | near
+eyes_road | gate | grey | lad@0.2,3; soldiers6@1.6,4.6:back; tull@-3.4,8,1.6 | log@1,5.6,1.2*2; wagon@-3.6,9; wagon@4,10; rope@0.4,2.6,.9 | near
+eyes_road_you | highroad | gold | tull@0.8,3.6; lad@2,4.4 | wagon@3.6,6; horse@1.6,6 | near
+eyes_war | cottage | grey | oldwoman#5a6a7a@0.8,3.6:back; lad@2.4,5; nohero | boots@-0.8,3*1.3; doorway@2.6,5.6; bucket@1.4,3.2 | near
+eyes_war_you | road | rain_dusk | carrier@0.8,3.6 | horse@2.6,4.4; letter@0.4,3,1*.8; sack@1.8,3.4 | near
+eyes_temple | ruin | day | tansy@0.2,3.6:arm; ash_speaker@1.4,4; ashes4@3,7; nohero | crow@2.6,3.4*.6; stairs@0.8,4.6 | near
+eyes_temple_you | gate | day | tansy@0.6,3; man@3.6,7 | orb#70a050@3.2,6.4,.2*.5; egg#c08030@0.2,2.4,.7*.3 | near
+eyes_dragon | cave forge | night | nohero | egg#5a5a60@-1,4*1.2; egg#d07030@0.1,3.6*1.3; egg#5a5a60@1.2,4.2*1.2; dragon#5a6470@2,11*1.2; glow#ff8030@0.1,3.6 | near
+eyes_dragon_you | moor | predawn | hero@-0.3,2.4:kneel | rock@1.4,3.4; orb#ff9040@0.1,2.6*.3; cairn@3,6 | far
+eyes_plague_after | village | gold | tob@1,3.6; fen@0.1,3.3; yssa@3.4,5:sit; woman@-3,6:arm; man@4.2,5.6:arm; nohero | paper#30343a@1.6,3,.05; bucket@-0.8,3; rope@2.4,4*1.2 | near
+eyes_plague_you | cottage | dusk | fen@0.6,3.6:chair; tob@1.6,4 | table@0.6,2.8*.8; jug#7a4a2a@1.4,2.7,.66*1.4; cup@0,2.7,.66*1.2; cloth#4a5a7a@0.6,3.4,1*.6 | near
+eyes_crown | corridor | night | mop@0.2,3; noble@-1,8; noble@1.4,8.4; nohero | broom@0.6,2.8; bowl#e8c860@-0.1,2.6,.8*1.2; stairs@0.4,5 | near
+eyes_crown_you | courtyard | gold | mop@0.8,3:sit; hero@-0.6,2.6:sit | stairs@0.2,4; bowl#e8c860@0.3,2.4,.5*1.3; spoon@0.5,2.2,.5*1.3 | near
+eyes_ships_you | harbour | grey | sten@0.7,3.6; boy@2.6,6:back | openbook@0.4,3,1*1.1; ship#a02818@4,36*.6; rope@2.9,5.6,.6 | near
+eyes_legion | inn empty | night | nohero; bram@2.4,5:chair | dog@0,3*1.6; bread@1.8,3.6; door@-1.6,6.6 | low
+eyes_legion_you | inn | night | bram@1.4,4; hero@-0.8,2.2:chair | dog@0.2,2.6*1.3; candle@2.2,3.4,.8 | near
+rafe_letter | road | day | hero@0,2.6:face; carter@3,7:ride | letter@0.4,1.9,1*.9; cart@3,8 | near
+rafe_walks | barn | night | rafe@0.7,3.4 | doorway#20285a@0.8,5.6; lantern@1.8,3.8,1; sack@2.4,4 | near
+
+# --- the people you love ---
+harem_rhosyn_stung | kitchen | day | rhosyn@0.9,3:sit; hero@-0.7,2.4:chair | bench@0.9,3.2*.7; jar@1.8,2.8; bowl@0.2,2.4,.5 | near
+harem_rhosyn_supper | inn | night | rhosyn@0.8,3.6:chair; crowd5@2.4,7:sit | longtable@0.6,2.9*.9; bowl@0.6,2.8,.76*1.2; candle@0.1,2.8,.76*1.3; bread@1.6,2.8,.76 | near
+love_rhosyn_2 | field blight | dusk | rhosyn@0.7,3.2 | rope@1.1,2.9,1.2; bigfire@-3,14*.7; torch@1.8,3 | near
+love_vesper_2 | yard | night | vesper@0.9,3.2:sit | bench@0.9,3.5*.7; book@0.7,2.7,.9*.9; lantern@0,2.8; barrel@2.4,4 | near
+harem_corenna_meet | yard | day | corenna@0.6,3.8:arm | well@1.6,4.2; wagon#3a2040@-3.4,7; horse@-1.6,7; bucket@0.8,3; rope@1.2,3.2 | eye
+love_corenna_3 | chamber | day | corenna@0.8,3.8:chair | table@0.8,3; paper@0.1,2.8,.84*1.1; paper@0.6,2.8,.84*1.1; paper@1.1,2.8,.84*1.1; paper@1.6,2.8,.84*1.1; ink@1.9,3.1,.84 | near
+harem_jealous_mira | barn | dusk | mira@0.4,2.6 | lantern@1.6,3.4,1 | face
+harem_jealous_karr | tent | night | karr@0.4,2.6 | candle@1.4,2.8,1; paper@0,2,.9 | face
+harem_jealous_vesper | chapel | gold | vesper@0.4,2.6:arm | candles@1.6,3.6 | face
+harem_jealous_rhosyn | meadow | night | rhosyn@0.4,2.6 | cauldron@0.4,2,.6*.5; fire@1.6,3 | face
+harem_jealous_corenna | chamber | dusk | corenna@0.4,2.6:chair | paper@0.3,1.9,.8*.8; ink@0.9,2,.8 | face
+harem_kitchen | kitchen | dusk | mira@-0.4,4; rhosyn@1.8,3.8:arm; vesper@3.4,5:chair | cauldron@0.6,4*1.3; spoon@0.4,3.2,1*1.6; hen#6a7080@2.4,3.4,.8*.8; table@2.6,3.2*.7 | eye
+harem_dice | yard | night | karr@-0.2,3.6:sit; vesper@1.8,3.6:sit; ruddock@3,4.6; lance@-2.8,5 | barrel@0.8,3.2*.9; coins#f0ead8@0.7,3,.9*1.4; glove@1.2,3,.9; lantern@1.4,4.2,1 | near
+harem_bath | workshop | dusk | hero@-1,2; carter@3,5:back | barrel@0.8,4*2.2; smoke#e8e8e8@0.8,4,2*.3; paper#30343a@2.4,5,1.4*2; stove@-3,5; cloth#e8e0d0@2,3.4*.8 | eye
+event8_ally_vesper | barn | night | vesper@0.4,4.4 | doorway#101840@0.4,6; fire@-3,5; fire@3.4,5; glove#8a8f98@0.9,4.1,.8*1.4 | eye
+event8_ally_rhosyn | barn | night | rhosyn@0.6,3.6; crowd6@2,8:sit; woman@-3,5:sit | fire@1.4,3; fire@-2.4,4.6; fire@3,6; fire@0,8 | eye
+event8_ally_corenna | camp | dusk | corenna@0.8,3.6 | horse@2.2,4.4; hen#e8e8e8@-0.2,3*1.4; openbook@0.4,3.1,1*.7 | near
+love_orin_2 | tent | grey | orin@0.6,3.8; girl@1.6,3.4:sit | table@1.6,3.6*.8; bowl@2.4,3.2,.66; curtain#8a8a80@3.2,5 | near
+love_orin_2_cornered | tent | day | clerk@0,3.6; orin@1.6,3.8 | curtain#8a5a3a@3,4.6; openbook@0,3.1,1*.7; cloth@1.4,3.3,1*.4; boots@3,4.2*.8 | near
+love_orin_2_statement | tent | night | orin@0.8,3.6:chair | table@0.7,2.8*.8; paper@0.3,2.7,.66*1.3; paper@0.8,2.7,.66*1.3; ink@1.3,2.8,.66; candle@1.8,2.9,.66 | near
+love_orin_3 | tent | dusk | orin@0.8,3.6; woman@-2.6,5; man@-3.2,5.6 | cauldron@1.8,3.6; smoke@1.8,3.6,1*.2; bowl@0.2,3; letter@2.8,3.4,.05 | near
+love_orin_elsewhere | tent | dusk | orin@0.5,2.6 | cloth#e8e0d0@0.3,2,1*.3 | face
+mira_kitchen_talk | kitchen | night | mira@1.4,4.2; tovin@0.3,3.6:chair | table@0.8,3; bowl@0.2,2.9,.84*1.2; bowl@1,2.8,.84*1.2; bowl@1.7,2.9,.84*1.2; sword@-2.6,3.4,.05~20 | near
+mira_valley_meeting | barn | night | mira@-0.4,4.4; farmer@1,4:sit; dessa@1.8,4.4:sit; farmer@2.6,4:sit; clerk#5a1a2a@3.8,5.4; guard@4.6,6 | papers@1.4,3.2; lantern@1.6,3.4 | eye
+mira_goodbye | field green | dusk | mira@0.8,3.4 | tree@2.8,5.4*.7; well@3.8,6; fence@-3,5 | near
+mira_estranged_road | yard | grey | mira@0.6,7 | gate@0.2,4.4; fence@-2.2,4.4; fence@2.8,4.4; sack@1.1,6.6; tree@4,9*.7 | eye
+mira_estranged_departure | yard | dusk | mira@0.8,9:back | gate@0.2,4.4; fence@-2.2,4.4; fence@2.8,4.4; tree@4,8*.7; sack@0.8,8.6,1*.7 | far
+royal_tavern_attack | inn | night | man#3a2a2a@1,3.8:arm; aldous@-0.6,3.8; woman@3,5; boy@3.6,5.4 | chair@1.8,3.2~80; table@2.6,3.6*.8; cup@0.4,2.8~70; knife@0.6,3.4,1.3*1.3 | near
+royal_tavern_after | inn | night | aldous@0.8,3:chair; hero@-0.7,2.2:chair | table@0.8,2.4*.6; cup@0.6,2.3,.5*1.4; cup@1.1,2.3,.5*1.4; cloth#e8e0d0@-0.2,1.9,.6*.3 | near
+royal_border_watch | battle | night | aldous@0.7,3:sit; hero@-0.7,2.4:sit | wall@0,4; fire@2.4,3.6; cauldron@2.4,3.6,.3*.7; spears@-3,5 | near
+royal_elowen_night | chamber | night | elowen@0.8,3.4:chair | table@1.8,3.2*.6; candle@1.8,3,.5; glove#7a2a3a@0.5,2.8,.7*1.2; thread#101014@1.4,3,.5 | near
+royal_childhood_fenn | memory | gold | aldous@0.8,3.8; child#7a3050@-0.9,3.4:sit; nohero | curtain#7a2030@-1.2,4; books@2,3.4; door@2.8,5 | eye
+royal_family_dinner | memory | gold | king_aldric@0.6,5.4:chair; tobias@-0.8,5.2:chair; ysolde@2,5.2:chair; aldous@3.6,6; child#7a3050@0.2,2.8:chair:back; nohero | longtable@0.6,4.2; bread@0.2,4,.84; goblet@1,4.1,.84; goblet@-0.4,4.1,.84; candles@1.6,4.2,.84 | eye
+royal_departure | road | night | hero@0,2.8 | wall@-3,30*2; tower@-5,32*1.6; tower@3,34*1.8; tower@0,36*2.2; ring#c8a040@0.5,2,.8*.7 | far
+salt_road_yeva_debt | cottage | night | yeva@2.6,4.4; girl@1.4,4.2; child@0.6,3.8:chair; boy@-0.2,3.8:chair; child@-0.9,3.8:chair | longtable@0.4,3.2*.9; paper#30343a@0.2,3,.76; paper#30343a@1,3,.76; sack#7a4a2a@2.2,3.8*.6; candle@1.6,3.2,.76 | eye
+salt_road_petra_truth | street | dusk | petra@0.8,3.2:sit | crate@0.8,3.5*.7; orb#a0b040@0.4,2.7,.9*.3; cloth#5a4a6a@1.7,3,.05; stall@3.4,6 | near
+
+# --- somebody from home ---
+home_civilian_after | road | predawn | nessa@1.4,5.6:arm; carter@2.6,6:back | wagon@2,6.6; cloth#b02020@0.4,3*.4; signpost@-2.8,5 | eye
+home_elf_after | forest | predawn |  | sack#8a5a30@0,3*1.1; orb#b0b850@0,2.8,.75*.4; knife@0.6,2.7,.05 | near
+home_dwarf_after | road | dusk | odrin@0.8,3.2 | log#9a6a3a@0,2.4,.7*.8; tools@1.8,3; signpost@3,5 | near
+home_vampire_after | road | night | sella@2.4,5; girl@3,5.2; tomas@0.8,3.2:arm; hero#241c30@-0.8,2.2:sit | coins#c8a040@0.1,2.4,.7*.7; bowl@-0.3,1.9,.5*1.2; lantern@2,4.8,1 | near
+home_mercenary_after | camp | predawn | hero@-0.7,2.4:sit | cauldron@0.8,3.4*1.2; bread@0.1,2.6; spoon@1.5,2.8,.6*1.6; fire@0.8,3.4*.6 | near
+home_orc_after | moor | gold | brakka@0.8,3.4 | log#9a6a3a@0,2.4,.8*.5; baretree@3.6,7 | near
+home_demon_after | village | gold | pim@0.8,3.4 | fence@1.8,4.4; fence@3.6,4.4; gate@-0.2,4.6; crow@1.6,4.3,1*.8 | near
+home_wanderer_after | highroad | day | ferrick@0.9,3.8 | cart#a06a3a@2.6,4.6; barrel@3.8,4.4; cage@1.6,4,.9*.6 | near
+event2_settled | field green | day | farmer@1.4,6 | jar@0.4,3*1.2; spears@0.4,3,.1*.3; ox@2.6,7; signpost@-3,5 | eye
+dragon_settled | meadow | gold |  | sheep@2,6; sheep@3,7; sheep@-3,8; lamb@1.4,5.6; wall@3,10 | far
+event5_settled | square | day | crowd10@1,8; woman@2,5; child@2.6,5.2 | stall@-3.4,7; bell@0,15,7*3; crow@0.6,4.4 | eye
+event7_settled | market | predawn | carter@1.4,5; landlord@3,5.4; woman@-2.6,5.6 | wagon@-3.6,8; horse@0.4,6; sack@2.2,4.4; sack@2.7,4.6; barrel@3.6,4.6 | eye
+interlude_tamsin_rumor | inn | dusk | tamsin@0.8,3.4 | table@0.7,2.7*.8; jug@1.4,2.6,.66; cup@0.3,2.5,.66*1.3; cloth#101014@-2.8,4,.8 | near
+epilogue_jessa | inn | rain_dusk | jessa@0.4,4.6; bram@2.4,4; tilde@-0.6,6 | doorway#6070a0@0,6.4; dog@1.4,3.6; hearth@3.6,5 | eye
+epilogue_year | inn | night | tilde@0.8,3.6:chair; bram@2.6,4.6; jessa@3.4,4.8; iska@-2.6,4.6 | table@0.7,2.8; openbook@0.5,2.7,.84*1.2; ink@1.2,2.8,.84; feather@0.1,2.5,1; candle@1.6,2.9,.84 | near

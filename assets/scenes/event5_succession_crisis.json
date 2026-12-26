@@ -87,6 +87,18 @@
     "sceneId": "event5_halvern_table",
     "illustrationId": null,
     "narrative": "The Regent-Marshal's room is over the guardhouse and has one table in it, eleven feet long. There are twelve folders on the table, squared to its edge, each numbered on the cover in the same small hand. Eleven lie face up. One lies face down.\n\n@Halvern: Sit. No. That chair is for the dispatches. The other.\n\nHe does not ask who you are. He asks whether you can read a duty rota, and when you say yes he gives you three.\n\n@Halvern: The Fourth Foot are Marrow tenants to a man. The Ninth are Aldric from the boots up. As of this morning the Fourth stand the east gate, which has Lady Marrow's town house inside it, and the Ninth stand the palace stair. I should like that the other way about by dusk. I should like nobody to notice it was done.\n\nHe cuts a pen while he talks, three strokes, and tests it on his thumbnail.\n\n@Halvern: One is the King's death, which is not a contingency, only a date. Two is fire. Three is plague in the barracks. Four through nine are people. Ten is flood.\n\n@Halvern: Eleven is myself. If I drop on the stair, somebody must know where the keys are. It is the shortest.",
+    "remembers": [
+      {
+        "when": "flags.war_treaty_path == true",
+        "after": "@Halvern: One is the King",
+        "text": "@Halvern: You are the one with the bedsheet. I had a report on it. Forty lines on the regularity of the flag, and one at the bottom to say that the war had stopped. I have kept that report. I read the bottom line."
+      },
+      {
+        "when": "flags.war_casswell_knows_company == true",
+        "after": "He does not ask who you are.",
+        "text": "There is a slip of paper under his thumb. _Formerly of a free company. Deserter? C. Marrow._ He turns it over, reads the back, which is blank, and drops it into the grate.\n\n@Halvern: Lieutenant Marrow writes a great many notes."
+      }
+    ],
     "choices": [
       {
         "id": "succession_table_rotas",
@@ -125,6 +137,28 @@
     "sceneId": "event5_marrow",
     "illustrationId": null,
     "narrative": "Lady Marrow watches you cross the whole court and closes her book only when you have arrived, so that you will know it was a decision.\n\n@Ysolde: You have walked a long way in those boots. I do admire people who don't mind being looked at.\n\nShe is perhaps fifty, small, exactly upright. Her daughter has her jaw and none of her stillness. Corenna Marrow shifts the spare cushion from one arm to the other and studies you as if she has been told what to think of you and is checking.\n\nYou ask what she is waiting for.\n\n@Ysolde: A door on the west gallery. It has let in a draught since I was a girl, and three Lord Chamberlains have promised me a carpenter. I intend to be in a position to send one myself.\n\n@Corenna: Mother means the throne.\n\n@Ysolde: I mean the door, Corenna. The throne is how one gets at the door.\n\nShe says it lightly. Nobody on the bench is smiling.\n\n@Ysolde: The realm confuses inheritance with competence, because inheritance is easier to recognise. I have kept the accounts of eleven manors for thirty years and not lost a tenant to the road. The gentleman upstairs has lost two harvests to indecision.\n\n@Corenna: Mother.\n\n@Ysolde: It is kinder that they hear it now. Corenna thinks I am indiscreet. She thinks a great many things, and tells me most of them afterwards, in the carriage.",
+    "remembers": [
+      {
+        "when": "flags.war_knows_fire_order == true",
+        "after": "@Ysolde: I mean the door",
+        "text": "In the north a lieutenant signed for the pitch that burned the high forests, on an order in a cousin's hand. She has very neat hands. You find that you are looking at them.\n\n@Ysolde: You have been to the war. One can always tell. Do sit."
+      },
+      {
+        "when": "flags.royal_childhood_answer == 'kind'",
+        "after": "@Ysolde: You have walked",
+        "text": "@Ysolde: You told me at dinner once that you wished to be kind. You were nine or so. I thought, how sad, somebody will have to tell that child. I have waited all these years to see who did."
+      },
+      {
+        "when": "flags.royal_childhood_answer == 'strong'",
+        "after": "@Ysolde: You have walked",
+        "text": "@Ysolde: You told me at dinner once that you wished to be strong. You had gravy on your chin. I remember thinking that you had at least chosen something one can measure."
+      },
+      {
+        "when": "flags.royal_childhood_answer == 'silent'",
+        "after": "@Ysolde: You have walked",
+        "text": "@Ysolde: I asked you a question at dinner once, and you would not answer it. You looked at your plate. I have asked that question of forty people since, and yours is still the only reply that I respect."
+      }
+    ],
     "choices": [
       {
         "id": "succession_marrow_respect",
@@ -214,6 +248,13 @@
       "flags.sun_temple_schism == 'resolved' && flags.sun_temple_schism_outcome == 'zealot_uprising'": "The precinct is a quarter of an hour from the Vael Gate. You find you still know the way by the smell of lamp oil.\n\nThe gate is shut. There is a real chain on it now, and a hutch beside it with a slate roof, and in the hutch Bellik Thorne sits behind a book with his broom across his knees like a pike. On the west step, inside, one flagstone has been scrubbed paler than the rest.\n\n@Bellik: Name.\n\nYou give it. He writes it slowly, with his tongue between his teeth, and then turns the book round so that you can see he has spelled it right.\n\n@Bellik: Sixty-one today. He reads them every night. I asked him what he reads them for and he said, attendance. I said, that's no answer. He said it was the only one the Office holds.\n\nHe looks at the pale stone and away.\n\n@Bellik: I sweep that one last. I'd not have it thought I hurry.\n\nHe tips the broom-handle at the far side of the lane. A table stands in a porch there with one leg on a folded paper, and Serjeant Coyle beside it with nothing to do.\n\n@Bellik: He's in. He's always in. And the Pell woman's under the corn-hall arch, it being quarter-day. I've her name on forty pages. She comes regardless.",
       "flags.sun_temple_schism == 'resolved' && flags.sun_temple_schism_outcome == 'faith_abandoned'": "The precinct is a quarter of an hour from the Vael Gate. You find you still know the way, though the smell of lamp oil has gone out of the lane.\n\nThe gate stands open on a brick, as it used to. The Lamp Kitchen is shuttered, and a bill for last harvest's hiring is still pasted across the shutter, with the day-rate struck through twice and written smaller each time. Somebody has sown beans between the pillar stumps.\n\nBellik Thorne is sweeping. There is nobody to sweep for. He goes round the beans.\n\n@Bellik: With the joints. Not across them.\n\nHe says it to the flagstones, and then sees you, and finishes the stroke before he straightens.\n\n@Bellik: I knew the boots. They've felted every bell in the city for the King. We sold ours for the metal in the spring. So you might say we were beforehand.\n\n@Bellik: Eleven came at dawn. They stand a while and go to work. I don't ask what they stood for. The Keeper would have asked. That was the difference between us.\n\nHe tips the broom-handle at the far side of the lane. A table stands in a porch there with one leg on a folded paper, and a serjeant beside it with nothing to do.\n\n@Bellik: He's in. Nothing to inquire into and he's in. And the Pell woman's under the corn-hall arch, it being quarter-day. She'd be glad of a face."
     },
+    "remembers": [
+      {
+        "when": "flags.schism_fought_finder == true",
+        "after": "@Bellik: I knew the boots. Sixth",
+        "text": "A big young man at the end of the bench gets up when he sees you, and sits down, and gets up again. You hit him with a poker once, in the dark, over a shelf of burnt things. His cough is gone. He has washed the bowls here every day since."
+      }
+    ],
     "choices": [
       {
         "id": "succession_precinct_ansa",
@@ -316,6 +357,18 @@
     "sceneId": "event5_precinct_rane",
     "illustrationId": null,
     "narrative": "The Office of Inquiry is a porch, a table and a door that is never seen open. The table has one leg on a folded paper. Serjeant Coyle looks you over, and steps aside.\n\n@Coyle: You're expected. You're always expected, he says, it's only a matter of which day.\n\nHalvard Rane does not rise. The attendance book is open before him. The gloved hand holds it flat, and the burned one lies beside the ink where anyone may look at it.\n\n@Rane: Sit. There is no charge. You stood where I could see you, in the matter of the precinct, when it would have cost you nothing to stand elsewhere. I have it entered. I do not enter gratitude. There is no column.\n\nHe turns back some pages, and reads a line, and turns forward again.\n\n@Rane: The King will die this week. Then there will be a Hall of Claims, and a Herald, and a Roll with a leaf out of it. Yes. I know about the leaf. I was refused sight of it twice, and correctly. The Herald answers to form and to nothing else, and I had not the form.\n\n@Rane: I have it now. It took me eleven years to find. It is one sentence. I cannot use it, because the Office has no standing in a succession. You may have, by the end of the week. People like you generally do.",
+    "remembers": [
+      {
+        "when": "flags.schism_rane_has_name == true",
+        "after": "He turns back some pages",
+        "text": "It is your own name, with an hour beside it. You gave it to him yourself, over a coffin, because he asked so civilly. It is written very neatly. It has been waiting there, since the funeral, to be about something."
+      },
+      {
+        "when": "flags.schism_rane_confronted == true",
+        "after": "@Rane: Sit.",
+        "text": "@Rane: You asked me what I would do if I looked for twenty more years, and it was nobody. I did not sleep that night. I should like you to know that it was a fair question. I should also like you never to ask it again."
+      }
+    ],
     "choices": [
       {
         "id": "succession_rane_form",
@@ -488,6 +541,13 @@
     "sceneId": "event5_king_clear",
     "illustrationId": null,
     "narrative": "@King Aldric: Maud. My sister. She was fourteen and I was nine.\n\nIt comes out whole. Whatever he has been keeping it behind has given way.\n\n@King Aldric: Our father died in the spring. She was first-born. There were lords at Vael ford with four thousand men who said they would not kneel to a girl. My mother had a paper drawn. It said Maud was unfit, in her mind. She wasn't. She whistled at dinner and she wouldn't wear the shoes.\n\n@King Aldric: They stood me on a box in the Hall. They asked me, did I think my sister was well. I said I didn't know.\n\nHe shuts his eyes.\n\n@King Aldric: I did know. I was nine. I wanted them to stop looking at me. That's all it was. That is the whole of it.\n\n@King Aldric: They sent her to Marrow and married her to the house. Her girl has sat in my outer court for thirty years on her own cushion, and I've sent her out soup. Soup. Halvern, write it. It should have been Maud's. Write that I said so. Write that I always knew.\n\n@Halvern: It is written, Your Grace.\n\nThe King lets his breath go. He looks lighter, and worse.\n\n@King Aldric: Thank you for the onions.\n\nThen he asks whether somebody would please move the boot, it is on Thrushford. You move it. He is asleep before you have set it down.",
+    "remembers": [
+      {
+        "when": "flags.lore_old_king_known == true",
+        "after": "@King Aldric: I did know.",
+        "text": "A traveller told you once, at a fire, that kings of this house have a way of coming to the crown at a convenient moment. He made it sound clever. Nobody had told him that the king was nine."
+      }
+    ],
     "choices": [
       {
         "id": "succession_king_leave_clear",
@@ -675,6 +735,23 @@
       "npc.ser_aldous_fenn.status == 'dead'": "The palace chapel holds two hundred and tonight holds five hundred. The body lies before the memorial basin on its door, on trestles, with a candle at each corner.\n\nNobody reads the eulogy.\n\nThere is a place for it in the form. The Herald of the Old Rites, a thin man with a staff and darned white gloves, calls for the King's sworn knight to speak, as the rite requires. He calls three times. The third call goes up into the roof and stays there.\n\nSer Aldous Fenn would have stood at that lectern. He has been dead since the northern war, and nobody appointed another, because Aldric III did not like to replace people. So the court stands and looks at an empty lectern for as long as a eulogy would have taken.\n\nYou find that it says a good deal. It says he outlived the one man who would have told the truth about him, and had nobody left who knew how.\n\n@Herald: The form records that none spoke.\n\nHe writes it down. Somebody at the back is weeping, loudly and without grace. When you look it is a page of about eleven, and nobody has the heart to stop him.\n\n@Herald: If any present would add a true word, the form allows one.",
       "origin.royal == true": "The palace chapel holds two hundred and tonight holds five hundred. Your father lies before the memorial basin on a door, on trestles, with a candle at each corner.\n\nAn old knight in full harness reads the eulogy. You have known that voice since it came from the far side of a nursery curtain.\n\n@Aldous: I am Aldous Fenn. I served this man forty years, and his father before him, and I am asked to say what he was.\n\n@Aldous: He was not a great king. I have known the difference. He was a careful one. He approved eleven hundred and four bridges, fords and culverts, and he never saw one of them. They are standing. Some of you crossed one to come here.\n\n@Aldous: He could not decide. Men died of that, in the north and on the Salt Road. I will not stand by his body and pretend otherwise, because he would know.\n\nA long silence. The candles lean.\n\n@Aldous: A crown is not a person. But a person bore it, and we should remember the weight before we fight over who takes it next. He was frightened every day for fifty-two years, and he came down to breakfast anyway. I do not know a better thing to say of anyone.\n\nHe steps back. Then, for the first time, he looks at you across your father's body, and you see what it has cost him to say a true thing about the King in front of the King's child. He is waiting to learn whether you will forgive it.\n\nA thin man with a staff and darned white gloves strikes the floor.\n\n@Herald: If any present would add a true word, the form allows one."
     },
+    "remembers": [
+      {
+        "when": "flags.royal_fenn_childhood == 'trusted'",
+        "after": "A long silence.",
+        "text": "Choose a door, he told you, when you were small, and he had found your boots under the curtain. He stands before all these people now, and he has chosen the hardest one in the room. He walks straight through it."
+      },
+      {
+        "when": "flags.royal_fenn_childhood == 'trusted'",
+        "after": "You find that it says",
+        "text": "Choose a door, he told you, when you were small, and he had found your boots under the curtain. You look at the empty lectern. In all your life it is the only place that he was asked to stand, and did not."
+      },
+      {
+        "when": "flags.royal_fenn_childhood == 'resented'",
+        "after": "A long silence.",
+        "text": "You held it against him, when you were small, that he always found you. You see now what it was. In all that palace, he was the one who went and looked."
+      }
+    ],
     "choices": [
       {
         "id": "succession_eulogy_onions",
@@ -1028,6 +1105,13 @@
     "sceneId": "event5_rolls_stub",
     "illustrationId": null,
     "narrative": "You have the stub, and that is all you have.\n\nYou look at it for a long time by the Herald's candle. Half a letter. Two strokes rising to a point, and the beginning of a third. Not an A. The knife that took the leaf went so clean that the facing page is not even scored.\n\nSomebody wanted a name out of the world, and was too well trained to tear.\n\n@Wexler: The third bell. Consultation is ended.\n\nHe takes the Roll from you, closes it, and carries it back to the third press in both arms, as you would carry a sleeping child you did not especially like. At the shelf he stops, with his back to you.\n\n@Wexler: The form allows any person with standing to call, in the Hall, for a leaf of the Roll to be produced. It does not allow me to say whether a given leaf can be. I remark upon the first of those things only.\n\nIt is as near as he can come, you understand, to shouting. And it is no use to you. You cannot call for a leaf when you do not know what is on it, in front of a Hall that will ask.\n\nYou climb the stair with half a letter in your head. M, you think. There are not so many names.",
+    "remembers": [
+      {
+        "when": "flags.lore_marrow_succession_plot == true",
+        "after": "Somebody wanted a name",
+        "text": "_There is a list,_ the watcher told you, tied to a tree. People who had been close to an heir, and could say so. You had thought that it was about Saoirse. It was never about Saoirse. It was about this shelf."
+      }
+    ],
     "choices": [
       {
         "id": "succession_stub_keep",
@@ -1064,6 +1148,18 @@
       "flags.dragon_egg_fate == 'freed'": "A footman in Marrow green is waiting in the yard with a card. It says, in a small upright hand: _The east house. The winter garden. I shall not keep you long. I never do._\n\nThe winter garden is the warmest room in the Capital. Orange trees in painted tubs, a roof of four hundred panes.\n\nWhere a fountain should be is a bed of cold charcoal, and on it a cage of gilded bars with its little door hanging open. Lady Marrow is pouring tea beside it. She has not had it taken away.\n\n@Ysolde: I keep it to look at. Somebody came up my kitchen stair and robbed me, and took nothing they could sell. A thief with principles. They are the worst kind. One cannot buy the thing back.\n\nShe watches your hands.\n\n@Ysolde: I had the household counted. Then I stopped. I am too old to begin learning things about my own roof.\n\n@Ysolde: You stood all night on a stone floor for a man who gave you nothing. I have relied on that capacity in other people for thirty years.\n\nShe gives you a cup. It is very good tea.\n\n@Ysolde: You have standing, and nobody in that Hall knows yet what you will say with it. Tomorrow the Herald asks who speaks. They will listen hardest to whoever they could not predict.\n\n@Ysolde: I should like it to be for me. I had meant to have something under this glass to make the asking unnecessary. Now I must be chosen on the costings, like a bridge. The Hollow road gravelled by midsummer. The northern pensions, with arrears. A carpenter for the west gallery door. Perhaps the thief did me a kindness. I shan't say so twice.\n\nHer daughter is not in the room. There is a second cup on the tray, unused, and a cushion on the other chair.",
       "flags.dragon_egg_fate == 'karr'": "A footman in Marrow green is waiting in the yard with a card. It says, in a small upright hand: _The east house. The winter garden. I shall not keep you long. I never do._\n\nThe winter garden is the warmest room in the Capital. Orange trees in painted tubs, a roof of four hundred panes.\n\nIn the middle, where a fountain should be, is a brass surround with a quilted cover over it, like the cover on a birdcage. The warmth of the room is coming from under that cloth. So is a sound, very small and regular, like a knuckle on a door.\n\nLady Marrow, pouring tea beside it, does not appear to hear.\n\n@Ysolde: You stood all night on a stone floor for a man who gave you nothing. I have relied on that capacity in other people for thirty years.\n\nShe gives you a cup. It is very good tea.\n\n@Ysolde: You have standing, and nobody in that Hall knows yet what you will say with it. Tomorrow the Herald asks who speaks. They will listen hardest to whoever they could not predict.\n\n@Ysolde: I should like it to be for me. The Hollow road gravelled by midsummer. The northern pensions paid, with arrears. A carpenter for the west gallery door. I have the costings.\n\n@Ysolde: I have other arguments. One of them is not ready yet. I would rather be chosen before it is.\n\nThe knocking under the cloth has stopped. You have the distinct sense of being listened to.\n\nHer daughter is not in the room. There is a second cup on the tray, unused, and a cushion on the other chair."
     },
+    "remembers": [
+      {
+        "when": "flags.marrow_channel_open == true",
+        "after": "Her daughter is not in the room.",
+        "text": "You asked Corenna what she thought, in front of everybody, and she told you. So she has not been invited to tea. There is a book on the cushion, face down, as if someone had been asked to leave it in a hurry. It is open at a map."
+      },
+      {
+        "when": "flags.lore_ysolde_marrow_known == true",
+        "after": "She gives you a cup.",
+        "text": "Saoirse told you how it is done. A closed room, and a kind voice, and nobody there to say afterwards what was said. You look round. The servants have been sent out. The door is shut. It really is very good tea."
+      }
+    ],
     "choices": [
       {
         "id": "succession_garden_hear",
@@ -1123,6 +1219,13 @@
     "narrativeVariants": {
       "origin.royal == true": "The Dowager Regent Elowen lives at the top of the old keep, in two rooms, with no servants after dusk. She is past eighty and sits very close to the fire, mending a glove with black thread, as when you last came up. She does not look up until the stitch is finished.\n\n@Elowen: Your mother said I would make you hard. Then you went down the Salt Road to find out, which is not what hard children do. Sit.\n\n@Elowen: Doone tells me nothing, which is how I know you have been in the Rolls. You have found your great-aunt, or the hole where she was. Maud. I cut her out of this family with one writ, so that your father could be king at nine and not dead at ten.\n\n@Elowen: The spring my husband died there were four thousand men at Vael ford, under lords who would not kneel to a girl of fourteen. They would kneel to a boy of nine with a regent behind him. I had one morning. I wrote _infirmity of mind_, because _inconvenience_ would not have survived being read aloud.\n\nShe bites the thread.\n\n@Elowen: She whistled at me when they put her in the carriage. Through her teeth. I hear it when the kettle goes. I have drunk a great deal of tea in fifty-two years. I never let anyone else lift it off.\n\n@Elowen: Every lesson I ever gave you was that morning, taught sideways. Mercy and order. Either is a virtue once it hurts somebody else. I told you that. I did not tell you I had someone particular in mind.\n\n@Elowen: Halvern Cotte is what I was at twenty-eight, with better handwriting. Watch him tomorrow. Then tell me which of my lessons you kept. I am not asking fondly. I need to know what is walking into that Hall with my husband's name."
     },
+    "remembers": [
+      {
+        "when": "flags.royal_mothers_notebook == true",
+        "after": "She bites the thread.",
+        "text": "There is a small notebook on the arm of her chair. You know the hand. You have the other half of it by heart.\n\n@Elowen: Your mother left me that. She wrote down what the crown costs, in columns. She was the only one of us who thought to add it up."
+      }
+    ],
     "choices": [
       {
         "id": "succession_elowen_wrong",
@@ -1176,6 +1279,13 @@
     "sceneId": "event5_eve",
     "illustrationId": null,
     "narrative": "The lamp over the guardhouse is the last one burning on the hill. The Regent-Marshal's long table has twelve numbered folders on it, squared to the edge, and the twelfth lies open.\n\n@Halvern: I ask each person with standing the same question on the eve. What will you say when the Herald calls? I do not ask in order to dissuade. I ask so as to have the right folder ready.\n\nHe sees you looking.\n\n@Halvern: Twelve. _Should the Hall fail._ It is three lines. On my signal the Hall doors are barred from without. No person leaves until arms are grounded. The disorder is contained at its source, and the city does not burn.\n\n@You: And the people in the gallery?\n\n@Halvern: Are in the Hall.\n\nHe does not look away. He has plainly decided that if he is going to do this thing, he will not have it said that he hid it.\n\n@Halvern: The gallery holds two hundred. The Lower City holds sixty thousand, in timber houses, with one well to a street. I have done the sum many times and it has not once come out differently. I would be grateful to be spared the need. That part is more in your hands than in mine.\n\nHe uncaps the ink.\n\n@Halvern: So. What will you say?",
+    "remembers": [
+      {
+        "when": "flags.event5_twelve_seen == true",
+        "after": "He sees you looking.",
+        "text": "@Halvern: You asked me what was in it, the first time you sat there. I said that I hoped to burn it unread. I should like you to notice that I have not lit the grate."
+      }
+    ],
     "choices": [
       {
         "id": "succession_aldric_claim",
@@ -1250,6 +1360,13 @@
     "narrativeVariants": {
       "flags.event1_farrant_fate == 'spared' && npc.odo_farrant.status != 'dead'": "The Hall of Claims has not been used in fifty-two years, and smells of it. Banners hang from the hammerbeams. The floor is lawyers. In the timber gallery along the west wall, two hundred of the Lower City have paid the door-ward a silver bit each to watch their betters decide, and they have brought bread.\n\nThe door-ward is Odo Farrant. You last saw him under a rope on the Salt Road. He has a tin box and a block of paper slips.\n\n@Farrant: One silver bit, one receipt. Two hundred and four. Rated for two hundred. I've turned away thirty and stretched it four for infants in arms.\n\nHe writes you a receipt, though you have paid nothing. On the back: _Herald's stair, north-west corner, two feet wide, key with W.D._\n\n@Farrant: My girl's prenticed to a glover in Needle Row. I asked for the Capital to be near her. I count, now, before I'm asked to. You taught me that. It was dear.\n\nWexler Doone enters in darned gloves and strikes the floor three times.\n\n@Wexler: By the twelfth binding of the river compact, sealed at the fords in the reign of\n\n@Halvern: Please state the relevant part.\n\n@Wexler: All of it is relevant.\n\nHe reads all of it. It takes an hour. Lady Marrow sits through it without moving, her daughter a pace behind. Tobias Aldric yawns behind his felt. The Fourth Foot line the east wall and the Ninth the west, under the gallery. Each has been told to ground arms. Each is watching the other.\n\nIn the gallery a dockworker leans over the rail.\n\n@Dockworker: That one stood the night. There was one like that in my granddad's day, came up off the roads and spoke sense in here. They've a stone to him at the fish steps. Looked taller.\n\n@Second Voice: They always look taller.\n\n@Wexler: The Herald now calls upon those with standing. Who speaks?\n\nThe Hall turns. It is extraordinarily quiet. Somewhere above the banners, a bell in its coat thuds eleven."
     },
+    "remembers": [
+      {
+        "when": "flags.event5_elowen_stands == true",
+        "after": "In the gallery a dockworker",
+        "text": "At the back, where the draught comes in under the west door, a very old woman sits on a plain chair with a glove in her lap. She said that she would not stand with you. She has come down two hundred steps to sit where you can see her."
+      }
+    ],
     "choices": [
       {
         "id": "succession_confirm_aldric",
@@ -1391,6 +1508,16 @@
     "narrativeVariants": {
       "flags.event5_rolls == 'page'": "She is waiting on the Hall stair, where the banners are already coming down. No cushion. No mother. Corenna Marrow has come to say something and has got it by heart, and she gets through all of it.\n\n@Corenna: You went down to the Rolls. The door-ward keeps a book. I looked. You held my grandmother's page in your hands. _First: Maud, a daughter._\n\n@Corenna: And this morning you stood up in there and did not call for it. You let them acclaim over a cut page, and you knew, and you were the only one with standing who did.\n\nYou could tell her about two regiments and a timber city. You find that in your own head you sound exactly like the Regent-Marshal.\n\n@Corenna: My mother would not use it because she was ashamed. What was your reason? No. Don't. I had rather not learn that it was a good one.\n\nShe takes the felt strip off her wrist, there on the stair, though no bell has rung yet. She holds it out to you. When you do not take it she lays it on the balustrade between you, squares it, and goes down the steps one at a time without looking back."
     },
+    "remembers": [
+      {
+        "when": "flags.event5_corenna_knows == true",
+        "after": [
+          "@Corenna: I am not angry",
+          "@Corenna: My mother would not"
+        ],
+        "text": "@Corenna: I whistled this morning. Through my teeth, as you said that she used to. I was dreadful at it. The housekeeper went to shut the window, and I told her to leave it."
+      }
+    ],
     "choices": [
       {
         "id": "succession_stair_take",
@@ -1425,6 +1552,13 @@
     "narrativeVariants": {
       "flags.event5_corenna_spoke == true": "Corenna Marrow reads it in a voice that shakes on the first line and not after.\n\n@Corenna: Heirs of the body of Aldric the Second. First: Maud, a daughter. Second: Aldric, a son. Set aside by writ of the Lady Regent, for infirmity of mind.\n\n@Corenna: She was my grandmother. She whistled to the dogs. She was not infirm. I knew her till I was six, and I say so in this Hall, where a boy of nine was once made to say he did not know.\n\n@Wexler: The twelfth binding. A setting-aside binds the body set aside, and not its issue. The Lady Maud had issue.\n\nThat is all it takes. Not a vote. A page, and a girl reading it. The Ninth look at their captain, and the captain looks at the floor. In the gallery the dockworker takes off his cap.\n\nLady Marrow has not sat down. She is looking at her daughter as at a stranger who has come into her house and laid the table correctly.\n\n@Ysolde: You were told the grounds were not for use.\n\n@Corenna: Yes, Mother.\n\n@Ysolde: You have disobeyed me. In public. For the first time in twenty-two years.\n\nA long breath.\n\n@Ysolde: I had begun to think I had raised a looking-glass. I name my daughter Corenna heir after me, and the Hall will note that she earned it this morning and did not inherit it. The Great Tom will ring once in its coat, for Maud, before any peal. Then somebody may send a carpenter to the west gallery door."
     },
+    "remembers": [
+      {
+        "when": "flags.ysolde_marrow_threatened == true",
+        "after": "So Ysolde Marrow is acclaimed",
+        "text": "In the gallery there is a woman in a road-coloured coat, standing very still by a door. Saoirse has not come to stop it. She has come to be seen. Ysolde Marrow looks up, once, and misses half a step."
+      }
+    ],
     "choices": [
       {
         "id": "succession_record_marrow",
@@ -1810,6 +1944,13 @@
     "narrativeVariants": {
       "flags.event5_tobias_dismissed == true": "The doors open forty minutes after they closed. He has it timed.\n\nThey lay the dead out in the yard in rows, on doors taken off the Hall's own hinges, since there is nothing else flat enough. A clerk walks the rows with a slate. Nan Pellow comes down from her tower and goes after him, laying a strip of felt on each chest. Nobody else has thought what to do.\n\nIn the third row lies Tobias Aldric, with his neat mourning-bow still tied. Somebody has put a very good coat over him. You told him to be quiet at the wake. He went and stood with the Marrows, and the first bolt found him there. He did not believe in her claim. He only wanted to stand somewhere he was made room for.\n\nThe Regent-Marshal finds you at the pump. His sleeve is torn and there is somebody's blood on his collar. He stands to attention to say it.\n\n@Halvern: Thirty-one. Nineteen soldiers. Twelve from the gallery. Two of the twelve were under ten years old. The city did not burn. No fire was reported in any ward.\n\n@Halvern: I do not offer that as a defence. I offer it as the figure. You are entitled to it.\n\nHe has Folder Twelve under his arm. He holds it a moment, and then puts it in your hands.\n\n@Halvern: It is three lines. I should like one person who was inside to have read them. When there is a sovereign, or a court, I shall lay it before them myself, and I shall not plead. There is no form for what I ought to say to you. I have looked.\n\nHe waits. He is not asking to be forgiven. He is waiting to be told what he is by someone with standing, so that it can be entered."
     },
+    "remembers": [
+      {
+        "when": "flags.event5_marrow_withdrew == true",
+        "after": "They lay the dead out",
+        "text": "Across the yard Lady Marrow is being carried to her coach, in a chair, with her leg bound to a banner pole. She has withdrawn her claim. She has done it in writing, with a costing. As she passes she holds something out to you without comment. It is your sleeve button. Corenna had pulled it off."
+      }
+    ],
     "choices": [
       {
         "id": "succession_after_both",

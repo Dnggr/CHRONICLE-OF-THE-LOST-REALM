@@ -338,6 +338,13 @@
     "sceneId": "wanderer_saoirse_decision",
     "illustrationId": null,
     "narrative": "@Saoirse: Three ways I can see this going, near as I can tell. I disappear again, better this time, and you never hear from me past whatever we settle tonight. I go back – not to serve, never that again, but to actually confront Ysolde Marrow with what I know, whatever that costs. Or I just... stay. On the road. With you, if you'll have the company, and let the rest of it be someone else's problem eventually.\n\nShe says all three like she genuinely doesn't know which one she wants you to talk her into.",
+    "remembers": [
+      {
+        "when": "flags.saoirse_approach_read_danger == true",
+        "after": "She says all three",
+        "text": "She looks at your hands. They are loose, and open, and where she can see them. You have been keeping them so all night without thinking.\n\n@Saoirse: You came up to me properly. Nobody has done that in three years. It is a stupid thing to nearly cry about."
+      }
+    ],
     "choices": [
       {
         "id": "decision_disappear",

@@ -10,6 +10,13 @@
       "flags.rebellion_salt_road_outcome == 'crushed'": "The north gate of the Salt Road is where the carts are weighed, so it is where everyone waits. The gate timbers are new and pale where the crown's rams came through, and nobody in the queue looks at the patch of wall where the sentences were pasted up. This morning the queue has stopped for a different reason. Six riders have come down the north road under a flag patched so often that its first blue survives only along the hem. Their horses are small, shaggy, and better fed than they are.\n\nThe woman at the front dismounts before the gate serjeant can tell her to. She counts his guards with her lips moving slightly, the way a shopkeeper counts a till she does not trust. Behind her a boy of eighteen or so holds the flag two-handed and squints against the drizzle as if the weather were a personal remark.\n\nThen she takes off her gloves and stands in the rain to be looked at.\n\n@Sera Vaun: Sera Vaun, envoy of the Northern Reach to the court of Aldric. I have come for words, not tribute. That distinction has become difficult for your court.\n\nNobody answers. The gate serjeant has sent a lad running for someone senior and is now studying his own boots. A carter behind you says, not quietly, that his grandfather killed three of them at the Lathe and it wasn't enough. The envoy hears. She folds her gloves into her belt, exactly in half.\n\nOn the milestone by the weighbridge sits a black crow with one white feather in its left wing. The Reach horses pass within a yard of it. It does not move.\n\nYou are the nearest person who is not pretending to be busy, and she has noticed.",
       "flags.rebellion_salt_road_outcome == 'regime_change'": "The north gate of the Salt Road is where the carts are weighed, so it is where everyone waits. The guild-council's banner hangs over the arch now, still creased from the box it came in. This morning the queue has stopped for a different reason. Six riders have come down the north road under a flag patched so often that its first blue survives only along the hem. Their horses are small, shaggy, and better fed than they are.\n\nThe woman at the front dismounts before the gate serjeant can tell her to. She counts his guards with her lips moving slightly, the way a shopkeeper counts a till she does not trust. Behind her a boy of eighteen or so holds the flag two-handed and squints against the drizzle as if the weather were a personal remark.\n\nThen she takes off her gloves and stands in the rain to be looked at.\n\n@Sera Vaun: Sera Vaun, envoy of the Northern Reach. I was sent to the court of Aldric and I find a new banner on his gate. Your realm changes banners quickly. Perhaps it can change its mind as well. I have come for words, not tribute.\n\nNobody answers. The gate serjeant has sent a lad running for someone senior and is now studying his own boots. A carter behind you says, not quietly, that his grandfather killed three of them at the Lathe and it wasn't enough. The envoy hears. She folds her gloves into her belt, exactly in half.\n\nOn the milestone by the weighbridge sits a black crow with one white feather in its left wing. The Reach horses pass within a yard of it. It does not move.\n\nYou are the nearest person who is not pretending to be busy, and she has noticed."
     },
+    "remembers": [
+      {
+        "when": "flags.war_rumor_heard == true",
+        "after": "@Sera Vaun: Sera Vaun",
+        "text": "Tamsin told you that the north was buying funeral cloth. There is a bolt of it behind the boy's saddle, wrapped in oilskin, black, and still with the merchant's pin in it. She sees you look. She does not move to cover it."
+      }
+    ],
     "redirects": {
       "legacy.war_with_northern_reach_outcome == true": "event2_settled"
     },
@@ -231,6 +238,13 @@
     "narrativeVariants": {
       "flags.war_joined_crown == true": "The road north takes nine days and is mostly waiting: for the wagons, for the ford to drop, for a bridge to be argued over by men who have never built one. You are in a coat now, with a pike that has somebody else's notches in the haft, and you wait in a file, where the mud is deepest.\n\nThe column has a serjeant of wagons called Hob Dain, a wide, mild man who walks beside the wheels and listens to them. He has made serjeant in four days, as his mother said he would. When a wheel is going to fail he knows a mile before, says so, is ignored, and mends it in the rain without remarking on it.\n\n@Hob: Green elm. Every felloe on this train is green elm. I'd like a word with whoever passed it. I'd like him to ride on it.\n\nLieutenant Casswell Marrow rides the length of the column twice a day. He is young and beautifully mounted and he describes himself aloud as he goes.\n\n@Casswell: You'll note I'm walking my horse through the ford, Serjeant, as the men walk. I want that noted.\n\n@Hob: Noted, sir.\n\nNobody has ink.\n\nAt the tail comes Wenna Dain's handcart, the brazier lit even on the move. And somewhere in the middle is a boy who cannot keep step. His name is Jory Pask. He is seventeen, a cooper's apprentice, and the clerks ran out of daylight before they reached him. He has the paper and the silver and no letter, and he has heard you read a milestone aloud.\n\n@Jory: It doesn't want to be long. I just don't want to be the only one without.\n\nTonight the lead wagon is down to its axle in the ford. Hob is already under it."
     },
+    "remembers": [
+      {
+        "when": "flags.war_early_warning == true",
+        "after": "The road north takes",
+        "text": "On the eighth morning the puddles have a skin on them, as thin as the skin on milk. _Until the first hard frost,_ the envoy said. You put your heel through one, and look at how many wagons there are."
+      }
+    ],
     "choices": [
       {
         "id": "war_march_letter",
@@ -936,6 +950,13 @@
     "narrativeVariants": {
       "flags.war_aided_reach == true": "A crown bearer finds you behind Orin's horse blanket, with your sleeves red to the shoulder in the blood of the wrong army, and says the household knight is asking for whoever has his letter.\n\nYou run. The barn at Aske farm is burning from the roof down. The door stands open, propped with a pike so that it could not swing shut on the men inside. They are all out, lying along the yard wall in rows with chalk strokes on their sleeves. A pikeman is telling anyone who will listen that the old man held the main beam on his shoulder until the last of them was through, and that it came down a foot, and a foot was enough.\n\nSer Aldous Fenn is on the yard stones among some furious chickens. His right hand is a black rag. He looks at your sleeves, and something in his face eases, as if a sum had come out.\n\n@Aldous: Theirs. Good. Somebody ought. I could not, in this cloak.\n\n@Aldous: Is my cloak straight?\n\nIt is not. You straighten it.\n\n@Aldous: Thank you. The letter. You have it. Good. Read it loudly. They mumble, at the Lantern Gate. I have spoken to them about it.\n\nHe looks past you at the smoke going up through the thatch into a sky that has at last begun to clear.\n\n@Aldous: I left the door open. Tell them. They will want to know who it was.\n\nHe does not say anything formal. He only breathes out, with a sort of care, like a man setting something down so as not to wake the house.\n\nOn the snapped lance in the turnip field, the crow with the white feather opens its wings and goes."
     },
+    "remembers": [
+      {
+        "when": "flags.war_fenn_letter == 'carried'",
+        "after": "@Aldous: Thank you. The letter.",
+        "text": "You have it. You have had it since the night of the tin whistle, inside your coat. The corner has gone soft. You had let yourself think that you were only minding it."
+      }
+    ],
     "choices": [
       {
         "id": "war_falls_close_crown",
@@ -997,6 +1018,12 @@
     "sceneId": "war_wanderer_reach",
     "illustrationId": null,
     "narrative": "Years of reading ground that wanted you dead pay you back in a turnip field.\n\nIt is not a path. Nobody who had not slept in ditches would call it anything. But the field drains to the east, so there is a cut along the headland, and the cut is two feet deep and full of dead bracken. Where it meets the lane there is a dip that the smoke lies in. From the dip to the yard wall is nine paces. The yard wall has a sheep-creep in it, a square hole at the bottom for ewes. The people who built the wall did not think of it as a door.\n\nYou go along the cut on your elbows. You go through the dip with your breath held. You go through the sheep-creep head first and come up among chickens.\n\nSer Aldous Fenn is in the barn door with his sword in the wrong hand, because the right is bound in a black rag.\n\n@Aldous: There is no road into this farm. I have had men looking for an hour.\n\n@Aldous: Show me.\n\nYou show him. He looks at the sheep-creep for some time.\n\n@Aldous: Thirty years a soldier. I would have died in here for want of thinking like a ewe.\n\nThey cannot all crawl. But the ones who can go first, down the cut, on their elbows. The Reach archers on the rise see a file of wounded men come up out of the ground beside the lane, where there was nobody a moment before. The drum falters. On the rise beyond the well, the banner dips.",
+    "remembers": [
+      {
+        "when": "flags.road_sense_learned == true",
+        "text": "You had a good teacher. She made you say it three times, on a wet evening, until you were sick of hedges. You would like to tell her that it was forty men."
+      }
+    ],
     "choices": [
       {
         "id": "wanderer_reach_continue",
@@ -1404,6 +1431,13 @@
     "sceneId": "event2_treaty_ground",
     "illustrationId": null,
     "narrative": "A darned bedsheet stands over the kerb of the Dun Well. For the first time in a month both armies are looking at one thing.\n\nThreska Cael walks out alone, without her sword. Ser Aldous Fenn meets her at the well, his right hand bound against his chest. She winds up a bucket, drinks from the rim, and pushes it across the kerb to him. It is the well hour, at two in the afternoon, by nobody's order.\n\n@Threska: I want the farms. I find I have stopped wanting them enough.\n\n@Aldous: I have no power to give them. My lieutenant will say I had no power to stand here.\n\n@Casswell: I want it noted\n\n@Aldous: It is noted, Lieutenant.\n\nBoth camps have come down to the pasture's edge in two crowds that do not quite touch. At the front of the crown one is Wenna Dain, a wheelwright's coat over her arm. She buried what was in it eleven days ago, by the lane, and has not put it down since.\n\n@Wenna: Thirty-one years back they stood at this well and drew a line through that farm and told me it was finished. Hob was seven. I went home and told him it was finished.\n\n@Wenna: So what was he for? You've all got words. Winter this and shared that. I had a son a fortnight ago. If you were going to stop, you could have stopped before him.\n\nAldous does not answer. He is too honest to.\n\n@Threska: My brother is under that barn. I have asked what he was for since I was thirty. I cannot answer you, mother. I can only stop making more of you.\n\n@Wenna: Don't you mother me.\n\nShe looks round for someone to hit with it. She finds you.",
+    "remembers": [
+      {
+        "when": "flags.war_royal_parley == true",
+        "after": "@Threska: I want the farms.",
+        "text": "@Threska: You offered us a table before all this, under your own name. I laughed. I told you to count the spoons. I have had a month to be ashamed of that joke, and I have buried two hundred people in it."
+      }
+    ],
     "choices": [
       {
         "id": "war_ground_truth",
@@ -1454,6 +1488,13 @@
     "narrativeVariants": {
       "flags.war_graves_uncovered == true": "A crown clerk writes it on a board across the well kerb.\n\n@Threska: Put the farms under shared law. Four of your farmers, four of ours, and no tithe to either crown for ten harvests. Take your barn down. Fence the ground beneath it. Let the graves belong to no crown.\n\n@Aldous: It is not victory.\n\n@Threska: Then perhaps it can last.\n\nAt the head of the page she stops the clerk.\n\n@Threska: Tir ar fenthig, nid tir a roed. Write that first. Beneath it, in your own tongue, so your clerks cannot lose it twice: land that is lent, not land that is given.\n\n@Threska: I have refused to translate that for twenty years. A thing you must translate is a thing they can pretend not to have heard. There. You have heard.\n\nShe need not argue the barn. Its gable is down; where the footing lifted, hill headstones stand in daylight for the first time in eighty years. The clerk writes the clause unasked.\n\nThe last clause is the shortest. The Dun Well belongs to nobody, and the well hour is at dusk. It always was. Now it is written, where a lieutenant can find it.\n\n@Casswell: They will call this treason at the Capital.\n\n@Aldous: Very likely. I shall say I was wounded in the hand and could not hold a sword. It has the merit of being true.\n\nThen the sacks come down. All month each side's burial parties have cut letters from the other side's dead and kept them, because that is what you do with a letter. The crown's coat letters are in a Reach grain sack, the Reach boot letters in a crown biscuit sack. Ioan Brek has one over his good shoulder, squinting at the kerb as if it were far off."
     },
+    "remembers": [
+      {
+        "when": "flags.war_envoy_respected == true",
+        "after": "@Threska: I have refused to translate",
+        "text": "A grey-gloved woman stands behind the Reach clerk. It is Sera Vaun. She does not speak, and she does not need to. She has brought two cups down to the well. They are hot. She gives you one of them, and says in your tongue that it is what one does for a guest."
+      }
+    ],
     "choices": [
       {
         "id": "war_record_treaty",
@@ -1625,6 +1666,13 @@
     "sceneId": "event2_road_home",
     "illustrationId": null,
     "narrative": "The road south takes eleven days. It took nine coming, but there are more wagons going back, and they are not full of plunder. They are full of men lying down.\n\nThe mud is the same mud. The fords have dropped. At the one where the lead wagon stuck, somebody has stood a broken felloe on end in the shallows, and the column files past it without knowing why.\n\nThere is a cough in the column. It began in the upper camps in the week of the fire, and everybody said smoke. It has gone on after the smoke. It has a wet sound, and it moves down the files from man to man the way a rumour does. Orin Vasse walks beside the hospital wagons, putting his ear to chests. His face does nothing.\n\n@Orin: Smoke clears a lung in a week. This is three. I do not like a thing that will not keep to its time.\n\nBehind you the peaks are black. The high forests are standing charcoal, ridge beyond ridge, with the first snow lying on them like ash on ash. Nobody speaks of what came out of them. Twice you hear a man begin to, and be called a liar before he has finished, by men who stood beside him that night looking up.\n\nThe sacks of letters ride in the last wagon. A clerk sits on them, so that they will not blow away.\n\nAt the ford on the sixth day there is a man standing in the alders, watching that wagon. Good mail, no badge, and the look of somebody who walked away from one army or the other a long time before the well. He is counting the sacks. He has not, you think, asked himself what is in them.",
+    "remembers": [
+      {
+        "when": "flags.war_cray_mark_seen == true",
+        "after": "At the ford on the sixth day",
+        "text": "On every barrel in the last wagon there is a C in a ring, burned under the hoop. You saw the same mark on the buckets at the well, on the other side. One man sold water to both armies. He is the only person in this war who has come home richer."
+      }
+    ],
     "choices": [
       {
         "id": "war_home_jory_pioneers",
@@ -1763,6 +1811,28 @@
     "sceneId": "event2_salt_road_checkin",
     "illustrationId": null,
     "narrative": "The carrier you send south is back sooner than you expected. He brings a reply written in two hands on one page: Yeva's careful ledger-script above, and Petra's slanted scrawl squeezed into the margin, as if she could not wait for a line of her own.\n\n@Yeva: The road held through the war news better than I feared. Grain climbed, then settled. We are managing. Nella still asks after you, which I did not encourage and could not stop. You will have heard that my carriers take soldiers' letters free. It brings custom to the inns. That is the whole of the reason, and I will thank you not to look for another.\n\n@Petra: She is being modest, which is new. Half the carriers wanted to march north when the casualty lists came through. She talked them out of it with an actual speech. I only held her notes, I am no use at such things. Also the letters cost her eleven silver a week and she reads the ones nobody claims. Do not tell her I said so. Do tell her, in fact, I should like to watch.\n\nBelow that the ledger-script comes back, smaller, like an afterthought that was not one.\n\n@Yeva: Come back through when you can. The road remembers who it fed.\n\nThe page has been folded in three, then in three again, to go in a carrier's cuff. It is the first letter you have held in a month that was not written in case somebody died.",
+    "remembers": [
+      {
+        "when": "flags.rebellion_backed == 'yeva'",
+        "after": "@Yeva: The road held",
+        "text": "@Yeva: I have not forgotten that you put up your hand for me, in a barn full of people who wanted something quicker. I do not know that I was right. I know that you waited to hear me finish."
+      },
+      {
+        "when": "flags.rebellion_backed == 'petra'",
+        "after": "@Petra: She is being modest",
+        "text": "@Petra: You backed me, once, when it counted. She still brings it up. I still enjoy it. I have also been awake at three in the morning over it, and I will deny that if you show her this page."
+      },
+      {
+        "when": "flags.petra_route_tone == 'honest_rivalry'",
+        "after": "Below that the ledger-script",
+        "text": "Down the edge of the paper there is one more line in the slanted hand, very small. _I had a wager with her. I told her the stakes first. You have ruined me._"
+      },
+      {
+        "when": "flags.petra_route_tone == 'challenged'",
+        "after": "Below that the ledger-script",
+        "text": "Down the edge of the paper there is one more line in the slanted hand, very small. _You asked me on a roof what I was really after. I am still composing my answer. It is getting shorter._"
+      }
+    ],
     "choices": [
       {
         "id": "salt_checkin_reply_warm",

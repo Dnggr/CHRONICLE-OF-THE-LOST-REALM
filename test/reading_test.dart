@@ -54,6 +54,7 @@ void main() {
       for (final raw in [
         s['narrative'] as String,
         ...(s['narrativeVariants'] as Map? ?? {}).values.cast<String>(),
+        for (final m in s['remembers'] as List? ?? const []) m['text'] as String,
       ]) {
         // Names are filled in before the page is broken up.
         final text = raw.replaceAll(RegExp(r'\{[^}]*\}'), 'Ada');

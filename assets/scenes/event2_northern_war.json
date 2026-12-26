@@ -68,7 +68,8 @@
         "outcomeSuccessNode": "event2_veteran",
         "effects": {
           "world_flags.war_early_warning": true,
-          "run_history": "Was warned privately that the Reach had already called its levies"
+          "run_history": "Was warned privately that the Reach had already called its levies",
+          "reputation.crown": 1
         }
       },
       {
@@ -79,7 +80,8 @@
         "outcomeSuccessNode": "event2_veteran",
         "effects": {
           "world_flags.war_early_warning": true,
-          "run_history": "Was warned privately that the Reach had already called its levies"
+          "run_history": "Was warned privately that the Reach had already called its levies",
+          "reputation.honor": 1
         }
       }
     ]
@@ -95,7 +97,9 @@
         "preview": "A small promise, to the other side.",
         "aftermath": "@Sera Vaun: Then that is one. I came down this road hoping for a kingdom to listen and I will go home having been listened to by one person at a weighbridge. I have had worse embassies.\n\nShe mounts. The boy raises the flag, and the rain runs out of it down his sleeve, and he does not lower it.",
         "outcomeSuccessNode": "event2_veteran",
-        "effects": {}
+        "effects": {
+          "reputation.honor": 1
+        }
       },
       {
         "id": "war_claim_notworth",
@@ -103,7 +107,9 @@
         "preview": "True, and not what she came to hear.",
         "aftermath": "@Sera Vaun: No. They are not. I have said so in two languages, to two councils, and each agreed with me and asked what the other side was prepared to give up first.\n\nShe mounts, without hurry.\n\n@Sera Vaun: It was never forty farms. It is being told for sixty years that you have misread your own receipt.",
         "outcomeSuccessNode": "event2_veteran",
-        "effects": {}
+        "effects": {
+          "reputation.crown": 1
+        }
       }
     ]
   },

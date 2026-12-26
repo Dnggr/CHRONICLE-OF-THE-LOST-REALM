@@ -58,7 +58,9 @@
         "preview": "Ask for the thing he will not write down.",
         "aftermath": "@Sten: There is a chart in the office older than the office. West of the last sounding, somebody has drawn a coast and then scraped it off again. You can see it if you hold the vellum to the window.\n\nHe closes the ledger.\n\n@Sten: Somebody knew once, and thought better of it. That is all I have, and I have had it for forty years, and I never liked it.\n\nThe bell rings the turn of the tide. He writes the hour in the margin and leaves the column empty.",
         "outcomeSuccessNode": "event6_net_loft",
-        "effects": {}
+        "effects": {
+          "reputation.honor": 1
+        }
       },
       {
         "id": "invasion_sten_count",
@@ -66,7 +68,9 @@
         "preview": "Give him something for the book.",
         "aftermath": "You count twice to be sure. Thirty a side on the nearest. He writes it down at once, in the correct column, and for a moment looks almost happy.\n\n@Sten: Thirty. Then sixty at the oars, and reliefs, and whoever is at the rail. Two hundred a hull, near enough.\n\nHe looks at the horizon, where there are now five.\n\n@Sten: Thank you. I had hoped you would say twenty.",
         "outcomeSuccessNode": "event6_net_loft",
-        "effects": {}
+        "effects": {
+          "reputation.crown": 1
+        }
       }
     ]
   },
@@ -402,7 +406,8 @@
         "aftermath": "The carter is twelve and has done the crossing more often than you have crossed a street. She tells you to keep between the withies and not to stop for anything a child drops.\n\nBehind you, the chain's first raft goes into the water with a sound like a door closing. You paid for that sound. It is a strange thing to own.",
         "outcomeSuccessNode": "event6_cairnwake",
         "effects": {
-          "world_flags.invasion_harbor_ready": true
+          "world_flags.invasion_harbor_ready": true,
+          "reputation.commonfolk": 1
         }
       },
       {
@@ -412,7 +417,8 @@
         "aftermath": "@Captain: My orders are to hold the customs house.\n\n@Captain: I have read them a number of times, hoping they said something else.\n\nHe does not give you ten men. But as you leave he is standing at the window that faces the capstans, and he has a sergeant with him, and he is pointing. It may be nothing. You cross the causeway not knowing.",
         "outcomeSuccessNode": "event6_cairnwake",
         "effects": {
-          "world_flags.invasion_harbor_ready": true
+          "world_flags.invasion_harbor_ready": true,
+          "reputation.crown": 1
         }
       }
     ]
@@ -461,7 +467,8 @@
         "aftermath": "The carter is twelve and has done the crossing more often than you have crossed a street. She tells you to keep between the withies and not to stop for anything a child drops.\n\nBehind you there is no sound of work from the harbor. Only the bell, two strokes, the ebb.",
         "outcomeSuccessNode": "event6_cairnwake",
         "effects": {
-          "world_flags.invasion_fractured": true
+          "world_flags.invasion_fractured": true,
+          "reputation.commonfolk": 1
         }
       },
       {
@@ -471,7 +478,8 @@
         "aftermath": "It is four hundred paces from the customs house to the salt pans, and six hundred from the pans to the boats. You walk it in the time it takes to eat an apple.\n\nA child could land a fleet in either gap. You are fairly sure that, out past the horizon, somebody with a glass has already seen it.",
         "outcomeSuccessNode": "event6_cairnwake",
         "effects": {
-          "world_flags.invasion_fractured": true
+          "world_flags.invasion_fractured": true,
+          "reputation.honor": 1
         }
       }
     ]
@@ -718,7 +726,8 @@
         "outcomeSuccessNode": "event6_northwatch",
         "effects": {
           "health": -8,
-          "run_history": "Was caught by the invaders' pickets and released on their marshal's word"
+          "run_history": "Was caught by the invaders' pickets and released on their marshal's word",
+          "reputation.honor": 1
         }
       },
       {
@@ -728,7 +737,7 @@
         "aftermath": "It tastes of oak and of somewhere else. You drink until your head clears.\n\nIn the morning the casks are empty and the ropewalk families have filled their bottles and gone inland, and nobody in Brinehithe will say who left them. Maren has a boat in from Northwatch begging rope, and looks at your shoulder.\n\n@Maren: You have been in a ditch. Go across with her and see the north horn. You can tell me about the ditch when I have time to be angry.",
         "outcomeSuccessNode": "event6_northwatch",
         "effects": {
-          "health": -8,
+          "health": -4,
           "run_history": "Was caught by the invaders' pickets and released on their marshal's word"
         }
       }
@@ -1253,8 +1262,9 @@
         "aftermath": "Something in your side grinds when you stand. You stand anyway, and take the bow line of the last boat because it does not need two good arms.\n\nThe night goes on for hours after that. You remember very little of it, and all of it is cold.",
         "outcomeSuccessNode": "event6_tide_turns",
         "effects": {
-          "health": -12,
-          "run_history": "Nearly drowned in the surf on the night the horns burned"
+          "health": -15,
+          "run_history": "Nearly drowned in the surf on the night the horns burned",
+          "reputation.commonfolk": 1
         }
       },
       {
@@ -1264,7 +1274,7 @@
         "aftermath": "Nobody comes for a long time, because everybody has something more urgent than you, and you find that restful. The sea comes up the step and goes down it. The bell rings. The fire across the bay burns down from white to red.\n\nToward the turn of the tide somebody throws a tarred coat over you without stopping.",
         "outcomeSuccessNode": "event6_tide_turns",
         "effects": {
-          "health": -12,
+          "health": -8,
           "run_history": "Nearly drowned in the surf on the night the horns burned"
         }
       }
@@ -1731,7 +1741,8 @@
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "run_history": "Followed the inland omens after the Salt Sea invasion",
-          "world_flags.road_to": "event7_omens"
+          "world_flags.road_to": "event7_omens",
+          "reputation.honor": 1
         }
       },
       {
@@ -1742,7 +1753,8 @@
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "run_history": "Heard the tide bell rung once more, and followed the inland omens",
-          "world_flags.road_to": "event7_omens"
+          "world_flags.road_to": "event7_omens",
+          "health": 8
         }
       }
     ],

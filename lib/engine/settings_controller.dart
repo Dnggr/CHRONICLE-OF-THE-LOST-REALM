@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../data/edges.dart';
 import '../models/app_settings.dart';
 import 'audio.dart';
 import 'save_manager.dart';
@@ -33,6 +34,14 @@ class SettingsController extends ChangeNotifier {
 
   Future<void> setShowRollBanner(bool value) async {
     settings.showRollBanner = value;
+    await SaveManager.saveSettings(settings);
+    notifyListeners();
+  }
+
+  Trial get trial => Trial.values.asNameMap()[settings.trial] ?? Trial.fair;
+
+  Future<void> setTrial(Trial value) async {
+    settings.trial = value.name;
     await SaveManager.saveSettings(settings);
     notifyListeners();
   }

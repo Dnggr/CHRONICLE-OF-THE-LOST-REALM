@@ -1355,7 +1355,8 @@
           "world_flags.plague_hollow_reaches": "resolved",
           "world_flags.plague_hollow_reaches_outcome": "spreads_to_capital",
           "reputation.commonfolk": -1,
-          "run_history": "Saw the Hollow Reaches plague spread toward the Capital"
+          "run_history": "Saw the Hollow Reaches plague spread toward the Capital",
+          "reputation.honor": 1
         }
       },
       {
@@ -1367,7 +1368,7 @@
         "effects": {
           "world_flags.plague_hollow_reaches": "resolved",
           "world_flags.plague_hollow_reaches_outcome": "spreads_to_capital",
-          "reputation.commonfolk": -1,
+          "reputation.commonfolk": 1,
           "run_history": "Saw the Hollow Reaches plague spread toward the Capital, and chained the gate behind it"
         }
       }
@@ -1477,6 +1478,20 @@
           "reputation.honor": 1,
           "run_history": "Learned Old Hendrik's trade and inherited his toolkit while he still lived"
         }
+      },
+      {
+        "id": "hendrik_lesson_continue_or",
+        "label": "Use it now, badly, and let him watch",
+        "preview": "He said a few times first. He should get to see one.",
+        "aftermath": "You take off a curl of wood the size of a saucer. It was supposed to be the size of a thumbnail.\n\n@Hendrik: Oh, that's _terrible_.\n\nHe is delighted. He makes you do it again. He makes you do it nine times, and at the ninth he does not say anything at all, only holds out his hand for the piece, and turns it over, and keeps it.",
+        "outcomeSuccessNode": "event4_mira_check",
+        "effects": {
+          "inventory_add": "Hendrik's Worn Toolkit",
+          "world_flags.hendrik_legacy_tool": true,
+          "run_history": "Learned to use a draw-knife from Hendrik, very badly, while he laughed",
+          "npc.old_hendrik.trust": 4,
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -1494,6 +1509,18 @@
         "effects": {
           "npc.old_hendrik.trust": 1,
           "run_history": "Prioritized Old Hendrik's rest over his teaching"
+        }
+      },
+      {
+        "id": "hendrik_rest_continue_or",
+        "label": "Sit with him until he is properly asleep",
+        "preview": "Nobody has asked you to do anything. That is rather the point.",
+        "aftermath": "His breathing catches, and goes on, and catches. After a time there is less of the catching.\n\nOnce he says, quite clearly, _Mind your thumbs._ You say that you will.\n\nWhen you get up your leg has gone dead. You go across the yard like a man with a wooden one, and Fen holds the gate for you, and does not ask.",
+        "outcomeSuccessNode": "event4_mira_check",
+        "effects": {
+          "run_history": "Prioritized Old Hendrik's rest over his teaching",
+          "npc.old_hendrik.trust": 2,
+          "health": 4
         }
       }
     ]
@@ -1564,6 +1591,20 @@
           "inventory_add": "Hendrik's Old Whetstone",
           "world_flags.hendrik_legacy_tool": true,
           "run_history": "Left the Hollow clinic quickly, tools in hand, grief unspoken"
+        }
+      },
+      {
+        "id": "hendrik_grief_go_continue_or",
+        "label": "Go back, and take one thing for yourself",
+        "preview": "You gave it all away very fast.",
+        "aftermath": "There is a stub of carpenter's pencil in the tray, chewed at one end. It is of no use to anybody.\n\nYou put it behind your ear. That was where he kept it. You had not known that you knew.\n\nYou have to stand in the stable for some time. Then you put it in your pocket, and go.",
+        "outcomeSuccessNode": "event4_mira_check",
+        "effects": {
+          "inventory_add": "Hendrik's Old Whetstone",
+          "world_flags.hendrik_legacy_tool": true,
+          "run_history": "Kept a chewed pencil that had been Hendrik's",
+          "health": 5,
+          "reputation.honor": 1
         }
       }
     ]
@@ -1668,6 +1709,18 @@
         "outcomeSuccessNode": "event4_coda",
         "effects": {
           "world_flags.mira_estranged_letter_sent": true
+        }
+      },
+      {
+        "id": "mira_estranged_letter_continue_or",
+        "label": "Write three lines back",
+        "preview": "No more than she sent. No less.",
+        "aftermath": "It takes you most of an evening. You put in the weather. You put in that the plague is over here. You take out _sorry_, because it is a large thing to push through so small a gap.\n\nThe third line says: _I saw a blue cloth on a line, and thought of your kitchen._\n\nThat is all. You send it before you can make it better.",
+        "outcomeSuccessNode": "event4_coda",
+        "effects": {
+          "world_flags.mira_estranged_letter_sent": true,
+          "run_history": "Answered a three-line letter with three lines",
+          "npc.mira_talbot.trust": 1
         }
       }
     ]

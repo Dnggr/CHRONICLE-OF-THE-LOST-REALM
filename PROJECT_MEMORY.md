@@ -1631,3 +1631,36 @@ other code, as the raw sheet with both frames side by side. It now goes through
 - About 115 pages elsewhere still have one button; about 550 scenes still
   have no picture of their own, though never for as long a stretch.
 - Never tried on a real phone; the sound has never been judged by ear.
+
+## 2026-12-26 — v1.21.0: the climaxes are fought, and earlier choices follow you in
+
+Weaknesses found in this round, in order of weight, and what was done:
+
+1. **The two climaxes had no fight.** The dragon of Skell Ridge
+   (`dragon`, in `dragon_reckoning`), the hero's own shadow at the open
+   door (`own_shadow`, new scene `event8_shadow`) and what the Legion made
+   of Ser Aldous (`echo_fenn`, in `event7_once_aldous`; it had been a
+   common soldier) are now bosses. Each has one rule of its own: a Break
+   stops the dragon's fire and a guard only halves it; Aldous always
+   follows his drill in order; the shadow copies the hero's last move.
+   The dragon has her own body (`lib/ui/fighter/dragon.dart`) on a larger
+   canvas (`Canvas2` now takes its size), her own sounds, and breath.
+   Two new arenas (`arena_lowfold`, `arena_door`). Fleeing the dragon has
+   its own scene (`dragon_end_slain_without`). The shadow can also be
+   answered or walked past.
+2. **Earlier choices did nothing in a fight.** `lib/data/edges.dart` lists
+   what a hero can bring in (a wounded dragon starts wounded, and so on).
+   Conditions are the same as in scenes. A test checks the story can set
+   each of them.
+3. **One difficulty for everyone, in a game where death is final.**
+   Settings, Play: Gentle, Fair, Grim (`Trial`). Fair is as before.
+4. **One-button pages.** 87 of 106 now have a second, real answer.
+5. **Pages whose buttons all did the same.** Every one now differs in
+   effect, and a test keeps it so. The `eyes_` pages are exempt: they are
+   memories, and nothing in them can be changed.
+
+Balance (`tool/balance.dart`): someone who reads the enemy loses to a new
+boss about 1 time in 100; someone who only swings, 48 to 75.
+
+Open: never played on a real phone; the audio was checked by measurement,
+not by ear; about 550 scenes still have no picture of their own.

@@ -247,7 +247,58 @@ class Look {
     };
   }
 
+  /// The same person with the light gone out of them: what stands in the
+  /// open door.
+  Look shadow() {
+    int dark(Ramp r) => mixColor(r[2], 0xFF1B1826, 0.74);
+    return Look(
+      height: height,
+      bulk: bulk,
+      woman: woman,
+      skin: mixColor(skin[2], 0xFF8E90A8, 0.72),
+      hair: dark(hair),
+      coat: dark(coat),
+      trim: mixColor(trim[2], 0xFFB8C4DC, 0.7),
+      legs: dark(legs),
+      boots: dark(boots),
+      metal: dark(metal),
+      blade: 0xFFB8C4DC,
+      haft: dark(haft),
+      hairStyle: hairStyle,
+      beard: beard,
+      tusks: tusks,
+      ears: ears,
+      gear: gear,
+      dress: dress,
+      shoulders: shoulders,
+      cloak: cloak == null ? null : dark(cloak!),
+      hold: hold,
+      shield: shield,
+      book: book,
+      twin: twin,
+      glow: 0xFFE4ECFF,
+      eye: 0xFFFFFFFF,
+    );
+  }
+
   static final enemies = <String, Look>{
+    'echo_fenn': Look(
+        height: 1.06,
+        bulk: 1.12,
+        skin: 0xFF8A8C9C,
+        coat: 0xFF4C5A74,
+        trim: 0xFFB9C6D6,
+        legs: 0xFF343A4C,
+        metal: 0xFFA9B6C8,
+        blade: 0xFFD6E6F4,
+        gear: Gear.helm,
+        dress: Coat.plate,
+        shoulders: true,
+        shield: true,
+        cloak: 0xFF34437C,
+        glow: 0xFFBFE4FF,
+        eye: 0xFFCFF0FF,
+        hold: Hold.sword),
     'cutpurse': Look(
         height: 0.95,
         bulk: 0.85,

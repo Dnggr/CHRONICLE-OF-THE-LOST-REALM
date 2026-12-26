@@ -53,6 +53,19 @@
           "attributes.charisma": 1,
           "run_history": "Learned that the names written down at the village gate had been read aloud, and the debts dropped"
         }
+      },
+      {
+        "id": "home_civilian_after_1_or",
+        "label": "Run after the wagon, and say it back to her",
+        "preview": "You left home once without saying it properly.",
+        "aftermath": "You catch it at the bend, with no breath left to say anything at all.\n\n@Nessa: What? What is it? Did I forget something?\n\nYou shake your head. You hold on to the side of the cart, walking, until you can talk.\n\nThen you say it. She goes red to the ears.\n\n@Nessa: You _idiot_. I know that. I've always known that.\n\nShe is still grinning when the wagon goes over the hill. So, you find, are you.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Said it to Nessa properly, out of breath, at the bend in the road",
+          "attributes.charisma": 1,
+          "reputation.commonfolk": 1,
+          "health": 10
+        }
       }
     ]
   },
@@ -99,6 +112,19 @@
           "health": 10,
           "attributes.wisdom": 1,
           "run_history": "Shared a winter pear with an aunt who would not be seen"
+        }
+      },
+      {
+        "id": "home_elf_after_1_or",
+        "label": "Say thank you to the trees, out loud, like a young kingdom",
+        "preview": "She will be appalled. That is part of the gift.",
+        "aftermath": "You say it in the plain speech, at the top of your voice, with your mouth full.\n\nThere is a silence of the kind that has an expression.\n\nThen, from somewhere up the slope, very quietly, as if the person had tried hard not to, somebody laughs. You have known her for two hundred years. You had never heard her do that.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Thanked an unseen aunt at the top of their voice, and made her laugh",
+          "attributes.wisdom": 1,
+          "health": 10,
+          "reputation.commonfolk": 1
         }
       }
     ]
@@ -147,6 +173,19 @@
           "attributes.constitution": 1,
           "run_history": "Was given a piece of iron signed by forty miners who had lived"
         }
+      },
+      {
+        "id": "home_dwarf_after_1_or",
+        "label": "Read all forty names aloud, to the road",
+        "preview": "They signed it. Somebody should call the roll.",
+        "aftermath": "It takes a while. You read them the way the shift-boss does at the pithead, with a pause after each, for the answer.\n\nAt the pithead the pause is the bad part. You stand and wait for it, every morning, in case one does not come.\n\nHere nobody answers. But you know that somewhere under a mountain, forty times this morning, somebody did.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Called the roll of forty miners who had lived",
+          "attributes.constitution": 1,
+          "health": 10,
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -194,6 +233,19 @@
           "attributes.charisma": 1,
           "run_history": "Was brought soup by people who knew what they were feeding"
         }
+      },
+      {
+        "id": "home_vampire_after_1_or",
+        "label": "Tell him who the other button belonged to",
+        "preview": "You have never told anybody. He was looking for people. He will understand.",
+        "aftermath": "You tell him that her name was Ilsabet. That she was six. That you looked for eleven nights, and you were very good at looking, and that you were still too late.\n\nTomas thinks about it seriously.\n\n@Tomas: But you did look.\n\nHe puts his button beside hers in your palm, and folds your fingers over the two of them. His hand is hot, like a small stove.\n\n@Tomas: She'd have known you were. You can tell. I could.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Told a boy called Tomas about the child they were too late for",
+          "attributes.charisma": 1,
+          "health": 10,
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -240,6 +292,19 @@
           "health": 10,
           "attributes.dexterity": 1,
           "run_history": "Left the badge of the Grey Vetch Company on a milestone, and did not go back for it"
+        }
+      },
+      {
+        "id": "home_mercenary_after_1_or",
+        "label": "Keep the badge, and scratch the last line off it",
+        "preview": "It did happen. You do not have to pretend that it did not.",
+        "aftermath": "It says _Grey Vetch: Paid and Present._ You work at it with the point of your knife until the first word after the colon has gone.\n\n_Present._\n\nYou pin it on the inside of your coat, where nobody will salute it. Then you eat the bread while it is warm.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Kept the badge of the Grey Vetch Company, and scratched out one word",
+          "attributes.dexterity": 1,
+          "health": 10,
+          "reputation.honor": 1
         }
       }
     ]
@@ -291,6 +356,19 @@
           "attributes.strength": 1,
           "run_history": "Answered a worried aunt with a bitten salt-cake"
         }
+      },
+      {
+        "id": "home_orc_after_1_or",
+        "label": "Send back a message, and make Brakka learn it word for word",
+        "preview": "She asked if you were eating. Ask her something.",
+        "aftermath": "Tell her that I am eating, you say. Ask her if she is sleeping.\n\nBrakka repeats it. Then she stops.\n\n@Brakka: Nobody asks Kesh that.\n\nI know, you say.\n\n@Brakka: She won't answer. She'll throw something.\n\nShe gets up on the cart. She is saying it over to herself, so as not to lose any of it.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Asked Kesh, by way of Brakka, whether she was sleeping",
+          "attributes.strength": 1,
+          "health": 10,
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },
@@ -340,6 +418,19 @@
           "health": 10,
           "attributes.wisdom": 1,
           "run_history": "Gave a chosen name to somebody who only wanted to know it"
+        }
+      },
+      {
+        "id": "home_demon_after_1_or",
+        "label": "Ask him what he thinks it is",
+        "preview": "He has known you longer than your name has.",
+        "aftermath": "Pim considers this. He gives it the same attention that he gives to dough.\n\n@Pim: Something short. You'd want to be able to shout it if someone was going to fall off a thing.\n\nYou laugh, which surprises both of you. Then you tell him. He tries it, once, at a shout, over the fields.\n\n@Pim: Yes. That works.\n\nThe pendant stays cold.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Gave a chosen name to a baker's boy, who shouted it over the fields",
+          "attributes.wisdom": 1,
+          "health": 10,
+          "reputation.commonfolk": 1
         }
       }
     ]
@@ -427,6 +518,19 @@
           "attributes.charisma": 1,
           "run_history": "Wrote the first new name in their mother's notebook"
         }
+      },
+      {
+        "id": "home_royal_after_1_or",
+        "label": "Write your mother's name first",
+        "preview": "Every list in this book is hers. She never put herself in it.",
+        "aftermath": "You know the shape of all her letters. You make them as she would have made them, and it is as near as you have been to holding her hand for a long while.\n\nBelow it you leave room for the rest. There are going to be a good many.\n\nThen you get up, and unlatch the shutter, and leave it that way.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Wrote their mother's name first in her own notebook",
+          "attributes.charisma": 1,
+          "health": 10,
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -452,6 +556,18 @@
           "health": 5,
           "run_history": "Sat on Ferrick's tailgate and heard the news of the road"
         }
+      },
+      {
+        "id": "home_wanderer_1_or",
+        "label": "Walk beside the mule instead, and let it get used to you",
+        "preview": "He did say that it was a snob.",
+        "aftermath": "It takes the mule a quarter of a mile to look at you, and another quarter to lean.\n\n@Ferrick: Well, I never. Nine years, and it's not once leaned on me.\n\nHe sounds truly hurt. He gives you something hot in a cup with no handle, and gives the mule a look.",
+        "outcomeSuccessNode": "home_wanderer_after",
+        "effects": {
+          "run_history": "Walked beside Ferrick's mule, which leaned on them",
+          "npc.old_ferrick.trust": 1,
+          "health": 8
+        }
       }
     ]
   },
@@ -476,6 +592,19 @@
           "health": 10,
           "attributes.wisdom": 1,
           "run_history": "Learned from Old Ferrick that you can belong to a road"
+        }
+      },
+      {
+        "id": "home_wanderer_after_1_or",
+        "label": "Ask him what people say about _him_",
+        "preview": "He carries everyone's news. Somebody ought to carry his.",
+        "aftermath": "He opens his mouth, and for once there is no price in it.\n\n@Ferrick: I don't know. Nobody's ever told me.\n\nSo you tell him. A widow at the ford, who sets her clock by his pans. A boy who can do his voice. The innkeeper who says that it is not properly spring until something falls off that cart.\n\nHe drives for quite a time without speaking.\n\n@Ferrick: The boy. Is it any good, his voice?\n\nIt is very good, you say.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Told Old Ferrick what people say about him",
+          "attributes.wisdom": 1,
+          "npc.old_ferrick.trust": 2,
+          "health": 10
         }
       }
     ]

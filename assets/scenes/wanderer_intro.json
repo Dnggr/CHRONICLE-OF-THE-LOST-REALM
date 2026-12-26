@@ -145,6 +145,17 @@
         "effects": {
           "npc.denn_halloway.trust": 1
         }
+      },
+      {
+        "id": "denn_banter_continue_or",
+        "label": "Race him after all, before he gets there",
+        "preview": "He has a start on you. That only makes it better.",
+        "aftermath": "He hears your boots. He looks round, and his whole face goes up like a blind.\n\n@Denn: That's CHEATING!\n\nHe wins by a yard. He has to hang on to the well with both arms. Neither of you can speak, and an old woman with a bucket says that she hopes you are pleased with yourselves.\n\nYou are, rather.",
+        "outcomeSuccessNode": "wanderer_intro_03",
+        "effects": {
+          "npc.denn_halloway.trust": 2,
+          "health": -1
+        }
       }
     ]
   },
@@ -1013,7 +1024,8 @@
         "label": "Let the fire crackle a while before anyone speaks again",
         "outcomeSuccessNode": "wanderer_intro_14",
         "effects": {
-          "world_flags.lore_sun_temple_known": true
+          "world_flags.lore_sun_temple_known": true,
+          "health": 3
         }
       },
       {
@@ -1023,7 +1035,8 @@
         "aftermath": "@Traveler: She wasn't afraid. She was _there_. She was nine. She carried water.\n\nHe turns his cup round.\n\n@Traveler: Everyone tells it as wrath or mercy. She only ever told me about the bucket. How there was a hole in it, and she kept going back.",
         "outcomeSuccessNode": "wanderer_intro_14",
         "effects": {
-          "world_flags.lore_sun_temple_known": true
+          "world_flags.lore_sun_temple_known": true,
+          "reputation.commonfolk": 1
         }
       }
     ]

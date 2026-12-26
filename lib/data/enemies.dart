@@ -18,7 +18,10 @@ enum Nature {
   zealot({Intent.strike: 4, Intent.heavy: 4, Intent.feint: 1}),
 
   /// Patient. Waits, then tricks.
-  hunter({Intent.strike: 3, Intent.brace: 3, Intent.feint: 3, Intent.heavy: 1});
+  hunter({Intent.strike: 3, Intent.brace: 3, Intent.feint: 3, Intent.heavy: 1}),
+
+  /// Fire, mostly, and behind it teeth.
+  wyrm({Intent.strike: 3, Intent.heavy: 4, Intent.brace: 2, Intent.feint: 1});
 
   final Map<Intent, int> habits;
   const Nature(this.habits);
@@ -45,7 +48,13 @@ enum Quirk {
   restless('Never still', 'He never makes the same move twice running.'),
   tireless('Tireless', 'It mends 3 health on any turn you do not hurt it.'),
   ledger('Writes it down',
-      'Your great art works on her once. After that it does half.');
+      'Your great art works on her once. After that it does half.'),
+  fire('Fire',
+      'A guard only halves it. Break while she breathes in, and it goes out.'),
+  drill('By the book',
+      'Always in order: attack, heavy blow, set guard, feint. Then again.'),
+  mirror('Your own hands',
+      'It does what you did last. A Break brings a heavy blow.');
 
   final String label, rule;
   const Quirk(this.label, this.rule);
@@ -488,6 +497,94 @@ class Enemies {
       },
       blankTell: 'She gives you nothing. She has practised giving nothing.',
       learnLine: 'Halla Wend smiles. "Guard, then cut. You do it every time."',
+    ),
+    // Somebody the hero knew, sent back down the road in his own kit.
+    'echo_fenn': Enemy(
+      id: 'echo_fenn',
+      quirk: Quirk.drill,
+      silver: 0,
+      drops: [Items.salve],
+      name: 'Once-Ser Aldous',
+      intro:
+          'Forty years of a door-ward\'s swordsmanship, and nobody in it to get tired.',
+      hp: 36,
+      defense: 13,
+      attack: 5,
+      minDamage: 5,
+      maxDamage: 11,
+      deathCause:
+          'Cut down by what the Dark Legion made of Ser Aldous Fenn, who would have been sorry',
+      cunning: 2,
+      nature: Nature.soldier,
+      secondLine:
+          'It stops, and starts the drill again from the other end: feint, set guard, heavy blow, attack.',
+      bloodless: true,
+      tells: {
+        Intent.strike: 'First form. The step, and then the cut.',
+        Intent.heavy:
+            'Second form. The blade goes up exactly as far as it should.',
+        Intent.brace:
+            'Third form. He used to say this one was for thinking in.',
+        Intent.feint: 'Fourth form. He never liked it. It does it perfectly.',
+      },
+      blankTell:
+          'The visor tells you nothing. You will have to know the drill.',
+      learnLine: '"Again," it says. It is the voice he used for teaching.',
+    ),
+    // The Grey Dam of Skell Ridge. She has come for her egg.
+    'dragon': Enemy(
+      id: 'dragon',
+      quirk: Quirk.fire,
+      silver: 0,
+      drops: [Items.salve],
+      name: 'The Grey Dam',
+      intro:
+          'The bolt skips off her jaw. Now she is in the yard with you, and the engine wants a minute to wind.',
+      hp: 46,
+      defense: 13,
+      attack: 5,
+      minDamage: 6,
+      maxDamage: 11,
+      deathCause:
+          'Burned in the Tally yard at Lowfold, standing between a dragon and her stolen egg',
+      cunning: 1,
+      nature: Nature.wyrm,
+      secondLine:
+          'She has stopped looking at the stable. She is looking at you now, and only at you.',
+      tells: {
+        Intent.strike: 'The neck draws back. Teeth, then.',
+        Intent.heavy:
+            'She breathes in, and goes on breathing in. There is a light in her throat.',
+        Intent.brace: 'Her wings close in front of her like a door.',
+        Intent.feint:
+            'Her head goes one way, slowly. Her shoulder does not go with it.',
+      },
+      blankTell: 'Smoke. You cannot see what she is doing in it.',
+      learnLine:
+          'One clouded eye follows your feet. She has hunted quicker things.',
+    ),
+    // At the open door. It looks like whoever is reading this.
+    'own_shadow': Enemy(
+      id: 'own_shadow',
+      quirk: Quirk.mirror,
+      silver: 0,
+      drops: [],
+      name: 'What You Set Down',
+      intro:
+          'It is wearing your coat. It stands with its weight where you put yours.',
+      hp: 40,
+      defense: 13,
+      attack: 5,
+      minDamage: 5,
+      maxDamage: 11,
+      deathCause:
+          'Fell at the open door to somebody with their own face, forty yards from the end',
+      cunning: 3,
+      nature: Nature.hunter,
+      secondLine: 'It stops copying you. It has remembered what you do next.',
+      bloodless: true,
+      blankTell: 'It is standing the way you stood a moment ago.',
+      learnLine: '"You always do that," it says, in your voice, not unkindly.',
     ),
   };
 }

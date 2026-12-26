@@ -169,6 +169,16 @@
         "id": "contact_to_prep",
         "label": "Decide how to handle this, and quickly",
         "outcomeSuccessNode": "wanderer_tollkeeper_prep"
+      },
+      {
+        "id": "contact_to_prep_or",
+        "label": "Ask him when he last slept",
+        "preview": "He has a knife, and he is swaying.",
+        "aftermath": "He opens his mouth to be formal about it.\n\n@Tollkeeper: What day is it?\n\nYou tell him. He counts back, and does not seem to like what he gets to.\n\n@Tollkeeper: Well. That is hardly the point at issue.\n\nBut it takes him a moment to find what was.",
+        "outcomeSuccessNode": "wanderer_tollkeeper_prep",
+        "effects": {
+          "npc.the_tollkeeper.trust": 1
+        }
       }
     ]
   },
@@ -185,6 +195,17 @@
           "npc.the_tollkeeper.status": "surrendered",
           "reputation.honor": 3
         }
+      },
+      {
+        "id": "negotiate_win_continue_or",
+        "label": "Take the knife from him gently, and give him some water",
+        "preview": "He has been holding it for so long that his hand has locked.",
+        "aftermath": "You have to undo his fingers. He watches you do it as if they were somebody else's.\n\n@Tollkeeper: It's a letter knife. I don't own the other kind. I did wonder if anyone would notice.\n\nHe drinks the whole cup. Then he begins to shake, now that it is safe to.",
+        "outcomeSuccessNode": "wanderer_tollkeeper_grievance",
+        "effects": {
+          "npc.the_tollkeeper.trust": 1,
+          "reputation.honor": 2
+        }
       }
     ]
   },
@@ -199,7 +220,8 @@
         "aftermath": "@You: You're right. I came in with words you've heard before. Let me try it another way.\n\nHe looks at you a moment too long. It isn't agreement. It's the look of a man deciding whether to let you, and before he can decide, the whole roadblock seems to tip.",
         "outcomeSuccessNode": "wanderer_tollkeeper_standoff",
         "effects": {
-          "run_history": "Acknowledged the failed negotiation and shifted tactics"
+          "run_history": "Acknowledged the failed negotiation and shifted tactics",
+          "npc.the_tollkeeper.trust": 1
         }
       },
       {
@@ -208,7 +230,8 @@
         "aftermath": "@You: Then stop talking and listen. Nobody here is leaving the way this is going.\n\nYou say it flat and hard, the way he would. It reaches him. It also reaches the guards, and a crossbow comes up that hadn't been up before.",
         "outcomeSuccessNode": "wanderer_tollkeeper_standoff",
         "effects": {
-          "run_history": "Matched the Tollkeeper's hardened tone after failed negotiation"
+          "run_history": "Matched the Tollkeeper's hardened tone after failed negotiation",
+          "npc.bailiff_reyes.trust": 1
         }
       }
     ]
@@ -225,6 +248,18 @@
         "effects": {
           "npc.old_ferrick.trust": 1
         }
+      },
+      {
+        "id": "infiltrate_win_continue_or",
+        "label": "Count them out loud as they go by",
+        "preview": "People in fright forget who is not with them.",
+        "aftermath": "Four. There should be five.\n\n@Ferrick: There's a lad. In the ditch. He was told not to move, and he's a very good lad.\n\nYou go back for him. He asks if he is allowed to move now.",
+        "outcomeSuccessNode": "wanderer_tollkeeper_guards_texture",
+        "effects": {
+          "npc.old_ferrick.trust": 2,
+          "reputation.commonfolk": 1,
+          "health": -3
+        }
       }
     ]
   },
@@ -239,7 +274,8 @@
         "aftermath": "@You: Sneaking? I was looking for the privy.\n\nNobody laughs. Ferrick, in fairness, nearly does. The Tollkeeper's mouth twitches, and then sets, and he calls the guards in closer, and a roadblock that was merely tense a moment ago starts to come apart.",
         "outcomeSuccessNode": "wanderer_tollkeeper_standoff",
         "effects": {
-          "run_history": "Bluffed after being caught attempting stealth"
+          "run_history": "Bluffed after being caught attempting stealth",
+          "npc.old_ferrick.trust": 1
         }
       },
       {
@@ -248,7 +284,8 @@
         "aftermath": "@You: I tried to get them out quietly. It didn't work. That's all it was.\n\n@Tollkeeper: Honest, at least. It's very nearly refreshing.\n\nBut his guards have moved in closer to the hostages, and his knife has come up, and the honesty does not seem to have helped anyone relax.",
         "outcomeSuccessNode": "wanderer_tollkeeper_standoff",
         "effects": {
-          "run_history": "Admitted honestly that the stealth attempt had failed"
+          "run_history": "Admitted honestly that the stealth attempt had failed",
+          "reputation.honor": 1
         }
       }
     ]
@@ -265,6 +302,17 @@
         "effects": {
           "npc.old_ferrick.trust": 1
         }
+      },
+      {
+        "id": "assault_win_continue_or",
+        "label": "Put your own weapon down first",
+        "preview": "The hostages are looking at you the way they looked at him.",
+        "aftermath": "You had not noticed. They are standing exactly as far from you as they had stood from him.\n\nYou lay it on the road. Somebody breathes out. A woman comes past you, close, to get to her basket.\n\n@Ferrick: That's better. For a minute there it was two of them.",
+        "outcomeSuccessNode": "wanderer_tollkeeper_violence_aftermath",
+        "effects": {
+          "npc.old_ferrick.trust": 1,
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },
@@ -280,6 +328,17 @@
         "effects": {
           "health": -18
         }
+      },
+      {
+        "id": "assault_fail_continue_or",
+        "label": "Stop. Get yourself between the hostages and the fighting",
+        "preview": "You started this. They did not.",
+        "aftermath": "You give up on winning. You put your back to five strangers and your arms out, and you take what comes, and shout at everybody to _stop_.\n\nIt is not dignified. It takes a long time. But nobody behind you is touched.",
+        "outcomeSuccessNode": "wanderer_tollkeeper_standoff",
+        "effects": {
+          "health": -22,
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },
@@ -292,6 +351,16 @@
         "id": "standoff_to_moment",
         "label": "Decide, now, before someone else decides for you",
         "outcomeSuccessNode": "wanderer_tollkeeper_standoff_moment"
+      },
+      {
+        "id": "standoff_to_moment_or",
+        "label": "Look for the one who is most afraid, and speak to them",
+        "preview": "It is not the Tollkeeper.",
+        "aftermath": "It is the guard with the crossbow. He is about nineteen. His finger is inside the guard, and he has forgotten that it is.\n\nTake your finger out, you say. Just that. Nothing else.\n\nHe looks down. He takes it out. All along the road, people start to breathe.",
+        "outcomeSuccessNode": "wanderer_tollkeeper_standoff_moment",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },
@@ -307,6 +376,16 @@
         "id": "hostages_freed_to_ferrick",
         "label": "See how Ferrick's holding up before deciding anything else",
         "outcomeSuccessNode": "wanderer_tollkeeper_ferrick_reflects"
+      },
+      {
+        "id": "hostages_freed_to_ferrick_or",
+        "label": "Look at the Tollkeeper first",
+        "preview": "Everybody else has somebody holding them.",
+        "aftermath": "He is sitting on the empty strongbox with his hands on his knees, like a man waiting for a coach. Nobody is guarding him. Nobody had thought to.\n\n@Tollkeeper: I should have liked to be asked how I was, you know. At any point. It would have saved a great deal of trouble.\n\nFerrick is standing beside you. He has heard it as well.",
+        "outcomeSuccessNode": "wanderer_tollkeeper_ferrick_reflects",
+        "effects": {
+          "npc.the_tollkeeper.trust": 1
+        }
       }
     ]
   },
@@ -320,6 +399,17 @@
         "label": "Continue on, the matter formally closed",
         "outcomeSuccessNode": "wanderer_tollkeeper_reyes_word",
         "effects": {}
+      },
+      {
+        "id": "crown_justice_continue_or",
+        "label": "Ask Reyes to have it written down why he did it",
+        "preview": "A charge says what. It never says why.",
+        "aftermath": "@Bailiff Reyes: There's no box on the form for it.\n\nHe looks at the form for a while. Then he turns it over and writes on the back.\n\n@Bailiff Reyes: There. Now there is.",
+        "outcomeSuccessNode": "wanderer_tollkeeper_reyes_word",
+        "effects": {
+          "npc.bailiff_reyes.trust": 1,
+          "npc.the_tollkeeper.trust": 1
+        }
       }
     ]
   },
@@ -333,6 +423,16 @@
         "label": "Leave him to whatever comes next, unresolved but alive",
         "outcomeSuccessNode": "road_crossroads",
         "effects": {}
+      },
+      {
+        "id": "released_continue_or",
+        "label": "Ask him his name before he goes",
+        "preview": "You have known him all this time by what he took from you.",
+        "aftermath": "@Tollkeeper: Do you know, nobody has.\n\nHe has to think about it. It has been a long time since it was any use to him.\n\n@Tollkeeper: Emeric. Emeric Thrupp. How do you do.\n\nHe holds out his hand. Then he goes off up the road, and from the back he might be anybody.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.the_tollkeeper.trust": 2
+        }
       }
     ]
   },
@@ -346,6 +446,17 @@
         "label": "Point him toward the nearest place that might actually give him that chance",
         "outcomeSuccessNode": "wanderer_tollkeeper_redeemed_where",
         "effects": {}
+      },
+      {
+        "id": "redeemed_continue_or",
+        "label": "Write him a letter to take with him",
+        "preview": "Nobody hires a man on his own word. They might on yours.",
+        "aftermath": "You write that he is good with numbers. You write that he once held five people at a roadblock, and that nobody was hurt, and that he stopped when he was asked.\n\nHe reads it standing in the road.\n\n@Tollkeeper: You put the bad part in.\n\nThey will hear it anyway, you say. This way they hear it from a friend.\n\nHe folds it very small.",
+        "outcomeSuccessNode": "wanderer_tollkeeper_redeemed_where",
+        "effects": {
+          "npc.the_tollkeeper.trust": 2,
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -359,6 +470,17 @@
         "label": "Continue on",
         "outcomeSuccessNode": "road_crossroads",
         "effects": {}
+      },
+      {
+        "id": "tollkeeper_dead_continue_or",
+        "label": "Stay, and bury him",
+        "preview": "It is an hour. Nobody else is going to.",
+        "aftermath": "The ground is hard and you have only a board to dig with.\n\nIn his coat there is a folded paper. It is his dismissal, from the tax office, two lines long. It gets his name wrong. He has corrected it, neatly, in the margin.\n\nSo you do have something to put on the marker. You take care with the spelling.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "reputation.honor": 1,
+          "health": -3
+        }
       }
     ]
   },
@@ -373,7 +495,8 @@
         "aftermath": "You turn it over as you walk. A man who quotes the law at you while he breaks it is a man who still cares what the law thinks of him. That is something to work with. You hold on to it.",
         "outcomeSuccessNode": "wanderer_tollkeeper_approach",
         "effects": {
-          "run_history": "Hoped reason would still work on the escalated Tollkeeper"
+          "run_history": "Hoped reason would still work on the escalated Tollkeeper",
+          "npc.the_tollkeeper.trust": 1
         }
       },
       {
@@ -382,7 +505,8 @@
         "aftermath": "You make yourself picture it properly: the knife out, the man past talking, someone already hurt. It doesn't make the walk any shorter. It means that whatever is there, you will have seen it once already.",
         "outcomeSuccessNode": "wanderer_tollkeeper_approach",
         "effects": {
-          "run_history": "Braced for how much the Tollkeeper had changed"
+          "run_history": "Braced for how much the Tollkeeper had changed",
+          "health": 4
         }
       }
     ],
@@ -402,7 +526,8 @@
         "aftermath": "@You: That sounds like compassion, under all the statutes.\n\nHe doesn't break stride.\n\n@Bailiff Reyes: It's arithmetic. Compassion is what people call arithmetic once you've done enough of it. Keep up.\n\nBut he doesn't deny it, and he is a man who denies things for a living.",
         "outcomeSuccessNode": "wanderer_tollkeeper_contact",
         "effects": {
-          "run_history": "Pressed Bailiff Reyes on whether he felt compassion beneath his duty"
+          "run_history": "Pressed Bailiff Reyes on whether he felt compassion beneath his duty",
+          "npc.bailiff_reyes.trust": 1
         }
       },
       {
@@ -411,7 +536,8 @@
         "aftermath": "You ask what he knows about the ground, the guards, the rope. He answers in short, exact sentences, and something in his shoulders lets go a fraction. Whatever else he is, he is a man relieved to be asked a practical question.",
         "outcomeSuccessNode": "wanderer_tollkeeper_contact",
         "effects": {
-          "run_history": "Kept Bailiff Reyes focused on the practical plan"
+          "run_history": "Kept Bailiff Reyes focused on the practical plan",
+          "reputation.crown": 1
         }
       }
     ]
@@ -522,7 +648,8 @@
         "aftermath": "@You: What else? How has he been, these last nights?\n\n@Guard: Not sleeping. Writes a letter to the court every evening and burns it every morning. Talks to the hostages like they're clerks he's sorry to keep late. Fed them before he fed us. If you ask me, he was hoping someone would come and stop him. I think he'll be relieved it's you.\n\nThen he shoulders his crossbow and goes, and doesn't look back.",
         "outcomeSuccessNode": "wanderer_tollkeeper_hostages_freed",
         "effects": {
-          "run_history": "Learned more about the Tollkeeper's state of mind from a hired guard"
+          "run_history": "Learned more about the Tollkeeper's state of mind from a hired guard",
+          "npc.the_tollkeeper.trust": 1
         }
       },
       {
@@ -531,7 +658,8 @@
         "aftermath": "You nod him on his way. He hesitates, as if he'd been braced for more questions and is faintly let down not to get them, then shoulders his crossbow and goes off down the road at a pace just short of a run.",
         "outcomeSuccessNode": "wanderer_tollkeeper_hostages_freed",
         "effects": {
-          "run_history": "Let the hired guard go without further questioning"
+          "run_history": "Let the hired guard go without further questioning",
+          "reputation.commonfolk": 1
         }
       }
     ]
@@ -547,7 +675,8 @@
         "aftermath": "You sit back on your heels and breathe until your hands belong to you again. The Tollkeeper, wrists tied, waits without a word. Neither of you hurries it. For a moment it seems the only courtesy either of you has left.",
         "outcomeSuccessNode": "wanderer_tollkeeper_hostages_freed",
         "effects": {
-          "run_history": "Took a moment to steady yourself after the fight"
+          "run_history": "Took a moment to steady yourself after the fight",
+          "health": 5
         }
       },
       {
@@ -556,7 +685,8 @@
         "aftermath": "You finish the knot, haul him upright, and go to cut the others loose with hands that still aren't steady. It can catch up with you later. It will. For now there are ropes, and people inside them.",
         "outcomeSuccessNode": "wanderer_tollkeeper_hostages_freed",
         "effects": {
-          "run_history": "Pushed through the aftermath of violence to finish the job"
+          "run_history": "Pushed through the aftermath of violence to finish the job",
+          "npc.old_ferrick.trust": 1
         }
       }
     ]

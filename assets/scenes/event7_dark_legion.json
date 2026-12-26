@@ -895,7 +895,7 @@
         "outcomeSuccessNode": "event7_bridge",
         "effects": {
           "world_flags.legion_families_saved": true,
-          "reputation.commonfolk": 2,
+          "reputation.commonfolk": 3,
           "run_history": "Brought the river lanes out over the roofs, house by house"
         }
       },
@@ -908,7 +908,8 @@
         "effects": {
           "world_flags.legion_families_saved": true,
           "reputation.commonfolk": 2,
-          "run_history": "Brought the river lanes out over the roofs, house by house"
+          "run_history": "Brought the river lanes out over the roofs, house by house",
+          "reputation.honor": 1
         }
       }
     ]
@@ -1205,7 +1206,7 @@
       {
         "id": "legion_kill_fenn",
         "label": "Destroy what remains of Aldous Fenn",
-        "preview": "A straight fight with a dead man's skill. Colder, and no less valid.",
+        "preview": "A straight fight with a dead man's skill. It knows the whole drill. So can you.",
         "aftermath": "He was better than this. That is what you keep thinking, through all of it. The thing has his forms and none of his judgment; it parries like a drill-book, and a drill-book can be read.\n\nThe plate goes down in pieces on the roadway. There is nothing inside it. A little frost, gone before you can be sure.\n\nYou pick up the sword. It is just a sword. You had hoped it would be more than that, and you find you had also hoped it would not.\n\n@Iska: That needed doing. I'm not going to tell you it was kind.",
         "aftermathFailure": "It has his forms. All of them. Forty years of a door-ward's swordsmanship with nothing behind it to get tired or to doubt, and you learn, a cut at a time, exactly how good he was.\n\nYou break off. It does not follow. It lowers its point to the precise angle of the rest position, and that small correctness is somehow the worst thing it has done.",
         "outcomeSuccessNode": "event7_last_road",
@@ -1213,7 +1214,7 @@
         "effects": {
           "run_history": "Fought the corrupted echo of Ser Aldous Fenn"
         },
-        "battle": "legion_soldier"
+        "battle": "echo_fenn"
       },
       {
         "id": "legion_leave_fenn",
@@ -1274,6 +1275,18 @@
         "effects": {
           "health": -10,
           "run_history": "Was struck down by the echo of Ser Aldous Fenn, and spared"
+        }
+      },
+      {
+        "id": "legion_echo_retreat_or",
+        "label": "Say good night to it, the way he used to",
+        "preview": "He would never go off watch until somebody had.",
+        "aftermath": "_All quiet, Ser. Get some sleep._\n\nThe helm turns. Not far. It stands with the sword grounded, and nothing in the visor, for as long as it takes to breathe in and out, if it breathed.\n\nThen it turns back to face the road.\n\nIska has to pull you away by the belt. She does not say anything until you are in the cellar, and not much then.",
+        "outcomeSuccessNode": "event7_last_road",
+        "effects": {
+          "run_history": "Said good night to what was left of Ser Aldous Fenn",
+          "health": -12,
+          "npc.ser_aldous_fenn.trust": 1
         }
       }
     ]

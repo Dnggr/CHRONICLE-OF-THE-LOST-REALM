@@ -172,6 +172,17 @@
         "effects": {
           "world_flags.harvest_failure": "active"
         }
+      },
+      {
+        "id": "continue_to_event_or",
+        "label": "Count your own sack, and then stop counting",
+        "preview": "Everyone is doing sums tonight. Somebody could do something else.",
+        "aftermath": "You have enough for nine days, or for five if you share it. You look at the two numbers.\n\nThen you go next door, where a man is counting out loud, and ask whether he plays draughts. He says that he does not feel like it. You set out the board anyway.\n\nHe wins. For most of an hour nobody in that house counts anything but squares.",
+        "outcomeSuccessNode": "chapter1_harvest_event",
+        "effects": {
+          "world_flags.harvest_failure": "active",
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },
@@ -449,6 +460,19 @@
           "world_flags.harvest_response": "vampire_compel_fail",
           "reputation.infamy": 2
         }
+      },
+      {
+        "id": "vampire_compel_fail_continue_or",
+        "label": "\"You are right to tell them. I am sorry.\"",
+        "preview": "You reached into his head. He is owed that much.",
+        "aftermath": "He had been ready for a threat. He has the bar of the door in his hands.\n\n@Hoarder: What sort of thing says sorry?\n\nThe sort that shouldn't have done it, you say.\n\nHe shuts the door. You hear him put the bar across. After a while you hear that he is still standing behind it.",
+        "outcomeSuccessNode": "chapter1_harvest_mira_check",
+        "effects": {
+          "world_flags.harvest_response": "vampire_compel_fail",
+          "run_history": "Tried to bend a frightened man's mind, and said sorry to his face",
+          "reputation.infamy": 1,
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -543,6 +567,17 @@
         "outcomeSuccessNode": "event1_toll_trouble",
         "effects": {
           "world_flags.harvest_failure": "resolved_or_endured"
+        }
+      },
+      {
+        "id": "continue_the_chronicle_or",
+        "label": "Go and look at the baby",
+        "preview": "It was the best thing anyone heard all week.",
+        "aftermath": "He is purple. He is outraged. Somebody has put him in a turnip basket.\n\nHe takes hold of your finger with his whole hand and stops, mid-shout, to think about you. Then he goes on.\n\nYou take the Salt Road an hour late. Nobody will ever ask you why.",
+        "outcomeSuccessNode": "event1_toll_trouble",
+        "effects": {
+          "world_flags.harvest_failure": "resolved_or_endured",
+          "health": 6
         }
       }
     ],

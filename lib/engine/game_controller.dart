@@ -12,6 +12,7 @@ import '../models/character_state.dart';
 import '../models/scene_log_entry.dart';
 import '../models/scene_node.dart';
 import '../models/world_history.dart';
+import '../data/edges.dart';
 import '../data/enemies.dart';
 import '../data/items.dart';
 import '../data/lessons.dart';
@@ -79,6 +80,9 @@ class GameController extends ChangeNotifier {
   /// Non-null while a fight is on screen; [_battleChoice] is the choice
   /// that started it and says where winning or fleeing leads.
   Battle? battle;
+
+  /// How hard fights are, kept by the settings and read as each begins.
+  Trial trial = Trial.fair;
   SceneChoice? _battleChoice;
 
   GameController({
@@ -507,6 +511,11 @@ class GameController extends ChangeNotifier {
         battle = Battle(
           hero: activeCharacter,
           enemy: Enemies.all[choice.battle]!,
+          trial: trial,
+          edges: [
+            for (final edge in Edges.all[choice.battle] ?? const <Edge>[])
+              if (_evaluator.evaluate(edge.condition)) edge,
+          ],
         );
         return;
       }

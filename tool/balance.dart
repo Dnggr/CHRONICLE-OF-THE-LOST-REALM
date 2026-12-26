@@ -36,14 +36,17 @@ void rote(Battle f, int turn) => turn.isEven ? f.guard() : f.strike();
 
 /// Reads the enemy, spends focus, drinks when hurt.
 void reads(Battle f, int turn) {
-  final read = f.intentRead ? f.intent : null;
+  // A drill and a mirror can be known without being seen.
+  final known = const {Quirk.drill, Quirk.mirror}.contains(f.enemy.quirk);
+  final read = f.intentRead || known && !f.second ? f.intent : null;
   if (f.hero.healthCurrent < 40 && f.hero.salves > 0) {
     f.salve();
   } else if (f.artReady) {
     f.useArt();
   } else if (f.offBalance || read == Intent.feint) {
     f.strike();
-  } else if (read == Intent.brace) {
+  } else if (read == Intent.brace ||
+      read == Intent.heavy && f.enemy.quirk == Quirk.fire) {
     f.crush();
   } else if (read == Intent.heavy) {
     f.guard();

@@ -499,6 +499,19 @@
           "world_flags.event5_met_king": true,
           "run_history": "Heard King Aldric III confess that the crown should have been his sister Maud's"
         }
+      },
+      {
+        "id": "succession_king_leave_clear_or",
+        "label": "Stay until he is properly asleep, and pull the blanket up",
+        "preview": "He is the King. He has also kicked the blanket off.",
+        "aftermath": "His feet are cold. They are ordinary feet. You had expected, you do not know why, something else.\n\nHalvern Cotte is watching from the door. He does not say that it is not done. He comes, and without a word takes the other corner.",
+        "outcomeSuccessNode": "event5_kings_word",
+        "effects": {
+          "world_flags.event5_heard_king": "clear",
+          "world_flags.event5_met_king": true,
+          "run_history": "Tucked in a dying King",
+          "npc.halvern_cotte.trust": 2
+        }
       }
     ]
   },
@@ -516,6 +529,20 @@
           "world_flags.event5_heard_king": "muddled",
           "world_flags.event5_met_king": true,
           "run_history": "Caught only pieces of King Aldric III's last confession"
+        }
+      },
+      {
+        "id": "succession_king_leave_muddled_or",
+        "label": "Tell him that you understood",
+        "preview": "You did not. He is very tired.",
+        "aftermath": "@King Aldric: Did you? Oh, good. Good.\n\nAll the lines in his face go out at once, like men being told to stand down.\n\nIt was a lie, and you would tell it again. You go out after the Regent-Marshal to ask what you missed.",
+        "outcomeSuccessNode": "event5_kings_word",
+        "effects": {
+          "world_flags.event5_heard_king": "muddled",
+          "world_flags.event5_met_king": true,
+          "run_history": "Told a dying King that they had understood him",
+          "npc.halvern_cotte.trust": 1,
+          "reputation.honor": -1
         }
       }
     ]
@@ -790,7 +817,8 @@
         "aftermath": "@Corenna: Forty.\n\nShe looks at the coin in her palm as if it had been lying to her.\n\n@Corenna: Then what have I been. Never mind. Show me. And don't let me be cheated. Or do, a little. I should like to know what it is like.",
         "outcomeSuccessNode": "event5_cookshop",
         "effects": {
-          "npc.corenna_marrow.trust": 1
+          "npc.corenna_marrow.trust": 1,
+          "reputation.commonfolk": 1
         }
       },
       {
@@ -800,7 +828,7 @@
         "aftermath": "She has no small coin. She has never needed any. In the end the kitchen boy changes her mark out of his own apron, short by a good deal, and she thanks him so gravely that he gives two back.\n\n@Corenna: Is that how it is done?\n\nIt is not, you tell her. It is how it is done to people who say thank you. She thinks about that all the way down the hill.",
         "outcomeSuccessNode": "event5_cookshop",
         "effects": {
-          "npc.corenna_marrow.trust": 1
+          "npc.corenna_marrow.trust": 2
         }
       }
     ]
@@ -978,7 +1006,8 @@
         "outcomeSuccessNode": "event5_winter_garden",
         "effects": {
           "world_flags.event5_rolls": "page",
-          "run_history": "Found the leaf cut from the Roll of Heirs: 'First: Maud, a daughter'"
+          "run_history": "Found the leaf cut from the Roll of Heirs: 'First: Maud, a daughter'",
+          "reputation.honor": 1
         }
       },
       {
@@ -989,7 +1018,8 @@
         "outcomeSuccessNode": "event5_winter_garden",
         "effects": {
           "world_flags.event5_rolls": "page",
-          "run_history": "Found the leaf cut from the Roll of Heirs: 'First: Maud, a daughter'"
+          "run_history": "Found the leaf cut from the Roll of Heirs: 'First: Maud, a daughter'",
+          "reputation.crown": 1
         }
       }
     ]
@@ -1007,7 +1037,8 @@
         "outcomeSuccessNode": "event5_winter_garden",
         "effects": {
           "world_flags.event5_rolls": "stub",
-          "run_history": "Found a leaf cut from the Roll of Heirs, and only half a letter left"
+          "run_history": "Found a leaf cut from the Roll of Heirs, and only half a letter left",
+          "npc.corenna_marrow.trust": 1
         }
       },
       {
@@ -1018,7 +1049,8 @@
         "outcomeSuccessNode": "event5_winter_garden",
         "effects": {
           "world_flags.event5_rolls": "stub",
-          "run_history": "Found a leaf cut from the Roll of Heirs, and only half a letter left"
+          "run_history": "Found a leaf cut from the Roll of Heirs, and only half a letter left",
+          "reputation.honor": 1
         }
       }
     ]
@@ -1335,6 +1367,20 @@
           "reputation.crown": 2,
           "run_history": "Saw House Aldric continue after King Aldric III"
         }
+      },
+      {
+        "id": "succession_record_aldric_or",
+        "label": "Find Tobias afterwards. Ask what he had for breakfast",
+        "preview": "Everybody else has asked him about the realm.",
+        "aftermath": "He has to think.\n\n@Tobias: I didn't, actually. There was a queue.\n\nYou have half a roll in your pocket. He eats it standing behind a pillar, in all that velvet, with his back to the door. He looks about eleven.\n\n@Tobias: Is it always like that?\n\nYou say that you do not know. He says that nobody else has said that to him all day.",
+        "outcomeSuccessNode": "event5_aldric_after",
+        "effects": {
+          "world_flags.succession_crisis": "resolved",
+          "world_flags.succession_crisis_outcome": "aldric_continues",
+          "run_history": "Saw House Aldric continue after King Aldric III",
+          "reputation.crown": 2,
+          "npc.cousin_tobias.trust": 2
+        }
       }
     ]
   },
@@ -1391,6 +1437,21 @@
           "reputation.crown": -1,
           "npc.lady_ysolde_marrow.trust": 3,
           "run_history": "Saw Lady Ysolde Marrow lawfully ascend the throne"
+        }
+      },
+      {
+        "id": "succession_record_marrow_or",
+        "label": "Stay for the bell",
+        "preview": "One stroke, in felt. Most of the Hall has gone to supper.",
+        "aftermath": "It is hardly a sound. It is more as if the air had been leaned on.\n\nThe very old woman at the back is standing up. She has no stick, and she ought to have. You go and stand where she can take hold of your arm, if she should happen to want to.\n\nShe does not look at you. She takes it.",
+        "outcomeSuccessNode": "event5_marrow_after",
+        "effects": {
+          "world_flags.succession_crisis": "resolved",
+          "world_flags.succession_crisis_outcome": "marrow_ascends",
+          "run_history": "Saw Lady Ysolde Marrow lawfully ascend the throne",
+          "reputation.crown": -1,
+          "npc.lady_ysolde_marrow.trust": 2,
+          "reputation.honor": 1
         }
       }
     ]
@@ -1480,6 +1541,19 @@
           "world_flags.succession_crisis_outcome": "regency_council",
           "reputation.honor": 2,
           "npc.halvern_cotte.trust": 3
+        }
+      },
+      {
+        "id": "succession_record_council_or",
+        "label": "Go up to the gallery, and sit by the dockworker",
+        "preview": "He has bread. He looks as if he would like somebody to say things to.",
+        "aftermath": "@Dockworker: That fat one's lying about the salt.\n\nYou say that you had noticed.\n\n@Dockworker: But he _stopped_. When we groaned. Did you see? He went red and he stopped.\n\nHe breaks the loaf and gives you the smaller half, and then looks at it, and changes them over.",
+        "outcomeSuccessNode": "event5_council_after",
+        "effects": {
+          "world_flags.succession_crisis": "resolved",
+          "world_flags.succession_crisis_outcome": "regency_council",
+          "reputation.commonfolk": 2,
+          "reputation.honor": 1
         }
       }
     ]

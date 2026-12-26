@@ -274,7 +274,7 @@
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "world_flags.road_dispute": "terms",
-          "reputation.honor": 1,
+          "reputation.honor": 2,
           "reputation.commonfolk": 1,
           "run_history": "Judged between two carters, and wrote a rider into the custom of the road"
         }
@@ -288,7 +288,7 @@
         "effects": {
           "world_flags.road_dispute": "terms",
           "reputation.honor": 1,
-          "reputation.commonfolk": 1,
+          "reputation.commonfolk": 2,
           "run_history": "Judged between two carters, and wrote a rider into the custom of the road"
         }
       }
@@ -981,7 +981,7 @@
         "aftermath": "@Halla: No. It is an entry. I do not remove entries. I only could not go on turning past it forty times a day.\n\nShe looks at you for some time.\n\n@Halla: You are the first to remark on that. The magistrate only asked what it had cost the county.",
         "outcomeSuccessNode": "halla_second_case",
         "effects": {
-          "npc.halla_wend.trust": 2,
+          "npc.halla_wend.trust": 3,
           "npc.halla_wend.status": "reckoning_arle"
         }
       },
@@ -993,7 +993,8 @@
         "outcomeSuccessNode": "halla_second_case",
         "effects": {
           "npc.halla_wend.trust": 2,
-          "npc.halla_wend.status": "reckoning_arle"
+          "npc.halla_wend.status": "reckoning_arle",
+          "reputation.honor": 1
         }
       }
     ]
@@ -1011,7 +1012,8 @@
         "aftermath": "You hand it up to her. She thanks you, exactly once.",
         "outcomeSuccessNode": "halla_second_case",
         "effects": {
-          "npc.halla_wend.status": "reckoning"
+          "npc.halla_wend.status": "reckoning",
+          "npc.halla_wend.trust": 1
         }
       },
       {
@@ -1021,7 +1023,8 @@
         "aftermath": "@Halla: No. You would lose it in the same way, and then I should know nothing new.",
         "outcomeSuccessNode": "halla_second_case",
         "effects": {
-          "npc.halla_wend.status": "reckoning"
+          "npc.halla_wend.status": "reckoning",
+          "health": 4
         }
       }
     ]
@@ -1087,7 +1090,7 @@
         "aftermath": "@Halla: No. It works at perhaps one in thirty. I have made my peace with the arithmetic. It is the other twenty-nine that I am thorough about.",
         "outcomeSuccessNode": "halla_second_terms",
         "effects": {
-          "npc.halla_wend.trust": 2
+          "npc.halla_wend.trust": 3
         }
       },
       {
@@ -1097,7 +1100,8 @@
         "aftermath": "Remittance considers it, and does not bite.\n\n@Halla: Hm.\n\nShe writes that down with what looks, on her, like great surprise.",
         "outcomeSuccessNode": "halla_second_terms",
         "effects": {
-          "npc.halla_wend.trust": 2
+          "npc.halla_wend.trust": 2,
+          "health": 5
         }
       }
     ]
@@ -1237,7 +1241,9 @@
         "preview": "Hear the reckoning.",
         "aftermath": "The bench is narrow. Your knees are almost touching the ledger.",
         "outcomeSuccessNode": "halla_third_table",
-        "effects": {}
+        "effects": {
+          "npc.halla_wend.trust": 1
+        }
       },
       {
         "id": "halla3_stand",
@@ -1245,7 +1251,9 @@
         "preview": "You would rather be on your feet for this.",
         "aftermath": "@Halla: As you like. It reads the same from any height.",
         "outcomeSuccessNode": "halla_third_table",
-        "effects": {}
+        "effects": {
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -1722,7 +1730,7 @@
         "effects": {
           "npc.halla_wend.status": "ally",
           "world_flags.reckoner": "ally",
-          "npc.halla_wend.trust": 2,
+          "npc.halla_wend.trust": 4,
           "reputation.honor": 1,
           "reputation.crown": 1,
           "inventory_add": "Reckoner's Countersign",
@@ -1813,7 +1821,8 @@
           "npc.halla_wend.status": "hunted",
           "world_flags.reckoner": "hunted",
           "reputation.infamy": 2,
-          "run_history": "Ran from a sealed writ at a crossroads"
+          "run_history": "Ran from a sealed writ at a crossroads",
+          "health": 5
         }
       },
       {
@@ -1826,7 +1835,8 @@
           "npc.halla_wend.status": "hunted",
           "world_flags.reckoner": "hunted",
           "reputation.infamy": 2,
-          "run_history": "Ran from a sealed writ at a crossroads"
+          "run_history": "Ran from a sealed writ at a crossroads",
+          "reputation.honor": 1
         }
       }
     ]
@@ -2165,6 +2175,22 @@
           "reputation.infamy": -1,
           "inventory_add": "Halla Wend's Receipt",
           "run_history": "Was distrained in the alders by the reckoner Halla Wend"
+        }
+      },
+      {
+        "id": "distrained_up_or",
+        "label": "\"Did you ever get anything wrong, in that book?\"",
+        "preview": "She has you down to the last copper. Somebody should ask.",
+        "aftermath": "She stops with the lantern half lifted.\n\n@Halla: Page two hundred and nine. I wrote _no dependants._\n\nThe brook goes on.\n\n@Halla: He had not said so, you understand. He said that I had not asked. Good night.\n\nThe receipt is in your collar. It is correct in every particular.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "npc.halla_wend.status": "bought",
+          "world_flags.reckoner": "bought",
+          "inventory_add": "Halla Wend's Receipt",
+          "gold": -60,
+          "reputation.infamy": -1,
+          "run_history": "Was distrained in the alders by the reckoner Halla Wend",
+          "npc.halla_wend.trust": 1
         }
       }
     ]

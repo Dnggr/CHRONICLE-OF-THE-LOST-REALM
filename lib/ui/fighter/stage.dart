@@ -11,6 +11,7 @@ import '../pixel.dart';
 import 'anime.dart';
 import 'beast.dart';
 import 'body.dart';
+import 'dragon.dart';
 import 'look.dart';
 import 'rig.dart';
 
@@ -112,14 +113,24 @@ class Stage extends ChangeNotifier {
 
   Iterable<Fighter> get all => [...crowd, foe, hero];
 
-  static Fighter _foeFor(String id) {
+  /// She does not fit in the picture, and nothing about her is human.
+  late final bool _dragon = foe.body is DragonBody;
+
+  Fighter _foeFor(String id) {
+    if (id == 'dragon') {
+      return Fighter(DragonBody(), -1, voice: Voice.dragon);
+    }
+    if (id == 'own_shadow') {
+      return Fighter(PersonBody(Look.hero(battle.hero).shadow()), -1,
+          voice: Voice.wraith);
+    }
     final pelt = Pelt.all[id];
     if (pelt != null) {
       return Fighter(BeastBody(pelt), -1, voice: Voice.beast);
     }
     return Fighter(PersonBody(Look.enemies[id] ?? Look()), -1,
         voice: switch (id) {
-          'legion_soldier' => Voice.wraith,
+          'legion_soldier' || 'echo_fenn' => Voice.wraith,
           'reckoner' => Voice.woman,
           _ => Voice.foe,
         });
@@ -127,7 +138,8 @@ class Stage extends ChangeNotifier {
 
   void _place() {
     hero.home = width * 0.27;
-    foe.home = width * 0.73;
+    // Room between them for a neck.
+    foe.home = _dragon ? max(width * 0.94, hero.home + 98) : width * 0.73;
     for (final (i, f) in crowd.indexed) {
       f.home = foe.home + 13 + i * 11;
       f.back = 3.0 + i * 2;
@@ -195,7 +207,7 @@ class Stage extends ChangeNotifier {
       f.echo -= dt;
       if (f.haunt && dt > 0 && f.echo <= 0) {
         f.echo = 0.032;
-        final copy = Canvas2()..px.setAll(0, f.body.art.px);
+        final copy = f.body.art.copy();
         _ghosts.add(_Ghost(
             copy,
             f.x,
@@ -286,7 +298,7 @@ class Stage extends ChangeNotifier {
   void _enter() {
     playing = true;
     hero.x = -22;
-    foe.x = width + 22;
+    foe.x = width + (_dragon ? 90 : 22);
     for (final (i, f) in crowd.indexed) {
       f.x = width + 36 + i * 14;
       _walk(f, f.home, 0.75 + i * 0.1);
@@ -298,6 +310,16 @@ class Stage extends ChangeNotifier {
         Audio.play(Sfx.step, volume: 0.6, pan: i.isEven ? -0.4 : 0.4);
         _dust(hero, 2);
         _dust(foe, 2);
+      });
+    }
+    if (_dragon) {
+      _at(now + 0.6, () {
+        // Every stone in the yard hears her land.
+        Audio.play(Sfx.heavy, pitch: 0.6, pan: 0.3);
+        _shake = 7;
+        _dust(foe, 22);
+        _debris(foe.x, 12);
+        _fx.add(GroundWave(foe.x, 70, const Color(0xCCB8A98A)));
       });
     }
     _at(now + 0.5, () => Audio.play(Sfx.drawSteel, volume: 0.8, pan: -0.3));
@@ -704,7 +726,7 @@ class Stage extends ChangeNotifier {
     who.body.shut = true;
     who.body.begin(hard ? Motion.dieBack : Motion.die, hard ? 1.0 : 1.15);
     // Thrown back, but never out of the picture.
-    if (hard) {
+    if (hard && who.body is! DragonBody) {
       who.move((who.x - who.side * 9).clamp(29.0, max(30.0, width - 29)), 0.5);
     }
     _voice(who, dies: true);
@@ -734,12 +756,13 @@ class Stage extends ChangeNotifier {
         b.knack && battle.knack == Knack.demon) {
       return _farArt(b, c, ends: ends);
     }
+    if (!mine && big && _dragon) return _breath(b, c, ends: ends);
     if (hold != null && hold.ranged) {
       return _loose(b, by, to, c, hold, big: big, ends: ends, chained: chained);
     }
     final quick = b.ofArt && battle.art == Art.elf;
     final gap = switch (hold) {
-      null => 31.0,
+      null => _dragon ? 58.0 : 31.0,
       Hold.fist => 24.0,
       Hold.dagger => 30.0,
       Hold.sword || Hold.falchion || Hold.billhook => 38.0,
@@ -830,6 +853,64 @@ class Stage extends ChangeNotifier {
       _at(away, () => by.move(by.home, 0.24));
     }
     return chained ? hit + (quick ? 0.16 : 0.34) : hit + (ends ? 0.5 : 0.46);
+  }
+
+  /// The breath goes in, and the yard is full of it.
+  double _breath(Beat b, double c, {required bool ends}) {
+    const secs = 1.5;
+    final lands = Body.hitAt(foe.body, Motion.heavy, secs);
+    _at(c, () {
+      foe.body.stance = Stance.ready;
+      foe.body.begin(Motion.heavy, secs);
+      _charging = true;
+      Audio.play(Sfx.dragonBreath, pan: 0.3);
+      _gather(foe, const Color(0xFFFF9A2E), lands * 0.8);
+      _fx.add(FocusLines(
+          () => foe.world(foe.body.mouth), lands, const Color(0x99FF9A2E),
+          strength: 0.8));
+      _dimTo = 0.35;
+    });
+    const long = 0.5;
+    for (var i = 0; i < 20; i++) {
+      _at(c + lands + i * long / 20, () {
+        final from = foe.world(foe.body.mouth);
+        final to = hero.middle + Offset(-14, 6 - i * 0.3);
+        for (var j = 0; j < 7; j++) {
+          final wild =
+              Offset(_r.nextDouble() * 60 - 30, _r.nextDouble() * 56 - 34);
+          motes.add(Mote(
+              from,
+              (to - from) * (2.4 + _r.nextDouble() * 1.4) + wild,
+              0.32 + _r.nextDouble() * 0.3,
+              const [
+                Color(0xFFFFF3C4),
+                Color(0xFFFFC23E),
+                Color(0xFFFF7A1E),
+                Color(0xFFD23A2E),
+              ][(j + i ~/ 7) % 4],
+              size: 2.0 + _r.nextInt(4),
+              fall: -60));
+        }
+        _shake = max(_shake, 5);
+      });
+    }
+    _at(c + lands, () {
+      _charging = false;
+      Audio.play(Sfx.artFire, pitch: 0.8);
+      Audio.play(Sfx.dragonRoar, volume: 0.7, pan: 0.3);
+      _flash = 0.5;
+      flashColor = const Color(0xFFFFB347);
+      if (b.outcome == Outcome.miss) hero.body.begin(Motion.dodge, 0.7);
+    });
+    final hit = c + lands + 0.24;
+    _at(hit, () => _land(b, foe, hero, null, big: true, ends: ends));
+    _at(hit + 0.2, () {
+      _dimTo = 0;
+      for (var i = 0; i < 12; i++) {
+        _rise(hero, const Color(0xFFFF9A2E));
+      }
+    });
+    return hit + 0.75;
   }
 
   double _loose(Beat b, Fighter by, Fighter to, double c, Hold hold,
@@ -934,6 +1015,7 @@ class Stage extends ChangeNotifier {
     final hard = big || b.crit;
     Audio.play(
         switch (hold) {
+          null when _dragon && big => Sfx.burn,
           null => Sfx.beastBite,
           Hold.sword ||
           Hold.falchion ||
@@ -978,7 +1060,7 @@ class Stage extends ChangeNotifier {
     _wound(to, hard ? 20 : 11, away: by.side.toDouble());
     _rings.add(_Ring(where, hard ? 17 : 11, 0.14, Px.vellum,
         cross: true, slant: _r.nextDouble()));
-    if (hold == null) {
+    if (hold == null && !(_dragon && big)) {
       for (var i = -1; i <= 1; i++) {
         _rings.add(
             _Ring(where + Offset(i * 4.0, 0), 11, 0.22, Px.vellum, claw: true));
@@ -1429,13 +1511,17 @@ class Stage extends ChangeNotifier {
 
   void _say(Fighter who, String text, Color c,
       {bool big = false, bool small = false}) {
+    // Over her head, not over the middle of her: that is off the page.
+    final over =
+        who.body is DragonBody ? Offset(who.x - 38, -66) : Offset(who.x, -54);
     // Two things said over the same head do not sit on each other.
     final crowded = floats
-        .where((f) => !f.banner && f.age < 0.8 && (f.at.dx - who.x).abs() < 16)
+        .where(
+            (f) => !f.banner && f.age < 0.8 && (f.at.dx - over.dx).abs() < 16)
         .length;
     floats.add(FloatText(
         text,
-        Offset(who.x, -54.0 - crowded * 9),
+        over - Offset(0, crowded * 9),
         c,
         big
             ? 34
@@ -1468,6 +1554,11 @@ class Stage extends ChangeNotifier {
             : attack
                 ? Sfx.beastGrowl
                 : Sfx.beastHurt,
+        Voice.dragon => dies
+            ? Sfx.dragonDie
+            : attack
+                ? Sfx.dragonRoar
+                : Sfx.dragonHurt,
         Voice.wraith => dies
             ? Sfx.wraithDie
             : attack
@@ -1530,7 +1621,11 @@ class Stage extends ChangeNotifier {
     for (final f in all) {
       if (f.gone) continue;
       // The shadow narrows as they leave the ground.
-      final w = f.down ? 24.0 : 12.0;
+      final w = f.body is DragonBody
+          ? 36.0
+          : f.down
+              ? 24.0
+              : 12.0;
       for (var y = 0; y < 3; y++) {
         final half = (w * (y == 1 ? 1 : 0.8)).floorToDouble();
         paint.color = Px.ink.withValues(alpha: 0.32);
@@ -1688,7 +1783,7 @@ class Stage extends ChangeNotifier {
   }
 }
 
-enum Voice { man, woman, foe, beast, wraith }
+enum Voice { man, woman, foe, beast, wraith, dragon }
 
 /// One body with a place to be.
 class Fighter {

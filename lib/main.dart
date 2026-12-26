@@ -100,7 +100,9 @@ class _ThemedApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final settings = context.watch<SettingsController>().settings;
+    final kept = context.watch<SettingsController>();
+    final settings = kept.settings;
+    context.read<GameController>().trial = kept.trial;
 
     return MaterialApp(
       title: 'Chronicle of the Lost Realm',

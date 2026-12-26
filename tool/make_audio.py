@@ -483,6 +483,23 @@ def wraith(k, kind):
     return wet(layer((x, 0, .8), (y, .02, .5)), CAVE, .8)
 
 
+def dragon(k, kind):
+    """The same maw three times the size, with a yard to be loud in."""
+    if kind == 'roar':
+        x = S.voice(1.35, lambda u: 52 + 34 * np.sin(u * 3.0), [MAW_SHUT, MAW, MAW, MAW_SHUT], 380, .85, .9, bump(.35, .8))
+        y = S.voice(1.35, lambda u: 104 + 60 * np.sin(u * 2.8), [MAW_SHUT, MAW, MAW], 381, .6, .8, bump(.4, .9))
+        return wet(layer((x, 0, 1.2), (y, .03, .6), (thud(12, 30, .9, .5), 0, .9)), CAVE, .45)
+    if kind == 'hurt':
+        x = S.voice(.7, lambda u: 210 - 120 * u + 24 * k, [MAW, MAW, MAW_SHUT], 384 + k, .7, .9)
+        return wet(layer((x, 0, 1), (thud(14 + k, 44, .3, .4), 0, .6)), CAVE, .35)
+    if kind == 'breath':
+        return wet(layer((S.moving(.8, lambda u: 260 + 1500 * u ** 1.6, .5, 388, bump(.85, 1.2)) * 5, 0, 1),
+                         (S.voice(.8, lambda u: 44 + 20 * u, [MAW_SHUT, MAW_SHUT], 389, .8, .5, bump(.7, 1)), 0, .6)), CAVE, .3)
+    x = S.voice(2.4, lambda u: 150 - 108 * u ** .7, [MAW, MAW, MAW_SHUT, MAW_SHUT], 387, .7, .9,
+                shape=lambda u: np.minimum(1, u * 10) * (1 - u) ** 1.3)
+    return wet(layer((x, 0, 1), (thud(16, 32, .8, .6), 1.2, 1.3)), CAVE, .5)
+
+
 def coins(k, n=3):
     r = S.rng(400 + k)
     return layer(*[(S.steel([(r.uniform(3400, 4600), .5, .09), (r.uniform(6100, 7600), .4, .06), (r.uniform(9000, 11000), .2, .03)],
@@ -583,6 +600,8 @@ def sfx():
         add(f'beast_{kind}', takes, lambda k, d=kind: wet(beast(k, d), YARD, .2), g)
     for kind, takes, g in (('attack', 2, .55), ('hurt', 2, .55), ('die', 1, .7)):
         add(f'wraith_{kind}', takes, lambda k, d=kind: wraith(k, d), g)
+    for kind, takes, g in (('roar', 1, .85), ('hurt', 2, .7), ('die', 1, .85), ('breath', 1, .7)):
+        add(f'dragon_{kind}', takes, lambda k, d=kind: dragon(k, d), g)
     # ---- the origins' arts
     add('art_ready', 1, lambda k: wet(layer((notes('D4 A4 D5 A5', .06, 'harp', dur=1.2), 0, .8), (S.cymbal(.7, 1, 3, True), 0, .5), (chord('D4 A4', 'horn', .5, .3), .1, 1)), HALL, .4), .5)
     add('art_strike', 1, lambda k: wet(layer((S.moving(.5, lambda u: 300 + 3000 * u ** 2, .5, 230, bump(.8, 1.3)) * 6, 0, 1), (S.taiko(1.2, 3), .42, 1), (ring(23, 1300, .4, 1), .42, .7)), HALL, .4), 1)

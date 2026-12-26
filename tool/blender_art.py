@@ -1739,6 +1739,99 @@ def arena_street(s):
     camera(s, (0, -14, 2.4), (0, 4, 4.4), lens=30)
 
 
+def engine(x, y, s=1.0):
+    """The Lances' ballista, wound."""
+    wood = shades((0.24, 0.16, 0.1), grain=0.4)
+    iron = [mat((0.16, 0.16, 0.2), rough=0.4)]
+    for sx in (-1, 1):
+        box((x + sx * 0.8 * s, y, 0.75 * s), (0.2 * s, 2.0 * s, 1.0 * s), wood)
+        cone((x + sx * 0.95 * s, y - 0.6 * s, 0.5 * s), 0.5 * s, 0.5 * s, 0.14 * s, wood[0], rot=(0, math.pi / 2, 0))
+    box((x, y, 1.45 * s), (0.4 * s, 3.4 * s, 0.26 * s), wood, rot=(0.22, 0, 0))
+    for sx in (-1, 1):
+        box((x + sx * 1.0 * s, y + 1.0 * s, 1.75 * s), (2.0 * s, 0.18 * s, 0.2 * s), wood, rot=(0, 0, -sx * 0.4))
+    box((x, y + 0.2 * s, 1.66 * s), (0.1 * s, 3.4 * s, 0.1 * s), iron, rot=(0.22, 0, 0))
+
+
+def arena_lowfold(s):
+    """The Tally yard: a tower with half a roof, a stable, and thatch alight."""
+    countryside(s, 'red')
+    ground(shades((0.2, 0.16, 0.15), n=2, grain=0.4))
+    b = Bits('yard', 9)
+    for x in range(-30, 31):
+        for y in range(-12, 8):
+            c = 0.17 + 0.08 * b.r.random()
+            b.block((x * 0.85 + (y % 2) * 0.4, y * 0.8, 0.38), (0.78, 0.7, 0.05), (c * 1.1, c * 0.95, c * 0.92))
+    b.done()
+    stone = shades((0.34, 0.3, 0.29), grain=0.35)
+    tower(-7.5, 12, 2.1, 10.5, stone, lit=True, roof=shades((0.2, 0.13, 0.13)))
+    walls, roof = shades((0.36, 0.3, 0.26), n=3, grain=0.3), shades((0.34, 0.24, 0.12), n=4, grain=0.4)
+    house(1.5, 13, 8, 5, 3.2, stone, roof)  # the stone stable
+    house(12, 14, 7, 5, 3.6, walls, roof)
+    house(-16, 13, 7, 5, 3.4, walls, roof)
+    house(22, 17, 7, 5, 3.4, walls, roof)
+    for x, y, z, k in ((11, 11.6, 4.6, 0.9), (13.4, 12, 4.2, 1.1), (-16.5, 11, 4.4, 1.0), (22, 14, 4.6, 1.2)):
+        fire(x, y, k, 900, z=z)
+    engine(-3.6, 7.2, 1.1)
+    for x, y in ((-5.6, 6.6), (-1.7, 6.8), (-4.6, 5.4)):
+        figure(x, y, (0.62, 0.48, 0.14), h=1.6, pack=False)
+    rocks((-14, 14, 3, 8), 34, 0.32, stone)
+    lamp((0, -5, 7), (1.0, 0.62, 0.36), 1300, radius=2.0)
+    for i in range(5):
+        cloud(-80 + i * 42, 215, 62 + (i % 2) * 24, 11, (0.8, 0.26, 0.14), emit=0.8)
+    haze(0.009, (0.9, 0.42, 0.28), size=260)
+    camera(s, (0, -14, 2.4), (0, 4, 4.4), lens=30)
+
+
+def square(s):
+    """The Capital square, the bowed backs, and the gap at the end of it."""
+    countryside(s, 'last')
+    sun((math.radians(74), 0, math.radians(16)), (1.0, 0.8, 0.55), 2.6)
+    ground(shades((0.2, 0.18, 0.2), n=2, grain=0.4))
+    b = Bits('square', 3)
+    for x in range(-34, 35):
+        for y in range(-10, 26):
+            c = 0.2 + 0.07 * b.r.random()
+            b.block((x * 1.0 + (y % 2) * 0.5, y * 1.0, 0.38), (0.94, 0.94, 0.05), (c, c * 0.95, c * 1.04))
+    b.done()
+    stone = shades((0.17, 0.15, 0.19), grain=0.4)
+    for z in range(9):
+        for sx in (-1, 1):
+            box((sx * 2.3, 22, 0.5 + z * 1.2), (1.4, 1.4, 1.18), stone)
+    box((0, 22, 11.4), (7.0, 1.6, 1.3), stone)
+    box((0, 22.3, 5.4), (3.3, 0.3, 11), [mat((0.004, 0.003, 0.006))], bevel=0)
+    box((-1.4, 21.9, 5.4), (0.12, 0.1, 10.8), [mat((0.8, 0.88, 1.0), emit=14)], bevel=0)
+    lamp((0, 20, 5), (0.7, 0.8, 1.0), 1500, radius=0.5)
+    for i in range(3):
+        box((0, 20.4 - i * 1.0, 0.7 - i * 0.18), (8.4 + i, 1.0, 0.3), stone)
+    for x, r, h in ((-22, 2.2, 13), (-13, 1.8, 9), (14, 1.9, 10), (24, 2.4, 15)):
+        tower(x, 38, r, h, stone, lit=False, roof=stone)
+    black = (0.09, 0.08, 0.12)
+    for y in range(9, 20, 2):  # ten thousand of them, kneeling
+        for x in range(-15, 16):
+            if abs(x) < 3:
+                continue
+            blob((x * 1.15 + (y % 4) * 0.25, y, 0.75), 0.42, [mat(black, rough=0.4)])
+            blob((x * 1.15 + (y % 4) * 0.25, y - 0.3, 1.15), 0.2, [mat((0.2, 0.18, 0.26), rough=0.3)])
+    for i in range(5):
+        cloud(-80 + i * 42, 215, 70 + (i % 2) * 24, 11, (0.6, 0.3, 0.3), emit=0.7)
+    haze(0.007, (0.75, 0.55, 0.6), size=260)
+
+
+def arena_door(s):
+    square(s)
+    camera(s, (0, -14, 2.4), (0, 4, 4.4), lens=30)
+
+
+def own_shadow(s):
+    """Halfway across the square, somebody in the same coat."""
+    square(s)
+    figure(-1.5, -6.6, HERO, h=1.9)
+    body(1.0, 0.4, 1.9, (0.05, 0.07, 0.09), hood=True, cloak=True, skin=(0.5, 0.53, 0.62), hair=(0.03, 0.03, 0.05))
+    box((1.0, 0.1, 1.12), (0.42, 0.1, 0.4), [mat((0.05, 0.04, 0.05))])
+    lamp((1.0, 3.4, 2.2), (0.75, 0.85, 1.0), 260, radius=0.3)
+    camera(s, (-0.2, -13, 2.1), (0.4, 6, 2.9), lens=36)
+
+
 # --- moments inside the events ---------------------------------------------
 
 HERO = (0.1, 0.3, 0.3)
@@ -6107,6 +6200,9 @@ SETS = {
     'arena_night': lambda s: arena(s, 'night'),
     'arena_hall': arena_hall,
     'arena_street': arena_street,
+    'arena_lowfold': arena_lowfold,
+    'arena_door': arena_door,
+    'event8_shadow': own_shadow,
     'prologue_village': waystone,
     'prologue_roadside_camp': smithy_camp,
     'chapter1_harvest_event': granary,

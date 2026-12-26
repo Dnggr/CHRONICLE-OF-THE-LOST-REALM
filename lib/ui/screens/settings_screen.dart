@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../engine/game_controller.dart';
+import '../../data/edges.dart';
 import '../../engine/settings_controller.dart';
 import '../page_themes.dart';
 import '../pixel.dart';
@@ -102,6 +103,30 @@ class SettingsScreen extends StatelessWidget {
           _Section(
             title: 'Play',
             children: [
+              Text('Fights',
+                  style: Px.body(15, c.text, weight: FontWeight.w600)),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final trial in Trial.values)
+                    PxButton(
+                      key: ValueKey('trial_${trial.name}'),
+                      onTap: () => controller.setTrial(trial),
+                      fill: controller.trial == trial ? Px.gold : c.panel,
+                      border: c.text,
+                      child: Text(trial.label,
+                          style: Px.body(
+                              14, controller.trial == trial ? Px.ink : c.text,
+                              weight: FontWeight.w600)),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(controller.trial.line,
+                  style: Px.body(14, c.muted, height: 1.35)),
+              const SizedBox(height: 14),
               _Toggle(
                 label: 'Show the dice',
                 line: 'After a check, show the roll: "14 + 2 = 16 against 12".',

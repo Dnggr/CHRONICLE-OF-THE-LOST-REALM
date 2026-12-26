@@ -296,6 +296,17 @@
         "effects": {
           "run_history": "Answered a farmer's warning about failing fields"
         }
+      },
+      {
+        "id": "civilian_answer_call_or",
+        "label": "Clean the mud off the floor together before you go",
+        "preview": "They have said sorry for it twice. Do not make it three times.",
+        "aftermath": "You fetch two cloths. You do not say that it does not matter. You say, _You do that side._\n\nBy the time it is done they have stopped shaking. One of them has begun to tell you about a cow.\n\nThen a messenger comes about the fields on the next road. You are already packing before the sentence ends.",
+        "outcomeSuccessNode": "origin_civilian_table",
+        "effects": {
+          "run_history": "Answered a farmer's warning about failing fields",
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },
@@ -313,6 +324,17 @@
         "outcomeSuccessNode": "royal_birthright",
         "effects": {
           "run_history": "Left the Aldric court to see the realm's hunger firsthand"
+        }
+      },
+      {
+        "id": "royal_leave_court_or",
+        "label": "Go back, and ask the scullery girl her name",
+        "preview": "You left a coin. It was quicker.",
+        "aftermath": "She looks at the coin, and at you.\n\n@Scullery girl: Hanne. Your Highness.\n\nThen, because you have not gone:\n\n@Scullery girl: You've got your signet on, under that. I can see the shape. If you're running away you want to turn it round.\n\nYou turn it round. You have lived in the same house as her for nine years. You ride out knowing one person's name.",
+        "outcomeSuccessNode": "royal_birthright",
+        "effects": {
+          "run_history": "Left the palace knowing one servant's name: Hanne",
+          "reputation.commonfolk": 1
         }
       }
     ]
@@ -333,6 +355,17 @@
         "effects": {
           "run_history": "Followed an ancient blight-wind toward the lowlands"
         }
+      },
+      {
+        "id": "elf_follow_blight_or",
+        "label": "Tell the young couple what the old name means",
+        "preview": "You are always deciding what the young kingdoms can bear.",
+        "aftermath": "You tell them. You are careful. You leave out the number of dead.\n\nThe girl listens to it all. Then she reaches up, and ties the thread a little tighter.\n\n@Young woman: So it's been before. And somebody was still here after, to give it a name.\n\nIn four hundred years it had not struck you that way. You take your bow from its case.",
+        "outcomeSuccessNode": "origin_elf_boundary",
+        "effects": {
+          "run_history": "Told a hard truth to a young couple, and was told a better one",
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },
@@ -350,6 +383,17 @@
         "outcomeSuccessNode": "origin_dwarf_forge",
         "effects": {
           "run_history": "Set out to answer a miller's call for help"
+        }
+      },
+      {
+        "id": "dwarf_answer_miller_or",
+        "label": "Leave the workshop unlocked",
+        "preview": "There is a good roof in there, and a stove, and the winter is coming.",
+        "aftermath": "You stand with the key in your hand. A dwarf does not leave a door unlocked. There are songs about dwarves who did.\n\nYou hang it on the nail outside, where a person would look. You chalk on the lintel: STOVE STICKS. LIFT AND PUSH.\n\nThen you tap three times. The stone is cold. It might not be, when you come back.",
+        "outcomeSuccessNode": "origin_dwarf_forge",
+        "effects": {
+          "run_history": "Left a warm workshop unlocked, with instructions for the stove",
+          "reputation.commonfolk": 1
         }
       }
     ]
@@ -369,6 +413,17 @@
         "effects": {
           "run_history": "Followed the first signs of famine from a roadside inn"
         }
+      },
+      {
+        "id": "vampire_leave_inn_or",
+        "label": "Leave your own bread by the child on the way out",
+        "preview": "You had only ordered it so as to have something to look at.",
+        "aftermath": "You put it down without stopping. You are good at not being seen.\n\nYou are at the door when a small voice says, quite loudly, to the whole room:\n\n@Child: That one with the hood gave me their supper.\n\nForty heads turn. In every one of them you can hear the heart. And for once, not one of them is beating faster.",
+        "outcomeSuccessNode": "origin_vampire_inn",
+        "effects": {
+          "run_history": "Gave away a supper they could not eat, and was seen doing it",
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },
@@ -387,6 +442,18 @@
         "outcomeSuccessNode": "origin_mercenary_scout",
         "effects": {
           "run_history": "Took the road to a village threatened by hunger"
+        }
+      },
+      {
+        "id": "mercenary_take_contract_or",
+        "label": "Buy a pot at the next farm, and carry it",
+        "preview": "The granary may have grain. Nobody ever thinks about the pot.",
+        "aftermath": "It is iron, and it weighs as much as a small sergeant. It bangs on your hip at every step.\n\nThe farmer's wife asks what a soldier wants with it. You say breakfast.\n\nThat is all of the plan you have. You have marched to worse places on less.",
+        "outcomeSuccessNode": "origin_mercenary_scout",
+        "effects": {
+          "run_history": "Went to a hungry village carrying a cooking pot",
+          "gold": -2,
+          "reputation.commonfolk": 2
         }
       }
     ]
@@ -519,6 +586,18 @@
           "npc.old_hendrik.trust": 1,
           "inventory_add": "Hendrik's Iron Nail",
           "run_history": "Took Old Hendrik's iron nail, for luck or for mending"
+        }
+      },
+      {
+        "id": "take_hendrik_nail_or",
+        "label": "Ask him what he was mending, the first time",
+        "preview": "A person does not say that sort of thing out of nowhere.",
+        "aftermath": "@Hendrik: A chair. I'd broken it. I told my wife it was the cat.\n\nHe looks at the fire.\n\n@Hendrik: She knew. We'd no cat.\n\nHe laughs until he coughs. Then he closes your fingers over the nail, and pats them, and tells you to be off at first light, and not to believe him about luck.",
+        "outcomeSuccessNode": "prologue_village",
+        "effects": {
+          "inventory_add": "Hendrik's Iron Nail",
+          "run_history": "Took Old Hendrik's iron nail, for luck or for mending",
+          "npc.old_hendrik.trust": 2
         }
       }
     ]

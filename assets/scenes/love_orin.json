@@ -116,7 +116,7 @@
         "aftermath": "You tell it without the parts that people like. He stops you twice, to ask where you were standing and what you did with your hands.\n\nHe does not say it was well done or ill done.\n\n@Orin: Thank you. That is the first account I have had of anything this year that did not have a hero in it. I believe it.\n\nHe hangs the cloth on its nail.\n\n@Orin: I ask because I have to know what a person does when there is no good answer on the door. It is the only thing about anyone I have ever found worth knowing. I am sorry. It is not a kind way to be looked at.",
         "outcomeSuccessNode": "love_orin_2_clerk",
         "effects": {
-          "npc.orin_vasse.trust": 1
+          "npc.orin_vasse.trust": 2
         }
       },
       {
@@ -126,7 +126,8 @@
         "aftermath": "He is silent long enough that you think you have misjudged it.\n\n@Orin: Sib. Her father carts lime. She told me the name of the horse before she told me her own, and she was right to, it is a better name.\n\n@Orin: I do not learn their names before the morning. It is a rule. If I have the name and lose the patient I am no use to the next one for an hour, and I cannot afford the hour. I asked hers. I am getting careless.\n\nHe looks at you, and then at the cloth in his hands.\n\n@Orin: I blame the company.",
         "outcomeSuccessNode": "love_orin_2_clerk",
         "effects": {
-          "npc.orin_vasse.trust": 1
+          "npc.orin_vasse.trust": 1,
+          "health": 6
         }
       }
     ]

@@ -510,6 +510,7 @@ class Pictures {
     'event7_bridge': Weather.ash,
     'event8_barn': Weather.none,
     'event8_walk': Weather.ash,
+    'event8_shadow': Weather.ash,
     'event1_carrier_table': Weather.none,
     'event1_uprising': Weather.none,
     'event3_preacher': Weather.ash,

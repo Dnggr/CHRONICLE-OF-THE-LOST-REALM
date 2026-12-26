@@ -95,7 +95,8 @@
         "label": "Promise to write, and actually mean it this time",
         "outcomeSuccessNode": "civilian_intro_04",
         "effects": {
-          "run_history": "Promised your sister Nessa you would write"
+          "run_history": "Promised your sister Nessa you would write",
+          "reputation.honor": 1
         },
         "aftermath": "@You: I'll write. Every town with a post rider. I mean it.\n\n@Nessa: You said that about the summer fair. You were gone four days and I got nothing.\n\n@You: I was twelve.\n\n@Nessa: So write twice as much, then. To make up for it.\n\nShe holds out her little finger. You hook it with yours, and she squeezes far harder than the promise needs."
       },
@@ -104,7 +105,8 @@
         "label": "Tease her the way you always do, to keep the morning light",
         "outcomeSuccessNode": "civilian_intro_04",
         "effects": {
-          "run_history": "Kept the goodbye light by teasing your sister Nessa"
+          "run_history": "Kept the goodbye light by teasing your sister Nessa",
+          "health": 2
         },
         "aftermath": "You tell her she can have the good bed now, and that the goat will finally get the sister it deserves.\n\nNessa throws a boot at you. It misses, mostly because she wasn't really aiming, and she laughs before she can stop herself. Then she looks furious about having laughed, which makes it worse, and for a moment the morning is just a morning."
       }
@@ -221,6 +223,19 @@
           "reputation.honor": 1,
           "run_history": "Memorized the sight of Aldenmoor before turning away for good"
         }
+      },
+      {
+        "id": "look_back_good_continue_or",
+        "label": "Wave until she waves back",
+        "preview": "Your mother has her hand half up. She is waiting to see if it is allowed.",
+        "aftermath": "You wave with your whole arm, like a child, like an idiot, until Nessa is jumping up and down in the doorway.\n\nAnd your mother laughs. You are too far off to hear it. You see her head go back.\n\nThat is the one you keep.",
+        "outcomeSuccessNode": "civilian_intro_07",
+        "effects": {
+          "world_flags.civilian_looked_back": true,
+          "run_history": "Memorized the sight of Aldenmoor before turning away for good",
+          "reputation.honor": 1,
+          "health": 4
+        }
       }
     ]
   },
@@ -297,7 +312,8 @@
         "label": "Touch the stone for luck, the way old farmers do before a first journey",
         "outcomeSuccessNode": "civilian_intro_09",
         "effects": {
-          "run_history": "Touched the boundary stone for luck, as Aldenmoor's farmers do"
+          "run_history": "Touched the boundary stone for luck, as Aldenmoor's farmers do",
+          "reputation.commonfolk": 1
         },
         "aftermath": "You lay your palm flat on the stone. It's cold, and worn smooth at shoulder height by generations of other palms doing exactly the same thing.\n\nIt doesn't feel like luck, exactly. It feels like company. Every one of those hands left too, once, and some of them came back."
       },
@@ -306,7 +322,8 @@
         "label": "Read the barony's name carved into it and feel how foreign it sounds",
         "outcomeSuccessNode": "civilian_intro_09",
         "effects": {
-          "run_history": "Read the unfamiliar barony's name at the boundary stone"
+          "run_history": "Read the unfamiliar barony's name at the boundary stone",
+          "reputation.honor": 1
         },
         "aftermath": "The letters are worn and patched with moss, and you have to trace a few with a finger to make them out. It's a name you've only ever heard in the mouths of tax men and drovers.\n\nSaid out loud, alone, it sounds like a place where nobody knows your mother's bread or your father's word. Which is true, now."
       },
@@ -315,7 +332,8 @@
         "label": "Keep walking – it's just a stone, whatever it used to mean",
         "outcomeSuccessNode": "civilian_intro_09",
         "effects": {
-          "run_history": "Passed the boundary stone without ceremony"
+          "run_history": "Passed the boundary stone without ceremony",
+          "health": 2
         },
         "aftermath": "You walk past it at the same pace you've kept all morning. It's a stone. Your grandfather leaned on it to rest his knees, and it never did anything for them either.\n\nTen steps on, you realize you've counted the steps. You don't turn around."
       }
@@ -331,7 +349,8 @@
         "label": "Sit and swap stories about home for a while",
         "outcomeSuccessNode": "civilian_intro_10",
         "effects": {
-          "run_history": "Swapped stories about home with a fellow traveler, Hazel"
+          "run_history": "Swapped stories about home with a fellow traveler, Hazel",
+          "reputation.commonfolk": 1
         },
         "aftermath": "You sit on the next crate over. Hazel talks about apples the way you talk about barley, too long and in too much detail, and you love her for it a little. You tell her about Nessa and the goat.\n\nWhen the shadows shift, she pulls her boots back on.\n\n@Hazel: River towns for me. You're the other way, I can tell. Good luck, farm hands."
       },
@@ -340,7 +359,8 @@
         "label": "Ask her plainly why she left",
         "outcomeSuccessNode": "civilian_intro_10",
         "effects": {
-          "run_history": "Asked Hazel directly why she left her father's orchard"
+          "run_history": "Asked Hazel directly why she left her father's orchard",
+          "reputation.honor": 1
         },
         "aftermath": "@Hazel: Why'd I leave? Orchard goes to my brother. Always was going to. I could stay and be useful on his land for forty years, or go and be useless on my own for a bit.\n\nShe winces at the blister.\n\n@Hazel: Turns out useless hurts more than I expected. Still mine, though.\n\nShe heads off toward the river towns soon after, limping and cheerful about it."
       },
@@ -349,7 +369,8 @@
         "label": "Keep the conversation brief – you're not ready to talk about home yet",
         "outcomeSuccessNode": "civilian_intro_10",
         "effects": {
-          "run_history": "Kept a fellow traveler at a polite distance"
+          "run_history": "Kept a fellow traveler at a polite distance",
+          "health": 3
         },
         "aftermath": "You tell her you've nothing for blisters, wish her luck, and keep walking. She doesn't push.\n\n@Hazel: Fair enough. It gets easier to talk about. Or so I'm hoping.\n\nWhen you look back at the bend, she's still on the crate, working her boot back on with her teeth gritted."
       }
@@ -588,7 +609,8 @@
         "label": "Start a letter home, even if you're not sure what to say",
         "outcomeSuccessNode": "civilian_aldenmoor_news",
         "effects": {
-          "run_history": "Began writing a letter home from the first town"
+          "run_history": "Began writing a letter home from the first town",
+          "reputation.honor": 1
         },
         "aftermath": "You borrow ink from the innkeeper and get as far as Dear Mother, and then a few lines about the stone, the goat and Hazel. It reads thinner than the days felt.\n\nYou fold it half-finished and put it in your pack. Tomorrow there'll be more to say."
       },
@@ -597,7 +619,8 @@
         "label": "Just rest – the letter can wait for something worth telling",
         "outcomeSuccessNode": "civilian_aldenmoor_news",
         "effects": {
-          "run_history": "Rested in the first town without writing home yet"
+          "run_history": "Rested in the first town without writing home yet",
+          "health": 6
         },
         "aftermath": "You lie down on a bed that isn't yours, in a room that smells of other people's travel, and sleep the way only a long road earns you.\n\nIn the morning you feel almost human. Aldenmoor can wait for a letter with something worth reading in it."
       }

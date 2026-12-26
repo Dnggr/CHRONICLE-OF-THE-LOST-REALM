@@ -1171,7 +1171,8 @@
         "outcomeSuccessNode": "event7_survival_coda",
         "effects": {
           "world_flags.rafe_answered": true,
-          "run_history": "Had a letter from a boy named Rafe: thirty-one people, all alive"
+          "run_history": "Had a letter from a boy named Rafe: thirty-one people, all alive",
+          "health": 6
         },
         "aftermath": "You have been given silver for things, and once or twice a medal. You could not tell anybody where those are now."
       },
@@ -1181,7 +1182,8 @@
         "outcomeSuccessNode": "event7_survival_coda",
         "effects": {
           "world_flags.rafe_answered": true,
-          "run_history": "Had a letter from a boy named Rafe: thirty-one people, all alive"
+          "run_history": "Had a letter from a boy named Rafe: thirty-one people, all alive",
+          "reputation.commonfolk": 1
         },
         "aftermath": "Thirty-one! you shout. A crow gets up out of the hedge. The carter looks back, and then, not knowing why, he takes off his hat and waves it."
       }
@@ -1198,7 +1200,8 @@
         "outcomeSuccessNode": "event8_walk",
         "effects": {
           "world_flags.rafe_answered": true,
-          "run_history": "Rafe, who once ran, came back to walk into the dark"
+          "run_history": "Rafe, who once ran, came back to walk into the dark",
+          "reputation.honor": 1
         },
         "aftermath": "It will not go straight. It is sewn on straight, and it is the coat that is crooked. You leave your hand on his shoulder for a moment longer than you need to."
       },
@@ -1208,7 +1211,8 @@
         "outcomeSuccessNode": "event8_walk",
         "effects": {
           "world_flags.rafe_answered": true,
-          "run_history": "Rafe, who once ran, came back to walk into the dark"
+          "run_history": "Rafe, who once ran, came back to walk into the dark",
+          "health": 6
         },
         "aftermath": "@Rafe: That is what I came to say to you."
       }

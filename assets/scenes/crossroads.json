@@ -1094,6 +1094,19 @@
           "reputation.commonfolk": 1,
           "run_history": "Took a bounty at a crossroads, and lived"
         }
+      },
+      {
+        "id": "road_bounty_paid_or",
+        "label": "Give half of the purse to the old man",
+        "preview": "He has lost something he can count. You have not.",
+        "aftermath": "He looks at it in his palm. He is too proud to say no, which is a kind of pride you do not meet very often.\n\n@Old man: I'll call it a loan.\n\nHe will never pay it back. You both know that. He will tell everybody he meets, for the rest of his life, that he owes you.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Shared a bounty with the man it was for",
+          "gold": 6,
+          "reputation.commonfolk": 3,
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -1107,6 +1120,17 @@
         "id": "road_bounty_shame",
         "label": "Eat what you are given, and say nothing",
         "outcomeSuccessNode": "road_crossroads"
+      },
+      {
+        "id": "road_bounty_shame_or",
+        "label": "Tell him the truth: \"I ran.\"",
+        "preview": "You could let him think what he likes. He is being kind.",
+        "aftermath": "@Carter: Aye. I know. I've seen the ones who didn't.\n\nHe puts another ladle in your bowl.\n\n@Carter: They'd have liked to.\n\nIt is still your skin. You eat, and it is good, and you are glad of it sooner than you had expected.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "reputation.honor": 1,
+          "health": 4
+        }
       }
     ]
   },
@@ -1154,6 +1178,17 @@
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "reputation.infamy": 1
+        }
+      },
+      {
+        "id": "road_rob_slink_or",
+        "label": "Go back to the merchant, and say that it was you",
+        "preview": "He will shout. He will probably shout for the reeve.",
+        "aftermath": "He does both. You stand there in the road with your hands where he can see them, and let him.\n\nHalfway through he runs down. He seems to notice how thin your coat is.\n\n@Merchant: You came _back_?\n\nHe does not forgive you. But when the reeve asks which way the thief ran, he takes a long time to remember.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Tried to rob a merchant, and then went back to say so",
+          "reputation.honor": 1
         }
       }
     ]
@@ -1206,7 +1241,8 @@
           "world_flags.love_mira": "spoken",
           "run_history": "Told Mira Talbot the truth in a barn in the rain",
           "world_flags.heart_mira": true,
-          "world_add.hearts": 1
+          "world_add.hearts": 1,
+          "reputation.honor": 1
         }
       },
       {
@@ -1220,7 +1256,8 @@
           "world_flags.love_mira": "spoken",
           "run_history": "Sorted seed potatoes with Mira Talbot",
           "world_flags.heart_mira": true,
-          "world_add.hearts": 1
+          "world_add.hearts": 1,
+          "health": 4
         }
       }
     ]
@@ -1288,7 +1325,8 @@
         "effects": {
           "npc.isolde_karr.trust": 1,
           "world_flags.love_karr": "begun",
-          "run_history": "Drank southern wine with Captain Isolde Karr"
+          "run_history": "Drank southern wine with Captain Isolde Karr",
+          "health": 4
         }
       },
       {
@@ -1300,7 +1338,8 @@
         "effects": {
           "npc.isolde_karr.trust": 1,
           "world_flags.love_karr": "begun",
-          "run_history": "Drank southern wine with Captain Isolde Karr"
+          "run_history": "Drank southern wine with Captain Isolde Karr",
+          "reputation.honor": 1
         }
       }
     ]
@@ -1322,7 +1361,8 @@
           "world_flags.love_karr": "spoken",
           "run_history": "Sat late by Isolde Karr's fire",
           "world_flags.heart_karr": true,
-          "world_add.hearts": 1
+          "world_add.hearts": 1,
+          "health": 4
         }
       },
       {
@@ -1336,7 +1376,8 @@
           "world_flags.love_karr": "spoken",
           "run_history": "Sat late by Isolde Karr's fire",
           "world_flags.heart_karr": true,
-          "world_add.hearts": 1
+          "world_add.hearts": 1,
+          "reputation.honor": 1
         }
       }
     ]

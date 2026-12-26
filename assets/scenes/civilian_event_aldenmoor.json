@@ -110,6 +110,18 @@
           "reputation.honor": 1,
           "run_history": "Reunited with Aveline upon returning home"
         }
+      },
+      {
+        "id": "aveline_continue_or",
+        "label": "Stay in the doorway a minute longer. Don't let go first",
+        "preview": "She is the one who always lets go first. She has to be.",
+        "aftermath": "She pats your back twice, which means that is enough now. You stay where you are.\n\nShe stops patting. All at once she weighs a good deal more.\n\n@Aveline: I've had to be so sensible.\n\nThen she goes to see to the pot, which does not need seeing to. You go and find Nessa.",
+        "outcomeSuccessNode": "civilian_return_convergence",
+        "effects": {
+          "run_history": "Held on to Aveline until she let herself be held",
+          "reputation.honor": 1,
+          "health": 5
+        }
       }
     ]
   },
@@ -126,6 +138,18 @@
           "world_flags.elder_maren_advice": true,
           "run_history": "Learned the scope of Aldenmoor's blight from Elder Maren"
         }
+      },
+      {
+        "id": "maren_continue_or",
+        "label": "Ask who has been looking after her",
+        "preview": "She has told you how everyone is. She left somebody out.",
+        "aftermath": "@Elder Maren: Me? I've a stick.\n\nYou wait.\n\n@Elder Maren: The Tolley boy brings wood. He thinks that I don't know it's him. I'd be obliged if you didn't either.\n\nShe tells you then what Aldenmoor needs. It is a long list. She does not put herself on it, so you do.",
+        "outcomeSuccessNode": "civilian_return_convergence",
+        "effects": {
+          "world_flags.elder_maren_advice": true,
+          "run_history": "Learned the scope of Aldenmoor's blight from Elder Maren",
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },
@@ -139,6 +163,16 @@
         "label": "Go find your family, the scope of it now painfully clear",
         "outcomeSuccessNode": "civilian_return_convergence",
         "effects": {}
+      },
+      {
+        "id": "fields_continue_or",
+        "label": "Take a handful of it with you",
+        "preview": "You will want to remember that it was real.",
+        "aftermath": "It ought to hold together. It runs out between your fingers like sand out of a boot.\n\nYour grandfather used to smell it, and say _Tuesday_, meaning plant on Tuesday. You smell it. It does not smell of any day at all.\n\nYou put what is left in your pocket, and go to find your family.",
+        "outcomeSuccessNode": "civilian_return_convergence",
+        "effects": {
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -186,6 +220,19 @@
           "world_flags.aldenmoor_organized": true,
           "run_history": "Organized Aldenmoor's entire response to the blight fairly"
         }
+      },
+      {
+        "id": "organize_continue_or",
+        "label": "Give the slate to Nessa, and work where she sends you",
+        "preview": "You will leave again. She will still be here.",
+        "aftermath": "@Nessa: Me? I'm not – they won't listen to me.\n\nShe sends you to the ditch. You go to the ditch. You are the eldest, and you have been to the city, and you go exactly where you are told, and everybody sees you do it.\n\nBy the third day she has stopped saying please.",
+        "outcomeSuccessNode": "civilian_aldenmoor_joss_visit",
+        "effects": {
+          "world_flags.aldenmoor_organized": true,
+          "run_history": "Taught Nessa to run the village, by obeying her",
+          "reputation.commonfolk": 4,
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -203,6 +250,18 @@
           "world_flags.aldenmoor_knowledge_applied": true,
           "run_history": "Applied blight knowledge learned elsewhere to save Aldenmoor's fields"
         }
+      },
+      {
+        "id": "knowledge_continue_or",
+        "label": "Tell the whole valley, and not only your own field",
+        "preview": "You only know because somebody told you.",
+        "aftermath": "You say it at the well, badly, with your hands. Half of them do not believe you. An old man says that his mother used to rest a field, before, and everyone had laughed at her.\n\nNobody says anything for a moment.\n\n@Joss: Well. We could stop laughing.",
+        "outcomeSuccessNode": "civilian_aldenmoor_joss_visit",
+        "effects": {
+          "world_flags.aldenmoor_knowledge_applied": true,
+          "run_history": "Applied blight knowledge learned elsewhere to save Aldenmoor's fields",
+          "reputation.commonfolk": 3
+        }
       }
     ]
   },
@@ -218,6 +277,18 @@
         "effects": {
           "reputation.honor": 2
         }
+      },
+      {
+        "id": "honest_continue_or",
+        "label": "\"I am scared as well. I have been since the road.\"",
+        "preview": "She thinks that you came back brave.",
+        "aftermath": "@Nessa: You're not. You never are.\n\nShe looks at you properly. Then she takes your hand and holds it out flat, to see. It is shaking.\n\n@Nessa: Oh. That's – oh, that's so much better.\n\nYou sit on the wall together and shake. Then you get up and start on the field.",
+        "outcomeSuccessNode": "civilian_aldenmoor_joss_visit",
+        "effects": {
+          "run_history": "Told Nessa the truth: that being brave is only being scared in company",
+          "reputation.honor": 1,
+          "health": 5
+        }
       }
     ]
   },
@@ -231,7 +302,8 @@
         "label": "Take the shovel and work beside him without a word needed",
         "outcomeSuccessNode": "civilian_aldenmoor_resolution",
         "effects": {
-          "run_history": "Worked alongside Joss without needing to say anything"
+          "run_history": "Worked alongside Joss without needing to say anything",
+          "health": 3
         },
         "aftermath": "You take the shovel. Joss takes the other one. You dig drainage along the low rows for the rest of the afternoon without a word, in a rhythm you learned together at twelve and apparently never forgot.\n\nWhen the light goes, he knocks his shovel against yours, once. That's the whole conversation, and it's plenty."
       },
@@ -240,7 +312,8 @@
         "label": "Acknowledge the gladness out loud, on purpose, just to see his face",
         "outcomeSuccessNode": "civilian_aldenmoor_resolution",
         "effects": {
-          "run_history": "Openly acknowledged Joss's gladness that you'd returned"
+          "run_history": "Openly acknowledged Joss's gladness that you'd returned",
+          "reputation.commonfolk": 1
         },
         "aftermath": "@You: You're glad I'm back. Say it.\n\n@Joss: I am not saying it.\n\n@You: You missed me.\n\n@Joss: I missed having someone to blame for things.\n\nHis ears go red anyway. He shoves the shovel at you, and you both dig, and he hums the whole afternoon, which he only does when he's happy."
       }
@@ -261,6 +334,17 @@
         "effects": {
           "reputation.commonfolk": 1,
           "run_history": "Left Aldenmoor a second time, having helped it through the blight first"
+        }
+      },
+      {
+        "id": "resolution_continue_or",
+        "label": "Let Aveline pack for you, and do not take anything out",
+        "preview": "It will be far too much.",
+        "aftermath": "It is far too much. There are two jars. There is a hat.\n\nYou say thank you. You carry it all the way to the crossroads, and your shoulder hurts, and there you put on the hat.\n\nIt fits. She must have measured the old one.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "run_history": "Left Aldenmoor a second time, having helped it through the blight first",
+          "health": 10
         }
       }
     ]
@@ -313,6 +397,18 @@
           "world_flags.aldenmoor_survived_without_you": true,
           "run_history": "Learned Aldenmoor survived the blight without your help"
         }
+      },
+      {
+        "id": "continue_road_02_go_or",
+        "label": "Write back only this: \"I am so glad\"",
+        "preview": "You could tell them how you feel about it. Or you could let them have it.",
+        "aftermath": "You write three other letters first. They all begin with _I_.\n\nThe one you send has four words in it. When it has gone you feel lighter, and a little foolish, and you see that both of these are because you had wanted to be missed more than you had wanted them to be well. Only for a moment. But you saw it.\n\nYou walk on.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "world_flags.aldenmoor_survived_without_you": true,
+          "run_history": "Learned that they had managed without them, and was glad",
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -325,7 +421,9 @@
         "id": "send_word_continue_immediately",
         "label": "Continue on immediately – the gesture has to be enough for now",
         "outcomeSuccessNode": "civilian_send_word_02",
-        "effects": {},
+        "effects": {
+          "health": 3
+        },
         "aftermath": "You watch the rider out of sight, then shoulder your pack and turn the other way. Standing there longer wouldn't make the coin travel faster.\n\nIt feels like too little. It's what you had. You walk until it's too dark to see, so you don't have to think about the difference."
       },
       {
@@ -333,7 +431,8 @@
         "label": "Wait a day for some kind of reply before continuing",
         "outcomeSuccessNode": "civilian_send_word_02",
         "effects": {
-          "run_history": "Waited briefly for a reply before continuing on"
+          "run_history": "Waited briefly for a reply before continuing on",
+          "reputation.commonfolk": 1
         },
         "aftermath": "You take a cot at the inn and wait. You check the road at noon, again at dusk, again at first light. No reply comes. Aldenmoor is too far for one day, and you knew that before you sat down.\n\nOn the second morning you leave a note with the innkeeper saying where you've gone, and walk on."
       }
@@ -352,6 +451,19 @@
           "world_flags.aldenmoor_sent_word_outcome": true,
           "reputation.commonfolk": 1,
           "run_history": "Received Elder Maren's honest, ungrudging reply about the coin sent home"
+        }
+      },
+      {
+        "id": "send_word_02_continue_or",
+        "label": "Answer her: \"You are right. I will come at midwinter.\"",
+        "preview": "And then you will have to.",
+        "aftermath": "You write it before you can think of a reason not to. You give it to the rider, and pay him, and watch him go out of sight.\n\nIt is a strange thing. You feel at once as if somebody had put a lamp in a window a long way off, and told you which night.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "world_flags.aldenmoor_sent_word_outcome": true,
+          "run_history": "Promised Elder Maren a midwinter visit",
+          "reputation.commonfolk": 1,
+          "health": 5
         }
       }
     ]

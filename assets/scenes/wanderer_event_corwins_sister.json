@@ -75,6 +75,18 @@
           "world_flags.corwin_lead_river_north": true,
           "run_history": "Found a real lead: Elsa asked about river routes north"
         }
+      },
+      {
+        "id": "waypoints_continue_or",
+        "label": "Ask the innkeeper what she was like that night",
+        "preview": "Corwin has a map of where she went. He has nothing about how.",
+        "aftermath": "@Innkeeper: Tired. But she sang, washing up. I'd not asked her to wash up.\n\nCorwin puts his hand over his mouth.\n\n@Corwin: What did she sing?\n\nThe innkeeper hums it, badly. He knows it. Of course he knows it. He taught it to her.",
+        "outcomeSuccessNode": "wanderer_event_corwins_sister_02",
+        "effects": {
+          "world_flags.corwin_lead_river_north": true,
+          "run_history": "Found a real lead: Elsa asked about river routes north",
+          "npc.corwin_ashe.trust": 3
+        }
       }
     ]
   },
@@ -90,6 +102,17 @@
         "effects": {
           "npc.corwin_ashe.trust": 2,
           "run_history": "Walked Elsa's exact route with Corwin, in full"
+        }
+      },
+      {
+        "id": "retrace_continue_or",
+        "label": "Ask him what he said to her, the last time",
+        "preview": "He has told you every stone of this road. Never that.",
+        "aftermath": "He walks a long way before he answers.\n\n@Corwin: I said, _Don't be dramatic._ She said that she could not breathe in that house, and I said don't be dramatic.\n\nThe road goes on. He does not mutter under his breath after that. He seems to have got to the end of it.",
+        "outcomeSuccessNode": "wanderer_event_corwins_sister_02",
+        "effects": {
+          "run_history": "Walked Elsa's exact route with Corwin, in full",
+          "npc.corwin_ashe.trust": 3
         }
       }
     ]
@@ -132,6 +155,18 @@
         "effects": {
           "run_history": "Followed the trail toward a river village north"
         }
+      },
+      {
+        "id": "corwin_toward_river_village_or",
+        "label": "Sit up with him, and make him play cards",
+        "preview": "Neither of you will sleep. You may as well be bad at something.",
+        "aftermath": "He is dreadful at it. He shows his hand every time he laughs, and by the third hour he has started to laugh.\n\n@Corwin: She used to let me win. I've only just worked that out.\n\nYou set out at first light with grit in your eyes. He walks a little easier.",
+        "outcomeSuccessNode": "corwin_river_crossing",
+        "effects": {
+          "run_history": "Taught Corwin to lose at cards, the night before the river village",
+          "npc.corwin_ashe.trust": 1,
+          "health": -3
+        }
       }
     ],
     "narrativeVariants": {
@@ -153,6 +188,17 @@
         "effects": {
           "run_history": "Helped Corwin cross a dangerous river ford",
           "run_history_fail": "Tried to brace Corwin across the flooded ford; the river took you both off your feet"
+        }
+      },
+      {
+        "id": "river_cross_strength_or",
+        "label": "Make him come back, and walk an hour to find a bridge",
+        "preview": "She has been gone three years. She will still be gone in an hour.",
+        "aftermath": "@Corwin: We'll lose the light!\n\nYou stand on the bank and do not move. He comes back. He is up to his ribs and grey in the face, and furious, and by the time he has got his boots off to empty them he is only cold.\n\nThe bridge is where the map said. He had not looked at the map.\n\n@Corwin: I'd have gone under, you know. Halfway. I knew it and I was going anyway.",
+        "outcomeSuccessNode": "corwin_river_crossed_safe",
+        "effects": {
+          "run_history": "Would not let Corwin drown to save an hour",
+          "npc.corwin_ashe.trust": 1
         }
       }
     ]
@@ -260,6 +306,18 @@
           "world_flags.corwin_knows_elsa_hid": true,
           "run_history": "Learned Elsa deliberately changed her name and hid her trail"
         }
+      },
+      {
+        "id": "reveal_continue_or",
+        "label": "\"Do you still want to find her?\"",
+        "preview": "It is a different question than it was this morning.",
+        "aftermath": "He looks at you as if you had spoken in another language.\n\n@Corwin: I want – I want to know what I did.\n\nHe hears himself say it.\n\n@Corwin: That's not the same thing, is it?\n\nNo, you say. But it is a better thing to walk toward.",
+        "outcomeSuccessNode": "corwin_millhaven_travel",
+        "effects": {
+          "world_flags.corwin_knows_elsa_hid": true,
+          "run_history": "Learned Elsa deliberately changed her name and hid her trail",
+          "npc.corwin_ashe.trust": 2
+        }
       }
     ]
   },
@@ -317,7 +375,8 @@
         "aftermath": "The innkeeper is a broad, slow man who polishes the same cup the whole time you talk.\n\n@Landlord: Essa? Course. Bakes for half the town. Does the rye for this house. Little place by the mill, blue door.\n\nHe says it the way you'd give directions to the well. Corwin has to put a hand on the counter.",
         "outcomeSuccessNode": "corwin_the_truth",
         "effects": {
-          "run_history": "Asked Millhaven's innkeeper about a woman named Essa"
+          "run_history": "Asked Millhaven's innkeeper about a woman named Essa",
+          "reputation.commonfolk": 1
         }
       },
       {
@@ -326,7 +385,8 @@
         "aftermath": "The guild clerk makes you wait an hour for a ledger that takes him a minute to find. Essa, no family name, baker, admitted to the bread-guild two winters back on the widow's fee. Premises: by the mill.\n\nCorwin reads the line over your shoulder three times.",
         "outcomeSuccessNode": "corwin_the_truth",
         "effects": {
-          "run_history": "Searched Millhaven's guild registries for the name Essa"
+          "run_history": "Searched Millhaven's guild registries for the name Essa",
+          "reputation.crown": 1
         }
       },
       {
@@ -335,7 +395,8 @@
         "aftermath": "You sit on the rim of the well in the square until the bell has gone twice. Then a girl hurries past with a basket of loaves, and someone calls after her from the mill lane.\n\n@Woman: Tell Essa the rye was short again!\n\nCorwin is on his feet before the name has finished.",
         "outcomeSuccessNode": "corwin_the_truth",
         "effects": {
-          "run_history": "Watched Millhaven's town square for a familiar face"
+          "run_history": "Watched Millhaven's town square for a familiar face",
+          "npc.corwin_ashe.trust": 1
         }
       }
     ]
@@ -462,6 +523,18 @@
           "world_flags.elsa_side_heard": true,
           "run_history": "Heard Elsa's full account of why she left"
         }
+      },
+      {
+        "id": "elsa_reveals_continue_or",
+        "label": "\"I am sorry nobody asked you before.\"",
+        "preview": "She has had an answer ready for three years.",
+        "aftermath": "She starts to say something practical, and it does not come out.\n\nShe turns to the bench and moves four loaves along it, one at a time, from where they were to somewhere just the same.\n\n@Elsa: No. Well. You have now.\n\nWhen she turns round again she is ready to say what she wants.",
+        "outcomeSuccessNode": "corwin_elsa_choice",
+        "effects": {
+          "world_flags.elsa_side_heard": true,
+          "run_history": "Heard Elsa's full account of why she left",
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -516,7 +589,8 @@
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {
           "npc.corwin_ashe.trust": 3,
-          "run_history": "Witnessed Corwin and Elsa's reconciliation, on her terms"
+          "run_history": "Witnessed Corwin and Elsa's reconciliation, on her terms",
+          "health": 5
         }
       },
       {
@@ -526,7 +600,7 @@
         "aftermath": "He stops in the road. Nobody has asked him that for three years. It has always had the same answer.\n\n@Corwin: I don't know.\n\nHe says it again, a little louder, to see what it is like.\n\n@Corwin: I don't _know_. I might have a bath.",
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {
-          "npc.corwin_ashe.trust": 3,
+          "npc.corwin_ashe.trust": 4,
           "run_history": "Witnessed Corwin and Elsa's reconciliation, on her terms"
         }
       }
@@ -547,6 +621,19 @@
           "reputation.honor": 1,
           "run_history": "Let Corwin believe the search was still unfinished, to protect Elsa"
         }
+      },
+      {
+        "id": "privacy_protected_continue_or",
+        "label": "Tell him she is alive, and nothing else",
+        "preview": "One true thing, small enough to carry.",
+        "aftermath": "You tell him that you heard of a woman. That she was well. That she was laughing. That you do not know where she went, and that this last part is a lie, and that you would like him not to ask you about it.\n\nCorwin looks at you for a long time. He is not a stupid man.\n\n@Corwin: Laughing.\n\nHe rolls up the map. At the milestone he shakes your hand, and holds on to it.\n\n@Corwin: I'll keep looking, I think. Only not so hard.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "world_flags.corwin_still_searching": true,
+          "run_history": "Told Corwin his sister was alive, and that he should not ask more",
+          "npc.corwin_ashe.trust": 1,
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -561,6 +648,16 @@
         "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back the way you came, and you both know.\n\n@Corwin: I think I'll stay a while. Not to watch her. Just to be somewhere she knows I am.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is still standing there, and the road is yours alone again.",
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {}
+      },
+      {
+        "id": "told_directly_continue_or",
+        "label": "Shut the bakery door behind you, and stand in front of it",
+        "preview": "This will be bad enough without customers.",
+        "aftermath": "Three people come for bread. You tell them it is not ready. A fourth has a very good look at your face, and says she will come back tomorrow.\n\nThrough the door you hear shouting, and then talking, and then, after a long while, a plate being put down in front of somebody.\n\nCorwin comes out last, with flour on his sleeve. At the milestone he stops.\n\n@Corwin: I'm staying a while. She said that I could. She said _a while_, and she was very clear about it.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "npc.corwin_ashe.trust": 1
+        }
       }
     ]
   },
@@ -615,6 +712,18 @@
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {
           "run_history": "Continued on with Corwin after the unprepared reunion with Elsa"
+        }
+      },
+      {
+        "id": "reunion_messy_continue_or",
+        "label": "Tell him what you wish you had done differently",
+        "preview": "You brought them to that door too fast. That part is yours.",
+        "aftermath": "You say that you should have gone in first. You should have asked her.\n\n@Corwin: I'd not have waited outside.\n\nNo, you say. But I could have asked.\n\nHe thinks about that as far as the milestone. There he stops.\n\n@Corwin: Nobody in my family has ever said that to anybody. _That part was mine._ I might go back and try it.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "run_history": "Owned a share of the unprepared reunion between Corwin and Elsa",
+          "npc.corwin_ashe.trust": 2,
+          "reputation.honor": 1
         }
       }
     ]
@@ -695,6 +804,17 @@
         "effects": {
           "run_history": "Left Elsa a gentle letter and continued on with Corwin"
         }
+      },
+      {
+        "id": "watched_told_continue_or",
+        "label": "Ask him what he left out of the letter",
+        "preview": "It was a very short one. He was at it all night.",
+        "aftermath": "@Corwin: _Sorry._ I wrote it in, and it looked as if I wanted something for it. So I took it out.\n\nHe walks a while.\n\n@Corwin: And then I put it back in.\n\nAt the milestone past the fishing village he stops. He is going to wait there a little, he says. Not for an answer. He would just like to be near the letter.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "run_history": "Helped Corwin send his sister one honest letter",
+          "npc.corwin_ashe.trust": 2
+        }
       }
     ]
   },
@@ -709,6 +829,17 @@
         "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back once toward the mill, and you both know.\n\n@Corwin: I'll go home, I think. Tell our mother she's well, and nothing else. That's mine to carry now.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is walking the other way, not fast, and the road is yours alone again.",
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {}
+      },
+      {
+        "id": "watched_let_go_continue_or",
+        "label": "Buy a loaf there, before you go",
+        "preview": "He need not come in. But he should know what it tastes like.",
+        "aftermath": "She serves you herself. She has flour on her eyebrow. She gives you the wrong change, in your favour, and does not notice, and you leave it on the counter.\n\nCorwin eats his half standing up, by the milestone, very slowly.\n\n@Corwin: She burned everything. When she was small. She burned _soup_.\n\nHe wipes his face with his wrist.\n\n@Corwin: I'll go home. I'll tell our mother it was good bread.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "npc.corwin_ashe.trust": 2,
+          "gold": -1
+        }
       }
     ]
   }

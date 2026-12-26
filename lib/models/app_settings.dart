@@ -20,7 +20,11 @@ class AppSettings {
   /// The first fight explains itself, once.
   bool knowsFighting;
 
+  /// How hard fights are: a name from Trial in lib/data/edges.dart.
+  String trial;
+
   AppSettings({
+    this.trial = 'fair',
     this.textScale = 1.0,
     this.pageTheme = 'parchment',
     this.showRollBanner = true,
@@ -30,6 +34,7 @@ class AppSettings {
   });
 
   Map<String, dynamic> toJson() => {
+        'trial': trial,
         'textScale': textScale,
         'pageTheme': pageTheme,
         'showRollBanner': showRollBanner,
@@ -40,6 +45,7 @@ class AppSettings {
 
   factory AppSettings.fromJson(Map<String, dynamic> json) {
     return AppSettings(
+      trial: json['trial'] as String? ?? 'fair',
       textScale: (json['textScale'] as num?)?.toDouble() ?? 1.0,
       // Before there were eight pages there was a dark switch.
       pageTheme: json['pageTheme'] as String? ??

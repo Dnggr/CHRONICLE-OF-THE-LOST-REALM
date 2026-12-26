@@ -700,11 +700,11 @@ class PersonPainter {
               Offset(cos(a * 0.8), sin(a)) *
                   (3.2 + pose.charge * 5 + sin(a * 2.3))
           : j.nHand + d * u + side * (sin(a) * 3.4);
-      final ix = (p.dx + Canvas2.ox).round(), iy = (p.dy + Canvas2.oy).round();
-      if (ix < 1 || iy < 1 || ix >= Canvas2.w - 1 || iy >= Canvas2.h - 1) {
+      final ix = (p.dx + art.ox).round(), iy = (p.dy + art.oy).round();
+      if (ix < 1 || iy < 1 || ix >= art.w - 1 || iy >= art.h - 1) {
         continue;
       }
-      if (sin(a * 1.9) > -0.2) art.px[iy * Canvas2.w + ix] = look.glow!;
+      if (sin(a * 1.9) > -0.2) art.px[iy * art.w + ix] = look.glow!;
     }
   }
 }

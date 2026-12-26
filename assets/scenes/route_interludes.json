@@ -55,6 +55,17 @@
         "effects": {
           "run_history": "Carried Yeva Solt's careful honesty toward the Northern Reach"
         }
+      },
+      {
+        "id": "interlude_yeva_continue_or",
+        "label": "Write one line under hers, and send it back",
+        "preview": "She will say that it was not necessary.",
+        "aftermath": "You write: _I know what it cost, too. I was there. You did._\n\nThe boy who carries it says that she read it standing up. Then she folded it into the ledger, at today's page, where the receipts go.\n\n@Boy: She said there's no reply. She said it about four times.",
+        "outcomeSuccessNode": "salt_road_yeva_market",
+        "effects": {
+          "run_history": "Carried Yeva Solt's careful honesty toward the Northern Reach",
+          "npc.yeva_solt.trust": 2
+        }
       }
     ]
   },
@@ -69,6 +80,17 @@
         "outcomeSuccessNode": "salt_road_petra_roof",
         "effects": {
           "run_history": "Carried Petra Voss's lonely question toward the Northern Reach"
+        }
+      },
+      {
+        "id": "interlude_petra_continue_or",
+        "label": "Go up to the bell with a pot of grease",
+        "preview": "It rang. It sounded dreadful. Somebody will want to stop it.",
+        "aftermath": "You grease the pin. It still sounds like a dropped pan. But now it swings twice for every pull.\n\nA window opens below you.\n\n@Petra: Is that _you_? It's five in the morning!\n\nYou ring it again. After a moment you can hear her laughing, and trying not to be heard.",
+        "outcomeSuccessNode": "salt_road_petra_roof",
+        "effects": {
+          "run_history": "Carried Petra Voss's lonely question toward the Northern Reach",
+          "npc.petra_voss.trust": 2
         }
       }
     ]

@@ -162,6 +162,17 @@
         "effects": {
           "npc.saoirse_bellwether.trust": 2
         }
+      },
+      {
+        "id": "confront_won_continue_or",
+        "label": "Give him a hand up first",
+        "preview": "He is lying in a puddle. It is hard to decide a man's life from above.",
+        "aftermath": "He looks at the hand as if it were a trick. Then he takes it. He weighs less than you thought, and his boots have been mended with string.\n\n@Saoirse: They don't even pay you, do they? Not properly.\n\nHe does not answer. She puts her blade away. She takes her time over it.",
+        "outcomeSuccessNode": "wanderer_saoirse_watcher_person",
+        "effects": {
+          "npc.saoirse_bellwether.trust": 2,
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -176,6 +187,16 @@
         "outcomeSuccessNode": "wanderer_saoirse_watcher_person",
         "effects": {
           "npc.saoirse_bellwether.trust": 3
+        }
+      },
+      {
+        "id": "trap_won_continue_or",
+        "label": "Ask Saoirse what she wants, before you say anything",
+        "preview": "It is her name he was sent for.",
+        "aftermath": "She has her knee in his back and her mouth open to tell you what must be done. It does not come.\n\n@Saoirse: I don't know. I've only ever thought about getting this far.\n\nThe man on the ground says that he would also like to know. She tells him to be quiet. But it is nearly a laugh.",
+        "outcomeSuccessNode": "wanderer_saoirse_watcher_person",
+        "effects": {
+          "npc.saoirse_bellwether.trust": 4
         }
       }
     ]
@@ -219,6 +240,17 @@
         "label": "Keep moving, the watcher behind you, for now",
         "outcomeSuccessNode": "wanderer_saoirse_flee_texture",
         "effects": {}
+      },
+      {
+        "id": "flee_continue_or",
+        "label": "Stop at the next stream, and let her sleep first",
+        "preview": "She will say that she is not tired.",
+        "aftermath": "@Saoirse: I'm not –\n\nShe is asleep before you have got the blanket down. She sleeps like a cat on a wall, with one hand on the hilt.\n\nYou sit up. Around the middle of the night the hand slides off, and opens. You do not move until dawn, so as not to spoil it.",
+        "outcomeSuccessNode": "wanderer_saoirse_flee_texture",
+        "effects": {
+          "npc.saoirse_bellwether.trust": 2,
+          "health": -3
+        }
       }
     ]
   },
@@ -352,6 +384,18 @@
         "effects": {
           "run_history": "Watched Saoirse vanish into a new identity, for good this time"
         }
+      },
+      {
+        "id": "saoirse_disappeared_continue_or",
+        "label": "Say her real name once, aloud, when she has gone",
+        "preview": "Somebody should have it. You will not say it again.",
+        "aftermath": "It is only you, and the ash of the fire, and a wren in the hedge that does not care.\n\n_Saoirse Bellwether._\n\nThere. It was a good name. You have put it down somewhere safe, which is on no map, and you are the only one who knows the way back.\n\nThe road feels a little less empty after that.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Kept a name for somebody who could not carry it any more",
+          "reputation.honor": 1,
+          "health": 5
+        }
       }
     ]
   },
@@ -367,6 +411,18 @@
         "effects": {
           "world_flags.ysolde_marrow_threatened": true
         }
+      },
+      {
+        "id": "saoirse_confronts_continue_or",
+        "label": "Teach her what to say, if her hands begin to shake",
+        "preview": "She has practised the sword part. Nobody practises the other part.",
+        "aftermath": "@Saoirse: They won't shake.\n\nYou say nothing.\n\n@Saoirse: ...What do you say?\n\nYou say your own name. Then the name of the person you are doing it for. Then you find that you are already in the room.\n\nShe tries it, under her breath, along a mile of road.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.ysolde_marrow_threatened": true,
+          "run_history": "Taught Saoirse what to say when her hands shook",
+          "npc.saoirse_bellwether.trust": 2
+        }
       }
     ]
   },
@@ -381,6 +437,18 @@
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
           "run_history": "Gained Saoirse Bellwether as a permanent traveling companion"
+        }
+      },
+      {
+        "id": "saoirse_stays_continue_or",
+        "label": "Give her the first watch, without being asked",
+        "preview": "For three years she has kept every watch there was.",
+        "aftermath": "No. That is wrong. You see it as soon as you have said it.\n\nYou take it back. _I will take the first watch,_ you say. _You sleep._\n\n@Saoirse: You don't know how I like it done.\n\nShe tells you. There are eleven things. In the middle of the ninth she stops, and her head goes down on her arm.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "run_history": "Gained Saoirse Bellwether as a permanent traveling companion",
+          "npc.saoirse_bellwether.trust": 2,
+          "health": 3
         }
       }
     ]
@@ -501,7 +569,8 @@
         "aftermath": "You don't turn your head. You say her name, low, the way you'd mention the weather, and tip two fingers toward the trees.\n\nShe doesn't look either. She reaches for the kettle, which happens to put the treeline in the corner of her eye.",
         "outcomeSuccessNode": "wanderer_saoirse_watcher",
         "effects": {
-          "run_history": "Quietly alerted Saoirse to the watcher without giving anything away"
+          "run_history": "Quietly alerted Saoirse to the watcher without giving anything away",
+          "npc.saoirse_bellwether.trust": 1
         }
       },
       {

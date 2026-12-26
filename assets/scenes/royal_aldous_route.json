@@ -135,6 +135,18 @@
           "run_history": "Carried Ser Aldous Fenn's final Capital warning westward",
           "world_flags.road_to": "event6_strange_sails"
         }
+      },
+      {
+        "id": "royal_vigil_west_or",
+        "label": "\"Then tell me now. Where am I wrong?\"",
+        "preview": "He said let them. He is a person.",
+        "aftermath": "He takes so long about it that you think he has not heard.\n\n@Aldous: You apologise to servants, and not to equals. You think the first is kindness. It is only easier.\n\nIt lands exactly where he meant it to. He watches you carefully to see whether he has survived.\n\nYou say thank you. It is quite hard to do.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.road_to": "event6_strange_sails",
+          "run_history": "Asked Ser Aldous where they were wrong, and thanked him for the answer",
+          "npc.ser_aldous_fenn.trust": 3
+        }
       }
     ]
   }

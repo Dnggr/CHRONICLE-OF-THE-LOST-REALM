@@ -365,6 +365,18 @@
           "world_flags.orc_truth_oath": true,
           "run_history": "Swore an Ashbound oath to learn the truth behind the lowland famine"
         }
+      },
+      {
+        "id": "orc_take_token_or",
+        "label": "Ask Kesh which one she would do, if it were her",
+        "preview": "She has given you both hands of it. She has not said what she would do.",
+        "aftermath": "@Kesh: When I was your age? The fist.\n\nShe wipes the ash off her thumb.\n\n@Kesh: I had a brother, when I was your age.\n\nShe does not say anything more. She does not need to. You close your hand on the token until the carving has printed itself in your palm, and swear to come back with the truth.",
+        "outcomeSuccessNode": "origin_orc_border",
+        "effects": {
+          "world_flags.orc_truth_oath": true,
+          "run_history": "Swore to bring the truth home, and learned what the closed fist once cost",
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },
@@ -418,6 +430,19 @@
           "reputation.honor": 1,
           "world_flags.demon_broke_circle": true,
           "run_history": "Stopped a desperate apprentice from opening an infernal summons"
+        }
+      },
+      {
+        "id": "demon_break_circle_or",
+        "label": "Smear the circle, and then sit down next to them",
+        "preview": "Sending them away is quicker. They would be alone with it, though.",
+        "aftermath": "The chalk sparks. Something on the other side takes note.\n\nYou sit down on the wet cobbles.\n\nIt does not know, you say. The thing you were calling. It would have told you something, and taken your voice for it, and it would have been a guess.\n\n@Apprentice: Then who does know?\n\nNobody, you say. Go home, and hold her hand. That one does work. I have seen it.",
+        "outcomeSuccessNode": "origin_demon_name",
+        "effects": {
+          "world_flags.demon_broke_circle": true,
+          "run_history": "Broke a summoning, and told the child who drew it where to go instead",
+          "reputation.honor": 1,
+          "reputation.commonfolk": 1
         }
       }
     ]

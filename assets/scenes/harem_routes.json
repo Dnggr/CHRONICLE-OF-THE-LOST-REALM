@@ -139,7 +139,8 @@
           "world_flags.love_rhosyn": "spoken",
           "world_flags.heart_rhosyn": true,
           "world_add.hearts": 1,
-          "run_history": "Burned a blighted field with Rhosyn Vale, and held her hands after"
+          "run_history": "Burned a blighted field with Rhosyn Vale, and held her hands after",
+          "health": 4
         }
       },
       {
@@ -149,7 +150,7 @@
         "aftermath": "@Rhosyn: You!\n\nThe ditch water round her ankles hisses and sends up a little cloud of steam. She hears it, looks down at it, appalled, and you are both laughing before she can decide to be furious: the helpless kind, the kind that hurts.\n\n@Rhosyn: You're a pig. You're a pig. Nobody's ever once made a joke about it.\n\nShe leans on your shoulder to stop herself going in the ditch, and then, having leaned, does not lean back. Her hair smells of barley smoke. Your shoulder gets very warm.",
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
-          "npc.rhosyn_vale.trust": 2,
+          "npc.rhosyn_vale.trust": 3,
           "world_flags.love_rhosyn": "spoken",
           "world_flags.heart_rhosyn": true,
           "world_add.hearts": 1,
@@ -270,7 +271,7 @@
         "aftermath": "You do the corsair from Harrowgate, with a cold. It is a disgrace. Somewhere around _unhand her, you dog of the Admiralty_ Vesper Ashdown makes a noise like a kettle, presses the back of the iron gauntlet to her mouth, and shakes, silently, for some time.\n\n@Vesper: Again. From _unhand._\n\nYou read until the lantern gutters. When it does she does not relight it. She sits beside you in the dark, where she sees as well as anyone, and lays her head on your shoulder with the solemnity of a woman setting down a relic.\n\n@Vesper: That was the most devotional evening I have spent in twenty years. I wish it noted.",
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
-          "npc.vesper_ashdown.trust": 2,
+          "npc.vesper_ashdown.trust": 3,
           "world_flags.love_vesper": "spoken",
           "world_flags.heart_vesper": true,
           "world_add.hearts": 1,
@@ -288,7 +289,8 @@
           "world_flags.love_vesper": "spoken",
           "world_flags.heart_vesper": true,
           "world_add.hearts": 1,
-          "run_history": "Turned a lamp away from Sister Vesper's eyes"
+          "run_history": "Turned a lamp away from Sister Vesper's eyes",
+          "health": 4
         }
       }
     ]
@@ -398,7 +400,7 @@
         "aftermath": "@Corenna: Oh, no, not in front of.\n\nToo late. The first is dated the day after the Standing. It begins _Dear,_ then a blot, then a second and more careful _Dear._ Then there are four pages about breakfast, and a cookshop, and how she had not known that one was allowed to eat with one's hands. In the last line, very small: _I think I should like to know you for a long time, if that is a thing people say._\n\nShe has her face in both hands. Patience, at the window, whinnies.\n\n@Corenna: That one is the worst. They improve. I'm told I have a good prose style. Please stop smiling.\n\nYou do not stop. After a while, through her fingers, neither does she.",
         "outcomeSuccessNode": "road_crossroads",
         "effects": {
-          "npc.corenna_marrow.trust": 2,
+          "npc.corenna_marrow.trust": 3,
           "world_flags.love_corenna": "spoken",
           "world_flags.heart_corenna": true,
           "world_add.hearts": 1,
@@ -416,7 +418,8 @@
           "world_flags.love_corenna": "spoken",
           "world_flags.heart_corenna": true,
           "world_add.hearts": 1,
-          "run_history": "Wrote Corenna Marrow a letter, in ink, at a crossroads inn"
+          "run_history": "Wrote Corenna Marrow a letter, in ink, at a crossroads inn",
+          "reputation.honor": 1
         }
       }
     ]

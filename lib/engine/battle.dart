@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import '../data/arts.dart';
+import '../data/edges.dart';
 import '../data/enemies.dart';
 import '../data/items.dart';
 import '../data/weapons.dart';
@@ -199,7 +200,25 @@ class Battle {
   /// What it is that goes on hurting the enemy.
   bool get foeBurns => _burns;
 
-  Battle({required this.hero, required this.enemy, Random? random})
+  /// How hard this player wants it.
+  final Trial trial;
+
+  /// What the hero did earlier that matters now.
+  final List<Edge> edges;
+
+  /// Where in its drill something that fights by the book is.
+  int _form = 0;
+
+  /// The hero's last move, for something that copies it. Null for anything
+  /// that is not one of the four.
+  HeroMove? _did;
+
+  Battle(
+      {required this.hero,
+      required this.enemy,
+      this.trial = Trial.fair,
+      this.edges = const [],
+      Random? random})
       : _random = random ?? Random(),
         weapon = Hold.of(hero.equipped['weapon']),
         art = Art.of(hero.originTags),
@@ -209,8 +228,18 @@ class Battle {
     log.add('${enemy.quirk.label}. ${enemy.quirk.rule}');
     focus = min(focusMax,
         (hero.has(Power.head) ? 1 : 0) + (hero.has(Power.hands) ? 1 : 0));
+    for (final edge in edges) {
+      enemyHp -= (enemyMax * edge.foe).round();
+      focus = min(focusMax, focus + edge.focus);
+      hero.mend(edge.heal);
+    }
     _plan();
   }
+
+  /// A Break stops this: a set guard, or a dragon with her breath half in.
+  bool get _breakable =>
+      intent == Intent.brace ||
+      intent == Intent.heavy && enemy.quirk == Quirk.fire;
 
   int get enemyMax => (enemy.hp * healthScale).round();
   bool get won => enemyHp <= 0 || routed;
@@ -404,12 +433,15 @@ class Battle {
   /// to miss with, and easier to hit you during.
   void crush() {
     if (over) return;
-    final into = intent == Intent.brace;
+    final into = _breakable;
+    final fire = into && intent == Intent.heavy;
     _begin(HeroMove.crush);
     final roll = _d(20);
     final opened = _opening;
     _opening = false;
-    final sure = _kneeling || offBalance;
+    // Into the fire is a promise: the right answer to the worst blow in
+    // the game does not come down to a die.
+    final sure = _kneeling || offBalance || fire;
     _kneeling = false;
     final total = roll +
         2 +
@@ -438,9 +470,11 @@ class Battle {
           riposte: opened,
           crush: true,
           intent: intent,
-          line: into
-              ? 'You go through the guard and whoever is behind it. $damage.'
-              : 'Slow, and all of you behind it. $damage.');
+          line: fire
+              ? 'You go in under the jaw, where it is soft. $damage.'
+              : into
+                  ? 'You go through the guard and whoever is behind it. $damage.'
+                  : 'Slow, and all of you behind it. $damage.');
       if (enemyHp > 0) {
         if (hero.has(Power.rot)) _bleedFoe(4);
         _touch(roll == 20);
@@ -448,7 +482,10 @@ class Battle {
       if (_ended()) return;
       if (into) {
         staggered = true;
-        _beat(BeatKind.stagger, line: "$_foe's guard is in pieces.");
+        _beat(BeatKind.stagger,
+            line: fire
+                ? 'The fire goes back down. She chokes on it.'
+                : "$_foe's guard is in pieces.");
         _close();
         return;
       }
@@ -745,6 +782,7 @@ class Battle {
     beats.clear();
     _guessed = _guess != null && _guess == move;
     if (move != null) _history.add(move);
+    _did = move;
     _exposed = false;
     _untouched = true;
   }
@@ -874,7 +912,7 @@ class Battle {
           line: slipped
               ? 'It cuts the air where you were.'
               : move == Intent.heavy
-                  ? 'The big blow goes past you and takes $_foe with it.'
+                  ? 'The big blow goes past you and takes ${_foe.replaceFirst(RegExp('^The '), 'the ')} with it.'
                   : again
                       ? 'The second one you see coming.'
                       : '$_foe attacks and you turn it aside.');
@@ -883,7 +921,7 @@ class Battle {
     }
     var damage = enemy.minDamage +
         _random.nextInt(enemy.maxDamage - enemy.minDamage + 1);
-    damage = (damage * scale * damageScale).round() + _extraHurt();
+    damage = (damage * scale * damageScale * trial.hurt).round() + _extraHurt();
     if (move == Intent.heavy && hero.has(Power.padded)) {
       damage = (damage * 0.75).round();
     }
@@ -891,7 +929,8 @@ class Battle {
     if (ignoresGuard && hero.has(Power.steady)) damage = (damage / 2).ceil();
     // A guard set for a heavy blow is a parry: the hero saw it
     // coming from the shoulder. Any other guard only softens.
-    final parried = guarded && move == Intent.heavy;
+    final flame = move == Intent.heavy && enemy.quirk == Quirk.fire;
+    final parried = guarded && move == Intent.heavy && !flame;
     if (guarded) {
       damage = (damage /
               (parried
@@ -923,6 +962,14 @@ class Battle {
             : 'Red wool, three knots, for getting home. You are still standing.';
       }
     }
+    // On the gentle road nobody dies of one mistake.
+    if (damage >= hero.healthCurrent &&
+        !_savedOnce &&
+        trial == Trial.gentle &&
+        hero.healthCurrent > 1) {
+      _savedOnce = true;
+      damage = hero.healthCurrent - 1;
+    }
     if (parried) staggered = true;
     if (guarded) _gain(parried ? 2 : 1);
     hero.healthCurrent = max(0, hero.healthCurrent - damage);
@@ -945,6 +992,9 @@ class Battle {
         line: stony
             ? 'It finds you, and finds stone. $damage.'
             : switch (move) {
+                Intent.heavy when flame => guarded
+                    ? 'You get behind your arm. The fire goes round it. $damage.'
+                    : 'Fire. $damage.',
                 Intent.heavy => parried
                     ? 'You turn the big blow. $damage gets through.'
                     : '$_foe puts everything into it. $damage.',
@@ -1039,6 +1089,7 @@ class Battle {
     }
     if (!second && enemy.secondLine != null && enemyHp * 2 <= enemyMax) {
       second = true;
+      _form = 0;
       staggered = false;
       _beat(BeatKind.second, line: enemy.secondLine);
     }
@@ -1103,6 +1154,26 @@ class Battle {
     offBalance = false;
     if (frenzied) {
       intent = _d(4) == 1 ? Intent.heavy : Intent.strike;
+    } else if (enemy.quirk == Quirk.drill) {
+      const forms = [
+        Intent.strike,
+        Intent.heavy,
+        Intent.brace,
+        Intent.feint,
+      ];
+      final at = _form++ % 4;
+      intent = forms[second ? 3 - at : at];
+    } else if (enemy.quirk == Quirk.mirror && turn > 0 && !second) {
+      intent = switch (_did) {
+        HeroMove.strike || HeroMove.flee => Intent.strike,
+        HeroMove.guard => Intent.brace,
+        HeroMove.crush => Intent.heavy,
+        null => Intent.feint,
+      };
+      // Two people behind their guards would stand there for ever.
+      if (intent == Intent.brace && _lastIntent == Intent.brace) {
+        intent = Intent.feint;
+      }
     } else {
       final guess = _predict();
       // Cunning 0 never reads you; cunning 3 does three turns in four.
@@ -1127,7 +1198,11 @@ class Battle {
     }
     // Reading a clever fighter takes wits; a beast hides nothing.
     intentRead = enemy.cunning == 0 ||
-        _d(20) + _insight * 2 + 10 + (hero.has(Power.names) ? 5 : 0) >=
+        _d(20) +
+                _insight * 2 +
+                10 +
+                trial.read +
+                (hero.has(Power.names) ? 5 : 0) >=
             // In its second wind it stops showing you things.
             8 + enemy.cunning * 4 + (second ? 4 : 0);
     tell = intentRead

@@ -5,6 +5,8 @@ import 'package:flutter/scheduler.dart';
 import 'package:provider/provider.dart';
 
 import '../../data/items.dart';
+import '../../data/edges.dart';
+import '../../data/enemies.dart';
 import '../../engine/battle.dart';
 import '../../engine/game_controller.dart';
 import '../../engine/settings_controller.dart';
@@ -177,8 +179,18 @@ class _BattleScreenState extends State<BattleScreen>
                       child: GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: _busy ? stage.hurry : null,
-                        child: _Arena(
-                            key: const Key('arena'), stage: stage, done: done),
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            _Arena(
+                                key: const Key('arena'),
+                                stage: stage,
+                                done: done),
+                            if (battle.edges.isNotEmpty)
+                              _Brought(battle.edges,
+                                  shown: battle.turn == 0 && !_busy),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -404,8 +416,10 @@ class _BattleScreenState extends State<BattleScreen>
             hint: short
                 ? null
                 : read == Intent.brace
-                    ? 'Through that guard'
-                    : 'Beats a set guard',
+                    ? 'Goes through'
+                    : read == Intent.heavy && battle.enemy.quirk == Quirk.fire
+                        ? 'Stops the fire'
+                        : 'Beats a set guard',
             fill: c.panel,
             live: live,
             tight: tight,
@@ -416,7 +430,9 @@ class _BattleScreenState extends State<BattleScreen>
             hint: short
                 ? null
                 : read == Intent.heavy
-                    ? 'Turn it aside'
+                    ? battle.enemy.quirk == Quirk.fire
+                        ? 'Halves the fire'
+                        : 'Turn it aside'
                     : 'Turns big blows',
             fill: c.panel,
             live: live,
@@ -503,10 +519,16 @@ class _Arena extends StatelessWidget {
     'hungry_levyman': 'night',
     'gate_patrol': 'street',
     'palace_halberdiers': 'hall',
+    'echo_fenn': 'street',
+    'dragon': 'lowfold',
+    'own_shadow': 'door',
     'lamp_mob': 'street',
   };
   static const _weather = {
     'legion_soldier': Weather.ash,
+    'echo_fenn': Weather.snow,
+    'dragon': Weather.embers,
+    'own_shadow': Weather.ash,
     'blight_hound': Weather.ash,
     'lamp_mob': Weather.embers,
     'sea_raider': Weather.rain,
@@ -1148,6 +1170,41 @@ class _Satchel extends StatelessWidget {
 }
 
 /// What the fight leaves on the ground.
+/// What the hero did earlier that is with them now: over the arena until
+/// the first blow.
+class _Brought extends StatelessWidget {
+  final List<Edge> edges;
+  final bool shown;
+  const _Brought(this.edges, {required this.shown});
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+        child: AnimatedOpacity(
+          duration: const Duration(milliseconds: 220),
+          opacity: shown ? 1 : 0,
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: Container(
+              width: double.infinity,
+              color: Px.ink.withValues(alpha: 0.78),
+              padding: const EdgeInsets.fromLTRB(12, 7, 34, 8),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final edge in edges)
+                    Text(edge.line,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Px.body(13.5, Px.vellum, height: 1.3)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+}
+
 class _SpoilsBox extends StatelessWidget {
   final Spoils spoils;
   const _SpoilsBox(this.spoils);

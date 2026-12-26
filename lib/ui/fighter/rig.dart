@@ -36,14 +36,19 @@ const outlineInk = 0xFF17121F;
 /// drawn one over another; where a part covers an earlier one, the pixels
 /// around its edge darken, so an arm reads as in front of a chest.
 class Canvas2 {
-  static const w = 120, h = 88;
+  final int w, h;
 
   /// Where the feet stand.
-  static const ox = 52, oy = 82;
+  final int ox, oy;
 
-  final px = Uint32List(w * h);
-  final _part = Uint32List(w * h);
-  int _x0 = w, _y0 = h, _x1 = -1, _y1 = -1;
+  Canvas2({this.w = 120, this.h = 88, this.ox = 52, this.oy = 82});
+
+  /// The same figure again, as it is this moment.
+  Canvas2 copy() => Canvas2(w: w, h: h, ox: ox, oy: oy)..px.setAll(0, px);
+
+  late final px = Uint32List(w * h);
+  late final _part = Uint32List(w * h);
+  int _x0 = 0, _y0 = 0, _x1 = -1, _y1 = -1;
 
   void clear() => px.fillRange(0, px.length, 0);
 
@@ -373,10 +378,10 @@ void paintFigure(
   double flashAmount = 1,
   double opacity = 1,
 }) {
-  const w = Canvas2.w;
+  final w = art.w;
   final paint = Paint()..isAntiAlias = false;
   final wash = flash?.toARGB32();
-  for (var y = 0; y < Canvas2.h; y++) {
+  for (var y = 0; y < art.h; y++) {
     var x = 0;
     while (x < w) {
       final color = art.px[y * w + x];
@@ -394,12 +399,12 @@ void paintFigure(
       paint.color = opacity >= 1
           ? Color(shown)
           : Color(shown).withValues(alpha: opacity.clamp(0.0, 1.0));
-      final left = flip ? Canvas2.ox - end + 1 : x - Canvas2.ox;
+      final left = flip ? art.ox - end + 1 : x - art.ox;
       // The overlap hides hairline seams between pixels.
       canvas.drawRect(
         Rect.fromLTWH(
           feet.dx + left * pixel,
-          feet.dy + (y - Canvas2.oy) * pixel,
+          feet.dy + (y - art.oy) * pixel,
           (end - x) * pixel + (opacity >= 1 ? 0.4 : 0),
           pixel + (opacity >= 1 ? 0.4 : 0),
         ),

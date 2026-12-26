@@ -75,6 +75,10 @@ enum Sfx {
   wraithAttack(2),
   wraithHurt(2),
   wraithDie,
+  dragonRoar,
+  dragonHurt(2),
+  dragonDie,
+  dragonBreath,
   // The origins' arts.
   artReady,
   artStrike,

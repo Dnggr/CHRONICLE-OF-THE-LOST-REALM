@@ -197,14 +197,20 @@
         "label": "Ask who set the nine silver",
         "preview": "A sum has an author.",
         "aftermath": "@Cassin: A council of eleven, in a warm room, in a good year. I have the minute. It is three lines long and one of them is the date.\n\nHe snuffs the candle with two wet fingers.\n\n@Cassin: Knowing the arithmetic will not make your next choice cleaner. I mention it because people expect it to.\n\nOutside, the Row has gone dark. A shutter is being eased open by someone taking great care with it.",
-        "outcomeSuccessNode": "event1_courier"
+        "outcomeSuccessNode": "event1_courier",
+        "effects": {
+          "reputation.crown": 1
+        }
       },
       {
         "id": "leave_cassin",
         "label": "Thank him, and ask what he would do in the carriers' place",
         "preview": "He counts. He may also think.",
         "aftermath": "@Cassin: I am an auditor. I am never in anyone's place. It is the whole of the training.\n\nHe considers the box of coin.\n\n@Cassin: I should count what I could afford to lose. Then I should find out which of my friends had counted differently. That is usually where the trouble is.\n\nOutside, the Row has gone dark. A shutter is being eased open by someone taking great care with it.",
-        "outcomeSuccessNode": "event1_courier"
+        "outcomeSuccessNode": "event1_courier",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },
@@ -318,6 +324,17 @@
         "preview": "A way-house feeds who comes. Or so the road says.",
         "aftermath": "You come in out of the rain with your hand pressed to your ribs. Nobody asks. Somebody moves along a bench, and somebody else puts a clean rag in your free hand, and that is all the questions there are.",
         "outcomeSuccessNode": "event1_carrier_table"
+      },
+      {
+        "id": "broke_off_lit_door_or",
+        "label": "Look over the wall first, to see if she got away",
+        "preview": "It will cost you a minute. You will wonder for ever if you do not.",
+        "aftermath": "There is nobody. There is a wet lane, and a cat.\n\nAnd on top of the wall, where a hand would go, there is one square of paper, pinned down with a pebble. There is no name on it. Somebody was in a great hurry, and stopped to draw a face, smiling.\n\nYou put it inside your coat, and go to the one lit door.",
+        "outcomeSuccessNode": "event1_carrier_table",
+        "effects": {
+          "health": -2,
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },
@@ -991,7 +1008,8 @@
         "aftermath": "@Tull: Marit will. She knows every farm that ever sent a cart down. She'll not say, mind. She keeps a way-house. She'll want him able to come in out of the rain some day without us looking at him.\n\nHe ties a rag round your arm, badly, and tells you to have it seen to by somebody with sense.",
         "outcomeSuccessNode": "event1_eve",
         "effects": {
-          "world_flags.event1_thief": "escaped"
+          "world_flags.event1_thief": "escaped",
+          "reputation.commonfolk": 1
         }
       },
       {
@@ -1001,7 +1019,8 @@
         "aftermath": "Lost. It will go up the road on the ticket to a parish that pooled its coin for forty sacks and will get thirty-nine. Somebody will count them twice.\n\nYour arm throbs with your pulse. You walk back toward the one lit door on the Row, because that is where a cut gets seen to, and because there is nowhere else.",
         "outcomeSuccessNode": "event1_eve",
         "effects": {
-          "world_flags.event1_thief": "escaped"
+          "world_flags.event1_thief": "escaped",
+          "reputation.crown": 1
         }
       }
     ]
@@ -1208,14 +1227,20 @@
         "label": "Go and look for Farrant before the crowd finds him",
         "preview": "You ate his mutton. Somebody should know where he is.",
         "aftermath": "His table in the arch is on its side. The ink has run out across the stones and thirty people have walked through it, so that black footprints lead away up the Row.\n\nYou follow them. You are perhaps a minute behind. A minute turns out to be a long time.",
-        "outcomeSuccessNode": "event1_council_night"
+        "outcomeSuccessNode": "event1_council_night",
+        "effects": {
+          "npc.odo_farrant.trust": 1
+        }
       },
       {
         "id": "regime_watch_banner",
         "label": "Stay a moment, and watch the banner try to hang straight",
         "preview": "It is the only quiet thing on the Row.",
         "aftermath": "It will not. The creases hold. A boy is sent up with a wet cloth to smooth it, and is cheered, and that is the cheer the day gets.\n\nWhen you turn round, the shouting at the levy house has stopped being words. Whatever is under the arch, it has had a rope found for it while you looked at a flag.",
-        "outcomeSuccessNode": "event1_council_night"
+        "outcomeSuccessNode": "event1_council_night",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },

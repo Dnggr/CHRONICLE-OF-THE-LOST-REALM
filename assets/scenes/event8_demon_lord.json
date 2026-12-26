@@ -565,6 +565,20 @@
           "inventory_add": "The Temple Hinge",
           "run_history": "Carried Sorne's relic to the final confrontation"
         }
+      },
+      {
+        "id": "demon_relic_continue_or",
+        "label": "Ask Sorne to carry it with you, as far as the square",
+        "preview": "They kept it safe for nine hundred years. Someone should see it home.",
+        "aftermath": "@Sorne: I am not very fast.\n\nYou say that it has waited nine hundred years.\n\nYou take one end of the box, and Sorne takes the other. It weighs almost nothing. It does not need two. Sorne walks with their chin up, like a person in a procession, and you see that it is one.",
+        "outcomeSuccessNode": "event8_gathering",
+        "effects": {
+          "world_flags.demon_relic_held": true,
+          "inventory_add": "The Temple Hinge",
+          "run_history": "Carried the Temple Hinge between two, though it needed only one",
+          "npc.sorne.trust": 2,
+          "reputation.honor": 1
+        }
       }
     ]
   },
@@ -740,7 +754,7 @@
         "label": "Lift the Chronicle off the cart yourself",
         "preview": "It is lighter than it was last night.",
         "aftermath": "It should take two. It takes one. You get your arms under the black oak boards and it comes up off the cart like an empty box, and that, more than the door, more than the leaning towers, is what frightens you.\n\nYou carry a thousand years of the dead across the square, and they weigh about as much as a child.",
-        "outcomeSuccessNode": "event8_threshold",
+        "outcomeSuccessNode": "event8_shadow",
         "effects": {
           "world_flags.demon_lord": "confrontation",
           "run_history": "Led the survivors against the Demon Lord"
@@ -750,6 +764,59 @@
     "redirects": {
       "flags.rafe_answered == false && flags.rafe_taught == true": "rafe_walks"
     }
+  },
+  {
+    "sceneId": "event8_shadow",
+    "arcId": "arc8_demon_lord",
+    "illustrationId": "event8_shadow",
+    "narrative": "Halfway across, somebody is standing in your way.\n\nYou take it for one of the Legion. Then it shifts its weight, and you know that shift. You have done it at every crossroads and every sickbed for a year. It has your coat. It has your hands. The face is right too, only nobody is using it.\n\nThe door takes what is not kept. You had not thought about what it did with it afterward.\n\nEverything you ever put down and did not go back for: here it is, on its feet. The people you left at a gate. The thing you should have said. The one you always told yourself you had no choice about.\n\n@Your Own Voice: You can go back. Nobody would say anything. We have always been good at leaving.\n\nIt does not sound cruel. It sounds tired, and it sounds as if it means it.\n\nBehind you two hundred people have stopped. They can see it as well.",
+    "choices": [
+      {
+        "id": "demon_shadow_fight",
+        "label": "Put the book down, and go through it",
+        "preview": "A real fight, against somebody who knows everything you do.",
+        "battle": "own_shadow",
+        "outcomeSuccessNode": "event8_threshold",
+        "outcomeFailNode": "event8_threshold",
+        "aftermath": "It goes down the way you would, one hand out, annoyed about it.\n\nClose to, it is only a coat with weather in it. Then it is not that. But for a moment before it goes it looks at you, and there is somebody using the face after all.\n\n@Your Own Voice: Well. Go on, then.\n\nYou find that you are standing straighter. You had been carrying that for so long you had taken it for your own weight.",
+        "aftermathFailure": "You get past it. That is the best that can be said. You drop your shoulder and go by, and it lets you, and as you pass it puts out a hand and takes something, lightly, the way you would take a hair off a friend's sleeve.\n\nYou do not know what it was. You check your pockets. You check your name. It will come to you.",
+        "effects": {
+          "world_flags.demon_self": "met",
+          "health": 15,
+          "run_history": "Fought their own shadow in the Capital square, forty yards from the open door"
+        }
+      },
+      {
+        "id": "demon_shadow_own",
+        "label": "\"You're right. I did leave. I am sorry, and I am not leaving now.\"",
+        "preview": "It is hard to rob somebody who has already turned out their pockets.",
+        "requiredAttribute": "charisma",
+        "difficultyClass": 11,
+        "outcomeSuccessNode": "event8_threshold",
+        "outcomeFailNode": "event8_threshold",
+        "aftermath": "You say it out loud, in front of everyone. You say which gate, and who was at it.\n\nIt listens. It has your way of listening, with the head down.\n\n@Your Own Voice: That's all I wanted, you know. For one of us to say it.\n\nIt steps aside. As you go by it falls in behind you, in step, and when you look round there is only your shadow, long in the first light, where it ought to be.",
+        "aftermathFailure": "You get as far as _I did leave_ and your voice goes. It waits. It is very patient. The silence gets into you like cold water.\n\n@Your Own Voice: No. I thought not.\n\nIt steps aside anyway. Walking past it is the longest ten feet of your life, and you leave blood on it somehow, and you are not sure from where.",
+        "effects": {
+          "world_flags.demon_self": "owned",
+          "reputation.honor": 1,
+          "health": 10,
+          "run_history": "Told the truth to their own shadow, out loud, in front of two hundred people",
+          "run_history_fail": "Tried to tell the truth to their own shadow, and lost their voice"
+        }
+      },
+      {
+        "id": "demon_shadow_hand",
+        "label": "Hold your hand out behind you, and wait for somebody to take it",
+        "condition": "flags.demon_ally_any == true",
+        "preview": "It only knows how to stop one person.",
+        "outcomeSuccessNode": "event8_threshold",
+        "aftermath": "You do not look round. You just hold it out, like a fool, in the middle of a square, at the end of the world.\n\nSomebody takes it. Then somebody takes theirs.\n\nYou walk forward. It stands there with your face on, and its eyes go to your hand and up the arm behind it and along the line, and you see it try to find the place where you end so that it can stand in front of it.\n\nIt cannot. By the time the cart has gone through it, there is nothing in the square but people.",
+        "effects": {
+          "world_flags.demon_self": "carried",
+          "run_history": "Walked past their own shadow holding somebody's hand"
+        }
+      }
+    ]
   },
   {
     "sceneId": "event8_threshold",

@@ -179,7 +179,7 @@ void main() {
       }
       expect(changes, 1, reason: id);
     }
-    expect(Enemies.bosses, hasLength(5));
+    expect(Enemies.bosses, hasLength(8));
   });
 
   test('bleeding weakens and never kills', () {

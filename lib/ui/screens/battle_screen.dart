@@ -135,6 +135,7 @@ class _BattleScreenState extends State<BattleScreen>
                     border: c.text,
                     padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
                     child: _Bar(
+                      tight: tight,
                       name: battle.enemy.name,
                       current: _foeHp,
                       max: battle.enemyMax,
@@ -237,6 +238,7 @@ class _BattleScreenState extends State<BattleScreen>
                         ],
                         Expanded(
                           child: _Bar(
+                            tight: tight,
                             name: hero.name,
                             current: _heroHp,
                             max: hero.healthMax,
@@ -726,6 +728,10 @@ class _Bar extends StatelessWidget {
   /// Marks the middle: something changes there.
   final bool half;
   final List<(String, Color)> tags;
+
+  /// No room for a line of tags: they stand where the name was, so the
+  /// fight above keeps its height.
+  final bool tight;
   const _Bar({
     required this.name,
     required this.current,
@@ -734,21 +740,49 @@ class _Bar extends StatelessWidget {
     required this.text,
     this.half = false,
     this.tags = const [],
+    this.tight = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final fraction = (current / max).clamp(0.0, 1.0);
+    final marks = [
+      for (final (label, color) in tags)
+        PopIn(
+          key: ValueKey(label.split(' ').first),
+          from: 0.6,
+          bounce: true,
+          child: Text(label, style: Px.title(10, color)),
+        ),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           children: [
             Expanded(
-              child: Text(name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Px.title(13, text)),
+              child: Stack(
+                alignment: Alignment.centerLeft,
+                children: [
+                  // Kept for its height even when the tags cover for it.
+                  Opacity(
+                    opacity: tight && marks.isNotEmpty ? 0 : 1,
+                    child: Text(name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Px.title(13, text)),
+                  ),
+                  if (tight && marks.isNotEmpty)
+                    Positioned.fill(
+                      right: 8,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Row(spacing: 10, children: marks),
+                      ),
+                    ),
+                ],
+              ),
             ),
             Text('$current/$max', style: Px.title(12, text)),
           ],
@@ -783,22 +817,10 @@ class _Bar extends StatelessWidget {
             ],
           ),
         ),
-        if (tags.isNotEmpty)
+        if (marks.isNotEmpty && !tight)
           Padding(
             padding: const EdgeInsets.only(top: 5),
-            child: Wrap(
-              spacing: 10,
-              runSpacing: 2,
-              children: [
-                for (final (label, color) in tags)
-                  PopIn(
-                    key: ValueKey(label.split(' ').first),
-                    from: 0.6,
-                    bounce: true,
-                    child: Text(label, style: Px.title(10, color)),
-                  ),
-              ],
-            ),
+            child: Wrap(spacing: 10, runSpacing: 2, children: marks),
           ),
       ],
     );

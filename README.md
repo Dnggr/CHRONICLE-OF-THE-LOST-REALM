@@ -13,7 +13,7 @@ through the aftermath of the events they settled.
 
 ## Download
 
-**[⬇ Download the APK (v1.18.0, 72 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.18.0.apk)**
+**[⬇ Download the APK (v1.19.0, 73 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.19.0.apk)**
 
 Android 7.0 or newer. It plays offline and asks for no permissions.
 
@@ -31,7 +31,7 @@ developer. That is expected for a game that is not on the Play Store.
 own signing key, so it installs beside the old one and starts a fresh
 realm. Uninstall the old app when you are done with it.
 
-SHA-256: `6cfc3a7eb132b9ef277b3c9e7393d2e7070232f070406f1a21f91aa11ab0aeed`
+SHA-256: `6922955f908e0eff31c7117b329bd6b900f62287e06f3c3cd2808ce03a8e645d`
 
 Only the latest version is published. Older builds are not kept.
 
@@ -49,7 +49,7 @@ Only the latest version is published. Older builds are not kept.
 
 Six of the pictures in the story:
 
-![Children skipping by a well, a woman mending a barn roof, a night street, a dwarven forge, a boat in a bay, a dragon at a barn door](docs/screenshots/pictures.png)
+![A rider on a bay mare, a woman mending a barn roof, a glasshouse, a dragon on a tower, a fleet at night, paper lanterns, a barn full of candles, a dwarven forge, a burning mountain](docs/screenshots/pictures.png)
 
 They move, and so does your hero, on the road into every chapter:
 
@@ -86,6 +86,10 @@ Fifty of the people you meet:
   opens with the story so far.
 - **A first page that comes back:** late in the road somebody from your
   origin's first scene finds you, and remembers what you did there.
+- **Choices that come back:** 52 things you did along the way, small ones
+  too, are answered at the crossroads long after you forgot them.
+- **Safe to close at any moment:** the game saves after every choice and
+  keeps a spare copy in case a save is damaged.
 - **Other people's eyes:** after each great event somebody else tells
   it: a hungry child, a mother on the other side, an old dog, a dead
   soldier.

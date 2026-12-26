@@ -1532,6 +1532,11 @@ APK in the README at the end.
      another real choice (`assets/scenes/origin_prologues.json`).
   8. All pictures and faces were unpacked into memory at once. Only those a
      choice away are loaded now (`Pictures.warmUp`, `GameController.comingUp`).
+  9. On a small phone with large print, status words (bleeding, frenzied)
+     pushed the fight down to 95 pixels. They now stand in place of the name
+     there; `test/fight_room_test.dart` checks every enemy.
+- The menu opens on the night campfire (`wanderer_intro_01`): the open book
+  ran into the title.
 - Art: small things (`Bits` in `tool/blender_art.py`) on every shared set:
   faces, collars, boots, timber frames, tiles, floorboards, stone courses,
   shelves, leaves, needles, flowers, pebbles, ruts, ripples, rigging, manes,

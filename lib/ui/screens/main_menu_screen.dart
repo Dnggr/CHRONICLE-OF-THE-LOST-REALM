@@ -207,7 +207,7 @@ const _inkShadow = [Shadow(color: Px.ink, offset: Offset(2, 2))];
 /// line naming where it is.
 const _slides = [
   (
-    id: 'prologue_start',
+    id: 'wanderer_intro_01',
     weather: Weather.none,
     caption: 'Nobody sets out to be written down.'
   ),

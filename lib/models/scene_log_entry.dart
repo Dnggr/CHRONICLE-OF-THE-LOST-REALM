@@ -60,6 +60,9 @@ class SceneLogEntry {
   final String narrative;
   final String? illustrationId;
 
+  /// The picture the page opens with: its own, or one it shares.
+  String get picture => illustrationId ?? sceneId;
+
   /// The choices this entry offered, frozen at the moment it was
   /// appended (same filtering `GameController.availableChoices` would
   /// have applied at that instant). Used to render both the live

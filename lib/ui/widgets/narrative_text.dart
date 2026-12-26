@@ -6,14 +6,7 @@ import '../pictures.dart';
 import '../pixel.dart';
 import '../voices.dart';
 
-/// Renders narrative prose in a serif "book page" style, with an
-/// optional illustration dropped inline (matching the reference
-/// screenshot, where the image sits between two blocks of text).
-///
-/// [illustrationId] maps to assets/images/illustrations/<id>.png.
-/// If the asset is missing (e.g. you haven't added art yet), this
-/// widget shows a placeholder box instead of crashing - useful while
-/// you're still writing scenes before sourcing final art.
+/// Renders narrative prose in a serif "book page" style.
 ///
 /// PROBLEM (this session): scene JSON had no way to write actual
 /// back-and-forth dialogue - every line rendered as plain narration
@@ -36,7 +29,6 @@ import '../voices.dart';
 /// prefix get the dialogue treatment.
 class NarrativeText extends StatelessWidget {
   final String text;
-  final String? illustrationId;
 
   /// When a player has just selected a choice, the next story block unfolds
   /// line-by-line instead of appearing fully rendered below the scroll.
@@ -83,7 +75,6 @@ class NarrativeText extends StatelessWidget {
   const NarrativeText({
     super.key,
     required this.text,
-    this.illustrationId,
     this.animate = false,
     this.onRevealProgress,
     this.revealDuration = const Duration(milliseconds: 260),
@@ -191,29 +182,6 @@ class NarrativeText extends StatelessWidget {
           }
           return widgets;
         })(),
-        if (illustrationId != null) ...[
-          const SizedBox(height: 16),
-          // PROBLEM (UI pass, this session): every text line in a fresh
-          // block eased in via _RevealLine, but the illustration next to
-          // them just popped in at full opacity - inconsistent with the
-          // rest of the "relaxing to read" reveal. SOLUTION: reuse the
-          // same [animate] flag this widget already receives, so the
-          // image only fades in when it's part of a genuinely new block
-          // (never replays for already-read entries on rebuild).
-          animate
-              ? TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0, end: 1),
-                  duration: const Duration(milliseconds: 420),
-                  curve: Curves.easeOut,
-                  builder: (context, value, child) => Opacity(
-                    opacity: value,
-                    child: child,
-                  ),
-                  child: _Illustration(illustrationId: illustrationId!),
-                )
-              : _Illustration(illustrationId: illustrationId!),
-          const SizedBox(height: 16),
-        ],
       ],
     );
   }
@@ -590,32 +558,6 @@ class _FadeAt extends StatelessWidget {
         );
       },
       child: child,
-    );
-  }
-}
-
-class _Illustration extends StatelessWidget {
-  final String illustrationId;
-
-  const _Illustration({required this.illustrationId});
-
-  @override
-  Widget build(BuildContext context) {
-    final path = 'assets/images/illustrations/$illustrationId.png';
-    // The frame is drawn only round a picture that loaded: a picture not
-    // drawn yet shows nothing at all, never a file name or an empty box.
-    return Image.asset(
-      path,
-      fit: BoxFit.cover,
-      frameBuilder: (context, child, frame, _) => frame == null
-          ? const SizedBox.shrink()
-          : DecoratedBox(
-              decoration: BoxDecoration(
-                border: Border.all(color: Px.of(context).text, width: Px.unit),
-              ),
-              child: child,
-            ),
-      errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
     );
   }
 }

@@ -217,7 +217,7 @@ class _SceneScreenState extends State<SceneScreen>
     // embers through the Dragon's chapters, ash under the Legion.
     var air = Weather.none;
     for (final entry in controller.sceneLog.reversed) {
-      final weather = Pictures.all[entry.sceneId];
+      final weather = Pictures.all[entry.picture];
       if (weather != null) {
         air = weather;
         break;
@@ -319,7 +319,7 @@ class _SceneScreenState extends State<SceneScreen>
           isLatest: latest,
           // A scene returned to (the crossroads) shows its picture once,
           // not after every errand.
-          showPicture: before?.sceneId != entry.sceneId,
+          showPicture: before?.picture != entry.picture,
           arcTitle: arcTitle,
           onCard: (card) {
             if (_card == card) return;
@@ -550,12 +550,12 @@ class _LogEntryViewState extends State<_LogEntryView> {
               duration: const Duration(milliseconds: 620),
               child: _ViewpointCard(who: who),
             ),
-          if (Pictures.all[entry.sceneId] case final weather? when showPicture)
+          if (Pictures.all[entry.picture] case final weather? when showPicture)
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
               child: _Developing(
                 animate: animateNarrative,
-                child: PixelPicture(entry.sceneId, weather: weather),
+                child: PixelPicture(entry.picture, weather: weather),
               ),
             ),
           for (var p = 0; p < shown; p++) ...[
@@ -567,8 +567,6 @@ class _LogEntryViewState extends State<_LogEntryView> {
               final text = NarrativeText(
                 key: ValueKey('beat$p'),
                 text: beats[p],
-                illustrationId:
-                    p == beats.length - 1 ? entry.illustrationId : null,
                 animate: fresh,
                 wordPace: held ? _heldPace : 45,
                 startDelay: held ? _heldDelay : 0,

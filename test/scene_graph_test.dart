@@ -123,6 +123,14 @@ void main() {
       if (!reached.contains(id)) problems.add('$id: nothing leads here');
     }
     expect(problems, isEmpty, reason: problems.join('\n'));
+    // A page that names a picture gets it through the same door as the rest:
+    // one that is not listed was drawn as a raw sheet, both frames at once.
+    for (final s in scenes.values) {
+      final id = s['illustrationId'];
+      if (id != null) {
+        expect(Pictures.all, contains(id), reason: '${s['sceneId']}');
+      }
+    }
   });
 
   test('every picture and hero portrait has its image file', () {

@@ -1620,6 +1620,11 @@ more; use Pinterest as reference; improve the combat and the items.
 - Every sword had the same picture. `tool/item_icons.py` draws all 75.
 - The pack compares a thing with what is worn in its place.
 
+**Pages that share a picture:** a scene's `illustrationId` used to be drawn by
+other code, as the raw sheet with both frames side by side. It now goes through
+`PixelPicture` like the rest (`SceneNode.picture`), and must be listed in
+`Pictures.all`; `test/scene_graph_test.dart` checks that.
+
 **Checked and left alone:** long paragraphs (the reader already splits them).
 
 **Still open**

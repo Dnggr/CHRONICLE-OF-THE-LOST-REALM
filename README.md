@@ -13,7 +13,7 @@ through the aftermath of the events they settled.
 
 ## Download
 
-**[⬇ Download the APK (v1.19.0, 73 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.19.0.apk)**
+**[⬇ Download the APK (v1.20.0, 74 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.20.0.apk)**
 
 Android 7.0 or newer. It plays offline and asks for no permissions.
 
@@ -31,13 +31,13 @@ developer. That is expected for a game that is not on the Play Store.
 own signing key, so it installs beside the old one and starts a fresh
 realm. Uninstall the old app when you are done with it.
 
-SHA-256: `6922955f908e0eff31c7117b329bd6b900f62287e06f3c3cd2808ce03a8e645d`
+SHA-256: `e946947f664b24a24a29c3aa528fd24a40e99c28f77c51d3eca7526e0b1a2352`
 
 Only the latest version is published. Older builds are not kept.
 
 ## Screenshots
 
-![A vampire's art: a close-up, a charge and an impact frame](docs/screenshots/fight.gif)
+![Six palace guards at a door: the hero gives ground, then answers with a great art](docs/screenshots/fight.gif)
 
 | Main menu | A new hero | The story | Through their eyes |
 |---|---|---|---|
@@ -47,9 +47,13 @@ Only the latest version is published. Older builds are not kept.
 |---|---|---|---|
 | ![Choices marked as a fight, a dice check or an action](docs/screenshots/choices.png) | ![Turn-based combat](docs/screenshots/combat.png) | ![The journal, with lessons learned](docs/screenshots/journal.png) | ![Settings with eight colour themes](docs/screenshots/themes.png) |
 
-Six of the pictures in the story:
+| What you carry | The pedlar's cart |
+|---|---|
+| ![The Pack: an axe, a mail shirt and an off-hand piece, each with its own power](docs/screenshots/pack.png) | ![The pedlar improves gear and sells supplies](docs/screenshots/trade.png) |
 
-![A rider on a bay mare, a woman mending a barn roof, a glasshouse, a dragon on a tower, a fleet at night, paper lanterns, a barn full of candles, a dwarven forge, a burning mountain](docs/screenshots/pictures.png)
+Nine of the pictures in the story:
+
+![A reckoner at a well at dusk, a market square, a village feast by lamplight, a farm gate, a street at night, a palace hall, a pedlar's cart, paper lanterns, a dwarven forge](docs/screenshots/pictures.png)
 
 They move, and so does your hero, on the road into every chapter:
 
@@ -86,7 +90,7 @@ Fifty of the people you meet:
   opens with the story so far.
 - **A first page that comes back:** late in the road somebody from your
   origin's first scene finds you, and remembers what you did there.
-- **Choices that come back:** 52 things you did along the way, small ones
+- **Choices that come back:** 61 things you did along the way, small ones
   too, are answered at the crossroads long after you forgot them.
 - **Safe to close at any moment:** the game saves after every choice and
   keeps a spare copy in case a save is damaged.
@@ -103,15 +107,21 @@ Fifty of the people you meet:
   Crown, Common folk). Each person you meet also keeps their own trust
   in you, and they notice what you do.
 - **Turn-based fights you read:** each enemy shows what it is about to
-  do. Strike through a feint, guard a heavy blow to open a gap, and
-  build focus. Two points buy your origin's small art, three its great
-  one, so you choose between spending and holding on. Weapons have
-  traits, wounds bleed, and bosses change halfway.
+  do, and each move has an answer. Strike through a feint, guard a heavy
+  blow, break a set guard. Right answers in a row hit harder. Every enemy
+  has one rule of its own, and tells you what it is.
+- **Arts worth saving for:** good answers build focus. Two points buy
+  your origin's small art, three its great one. Weapons have traits,
+  wounds bleed, and bosses change halfway.
+- **Things worth carrying:** 75 items, each drawn. Mail softens the first
+  blow, an axe breaks guards, a cloak helps you run. Salve, lamp oil,
+  quicklime, a smoke-pot and bitterroot go in a satchel you can open in a
+  fight. Winning leaves spoils, and the pedlar buys, sells and improves.
 - **Fighters that move:** every hero and enemy is animated joint by
   joint, holding and wearing what is equipped, with anime-style speed
   lines, impact frames and close-ups.
-- **Pictures and faces:** 140 illustrations that live (fires breathe,
-  stars twinkle, birds cross) and more than a hundred animated
+- **Pictures and faces:** 188 illustrations that live (fires breathe,
+  stars twinkle, birds cross) and about 160 animated
   portraits whose faces change with what they say.
 - **Smooth:** the page glides, screens fade into each other, and a long
   sitting costs no more to draw than a short one. On a fast phone

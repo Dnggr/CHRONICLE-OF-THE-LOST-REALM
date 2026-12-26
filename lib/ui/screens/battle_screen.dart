@@ -120,7 +120,8 @@ class _BattleScreenState extends State<BattleScreen>
     final short = height < 700 || lineRoom < 620;
     final tight = lineRoom < 560;
     final seen = battle.log.sublist(0, min(_lines, battle.log.length));
-    final keep = tight ? 1 : 2;
+    // Half a line is worse than none: a long one has the box to itself.
+    final keep = tight || short && seen.last.length > 40 ? 1 : 2;
     final lines = seen.length > keep ? seen.sublist(seen.length - keep) : seen;
     final done = battle.over && !_busy;
     final spoils = context.select((GameController g) => g.spoils);
@@ -1029,7 +1030,7 @@ class _Lesson extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                           '${battle.enemy.quirk.label}. ${battle.enemy.quirk.rule}',
-                          style: Px.body(14, Px.oxblood,
+                          style: Px.body(14, c.text,
                               weight: FontWeight.w600, height: 1.35)),
                       const SizedBox(height: 8),
                       Text('${battle.weapon.label}. ${battle.weapon.trait}',

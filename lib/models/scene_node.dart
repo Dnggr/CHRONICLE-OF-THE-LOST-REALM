@@ -97,6 +97,9 @@ class SceneNode {
   final String? arcTitle;
   final StoryNodeType nodeType;
   final String? illustrationId;
+
+  /// The picture the page opens with: its own, or one it shares.
+  String get picture => illustrationId ?? sceneId;
   final String narrative;
   final Map<String, String> narrativeVariants;
   final List<SceneChoice> choices;

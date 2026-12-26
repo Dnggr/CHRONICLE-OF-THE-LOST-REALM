@@ -250,7 +250,7 @@ Air? _airFor(GameController c) {
   if (c.screen != AppScreen.playing) return null;
   var weather = Weather.none;
   for (final entry in c.sceneLog.reversed) {
-    final falling = Pictures.all[entry.sceneId];
+    final falling = Pictures.all[entry.picture];
     if (falling != null) {
       weather = falling;
       break;

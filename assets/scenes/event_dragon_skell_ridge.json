@@ -1116,7 +1116,7 @@
       {
         "when": "flags.dragon_karr_doubts == true",
         "after": "@Karr: Don",
-        "text": "@Karr: You asked me that at the fire. What are they telling you now, you said. I whittled that peg down to a toothpick. I knew. I think I knew before you had finished the question."
+        "text": "@Karr: You asked me at the fire. The Guild lied to you once, you said, so what are they telling you now? I whittled that peg down to a toothpick. I knew. I think I knew before you had finished the question."
       }
     ],
     "choices": [

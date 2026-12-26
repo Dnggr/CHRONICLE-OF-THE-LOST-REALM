@@ -242,7 +242,7 @@
       {
         "when": "flags.war_early_warning == true",
         "after": "The road north takes",
-        "text": "On the eighth morning the puddles have a skin on them, as thin as the skin on milk. _Until the first hard frost,_ the envoy said. You put your heel through one, and look at how many wagons there are."
+        "text": "One morning the puddles have a skin on them, as thin as the skin on milk. _Until the first hard frost,_ the envoy said. You put your heel through one, and look at how many wagons there are."
       }
     ],
     "choices": [

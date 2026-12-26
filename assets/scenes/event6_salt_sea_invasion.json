@@ -1790,7 +1790,10 @@
     "remembers": [
       {
         "when": "flags.invasion_saw_chained_dragon == true",
-        "after": "Then the carters from inland",
+        "after": [
+          "Within a week there is a line",
+          "Torvald lays a keel within"
+        ],
         "text": "The siege wagon is at the top of the beach with its chains hanging. The collar is open. Nobody will say who did it. On the wet sand there are prints as big as platters, going down to the sea, and stopping, and starting back, and going down again, as a child does with waves."
       }
     ],

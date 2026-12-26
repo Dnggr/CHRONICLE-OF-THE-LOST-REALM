@@ -97,12 +97,12 @@
     "remembers": [
       {
         "when": "flags.hendrik_dead == true",
-        "after": "Nobody has lit the big fire.",
+        "after": "Iska's doing.",
         "text": "Three taps and a pause. You have turned round before you can stop yourself. It is a stranger with a cartwheel, somebody's uncle, setting a spoke. Someone must have taught him, or taught the man who did. You stand and listen until it is finished."
       },
       {
         "when": "flags.settled_invasion == true",
-        "after": "At the far end, on an upturned",
+        "after": "Iska's doing.",
         "text": "Three women from the coast have hung a net along the wall, to keep off the draught. Every knot in it is somebody. You came to that shore after the ships had gone. They show you an empty mesh all the same, and put the twine into your hand."
       }
     ],
@@ -275,7 +275,7 @@
     "remembers": [
       {
         "when": "flags.war_fenn_saved == true",
-        "after": "The whetstone goes on.",
+        "after": "@Aldous: I find none",
         "text": "@Aldous: You carried a pikeman on your back while I carried a bedsheet. I think of it more than of any charge I was ever in. He has a daughter. She is called Turnip, at home. He assures me it is affectionate."
       },
       {
@@ -401,7 +401,7 @@
       {
         "when": "flags.dragon_pip_forgave == true",
         "after": "A tall girl in a man",
-        "text": "The boy comes round the fire and pats your knee, twice, with the scarred hand.\n\n@Pip: Are you still being daft about it?\n\nYou say that you are, a bit.\n\n@Pip: Well, stop it. I'm nine."
+        "text": "The boy wakes after all. He comes round the fire and pats your knee, twice, with the scarred hand.\n\n@Pip: Are you still being daft about it?\n\nYou say that you are, a bit.\n\n@Pip: Well, stop it. I'm nine."
       },
       {
         "when": "flags.dragon_tally_attended == true",

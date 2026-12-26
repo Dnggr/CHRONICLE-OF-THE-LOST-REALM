@@ -564,7 +564,7 @@
       },
       {
         "when": "flags.war_wielding_fate_known == true",
-        "after": "Iska has marked",
+        "after": "@Iska: The big one",
         "text": "One of the Corn Hall porters wears an old free-company belt. He was a horse-boy with Captain Wielding, down at the stream when it happened. You tell each other the same thing at the same moment: she went back up for the muster roll. Then neither of you can speak. Nobody else alive would have found it funny."
       },
       {
@@ -1243,7 +1243,7 @@
     "remembers": [
       {
         "when": "flags.war_fenn_dead == true",
-        "after": "@Once-Ser Aldous: You should not",
+        "after": "The same words.",
         "text": "You went up a lane once with Casswell's charge, shouting, while this man held up a roof. You have told yourself since that you could not have known. It turns its visor to you, and there is no blame in it at all. You would have liked some."
       }
     ],

@@ -90,7 +90,7 @@
     "remembers": [
       {
         "when": "flags.war_treaty_path == true",
-        "after": "@Halvern: One is the King",
+        "after": "@Halvern: Sit. No.",
         "text": "@Halvern: You are the one with the bedsheet. I had a report on it. Forty lines on the regularity of the flag, and one at the bottom to say that the war had stopped. I have kept that report. I read the bottom line."
       },
       {
@@ -140,8 +140,8 @@
     "remembers": [
       {
         "when": "flags.war_knows_fire_order == true",
-        "after": "@Ysolde: I mean the door",
-        "text": "In the north a lieutenant signed for the pitch that burned the high forests, on an order in a cousin's hand. She has very neat hands. You find that you are looking at them.\n\n@Ysolde: You have been to the war. One can always tell. Do sit."
+        "after": "@Ysolde: It is kinder that they hear",
+        "text": "In the north a lieutenant signed for the pitch that burned the high forests, on an order in a cousin's hand. She has very neat hands. You find that you are looking at them.\n\n@Ysolde: You have been to the war. One can always tell."
       },
       {
         "when": "flags.royal_childhood_answer == 'kind'",
@@ -1222,7 +1222,10 @@
     "remembers": [
       {
         "when": "flags.royal_mothers_notebook == true",
-        "after": "She bites the thread.",
+        "after": [
+          "@Elowen: Your mother said I would",
+          "@Elowen: No war."
+        ],
         "text": "There is a small notebook on the arm of her chair. You know the hand. You have the other half of it by heart.\n\n@Elowen: Your mother left me that. She wrote down what the crown costs, in columns. She was the only one of us who thought to add it up."
       }
     ],
@@ -1363,7 +1366,7 @@
     "remembers": [
       {
         "when": "flags.event5_elowen_stands == true",
-        "after": "In the gallery a dockworker",
+        "after": "@Second Voice: They always",
         "text": "At the back, where the draught comes in under the west door, a very old woman sits on a plain chair with a glove in her lap. She said that she would not stand with you. She has come down two hundred steps to sit where you can see her."
       }
     ],
@@ -1512,7 +1515,7 @@
       {
         "when": "flags.event5_corenna_knows == true",
         "after": [
-          "@Corenna: I am not angry",
+          "@Corenna: I am angry because",
           "@Corenna: My mother would not"
         ],
         "text": "@Corenna: I whistled this morning. Through my teeth, as you said that she used to. I was dreadful at it. The housekeeper went to shut the window, and I told her to leave it."

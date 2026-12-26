@@ -506,7 +506,7 @@
       {
         "when": "flags.plague_pella_count_known == true",
         "after": "Withy End has no other bell",
-        "text": "Thirteen days. She had told you nine, and asked you not to say so in front of the boy. He is standing there with the slate. He has found the small marks in the corner, among the reed-cutting. He is counting them."
+        "text": "Thirteen days. She had told you nine, and asked you not to say so in front of the boy. The slate is by his elbow. He has found the small marks in the corner, among the reed-cutting. He is counting them."
       }
     ],
     "choices": [
@@ -1347,7 +1347,7 @@
       {
         "when": "flags.plague_bettina_secret_known == true",
         "after": "The rope comes down",
-        "text": "Her hands stop on the last knot. She lifted it once, for thirty-five silver, and told you so, and asked you not to be kind. You are not kind. You hold the other end of it while she coils."
+        "text": "At the last knot her hands had stopped. She lifted it once, for thirty-five silver, and told you so, and asked you not to be kind. You were not kind. You held the other end of it while she coiled."
       }
     ],
     "choices": [

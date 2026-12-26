@@ -40,10 +40,12 @@ def steady(first, second):
     gutter; a tent that goes dark and bright again twice a second is a
     strobe."""
     a, b = (np.asarray(im, np.float32) for im in (first, second))
-    change = Image.fromarray(((b - a).mean(axis=2) + 128).clip(0, 255).astype(np.uint8))
+    # Colour by colour: held back by brightness alone, an orange tent that
+    # dims comes out grey.
+    change = Image.fromarray((b - a + 128).clip(0, 255).astype(np.uint8))
     wide = np.asarray(change.filter(ImageFilter.BoxBlur(14)), np.float32) - 128
-    held = wide * np.maximum(0, 1 - 7 / np.maximum(np.abs(wide), 1e-3))
-    return Image.fromarray((b - held[..., None]).clip(0, 255).astype(np.uint8))
+    b = b - wide * np.maximum(0, 1 - 7 / np.maximum(np.abs(wide), 1e-3))
+    return Image.fromarray(b.clip(0, 255).astype(np.uint8))
 
 
 def palette(sheet):

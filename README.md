@@ -13,7 +13,7 @@ through the aftermath of the events they settled.
 
 ## Download
 
-**[⬇ Download the APK (v1.21.0, 75 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.21.0.apk)**
+**[⬇ Download the APK (v1.22.0, 86 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.22.0.apk)**
 
 Android 7.0 or newer. It plays offline and asks for no permissions.
 
@@ -31,7 +31,7 @@ developer. That is expected for a game that is not on the Play Store.
 own signing key, so it installs beside the old one and starts a fresh
 realm. Uninstall the old app when you are done with it.
 
-SHA-256: `d3a1839b122631a3fa0125c2ce7beaa75c71ff15ad4169bfc9c1e82b57ad45a9`
+SHA-256: `a7c66e76c5f3e4c7429c296ca88410f462bdb7c2db1e0c5caeabb1d0805e56ce`
 
 Only the latest version is published. Older builds are not kept.
 

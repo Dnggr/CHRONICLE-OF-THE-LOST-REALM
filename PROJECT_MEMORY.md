@@ -1745,5 +1745,10 @@ The owner asked for the two open points of the last entry.
      (`steady` in `tool/shrink.py`). `test/living_art_test.dart` guards it.
    - Cost: about 11 MB more in the app.
 
-Open: never played on a real phone; audio not judged by ear. Not merged to
-`main` and no new APK: the owner will say when.
+Then the owner said to merge: this and the two rounds before it are on
+`main` as **v1.22.0**, with the APK in `releases/`. The last three pictures
+that strobed did so in colour, not brightness, so `steady` now holds back
+each colour on its own; none are left. The dead tap on a short page is
+fixed in this release.
+
+Open: never played on a real phone; audio not judged by ear.

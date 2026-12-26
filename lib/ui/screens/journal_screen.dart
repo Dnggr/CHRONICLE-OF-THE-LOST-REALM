@@ -8,6 +8,7 @@ import '../../data/lessons.dart';
 import '../../data/npcs.dart';
 import '../../engine/game_controller.dart';
 import '../../models/character_state.dart';
+import '../pictures.dart';
 import '../pixel.dart';
 import '../pixel_icons.dart';
 
@@ -284,6 +285,14 @@ class _Person extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (Portrait.forPerson(name) case final face?)
+            Padding(
+              padding: const EdgeInsets.only(right: 10),
+              child: Opacity(
+                opacity: dead ? 0.45 : 1,
+                child: Portrait(face, size: 40),
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.only(top: 6, right: 9),
             child: Container(

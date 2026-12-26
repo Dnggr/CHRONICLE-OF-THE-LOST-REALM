@@ -46,6 +46,18 @@
         "effects": {
           "run_history": "Followed a false rumor about Elsa to a dead end"
         }
+      },
+      {
+        "id": "wanderer_corwin_rumors_other",
+        "label": "Buy the stranger a drink, for the fright you gave her (-2 Silver)",
+        "preview": null,
+        "aftermath": "She laughs about it by the second cup. Before she goes she takes Corwin's hand, quite firmly.\n\n@Woman: If it was me, I'd want to know somebody was still looking. Even if I'd run. You tell him that.\n\nHe is right there. He has heard. He does not say anything until the next milestone.",
+        "outcomeSuccessNode": "wanderer_event_corwins_sister_02",
+        "effects": {
+          "gold": -2,
+          "npc.corwin_ashe.trust": 1,
+          "run_history": "Followed a false rumor about Elsa to a dead end"
+        }
       }
     ]
   },
@@ -95,6 +107,16 @@
         "id": "interlude_continue",
         "label": "Let the fire burn down and the night pass",
         "outcomeSuccessNode": "wanderer_event_corwins_sister_03"
+      },
+      {
+        "id": "wanderer_event_corwins_sister_02_other",
+        "label": "Sit by him, and ask nothing",
+        "preview": null,
+        "aftermath": "You sit. The fire does what fires do. An owl has a great deal to say about something, and then has not.\n\nAfter an hour or so he leans over and puts another log on, on your side.",
+        "outcomeSuccessNode": "wanderer_event_corwins_sister_03",
+        "effects": {
+          "npc.corwin_ashe.trust": 1
+        }
       }
     ]
   },
@@ -147,6 +169,16 @@
         "effects": {
           "npc.corwin_ashe.trust": 1
         }
+      },
+      {
+        "id": "corwin_river_crossed_safe_other",
+        "label": "Tell him the next river is his turn",
+        "preview": null,
+        "aftermath": "@Corwin: There's another river?\n\n@You: There's always another river.\n\nHe groans, and wrings out the other sleeve. But he is walking faster, and a mile on you catch him humming. He stops when he sees you have noticed.",
+        "outcomeSuccessNode": "corwin_fishing_village",
+        "effects": {
+          "npc.corwin_ashe.trust": 2
+        }
       }
     ]
   },
@@ -160,6 +192,17 @@
         "label": "Wring out what you can and press on",
         "outcomeSuccessNode": "corwin_fishing_village",
         "effects": {}
+      },
+      {
+        "id": "corwin_river_crossed_rough_other",
+        "label": "Make a fire, late as it is, and dry out properly",
+        "preview": null,
+        "aftermath": "You lose three hours of light, and you both know what three hours are worth to him. He sits in your blanket with his teeth knocking and does not say so.\n\n@Corwin: She'd have made me do this. She'd have been _unbearable_ about it.\n\n+3 Health",
+        "outcomeSuccessNode": "corwin_fishing_village",
+        "effects": {
+          "health": 3,
+          "npc.corwin_ashe.trust": 1
+        }
       }
     ]
   },
@@ -271,7 +314,7 @@
       {
         "id": "millhaven_innkeeper",
         "label": "Start at the inn – innkeepers know everyone eventually",
-        "aftermath": "The innkeeper is a broad, slow man who polishes the same cup the whole time you talk.\n\n@Innkeeper: Essa? Course. Bakes for half the town. Does the rye for this house. Little place by the mill, blue door.\n\nHe says it the way you'd give directions to the well. Corwin has to put a hand on the counter.",
+        "aftermath": "The innkeeper is a broad, slow man who polishes the same cup the whole time you talk.\n\n@Landlord: Essa? Course. Bakes for half the town. Does the rye for this house. Little place by the mill, blue door.\n\nHe says it the way you'd give directions to the well. Corwin has to put a hand on the counter.",
         "outcomeSuccessNode": "corwin_the_truth",
         "effects": {
           "run_history": "Asked Millhaven's innkeeper about a woman named Essa"
@@ -470,6 +513,17 @@
         "id": "reunion_earned_continue",
         "label": "Continue the road with a lighter Corwin beside you",
         "aftermath": "Corwin walks with you as far as the milestone at the edge of town. There he stops, and looks back the way you came, and you both know.\n\n@Corwin: I think I'll stay a while. Not to watch her. Just to be somewhere she knows I am.\n\nHe shakes your hand like a man who has forgotten how, and then remembers. When you look back from the rise he is still standing there, and the road is yours alone again.",
+        "outcomeSuccessNode": "prologue_roadside_camp",
+        "effects": {
+          "npc.corwin_ashe.trust": 3,
+          "run_history": "Witnessed Corwin and Elsa's reconciliation, on her terms"
+        }
+      },
+      {
+        "id": "ending_reunion_earned_other",
+        "label": "Ask him what he will do tomorrow",
+        "preview": null,
+        "aftermath": "He stops in the road. Nobody has asked him that for three years. It has always had the same answer.\n\n@Corwin: I don't know.\n\nHe says it again, a little louder, to see what it is like.\n\n@Corwin: I don't _know_. I might have a bath.",
         "outcomeSuccessNode": "prologue_roadside_camp",
         "effects": {
           "npc.corwin_ashe.trust": 3,

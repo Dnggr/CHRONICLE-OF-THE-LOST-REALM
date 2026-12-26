@@ -3304,5 +3304,1026 @@
 44
 ],
 "slug": "bess"
+},
+{
+"skin": "fair",
+"hair": "blond",
+"hairstyle": "short",
+"mood": "warm",
+"cloth": "#7A6A4A",
+"wear": "cloak",
+"bg": [
+"#4A3220",
+"#C9862E"
+],
+"name": "Hob",
+"fem": false,
+"skin_rgb": [
+232,
+183,
+150
+],
+"hair_rgb": [
+210,
+166,
+80
+],
+"slug": "hob",
+"square": true,
+"stubble": true
+},
+{
+"skin": "warm",
+"hair": "chestnut",
+"hairstyle": "wild",
+"mood": "wry",
+"cloth": "#4E7A48",
+"wear": "shirt",
+"bg": [
+"#16261A",
+"#4E7A48"
+],
+"name": "Denn",
+"fem": false,
+"skin_rgb": [
+217,
+160,
+116
+],
+"hair_rgb": [
+122,
+74,
+42
+],
+"slug": "denn",
+"age": "young",
+"freckles": true
+},
+{
+"skin": "pale",
+"hair": "white",
+"hairstyle": "long",
+"mood": "sad",
+"cloth": "#3F6B52",
+"wear": "robe",
+"bg": [
+"#1E3A34",
+"#5E9A7E"
+],
+"name": "Sael",
+"fem": true,
+"skin_rgb": [
+220,
+207,
+200
+],
+"hair_rgb": [
+221,
+216,
+208
+],
+"slug": "sael",
+"age": "old",
+"elf": true,
+"trim": "#C2BEC6"
+},
+{
+"skin": "pale",
+"hair": "crimson",
+"hairstyle": "wild",
+"mood": "wry",
+"cloth": "#8C2F39",
+"wear": "fur",
+"bg": [
+"#2A1E3C",
+"#8C4A6A"
+],
+"name": "Piebald Fool",
+"fem": false,
+"skin_rgb": [
+220,
+207,
+200
+],
+"hair_rgb": [
+184,
+40,
+58
+],
+"slug": "piebald_fool",
+"eyes": "#C9A227",
+"trim": "#C9A227",
+"lips": true
+},
+{
+"skin": "ash",
+"hair": "grey",
+"hairstyle": "hood",
+"mood": "calm",
+"cloth": "#5A5660",
+"wear": "robe",
+"bg": [
+"#3A3A40",
+"#8C8791"
+],
+"name": "Sweeper",
+"fem": false,
+"skin_rgb": [
+169,
+163,
+174
+],
+"hair_rgb": [
+154,
+150,
+160
+],
+"slug": "sweeper",
+"age": "old"
+},
+{
+"skin": "tan",
+"hair": "iron",
+"hairstyle": "short",
+"mood": "wry",
+"cloth": "#6B4A2E",
+"wear": "cloak",
+"bg": [
+"#4A3220",
+"#C9862E"
+],
+"name": "Drover",
+"fem": false,
+"skin_rgb": [
+192,
+133,
+82
+],
+"hair_rgb": [
+110,
+106,
+116
+],
+"slug": "drover",
+"beard": "short",
+"age": "old"
+},
+{
+"skin": "warm",
+"hair": "brown",
+"hairstyle": "short",
+"mood": "calm",
+"cloth": "#5B5140",
+"wear": "cloak",
+"bg": [
+"#0B0A14",
+"#2B2A4A"
+],
+"name": "Traveler",
+"fem": false,
+"skin_rgb": [
+217,
+160,
+116
+],
+"hair_rgb": [
+90,
+58,
+40
+],
+"slug": "traveler",
+"motif": "stars",
+"stubble": true
+},
+{
+"skin": "fair",
+"hair": "straw",
+"hairstyle": "short",
+"mood": "warm",
+"cloth": "#8A6238",
+"wear": "apron",
+"bg": [
+"#3A3A40",
+"#8C8791"
+],
+"name": "Dunmow",
+"fem": false,
+"skin_rgb": [
+232,
+183,
+150
+],
+"hair_rgb": [
+199,
+166,
+106
+],
+"slug": "dunmow",
+"square": true,
+"stubble": true
+},
+{
+"skin": "pale",
+"hair": "brown",
+"hairstyle": "fringe",
+"mood": "sad",
+"cloth": "#4A4C52",
+"wear": "cloak",
+"bg": [
+"#3A3A40",
+"#8C8791"
+],
+"name": "Garrow",
+"fem": false,
+"skin_rgb": [
+220,
+207,
+200
+],
+"hair_rgb": [
+90,
+58,
+40
+],
+"slug": "garrow",
+"age": "young",
+"stubble": true
+},
+{
+"skin": "tan",
+"hair": "grey",
+"hairstyle": "braid",
+"mood": "stern",
+"cloth": "#3E6A78",
+"wear": "shirt",
+"bg": [
+"#0C1C2A",
+"#3E7288"
+],
+"name": "Net-mender",
+"fem": true,
+"skin_rgb": [
+192,
+133,
+82
+],
+"hair_rgb": [
+154,
+150,
+160
+],
+"slug": "net_mender",
+"age": "old"
+},
+{
+"skin": "fair",
+"hair": "brown",
+"hairstyle": "tied",
+"mood": "sad",
+"cloth": "#6A5A78",
+"wear": "shirt",
+"bg": [
+"#0B0A14",
+"#2B2A4A"
+],
+"name": "Marn",
+"fem": true,
+"skin_rgb": [
+232,
+183,
+150
+],
+"hair_rgb": [
+90,
+58,
+40
+],
+"slug": "marn",
+"age": "old"
+},
+{
+"skin": "tan",
+"hair": "black",
+"hairstyle": "short",
+"mood": "stern",
+"cloth": "#7A4A2A",
+"wear": "cloak",
+"bg": [
+"#4A3220",
+"#C9862E"
+],
+"name": "Carrier",
+"fem": false,
+"skin_rgb": [
+192,
+133,
+82
+],
+"hair_rgb": [
+43,
+36,
+48
+],
+"slug": "carrier",
+"beard": "short",
+"square": true
+},
+{
+"skin": "fair",
+"hair": "chestnut",
+"hairstyle": "bun",
+"mood": "warm",
+"cloth": "#C9A67A",
+"wear": "apron",
+"bg": [
+"#3A1E1A",
+"#B5542E"
+],
+"name": "Baker",
+"fem": true,
+"skin_rgb": [
+232,
+183,
+150
+],
+"hair_rgb": [
+122,
+74,
+42
+],
+"slug": "baker",
+"square": true,
+"blush": true
+},
+{
+"skin": "fair",
+"hair": "brown",
+"hairstyle": "short",
+"mood": "stern",
+"cloth": "#3A5A8C",
+"wear": "armor",
+"bg": [
+"#1F2A44",
+"#5B6C8C"
+],
+"name": "Captain",
+"fem": false,
+"skin_rgb": [
+232,
+183,
+150
+],
+"hair_rgb": [
+90,
+58,
+40
+],
+"slug": "captain",
+"stubble": true,
+"trim": "#C9A227"
+},
+{
+"skin": "brown",
+"hair": "black",
+"hairstyle": "short",
+"mood": "sad",
+"cloth": "#6A6A5A",
+"wear": "shirt",
+"bg": [
+"#3A3A40",
+"#8C8791"
+],
+"name": "Ropewalker",
+"fem": false,
+"skin_rgb": [
+141,
+90,
+59
+],
+"hair_rgb": [
+43,
+36,
+48
+],
+"slug": "ropewalker",
+"stubble": true
+},
+{
+"skin": "tan",
+"hair": "iron",
+"hairstyle": "short",
+"mood": "stern",
+"cloth": "#4A2A2E",
+"wear": "armor",
+"bg": [
+"#3A3A40",
+"#8C8791"
+],
+"name": "Provost-Serjeant",
+"fem": false,
+"skin_rgb": [
+192,
+133,
+82
+],
+"hair_rgb": [
+110,
+106,
+116
+],
+"slug": "provost_serjeant",
+"square": true,
+"motif": "rain",
+"age": "old"
+},
+{
+"skin": "pale",
+"hair": "grey",
+"hairstyle": "short",
+"mood": "calm",
+"cloth": "#8C2F39",
+"wear": "robe",
+"bg": [
+"#3A1420",
+"#A63A3A"
+],
+"name": "Herald",
+"fem": false,
+"skin_rgb": [
+220,
+207,
+200
+],
+"hair_rgb": [
+154,
+150,
+160
+],
+"slug": "herald",
+"age": "old",
+"trim": "#C9A227"
+},
+{
+"skin": "warm",
+"hair": "straw",
+"hairstyle": "bun",
+"mood": "warm",
+"cloth": "#A6583A",
+"wear": "apron",
+"bg": [
+"#3A1E1A",
+"#B5542E"
+],
+"name": "Innkeeper",
+"fem": true,
+"skin_rgb": [
+217,
+160,
+116
+],
+"hair_rgb": [
+199,
+166,
+106
+],
+"slug": "innkeeper",
+"square": true,
+"blush": true,
+"age": "old"
+},
+{
+"skin": "fair",
+"hair": "brown",
+"hairstyle": "short",
+"mood": "calm",
+"cloth": "#5E4630",
+"wear": "apron",
+"bg": [
+"#3A1E1A",
+"#B5542E"
+],
+"name": "Landlord",
+"fem": false,
+"skin_rgb": [
+232,
+183,
+150
+],
+"hair_rgb": [
+90,
+58,
+40
+],
+"slug": "landlord",
+"beard": "short",
+"square": true
+},
+{
+"skin": "warm",
+"hair": "brown",
+"hairstyle": "braid",
+"mood": "calm",
+"cloth": "#6A7A9A",
+"wear": "shirt",
+"bg": [
+"#1E3A5A",
+"#7EB0C8"
+],
+"name": "Girl",
+"fem": true,
+"skin_rgb": [
+217,
+160,
+116
+],
+"hair_rgb": [
+90,
+58,
+40
+],
+"slug": "girl",
+"age": "young",
+"freckles": true
+},
+{
+"skin": "tan",
+"hair": "black",
+"hairstyle": "fringe",
+"mood": "calm",
+"cloth": "#7A6A3A",
+"wear": "shirt",
+"bg": [
+"#4A3220",
+"#C9862E"
+],
+"name": "Boy",
+"fem": false,
+"skin_rgb": [
+192,
+133,
+82
+],
+"hair_rgb": [
+43,
+36,
+48
+],
+"slug": "boy",
+"age": "young"
+},
+{
+"skin": "brown",
+"hair": "black",
+"hairstyle": "bob",
+"mood": "warm",
+"cloth": "#B58A3A",
+"wear": "shirt",
+"bg": [
+"#16261A",
+"#4E7A48"
+],
+"name": "Child",
+"fem": true,
+"skin_rgb": [
+141,
+90,
+59
+],
+"hair_rgb": [
+43,
+36,
+48
+],
+"slug": "child",
+"age": "young"
+},
+{
+"skin": "fair",
+"hair": "red",
+"hairstyle": "fringe",
+"mood": "wry",
+"cloth": "#5A6A5A",
+"wear": "apron",
+"bg": [
+"#4A3220",
+"#C9862E"
+],
+"name": "Lad",
+"fem": false,
+"skin_rgb": [
+232,
+183,
+150
+],
+"hair_rgb": [
+166,
+69,
+44
+],
+"slug": "lad",
+"age": "young",
+"freckles": true
+},
+{
+"skin": "tan",
+"hair": "white",
+"hairstyle": "hood",
+"mood": "wry",
+"cloth": "#6A3A4A",
+"wear": "cloak",
+"bg": [
+"#4A3220",
+"#C9862E"
+],
+"name": "Old Woman",
+"fem": true,
+"skin_rgb": [
+192,
+133,
+82
+],
+"hair_rgb": [
+221,
+216,
+208
+],
+"slug": "old_woman",
+"age": "old"
+},
+{
+"skin": "tan",
+"hair": "white",
+"hairstyle": "wild",
+"mood": "warm",
+"cloth": "#7A7058",
+"wear": "fur",
+"bg": [
+"#16261A",
+"#4E7A48"
+],
+"name": "Old Shearer",
+"fem": false,
+"skin_rgb": [
+192,
+133,
+82
+],
+"hair_rgb": [
+221,
+216,
+208
+],
+"slug": "old_shearer",
+"age": "old",
+"beard": "long"
+},
+{
+"skin": "warm",
+"hair": "brown",
+"hairstyle": "helm",
+"mood": "stern",
+"cloth": "#5A5C66",
+"wear": "armor",
+"bg": [
+"#1F2A44",
+"#5B6C8C"
+],
+"name": "Guard",
+"fem": false,
+"skin_rgb": [
+217,
+160,
+116
+],
+"hair_rgb": [
+90,
+58,
+40
+],
+"slug": "guard",
+"helm": "#8C8791",
+"stubble": true
+},
+{
+"skin": "pale",
+"hair": "ink",
+"hairstyle": "short",
+"mood": "calm",
+"cloth": "#2E3440",
+"wear": "robe",
+"bg": [
+"#3A3A40",
+"#8C8791"
+],
+"name": "Clerk",
+"fem": false,
+"skin_rgb": [
+220,
+207,
+200
+],
+"hair_rgb": [
+31,
+26,
+36
+],
+"slug": "clerk",
+"glasses": "#C2BEC6",
+"age": "young"
+},
+{
+"skin": "fair",
+"hair": "grey",
+"hairstyle": "short",
+"mood": "stern",
+"cloth": "#3E5A7A",
+"wear": "armor",
+"bg": [
+"#1F2A44",
+"#5B6C8C"
+],
+"name": "Sergeant",
+"fem": false,
+"skin_rgb": [
+232,
+183,
+150
+],
+"hair_rgb": [
+154,
+150,
+160
+],
+"slug": "sergeant",
+"scar": true,
+"age": "old",
+"square": true
+},
+{
+"skin": "warm",
+"hair": "brown",
+"hairstyle": "short",
+"mood": "sad",
+"cloth": "#4A3E34",
+"wear": "cloak",
+"bg": [
+"#0C1C2A",
+"#3E7288"
+],
+"name": "Tally-clerk",
+"fem": false,
+"skin_rgb": [
+217,
+160,
+116
+],
+"hair_rgb": [
+90,
+58,
+40
+],
+"slug": "tally_clerk",
+"glasses": "#F0A040"
+},
+{
+"skin": "tan",
+"hair": "brown",
+"hairstyle": "short",
+"mood": "wry",
+"cloth": "#8A6A3A",
+"wear": "cloak",
+"bg": [
+"#4A3220",
+"#C9862E"
+],
+"name": "Carter",
+"fem": false,
+"skin_rgb": [
+192,
+133,
+82
+],
+"hair_rgb": [
+90,
+58,
+40
+],
+"slug": "carter",
+"beard": "short",
+"age": "old"
+},
+{
+"skin": "deep",
+"hair": "black",
+"hairstyle": "short",
+"mood": "wry",
+"cloth": "#4A6A7A",
+"wear": "shirt",
+"bg": [
+"#3A1420",
+"#A63A3A"
+],
+"name": "Dockworker",
+"fem": false,
+"skin_rgb": [
+107,
+64,
+48
+],
+"hair_rgb": [
+43,
+36,
+48
+],
+"slug": "dockworker",
+"square": true
+},
+{
+"skin": "tan",
+"hair": "straw",
+"hairstyle": "short",
+"mood": "calm",
+"cloth": "#6A7A3A",
+"wear": "shirt",
+"bg": [
+"#4A3220",
+"#C9862E"
+],
+"name": "Farmer",
+"fem": false,
+"skin_rgb": [
+192,
+133,
+82
+],
+"hair_rgb": [
+199,
+166,
+106
+],
+"slug": "farmer",
+"age": "old",
+"stubble": true
+},
+{
+"skin": "fair",
+"hair": "straw",
+"hairstyle": "wild",
+"mood": "warm",
+"cloth": "#8A5A3A",
+"wear": "apron",
+"bg": [
+"#3A1E1A",
+"#B5542E"
+],
+"name": "Potboy",
+"fem": false,
+"skin_rgb": [
+232,
+183,
+150
+],
+"hair_rgb": [
+199,
+166,
+106
+],
+"slug": "potboy",
+"age": "young",
+"freckles": true
+},
+{
+"skin": "pale",
+"hair": "ink",
+"hairstyle": "bun",
+"mood": "stern",
+"cloth": "#2A2430",
+"wear": "robe",
+"bg": [
+"#2A1E3C",
+"#8C4A6A"
+],
+"name": "Widow",
+"fem": true,
+"skin_rgb": [
+220,
+207,
+200
+],
+"hair_rgb": [
+31,
+26,
+36
+],
+"slug": "widow",
+"age": "old",
+"trim": "#C9A227"
+},
+{
+"skin": "fair",
+"hair": "white",
+"hairstyle": "short",
+"mood": "stern",
+"cloth": "#C2B69A",
+"wear": "apron",
+"bg": [
+"#4A3220",
+"#C9862E"
+],
+"name": "Miller",
+"fem": false,
+"skin_rgb": [
+232,
+183,
+150
+],
+"hair_rgb": [
+221,
+216,
+208
+],
+"slug": "miller",
+"square": true,
+"age": "old"
+},
+{
+"skin": "warm",
+"hair": "ink",
+"hairstyle": "fringe",
+"mood": "sad",
+"cloth": "#5A3A5E",
+"wear": "robe",
+"bg": [
+"#0B0A14",
+"#2B2A4A"
+],
+"name": "Apprentice",
+"fem": false,
+"skin_rgb": [
+217,
+160,
+116
+],
+"hair_rgb": [
+31,
+26,
+36
+],
+"slug": "apprentice",
+"age": "young"
+},
+{
+"skin": "brown",
+"hair": "grey",
+"hairstyle": "bun",
+"mood": "warm",
+"cloth": "#7A4A3A",
+"wear": "apron",
+"bg": [
+"#3A1E1A",
+"#B5542E"
+],
+"name": "Mother Hask",
+"fem": true,
+"skin_rgb": [
+141,
+90,
+59
+],
+"hair_rgb": [
+154,
+150,
+160
+],
+"slug": "mother_hask",
+"age": "old",
+"square": true
+},
+{
+"skin": "fair",
+"hair": "chestnut",
+"hairstyle": "short",
+"mood": "sad",
+"cloth": "#3E5A4A",
+"wear": "fur",
+"bg": [
+"#3A3A40",
+"#8C8791"
+],
+"name": "Pryce",
+"fem": false,
+"skin_rgb": [
+232,
+183,
+150
+],
+"hair_rgb": [
+122,
+74,
+42
+],
+"slug": "pryce",
+"trim": "#C9A227",
+"beard": "short"
 }
 ]

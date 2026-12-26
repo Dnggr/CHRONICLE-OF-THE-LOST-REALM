@@ -14,7 +14,11 @@ void main() {
     final said = <String>{};
     for (final f in Directory('assets/scenes').listSync().whereType<File>()) {
       for (final s in jsonDecode(f.readAsStringSync()) as List) {
-        for (final line in (s['narrative'] as String).split('\n')) {
+        final told = [
+          s['narrative'],
+          for (final c in s['choices'] as List? ?? []) c['aftermath'] ?? '',
+        ].join('\n');
+        for (final line in told.split('\n')) {
           final m = RegExp(r'^@([^:]+):\s*(.*)$').firstMatch(line.trim());
           if (m != null) {
             said.add(LiveArt.keyOf(m[1]!.trim(), m[2]!.trim()));

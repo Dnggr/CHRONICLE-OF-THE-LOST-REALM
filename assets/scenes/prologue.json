@@ -147,6 +147,18 @@
           "gold": 5,
           "reputation.commonfolk": 1
         }
+      },
+      {
+        "id": "prologue_altar_blessing_other",
+        "label": "Give one coin back, for the next one at the altar",
+        "preview": null,
+        "aftermath": "You put it on the stone, under a pebble, where the wind will not have it.\n\nThe caravan master sees you do it. He says nothing. But a little way down the road the last cart stops, and somebody gets down, and walks back, and when they have gone there are two coins under the pebble.",
+        "outcomeSuccessNode": "prologue_ruin_visit",
+        "effects": {
+          "gold": 4,
+          "reputation.commonfolk": 2,
+          "world_flags.altar_coin": true
+        }
       }
     ]
   },
@@ -431,6 +443,16 @@
         "effects": {
           "npc.old_hendrik.trust": 2
         }
+      },
+      {
+        "id": "prologue_hendrik_wheel_fixed_other",
+        "label": "Ask why he never mended it himself",
+        "preview": null,
+        "aftermath": "@Hendrik: Because my wife tied that knot.\n\nHe says it quite easily. He is still looking at the wheel.\n\n@Hendrik: Two winters. I thought, when it goes, it goes. And then you come along and do it _properly_. No, no. Don't look like that. It wanted doing. I wanted telling.",
+        "outcomeSuccessNode": "prologue_hendrik_story",
+        "effects": {
+          "npc.old_hendrik.trust": 3
+        }
       }
     ]
   },
@@ -445,6 +467,16 @@
         "outcomeSuccessNode": "prologue_hendrik_story",
         "effects": {
           "npc.old_hendrik.trust": 1
+        }
+      },
+      {
+        "id": "prologue_hendrik_wheel_failed_other",
+        "label": "Laugh at yourself before he has to",
+        "preview": null,
+        "aftermath": "@You: In my defence, it was already round.\n\nHe makes a noise into his tea. Then he makes it again. He has to put the cup down.\n\n@Hendrik: Oh, that hurts. I've not used that in a while. Sit. Sit down. I'll cut the good cheese.",
+        "outcomeSuccessNode": "prologue_hendrik_story",
+        "effects": {
+          "npc.old_hendrik.trust": 2
         }
       }
     ]

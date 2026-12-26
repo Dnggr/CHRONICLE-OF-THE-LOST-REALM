@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../engine/game_controller.dart';
 import '../pictures.dart';
 import '../pixel.dart';
 import '../voices.dart';
@@ -398,7 +400,10 @@ class _DialogueLine extends StatelessWidget {
   Widget build(BuildContext context) {
     // Sum of code units, not hashCode: it must be the same on every run.
     final plate = plateOf(speaker);
-    final face = Portrait.forSpeaker(speaker);
+    // The hero answers with the face they were made with.
+    final face = speaker == 'You'
+        ? context.read<GameController?>()?.character?.portraitId
+        : Portrait.forSpeaker(speaker);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 7),
       child: Row(

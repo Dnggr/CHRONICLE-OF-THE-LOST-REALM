@@ -92,6 +92,17 @@
         "effects": {
           "npc.denn_halloway.trust": 2
         }
+      },
+      {
+        "id": "wanderer_denn_race_won_other",
+        "label": "Call it a tie, and let him keep his record",
+        "preview": null,
+        "aftermath": "@You: I'd say that was a tie.\n\nHe stops laughing. He looks at the well, and the clear yard of dust between where you stopped and where he did.\n\n@Denn: It was not a tie.\n\n@You: It was very close to one.\n\n@Denn: You're a terrible liar. All right. It was a tie. If anyone asks, it was _raining_.",
+        "outcomeSuccessNode": "wanderer_intro_03",
+        "effects": {
+          "npc.denn_halloway.trust": 3,
+          "world_flags.denn_tie": true
+        }
       }
     ]
   },
@@ -107,6 +118,16 @@
         "outcomeSuccessNode": "wanderer_intro_03",
         "effects": {
           "npc.denn_halloway.trust": 1
+        }
+      },
+      {
+        "id": "wanderer_denn_race_lost_other",
+        "label": "Ask him to show you how he starts so fast",
+        "preview": null,
+        "aftermath": "He shows you. It is all in the back foot. He makes you do it nine times, in the road, in front of a cow.\n\n@Denn: There! Did you feel that? You left before you decided to. That's the whole secret. Don't tell the cow.",
+        "outcomeSuccessNode": "wanderer_intro_03",
+        "effects": {
+          "npc.denn_halloway.trust": 2
         }
       }
     ]
@@ -137,6 +158,16 @@
         "label": "Continue toward the village at your own pace",
         "outcomeSuccessNode": "wanderer_intro_03",
         "effects": {}
+      },
+      {
+        "id": "wanderer_denn_ignored_other",
+        "label": "Call after him that you would have lost anyway",
+        "preview": null,
+        "aftermath": "It takes him a moment. Then, from far down the road, very small:\n\n@Denn: I KNOW!\n\nBut he is running differently now. You can see it from here. He runs like somebody who has been answered.",
+        "outcomeSuccessNode": "wanderer_intro_03",
+        "effects": {
+          "npc.denn_halloway.trust": 1
+        }
       }
     ]
   },
@@ -180,6 +211,18 @@
         "effects": {
           "world_flags.harvest_cause_known": true
         }
+      },
+      {
+        "id": "wanderer_field_read_success_other",
+        "label": "Go over and tell him what you saw. He may not want to hear it",
+        "preview": null,
+        "aftermath": "You tell him. Tired ground. One field in three left empty, a full year, and it would come back.\n\n@Farmer: And what do we eat, off the empty one?\n\nYou do not have an answer to that. He nods, as if you had given him one.\n\n@Farmer: My father used to say it, about the resting. I thought he was only lazy. Well. Now I'll have to be sorry about that as well.",
+        "outcomeSuccessNode": "wanderer_intro_04",
+        "effects": {
+          "world_flags.harvest_cause_known": true,
+          "world_flags.farmer_told_rest": true,
+          "reputation.commonfolk": 1
+        }
       }
     ]
   },
@@ -193,6 +236,16 @@
         "label": "Wipe your hands and continue toward the village",
         "outcomeSuccessNode": "wanderer_intro_04",
         "effects": {}
+      },
+      {
+        "id": "wanderer_field_read_fail_other",
+        "label": "Ask him what the dirt has told him",
+        "preview": null,
+        "aftermath": "@Farmer: Me? Nobody's asked me.\n\nHe thinks about it for some time. He is not used to the question.\n\n@Farmer: It says it's tired. I told my wife that and she said, well, it can get in the queue.\n\nIt is the most he has laughed in weeks. You can tell, because it seems to hurt.",
+        "outcomeSuccessNode": "wanderer_intro_04",
+        "effects": {
+          "world_flags.harvest_cause_known": true
+        }
       }
     ]
   },
@@ -319,6 +372,19 @@
           "npc.old_ferrick.trust": 1,
           "world_flags.met_ferrick": true
         }
+      },
+      {
+        "id": "wanderer_ferrick_bought_other",
+        "label": "Ask him what he would never sell",
+        "preview": null,
+        "aftermath": "He looks at you as if you had asked to see his teeth. Then he reaches under the seat of the cart and takes out a child's shoe. One. The buckle is polished.\n\n@Ferrick: Not for any money. And don't you ask me, because I'll make something up.\n\nHe puts it back. He gives you the whetstone, and one silver of your five, and will not say what for.",
+        "outcomeSuccessNode": "wanderer_intro_07",
+        "effects": {
+          "inventory_add": "Traveler's Whetstone",
+          "npc.old_ferrick.trust": 2,
+          "gold": 1,
+          "world_flags.met_ferrick": true
+        }
       }
     ]
   },
@@ -338,6 +404,20 @@
           "run_history": "Was robbed by Old Ferrick after trusting him with your coin",
           "world_flags.met_ferrick": true
         }
+      },
+      {
+        "id": "wanderer_ferrick_betrayed_other",
+        "label": "Laugh. It was a very good trick",
+        "preview": null,
+        "aftermath": "You sit down on the step of the empty cart and laugh until the goat moves away from you.\n\n@Boy: You're not angry?\n\n@You: I gave a stranger my purse to hold because he had a nice face.\n\n@Boy: He has, though, hasn't he?\n\nThe boy has half an onion. He gives you some of it. It is the most expensive onion of your life, and not the worst.",
+        "outcomeSuccessNode": "wanderer_intro_07",
+        "effects": {
+          "gold": -15,
+          "health": 2,
+          "npc.old_ferrick.trust": -1,
+          "run_history": "Was robbed by Old Ferrick, and laughed about it",
+          "world_flags.met_ferrick": true
+        }
       }
     ]
   },
@@ -352,6 +432,18 @@
         "outcomeSuccessNode": "wanderer_intro_07",
         "effects": {
           "run_history": "Declined to trade with Old Ferrick",
+          "world_flags.met_ferrick": true
+        }
+      },
+      {
+        "id": "wanderer_ferrick_declined_other",
+        "label": "Give him a hand with the cart before you go",
+        "preview": null,
+        "aftermath": "The back wheel is in a rut. He was not going to mention it. You put your shoulder to the board, and it comes free with a noise like a boot out of a bog.\n\n@Ferrick: Now why'd you do that? You've not even bought anything.\n\nHe looks almost cross. He is still working it out when you turn the corner.",
+        "outcomeSuccessNode": "wanderer_intro_07",
+        "effects": {
+          "npc.old_ferrick.trust": 2,
+          "run_history": "Helped Old Ferrick and bought nothing",
           "world_flags.met_ferrick": true
         }
       }
@@ -498,6 +590,17 @@
         "effects": {
           "world_flags.paid_toll": true
         }
+      },
+      {
+        "id": "wanderer_toll_paid_other",
+        "label": "Ask him to write you a receipt",
+        "preview": null,
+        "aftermath": "Nobody has ever asked him. He is delighted. He has paper. He has a _seal_.\n\n@Tollkeeper: \"Received of a traveller, ten silver, for the use of a road.\" Whose road, it doesn't say. I notice you noticed that.\n\nHe blows on the ink, and hands it over with both hands, like a man giving away a kitten.",
+        "outcomeSuccessNode": "wanderer_intro_10",
+        "effects": {
+          "world_flags.paid_toll": true,
+          "world_flags.toll_receipt": true
+        }
       }
     ]
   },
@@ -513,6 +616,18 @@
         "effects": {
           "reputation.honor": 1,
           "world_flags.passed_toll_free": true
+        }
+      },
+      {
+        "id": "wanderer_toll_talked_other",
+        "label": "Ask who he was, before he was this",
+        "preview": null,
+        "aftermath": "The smile stays where it is, but he goes away from behind it for a moment.\n\n@Tollkeeper: A schoolmaster. There! Isn't that funny? Everyone laughs at that one.\n\nYou do not laugh. He takes a great interest in the end of his glove.\n\n@Tollkeeper: Off you go. Before I set you some sums.",
+        "outcomeSuccessNode": "wanderer_intro_10",
+        "effects": {
+          "reputation.honor": 1,
+          "world_flags.passed_toll_free": true,
+          "world_flags.toll_schoolmaster": true
         }
       }
     ]
@@ -566,6 +681,18 @@
         "effects": {
           "world_flags.passed_toll_free": true,
           "world_flags.toll_fought": true
+        }
+      },
+      {
+        "id": "wanderer_toll_forced_other",
+        "label": "Help the big man up out of the road first",
+        "preview": null,
+        "aftermath": "He takes your hand before he remembers whose it is. He is heavier than he looks, and he looks heavy.\n\n@You: Put something cold on that.\n\nHe says thank you. It gets out before he can stop it. Behind him the Tollkeeper shuts his eyes, like a man hearing a plate break in another room.",
+        "outcomeSuccessNode": "wanderer_intro_10",
+        "effects": {
+          "world_flags.passed_toll_free": true,
+          "world_flags.toll_fought": true,
+          "reputation.honor": 1
         }
       }
     ]
@@ -641,6 +768,19 @@
         "effects": {
           "world_flags.passed_toll_free": true,
           "world_flags.toll_detoured": true
+        }
+      },
+      {
+        "id": "wanderer_toll_detour_through_other",
+        "label": "Mark the track for whoever comes next",
+        "preview": null,
+        "aftermath": "You break a birch twig at the turning, and lay three stones in a row where the gorse is thinnest. It is what carters' children do. Somebody short of ten silver will look down at the right moment, and understand it.\n\nThen you walk on. You will never know who.",
+        "outcomeSuccessNode": "wanderer_intro_10",
+        "effects": {
+          "world_flags.passed_toll_free": true,
+          "world_flags.toll_detoured": true,
+          "world_flags.toll_track_marked": true,
+          "reputation.commonfolk": 1
         }
       }
     ]
@@ -765,6 +905,17 @@
           "npc.saoirse_bellwether.trust": 2,
           "world_flags.road_sense_learned": true
         }
+      },
+      {
+        "id": "wanderer_saoirse_lesson_good_other",
+        "label": "Ask her who taught it to her",
+        "preview": null,
+        "aftermath": "She pokes the fire, which did not need it.\n\n@Saoirse: Somebody who didn't see it coming.\n\nThat is all. But a while later, when you have stopped waiting for more, she says a name, quietly, to nobody. It is not a name you know. You keep it anyway.",
+        "outcomeSuccessNode": "wanderer_intro_13",
+        "effects": {
+          "npc.saoirse_bellwether.trust": 3,
+          "world_flags.road_sense_learned": true
+        }
       }
     ]
   },
@@ -780,6 +931,17 @@
         "effects": {
           "npc.saoirse_bellwether.trust": -1
         }
+      },
+      {
+        "id": "wanderer_saoirse_lesson_rushed_other",
+        "label": "Stop. Say sorry, and ask her to begin again",
+        "preview": null,
+        "aftermath": "She looks at you for long enough that you can hear the wood burning.\n\n@Saoirse: Do you know how many people have said that to me?\n\n@You: No.\n\n@Saoirse: You.\n\nShe moves over on the log. She begins again, from the beginning. She is slower this time, and so are you.",
+        "outcomeSuccessNode": "wanderer_intro_13",
+        "effects": {
+          "npc.saoirse_bellwether.trust": 1,
+          "world_flags.road_sense_learned": true
+        }
       }
     ]
   },
@@ -794,6 +956,18 @@
         "outcomeSuccessNode": "wanderer_intro_13",
         "effects": {
           "npc.saoirse_bellwether.trust": 1
+        }
+      },
+      {
+        "id": "wanderer_saoirse_lesson_partial_other",
+        "label": "Keep practising until the fire goes out (-3 Health)",
+        "preview": null,
+        "aftermath": "You stare at hedges. You stare at the dark between hedges. At some point she puts a blanket on you, without comment, as you would on a horse.\n\nNear dawn a stoat crosses the road behind you, and you know it is there before you turn round.\n\n@Saoirse: There.\n\nShe had been awake the whole time.",
+        "outcomeSuccessNode": "wanderer_intro_13",
+        "effects": {
+          "npc.saoirse_bellwether.trust": 2,
+          "world_flags.road_sense_learned": true,
+          "health": -3
         }
       }
     ]
@@ -841,6 +1015,16 @@
         "effects": {
           "world_flags.lore_sun_temple_known": true
         }
+      },
+      {
+        "id": "wanderer_lore_suntemple_other",
+        "label": "Ask him what his grandmother was afraid of",
+        "preview": null,
+        "aftermath": "@Traveler: She wasn't afraid. She was _there_. She was nine. She carried water.\n\nHe turns his cup round.\n\n@Traveler: Everyone tells it as wrath or mercy. She only ever told me about the bucket. How there was a hole in it, and she kept going back.",
+        "outcomeSuccessNode": "wanderer_intro_14",
+        "effects": {
+          "world_flags.lore_sun_temple_known": true
+        }
       }
     ]
   },
@@ -856,6 +1040,17 @@
         "effects": {
           "world_flags.lore_old_king_known": true
         }
+      },
+      {
+        "id": "wanderer_lore_king_other",
+        "label": "Say it aloud: so somebody killed him",
+        "preview": null,
+        "aftermath": "The fire seems to get louder.\n\n@Traveler: I said nothing of the kind.\n\n@Saoirse: You did, though. You've just never had anyone finish the sentence for you.\n\nHe laughs, but he looks over his shoulder first. It has been a hundred years, and he still looks over his shoulder.",
+        "outcomeSuccessNode": "wanderer_intro_14",
+        "effects": {
+          "world_flags.lore_old_king_known": true,
+          "npc.saoirse_bellwether.trust": 1
+        }
       }
     ]
   },
@@ -870,6 +1065,17 @@
         "outcomeSuccessNode": "wanderer_intro_14",
         "effects": {
           "world_flags.lore_dragon_rumor_known": true
+        }
+      },
+      {
+        "id": "wanderer_lore_monster_other",
+        "label": "Ask what the two shepherds were called",
+        "preview": null,
+        "aftermath": "There is a gap. He had not expected that one.\n\n@Traveler: I don't... Will, one of them. I think. The other had a dog.\n\nNobody says anything for a bit. It is odd how much smaller the dragon gets, and how much worse.",
+        "outcomeSuccessNode": "wanderer_intro_14",
+        "effects": {
+          "world_flags.lore_dragon_rumor_known": true,
+          "reputation.honor": 1
         }
       }
     ]
@@ -950,6 +1156,18 @@
           "world_flags.corwin_committed": true,
           "run_history": "Committed to helping Corwin Ashe search for his sister"
         }
+      },
+      {
+        "id": "wanderer_corwin_commit_other",
+        "label": "Ask him what she was like",
+        "preview": null,
+        "aftermath": "He opens his mouth to give you the description. Brown hair, about this tall. You can see him getting ready to say it.\n\n@You: No. What was she _like_?\n\nIt takes him a long time.\n\n@Corwin: She used to eat the middle out of the loaf and put it back in the crock. So it looked whole. Every week. Every week I fell for it.\n\nHe has to look at the map for a while after that.",
+        "outcomeSuccessNode": "wanderer_intro_16",
+        "effects": {
+          "npc.corwin_ashe.trust": 4,
+          "world_flags.corwin_committed": true,
+          "run_history": "Committed to helping Corwin Ashe search for his sister"
+        }
       }
     ]
   },
@@ -966,6 +1184,18 @@
           "npc.corwin_ashe.trust": 1,
           "run_history": "Declined to join Corwin Ashe's search for now"
         }
+      },
+      {
+        "id": "wanderer_corwin_decline_other",
+        "label": "Take a copy of her description to carry with you",
+        "preview": null,
+        "aftermath": "He writes it out in small square letters. He has done it often enough that his hand knows the way.\n\n@Corwin: If you ask one person a day. That's all. It's not much. It's three hundred and sixty-five people.\n\nHe has worked it out. Of course he has.",
+        "outcomeSuccessNode": "wanderer_intro_16",
+        "effects": {
+          "npc.corwin_ashe.trust": 2,
+          "world_flags.elsa_description": true,
+          "run_history": "Carried Elsa's description on your own road"
+        }
       }
     ]
   },
@@ -981,6 +1211,17 @@
         "effects": {
           "npc.corwin_ashe.trust": -2,
           "run_history": "Questioned whether Corwin Ashe's sister could still be found"
+        }
+      },
+      {
+        "id": "wanderer_corwin_skeptical_other",
+        "label": "Tell him you are sorry, and that you hope you are wrong",
+        "preview": null,
+        "aftermath": "@You: I hope I'm wrong.\n\n@Corwin: So do I. Every morning. It's how I get my boots on.\n\nHe nearly smiles. It is not forgiveness, but it is standing in the same doorway.",
+        "outcomeSuccessNode": "wanderer_intro_16",
+        "effects": {
+          "npc.corwin_ashe.trust": -1,
+          "run_history": "Questioned Corwin Ashe's search, and was sorry for it"
         }
       }
     ]

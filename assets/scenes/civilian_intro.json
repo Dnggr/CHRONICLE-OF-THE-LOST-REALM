@@ -237,6 +237,18 @@
           "world_flags.civilian_looked_back": true,
           "run_history": "Only half-managed a last look at Aldenmoor before leaving"
         }
+      },
+      {
+        "id": "civilian_gate_look_back_rushed_other",
+        "label": "Go back, only as far as the gate, and look again",
+        "preview": null,
+        "aftermath": "Your mother is still there. She has started crying, now that she thought it was safe to. She sees you see it.\n\nNeither of you calls out. She lifts her hand, and you lift yours. It is a worse goodbye than the first one, and it is the one you will keep.",
+        "outcomeSuccessNode": "civilian_intro_07",
+        "effects": {
+          "world_flags.civilian_looked_back": true,
+          "reputation.honor": 1,
+          "run_history": "Went back to the gate for one more look at Aldenmoor"
+        }
       }
     ]
   },
@@ -381,6 +393,17 @@
           "reputation.commonfolk": 1,
           "run_history": "Successfully helped a stranger corner a stubborn goat"
         }
+      },
+      {
+        "id": "civilian_farm_skill_success_other",
+        "label": "Show him the trick before you go",
+        "preview": null,
+        "aftermath": "You stand where the goat thinks the gap is. That is all it is.\n\nHe tries it. The goat looks at him, and sighs, and goes in.\n\n@Farmer: Thirty years. Thirty _years_ I've chased that animal's family round this yard.",
+        "outcomeSuccessNode": "civilian_intro_11",
+        "effects": {
+          "reputation.commonfolk": 2,
+          "run_history": "Taught a stranger how to corner a stubborn goat"
+        }
       }
     ]
   },
@@ -395,6 +418,17 @@
         "outcomeSuccessNode": "civilian_intro_11",
         "effects": {
           "run_history": "Made a farmer's goat trouble worse trying to help"
+        }
+      },
+      {
+        "id": "civilian_farm_skill_fail_other",
+        "label": "Stay an hour, and put the vegetables right",
+        "preview": null,
+        "aftermath": "You can save the leeks. The beans are past anyone. You tie up what will stand, and he comes and works beside you, and you talk about beans.\n\nThe goat watches over the gate. It looks extremely pleased.",
+        "outcomeSuccessNode": "civilian_intro_11",
+        "effects": {
+          "reputation.commonfolk": 1,
+          "run_history": "Made a farmer's goat trouble worse, and stayed to mend it"
         }
       }
     ]

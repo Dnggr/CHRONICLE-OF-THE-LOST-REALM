@@ -75,6 +75,16 @@
         "effects": {
           "npc.mira_talbot.trust": 2
         }
+      },
+      {
+        "id": "chapter1_harvest_fence_fixed_other",
+        "label": "Say nothing, and start on the next post",
+        "preview": null,
+        "aftermath": "There are four more posts. You are on the third before she speaks, and she says it to the hammer.\n\n@Mira: All right. All _right_. Put that down and I'll tell you.\n\nShe finishes the fourth one herself while she works out how to begin.",
+        "outcomeSuccessNode": "chapter1_harvest_mira_secret",
+        "effects": {
+          "npc.mira_talbot.trust": 3
+        }
       }
     ]
   },
@@ -88,6 +98,17 @@
         "label": "Sit, and ask her what's really wrong",
         "outcomeSuccessNode": "chapter1_harvest_mira_secret",
         "effects": {}
+      },
+      {
+        "id": "chapter1_harvest_fence_failed_other",
+        "label": "Pick up the pieces, and have another go",
+        "preview": null,
+        "aftermath": "It takes you until the light goes. It leans. It leans like a man listening at a door.\n\nMira comes out and looks at it with her arms folded.\n\n@Mira: That is the worst fence in this valley.\n\nShe pushes it. It does not move.\n\n@Mira: Hm. Come in, then. You'll want soup.",
+        "outcomeSuccessNode": "chapter1_harvest_mira_secret",
+        "effects": {
+          "npc.mira_talbot.trust": 1,
+          "world_flags.crooked_fence": true
+        }
       }
     ]
   },
@@ -289,6 +310,17 @@
           "world_flags.harvest_response": "elf_ward_success",
           "reputation.commonfolk": 2
         }
+      },
+      {
+        "id": "chapter1_harvest_elf_ward_success_other",
+        "label": "Teach the old woman the gesture that goes with it",
+        "preview": null,
+        "aftermath": "She has half of it already. Her grandmother did it over bread, she says, and nobody ever knew why.\n\nYou show her the other half. Her knuckles are too swollen for the last turn, so she does it with her wrist instead. The ward hums. It does not seem to mind.",
+        "outcomeSuccessNode": "chapter1_harvest_mira_check",
+        "effects": {
+          "world_flags.harvest_response": "elf_ward_success",
+          "reputation.commonfolk": 3
+        }
       }
     ]
   },
@@ -303,6 +335,18 @@
         "outcomeSuccessNode": "chapter1_harvest_mira_check",
         "effects": {
           "world_flags.harvest_response": "elf_ward_fail"
+        }
+      },
+      {
+        "id": "chapter1_harvest_elf_ward_fail_other",
+        "label": "Stay, and tell them plainly that it did not work",
+        "preview": null,
+        "aftermath": "You have watched your own people go quiet for a hundred years sooner than say this sentence.\n\n@You: I tried. It failed. I don't know enough.\n\nThe farmer who had looked away looks back.\n\n@Farmer: Well. That's more than the priest ever told us.\n\nSomebody hands you a spade.",
+        "outcomeSuccessNode": "chapter1_harvest_mira_check",
+        "effects": {
+          "world_flags.harvest_response": "elf_ward_fail",
+          "reputation.commonfolk": 1,
+          "reputation.honor": 1
         }
       }
     ]
@@ -320,6 +364,18 @@
           "world_flags.harvest_response": "dwarf_mill_success",
           "reputation.commonfolk": 2
         }
+      },
+      {
+        "id": "chapter1_harvest_dwarf_mill_success_other",
+        "label": "Show him how to do it himself, for next time",
+        "preview": null,
+        "aftermath": "He ruins two wedges and swears at both of them. The third goes in like a key.\n\n@Miller: Do that again. Slower. No. Don't. I want to.\n\nWhen you leave he is on his knees by the wheel, looking for something else that is broken. He looks ten years younger, and very dusty.",
+        "outcomeSuccessNode": "chapter1_harvest_mira_check",
+        "effects": {
+          "world_flags.harvest_response": "dwarf_mill_success",
+          "reputation.commonfolk": 2,
+          "world_flags.miller_taught": true
+        }
       }
     ]
   },
@@ -335,6 +391,18 @@
         "effects": {
           "world_flags.harvest_response": "dwarf_mill_fail",
           "reputation.commonfolk": -1
+        }
+      },
+      {
+        "id": "chapter1_harvest_dwarf_mill_fail_other",
+        "label": "Stay, and turn the hand-mill until dark (-5 Health)",
+        "preview": null,
+        "aftermath": "It is a stupid way to grind corn. It is what there is. You turn, and he feeds it, and neither of you says anything about the wheel.\n\nBy dark you have made about enough flour for two houses, and you cannot close your hands.\n\n@Miller: You needn't come tomorrow.\n\nIt is as near as he can get to the other thing.",
+        "outcomeSuccessNode": "chapter1_harvest_mira_check",
+        "effects": {
+          "world_flags.harvest_response": "dwarf_mill_fail",
+          "health": -5,
+          "reputation.honor": 1
         }
       }
     ]
@@ -352,6 +420,18 @@
           "world_flags.harvest_response": "vampire_compel_success",
           "reputation.commonfolk": 1,
           "reputation.infamy": 1
+        }
+      },
+      {
+        "id": "chapter1_harvest_vampire_compel_success_other",
+        "label": "Leave enough behind for his own winter",
+        "preview": null,
+        "aftermath": "You count out eleven sacks and have them put back. One man, five months. You do the sum twice.\n\nHe stands in the doorway, calm as milk, and watches you do it. He will never know that anyone was fair to him. You find you mind that less than you thought.",
+        "outcomeSuccessNode": "chapter1_harvest_mira_check",
+        "effects": {
+          "world_flags.harvest_response": "vampire_compel_success",
+          "reputation.commonfolk": 1,
+          "reputation.honor": 1
         }
       }
     ]
@@ -482,6 +562,16 @@
         "id": "leave_elder_for_mira",
         "label": "Find Mira Talbot",
         "outcomeSuccessNode": "chapter1_harvest_meet_mira"
+      },
+      {
+        "id": "chapter1_harvest_blight_lore_other",
+        "label": "Ask her to show you how a ward was made",
+        "preview": null,
+        "aftermath": "@Elder: I was six. I held the string.\n\nShe draws it for you in the dust with her stick, as far as she remembers. It is a circle with a piece missing. She looks at the piece that is missing for some time.\n\n@Elder: You should ask people things while they're alive. Go on. Mira Talbot. Before she shuts the door.",
+        "outcomeSuccessNode": "chapter1_harvest_meet_mira",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
       }
     ]
   }

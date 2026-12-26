@@ -214,6 +214,44 @@ class Portrait extends StatefulWidget {
     'Sella',
     'Tomas',
     'Bess',
+    'Hob',
+    'Denn',
+    'Sael',
+    'Piebald Fool',
+    'Sweeper',
+    'Drover',
+    'Traveler',
+    'Dunmow',
+    'Garrow',
+    'Net-mender',
+    'Marn',
+    'Carrier',
+    'Baker',
+    'Captain',
+    'Ropewalker',
+    'Provost-Serjeant',
+    'Herald',
+    'Innkeeper',
+    'Landlord',
+    'Girl',
+    'Boy',
+    'Child',
+    'Lad',
+    'Old Woman',
+    'Old Shearer',
+    'Guard',
+    'Clerk',
+    'Sergeant',
+    'Tally-clerk',
+    'Carter',
+    'Dockworker',
+    'Farmer',
+    'Potboy',
+    'Widow',
+    'Miller',
+    'Apprentice',
+    'Mother Hask',
+    'Pryce',
   };
 
   /// The same people under the other names the story calls them by.
@@ -222,6 +260,11 @@ class Portrait extends StatefulWidget {
     'Elder Pella': 'Pella',
     'Bailiff Reyes': 'Reyes',
     "Rafe's Letter": 'Rafe',
+    'Bailiff': 'Reyes',
+    'The woman on the roof': 'Rhosyn',
+    'The fire-witch': 'Rhosyn',
+    'Hob Dunning': 'Hob',
+    'A Carter': 'Carter',
   };
 
   static String? forSpeaker(String name) {
@@ -230,6 +273,11 @@ class Portrait extends StatefulWidget {
         ? speaker.toLowerCase().replaceAll(RegExp('[ -]'), '_')
         : null;
   }
+
+  /// The face of somebody known by their whole name: "Mira Talbot".
+  static String? forPerson(String name) =>
+      forSpeaker(name.replaceFirst('The ', '')) ??
+      name.split(' ').map(forSpeaker).whereType<String>().firstOrNull;
 
   @visibleForTesting
   static Iterable<String> get speakers => _speakers;

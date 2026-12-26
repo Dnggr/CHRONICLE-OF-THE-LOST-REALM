@@ -31,6 +31,85 @@ class Echo {
       });
 
   static const all = [
+    // ---- Small things on the way ----
+    Echo(
+        'denn_tie',
+        'A runner goes by the crossroads so fast that the inn sign '
+            'swings. He is forty yards on before he stops, and comes '
+            'back.\n\n@Denn: It\'s you! Listen. I tell everyone about it. '
+            'The tie. I tell them it was raining.\n\nHe is off again. Over '
+            'his shoulder:\n\n@Denn: They all say, who\'d call that a tie? '
+            'And I say, _exactly_.'),
+    Echo(
+        'farmer_told_rest',
+        'The carter has a message for somebody who looks like you. It '
+            'has come through four people, and he is anxious to get it '
+            'right.\n\n@Carter: "One in three is lying empty. We are '
+            'hungry. It has clover on it." Does that mean anything?\n\nYou '
+            'ask him to say the last part again.',
+        gives: {'reputation.commonfolk': 1}),
+    Echo(
+        'toll_receipt',
+        'The clerk who sits at the inn table with the parish books asks '
+            'if anyone has paper to light his pipe. You turn out your '
+            'pockets, and there it is. _Received of a traveller, ten '
+            'silver, for the use of a road._\n\nHe reads it. He reads the '
+            'seal. He goes a slow, happy pink.\n\n@Clerk: He _signed_ it? '
+            'He put his _name_ to it? Oh, may I have this? I\'ll give you '
+            'twelve.\n\n+12 Silver',
+        gives: {'gold': 12}),
+    Echo(
+        'toll_schoolmaster',
+        'Somebody has been teaching the inn children sums. They are '
+            'chalked all along the wall of the yard, in a very beautiful '
+            'hand. _If a road costs ten silver, and nobody owns the road, '
+            'how much is owed?_\n\nUnderneath, in wobbling letters, a child '
+            'has written the answer. It is a round, fat nothing. Beside it '
+            'somebody has put a tick.'),
+    Echo(
+        'toll_track_marked',
+        'A woman with a baby on her back and a goat on a string stops '
+            'you at the well, because of your boots.\n\n@Woman: Was it you '
+            'did the stones? Three in a row? The man at the ford said, look '
+            'for boots like that.\n\nShe had four silver, she says, and the '
+            'toll was ten. She does not say thank you. She makes you hold '
+            'the baby, which is better.',
+        gives: {'reputation.commonfolk': 1}),
+    Echo(
+        'crooked_fence',
+        'The carter is telling them about a fence, up the '
+            'valley.\n\n@Carter: Leans like a drunk! And in the big wind, '
+            'every fence on that lane went down but the one. She won\'t '
+            'have it straightened. She says it\'s _listening_.\n\nYou drink '
+            'your ale and say nothing whatever.'),
+    Echo(
+        'miller_taught',
+        'There is a new sign on the notice post. MILLS MENDED. WHEELS, '
+            'WEDGES, ANYTHING. ASK FOR THE MILLER.\n\nSomebody has asked '
+            'the innkeeper about it. He was a miller for thirty years, she '
+            'says, and never touched the works. Now nobody can get him to '
+            'come home.',
+        gives: {'reputation.commonfolk': 1}),
+    Echo(
+        'elsa_description',
+        'You ask your one person for the day. You have got into the way '
+            'of it. Brown hair, about this tall.\n\nThe old woman does not '
+            'know her. But she takes the paper, and looks at the small '
+            'square letters, and has you copy it out for her.\n\n@Old '
+            'Woman: I\'ll ask one too, then. A day. Where\'s the '
+            'harm?\n\nThat is two of you. You do the sum on the way to the '
+            'pump.',
+        gives: {'npc.corwin_ashe.trust': 1}),
+    Echo(
+        'altar_coin',
+        'The pedlars have a new story. There is an altar on the hill '
+            'road, they say, with money under a pebble, and if you are '
+            'short you take one, and if you are not you leave one. Nobody '
+            'knows who began it.\n\n@Drover: There was nine in it, when I '
+            'went by. _Nine_. And not a soul about.\n\nHe shakes his head '
+            'over it. He left one himself. He seems to be hoping somebody '
+            'will explain it to him.',
+        gives: {'reputation.commonfolk': 1}),
     // ---- Where the hero came from ----
     Echo(
         'elf_blighthistory',

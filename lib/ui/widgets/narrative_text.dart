@@ -145,7 +145,9 @@ class NarrativeText extends StatelessWidget {
                     trimmed,
                     style: Px.body(
                       15,
-                      trimmed.startsWith('+') ? Px.verdigris : Px.oxblood,
+                      trimmed.startsWith('+')
+                          ? Px.of(context).good
+                          : Px.of(context).bad,
                       weight: FontWeight.w600,
                     ),
                   ),

@@ -1705,8 +1705,8 @@ class _Consequences extends StatelessWidget {
           for (final (i, item) in items.indexed)
             () {
               final color = switch (item.tone) {
-                'good' => Px.verdigris,
-                'bad' => Px.oxblood,
+                'good' => c.good,
+                'bad' => c.bad,
                 _ => c.muted,
               };
               final tag = Container(

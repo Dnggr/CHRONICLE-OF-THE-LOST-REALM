@@ -41,6 +41,10 @@ Future<void> main() async {
       );
     });
   }
+  // A phone on its side is too short for a fight and its buttons. Large
+  // screens turn as they like.
+  await SystemChrome.setPreferredOrientations(
+      [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   await SaveManager.init();
   final prefs = SaveManager.loadSettings();
   await Audio.init(
@@ -111,10 +115,37 @@ class _ThemedApp extends StatelessWidget {
           data: mediaQuery.copyWith(
             textScaler: TextScaler.linear(settings.textScale),
           ),
-          child: child!,
+          child: _Column(child: child!),
         );
       },
       home: const _AppRoot(),
+    );
+  }
+}
+
+/// On a tablet the game keeps to a column the width of a page: a line of
+/// text across a whole tablet cannot be followed back to its start.
+class _Column extends StatelessWidget {
+  final Widget child;
+  const _Column({required this.child});
+
+  static const width = 600.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    if (media.size.width <= width + 40) return child;
+    return ColoredBox(
+      color: Color.lerp(Px.of(context).page, Px.ink, 0.35)!,
+      child: Center(
+        child: SizedBox(
+          width: width,
+          child: MediaQuery(
+            data: media.copyWith(size: Size(width, media.size.height)),
+            child: ClipRect(child: child),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -162,7 +193,19 @@ class _AppRoot extends StatelessWidget {
                 key: ValueKey('characterCreation'));
             break;
           case AppScreen.playing:
-            current = const SceneScreen(key: ValueKey('playing'));
+            // Back leads to the menu, never straight out of the app: not
+            // out of a fight either, which has its own way to run.
+            current = PopScope(
+              key: const ValueKey('playing'),
+              canPop: false,
+              onPopInvokedWithResult: (left, _) {
+                if (left || controller.battle != null) return;
+                controller.isDead
+                    ? controller.acknowledgeDeath()
+                    : controller.goToMainMenu();
+              },
+              child: const SceneScreen(),
+            );
             break;
         }
 

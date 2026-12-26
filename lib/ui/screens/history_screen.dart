@@ -172,7 +172,7 @@ class _Tally extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
-          Text(number, style: Px.title(22, Px.oxblood)),
+          Text(number, style: Px.title(22, c.bad)),
           const SizedBox(width: 6),
           Flexible(
               child: Text(label, style: Px.body(14, c.muted, height: 1.2))),
@@ -262,8 +262,7 @@ class _GraveState extends State<_Grave> {
                         '${h.outlived ? 'Died' : 'Fell'} in ${h.yearOfDeath}, '
                         'aged ${h.ageAtDeath}: '
                         '${h.causeOfDeath}',
-                        style: Px.body(
-                            14, h.outlived ? Px.verdigris : Px.oxblood,
+                        style: Px.body(14, h.outlived ? c.good : c.bad,
                             weight: FontWeight.w600, height: 1.3),
                       ),
                     ],

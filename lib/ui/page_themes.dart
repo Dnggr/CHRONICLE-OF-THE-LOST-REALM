@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 /// A page the whole game can be read on: paper, panels, ink and one
 /// accent. Every pair here is checked for contrast in
-/// test/page_theme_test.dart, so a pretty page is never a hard one.
+/// test/reading_test.dart, so a pretty page is never a hard one.
 class PageTheme extends ThemeExtension<PageTheme> {
   final String id;
   final String name;
@@ -17,6 +17,11 @@ class PageTheme extends ThemeExtension<PageTheme> {
 
   /// Markers, icons and chosen things.
   final Color accent;
+
+  /// For words that say a thing went well or badly. One green and one red
+  /// were used on every page, and sank into the dark ones.
+  Color get good => dark ? const Color(0xFF8FCBB4) : const Color(0xFF23594B);
+  Color get bad => dark ? const Color(0xFFF08A7E) : const Color(0xFF8A2631);
 
   const PageTheme(
     this.id,

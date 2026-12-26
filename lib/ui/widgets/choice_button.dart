@@ -109,7 +109,7 @@ class ChoiceButton extends StatelessWidget {
     final mark = locked
         ? c.muted
         : kind.danger
-            ? Px.oxblood
+            ? c.bad
             : c.accent;
 
     final tags = <Widget>[
@@ -173,7 +173,7 @@ class ChoiceButton extends StatelessWidget {
                   : locked
                       ? c.muted.withValues(alpha: 0.5)
                       : kind.danger
-                          ? Px.oxblood
+                          ? c.bad
                           : c.text,
               padding: EdgeInsets.symmetric(
                   horizontal: 11, vertical: quiet ? 9 : 12),

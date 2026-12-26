@@ -110,6 +110,10 @@ class GameController extends ChangeNotifier {
   void _loadCurrentScene() {
     final activeCharacter = character;
     if (activeCharacter == null) return;
+    // A save from an older version can stand in a scene since taken out.
+    if (!sceneRepository.hasScene(activeCharacter.currentSceneId)) {
+      activeCharacter.currentSceneId = 'road_crossroads';
+    }
     currentScene = sceneRepository.getScene(activeCharacter.currentSceneId);
     // A scene may hand the hero on before it is shown: a great event an
     // earlier hero settled opens on its aftermath instead. Bounded, so a
@@ -511,8 +515,7 @@ class GameController extends ChangeNotifier {
       // never waits extra; a fast one still shows the confirm state
       // long enough to register.
       await Future.wait([
-        _collect(activeCharacter),
-        SaveManager.saveRun(activeCharacter),
+        _save(activeCharacter),
         minFeedback,
       ]);
 
@@ -605,6 +608,16 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The hero and the world they are changing, together. The world used to
+  /// be saved only when something new was found or somebody died: close the
+  /// app in between and who was spared, loved or betrayed was forgotten,
+  /// while the hero stood where those choices had brought them.
+  Future<void> _save(CharacterState hero) async {
+    world.collected.addAll(hero.inventory);
+    await SaveManager.saveWorld(world);
+    await SaveManager.saveRun(hero);
+  }
+
   /// Remembers what this hero holds in the collection that outlives them.
   Future<void> _collect(CharacterState hero) async {
     if (world.collected.containsAll(hero.inventory)) return;
@@ -648,8 +661,7 @@ class GameController extends ChangeNotifier {
         ? choice.outcomeSuccessNode
         : (choice.outcomeFailNode ?? choice.outcomeSuccessNode);
     _loadCurrentScene();
-    await _collect(activeCharacter);
-    await SaveManager.saveRun(activeCharacter);
+    await _save(activeCharacter);
     _appendCurrentSceneToLog();
     notifyListeners();
   }

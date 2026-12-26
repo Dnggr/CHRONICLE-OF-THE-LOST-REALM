@@ -203,78 +203,87 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
     final last = _step == _steps.length - 1;
     final canGo = _step > 0 || _archetype != null;
 
-    return Scaffold(
-      backgroundColor: c.page,
-      body: SafeArea(
-        child: Column(
-          children: [
-            _Header(
-              step: _step,
-              onBack:
-                  _step == 0 ? controller.goToMainMenu : () => _go(_step - 1),
-              onJump: (i) {
-                if (i < _step || _archetype != null) _go(i);
-              },
-            ),
-            // Stays put, so each kit is seen on them as it is picked.
-            if (_step == 2)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
-                child: _standing(c, height: 124),
-              ),
-            Expanded(
-              child: ListView(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                children: switch (_step) {
-                  0 => _originStep(c),
-                  1 => _whoStep(c),
-                  2 => _pastStep(c),
-                  _ => _strengthStep(c),
+    return PopScope(
+      // Back goes back a step. It used to close the app, hero and all.
+      canPop: false,
+      onPopInvokedWithResult: (left, _) {
+        if (left) return;
+        _step == 0 ? controller.goToMainMenu() : _go(_step - 1);
+      },
+      child: Scaffold(
+        backgroundColor: c.page,
+        body: SafeArea(
+          child: Column(
+            children: [
+              _Header(
+                step: _step,
+                onBack:
+                    _step == 0 ? controller.goToMainMenu : () => _go(_step - 1),
+                onJump: (i) {
+                  if (i < _step || _archetype != null) _go(i);
                 },
               ),
-            ),
-            Container(
-              decoration: BoxDecoration(
-                color: c.panel,
-                border: Border(top: BorderSide(color: c.text, width: Px.unit)),
+              // Stays put, so each kit is seen on them as it is picked.
+              if (_step == 2)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+                  child: _standing(c, height: 124),
+                ),
+              Expanded(
+                child: ListView(
+                  controller: _scroll,
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  children: switch (_step) {
+                    0 => _originStep(c),
+                    1 => _whoStep(c),
+                    2 => _pastStep(c),
+                    _ => _strengthStep(c),
+                  },
+                ),
               ),
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      _archetype == null
-                          ? 'Choose where you come from.'
-                          : _summary(),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: Px.body(13, c.muted, height: 1.3),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Opacity(
-                    opacity: canGo ? 1 : 0.4,
-                    child: PxButton(
-                      onTap: !canGo
-                          ? null
-                          : last
-                              ? () => _begin(controller)
-                              : () => _go(_step + 1),
-                      fill: last ? Px.gold : c.page,
-                      border: c.text,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 18, vertical: 12),
+              Container(
+                decoration: BoxDecoration(
+                  color: c.panel,
+                  border:
+                      Border(top: BorderSide(color: c.text, width: Px.unit)),
+                ),
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+                child: Row(
+                  children: [
+                    Expanded(
                       child: Text(
-                        last ? 'BEGIN' : 'NEXT',
-                        style: Px.title(14, last ? Px.ink : c.text),
+                        _archetype == null
+                            ? 'Choose where you come from.'
+                            : _summary(),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Px.body(13, c.muted, height: 1.3),
                       ),
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 12),
+                    Opacity(
+                      opacity: canGo ? 1 : 0.4,
+                      child: PxButton(
+                        onTap: !canGo
+                            ? null
+                            : last
+                                ? () => _begin(controller)
+                                : () => _go(_step + 1),
+                        fill: last ? Px.gold : c.page,
+                        border: c.text,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 18, vertical: 12),
+                        child: Text(
+                          last ? 'BEGIN' : 'NEXT',
+                          style: Px.title(14, last ? Px.ink : c.text),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -446,8 +455,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                   ),
                   const SizedBox(width: 12),
                   Text('$_left',
-                      style:
-                          Px.title(16, _left == 0 ? Px.verdigris : Px.oxblood)),
+                      style: Px.title(16, _left == 0 ? c.good : c.bad)),
                   const SizedBox(width: 8),
                 ],
               ),
@@ -483,9 +491,9 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                     style: Px.title(
                         17,
                         bonus > 0
-                            ? Px.verdigris
+                            ? c.good
                             : bonus < 0
-                                ? Px.oxblood
+                                ? c.bad
                                 : c.text)),
                 Text(
                   'roll ${mod >= 0 ? '+' : ''}$mod',
@@ -674,13 +682,8 @@ class _Pick extends StatelessWidget {
                     if (detail.isNotEmpty) ...[
                       const SizedBox(height: 4),
                       Text(detail,
-                          style: Px.body(
-                              13,
-                              c.page.computeLuminance() < 0.3
-                                  ? const Color(0xFF8FCBB4)
-                                  : Px.verdigris,
-                              weight: FontWeight.w600,
-                              height: 1.3)),
+                          style: Px.body(13, c.good,
+                              weight: FontWeight.w600, height: 1.3)),
                     ],
                     if (more != null) ...[
                       const SizedBox(height: 6),

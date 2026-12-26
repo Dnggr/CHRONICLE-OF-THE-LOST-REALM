@@ -138,12 +138,12 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 8),
           PxBox(
             fill: c.panel,
-            border: Px.oxblood,
+            border: c.bad,
             padding: const EdgeInsets.all(14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('FORGET EVERYTHING', style: Px.title(13, Px.oxblood)),
+                Text('FORGET EVERYTHING', style: Px.title(13, c.bad)),
                 const SizedBox(height: 6),
                 Text(
                   'Erases the hero on the road now and every fallen hero in '
@@ -236,7 +236,7 @@ class _ResetDialogState extends State<_ResetDialog> {
         TextButton(
           onPressed: ready ? () => Navigator.of(context).pop(true) : null,
           child: Text('Erase everything',
-              style: Px.body(15, ready ? Px.oxblood : c.muted,
+              style: Px.body(15, ready ? c.bad : c.muted,
                   weight: FontWeight.w700)),
         ),
       ],

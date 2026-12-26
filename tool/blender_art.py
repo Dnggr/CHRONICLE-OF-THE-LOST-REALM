@@ -20,12 +20,13 @@ def reset(seed):
     s = bpy.context.scene
     s.render.engine = 'CYCLES'
     s.cycles.device = 'CPU'
-    # A picture shrunk to 160x90 (SKY=1) has no use for fine grain.
+    # A picture shrunk to 240x135 (SKY=1) has no use for fine grain.
     s.cycles.samples = 24 if KEEP_SKY else 64
+    s.render.threads_mode = 'AUTO'
     s.cycles.use_denoising = True
     s.render.resolution_x, s.render.resolution_y = (480, 270) if KEEP_SKY else (768, 432)
     # The sky is painted afterwards by tool/pixelate.py: render it clear.
-    # SKY=1 keeps it, for the 160x90 pictures made the earlier way
+    # SKY=1 keeps it, for the 240x135 pictures that ship
     # (straight shrink, no painted sky) so new ones match the old.
     s.render.film_transparent = not __import__('os').environ.get('SKY')
     INFO.clear()
@@ -149,6 +150,7 @@ def ground(mats, size=90, bumps=0.35):
                   + random.uniform(-0.04, 0.04))
     o.data.materials.append(mats[0])
     bpy.ops.object.shade_smooth()
+    litter(paint_of(mats[0]), bumps, size)
     return o
 
 
@@ -316,6 +318,15 @@ def tree(x, y, h, bark, leaf, r=None):
             rotation=(math.sin(a) * 1.0, -math.cos(a) * 1.0, 0))
         bpy.context.object.data.materials.append(random.choice(bark))
     foliage((x, y, h * 0.82), (r * 0.5, r * 0.5, r * 0.3), 16, r * 0.55, leaf)
+    if y < FAR:
+        leaves((x, y - r * 0.2, h * 0.84), (r * 1.15, r * 1.1, r * 0.8), 420, [paint_of(m) for m in leaf], size=max(0.1, h * 0.018))
+        b = Bits('roots', x, y)
+        c = paint_of(bark[0])
+        for k in range(5):
+            b.block((x + (k - 2) * h * 0.028, y - h * 0.03, h * 0.05), (h * 0.02, h * 0.05, h * 0.12), tone(c, 1.3), rot=(0.4, (k - 2) * -0.35, 0))
+        for k in range(9):
+            b.block((x + b.r.uniform(-0.03, 0.03) * h, y - h * 0.042, h * (0.12 + k * 0.05)), (h * 0.007, h * 0.01, h * 0.05), tone(c, b.r.choice((0.5, 1.6))))
+        b.done()
 
 
 def pine(x, y, h, bark, leaf):
@@ -325,6 +336,21 @@ def pine(x, y, h, bark, leaf):
             vertices=9, radius1=h * (0.24 - i * 0.04), radius2=0, depth=h * 0.3,
             location=(x, y, h * (0.3 + i * 0.15)), rotation=(0, 0, random.uniform(0, 3)))
         bpy.context.object.data.materials.append(random.choice(leaf))
+    if y < FAR:
+        b = Bits('needles', x, y)
+        c = paint_of(leaf[0])
+        for i in range(5):
+            w, low = h * (0.25 - i * 0.04), h * (0.15 + i * 0.15)
+            for k in range(3):  # three skirts to a tier
+                q = w * (1 - k * 0.3)
+                for j in range(11):
+                    a = (j / 10 - 0.5) * 3.0
+                    px, py = x + math.sin(a) * q, y - math.cos(a) * q
+                    s = h * 0.026
+                    b.slip([(px - s, py, low + k * h * 0.085 + s), (px + s, py, low + k * h * 0.085 + s),
+                            (px * 1.0 + math.sin(a) * s, py - s * 0.6, low + k * h * 0.085 - s * 1.5)],
+                           tone(c, b.r.choice((0.6, 0.85, 1.4, 1.9))))
+        b.done()
 
 
 def hills(y, height, material, seed, width=160, bumps=5.0):
@@ -342,11 +368,22 @@ def hills(y, height, material, seed, width=160, bumps=5.0):
         if i:
             k = len(verts)
             faces.append((k - 4, k - 2, k - 1, k - 3))
+    if y <= 80:  # a wood along the nearer ridge
+        b = Bits('ridge', y, seed)
+        c = tone(paint_of(material), 0.72)
+        for _ in range(170):
+            i = b.r.randrange(n)
+            x, _, z = verts[i * 2 + 1]
+            s = height * b.r.uniform(0.05, 0.13)
+            z -= b.r.uniform(0, height * 0.12)
+            b.slip([(x - s * 0.4, y - 0.3, z - s * 0.4), (x + s * 0.4, y - 0.3, z - s * 0.4), (x, y - 0.3, z + s)], tone(c, b.r.uniform(0.85, 1.15)))
+        b.done()
     return mesh(verts, faces, material)
 
 
 def water(y0, y1, color, level=0.0, width=200):
     m = mat(color, rough=0.12, grain=0.35, scale=1.4)
+    ripples(y0, y1, color, level)
     return mesh([(-width / 2, y0, level), (width / 2, y0, level),
                  (width / 2, y1, level), (-width / 2, y1, level)], [(0, 1, 2, 3)], m)
 
@@ -383,7 +420,8 @@ def cloud(x, y, z, size, color, emit=0.0):
 
 
 def window(x, y, z, w=0.35, h=0.5, glow=10, color=(1.0, 0.7, 0.3)):
-    box((x, y, z), (w, 0.08, h), [mat(color, emit=9)], bevel=0)
+    box((x, y, z), (w, 0.08, h), [mat(color, emit=1.7)], bevel=0)
+    panes(x, y - 0.04, z, w, h)
     if glow:
         lamp((x, y - 0.5, z), color, glow)
 
@@ -396,8 +434,15 @@ def house(x, y, w, d, h, walls, roof, lit=True, chimney=True):
          (x - w / 2 - e, y, h + w * 0.42), (x + w / 2 + e, y, h + w * 0.42)]
     mesh(v, [(0, 1, 5, 4), (2, 3, 4, 5), (0, 4, 3), (1, 2, 5)], random.choice(roof))
     box((x - w * 0.18, y - d / 2 - 0.03, h * 0.38), (0.6, 0.1, h * 0.76), roof, bevel=0)  # door
+    facade(x, y, 0, w, d, h, w * 0.42, e, paint_of(walls[0]), paint_of(roof[0]))
     if chimney:
         box((x + w * 0.28, y, h + w * 0.3), (0.5, 0.5, 1.4), walls)
+        b = Bits('chimney', x, y)
+        b.block((x + w * 0.28, y, h + w * 0.3 + 0.7), (0.66, 0.66, 0.12), (0.3, 0.27, 0.27))
+        for k in range(8):
+            b.block((x + w * 0.28 + (-0.12 if k % 2 else 0.12), y - 0.26, h + w * 0.3 - 0.55 + k * 0.16), (0.2, 0.03, 0.1),
+                    tone((0.42, 0.3, 0.27), b.r.uniform(0.7, 1.3)))
+        b.done()
     if lit:
         window(x + w * 0.2, y - d / 2 - 0.04, h * 0.55)
 
@@ -452,6 +497,7 @@ def body(x, y, h, cloth, back=False, hair=None, skirt=False, hood=False, cloak=F
     hair or a hood. [back] turns them away from the camera."""
     m, low = mat(cloth), mat(tuple(c * 0.5 for c in cloth))
     skin = mat(skin or random.choice(SKINS))
+    locks = hair
     for dx in (-0.075, 0.075):
         box((x + dx * h, y, z + h * 0.21), (h * 0.1, h * 0.11, h * 0.42), [low], bevel=0)
     if skirt:
@@ -466,8 +512,10 @@ def body(x, y, h, cloth, back=False, hair=None, skirt=False, hood=False, cloak=F
         ball((x, y + (-0.02 if back else 0.03) * h, z + h * 0.88), h * 0.135, m)
         cone((x, y + 0.03 * h, z + h * 1.0), h * 0.07, 0, h * 0.1, m)
     else:
+        locks = hair or random.choice(HAIRS)
         ball((x, y + (-0.035 if back else 0.035) * h, z + h * 0.89), h * 0.125,
-             mat(hair or random.choice(HAIRS)), scale=(1, 1, 0.85))
+             mat(locks), scale=(1, 1, 0.85))
+    dress(x, y, h, cloth, locks or cloth, skirt, hood, cloak, back, z)
     if cloak:
         cone((x, y + (-0.06 if back else 0.06) * h, z + h * 0.52), h * 0.22, h * 0.13, h * 0.5, m,
              verts=10).scale.y = 0.6
@@ -480,6 +528,13 @@ def figure(x, y, cloak, h=1.7, pack=True, staff=True, hood=None, z=0.0):
     body(x, y, h, cloak, back=True, hood=hood, cloak=hood, z=z)
     if pack:
         box((x, y - h * 0.15, z + h * 0.62), (h * 0.2, h * 0.1, h * 0.24), [mat((0.3, 0.2, 0.1))])
+        b = Bits('pack', x, y)
+        b.block((x, y - h * 0.16, z + h * 0.765), (h * 0.24, h * 0.09, h * 0.07), (0.55, 0.42, 0.28))  # bedroll
+        for k in (-0.055, 0.055):
+            b.block((x + k * h, y - h * 0.205, z + h * 0.63), (h * 0.018, h * 0.012, h * 0.26), (0.14, 0.09, 0.05))
+        b.block((x, y - h * 0.204, z + h * 0.67), (h * 0.19, h * 0.012, h * 0.02), (0.45, 0.32, 0.17))
+        b.block((x + h * 0.12, y - h * 0.17, z + h * 0.54), (h * 0.04, h * 0.04, h * 0.05), (0.75, 0.7, 0.6))  # a cup
+        b.done()
     if staff:
         bpy.ops.mesh.primitive_cylinder_add(radius=0.03, depth=h * 1.1,
                                             location=(x + h * 0.27, y, z + h * 0.55))
@@ -500,6 +555,13 @@ def sheep(x, y, wool, s=1.0, face=(0.08, 0.07, 0.07)):
     ball((x + d * 0.6 * s, y - 0.05, 0.72 * s), 0.16 * s, fm, scale=(1.3, 0.9, 0.9))
     for dx in (-0.3, 0.3):
         box((x + dx * s, y, 0.15 * s), (0.08 * s, 0.08 * s, 0.3 * s), [fm], bevel=0)
+    b = Bits('sheep', x, y)
+    for k in (-1, 1):
+        b.block((x + d * 0.52 * s, y - 0.05 + k * 0.17 * s, 0.8 * s), (0.08 * s, 0.14 * s, 0.05 * s), tone(face, 1.6))
+    b.block((x + d * 0.68 * s, y - 0.2 * s, 0.76 * s), (0.04 * s, 0.03, 0.04 * s), (0.9, 0.85, 0.6))
+    for _ in range(16):
+        b.block((x + b.r.uniform(-0.45, 0.45) * s, y - 0.4 * s, (0.55 + b.r.uniform(-0.2, 0.25)) * s), (0.1 * s, 0.05, 0.07 * s), tone(paint_of(wool[0]), b.r.choice((0.7, 0.85, 1.15))))
+    b.done()
 
 
 def horse(x, y, color, d=-1, s=1.0):
@@ -510,6 +572,19 @@ def horse(x, y, color, d=-1, s=1.0):
     for dx in (-0.7, -0.5, 0.5, 0.7):
         box((x + dx * s, y, 0.4 * s), (0.12 * s, 0.12 * s, 0.8 * s), [m], bevel=0)
     cone((x - d * 1.0 * s, y, 0.95 * s), 0.03, 0.1 * s, 0.7 * s, mat(tuple(c * 0.5 for c in color)))
+    b = Bits('horse', x, y)
+    dark = tone(color, 0.4)
+    for i in range(6):  # mane
+        b.block((x + d * (0.68 + i * 0.1) * s, y - 0.12 * s, (1.62 + i * 0.09) * s), (0.13 * s, 0.1 * s, 0.24 * s), dark, rot=(0, d * 0.7, 0))
+    for k in (-0.06, 0.06):
+        b.block((x + d * 1.3 * s, y + k * s, 2.2 * s), (0.07 * s, 0.05 * s, 0.17 * s), color)
+    b.block((x + d * 1.5 * s, y - 0.17 * s, 2.0 * s), (0.06 * s, 0.03, 0.06 * s), (0.03, 0.02, 0.02))
+    b.block((x + d * 1.62 * s, y, 1.9 * s), (0.05 * s, 0.36 * s, 0.26 * s), (0.25, 0.13, 0.07))
+    for dx in (-0.7, -0.5, 0.5, 0.7):
+        b.block((x + dx * s, y, 0.06 * s), (0.15 * s, 0.15 * s, 0.12 * s), (0.08, 0.06, 0.06))
+    b.block((x, y - 0.02, 1.52 * s), (0.7 * s, 0.86 * s, 0.24 * s), (0.42, 0.14, 0.12))
+    b.block((x, y - 0.02, 1.66 * s), (0.42 * s, 0.5 * s, 0.12 * s), (0.22, 0.13, 0.08))
+    b.done()
 
 
 def fire(x, y, size=0.4, watts=400, z=0.0):
@@ -517,7 +592,19 @@ def fire(x, y, size=0.4, watts=400, z=0.0):
         bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=size * random.uniform(0.3, 0.6), radius2=0,
                                         depth=size * random.uniform(1, 2.2),
                                         location=(x + random.uniform(-size, size) * 0.4, y, z + size * 0.8))
-        bpy.context.object.data.materials.append(mat((1.0, 0.45 + i * 0.08, 0.1), emit=14))
+        bpy.context.object.data.materials.append(mat((1.0, 0.3 + i * 0.1, 0.05 + i * 0.03), emit=1.9))
+    b = Bits('fire', x, y)
+    for k in range(3):  # its heart
+        cone((x + b.r.uniform(-0.2, 0.2) * size, y - size * 0.3, z + size * 0.45), size * 0.18, 0, size * b.r.uniform(0.6, 1.1),
+             mat((1.0, 0.86, 0.45), emit=2.2), verts=5)
+    if z <= 0.5 and size >= 0.2:  # logs, and a ring of stones
+        for k in (-1, 1):
+            b.block((x, y - size * 0.35, z + size * 0.12), (size * 2.3, size * 0.3, size * 0.26), (0.16, 0.09, 0.05), rot=(0, k * 0.2, k * 0.5))
+        for k in range(9):
+            a = k * 0.7
+            b.block((x + math.cos(a) * size * 1.5, y + math.sin(a) * size * 1.2, z + size * 0.05), (size * 0.5, size * 0.4, size * 0.4),
+                    tone((0.3, 0.28, 0.28), b.r.uniform(0.7, 1.3)), rot=(0, 0, a))
+    b.done()
     lamp((x, y - 0.3, z + size * 1.4), (1.0, 0.55, 0.2), watts, radius=0.5)
 
 
@@ -534,9 +621,11 @@ def hut(x, y, z, w, d, h, walls, roof, lit=True):
          (x + w / 2 + e, y + d / 2 + e, z + h), (x - w / 2 - e, y + d / 2 + e, z + h),
          (x - w / 2 - e, y, z + h + w * 0.4), (x + w / 2 + e, y, z + h + w * 0.4)]
     mesh(v, [(0, 1, 5, 4), (2, 3, 4, 5), (0, 4, 3), (1, 2, 5)], random.choice(roof))
+    facade(x, y, z, w, d, h, w * 0.4, e, paint_of(walls[0]), paint_of(roof[0]))
     if lit:
         box((x + w * 0.15, y - d / 2 - 0.04, z + h * 0.55), (w * 0.16, 0.08, h * 0.3),
-            [mat((1.0, 0.7, 0.3), emit=9)], bevel=0)
+            [mat((1.0, 0.7, 0.3), emit=1.7)], bevel=0)
+        panes(x + w * 0.15, y - d / 2 - 0.08, z + h * 0.55, w * 0.16, h * 0.3)
 
 
 def crag(x, y, h, w, mats, snow=None):
@@ -584,6 +673,16 @@ def tent(x, y, cloth, r=1.6, h=2.2):
     bpy.context.object.data.materials.append(random.choice(cloth))
     mesh([(x - 0.35, y - r * 0.88, 0), (x + 0.35, y - r * 0.88, 0), (x, y - r * 0.6, h * 0.55)], [(0, 1, 2)],
          mat((0.03, 0.02, 0.02)))
+    b = Bits('tent', x, y)
+    c = paint_of(cloth[0])
+    for a in (-1.25, -0.6, 0.6, 1.25):  # seams and a hem
+        px, py = math.sin(a) * r, -math.cos(a) * r
+        b.slip([(x + px - 0.03, y + py - 0.02, 0.05), (x + px + 0.03, y + py - 0.02, 0.05), (x + 0.02, y - 0.06, h * 0.97), (x - 0.02, y - 0.06, h * 0.97)], tone(c, 0.55))
+        b.slip([(x + px * 1.02, y + py * 1.02, 0.1), (x + px * 1.5, y + py * 1.5, 0.02), (x + px * 1.5, y + py * 1.5, 0.05), (x + px * 1.02, y + py * 1.02, 0.5)], tone(c, 0.7))
+    for k in (-1, 1):
+        b.block((x + k * 0.09, y, h + 0.12), (0.05, 0.05, 0.5), (0.25, 0.16, 0.09), rot=(0, k * 0.35, 0))
+    b.block((x + r * 0.42, y - r * 0.55, h * 0.36), (0.3, 0.03, 0.26), tone(c, 1.45), rot=(-0.55, 0.3, 0))
+    b.done()
 
 
 def wagon(x, y, wood, cover):
@@ -607,6 +706,19 @@ def ship(x, y, hull, sail, s=1.0):
     v = [(x - 1.7 * s, y, 1.6 * s), (x + 1.7 * s, y, 1.6 * s), (x + 1.4 * s, y - 0.5 * s, 3.2 * s),
          (x + 1.5 * s, y, 5.0 * s), (x - 1.5 * s, y, 5.0 * s), (x - 1.4 * s, y - 0.5 * s, 3.2 * s)]
     mesh(v, [(0, 1, 2, 5), (5, 2, 3, 4)], sail)
+    if y < 90:
+        b = Bits('ship', x, y)
+        c, k0 = paint_of(sail), paint_of(hull[0])
+        for q in (-1.0, 0.0, 1.0):  # cloths of the sail
+            b.block((x + q * s, y - 0.55 * s, 3.3 * s), (0.09 * s, 0.03, 3.2 * s), tone(c, 0.62))
+        b.block((x, y - 0.1 * s, 5.0 * s), (3.4 * s, 0.12 * s, 0.14 * s), tone(k0, 1.4))
+        b.block((x, y - 0.9 * s, 0.5 * s), (6.0 * s, 0.1 * s, 0.12 * s), tone(k0, 2.0))
+        for q in range(8):  # shields along the side
+            b.block((x + (q - 3.5) * 0.7 * s, y - 0.98 * s, 0.62 * s), (0.42 * s, 0.06, 0.42 * s), tone(c, 1.35) if q % 2 else (0.6, 0.55, 0.45))
+        b.slip([(x, y, 5.6 * s), (x + 1.1 * s, y, 5.4 * s), (x, y, 5.2 * s)], tone(c, 1.3))
+        for q in (-1, 1):
+            b.slip([(x, y, 5.4 * s), (x + q * 3.0 * s, y, 0.8 * s), (x + q * 3.0 * s + 0.05 * s, y, 0.8 * s)], tone(k0, 0.8))
+        b.done()
 
 
 def dragon(x, y, z, s, color, yaw=0.0, tilt=0.6, flip=False, emit=0.0):
@@ -624,6 +736,7 @@ def dragon(x, y, z, s, color, yaw=0.0, tilt=0.6, flip=False, emit=0.0):
              (-2, 0.05, 0.78), (-1, 0.1, 1.0), (0, 0.15, 1.05), (1, 0.25, 0.9), (1.8, 0.6, 0.62),
              (2.4, 1.1, 0.48), (2.9, 1.7, 0.4), (3.3, 2.3, 0.36), (3.8, 2.8, 0.34)]
     verts, faces = [], []
+    small, dark = Bits('dragon', x, y), tone(color, 0.4)
 
     def tri(a, b, c):
         k = len(verts)
@@ -654,7 +767,397 @@ def dragon(x, y, z, s, color, yaw=0.0, tilt=0.6, flip=False, emit=0.0):
             tri(P(*W), P(*mid), P(*b))
         tri(P(*S), P(*W), P(*B))
         tri(P(*S), P(*W), P(3.4, 5.6))
+        for a in tips:  # the long bones of the wing
+            p, q = P(*W), P(*a)
+            for j in range(46):
+                u = (j + 0.5) / 46
+                small.block(T(tuple(p[i] + (q[i] - p[i]) * u + (0, -0.06 * side * side, 0)[i] for i in range(3))),
+                            (0.12 * s * (1.1 - u * 0.6),) * 3, tone(color, 0.55))
+    pale = tone(tuple(c * 0.6 + k for c, k in zip(color, (0.3, 0.22, 0.1))), 1.0)
+    for (x0, z0, r0), (x1, z1, r1) in zip(spine[3:], spine[4:]):
+        for k in range(2):
+            u = k / 2
+            cx, cz, rr = x0 + (x1 - x0) * u, z0 + (z1 - z0) * u, r0 + (r1 - r0) * u
+            small.block(T((cx, -rr * 0.55, cz - rr * 0.72)), (0.34 * s, 0.3 * s * rr, 0.13 * s), pale)
+            for j in range(4):  # scales down the flank
+                a = small.r.uniform(-0.3, 1.1)
+                small.block(T((cx + small.r.uniform(-0.2, 0.2), -rr * math.cos(a) * 1.0, cz + rr * math.sin(a) * 1.0)), (0.17 * s, 0.07 * s, 0.12 * s),
+                            tone(color, small.r.choice((0.5, 0.65, 1.5, 1.9))))
+    small.block(T((5.2, -0.16, 2.9)), (0.09 * s, 0.05, 0.06 * s), dark)
+    small.block(T((4.95, -0.3, 2.72)), (0.8 * s, 0.05, 0.04 * s), dark)
+    for k in range(4):
+        small.block(T((4.7 + k * 0.17, -0.31, 2.67)), (0.06 * s, 0.05, 0.1 * s), (0.95, 0.92, 0.82))
+    for lx in (1.0, -1.5):
+        for k in range(3):
+            small.block(T((lx + 0.62, -0.75 + k * 0.15, -2.02)), (0.22 * s, 0.07 * s, 0.09 * s), (0.9, 0.86, 0.74))
+    small.done()
     mesh(verts, faces, m)
+
+
+# --- small things ---------------------------------------------------------
+# What makes a set look lived in: eyes, seams, tiles, floorboards, pebbles.
+# They draw from their own dice, so adding one never moves the scenery, and
+# they are laid down as a few meshes instead of thousands of objects.
+
+class Bits:
+    """Many small flat-coloured blocks and slips, one mesh a colour."""
+
+    def __init__(self, *seed):
+        self.r = random.Random(repr(seed))
+        self.by = {}
+
+    def _add(self, verts, faces, color, emit):
+        v, f = self.by.setdefault((tuple(round(max(0, min(1, c)), 2) for c in color), emit), ([], []))
+        k = len(v)
+        v.extend(verts)
+        f.extend(tuple(k + i for i in face) for face in faces)
+
+    def block(self, at, size, color, rot=(0, 0, 0), emit=0.0):
+        from mathutils import Euler
+        q = Euler(rot)
+        vs = []
+        for i in (-0.5, 0.5):
+            for j in (-0.5, 0.5):
+                for k in (-0.5, 0.5):
+                    p = Vector((i * size[0], j * size[1], k * size[2]))
+                    p.rotate(q)
+                    vs.append(tuple(p + Vector(at)))
+        self._add(vs, [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)], color, emit)
+
+    def slip(self, points, color, emit=0.0):
+        self._add(points, [tuple(range(len(points)))], color, emit)
+
+    def done(self):
+        """One mesh with its colours painted on: a material for every shade
+        took minutes to set up."""
+        verts, faces, paint = [], [], []
+        for (color, _), (v, f) in self.by.items():
+            k = len(verts)
+            verts.extend(v)
+            for face in f:
+                faces.append(tuple(k + i for i in face))
+                paint.extend((*color, 1.0) * len(face))
+        if not faces:
+            return
+        m = bpy.data.materials.get('painted')
+        if m is None:
+            m = bpy.data.materials.new('painted')
+            m.use_nodes = True
+            nt = m.node_tree
+            b = nt.nodes['Principled BSDF']
+            b.inputs['Roughness'].default_value = 0.9
+            a = nt.nodes.new('ShaderNodeAttribute')
+            a.attribute_name = 'Col'
+            nt.links.new(a.outputs['Color'], b.inputs['Base Color'])
+        me = mesh(verts, faces, m).data
+        me.color_attributes.new('Col', 'FLOAT_COLOR', 'CORNER').data.foreach_set('color', paint)
+
+
+def tone(color, k):
+    return tuple(max(0.0, min(1.0, c * k)) for c in color)
+
+
+def paint_of(m):
+    return tuple(m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value)[:3]
+
+
+FAR = 30  # beyond this the small things are smaller than a pixel
+
+
+def dress(x, y, h, cloth, hair, skirt, hood, cloak, back, z):
+    """Boots, hem, cuffs, collar and belt; eyes and a beard in front, folds
+    and a hem stripe behind."""
+    if y > 14:
+        return
+    b = Bits('dress', x, y, h)
+    r = b.r
+    trim = r.choice([tone(cloth, 1.6), (0.72, 0.62, 0.42), (0.75, 0.72, 0.66), tone(cloth, 0.45)])
+    boot = (0.16, 0.1, 0.06)
+    for dx in (-0.075, 0.075):
+        b.block((x + dx * h, y - 0.012 * h, z + h * 0.05), (h * 0.115, h * 0.14, h * 0.1), boot)
+        b.block((x + dx * h, y - 0.012 * h, z + h * 0.105), (h * 0.125, h * 0.145, h * 0.02), tone(boot, 1.8))
+    for dx in (-0.205, 0.205):
+        b.block((x + dx * h, y, z + h * 0.445), (h * 0.085, h * 0.09, h * 0.035), trim)
+    if not skirt:
+        b.block((x, y, z + h * 0.375), (h * 0.31, h * 0.175, h * 0.1), tone(cloth, 0.85))
+        b.block((x, y - 0.004 * h, z + h * 0.33), (h * 0.315, h * 0.18, h * 0.018), trim)
+        b.block((x, y - h * 0.089, z + h * 0.375), (h * 0.02, h * 0.01, h * 0.1), tone(cloth, 0.4))
+    face = y - h * 0.09
+    if back:
+        if cloak:
+            for k in (-0.11, -0.04, 0.04, 0.11):
+                b.block((x + k * h, y - h * 0.155 + abs(k) * h * 0.35, z + h * 0.45),
+                        (h * 0.016, h * 0.03, h * 0.34), tone(cloth, 0.5), rot=(-0.13, k * 0.9, 0))
+            b.block((x, y - h * 0.19, z + h * 0.285), (h * 0.3, h * 0.02, h * 0.022), tone(cloth, 1.7))
+        else:
+            b.block((x, face, z + h * 0.6), (h * 0.018, h * 0.012, h * 0.3), tone(cloth, 0.6))
+            b.block((x, face, z + h * 0.745), (h * 0.24, h * 0.014, h * 0.03), trim)
+        b.done()
+        return
+    b.block((x, face - 0.004 * h, z + h * 0.43), (h * 0.045, h * 0.02, h * 0.045), (0.85, 0.65, 0.25))
+    b.block((x, y - h * 0.02, z + h * 0.765), (h * 0.16, h * 0.15, h * 0.03), trim)
+    style = r.random()
+    if skirt and style < 0.55:  # an apron
+        b.block((x, face - 0.055 * h, z + h * 0.29), (h * 0.17, h * 0.02, h * 0.27), (0.8, 0.76, 0.68), rot=(-0.28, 0, 0))
+        b.block((x, face - 0.004 * h, z + h * 0.6), (h * 0.15, h * 0.012, h * 0.2), (0.8, 0.76, 0.68))
+    elif style < 0.4:  # a strap across
+        b.block((x, face - 0.002 * h, z + h * 0.6), (h * 0.035, h * 0.014, h * 0.36), (0.25, 0.15, 0.08), rot=(0, 0.6, 0))
+    elif style < 0.7:  # an open jerkin
+        for dx in (-0.1, 0.1):
+            b.block((x + dx * h, face, z + h * 0.6), (h * 0.09, h * 0.014, h * 0.32), tone(cloth, 0.6))
+    else:  # laced
+        for k in range(3):
+            b.block((x, face, z + h * (0.55 + k * 0.06)), (h * 0.05, h * 0.012, h * 0.016), trim)
+    if hood:
+        b.done()
+        return
+    eye = y - h * 0.112
+    for dx in (-0.045, 0.045):
+        b.block((x + dx * h, eye, z + h * 0.862), (h * 0.026, h * 0.02, h * 0.036), (0.05, 0.03, 0.04))
+        b.block((x + dx * h, eye, z + h * 0.898), (h * 0.045, h * 0.02, h * 0.014), tone(hair, 0.8))
+    b.block((x, eye - 0.008 * h, z + h * 0.832), (h * 0.024, h * 0.03, h * 0.03), (0.72, 0.42, 0.3))
+    if skirt:  # hair to the shoulder
+        for dx in (-0.115, 0.115):
+            b.block((x + dx * h, y - 0.01 * h, z + h * 0.82), (h * 0.045, h * 0.12, h * 0.2), hair)
+    elif r.random() < 0.4 and h > 1.4:
+        b.block((x, eye + 0.018 * h, z + h * 0.79), (h * 0.14, h * 0.05, h * 0.075), hair)
+    else:
+        b.block((x, eye, z + h * 0.797), (h * 0.05, h * 0.016, h * 0.013), (0.42, 0.16, 0.13))
+    b.block((x + r.choice((-0.04, 0.04)) * h, eye + 0.02 * h, z + h * 0.945), (h * 0.15, h * 0.05, h * 0.04), hair)
+    b.done()
+
+
+def sit_dress(x, y, h, cloth, hair, back, z):
+    if y > 16:
+        return
+    b = Bits('sit', x, y, h)
+    f = 1 if back else -1
+    trim = b.r.choice([tone(cloth, 1.6), (0.72, 0.62, 0.42), tone(cloth, 0.45)])
+    for dx in (-0.09, 0.09):
+        b.block((x + dx * h, y + f * h * 0.21, z + h * 0.045), (h * 0.115, h * 0.15, h * 0.09), (0.16, 0.1, 0.06))
+    b.block((x, y, z + h * 0.07), (h * 0.32, h * 0.22, h * 0.035), (0.2, 0.12, 0.07))
+    b.block((x, y, z + h * 0.4), (h * 0.22, h * 0.17, h * 0.03), trim)
+    for dx in (-0.17, 0.17):  # arms, hands on the knees
+        b.block((x + dx * h, y + f * h * 0.08, z + h * 0.29), (h * 0.065, h * 0.2, h * 0.075), tone(cloth, 0.8), rot=(0.35 * -f, 0, 0))
+        b.block((x + dx * h * 0.8, y + f * h * 0.2, z + h * 0.32), (h * 0.055, h * 0.055, h * 0.05), (0.72, 0.52, 0.38))
+    if back:
+        b.block((x, y - h * 0.103, z + h * 0.24), (h * 0.016, h * 0.012, h * 0.3), tone(cloth, 0.6))
+    else:
+        eye = y - h * 0.112
+        for dx in (-0.045, 0.045):
+            b.block((x + dx * h, eye, z + h * 0.502), (h * 0.026, h * 0.02, h * 0.036), (0.05, 0.03, 0.04))
+        b.block((x, eye - 0.008 * h, z + h * 0.472), (h * 0.024, h * 0.03, h * 0.03), (0.72, 0.42, 0.3))
+        b.block((x, eye + 0.02 * h, z + h * 0.585), (h * 0.15, h * 0.05, h * 0.04), hair)
+        if b.r.random() < 0.35:
+            b.block((x, eye + 0.018 * h, z + h * 0.43), (h * 0.14, h * 0.05, h * 0.07), hair)
+    b.done()
+
+
+def facade(x, y, z, w, d, h, rise, e, wall, roof, door=True):
+    """Footing, timber frame, eaves and row on row of tiles."""
+    if y > FAR + 10:
+        return
+    b = Bits('facade', x, y, w)
+    r = b.r
+    front = y - d / 2
+    wood = tone(roof, 0.62) if sum(roof) > 0.25 else (0.09, 0.07, 0.07)
+    wood = tuple(min(c, k) for c, k in zip(wood, (0.3, 0.2, 0.14)))
+    n = max(4, int(w / 0.55))
+    for i in range(n):  # footing
+        b.block((x - w / 2 + (i + 0.5) * w / n, front - 0.03, z + 0.14), (w / n - 0.05, 0.1, r.uniform(0.24, 0.36)),
+                tone((0.36, 0.34, 0.34), r.uniform(0.7, 1.15)))
+    for k in (-1, 1):  # posts, rail, braces
+        b.block((x + k * (w / 2 - 0.08), front - 0.02, z + h / 2), (0.16, 0.08, h), wood)
+    b.block((x, front - 0.02, z + h - 0.08), (w, 0.08, 0.16), wood)
+    if w > 3:
+        b.block((x - w * 0.38, front - 0.02, z + h * 0.72), (w * 0.2, 0.07, 0.1), wood)
+        b.block((x + w * 0.41, front - 0.02, z + h * 0.72), (w * 0.14, 0.07, 0.1), wood)
+        for k in (-1, 1):
+            b.block((x + k * w * 0.42, front - 0.02, z + h * 0.38), (0.1, 0.07, h * 0.66), wood, rot=(0, k * 0.32, 0))
+    if door:
+        dx = x - w * 0.18
+        for k in (-0.36, 0.36):
+            b.block((dx + k, front - 0.07, z + h * 0.4), (0.09, 0.1, h * 0.8), wood)
+        b.block((dx, front - 0.07, z + h * 0.79), (0.84, 0.12, 0.1), wood)
+        for k in (-0.1, 0.1):
+            b.block((dx + k, front - 0.09, z + h * 0.38), (0.025, 0.02, h * 0.72), tone(roof, 0.4))
+        b.block((dx + 0.2, front - 0.1, z + h * 0.38), (0.07, 0.05, 0.07), (0.85, 0.65, 0.3))
+        b.block((dx, front - 0.3, z + 0.07), (1.0, 0.45, 0.14), (0.4, 0.38, 0.37))
+    # Tiles on the slope that faces us.
+    run = d / 2 + e
+    slope = math.atan2(rise, run)
+    long = math.hypot(run, rise)
+    rows = max(4, int(long / 0.34))
+    size = max(0.3, w / 26)
+    for k in range(rows):
+        t = (k + 0.5) / rows
+        cy, cz = front - e + run * t - 0.03, z + h + rise * t + 0.03
+        cx = x - w / 2 - e + (size / 2 if k % 2 else 0)
+        while cx < x + w / 2 + e:
+            if r.random() < 0.72:
+                b.block((cx + size / 2, cy, cz), (size * 0.93, long / rows * 0.9, 0.035),
+                        tone(roof, r.choice((0.62, 0.78, 0.9, 1.12, 1.35))), rot=(slope, 0, 0))
+            cx += size
+    b.block((x, y, z + h + rise + 0.03), (w + e * 2, 0.22, 0.14), tone(roof, 0.55))
+    b.block((x, front - e, z + h - 0.02), (w + e * 2, 0.08, 0.12), wood)
+    b.done()
+
+
+def panes(x, y, z, w, h):
+    """A frame and a cross of lead over a lit window, and a sill."""
+    if y > FAR:
+        return
+    b = Bits('panes', x, y, z)
+    wood = (0.13, 0.08, 0.06)
+    t = max(0.045, min(w, h) * 0.1)
+    for k in (-1, 1):
+        b.block((x + k * w / 2, y - 0.06, z), (t * 1.4, 0.07, h + t), wood)
+        b.block((x, y - 0.06, z + k * h / 2), (w + t, 0.07, t * 1.4), wood)
+    b.block((x, y - 0.055, z), (t * 0.7, 0.04, h), wood)
+    b.block((x, y - 0.055, z), (w, 0.04, t * 0.7), wood)
+    b.block((x, y - 0.12, z - h / 2 - t), (w + t * 4, 0.2, t), (0.3, 0.2, 0.13))
+    b.done()
+
+
+def fittings(w, d, h, y0, wall, floor):
+    """Boards or flags underfoot, courses or planks on the walls, skirting,
+    and in a low room a shelf with what people keep on one."""
+    b = Bits('room', w, d, h)
+    r = b.r
+    stone = max(wall) - min(wall) < 0.4 * max(wall)
+    flags = max(floor) - min(floor) < 0.4 * max(floor)
+    if flags:
+        s, y, row = 1.25, y0, 0
+        while y < d:
+            x = -w / 2 - (s / 2 if row % 2 else 0)
+            while x < w / 2:
+                if r.random() < 0.5:
+                    b.block((x + s / 2, y + s / 2, 0.004), (s * 0.95, s * 0.95, 0.012), tone(floor, r.uniform(0.78, 1.22)))
+                b.block((x, y + s / 2, 0.006), (0.04, s, 0.014), tone(floor, 0.5))
+                x += s
+            b.block((0, y, 0.006), (w, 0.05, 0.014), tone(floor, 0.5))
+            y += s
+            row += 1
+    else:
+        x = -w / 2
+        while x < w / 2:
+            bw = r.uniform(0.42, 0.62)
+            if r.random() < 0.6:
+                b.block((x + bw / 2, (y0 + d) / 2, 0.003), (bw, d - y0, 0.01), tone(floor, r.uniform(0.76, 1.25)))
+            b.block((x, (y0 + d) / 2, 0.006), (0.035, d - y0, 0.014), tone(floor, 0.42))
+            for _ in range(2):
+                b.block((x + bw / 2, r.uniform(-6, d), 0.006), (bw, 0.05, 0.014), tone(floor, 0.42))
+            x += bw
+    back = d - 0.21
+
+    def face(u, v, du, dv, color, side, out=0.02):
+        if side == 0:  # [out]: how far it stands off the wall
+            b.block((u, back, v), (du, out, dv), color)
+        else:
+            b.block((side * (w / 2 - 0.21), u, v), (out, du, dv), color)
+
+    for side, a, c in ((0, -w / 2, w / 2), (-1, -5, d), (1, -5, d)):
+        if stone:
+            z, row, bh = 0.0, 0, 0.5 if h < 5.5 else 0.8
+            while z < h:
+                u = a - (bh if row % 2 else 0)
+                while u < c:
+                    bw = bh * r.uniform(1.6, 2.3)
+                    lo, hi = max(a, u), min(c, u + bw)
+                    if hi - lo > 0.1:
+                        if r.random() < 0.4:
+                            face((lo + hi) / 2, z + bh / 2, hi - lo, bh, tone(wall, r.uniform(0.76, 1.24)), side)
+                        face(lo, z + bh / 2, 0.035, bh, tone(wall, 0.55), side, 0.035)
+                    u += bw
+                face((a + c) / 2, z, c - a, 0.035, tone(wall, 0.55), side, 0.035)
+                z += bh
+                row += 1
+        else:
+            u = a
+            while u < c:
+                bw = r.uniform(0.5, 0.75)
+                if r.random() < 0.5:
+                    face(min(c, u + bw) - bw / 2, h / 2, bw, h, tone(wall, r.uniform(0.82, 1.18)), side)
+                face(u, h / 2, 0.035, h, tone(wall, 0.52), side, 0.035)
+                u += bw
+            face((a + c) / 2, h * 0.46, c - a, 0.12, tone(wall, 0.62), side, 0.08)
+        face((a + c) / 2, 0.12, c - a, 0.24, tone(wall, 0.48), side, 0.1)
+        face((a + c) / 2, h - 0.08, c - a, 0.16, tone(wall, 0.5), side, 0.1)
+    if h < 5 and w > 8:
+        for side, y in ((-1, d * 0.45), (1, d * 0.4)):
+            x = side * (w / 2 - 0.42)
+            b.block((x, y, h * 0.52), (0.42, 2.0, 0.07), (0.3, 0.19, 0.1))
+            for k in range(5):
+                c = r.choice(((0.6, 0.3, 0.2), (0.3, 0.42, 0.42), (0.72, 0.62, 0.4), (0.4, 0.42, 0.25), (0.75, 0.72, 0.66)))
+                t = r.uniform(0.16, 0.34)
+                b.block((x, y - 0.8 + k * 0.4, h * 0.52 + 0.04 + t / 2), (0.22, 0.2, t), c)
+                b.block((x, y - 0.8 + k * 0.4, h * 0.52 + 0.06 + t), (0.13, 0.12, 0.06), tone(c, 0.55))
+            for k in range(4):  # herbs drying from the ceiling
+                b.block((x - side * 0.3, y - 0.9 + k * 0.6, h - 0.42), (0.16, 0.16, 0.5), tone((0.32, 0.36, 0.16), r.uniform(0.7, 1.3)))
+    b.done()
+
+
+def litter(color, bumps, size):
+    """Pebbles, tufts and worn patches on open ground."""
+    b = Bits('litter', color, bumps, size)
+    r = b.r
+    at = lambda x, y: math.sin(x * 0.9) * math.cos(y * 0.7) * bumps
+    reach = min(11, size / 2)
+    for _ in range(230):
+        x, y = r.uniform(-reach, reach), r.uniform(-7, min(14, size / 2))
+        s = r.uniform(0.05, 0.17)
+        b.block((x, y, at(x, y) + s * 0.25), (s * 1.5, s, s * 0.7), tone((0.44, 0.42, 0.41), r.choice((0.6, 0.85, 1.1, 1.35))),
+                rot=(0, 0, r.uniform(0, 3)))
+    for _ in range(130):
+        x, y = r.uniform(-reach, reach), r.uniform(-7, min(14, size / 2))
+        z = at(x, y)
+        for k in range(3):
+            q = x + (k - 1) * 0.06
+            b.slip([(q - 0.03, y, z), (q + 0.03, y, z), (q + (k - 1) * 0.1, y, z + r.uniform(0.15, 0.34))],
+                   tone((color[0] * 0.7 + 0.08, color[1] * 0.8 + 0.1, color[2] * 0.7 + 0.03), r.uniform(0.8, 1.3)))
+    b.done()
+
+
+def flowers(color, area):
+    b = Bits('flowers', color, area)
+    r = b.r
+    x0, x1, y0, y1 = area
+    for _ in range(26):
+        cx, cy = r.uniform(max(-12, x0), min(12, x1)), r.uniform(max(-5, y0), min(12, y1))
+        c = r.choice(((0.85, 0.3, 0.28), (0.95, 0.8, 0.35), (0.9, 0.88, 0.82), (0.6, 0.42, 0.78), (0.4, 0.5, 0.85)))
+        for _ in range(r.randint(3, 8)):
+            x, y = cx + r.gauss(0, 0.5), cy + r.gauss(0, 0.4)
+            z = math.sin(x * 0.9) * math.cos(y * 0.7) * GROUND_BUMPS[0] + r.uniform(0.2, 0.42)
+            b.block((x, y, z), (0.11, 0.06, 0.09), tone(c, r.uniform(0.7, 1.05)))
+            b.block((x, y + 0.02, z - 0.14), (0.025, 0.02, 0.22), tone(color, 1.2))
+    b.done()
+
+
+def leaves(center, spread, n, colors, size=0.16):
+    """Single leaves over a canopy, light on the side the light is."""
+    b = Bits('leaves', center, n)
+    r = b.r
+    for _ in range(n):
+        a, u = r.uniform(0, 6.283), r.uniform(-0.6, 1)
+        q = math.sqrt(max(0, 1 - u * u))
+        p = (center[0] + math.cos(a) * q * spread[0], center[1] - abs(math.sin(a)) * q * spread[1], center[2] + u * spread[2])
+        s = size * r.uniform(0.6, 1.3)
+        c = tone(r.choice(colors), (0.6 + 0.55 * (u + 0.6)) * r.uniform(0.8, 1.35))
+        b.slip([(p[0] - s, p[1], p[2]), (p[0], p[1] - 0.03, p[2] - s * 0.7), (p[0] + s, p[1], p[2]), (p[0], p[1] + 0.03, p[2] + s * 0.7)], c)
+    b.done()
+
+
+def ripples(y0, y1, color, level):
+    b = Bits('ripples', y0, color)
+    r = b.r
+    near = max(y0, -8)
+    for _ in range(420):
+        t = r.random() ** 2
+        y = near + (y1 - near) * t
+        x = r.uniform(-1, 1) * (9 + (y - near) * 0.75)
+        w = r.uniform(0.25, 1.0) * (1 + (y - near) * 0.05)
+        b.block((x, y, level + 0.012), (w, 0.04 + (y - near) * 0.006, 0.008), tone(color, r.choice((0.55, 0.7, 1.6, 2.2))))
+    b.done()
 
 
 # --- sets -----------------------------------------------------------------
@@ -668,6 +1171,8 @@ STONE = (0.5, 0.48, 0.42)
 def meadow(color=GRASS, n=9000, area=(-22, 22, -13, 14), h=0.3):
     ground(shades(tuple(c * 0.8 for c in color), n=1, grain=0.3))
     blades(area, n, h, shades(color, n=5, spread=0.35))
+    if color[1] > color[0] * 1.2:  # nothing blooms on scorched land
+        flowers(color, area)
 
 
 def temple_ruin(s):
@@ -1105,6 +1610,20 @@ DRAB = [(0.3, 0.22, 0.14), (0.22, 0.24, 0.2), (0.34, 0.3, 0.24), (0.2, 0.18, 0.2
 def strip(x0, y0, x1, y1, w0, w1, material, z=0.37):
     """A road: a flat ribbon from one point to another."""
     mesh([(x0 - w0, y0, z), (x0 + w0, y0, z), (x1 + w1, y1, z), (x1 - w1, y1, z)], [(0, 1, 2, 3)], material)
+    b = Bits('road', x0, y0)
+    c = paint_of(material)
+    for i in range(46):  # ruts, and stones worked loose
+        t = (i + 0.5) / 46
+        cx, w, y = x0 + (x1 - x0) * t, w0 + (w1 - w0) * t, y0 + (y1 - y0) * t
+        for k in (-0.42, 0.42):
+            b.block((cx + k * w, y, z + 0.006), (w * 0.13, abs(y1 - y0) / 46 * 1.05, 0.01), tone(c, 0.66 + 0.1 * b.r.random()),
+                    rot=(0, 0, math.atan2(x0 - x1, y1 - y0)))
+    for _ in range(120):
+        t = b.r.random() ** 1.6
+        cx, w, y = x0 + (x1 - x0) * t, w0 + (w1 - w0) * t, y0 + (y1 - y0) * t
+        s = b.r.uniform(0.05, 0.15)
+        b.block((cx + b.r.uniform(-1, 1) * w, y, z + 0.02), (s * 1.6, s, s * 0.6), tone(c, b.r.choice((0.6, 0.8, 1.3, 1.5))))
+    b.done()
 
 
 def waystone(s):
@@ -1733,6 +2252,7 @@ def room(s, w, d, h, walls, floor, y0=-12):
     for sx in (-1, 1):
         box((sx * w / 2, (y0 + d) / 2, h / 2), (0.4, d - y0, h), walls, bevel=0)
     box((0, (y0 + d) / 2, h + 0.1), (w, d - y0, 0.2), walls, bevel=0)
+    fittings(w, d, h, y0, paint_of(walls[0]), paint_of(floor[0]))
 
 
 def table(x, y, l, w, wood, h=0.8):
@@ -1740,6 +2260,15 @@ def table(x, y, l, w, wood, h=0.8):
     for sx in (-1, 1):
         for sy in (-1, 1):
             box((x + sx * (l / 2 - 0.1), y + sy * (w / 2 - 0.1), h / 2), (0.09, 0.09, h), wood, bevel=0)
+    b = Bits('table', x, y)
+    c = paint_of(wood[0])
+    for k in (-0.25, 0.0, 0.25):
+        b.block((x, y + k * w, h + 0.043), (l, 0.025, 0.006), tone(c, 0.45))
+    b.block((x, y - w / 2 + 0.03, h - 0.1), (l - 0.2, 0.05, 0.12), tone(c, 0.7))
+    b.block((x - l * 0.42, y - w * 0.3, h + 0.11), (0.1, 0.1, 0.14), (0.72, 0.66, 0.55))
+    b.block((x + l * 0.4, y - w * 0.32, h + 0.06), (0.26, 0.2, 0.03), (0.78, 0.74, 0.66))
+    b.block((x + l * 0.4, y - w * 0.32, h + 0.1), (0.13, 0.1, 0.07), (0.62, 0.4, 0.2))
+    b.done()
 
 
 def candle(x, y, z, watts=40):
@@ -1752,6 +2281,19 @@ def hearth(x, y, stone, watts=500):
     box((x, y - 0.4, 1.2), (2.6, 0.8, 2.4), stone)
     box((x, y - 0.82, 0.75), (1.6, 0.06, 1.3), [mat((0.01, 0.008, 0.006))], bevel=0)
     fire(x, y - 1.0, 0.3, watts)
+    b = Bits('hearth', x, y)
+    c = paint_of(stone[0])
+    for k in (-1, 1):
+        for i in range(6):
+            b.block((x + k * 1.05, y - 0.81, 0.2 + i * 0.4), (0.46, 0.04, 0.34), tone(c, b.r.uniform(0.7, 1.35)))
+    for i in range(6):
+        b.block((x - 1.05 + i * 0.42, y - 0.81, 1.68), (0.36, 0.05, 0.4), tone(c, b.r.uniform(0.7, 1.35)))
+    b.block((x, y - 0.95, 2.02), (2.9, 0.5, 0.12), (0.26, 0.16, 0.09))
+    for dx, s, col in ((-1.0, 0.3, (0.6, 0.32, 0.2)), (-0.6, 0.2, (0.78, 0.74, 0.62)), (0.5, 0.24, (0.35, 0.42, 0.45)), (0.95, 0.34, (0.7, 0.55, 0.25))):
+        b.block((x + dx, y - 0.95, 2.08 + s / 2), (0.2, 0.18, s), col)
+    b.block((x, y - 0.95, 1.05), (0.34, 0.3, 0.26), (0.06, 0.06, 0.07))  # the pot
+    b.block((x, y - 0.95, 1.3), (0.03, 0.03, 0.3), (0.06, 0.06, 0.07))
+    b.done()
 
 
 def beams(w, h, wood, ys):
@@ -2599,8 +3141,10 @@ def seated(x, y, cloth, h=1.6, hair=None, z=0.0, back=False):
         box((x + dx * h, y + f * h * 0.2, z + h * 0.17), (h * 0.1, h * 0.1, h * 0.34), [low], bevel=0)
         box((x + dx * h, y + f * h * 0.12, z + h * 0.3), (h * 0.1, h * 0.24, h * 0.09), [low], bevel=0)
     ball((x, y, z + h * 0.5), h * 0.12, skin)
+    locks = hair or random.choice(HAIRS)
     ball((x, y - f * 0.03 * h if not back else y - 0.03 * h, z + h * 0.53), h * 0.125,
-         mat(hair or random.choice(HAIRS)), scale=(1, 1, 0.85))
+         mat(locks), scale=(1, 1, 0.85))
+    sit_dress(x, y, h, cloth, locks, back, z)
 
 
 def dog(x, y, color=(0.2, 0.12, 0.07), s=1.0, d=1, sit=True):
@@ -2627,6 +3171,13 @@ def dog(x, y, color=(0.2, 0.12, 0.07), s=1.0, d=1, sit=True):
 def lantern(x, y, z, color=(1.0, 0.62, 0.25), watts=60, r=0.16):
     # Dim enough to keep its colour: any brighter and it clips to white.
     ball((x, y, z), r, mat(color, emit=1.3), scale=(1, 1, 1.25))
+    b = Bits('lantern', x, y, z)
+    for k in (-1, 1):
+        b.block((x, y, z + k * r * 1.25), (r * 1.7, r * 1.7, r * 0.35), (0.09, 0.07, 0.07))
+        b.block((x + k * r * 0.95, y - r * 0.3, z), (r * 0.16, r * 0.16, r * 2.4), (0.09, 0.07, 0.07))
+    b.block((x, y - r, z), (r * 0.14, r * 0.1, r * 2.2), (0.09, 0.07, 0.07))
+    b.block((x, y, z + r * 1.8), (r * 0.5, r * 0.12, r * 0.7), (0.09, 0.07, 0.07))
+    b.done()
     lamp((x, y - r - 0.25, z - 0.2), color, watts, radius=0.2)
 
 
@@ -2634,6 +3185,12 @@ def bed(x, y, wood, cloth, l=2.0, w=1.3, z=0.5):
     box((x, y, z * 0.6), (l, w, z), wood)
     box((x, y - 0.02, z), (l - 0.1, w - 0.05, 0.25), [mat(cloth)], bevel=0.06)
     box((x - l * 0.38, y, z + 0.2), (0.4, w * 0.7, 0.2), [mat((0.85, 0.83, 0.78))], bevel=0.06)
+    b = Bits('bed', x, y)
+    for k in range(4):
+        b.block((x - l * 0.1 + k * l * 0.16, y - 0.02, z + 0.13), (0.09, w - 0.03, 0.012), tone(cloth, 0.6 if k % 2 else 1.5))
+    b.block((x - l * 0.2, y - 0.02, z + 0.135), (0.2, w - 0.03, 0.02), (0.82, 0.8, 0.74))
+    b.block((x - l / 2, y, z + 0.25), (0.1, w, 0.8), tone(paint_of(wood[0]), 0.8))
+    b.done()
 
 
 def thin_feast(s):

@@ -251,7 +251,7 @@ class _Standing extends StatelessWidget {
                     height: 7,
                     margin: const EdgeInsets.only(right: 3),
                     color: i < min(10, (value.abs() / 2).ceil())
-                        ? (good ? Px.verdigris : Px.oxblood)
+                        ? (good ? c.good : c.bad)
                         : c.text.withValues(alpha: 0.13),
                   ),
                 ),
@@ -287,9 +287,7 @@ class _Person extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 6, right: 9),
             child: Container(
-                width: 9,
-                height: 9,
-                color: trust > 0 ? Px.verdigris : Px.oxblood),
+                width: 9, height: 9, color: trust > 0 ? c.good : c.bad),
           ),
           Expanded(
             child: Text.rich(

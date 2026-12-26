@@ -32,6 +32,8 @@ void main() {
         expect(contrast(t.text, paper), greaterThan(7), reason: t.id);
         expect(contrast(t.muted, paper), greaterThan(4.5), reason: t.id);
         expect(contrast(t.accent, paper), greaterThan(4), reason: t.id);
+        expect(contrast(t.good, paper), greaterThan(4.5), reason: t.id);
+        expect(contrast(t.bad, paper), greaterThan(4.5), reason: t.id);
       }
     }
   });

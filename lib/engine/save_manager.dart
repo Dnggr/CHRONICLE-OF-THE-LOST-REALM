@@ -33,58 +33,75 @@ class SaveManager {
     await Hive.openBox<String>(_settingsBoxName);
   }
 
+  /// Every save keeps the one before it. A phone that dies in the middle of
+  /// writing used to leave a file that failed to load at every launch, and
+  /// with it a game that could not be opened again.
+  static Future<void> _put(String boxName, String key, Object? json) async {
+    final box = Hive.box<String>(boxName);
+    final old = box.get(key);
+    final now = jsonEncode(json);
+    if (now == old) return;
+    if (old != null && _read(old, (m) => m) != null) {
+      await box.put('$key.before', old);
+    }
+    await box.put(key, now);
+  }
+
+  static T? _read<T>(String? raw, T Function(Map<String, dynamic>) build) {
+    if (raw == null) return null;
+    try {
+      return build(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// The save, or the one before it if this one cannot be read.
+  static T? _get<T>(
+      String boxName, String key, T Function(Map<String, dynamic>) build) {
+    final box = Hive.box<String>(boxName);
+    return _read(box.get(key), build) ?? _read(box.get('$key.before'), build);
+  }
+
+  static Future<void> _clear(String boxName, String key) =>
+      Hive.box<String>(boxName).deleteAll([key, '$key.before']);
+
   // ---- Current run ----
 
   static Future<void> saveRun(CharacterState state) async {
-    final box = Hive.box<String>(_runBoxName);
-    await box.put(_runKey, jsonEncode(state.toJson()));
+    await _put(_runBoxName, _runKey, state.toJson());
   }
 
-  static CharacterState? loadRun() {
-    final box = Hive.box<String>(_runBoxName);
-    final raw = box.get(_runKey);
-    if (raw == null) return null;
-    return CharacterState.fromJson(jsonDecode(raw) as Map<String, dynamic>);
-  }
+  static CharacterState? loadRun() =>
+      _get(_runBoxName, _runKey, CharacterState.fromJson);
 
   static Future<void> clearRun() async {
-    final box = Hive.box<String>(_runBoxName);
-    await box.delete(_runKey);
+    await _clear(_runBoxName, _runKey);
   }
 
   // ---- World history (permanent legacy save) ----
 
   static Future<void> saveWorld(WorldHistory world) async {
-    final box = Hive.box<String>(_worldBoxName);
-    await box.put(_worldKey, jsonEncode(world.toJson()));
+    await _put(_worldBoxName, _worldKey, world.toJson());
   }
 
-  static WorldHistory loadWorld() {
-    final box = Hive.box<String>(_worldBoxName);
-    final raw = box.get(_worldKey);
-    if (raw == null) return WorldHistory();
-    return WorldHistory.fromJson(jsonDecode(raw) as Map<String, dynamic>);
-  }
+  static WorldHistory loadWorld() =>
+      _get(_worldBoxName, _worldKey, WorldHistory.fromJson) ?? WorldHistory();
 
   /// Only ever called from the Settings screen's explicit "Reset World"
   /// action (with a confirmation dialog in front of it) - this is the
   /// one place the permanent legacy save is allowed to be wiped.
   static Future<void> clearWorld() async {
-    final box = Hive.box<String>(_worldBoxName);
-    await box.delete(_worldKey);
+    await _clear(_worldBoxName, _worldKey);
   }
 
   // ---- Settings ----
 
   static Future<void> saveSettings(AppSettings settings) async {
-    final box = Hive.box<String>(_settingsBoxName);
-    await box.put(_settingsKey, jsonEncode(settings.toJson()));
+    await _put(_settingsBoxName, _settingsKey, settings.toJson());
   }
 
-  static AppSettings loadSettings() {
-    final box = Hive.box<String>(_settingsBoxName);
-    final raw = box.get(_settingsKey);
-    if (raw == null) return AppSettings();
-    return AppSettings.fromJson(jsonDecode(raw) as Map<String, dynamic>);
-  }
+  static AppSettings loadSettings() =>
+      _get(_settingsBoxName, _settingsKey, AppSettings.fromJson) ??
+      AppSettings();
 }

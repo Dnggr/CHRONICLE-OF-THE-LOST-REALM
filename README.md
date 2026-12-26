@@ -13,7 +13,7 @@ through the aftermath of the events they settled.
 
 ## Download
 
-**[⬇ Download the APK (v1.17.0, 71 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.17.0.apk)**
+**[⬇ Download the APK (v1.18.0, 72 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.18.0.apk)**
 
 Android 7.0 or newer. It plays offline and asks for no permissions.
 
@@ -25,13 +25,13 @@ Android 7.0 or newer. It plays offline and asks for no permissions.
 Android or Play Protect may warn that the app is from an unknown
 developer. That is expected for a game that is not on the Play Store.
 
-**Coming from v1.14.0, v1.15.0 or v1.16.0?** Install over it. Your realm is kept.
+**Coming from v1.14.0 or later?** Install over it. Your realm is kept.
 
 **Coming from v1.13.0 or older?** The game now has a new app id and its
 own signing key, so it installs beside the old one and starts a fresh
 realm. Uninstall the old app when you are done with it.
 
-SHA-256: `9d4089971cfc5ee3fe4e14277b4c2b8fcaecf5240a33838585d24f4728f64b97`
+SHA-256: `6cfc3a7eb132b9ef277b3c9e7393d2e7070232f070406f1a21f91aa11ab0aeed`
 
 Only the latest version is published. Older builds are not kept.
 
@@ -54,6 +54,14 @@ Six of the pictures in the story:
 They move, and so does your hero, on the road into every chapter:
 
 ![A chapter card with the hero walking through snow, above a night picture with twinkling stars](docs/screenshots/road.gif)
+
+Your hero stands in front of you, in what they wear:
+
+![Choosing an origin with the hero standing below it, and a dwarf in the Pack with axe and shield](docs/screenshots/hero.png)
+
+And when a life ends, somebody leaves a candle:
+
+![A gravestone at night: a candle catches and flowers come up](docs/screenshots/grave.gif)
 
 One face, five feelings:
 
@@ -98,7 +106,7 @@ Fifty of the people you meet:
 - **Fighters that move:** every hero and enemy is animated joint by
   joint, holding and wearing what is equipped, with anime-style speed
   lines, impact frames and close-ups.
-- **Pictures and faces:** 114 illustrations that live (fires breathe,
+- **Pictures and faces:** 140 illustrations that live (fires breathe,
   stars twinkle, birds cross) and more than a hundred animated
   portraits whose faces change with what they say.
 - **Smooth:** the page glides, screens fade into each other, and a long

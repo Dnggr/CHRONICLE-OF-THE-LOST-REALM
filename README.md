@@ -13,7 +13,7 @@ through the aftermath of the events they settled.
 
 ## Download
 
-**[⬇ Download the APK (v1.16.0, 70 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.16.0.apk)**
+**[⬇ Download the APK (v1.17.0, 71 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.17.0.apk)**
 
 Android 7.0 or newer. It plays offline and asks for no permissions.
 
@@ -25,13 +25,13 @@ Android 7.0 or newer. It plays offline and asks for no permissions.
 Android or Play Protect may warn that the app is from an unknown
 developer. That is expected for a game that is not on the Play Store.
 
-**Coming from v1.14.0 or v1.15.0?** Install over it. Your realm is kept.
+**Coming from v1.14.0, v1.15.0 or v1.16.0?** Install over it. Your realm is kept.
 
 **Coming from v1.13.0 or older?** The game now has a new app id and its
 own signing key, so it installs beside the old one and starts a fresh
 realm. Uninstall the old app when you are done with it.
 
-SHA-256: `b6590c3031758ddb40c06d6628cf3bfd0118d86b700b41323c4aea3fe660d91a`
+SHA-256: `9d4089971cfc5ee3fe4e14277b4c2b8fcaecf5240a33838585d24f4728f64b97`
 
 Only the latest version is published. Older builds are not kept.
 
@@ -49,7 +49,15 @@ Only the latest version is published. Older builds are not kept.
 
 Six of the pictures in the story:
 
-![A harvest table, lanterns in a village, a sickroom at night, a campfire, Halla by the well, a harbour](docs/screenshots/pictures.png)
+![Children skipping by a well, a woman mending a barn roof, a night street, a dwarven forge, a boat in a bay, a dragon at a barn door](docs/screenshots/pictures.png)
+
+They move, and so does your hero, on the road into every chapter:
+
+![A chapter card with the hero walking through snow, above a night picture with twinkling stars](docs/screenshots/road.gif)
+
+One face, five feelings:
+
+![Three portraits, each calm, glad, sad, stern and shocked](docs/screenshots/moods.png)
 
 Fifty of the people you meet:
 
@@ -90,8 +98,12 @@ Fifty of the people you meet:
 - **Fighters that move:** every hero and enemy is animated joint by
   joint, holding and wearing what is equipped, with anime-style speed
   lines, impact frames and close-ups.
-- **Pictures and faces:** 89 illustrations and more than a hundred
-  animated portraits, so the people who matter look like somebody.
+- **Pictures and faces:** 114 illustrations that live (fires breathe,
+  stars twinkle, birds cross) and more than a hundred animated
+  portraits whose faces change with what they say.
+- **Smooth:** the page glides, screens fade into each other, and a long
+  sitting costs no more to draw than a short one. On a fast phone
+  screen it asks for the full refresh rate.
 - **A score and sounds of its own:** music for each mood of the story,
   and blows that sound like the blade, club, claw or arrow behind them.
 - **Love routes, a crossroads between events,** a pedlar, bounties and

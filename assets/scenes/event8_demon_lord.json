@@ -674,19 +674,6 @@
     },
     "choices": [
       {
-        "id": "event8_names_gaps_3",
-        "label": "\"Somebody was here.\" Read out what you wrote down on the road",
-        "condition": "flags.gaps_kept == 3 && flags.gaps_read == false",
-        "aftermath": "They are not names. You say so, before you begin. They are only the places where one was.\n\nThere are not very many. You had meant to do it every time. You read out what there is, and leave a space after each one, about as long as a name.\n\nNobody can fill them. But they are quiet for each, and it is a good quiet. It is the kind you leave for a person, and not the other kind.\n\n@Tilde: I'll rule a line for them. A proper one. So that nobody writes over it.",
-        "outcomeSuccessNode": "event8_names",
-        "effects": {
-          "world_flags.gaps_read": true,
-          "world_flags.demon_names_spoken": true,
-          "reputation.honor": 1,
-          "run_history": "Kept a place for some of the names that had gone"
-        }
-      },
-      {
         "id": "event8_names_gaps_2",
         "label": "\"Somebody was here.\" Read out what you wrote down on the road",
         "condition": "flags.gaps_kept == 2 && flags.gaps_read == false",
@@ -715,7 +702,7 @@
       {
         "id": "event8_names_gaps_all",
         "label": "\"Somebody was here.\" Read out all the ones you wrote down on the road",
-        "condition": "flags.gaps_kept >= 4 && flags.gaps_read == false",
+        "condition": "flags.gaps_kept >= 3 && flags.gaps_read == false",
         "aftermath": "They are not names. You say so, before you begin. They are only the places where one was.\n\nThere was one between a Cooper and a Dace. There was one with a blue door, and a chipped jug, who got the words wrong on purpose. There was a woman who had pinned up her hair.\n\nYou stop. There is a big man standing up, at the back, in half a pikeman's coat. He has his hand on the front of it.\n\n@Pikeman: Lys. It's Lys. She got them wrong on _purpose._\n\nThen somebody else is on her feet. _Dace_ was next to _Cress,_ she says. Old Cress, with the donkeys! Nobody had thought of him in a year. It goes round the barn like a fire through dry grass. They are shouting. Tilde cannot write fast enough, and she is laughing, and there is ink all up her arm.\n\nYou had only kept the places. It turns out that that was enough. They had somewhere to come back to.",
         "outcomeSuccessNode": "event8_names",
         "effects": {

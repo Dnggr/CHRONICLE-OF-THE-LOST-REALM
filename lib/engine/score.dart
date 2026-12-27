@@ -87,6 +87,7 @@ Track trackFor(String sceneId, [String arcId = '']) {
   // The dragon's own hours; the pastures under her have another tune.
   if (on(const [
     'event7',
+    'herald_',
     'origin_demon',
     'dragon_night_raid',
     'dragon_raid',

@@ -1815,3 +1815,22 @@ and in a browser build that tunes, places, cues and the hush really play.
 Cost: about 11 MB more in the app.
 
 Open: nobody has listened to it yet. The owner has two samplers to judge.
+
+## 2026-12-27 — The enemy has a voice before the end (branch only)
+
+The Herald Unbound was met once, on a bridge, near the end of chapter 7. Now
+it comes three times on the road (`tool/story/herald.py`, 7 pages): a knock
+at an inn (before chapter 4 or 5), a voice in a well (before 6), a mask at
+the crossroads (before 7). Each visit can be left alone.
+
+- **Who it is:** the first one nobody let in. A child sent out for wood, in
+  snow; each of the family thought another had opened. It said its name all
+  night until it wore out. It is polite, never lies and never threatens.
+- **The lesson:** you can be sorry for somebody and still keep the door shut.
+- **What remembers it:** the bridge (`event7_parley`: a new answer and two
+  lines), the omens, Iska's plan, and the naming of the dead
+  (`event8_names`), where it knocks one last time.
+- Its pictures showed an ordinary man. `tool/stage.py` now draws the hood and
+  the smooth mask; three chapter 7 pictures and the portrait were redrawn.
+- `test/herald_test.dart` walks the thread. Do not start two `flutter test`
+  runs at the same moment: they rebuild the same asset folder and one fails.

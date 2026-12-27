@@ -18,6 +18,9 @@ class SceneRepository {
     // page of each origin comes to say what became of it.
     'assets/scenes/somebody_from_home.json',
     'assets/scenes/unfinished_business.json',
+    // Written by tool/story/herald.py: the enemy of the last chapters, met
+    // three times on the road before them.
+    'assets/scenes/herald.json',
     'assets/scenes/origin_prologues.json',
     'assets/scenes/crossroads.json',
     'assets/scenes/crossroads_reputation.json',

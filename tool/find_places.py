@@ -52,7 +52,7 @@ BY_HAND = {
             'event1_courier chapter1_harvest_time_passes chapter1_harvest_event civilian_return_home_01 civilian_return_fields '
             'civilian_return_convergence civilian_aldenmoor_joss_visit royal_birthright event5_mourning event5_war_after halla_second_board '
             'halla_second_terms halla_last_ally halla_last_bought halla_last_owed halla_last_open salt_road_petra_roof prologue_start',
-    'void': 'event8_revealed event8_walk event8_shadow event8_chorus event7_door_held event7_first_knock',
+    'void': 'herald_one_open herald_two_price herald_three herald_three_step event8_revealed event8_walk event8_shadow event8_chorus event7_door_held event7_first_knock',
     'marsh': 'event4_cough event4_market event4_pit event4_line event4_eve event4_settled event4_coda event4_contained eyes_plague',
 }
 

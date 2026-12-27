@@ -1153,6 +1153,42 @@
         }
       },
       {
+        "id": "road_herald_1",
+        "label": "Take the last room at the inn. It is late",
+        "condition": "flags.road_to == 'event4_cough' && flags.herald_one == false",
+        "preview": "A bed, and a door that shuts.",
+        "aftermath": "The landlady gives you a candle, and tells you which stair creaks.",
+        "outcomeSuccessNode": "herald_one",
+        "effects": {}
+      },
+      {
+        "id": "road_herald_1b",
+        "label": "Take the last room at the inn. It is late",
+        "condition": "flags.road_to == 'event5_kings_health' && flags.herald_one == false",
+        "preview": "A bed, and a door that shuts.",
+        "aftermath": "The landlady gives you a candle, and tells you which stair creaks.",
+        "outcomeSuccessNode": "herald_one",
+        "effects": {}
+      },
+      {
+        "id": "road_herald_2",
+        "label": "Draw yourself some water from the well",
+        "condition": "flags.road_to == 'event6_strange_sails' && flags.herald_one == true && flags.herald_two == false",
+        "preview": "Nobody else seems to be thirsty.",
+        "aftermath": "The rope is stiff, and very cold for the time of year.",
+        "outcomeSuccessNode": "herald_two",
+        "effects": {}
+      },
+      {
+        "id": "road_herald_3",
+        "label": "Get up before the others, and see who is standing in the road",
+        "condition": "flags.road_to == 'event7_omens' && flags.herald_one == true && flags.herald_three == false",
+        "preview": "You know that voice.",
+        "aftermath": "You take your boots out with you, so as not to wake them.",
+        "outcomeSuccessNode": "herald_three",
+        "effects": {}
+      },
+      {
         "id": "road_on_dragon_smoke",
         "label": "Shoulder your pack and take the hill road north",
         "condition": "flags.road_to == 'dragon_smoke'",

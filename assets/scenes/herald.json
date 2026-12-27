@@ -1,0 +1,259 @@
+[
+  {
+    "sceneId": "herald_one",
+    "arcId": "herald",
+    "illustrationId": null,
+    "narrative": "The inn has one room left. It is the small one, at the end of the passage. You are asleep before your second boot is off.\n\nThen you are awake, and you do not know why.\n\nSomebody is knocking at your door.\n\nIt is not loud. Three knocks, and a wait. Three knocks, and a wait. It is how you would knock if you did not want to be a trouble.\n\n@Voice: Excuse me. I am sorry that it is so late. May I come in?\n\nIt is a pleasant voice. You are sure that you know it. It is on the tip of your tongue whose it is.\n\nThere is a gap under the door, and a lamp out there in the passage. You can see the light on the boards, all the way along. Nothing is standing in it.",
+    "choices": [
+      {
+        "id": "herald_one_1",
+        "label": "\"Who is it?\"",
+        "aftermath": "It does not answer at once. You have the feeling that you have surprised it.\n\n@Voice: Do you know, they hardly ever ask?",
+        "outcomeSuccessNode": "herald_one_talk",
+        "effects": {}
+      },
+      {
+        "id": "herald_one_2",
+        "label": "Get up, and open the door",
+        "aftermath": "The boards are cold. You lift the latch. It is what you do, when somebody knocks.",
+        "outcomeSuccessNode": "herald_one_open",
+        "effects": {}
+      },
+      {
+        "id": "herald_one_3",
+        "label": "Lie still. Hold your breath, and wait for it to go",
+        "aftermath": "Three knocks, and a wait. You count forty of them.\n\n@Voice: It is quite all right. I will try next door.\n\nYou lie there and listen to it going along the passage. Three knocks, and a wait. Three knocks, and a wait. At the last door there is the sound of a latch.\n\nIn the morning they tell you that the pedlar in the end room went off very early. He left his boots, and his pack. He left the door wide open. You eat your porridge. You do not tell them what you heard, and it sits in you all day like a stone.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.herald_one": true,
+          "run_history": "Heard a knock in the night, and let it go on to the next door"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "herald_one_talk",
+    "arcId": "herald",
+    "illustrationId": null,
+    "narrative": "@Voice: I am nobody that you have met. I only use what people have left lying about. This voice was on a stair. Somebody had been listening for it for years.\n\n@You: What do you want?\n\n@Voice: I would like to come in.\n\n@You: Why?\n\nThere is another wait. You can hear that it is thinking. You can hear that nobody is breathing.\n\n@Voice: It is warm where you are. I can tell by the way you sound.\n\nIt says that quite simply. A child might say it. You find that you have put your bare feet down on the floor, and that you are sitting on the edge of the bed. One hand is out in front of you, toward the latch.\n\nYou look at the hand.",
+    "choices": [
+      {
+        "id": "herald_one_talk_1",
+        "label": "Take the hand back. \"No. I am sorry. Good night\"",
+        "aftermath": "@Voice: Thank you. They mostly shout.\n\nIt does not go off along the passage. It is simply not there any more, all at once, like a sound when it stops.\n\nYou bang on every door in the place, and you shout through each of them until somebody swears at you. They are all in there. They are all alive, and they think that you are drunk. You have never been so pleased to be sworn at.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.herald_one": true,
+          "attributes.wisdom": 1,
+          "reputation.commonfolk": 1,
+          "run_history": "Said no, politely, to something that knocked in the night"
+        }
+      },
+      {
+        "id": "herald_one_talk_2",
+        "label": "Keep it talking until it gets light",
+        "requiredAttribute": "charisma",
+        "difficultyClass": 12,
+        "outcomeFailNode": "road_crossroads",
+        "aftermathFailure": "You ask it what it can hear. It can hear a mouse. It can hear that your left knee was broken once.\n\n@Voice: You are tired. You need not keep this up for my sake.\n\nIt is so kind about it. You wake on the floor, with your cheek on the boards and your arm stretched out under the door, right up to the elbow. The passage is empty. The arm is as cold as a fish. It is noon before you can close your hand.",
+        "aftermath": "You ask it what it can hear. It can hear a mouse. It can hear the cook, dreaming. It can hear that your left knee was broken once.\n\nIt asks you what porridge is. You do your best.\n\nToward dawn your eyes shut, only for a moment. When you open them your hand is on the latch. You do not remember crossing the room.\n\nThen a cock crows, and there is only a passage out there, and a lamp that has burned dry.\n\nYou did not let it in. But you had been talking for hours by then, and you had forgotten that there was any reason not to.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.herald_one": true,
+          "run_history": "Talked until dawn with something on the other side of a door"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "herald_one_open",
+    "arcId": "herald",
+    "illustrationId": null,
+    "narrative": "There is nobody there.\n\nThere is the passage, and the lamp. There is a smell of snow. It is not the time of year for snow.\n\nOn the boards, just outside your door, there are two wet footprints. They are side by side, with the toes pointing in. They are very small.\n\nAs you look at them, there are two more. These ones are on your side.\n\n@Voice: Thank you.\n\nIt is behind you, in the room. It sounds a little surprised.\n\n@Voice: That is one.",
+    "choices": [
+      {
+        "id": "herald_one_open_1",
+        "label": "Turn round",
+        "aftermath": "There is your bed, and your boots. There is nobody in the room.\n\nBut the fire has gone out, and it was a good fire. The water in the jug has a skin of ice on it. You get back under the blankets with all your clothes on, and you cannot get warm, that night or the next.\n\nYou had only opened a door. It is a thing that you had always been rather proud of. You had never before thought to ask first.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.herald_one": true,
+          "world_flags.herald_let_in": true,
+          "health": -8,
+          "run_history": "Opened a door in the night to something that asked nicely"
+        }
+      },
+      {
+        "id": "herald_one_open_2",
+        "label": "Do not turn round. Walk out, and take the lamp with you",
+        "aftermath": "You go along the passage in your socks. You do not run. You sit down in the kitchen, with your back against the oven, and you keep the lamp between your knees.\n\nThe cook finds you there in the morning. You have to tell her something. You tell her all of it.\n\nShe does not laugh. She goes up with a broom, and she shuts that door, and nails a board across it. She has been saying for years that there was a draught.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.herald_one": true,
+          "world_flags.herald_let_in": true,
+          "reputation.commonfolk": 1,
+          "run_history": "Opened a door in the night, and told somebody about it in the morning"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "herald_two",
+    "arcId": "herald",
+    "illustrationId": null,
+    "narrative": "You let the bucket down for a drink. It takes a long time to reach the water. You do not hear it get there.\n\nYou lean over. It is black down there, and a little cold air comes up into your face.\n\nYou say hello. It is only what people do, at a well.\n\n_Hello,_ says the well, as they do.\n\nThen it says something that you did not.\n\n@Voice: It is you. I had hoped that it would be. You were civil.\n\nThe carters are ten steps off, frying onions. None of them has looked up.\n\n@Voice: I have been thinking about how to thank you. I know a good many things. They are told to me, at doors. If you like, you may ask me one, and I will tell you what is so.",
+    "choices": [
+      {
+        "id": "herald_two_1",
+        "label": "\"The ones who have died. Are they all right?\"",
+        "aftermath": "@Voice: I have not got them. People think that I have. I have only what was left on the step: the voices, and the knocking.\n\n@Voice: Where they went, they went in. I could hear that much. Somebody opened to them.\n\nIt says it in the way that you might tell somebody about the sea, when you had only read of it.\n\nYou have to look at the onions for a little while.",
+        "outcomeSuccessNode": "herald_two_price",
+        "effects": {
+          "health": 10
+        }
+      },
+      {
+        "id": "herald_two_2",
+        "label": "\"What are you going to do?\"",
+        "aftermath": "@Voice: I am going to come to a town with a bell, where the grain road meets the river. I will knock on every door in it.\n\n@Voice: I shall not break any of them. I never have. You will find that hard to believe later on, and it will be true.\n\nYou ask it why it would tell you that.\n\n@Voice: You asked.",
+        "outcomeSuccessNode": "herald_two_price",
+        "effects": {
+          "world_flags.herald_told_town": true
+        }
+      },
+      {
+        "id": "herald_two_3",
+        "label": "\"How do people keep you out?\"",
+        "aftermath": "It laughs. You wish that it had not. It is a nice laugh, and it is somebody's.\n\n@Voice: Nobody has ever thought of asking _me._\n\n@Voice: Shut it. That is all. I cannot do one thing about a door that somebody means to keep shut. But they must know that I am there, and mean it. It is no good if they are only asleep.",
+        "outcomeSuccessNode": "herald_two_price",
+        "effects": {
+          "world_flags.herald_told_shut": true,
+          "attributes.wisdom": 1
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "herald_two_price",
+    "arcId": "herald",
+    "illustrationId": null,
+    "narrative": "@Voice: Now I would like to ask you one. It is only fair.\n\nThe rope is quite still in your hands.\n\n@Voice: When they open it. When you have been out in the cold, and you knock, and they open it, and it is somebody who is glad. What is that like?\n\nYou wait for the rest. There is no rest. That is the whole of what it wants to know.\n\n@Voice: I have stood very near it. I have heard it so many times. It always shuts again before I can see.",
+    "choices": [
+      {
+        "id": "herald_two_price_1",
+        "label": "Tell it. As well as you can",
+        "aftermath": "You say that the light hurts your eyes. You say that somebody takes your coat, and says that you are wet, as if you might not have noticed. There is a noise that people make. It is not a word.\n\nYou say that for about a minute nobody wants anything from you at all.\n\nYou go on for longer than you had meant to. The onions are burning. When you stop, there is not a sound from down there. You think that it has gone.\n\n@Voice: Thank you. I had thought that it was the fire.\n\nYou pull the bucket up. It is full, and it is very good water.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.herald_two": true,
+          "world_flags.herald_told_home": true,
+          "reputation.honor": 1,
+          "run_history": "Told a voice in a well what it is like to come home"
+        }
+      },
+      {
+        "id": "herald_two_price_2",
+        "label": "\"You will not get that from me\"",
+        "aftermath": "@Voice: No. I did not think that I should.\n\nIt is not angry. You would have liked it to be angry.\n\nYou haul up the bucket. It is empty and dry, and there is a little snow in the bottom.\n\nYou think about it on and off for days. You had kept something back from a thing that wants to swallow up the world. Of course you had. You cannot think why it should feel like having eaten in front of a beggar.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.herald_two": true,
+          "attributes.constitution": 1,
+          "run_history": "Refused to tell a voice in a well what it is like to come home"
+        }
+      },
+      {
+        "id": "herald_two_price_3",
+        "label": "Cut the rope, and put the lid on the well",
+        "aftermath": "The bucket goes down. You listen for it. You are still listening when you have got the lid on, and a millstone on top of the lid.\n\n@Carter: Here! That's the only water for six miles!\n\nYou tell them that it has gone bad. You must have a look on your face, because not one of them argues. They pour away their tea.\n\nUnder the lid, very faintly, something says that it quite understands.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.herald_two": true,
+          "reputation.commonfolk": -1,
+          "run_history": "Stopped up a well because of what was talking in it"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "herald_three",
+    "arcId": "herald",
+    "illustrationId": null,
+    "narrative": "You are up before anybody. There has been a frost in the night, and the four roads are all white.\n\nSomebody is standing in the middle of them.\n\nIt has got a body now. It is about as tall as you are. It has a long grey coat, and a mask, and there is nothing at all on the mask. It has no eyes in it. It is as smooth as an egg.\n\nThere are footprints all over the crossroads, from yesterday. There are none behind it.\n\n@Herald Unbound: Good morning. I wished you to see me first by daylight. I am told that it is less of a shock.\n\nYou know the voice. It has been outside your door.\n\n@Herald Unbound: The next time, there will be a great many of us, and there will not be time to talk.",
+    "choices": [
+      {
+        "id": "herald_three_1",
+        "label": "\"Whose door was it? The first one\"",
+        "aftermath": "The mask had been turned a little toward the inn. It comes back round to you, and stops.\n\n@Herald Unbound: What makes you think that there was a first one?\n\n_You knock like somebody who was told not to be a trouble,_ you say.",
+        "outcomeSuccessNode": "herald_three_step",
+        "effects": {}
+      },
+      {
+        "id": "herald_three_2",
+        "label": "\"You could stop\"",
+        "aftermath": "@Herald Unbound: Could you? If you were outside, and it was cold, and you could see a light?\n\nIt really is asking you. You think about it. You owe it that.\n\n_I would knock,_ you say. _I would not have to come in with an army._\n\n@Herald Unbound: I knocked for a very long time, before there was an army.",
+        "outcomeSuccessNode": "herald_three_step",
+        "effects": {
+          "reputation.honor": 1
+        }
+      },
+      {
+        "id": "herald_three_3",
+        "label": "Draw, and strike it down here and now",
+        "aftermath": "It does not move. The blade goes in at the shoulder and comes out at the hip. It is like cutting smoke in a coat.\n\nThe coat folds up on the road. The mask lies on top of it, face up, looking at nothing.\n\n@Herald Unbound: I did not think that it would work, either. But I can see why you would want to have tried.\n\nThe voice is behind the inn door. Then it is a long way off. Then it is only cold.\n\nYou are left standing in the road, with a sword in your hand, out of breath. Two carters are staring at you from under a wagon. There is no coat. There is one long cut in the frost.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.herald_three": true,
+          "attributes.strength": 1,
+          "run_history": "Struck at the Herald on an empty road, and hit nothing"
+        }
+      }
+    ]
+  },
+  {
+    "sceneId": "herald_three_step",
+    "arcId": "herald",
+    "illustrationId": null,
+    "narrative": "It is quiet for so long that you think it will not tell you.\n\n@Herald Unbound: There was snow. There was a step, and a door, with a light under it. I had been sent out for wood, and I had been a long time, because I was small.\n\n@Herald Unbound: They had dropped the bar. I do not think that they meant it. I think that each of them thought that one of the others had let me in.\n\nIt says this in the clerk's voice, the one for reading lists.\n\n@Herald Unbound: I said who I was. That is how it is done. You knock, and you say who you are. I said it all night, so that they would know that it was only me. I said it until it was just a noise.\n\n@Herald Unbound: I have been trying to remember what it was that I said.\n\nThe sun is coming up. It shines on the frost, and on the mask, and it does not make either of them any warmer.",
+    "choices": [
+      {
+        "id": "herald_three_step_1",
+        "label": "\"I am sorry. Somebody should have counted. And I am still going to shut the door\"",
+        "aftermath": "It puts its head on one side.\n\n@Herald Unbound: Both of those?\n\n_Both,_ you say. _It was wrong, what happened to you. You are not going to do it to them._\n\nYou had not known that you could say the two things in one breath. You had always thought that you would have to choose: you could be sorry for a thing, or you could stand up to it.\n\n@Herald Unbound: Nobody has said the first part before.\n\nIt bows to you. It walks away down the river road, and this time there are footprints. They are small ones. They go on for about ten yards.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.herald_three": true,
+          "world_flags.herald_pitied": true,
+          "attributes.wisdom": 1,
+          "reputation.honor": 1,
+          "run_history": "Was sorry for the Herald, and told it no"
+        }
+      },
+      {
+        "id": "herald_three_step_2",
+        "label": "\"There are children in that town. They are as small as you were\"",
+        "aftermath": "@Herald Unbound: Yes. I know. I have heard them being called in.\n\nYou wait. You had thought that it would see.\n\n@Herald Unbound: They will not be cold, you know. There will be so many of us. There will not be anybody left inside, and so nobody will be out.\n\nIt believes that. That is the worst thing. It has been hurt so long that it thinks it is being kind.\n\nIt bows, and goes. You stand at the crossroads until the carters are up. Then you ask each of them how many they came with, and make them count.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.herald_three": true,
+          "world_flags.herald_pitied": true,
+          "reputation.commonfolk": 1,
+          "run_history": "Learned what the Herald is, and what it thinks it is doing"
+        }
+      },
+      {
+        "id": "herald_three_step_3",
+        "label": "Hold out your hand to it",
+        "aftermath": "It looks at the hand. You would swear that it does, with no eyes.\n\nIt puts its glove in yours. There is nothing in the glove but cold. It climbs up your arm like water up a rag, and it goes on climbing, past the elbow, and past the shoulder. You think that you will count to ten.\n\nYou get to seven. You are the one who lets go.\n\n@Herald Unbound: Yes. That is what happens. Thank you for going so far.\n\nYou cannot feel your fingers until dinner time. You are not ashamed of the seven. But you know something now that you did not know before. You could give it everything that you have, and it would not be any warmer. There would only be two of you out in the snow.",
+        "outcomeSuccessNode": "road_crossroads",
+        "effects": {
+          "world_flags.herald_three": true,
+          "world_flags.herald_pitied": true,
+          "health": -8,
+          "attributes.constitution": 1,
+          "run_history": "Held the Herald's hand for a count of seven"
+        }
+      }
+    ]
+  }
+]

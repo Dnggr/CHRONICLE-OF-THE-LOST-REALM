@@ -147,6 +147,13 @@
           "run_history": "Refused to give a shape to the omens at Cawdle Cross"
         }
       }
+    ],
+    "remembers": [
+      {
+        "when": "flags.herald_told_town == true",
+        "after": "Cawdle Cross is where the grain road",
+        "text": "_A town with a bell, where the grain road meets the river._ You had been told about it, down a well. You count the doors as you go in. You stop at sixty."
+      }
     ]
   },
   {
@@ -900,6 +907,19 @@
         }
       },
       {
+        "id": "legion_parley_step",
+        "label": "\"You were left on a step. They were not. Take yourself off mine\"",
+        "condition": "flags.herald_pitied == true",
+        "preview": "It told you something once, at a crossroads.",
+        "aftermath": "The mask does not move. But behind it, all along the front rank, there is a small sound. It is ice, when somebody steps on it.\n\n@Herald Unbound: You remembered that.\n\n@You: Somebody ought to.\n\nIt turns its head, and looks back over its shoulder at the fields. You have the strangest idea. You think that it is looking to see if anybody is coming.\n\n@Herald Unbound: I shall still knock.\n\n@You: I know. And I shall still not open.\n\n@Herald Unbound: Until the bell, then. You may have until the bell. I shall keep the small ones back until you are off the bridge. It is no more than manners.\n\nYou walk the ninety paces. Nothing says your name. When you reach the bank, Iska is holding her slate against her chest with both arms.\n\n@Iska: What did you _say_ to it? They've stopped. The whole front of them. They've stopped to let you by.",
+        "outcomeSuccessNode": "event7_evacuation",
+        "effects": {
+          "health": 10,
+          "reputation.honor": 1,
+          "run_history": "Spoke to the Herald Unbound about a step in the snow, and still said no"
+        }
+      },
+      {
         "id": "legion_parley_mask",
         "label": "Reach up and take hold of the mask",
         "preview": "No one has touched it and come back. You would be finding out why.",
@@ -910,6 +930,18 @@
         },
         "isFatal": true,
         "fatalCause": "Took hold of the Herald Unbound's mask on the Tithe Bridge, and stepped through the door behind it"
+      }
+    ],
+    "remembers": [
+      {
+        "when": "flags.herald_let_in == true",
+        "after": "@Herald Unbound: Nothing you have not already given",
+        "text": "@Herald Unbound: But then, you opened to me once before. It was a small room, at the end of a passage. You did not even ask my name."
+      },
+      {
+        "when": "flags.herald_told_home == true",
+        "after": "@Herald Unbound: Nothing you have not already given",
+        "text": "@Herald Unbound: I have thought about what you told me, at the well. About the coat. I have told the others. We should all like to see it."
       }
     ]
   },
@@ -1625,6 +1657,13 @@
         "effects": {
           "run_history": "Fought the Dark Legion until the last road closed"
         }
+      }
+    ],
+    "remembers": [
+      {
+        "when": "flags.herald_told_shut == true",
+        "after": "@Iska: So. One stroke of the bell",
+        "text": "@You: She is right. I asked it once. It cannot do a thing about a door that somebody means to keep shut."
       }
     ]
   },

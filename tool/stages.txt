@@ -576,3 +576,11 @@ own_wanderer | cottage | rain_dusk | osric@1.2,3.4; girl@0.6,3.2; hero | curtain
 own_wanderer_choice | river | night | osric@0.8,3:sit; hero@-0.6,2.9:sit | boat@3,5.4; rope@1.8,3.2; lantern@1.6,2.8 | near
 own_wanderer_one | cottage | day | osric@0.9,3.4:chair; girl@2,3.4; hero | table@1,2.8*.8; cloth#4e6a48@1,2.7,.7*.6; coins#8a9098@0.4,2.5,.7*.6; hearth@-2.6,6.2 | near
 own_wanderer_two | river | predawn | hero@-0.6,2.6; osric@2.2,5.6 | house@3.4,8; boat@-2.8,5.6; lantern@2.8,5.4,1.1; rope@0.8,3.4 | eye
+# --- the Herald, three times on the road ---
+herald_one | chamber | night | hero@-2.2,3.4:sit | bed@-2.8,3.7; door#5a3320@1.4,6; glow#ffb050@1.4,5.6,.05*.5; boots@0.2,2.4; stump@-0.9,3.9; candle@-0.9,3.9,.5 | eye
+herald_one_talk | chamber | night | hero@-0.9,3.2:sit | bed@-1.6,3.6; door#5a3320@1.8,5.6; glow#ffb050@1.8,5.2,.05*.5; boots@0.6,2.2 | near
+herald_one_open | chamber | night | hero@-1.6,1.4 | opendoor#10101c@1.2,5.4; puddle#b8e4ff@0.5,4.1*.3; puddle#b8e4ff@1,4.1*.3; puddle#b8e4ff@0.4,3.1*.3; puddle#b8e4ff@0.9,3.1*.3; lantern@-0.6,3 | high
+herald_two | road | dusk | hero@0.2,2.6:back; carter@-3.6,6:sit; carter@-4.6,6.6 | well@0.9,3.4*1.2; bucket@-0.4,2.6; wagon@-4,8.4; fire@-3.6,5*.6 | eye
+herald_two_price | road | night | hero@-0.2,2.6 | well@0.9,3*1.3; glow#a0c8ff@0.9,3,1*.5; rope@0,2.2 | near
+herald_three | road | predawn | herald_unbound@0.7,3.2 | signpost@2.8,5.6; wagon@-4.2,8 | near
+herald_three_step | snow | night | child@0.7,3.6:sit; hero@-3.4,1.4 | door#5a3320@1,4.6; glow#ffb050@1,4.3,.05*.7; log@2.2,3.4~20; log@2.3,3~-15 | near

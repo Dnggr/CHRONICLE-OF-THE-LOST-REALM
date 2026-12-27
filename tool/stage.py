@@ -985,6 +985,11 @@ def put(name, x, y, z, poses, color):
         else:
             figure(x, y, color or HERO, h=1.75, staff=not INFO['interior'] and 'nostaff' not in poses, z=z)
         return
+    if name == 'herald_unbound':  # a grey coat, a hood, and a mask as smooth as an egg
+        h = 1.86
+        body(x, y, h, (0.075, 0.07, 0.1), hood=True, cloak=True, skirt=True, z=z)
+        ball((x, y - 0.17 * h / 1.8, z + h * 0.895), 0.135 * h, mat((0.86, 0.84, 0.9), emit=0.35), scale=(0.74, 0.62, 1.0))
+        return
     cloth, h, skirt, tool, hair, skin = who(name)
     cloth = color or cloth
     skin = skin or random.choice(SKINS)

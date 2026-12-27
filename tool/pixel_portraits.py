@@ -460,21 +460,14 @@ def head(cv, p, skin, hair, frame):
             cv.set(x, MOUTH_Y, t); cv.set(x, MOUTH_Y - 1, t)
     if p.get('mask'):
         m = ramp(rgb(p['mask']))
-        for y in range(TOP + 3, CHIN + 1):
+        # As smooth as an egg: no eyes in it, no mouth, only the light.
+        mid = (TOP + 4 + CHIN) / 2
+        for y in range(TOP + 1, CHIN + 2):
             for x in range(N):
-                if cv.tag[y, x] == SK and abs(x - CX) < 10:
-                    cv.set(x, y, m[3] if x < 20 else m[2] if x < 27 else m[1], SK)
-        for ex in EYES:
-            for i in range(4):
-                cv.set(ex + i, EYE_Y, rgb('#14121C'))
-                cv.set(ex + i, EYE_Y + 1, rgb('#14121C') if 0 < i < 3 else m[1])
-            if not blink:
-                cv.set(ex + 1, EYE_Y, rgb('#E07B2E'))
-        for y in range(TOP + 4, CHIN):
-            cv.set(24, y, m[0])
-        if talk:
-            for x in range(22, 26):
-                cv.set(x, MOUTH_Y, m[0])
+                u, v = (x - CX + 0.5) / 9.6, (y - mid) / ((CHIN - TOP) / 2 + 0.5)
+                if u * u + v * v < 1:
+                    k = u * 0.75 + v * 0.55 + (u * u + v * v) * 0.35
+                    cv.set(x, y, m[3] if k < 0.12 else m[2] if k < 0.62 else m[1], SK)
     if p.get('glasses'):
         g = rgb(p['glasses'])
         lens = mix(g, rgb('#F6F1E0'), 0.45)

@@ -776,6 +776,21 @@
         }
       },
       {
+        "id": "demon_name_herald",
+        "label": "\"There was a child who was sent out for wood, and they dropped the bar\"",
+        "condition": "flags.herald_pitied == true && flags.demon_named_herald == false",
+        "preview": "The first of all of them. Somebody ought to say it.",
+        "aftermath": "You say that there was snow. You say that each of them thought that one of the others had let him in.\n\nSomebody at the back wants to know what he was called. You do not know. He did not know either. He had said it all night, and it wore out.\n\nIt is very quiet in the barn. Then somebody knocks.\n\nThree knocks, and a wait. It is not loud.\n\nNobody screams. They look at the door, and they look at you. You go and stand on your side of it, and you put your palm flat on the wood.\n\n_We heard you,_ you say. _We know that you are there. You were only small, and it was not your fault, and somebody should have come._\n\nYou do not lift the bar.\n\nThere is a long wait. You can hear two hundred people not breathing. And then, from quite low down, about as high as your belt, you hear somebody sit down on the step, and sigh, like a child who has been told at last that it can stop.\n\nThe knocking does not come again, that night or any other.\n\n@Tilde: What shall I put?\n\n@You: Put that he was here. Put that we were late.",
+        "outcomeSuccessNode": "event8_names",
+        "effects": {
+          "world_flags.demon_named_herald": true,
+          "world_flags.demon_names_spoken": true,
+          "health": 10,
+          "reputation.honor": 2,
+          "run_history": "Told the Herald, through a shut door, that somebody had heard it"
+        }
+      },
+      {
         "id": "demon_name_unknown",
         "label": "\"And the ones whose names I never learned. I'm going to describe them instead.\"",
         "condition": "flags.demon_named_unknown == false",

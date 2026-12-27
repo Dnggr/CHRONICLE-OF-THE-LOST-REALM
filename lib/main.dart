@@ -52,6 +52,7 @@ Future<void> main() async {
     sfxVolume: prefs.sfxVolume,
   );
   await LiveArt.load();
+  await Score.load();
   // The letters are ready before the first page is, so it never opens in
   // one font and changes to another.
   await GoogleFonts.pendingFonts([
@@ -239,7 +240,12 @@ Track _trackFor(GameController c) {
   if (c.screen != AppScreen.playing) return Track.menu;
   final battle = c.battle;
   if (battle != null) {
-    return Enemies.bosses.contains(battle.enemy.id) ? Track.boss : Track.battle;
+    if (Enemies.bosses.contains(battle.enemy.id)) return Track.boss;
+    // Drilled people fight to one tune, and things that stalk to another.
+    return switch (battle.enemy.nature) {
+      Nature.beast || Nature.coward || Nature.hunter => Track.hunt,
+      _ => Track.battle,
+    };
   }
   final scene = c.currentScene;
   return trackFor(scene?.sceneId ?? '', scene?.arcId ?? '');
@@ -250,13 +256,12 @@ Track _trackFor(GameController c) {
 Air? _airFor(GameController c) {
   if (c.isDead) return Air.wind;
   if (c.screen != AppScreen.playing) return null;
-  var weather = Weather.none;
+  Weather? weather;
+  Air? place = Score.placeOf(c.currentScene?.sceneId ?? '');
   for (final entry in c.sceneLog.reversed) {
-    final falling = Pictures.all[entry.picture];
-    if (falling != null) {
-      weather = falling;
-      break;
-    }
+    weather ??= Pictures.all[entry.picture];
+    place ??= Score.placeOf(entry.picture);
+    if (weather != null && place != null) break;
   }
-  return airFor(c.currentScene?.sceneId ?? '', weather);
+  return airFor(weather ?? Weather.none, place);
 }

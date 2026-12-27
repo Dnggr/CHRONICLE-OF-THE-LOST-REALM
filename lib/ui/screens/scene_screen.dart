@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 
 import '../../engine/audio.dart';
 import '../../engine/game_controller.dart';
+import '../../engine/score.dart';
 import '../../engine/settings_controller.dart';
 import '../../models/scene_log_entry.dart';
 import '../../models/scene_node.dart';
@@ -170,8 +171,11 @@ class _SceneScreenState extends State<SceneScreen>
   /// keyed on it so they come up at once instead of on the old timer.
   int _finished = 0;
 
-  void _arriving(String beat) => _busyUntil =
-      DateTime.now().add(Duration(milliseconds: beatRevealTime(beat)));
+  void _arriving(String beat) {
+    _busyUntil =
+        DateTime.now().add(Duration(milliseconds: beatRevealTime(beat)));
+    Score.hear(beat);
+  }
 
   @override
   Widget build(BuildContext context) {

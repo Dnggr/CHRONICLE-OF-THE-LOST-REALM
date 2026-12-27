@@ -29,6 +29,7 @@ flutter:
     - assets/images/illustrations/
     - assets/images/portraits/
     - assets/images/items/
+    - assets/audio/
     - assets/audio/ambience/
     - assets/audio/music/
     - assets/audio/sfx/

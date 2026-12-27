@@ -5,11 +5,55 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/widgets.dart';
 
 /// Music tracks in assets/audio/music, made by tool/make_audio.py.
-enum Track { menu, road, hearth, dread, battle, boss, elegy, court, love }
+enum Track {
+  menu,
+  road,
+  hearth,
+  dread,
+  battle,
+  boss,
+  elegy,
+  court,
+  love,
+  unrest,
+  war,
+  faith,
+  plague,
+  hills,
+  sea,
+  wander,
+  door,
+  hunt;
+
+  /// Fights do not stop for breath.
+  bool get fight => this == battle || this == boss || this == hunt;
+}
 
 /// The air of a place: quiet loops in assets/audio/ambience, under the
 /// music.
-enum Air { wind, rain, fire, night, coast, hall }
+enum Air {
+  wind,
+  birds,
+  forest,
+  rain,
+  fire,
+  tavern,
+  night,
+  camp,
+  coast,
+  river,
+  marsh,
+  town,
+  hall,
+  stone,
+  cave,
+  barn,
+  war,
+  // The far side of the door.
+  void_;
+
+  String get stem => this == void_ ? 'void' : name;
+}
 
 /// Sound effects in assets/audio/sfx, made by tool/make_audio.py. Those
 /// heard often have several [takes] so no two in a row are the same.
@@ -90,7 +134,20 @@ enum Sfx {
   artFlurry,
   artDirt,
   victory,
-  defeat;
+  defeat,
+  // What the page says is heard (assets/audio/cues.json).
+  cueBell,
+  cueFelt,
+  cueKnock,
+  cueLatch,
+  cueDoor,
+  cueThunder,
+  cueHooves,
+  cueCrow,
+  cueWhistle,
+  cueDrum,
+  cueEgg,
+  cueBreath;
 
   final int takes;
   const Sfx([this.takes = 1]);
@@ -188,20 +245,30 @@ class Audio with WidgetsBindingObserver {
         track == null ? null : 'audio/music/${track.name}.ogg',
         fade ??
             // A fight breaks in; everything else drifts.
-            (track == Track.battle || track == Track.boss
+            ((track?.fight ?? false)
                 ? const Duration(milliseconds: 350)
-                : const Duration(milliseconds: 1400)));
+                : const Duration(milliseconds: 1400)),
+        rests: !(track?.fight ?? true));
   }
 
   static void ambience(Air? air) {
     if (!_enabled) return;
-    _air.play(air == null ? null : 'audio/ambience/${air.name}.ogg',
+    _air.play(air == null ? null : 'audio/ambience/${air.stem}.ogg',
         const Duration(milliseconds: 1800));
   }
 
   /// Drops the music under a big sound and lets it back.
   static void duck([Duration time = const Duration(milliseconds: 1600)]) {
     if (_enabled) _music.duck(time);
+  }
+
+  /// Everything stops: the music, the wind, the room. For the places in
+  /// the story where something has been taken and the world holds its
+  /// breath.
+  static void hush([Duration time = const Duration(milliseconds: 3200)]) {
+    if (!_enabled) return;
+    _music.duck(time, to: 0, back: 0.012);
+    _air.duck(time, to: 0, back: 0.02);
   }
 
   /// [pan] is -1 (left) to 1 (right). [pitch] scales the speed; a little
@@ -281,12 +348,22 @@ class _Loop {
   bool _starting = false;
   bool _held = false;
   int _turn = 0;
+
+  /// A tune that never stops is a tune nobody hears. After a few minutes
+  /// it goes, the place is left to itself for a while, and it comes back.
+  static const _playFor = Duration(seconds: 200);
+  static const _restFor = Duration(seconds: 40);
+  double _rest = 1;
+  Timer? _rester;
   Timer? _fader;
   Timer? _ducker;
 
-  void play(String? file, Duration fade) {
+  void play(String? file, Duration fade, {bool rests = false}) {
     if (file == _file) return;
     _file = file;
+    _rester?.cancel();
+    _rest = 1;
+    if (rests && file != null) _rester = Timer(_playFor, () => _breathe(0));
     _turn++;
     if (level == 0 && file != null) {
       _started = false;
@@ -347,24 +424,35 @@ class _Loop {
     });
   }
 
+  void _breathe(double to) {
+    _rester = Timer.periodic(const Duration(milliseconds: 80), (t) {
+      if (_held) return;
+      _rest = _toward(_rest, to, 0.016);
+      _apply();
+      if (_rest != to) return;
+      t.cancel();
+      _rester = Timer(to == 0 ? _restFor : _playFor, () => _breathe(1 - to));
+    });
+  }
+
   static double _toward(double v, double to, double step) =>
       v < to ? min(to, v + step) : max(to, v - step);
 
   void _apply() {
     for (var i = 0; i < 2; i++) {
       // Equal-power, so the middle of a fade does not sag.
-      final v = sin(_gain[i] * pi / 2) * level * _duck;
+      final v = sin(_gain[i] * pi / 2) * level * _duck * _rest;
       unawaited(_players[i].setVolume(v.clamp(0.0, 1.0)).catchError((_) {}));
     }
   }
 
-  void duck(Duration time) {
+  void duck(Duration time, {double to = 0.35, double back = 0.05}) {
     _ducker?.cancel();
-    _duck = 0.35;
+    _duck = to;
     _apply();
     _ducker = Timer(time, () {
       _ducker = Timer.periodic(const Duration(milliseconds: 50), (t) {
-        _duck = _toward(_duck, 1, 0.05);
+        _duck = _toward(_duck, 1, back);
         _apply();
         if (_duck == 1) t.cancel();
       });

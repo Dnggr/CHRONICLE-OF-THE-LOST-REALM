@@ -1787,3 +1787,31 @@ crisis; a companion who can leave for good.
 
 Open: not merged to `main`, waiting for the owner's word. Never played on a
 real phone; audio not judged by ear.
+
+## 2026-12-27 — Audio: every chapter its tune, every page its place (branch only)
+
+The owner asked to start on the audio. Measured first:
+
+1. **One 78-second tune played over 51% of the story's words**, and dread over
+   26%. Nine new pieces in `tool/make_audio.py`: `unrest`, `war`, `faith`,
+   `plague`, `hills`, `sea`, `wander`, `door`, `hunt`. No tune now carries more
+   than a fifth. `door` (chapter 8) is the menu theme with notes missing; the
+   whole theme returns once the door is shut. `hunt` is a second fight tune,
+   for beasts, cowards and hunters.
+2. **604 of 785 pages played the same wind.** `tool/find_places.py` writes
+   `assets/audio/places.json` from `tool/stages.txt`; run it after adding
+   pages. There are 18 places, 28 s each (were 6, 14 s each). No birds or
+   crickets where the Legion has been.
+3. **A heavy blow was quieter than a scratch.** Effects were set by peak. They
+   are now set by how loud the ear finds them (`WEIGH`), and deep ones get
+   overtones a phone can play (`small` in `tool/synth.py`).
+4. **The page never made the sounds it described.** `assets/audio/cues.json`
+   maps 75 lines, chosen by reading, to 12 sounds. `hush` silences everything
+   for three seconds where a name has gone missing.
+5. **Music never stopped.** Story music now rests for 40 s after 200 s.
+
+Checked: `tool/check_audio.py` all in range, tests in `test/audio_test.dart`,
+and in a browser build that tunes, places, cues and the hush really play.
+Cost: about 11 MB more in the app.
+
+Open: nobody has listened to it yet. The owner has two samplers to judge.

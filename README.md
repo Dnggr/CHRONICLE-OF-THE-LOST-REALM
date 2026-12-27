@@ -142,8 +142,11 @@ Fifty of the people you meet:
 - **Smooth:** the page glides, screens fade into each other, and a long
   sitting costs no more to draw than a short one. On a fast phone
   screen it asks for the full refresh rate.
-- **A score and sounds of its own:** music for each mood of the story,
-  and blows that sound like the blade, club, claw or arrow behind them.
+- **A score and sounds of its own:** 18 pieces of music, one for each
+  chapter; 18 places that sound like where the picture is, from a tavern
+  to a dripping cave; bells, knocks and hooves on the lines that describe
+  them; and blows that sound like the blade, club, claw or arrow behind
+  them.
 - **Love routes, a crossroads between events,** a pedlar, bounties and
   a reckoner who keeps a ledger of your deeds.
 - **The Chronicle:** every fallen hero is written into the realm's

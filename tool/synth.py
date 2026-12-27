@@ -229,6 +229,21 @@ def bell(f, dur, vel=1.0, seed=1, modes=BELL):
     return stereo(x * vel * 0.3)
 
 
+def small(x, amount=1.0, under=190):
+    """Makes a low sound carry on a phone, whose speaker plays nothing
+    under about 250 Hz: the overtones of the low part are added above it,
+    and the ear hears the missing note under them."""
+    low = filt(x, 28, under)
+    top = np.max(np.abs(low)) + 1e-9
+    h = low / top
+    over = filt(np.tanh(h * 11), 270, 1300) * 0.8
+    # And the skin or the ribs of the thing, which answer a deep blow.
+    env = np.maximum(0, filt(np.abs(h), None, 26)) ** 1.3
+    t = ts(x.shape[-1])
+    body = env * (np.sin(TAU * 292 * t) + 0.6 * np.sin(TAU * 437 * t + 1) + 0.35 * np.sin(TAU * 671 * t + 2))
+    return x - 0.55 * low + (over + body * 0.45) * top * amount
+
+
 # -------------------------------------------------------------- percussion
 
 def sweep(f0, f1, n, k=18):

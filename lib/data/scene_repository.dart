@@ -17,6 +17,7 @@ class SceneRepository {
     // Written by tool/story/home.py: long after, somebody from the first
     // page of each origin comes to say what became of it.
     'assets/scenes/somebody_from_home.json',
+    'assets/scenes/unfinished_business.json',
     'assets/scenes/origin_prologues.json',
     'assets/scenes/crossroads.json',
     'assets/scenes/crossroads_reputation.json',

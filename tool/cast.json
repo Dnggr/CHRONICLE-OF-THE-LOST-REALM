@@ -4325,5 +4325,345 @@
 "slug": "pryce",
 "trim": "#C9A227",
 "beard": "short"
+},
+{
+"skin": "orc",
+"hair": "white",
+"hairstyle": "tied",
+"mood": "stern",
+"cloth": "#4A3A30",
+"bg": [
+"#4A2A1A",
+"#C9702E"
+],
+"age": "old",
+"tusks": true,
+"wear": "fur",
+"motif": "embers",
+"name": "Kesh",
+"fem": true,
+"skin_rgb": [
+124,
+154,
+94
+],
+"hair_rgb": [
+221,
+216,
+208
+],
+"slug": "kesh"
+},
+{
+"skin": "tan",
+"hair": "brown",
+"hairstyle": "wild",
+"mood": "warm",
+"cloth": "#4E6A48",
+"bg": [
+"#3A1E1A",
+"#B5542E"
+],
+"beard": "short",
+"wear": "shirt",
+"name": "Osric",
+"fem": false,
+"skin_rgb": [
+192,
+133,
+82
+],
+"hair_rgb": [
+90,
+58,
+40
+],
+"slug": "osric"
+},
+{
+"skin": "tan",
+"hair": "iron",
+"hairstyle": "braid",
+"mood": "stern",
+"cloth": "#6A4A2A",
+"bg": [
+"#3A3A44",
+"#8A90A0"
+],
+"wear": "apron",
+"name": "Gerta",
+"fem": true,
+"skin_rgb": [
+192,
+133,
+82
+],
+"hair_rgb": [
+110,
+106,
+116
+],
+"slug": "gerta"
+},
+{
+"skin": "pale",
+"hair": "straw",
+"hairstyle": "long",
+"mood": "sad",
+"cloth": "#5A4A5A",
+"bg": [
+"#1A2238",
+"#4A5A86"
+],
+"age": "young",
+"wear": "shirt",
+"name": "Lise",
+"fem": true,
+"skin_rgb": [
+220,
+207,
+200
+],
+"hair_rgb": [
+199,
+166,
+106
+],
+"slug": "lise"
+},
+{
+"skin": "fair",
+"hair": "white",
+"hairstyle": "short",
+"mood": "wry",
+"cloth": "#6A6A74",
+"bg": [
+"#241820",
+"#6A4048"
+],
+"age": "old",
+"beard": "long",
+"wear": "cloak",
+"name": "Old Captain",
+"fem": false,
+"skin_rgb": [
+232,
+183,
+150
+],
+"hair_rgb": [
+221,
+216,
+208
+],
+"slug": "old_captain"
+},
+{
+"skin": "pale",
+"hair": "white",
+"hairstyle": "wild",
+"mood": "warm",
+"cloth": "#4A3A5A",
+"bg": [
+"#241820",
+"#6A4048"
+],
+"age": "old",
+"wear": "robe",
+"name": "Summoner",
+"fem": false,
+"skin_rgb": [
+220,
+207,
+200
+],
+"hair_rgb": [
+221,
+216,
+208
+],
+"slug": "summoner"
+},
+{
+"skin": "tan",
+"hair": "grey",
+"hairstyle": "short",
+"mood": "sad",
+"cloth": "#3A3A44",
+"bg": [
+"#1E3226",
+"#5E8A56"
+],
+"age": "old",
+"beard": "short",
+"wear": "cloak",
+"name": "Father",
+"fem": false,
+"skin_rgb": [
+192,
+133,
+82
+],
+"hair_rgb": [
+154,
+150,
+160
+],
+"slug": "father"
+},
+{
+"skin": "warm",
+"hair": "iron",
+"hairstyle": "short",
+"mood": "wry",
+"cloth": "#7A7A84",
+"bg": [
+"#3A3A44",
+"#8A90A0"
+],
+"beard": "short",
+"wear": "cloak",
+"name": "Stoat",
+"fem": false,
+"skin_rgb": [
+217,
+160,
+116
+],
+"hair_rgb": [
+110,
+106,
+116
+],
+"slug": "stoat"
+},
+{
+"skin": "brown",
+"hair": "black",
+"hairstyle": "short",
+"mood": "stern",
+"cloth": "#8A6A2A",
+"bg": [
+"#3A2A1A",
+"#A8863E"
+],
+"wear": "robe",
+"name": "Warden",
+"fem": false,
+"skin_rgb": [
+141,
+90,
+59
+],
+"hair_rgb": [
+43,
+36,
+48
+],
+"slug": "warden"
+},
+{
+"skin": "fair",
+"hair": "red",
+"hairstyle": "bun",
+"mood": "warm",
+"cloth": "#6A7A8A",
+"bg": [
+"#3A1E1A",
+"#B5542E"
+],
+"wear": "apron",
+"name": "Hanne",
+"fem": true,
+"skin_rgb": [
+232,
+183,
+150
+],
+"hair_rgb": [
+166,
+69,
+44
+],
+"slug": "hanne"
+},
+{
+"skin": "warm",
+"hair": "straw",
+"hairstyle": "fringe",
+"mood": "stern",
+"cloth": "#8A7A5A",
+"bg": [
+"#1E3226",
+"#5E8A56"
+],
+"beard": "short",
+"wear": "apron",
+"name": "Joren",
+"fem": false,
+"skin_rgb": [
+217,
+160,
+116
+],
+"hair_rgb": [
+199,
+166,
+106
+],
+"slug": "joren"
+},
+{
+"skin": "pale",
+"hair": "white",
+"hairstyle": "long",
+"mood": "calm",
+"cloth": "#8A8E96",
+"bg": [
+"#1E3226",
+"#5E8A56"
+],
+"age": "old",
+"wear": "robe",
+"elf": true,
+"motif": "stars",
+"name": "Ithar",
+"fem": false,
+"skin_rgb": [
+220,
+207,
+200
+],
+"hair_rgb": [
+221,
+216,
+208
+],
+"slug": "ithar"
+},
+{
+"skin": "fair",
+"hair": "ink",
+"hairstyle": "bun",
+"mood": "sad",
+"cloth": "#5A2A34",
+"bg": [
+"#241820",
+"#6A4048"
+],
+"wear": "cloak",
+"name": "Nera",
+"fem": true,
+"skin_rgb": [
+232,
+183,
+150
+],
+"hair_rgb": [
+31,
+26,
+36
+],
+"slug": "nera"
 }
 ]

@@ -539,3 +539,40 @@ event7_settled | market | predawn | carter@1.4,5; landlord@3,5.4; woman@-2.6,5.6
 interlude_tamsin_rumor | inn | dusk | tamsin@0.8,3.4 | table@0.7,2.7*.8; jug@1.4,2.6,.66; cup@0.3,2.5,.66*1.3; cloth#101014@-2.8,4,.8 | near
 epilogue_jessa | inn | rain_dusk | jessa@0.4,4.6; bram@2.4,4; tilde@-0.6,6 | doorway#6070a0@0,6.4; dog@1.4,3.6; hearth@3.6,5 | eye
 epilogue_year | inn | night | tilde@0.8,3.6:chair; bram@2.6,4.6; jessa@3.4,4.8; iska@-2.6,4.6 | table@0.7,2.8; openbook@0.5,2.7,.84*1.2; ink@1.2,2.8,.84; feather@0.1,2.5,1; candle@1.6,2.9,.84 | near
+# --- what was left undone, one short chapter for each origin ---
+own_elf | village | day | sael@0.6,3.2; carter@-1.8,4.6:arm; carter@3.6,5; hero#2e5a40 | well@1.8,4.4; basket@-0.1,3 | eye
+own_elf_choice | grove | dusk | ithar@1.6,6.6; elf#8a8e96@2.6,7.2; elf#8a8e96@3.6,7.6; sael@0.4,4; woman@-2,4.6:sit; man@-3,5:sit; child@-1.4,4:sit; hero#2e5a40@-0.6,1.8 | marker@1,6*1.4 | eye
+own_elf_one | grove | gold | ithar@0.7,3.6; girl@1.8,3.2:arm; sael@3.4,5; woman@-3.4,5:sit | spade@0.3,3; marker@-1.6,5.4*1.3; woodgrave@1.4,4.6; fire@-3.9,4.6*.6 | eye
+own_elf_two | grove | grey | sael@0.7,3.4; woman@2.4,4.6; man@3.4,5; child@2,3.8; child@4.2,4.6 | marker@-1.6,5*1.2; basket@1.3,3.2; sack@3,4.2; rock@-3,5 | eye
+own_dwarf | village | day | odrin@0.9,3:arm; hero#6b4020 | well@1.8,3.8; tools@-0.2,3 | near
+own_dwarf_choice | cave | night | gerta@0.8,3.4:arm; dwarf@2.4,4.6; dwarf@3.2,5.2; child@2.8,3.6:sit; child@3.7,4:sit; hero#6b4020 | log@-1,6*1.2~90; lantern@1.6,3; bowl@2.6,3.2*1.3; stairs@3,7 | eye
+own_dwarf_one | cave | night | odrin@0.5,4.2:arm; gerta@2.2,3.6:sit; dwarf@1.7,3.7:sit; dwarf@2.8,3.8:sit; hero#6b4020 | lantern@1.2,3.2; puddle#4a7a9a@-0.6,3.4*1.2; stairs@2.6,5.4; torch@-2.6,5 | eye
+own_dwarf_two | cave | night | gerta@1.4,3.4; odrin@2.6,3.6:sit; dwarf@3.6,4.2:sit; hero#6b4020@-1.2,2:sit | rubble@-0.2,5; lantern@0.4,3; spade@2,4.4; bowl@2.4,2.8*1.3 | eye
+own_vampire | road | predawn | tomas@0.6,3.2; hero#241c30 | horse@2,4.4; signpost@-3,6 | near
+own_vampire_choice | barn | night | lise@0.9,3.8:kneel; hero#241c30 | sack@1.9,3.6; sack@2.5,4; sack@2.2,3.8,.6; sack@-2.8,4.4; glow#ff9030@-2,6 | near
+own_vampire_one | barn | predawn | lise@0.9,3.4:sit; hero#241c30@-0.3,3.2:sit | sack@2.2,4; sack@2.8,4.2; sheep@-2.6,5; bucket@1.8,3 | near
+own_vampire_two | moor | night | lise@1.2,6:back; hero#241c30 | bigfire@-3.4,13*1.2; marker@2.4,5; smoke@-3.4,15 | far
+own_mercenary | village | grey | stoat@0.8,3.4; soldier#7a7a84@2,4.2; soldier#7a7a84@3,4.6; hero | well@-1.6,5.4 | eye
+own_mercenary_choice | stable | night | old_captain@0.9,3.4:sit; hero@-0.8,2.4:sit | hay@1.8,4.4; book#6a3020@0.5,2.8,.2*1.3; bowl@-0.1,2.6*1.4; candle@1.7,3,.3; lantern@-2.6,4 | near
+own_mercenary_one | village | rain_dusk | stoat@1.2,3.6; soldier#7a7a84@2.2,4; soldier#7a7a84@3.2,4.4; boy@0.3,4.2:carry; soldier#7a7a84@4.2,4.8 | cauldron@-0.4,3.6; torch@-2,5; barrel@-3,4.8 | eye
+own_mercenary_two | stable | predawn | old_captain@1.1,3.7:sit; hero@-0.7,2.6:sit | book#6a3020@0.2,2.6,.1*1.4; sack@1.7,4.1*1.2; hay@2.6,5; candle@1.9,3,.2; spears@-3,5 | near
+own_orc | moor | day | kesh@0.6,3.2; rider@2.2,5; orc@3.2,5.4; orc@-2.4,5.6; hero#4a3a20 | horse@3.6,6.4; horse@-3.6,6.6; boots@1.2,2.9*.8 | eye
+own_orc_choice | moor | night | kesh@2.2,4.4; crowd9@0,9; hero#4a3a20@-1.2,2.4 | bigfire@0.4,6.4*.9; rock#2a2a2e@0.3,3.4*1.1 | eye
+own_orc_one | moor | predawn | hero#4a3a20; orc@0.4,3.8:kneel; kesh@2,4.2; boy@2.8,4; crowd7@0,9 | rock#2a2a2e@0.4,3.2*1.1; wagon@-3.2,6.4; fire@3.4,5.6*.7 | eye
+own_orc_two | moor | night | kesh@0.8,3.2; hero#4a3a20 | fire@-3.4,9; fire@3.6,10; fire@0,13; tent@-4.6,10; tent@4.6,12 | near
+own_demon | village | rain_dusk | warden@0.9,3.4; hero#4a1a1a | well@2.4,4.8; puddle@0.3,2.6; lantern@1.7,3.6 | near
+own_demon_choice | cellar | night | summoner@0.8,3.6:sit; warden@2.2,4; hero#4a1a1a | cot@1,3.8; candle@-1.8,3.6,.6; ring#e8e0d0@-0.2,2.6*1.4; barrel@-2.6,4.4 | near
+own_demon_one | cellar | day | summoner@0.7,3.6:sit; hero#4a1a1a; warden@2.4,4.2 | cot@1,3.8; bowl@0.2,3*1.3; window@-1.2,7; cat#c87830@-0.3,2.9 | near
+own_demon_two | cellar | night | summoner@1.3,3.6:sit; warden@2.4,3.8; hero#4a1a1a@0,3.2:sit | cot@0.8,3.9*1.1; lantern@2,3.2,.6 | near
+own_civilian | village | day | father@0.7,3.2; hero | well@1.8,4.6; signpost@-3,6 | near
+own_civilian_choice | snow | night | nera@0.6,3.6:sit; joren@2,3.8:arm; man@3,4.6; woman@-2.6,5; man@-3.4,5.4; aveline@3.8,5.6 | bucket@0.6,3.7*1.2; lantern@3.4,5,1; house@4.6,10; house@-5,11; barrel@-1.4,5 | eye
+own_civilian_one | kitchen | night | nera@0.8,3.4:chair; aveline@1.9,3.8; joren@2.8,3.4:chair; nessa@-0.3,3.8 | table@1.4,2.8*.8; bowl#3a6aa0@0.9,2.5,.66*1.2; hearth@-2.4,6; candle@2,2.8,.66 | near
+own_civilian_two | snow | night | nessa@0.9,5:back; nera@1.4,11:back; aveline@2.6,3.6; joren@3.6,4.2 | lantern@2.1,3.3,1; house@5.4,9; house@-5,9; gate@1,7.4 | eye
+own_royal | village | day | hanne@0.8,3.4; hero#5a2a6a | cart@1.9,4.6; barrel#d8d0b8@1.7,4.6,.8*.8; barrel#d8d0b8@2.5,4.8,.8*.8; well@-2.4,6 | eye
+own_royal_choice | inn | night | hanne@2.2,4.6; hero#5a2a6a@0,2.8:kneel | papers@0.8,3*1.6; papers@-0.8,3.2*1.6; papers@1.6,3.4*1.6; papers@0.2,3.8*1.6; barrel#d8d0b8@-2.2,4.4; candle@1.4,2.6,.1; letter@0.5,2.4*1.4 | near
+own_royal_one | moor | gold | oldwoman@0.7,3.4; hero#5a2a6a | woodgrave@1.8,4; letter@0.4,3,.9*.8; flowers@2.3,3.6; house@-5,12 | near
+own_royal_two | inn | night | hero#5a2a6a; hanne@0.8,3.8; carter@2,3.6:chair; girl@-0.4,3.4:chair; oldman@3,4:chair; man@-2,4.2:chair | table@1.4,2.9*.8; papers@1.2,2.8,.66*1.3; papers@-0.6,2.7*1.4; hearth@-2.6,6.4; candle@1.9,2.8,.66 | eye
+own_wanderer | cottage | rain_dusk | osric@1.2,3.4; girl@0.6,3.2; hero | curtain#4e6a48@-1.4,4.6*.8; hearth@2.6,6; puddle@-0.4,2.4*.7 | near
+own_wanderer_choice | river | night | osric@0.8,3:sit; hero@-0.6,2.9:sit | boat@3,5.4; rope@1.8,3.2; lantern@1.6,2.8 | near
+own_wanderer_one | cottage | day | osric@0.9,3.4:chair; girl@2,3.4; hero | table@1,2.8*.8; cloth#4e6a48@1,2.7,.7*.6; coins#8a9098@0.4,2.5,.7*.6; hearth@-2.6,6.2 | near
+own_wanderer_two | river | predawn | hero@-0.6,2.6; osric@2.2,5.6 | house@3.4,8; boat@-2.8,5.6; lantern@2.8,5.4,1.1; rope@0.8,3.4 | eye

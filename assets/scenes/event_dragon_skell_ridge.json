@@ -679,7 +679,7 @@
     "sceneId": "dragon_burial",
     "arcId": "arc_dragon_skell_ridge",
     "illustrationId": null,
-    "narrative": "Before anyone climbs anything, Lowfold buries its dead. It does this the same day, always, because a flock that has lost a ewe will stand about the body and not graze, and people are not different.\n\nThe burying-ground is on the lee side of the first wall. There are no headstones. Each grave has a gatepost, set upright, with a notch cut in it for every year the household has kept the grave tended. Some posts are notched to the top and have a second post beside them.\n\nInto each dead hand goes a lock of wool from the household's own flock, raw, unwashed. So they can be counted on the other side, Dagna says, in the voice of someone who neither believes it nor would dream of leaving it out.\n\nAldith Penn's people have no flock. She was a hired shearer, come up from the lowlands three springs ago. There is a silence at the graveside while everybody realises it, and then Wren Calloway steps forward, pulls a tuft from the fleece of her own coat collar, and closes the dead woman's fingers on it.\n\nWhen it is done, a young man with shearing-scars across both forearms comes and stands near you. He does not look at you. His name is Joss Harrow, and in five weeks he was to have stood with Aldith at the Tally.\n\n@Joss: They say you saw. From the lane. I was in the cellar. I was _in the cellar_.\n\n@Joss: Nobody will tell me. They say she didn't suffer, and they say it too fast. Was it quick?",
+    "narrative": "Before anyone climbs anything, Lowfold buries its dead. It does this the same day, always, because a flock that has lost a ewe will stand about the body and not graze, and people are not different.\n\nThe burying-ground is on the lee side of the first wall. There are no headstones. Each grave has a gatepost, set upright, with a notch cut in it for every year the household has kept the grave tended. Some posts are notched to the top and have a second post beside them.\n\nInto each dead hand goes a lock of wool from the household's own flock, raw, unwashed. So they can be counted on the other side, Dagna says, in the voice of someone who neither believes it nor would dream of leaving it out.\n\nAt the end of the row is a post that is notched right down to the grass. That is forty years of somebody coming here. Dagna puts her hand on top of it as she goes by, as you might on a child's head. Then she stops.\n\n@Dagna: I do this one every spring. I did it in _April._\n\nShe looks along the row, and back.\n\n@Dagna: Whose is it?\n\nAldith Penn's people have no flock. She was a hired shearer, come up from the lowlands three springs ago. There is a silence at the graveside while everybody realises it, and then Wren Calloway steps forward, pulls a tuft from the fleece of her own coat collar, and closes the dead woman's fingers on it.\n\nWhen it is done, a young man with shearing-scars across both forearms comes and stands near you. He does not look at you. His name is Joss Harrow, and in five weeks he was to have stood with Aldith at the Tally.\n\n@Joss: They say you saw. From the lane. I was in the cellar. I was _in the cellar_.\n\n@Joss: Nobody will tell me. They say she didn't suffer, and they say it too fast. Was it quick?",
     "choices": [
       {
         "id": "dragon_burial_truth",
@@ -712,6 +712,16 @@
         "effects": {
           "reputation.commonfolk": 2,
           "world_flags.dragon_joss": "spade"
+        }
+      },
+      {
+        "id": "dragon_burial_gap",
+        "label": "Cut this year's notch in the post that nobody can name",
+        "aftermath": "There is hardly room for it. You have to kneel.\n\n@Dagna: It might have been my mother's. No. She's over there. It might have been.\n\nShe watches you cut it. She takes some wool out of her pocket, and winds it round the post, and ties it, and she is angry, and does not know who with.\n\n@Dagna: I came every year. You don't come every year for nobody.",
+        "outcomeSuccessNode": "dragon_ilse_ask",
+        "effects": {
+          "world_add.gaps_kept": 1,
+          "run_history": "Cut a notch for a grave in Lowfold that nobody could put a name to"
         }
       }
     ]

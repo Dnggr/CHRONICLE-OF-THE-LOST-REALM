@@ -89,12 +89,15 @@ Fifty of the people you meet:
   12-point stat buy.
 - **Read at your own pace:** a scene comes one paragraph per tap, its
   words fading in one by one, and the page moves up on its own.
-- **A long, branching story:** about 750 scenes across nine great
+- **A long, branching story:** about 785 scenes across nine great
   events and the roads between them. Every chapter opens by saying in
   plain words what is happening and what is at stake, and a saved game
   opens with the story so far.
 - **A first page that comes back:** late in the road somebody from your
   origin's first scene finds you, and remembers what you did there.
+- **Unfinished business:** each of the nine origins has a late chapter of
+  its own, where somebody from its past needs an answer. How it ends is
+  something you can use at the last door.
 - **Choices that come back:** 61 things you did along the way, small ones
   too, are answered at the crossroads long after you forgot them.
 - **Safe to close at any moment:** the game saves after every choice and
@@ -133,8 +136,8 @@ Fifty of the people you meet:
 - **Fighters that move:** every hero and enemy is animated joint by
   joint, holding and wearing what is equipped, with anime-style speed
   lines, impact frames and close-ups.
-- **Pictures and faces:** 737 illustrations that live (fires breathe,
-  stars twinkle, birds cross) and about 160 animated
+- **Pictures and faces:** 773 illustrations that live (fires breathe,
+  stars twinkle, birds cross) and about 175 animated
   portraits whose faces change with what they say.
 - **Smooth:** the page glides, screens fade into each other, and a long
   sitting costs no more to draw than a short one. On a fast phone

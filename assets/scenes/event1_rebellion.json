@@ -655,7 +655,7 @@
     "sceneId": "event1_guild_office",
     "arcId": "arc1_salt_road_rebellion",
     "illustrationId": null,
-    "narrative": "The summons comes at lamp-lighting, by way of Tamsin, who delivers it as though she had thought of it herself.\n\nBehind its shutters the guild office is warm and smells of sealing wax. Yeva Solt is counting scrip into bundles of twenty. At a smaller desk the young woman who only held the nails is copying four hundred names fair, very fast.\n\n@Yeva: Petra Voss, my clerk. Petra, the stranger who has eaten at both ends of the Row.\n\n@Petra: I'm nobody. I keep the ledger. Do go on as if I weren't here, the Guildmistress generally does.\n\n@Yeva: The petition goes to the levy house on Thursday. A lawful hearing, the old rate back, scrip taken at the gate on my bond. If they refuse us, we carry slow. One wagon at a time, a receipt for every axle. It is our right under chapter two, and the grain still moves.\n\n@Petra: It's a lovely plan. I copied it out myself. Only the ledger says we can't pay a carrier in anything at all by Advent, and a petition takes nine weeks to be read. So we shall be very lawful for five weeks, and after that we shan't be anything.\n\n@Yeva: And your way closes the road to the seed as well as to the Crown.\n\n@Petra: For a week. The Crown can count a week. It has never once counted a petition.\n\nThe hem of Petra's coat is stitched thicker than a hem needs to be. Yeva ties off a bundle and turns to you at last.\n\n@Yeva: Now. I hear about everything that is done on this Row after dark. You ate at Marit's, and you ate at Farrant's. What is in it for you?",
+    "narrative": "The summons comes at lamp-lighting, by way of Tamsin, who delivers it as though she had thought of it herself.\n\nBehind its shutters the guild office is warm and smells of sealing wax. Yeva Solt is counting scrip into bundles of twenty. At a smaller desk the young woman who only held the nails is copying four hundred names fair, very fast.\n\n@Yeva: Petra Voss, my clerk. Petra, the stranger who has eaten at both ends of the Row.\n\n@Petra: I'm nobody. I keep the ledger. Do go on as if I weren't here, the Guildmistress generally does.\n\n@Yeva: The petition goes to the levy house on Thursday. A lawful hearing, the old rate back, scrip taken at the gate on my bond. If they refuse us, we carry slow. One wagon at a time, a receipt for every axle. It is our right under chapter two, and the grain still moves.\n\n@Petra: It's a lovely plan. I copied it out myself. Only the ledger says we can't pay a carrier in anything at all by Advent, and a petition takes nine weeks to be read. So we shall be very lawful for five weeks, and after that we shan't be anything.\n\n@Yeva: And your way closes the road to the seed as well as to the Crown.\n\n@Petra: For a week. The Crown can count a week. It has never once counted a petition.\n\nShe has stopped writing. She turns the sheet round to catch the lamp, and frowns at it.\n\n@Petra: There's one here I can't do. Look. It's my own hand. I took it down this morning. I can see that it's writing.\n\nYou look. There is a line of good black ink, between a Cooper and a Dace. You can see that it is writing, too. You cannot make it be a word.\n\n@Yeva: It's smudged.\n\nIt is not smudged. For a breath or so you cannot hear the lamp.\n\nThe hem of Petra's coat is stitched thicker than a hem needs to be. Yeva ties off a bundle and turns to you at last.\n\n@Yeva: Now. I hear about everything that is done on this Row after dark. You ate at Marit's, and you ate at Farrant's. What is in it for you?",
     "choices": [
       {
         "id": "office_seed",
@@ -687,6 +687,17 @@
         "outcomeSuccessNode": "event1_unrest",
         "effects": {
           "world_flags.rebellion_salt_road": "unrest"
+        }
+      },
+      {
+        "id": "event1_guild_office_gap",
+        "label": "Take the pen, and write beside it: _somebody was here_",
+        "aftermath": "@Petra: What do I put it under?\n\nYou do not know. You put it where it was. Between the Cooper and the Dace.\n\n@Petra: Four hundred, then. I had three hundred and ninety-nine, and it's been driving me out of my mind.\n\nShe blots it with great care. Yeva is looking at the two of you as though you had gone out for some air and come back in with a fish.",
+        "outcomeSuccessNode": "event1_unrest",
+        "effects": {
+          "world_flags.rebellion_salt_road": "unrest",
+          "world_add.gaps_kept": 1,
+          "run_history": "Wrote a line in a petition for a name that nobody could read"
         }
       }
     ]

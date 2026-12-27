@@ -1752,3 +1752,38 @@ each colour on its own; none are left. The dead tap on a short page is
 fixed in this release.
 
 Open: never played on a real phone; audio not judged by ear.
+
+## 2026-12-27 — Who you were matters to the end, and the enemy is foreshadowed (branch only)
+
+The owner asked for new weaknesses, storyline suggestions, and whether the
+game is complete. An audit of all 749 pages found three story problems:
+
+1. **Origins vanished after the opening.** Chapters 4 to 7 had almost nothing
+   for six of the nine origins.
+   - `assets/scenes/unfinished_business.json`: nine short chapters, 36 pages.
+     Somebody from each origin's past comes to the crossroads late in the
+     story with a problem that has no clean answer. Written in
+     `tool/story/own.py`, which generates the file: edit there, then run it.
+   - One line per origin in each of chapters 4 to 7, and how the origin chapter
+     ended (`own_end`) gives a button at the last door, `event8_threshold`.
+   - It asks for `home_called` first, except for the Wanderer, who has no home.
+2. **The last enemy came from nowhere.** The door that eats names was barely
+   mentioned before chapter 7. Now each chapter has one place where a name has
+   gone and nobody knows why. Marking it adds to `gaps_kept`, which pays off
+   in `event8_barn`, `event8_names` and the fight with `own_shadow`.
+3. **Constitution, intelligence and strength were rarely tested** outside
+   fights. The new checks bring them from 6, 11 and 11 to 10, 14 and 13.
+
+Also 13 new faces and 36 new pictures (773). `test/origins_test.dart` guards
+all of the above.
+
+A page id must not be another page's id plus `_b` or `_z`: the renderer keeps
+a picture's second frame and depth under those names, and they overwrite each
+other. This is why the pages end in `_one` and `_two`.
+
+Ideas offered to the owner, not started: a Herald who speaks for the door from
+the middle of the story; endings that differ more; a quiet chapter with no
+crisis; a companion who can leave for good.
+
+Open: not merged to `main`, waiting for the owner's word. Never played on a
+real phone; audio not judged by ear.

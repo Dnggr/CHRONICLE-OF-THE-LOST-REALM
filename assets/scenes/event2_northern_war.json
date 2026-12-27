@@ -648,7 +648,7 @@
   {
     "sceneId": "event2_eve",
     "illustrationId": null,
-    "narrative": "The forests burn for nine days. The armies cannot see each other for smoke, so they wait. War is mostly this: mud, a wet blanket, and a man two fires down who is learning the tin whistle.\n\nEverybody is writing. Since the night of the fire the whole column has found its coat letters out of date. Men who made a cross a fortnight ago queue at any fire with a pen. The well hour still holds. They say the Reach water parties come down with ink on their fingers too.\n\nAt dusk on the eighth day the crow with the white feather sits on the picket rope and watches the east road. In the morning a runner comes in on a blown horse. Captain Yusra Wielding's company, hired to hold the eastern road, was camped under the pines when the wind turned. The runner says the word lost. He says it to the ground.\n\nThat night Ser Aldous Fenn comes to your fire with two cups of tea. He drinks tea when he is worried. He sits on an upturned bucket and steams his boots.\n\n@Aldous: Dry socks. Thirty years in the household and I have never had a pair on campaign for longer than an hour. I begin to think they are a rumour put about by quartermasters.\n\nHe takes a sealed paper from inside his cloak, its edges soft from carrying.\n\n@Aldous: I cannot sew this in my coat. The household strips its own dead and reads what it finds, and it is not written for them. I would like it carried by someone who does not work there.\n\nHe puts it in your hand. On the outside: To be read aloud at the Lantern Gate guardroom, by whoever has the voice for it.",
+    "narrative": "The forests burn for nine days. The armies cannot see each other for smoke, so they wait. War is mostly this: mud, a wet blanket, and a man two fires down who is learning the tin whistle.\n\nEverybody is writing. Since the night of the fire the whole column has found its coat letters out of date. Men who made a cross a fortnight ago queue at any fire with a pen. The well hour still holds. They say the Reach water parties come down with ink on their fingers too.\n\nAt the next fire a big pikeman has his letter open on his knee. He has been looking at it for an hour. He holds it out to you, a little ashamed.\n\n@Pikeman: Who's that to?\n\nIt is his own hand. _Dear,_ it says. Then there is a word that you can see and cannot read.\n\n@Pikeman: I know that I've got one. A. You know. I know that I _had_ one. I can remember the kitchen.\n\nAt dusk on the eighth day the crow with the white feather sits on the picket rope and watches the east road. In the morning a runner comes in on a blown horse. Captain Yusra Wielding's company, hired to hold the eastern road, was camped under the pines when the wind turned. The runner says the word lost. He says it to the ground.\n\nThat night Ser Aldous Fenn comes to your fire with two cups of tea. He drinks tea when he is worried. He sits on an upturned bucket and steams his boots.\n\n@Aldous: Dry socks. Thirty years in the household and I have never had a pair on campaign for longer than an hour. I begin to think they are a rumour put about by quartermasters.\n\nHe takes a sealed paper from inside his cloak, its edges soft from carrying.\n\n@Aldous: I cannot sew this in my coat. The household strips its own dead and reads what it finds, and it is not written for them. I would like it carried by someone who does not work there.\n\nHe puts it in your hand. On the outside: To be read aloud at the Lantern Gate guardroom, by whoever has the voice for it.",
     "choices": [
       {
         "id": "war_eve_ask",
@@ -703,6 +703,17 @@
           "npc.ser_aldous_fenn.trust": 1,
           "health": 10,
           "run_history": "Learned how Captain Yusra Wielding died on the eastern road"
+        }
+      },
+      {
+        "id": "event2_eve_gap",
+        "label": "Sit down by the pikeman. \"Tell me about the kitchen\"",
+        "aftermath": "There was a blue door. There was a jug with a chip in it. Somebody used to sing, and get the words wrong on purpose, to see if he was listening.\n\nHe talks for a long time. You write it down under _Dear,_ all of it, just as he says it. He sews it into his coat.\n\n@Pikeman: It'll come back to me. It's only that I'm tired.\n\nYou say that you are sure it will. All along the picket line, for about as long as it takes to breathe in, not one of the horses makes a sound.",
+        "outcomeSuccessNode": "event2_active",
+        "effects": {
+          "world_flags.war_fenn_letter": "carried",
+          "world_add.gaps_kept": 1,
+          "run_history": "Wrote down a kitchen for a pikeman who had lost a name"
         }
       }
     ]

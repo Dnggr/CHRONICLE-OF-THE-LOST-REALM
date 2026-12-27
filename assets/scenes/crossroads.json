@@ -211,6 +211,222 @@
         }
       },
       {
+        "id": "road_own_elf_event6",
+        "label": "Go and see why the carters are being so polite to somebody at the well",
+        "condition": "flags.road_to == 'event6_strange_sails' && origin.elf == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "She is standing with her back to the trees, where anybody could see.",
+        "outcomeSuccessNode": "own_elf",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_elf_event7",
+        "label": "Go and see why the carters are being so polite to somebody at the well",
+        "condition": "flags.road_to == 'event7_omens' && origin.elf == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "She is standing with her back to the trees, where anybody could see.",
+        "outcomeSuccessNode": "own_elf",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_dwarf_event6",
+        "label": "Go and catch the young dwarf who is running up the road before he falls over",
+        "condition": "flags.road_to == 'event6_strange_sails' && origin.dwarf == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "He has come eleven days in eight.",
+        "outcomeSuccessNode": "own_dwarf",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_dwarf_event7",
+        "label": "Go and catch the young dwarf who is running up the road before he falls over",
+        "condition": "flags.road_to == 'event7_omens' && origin.dwarf == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "He has come eleven days in eight.",
+        "outcomeSuccessNode": "own_dwarf",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_vampire_event6",
+        "label": "Go and hold the horse. There is a boy about to fall off it",
+        "condition": "flags.road_to == 'event6_strange_sails' && origin.vampire == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "It is a very large horse.",
+        "outcomeSuccessNode": "own_vampire",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_vampire_event7",
+        "label": "Go and hold the horse. There is a boy about to fall off it",
+        "condition": "flags.road_to == 'event7_omens' && origin.vampire == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "It is a very large horse.",
+        "outcomeSuccessNode": "own_vampire",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_mercenary_event6",
+        "label": "Go over to the three grey cloaks who have not sat down",
+        "condition": "flags.road_to == 'event6_strange_sails' && origin.mercenary == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "They have their hands where you can see them. All three of them.",
+        "outcomeSuccessNode": "own_mercenary",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_mercenary_event7",
+        "label": "Go over to the three grey cloaks who have not sat down",
+        "condition": "flags.road_to == 'event7_omens' && origin.mercenary == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "They have their hands where you can see them. All three of them.",
+        "outcomeSuccessNode": "own_mercenary",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_orc_event6",
+        "label": "Go to the well. Somebody small has nine riders afraid of her",
+        "condition": "flags.road_to == 'event6_strange_sails' && origin.orc == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "She does not look round. She knows your step.",
+        "outcomeSuccessNode": "own_orc",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_orc_event7",
+        "label": "Go to the well. Somebody small has nine riders afraid of her",
+        "condition": "flags.road_to == 'event7_omens' && origin.orc == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "She does not look round. She knows your step.",
+        "outcomeSuccessNode": "own_orc",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_demon_event6",
+        "label": "Go and speak to the man with the keys, who has taken his hat off",
+        "condition": "flags.road_to == 'event6_strange_sails' && origin.demon == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "He has been standing there since noon, trying to begin.",
+        "outcomeSuccessNode": "own_demon",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_demon_event7",
+        "label": "Go and speak to the man with the keys, who has taken his hat off",
+        "condition": "flags.road_to == 'event7_omens' && origin.demon == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "He has been standing there since noon, trying to begin.",
+        "outcomeSuccessNode": "own_demon",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_civilian_event6",
+        "label": "Turn round. You know that hat",
+        "condition": "flags.road_to == 'event6_strange_sails' && origin.civilian == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "He is holding it in both hands.",
+        "outcomeSuccessNode": "own_civilian",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_civilian_event7",
+        "label": "Turn round. You know that hat",
+        "condition": "flags.road_to == 'event7_omens' && origin.civilian == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "He is holding it in both hands.",
+        "outcomeSuccessNode": "own_civilian",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_royal_event6",
+        "label": "Help the woman with the handcart over the rut",
+        "condition": "flags.road_to == 'event6_strange_sails' && origin.royal == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "It is heavier than it looks. There is flour on everything.",
+        "outcomeSuccessNode": "own_royal",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_royal_event7",
+        "label": "Help the woman with the handcart over the rut",
+        "condition": "flags.road_to == 'event7_omens' && origin.royal == true && flags.own_called == false && flags.home_called == true",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "It is heavier than it looks. There is flour on everything.",
+        "outcomeSuccessNode": "own_royal",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_wanderer_event5",
+        "label": "Get in out of the rain. There is a light on at the ferry house",
+        "condition": "flags.road_to == 'event5_kings_health' && origin.wanderer == true && flags.own_called == false",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "It is a low house, with a rope going out of it over the river.",
+        "outcomeSuccessNode": "own_wanderer",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
+        "id": "road_own_wanderer_event6",
+        "label": "Get in out of the rain. There is a light on at the ferry house",
+        "condition": "flags.road_to == 'event6_strange_sails' && origin.wanderer == true && flags.own_called == false",
+        "preview": "Something you left undone has come to find you.",
+        "aftermath": "It is a low house, with a rope going out of it over the river.",
+        "outcomeSuccessNode": "own_wanderer",
+        "effects": {
+          "world_flags.own_called": true,
+          "world_flags.road_stopped": true
+        }
+      },
+      {
         "id": "road_home_civilian",
         "label": "Go and see whose boots those are, sticking out from behind the well",
         "condition": "flags.dragon_of_skell == 'resolved' && origin.civilian == true && flags.home_called == false",

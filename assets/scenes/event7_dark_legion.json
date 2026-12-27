@@ -18,6 +18,105 @@
     },
     "choices": [
       {
+        "id": "event7_omens_as_demon",
+        "label": "Hold the pendant in your fist until you can tell what it wants",
+        "condition": "origin.demon == true",
+        "aftermath": "It is not hot, and it is not cold. It is pulling. It is like holding a dog that has seen another dog.\n\nYou know what a summons feels like. It is somebody, somewhere, who wants something. You go looking for the somebody. You reach right down the length of that pull, as far as you dare.\n\nThere is no one there. There is no one on the other end of it at all.",
+        "outcomeSuccessNode": "event7_inn_night",
+        "effects": {
+          "world_flags.dark_legion": "omens",
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event7_omens_as_orc",
+        "label": "Ring your knuckles on the milestone: six, and a pause, and six",
+        "condition": "origin.orc == true",
+        "aftermath": "It is only the grain-warning. It is all you have.\n\nNobody here can know what it means. But a shutter opens. Then there is another, across the lane. An old man leans right out, in his nightcap.\n\n@Old Man: Is it bad?\n\nYes, you say.\n\n@Old Man: Right.\n\nHe goes to get his boots on. It seems that it means the same thing everywhere.",
+        "outcomeSuccessNode": "event7_inn_night",
+        "effects": {
+          "world_flags.dark_legion": "omens",
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event7_omens_as_mercenary",
+        "label": "Walk the lanes, and count the doors, as you were taught",
+        "condition": "origin.mercenary == true",
+        "aftermath": "Two hundred and twelve. Nineteen will not bar. There are four lanes in, and one of them is wide enough for a cart.\n\nYou know how you would take this town. It would be done by supper.\n\nYou do it again, from the other end. You put yourself in the lane with your back to the houses, and you look out. It takes you until dark. You have never gone round that way before.",
+        "outcomeSuccessNode": "event7_inn_night",
+        "effects": {
+          "world_flags.dark_legion": "omens",
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event7_omens_as_vampire",
+        "label": "Listen for the hearts, and count them",
+        "condition": "origin.vampire == true",
+        "aftermath": "You do it without thinking, in any town. Two thousand, or thereabouts. They are all going too fast.\n\nThen you hear the footsteps on the river road. There are ten. You wait. You go on waiting.\n\nYou have been the only thing on the road at night without a heartbeat for two hundred years. You had not known, until now, how much you had liked being the only one.",
+        "outcomeSuccessNode": "event7_inn_night",
+        "effects": {
+          "world_flags.dark_legion": "omens",
+          "health": 5
+        }
+      },
+      {
+        "id": "event7_omens_as_dwarf",
+        "label": "Put your palm flat on the road",
+        "condition": "origin.dwarf == true",
+        "aftermath": "There are boots down there. A great many, in step, and a long way off.\n\nYou wait for the other thing, that you always get with boots. It is under the step, the small quick beat of the people inside them. You lean your whole weight on your hand.\n\nThere is only the boots.",
+        "outcomeSuccessNode": "event7_inn_night",
+        "effects": {
+          "world_flags.dark_legion": "omens",
+          "health": 5
+        }
+      },
+      {
+        "id": "event7_omens_as_elf",
+        "label": "You have smelt this before, and it was not the malt",
+        "condition": "origin.elf == true",
+        "aftermath": "It was six hundred years ago. You were very small. Your grandmother stopped in the middle of a word, and picked you up, and ran.\n\nYou had asked her about it, after. She said that she did not remember any such thing. You had been cross with her for a hundred years about it.\n\nYou think now that it was the truth.",
+        "outcomeSuccessNode": "event7_inn_night",
+        "effects": {
+          "world_flags.dark_legion": "omens",
+          "health": 5
+        }
+      },
+      {
+        "id": "event7_omens_as_royal",
+        "label": "Knock at the nearest door, and ask if they need anything",
+        "condition": "origin.royal == true",
+        "aftermath": "A woman opens it by about an inch.\n\n@Woman: Who sent you?\n\nNobody, you say. She does not know what to do with that. It has been a year of people being sent.\n\nShe thinks. Then she asks you if you could get down the big pot, off the top shelf, as her husband always did it. You get it down. You ask what he was called.",
+        "outcomeSuccessNode": "event7_inn_night",
+        "effects": {
+          "world_flags.dark_legion": "omens",
+          "health": 5
+        }
+      },
+      {
+        "id": "event7_omens_as_civilian",
+        "label": "Go and stand with the sheep, and see what they can see",
+        "condition": "origin.civilian == true",
+        "aftermath": "You grew up with sheep. They are not clever, but they are never wrong about weather.\n\nYou get down among them. They are warm, and they are shaking. All forty are looking at the lane, where it goes down to the churchyard.\n\nThere is nothing there. You stand in the rain and look at it with them, and by the end you are pressed up against them as tight as they are.",
+        "outcomeSuccessNode": "event7_inn_night",
+        "effects": {
+          "world_flags.dark_legion": "omens",
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event7_omens_as_wanderer",
+        "label": "Put a light in the window for whoever is still out",
+        "condition": "origin.wanderer == true",
+        "aftermath": "You have been out there so often. You have seen a hundred of these from the wrong side, from a wet road, and gone past.\n\nYou get a rushlight off the landlord, and stand it on the sill. You watch it take hold.\n\nYou always thought that they were for somebody in particular. You see now that whoever lit them could not possibly have known.",
+        "outcomeSuccessNode": "event7_inn_night",
+        "effects": {
+          "world_flags.dark_legion": "omens",
+          "health": 5
+        }
+      },
+      {
         "id": "legion_hear_fool",
         "label": "Ask the Fool what he thinks he is feeding",
         "preview": "He has been right before. Nobody enjoyed it.",

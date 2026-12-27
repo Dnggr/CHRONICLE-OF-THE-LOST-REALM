@@ -945,6 +945,86 @@
     "narrative": "The cookshop on the fish steps is a hatch in a wall, a bench, and a woman called Mother Hask, who has a strip of felt on her wrist and another on the handle of her ladle.\n\nCorenna asks for two of whatever is hot. It is pease pudding with a bacon end, in a bowl made of yesterday's loaf. She holds out the silver mark. Mother Hask looks at it, and at her, and at the court rings.\n\n@Mother Hask: I've not got change for that, my lady. Not if I sold the bench.\n\n@Corenna: Then keep it, and feed whoever comes next until it is gone.\n\n@Mother Hask: That'll be Thursday week.\n\nCorenna eats standing at first, from habit, one pace behind where you sit. Then she notices, and comes round, and sits. She eats the bowl too, when she sees you do it.\n\n@Corenna: I believe in my mother's claim. More than she does, I think. She treats it as a thing to be won. Votes, tenants, who owes whom. I think it is simply _true_. I have always thought so, and I don't know why, because she has never once told me the grounds. She says the grounds are not for use.\n\n@Corenna: I am twenty-two. I can keep the accounts of eleven manors. I stand where I am put. Last night you watched me hold a cushion for nine hours.\n\nShe wipes her fingers carefully on the felt at her wrist.\n\n@Corenna: If it were mine to do, I would say it aloud in the Hall and let them look at me while I did. It isn't mine to do. I only wanted one person to know I had thought of it.",
     "choices": [
       {
+        "id": "event5_cookshop_as_demon",
+        "label": "Tell her what it is like to be given a name for somebody else's use",
+        "condition": "origin.demon == true",
+        "aftermath": "You had not planned to. It is only that she said _I stand where I am put._\n\n@Corenna: What did you do about it?\n\nYou chose another one, you say. You said it into a rain barrel.\n\nShe does not smile. She asks, quite seriously, whether it had to be a rain barrel. Any barrel would do, you think.",
+        "outcomeSuccessNode": "event5_rolls",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event5_cookshop_as_orc",
+        "label": "Tell her how your people choose who speaks",
+        "condition": "origin.orc == true",
+        "aftermath": "You tell her about the stone. She makes you say it again.\n\n@Corenna: And nobody may answer, but only while they can hold it up?\n\nShe looks up the hill, at the Hall. You can see her handing the stone, in her mind, to every single one of them.\n\nShe laughs so suddenly that she gets pudding on her sleeve.",
+        "outcomeSuccessNode": "event5_rolls",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event5_cookshop_as_mercenary",
+        "label": "Tell her which of tomorrow's people have been paid",
+        "condition": "origin.mercenary == true",
+        "aftermath": "You have been watching the boots. New boots, on men who walk like old ones. There are nine of them in this street.\n\n@Corenna: Whose are they?\n\nYou say that you think two of them are her mother's. She does not look surprised. She only puts her spoon down, very straight, beside the bowl.",
+        "outcomeSuccessNode": "event5_rolls",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event5_cookshop_as_vampire",
+        "label": "Order a bowl, and give it away to whoever is hungriest",
+        "condition": "origin.vampire == true",
+        "aftermath": "You always know who it is. It is a boy by the steps, who is pretending to be waiting for somebody.\n\n@Corenna: You did not eat.\n\nNo, you say.\n\nShe looks at you, and at the boy. She has sat at a table with powerful people every night of her life. You see her work out that she has never before met one who was hungry, and was being polite about it.",
+        "outcomeSuccessNode": "event5_rolls",
+        "effects": {
+          "health": 5
+        }
+      },
+      {
+        "id": "event5_cookshop_as_dwarf",
+        "label": "Look at the wall behind the bench. It is carrying the whole street",
+        "condition": "origin.dwarf == true",
+        "aftermath": "It is a very old wall, and an ugly one. Somebody has hung a pan on it. Every fine house on the hill is standing on that.\n\nYou show her where the weight comes down. She puts her palm flat on it.\n\n@Corenna: Does anyone thank it?\n\nYou had always liked walls. You find that you like her.",
+        "outcomeSuccessNode": "event5_rolls",
+        "effects": {
+          "health": 5
+        }
+      },
+      {
+        "id": "event5_cookshop_as_elf",
+        "label": "Tell her how many claimants to that chair you have seen",
+        "condition": "origin.elf == true",
+        "aftermath": "Eleven. You remember most of them. There was one who bit.\n\n@Corenna: And which were the good ones?\n\nYou think about it. The ones who were a little afraid of it, you say. She does not reply. She turns her cup round, and round again, and it seems to you that she looks slightly less alone.",
+        "outcomeSuccessNode": "event5_rolls",
+        "effects": {
+          "health": 5
+        }
+      },
+      {
+        "id": "event5_cookshop_as_civilian",
+        "label": "Wash up the pot for Mother Hask, since you are sitting there",
+        "condition": "origin.civilian == true",
+        "aftermath": "You have your sleeves up before you notice. Corenna watches for a while. Then she asks if there is another cloth.\n\nShe dries like a person who has only read about it. Mother Hask has to go and look at the river for a minute.\n\n@Mother Hask: That's the first time one of those rings has been in my sink.",
+        "outcomeSuccessNode": "event5_rolls",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event5_cookshop_as_wanderer",
+        "label": "Tell her about sleeping in a hedge, and how one chooses a good one",
+        "condition": "origin.wanderer == true",
+        "aftermath": "You want it thick, and on a slope. You want to be the second person who ever thought of it, not the first.\n\n@Corenna: I have never slept anywhere that I was not put.\n\nShe says it as if she were reading it off a label. She asks you a great many more questions about hedges. You think that she is going to remember every word.",
+        "outcomeSuccessNode": "event5_rolls",
+        "effects": {
+          "health": 5
+        }
+      },
+      {
         "id": "succession_cook_maud",
         "label": "Tell her what the King said about his sister Maud",
         "condition": "flags.event5_heard_king == 'clear'",
@@ -1022,7 +1102,7 @@
   {
     "sceneId": "event5_rolls",
     "illustrationId": null,
-    "narrative": "Under the Hall of Claims is a room with no window and nine hundred years of paper in it. You have standing. The door-ward lets you down between the second bell and the third, as the form allows.\n\nWexler Doone is there before you. He has his staff across his knees and is working beeswax into it with his thumb. Beside him on the table lies a pair of white kid gloves, darned at every finger.\n\n@Wexler: The rite for tomorrow specifies gloves _without stain or mend_. These were my master's. I have petitioned for new ones at each of the last three reigns. I mention it because you look like a person who mentions things to people.\n\nHe does not care who wears the crown. You can see that at once. He cares that the staff strikes three times and not two, that the claimants enter by the north door, and that somebody, some day, buys him gloves.\n\n@Wexler: The Roll of Heirs. Third press, lowest shelf. You may consult. You may not remove, annotate, or breathe upon.\n\nThe Roll is a book as long as your arm. Each reign has its leaf: the heirs of the body, in order, in a herald's hand. You turn back to the old king's children, the leaf that should say who stood to follow him fifty-two years ago.\n\nIt is not there. There is a stub, a finger's width of vellum where a leaf was cut out with a sharp knife and a steady hand. On the stub, at the top, is half of a capital letter.",
+    "narrative": "Under the Hall of Claims is a room with no window and nine hundred years of paper in it. You have standing. The door-ward lets you down between the second bell and the third, as the form allows.\n\nWexler Doone is there before you. He has his staff across his knees and is working beeswax into it with his thumb. Beside him on the table lies a pair of white kid gloves, darned at every finger.\n\n@Wexler: The rite for tomorrow specifies gloves _without stain or mend_. These were my master's. I have petitioned for new ones at each of the last three reigns. I mention it because you look like a person who mentions things to people.\n\nHe does not care who wears the crown. You can see that at once. He cares that the staff strikes three times and not two, that the claimants enter by the north door, and that somebody, some day, buys him gloves.\n\nOn the next press there is another book, lying open. The page is ruled. It has a heading, in gold. There is nothing under it.\n\n@Wexler: There was a reign on that when I was a boy. I used to dust it. I have reported it to three kings.\n\nHe goes on rubbing at the staff. He has gone a little pink.\n\n@Wexler: They ask me which reign. You will see the difficulty.\n\n@Wexler: The Roll of Heirs. Third press, lowest shelf. You may consult. You may not remove, annotate, or breathe upon.\n\nThe Roll is a book as long as your arm. Each reign has its leaf: the heirs of the body, in order, in a herald's hand. You turn back to the old king's children, the leaf that should say who stood to follow him fifty-two years ago.\n\nIt is not there. There is a stub, a finger's width of vellum where a leaf was cut out with a sharp knife and a steady hand. On the stub, at the top, is half of a capital letter.",
     "choices": [
       {
         "id": "succession_rolls_search",
@@ -1067,6 +1147,16 @@
         "preview": "He knows. Whether he may say is another matter.",
         "aftermath": "@Wexler: A herald does not testify to what a page would have said.\n\n@Wexler: A herald may observe that a leaf is absent. He may observe that the letter on the stub is not an A. He may observe that it has been absent fifty-two years, in which time no person with standing has asked him, in form, to produce it.\n\nHe waxes the staff.\n\n@Wexler: You have not asked in form either. I regret that I am not permitted to tell you what the form is. That would be assisting.",
         "outcomeSuccessNode": "event5_rolls_stub"
+      },
+      {
+        "id": "event5_rolls_gap",
+        "label": "Tell Wexler that you believe him about the empty page",
+        "aftermath": "He stops rubbing.\n\n@Wexler: I beg your pardon?\n\nYou say that you have seen it too. Not here. You tell him about it.\n\nHe sits with that for a time. Then he puts the darned gloves on, one finger after another, as he does for coronations. He takes a pen, and he writes at the top of the empty page, _Somebody reigned._\n\n@Wexler: That is an annotation.\n\nHe sounds quite dizzy. He is so shaken by it that he shows you himself where the binders' day-books are kept, and what a cut leaf would have been entered as.",
+        "outcomeSuccessNode": "event5_rolls_found",
+        "effects": {
+          "world_add.gaps_kept": 1,
+          "run_history": "Believed a herald about a reign that had gone from its page"
+        }
       }
     ]
   },

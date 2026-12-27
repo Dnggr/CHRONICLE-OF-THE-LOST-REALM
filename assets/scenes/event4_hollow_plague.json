@@ -57,6 +57,96 @@
     "narrative": "The wheel is off the inn's handcart. Dorrie Marsh, who keeps the Eel and Lantern, wants it back by market day, and Hendrik has told her Thursday three times, on three different Thursdays.\n\n@Hendrik: Hear that?\n\nHe rocks a spoke in its socket. It clicks.\n\n@Hendrik: Spoke's working in the hub. Third one round from the felloe joint. It's always the third. Leave that and the whole wheel starts talking, and a wheel that talks is leaving you. Squeals like a pig at a gate first. Then it goes.\n\nHe stops to cough. It is not Elder Pella's one polite cough. It goes on for some time, and he holds the wheel steady on his knees all through it. Afterwards he wipes his mouth with the heel of his hand, looks at the hand, and puts it under the rim.\n\n@Hendrik: Did I ever tell you about my sister's wedding?\n\nHe told you part of it once, as a joke about a promise.\n\n@Hendrik: Ansa. Married a miller's son at Millbeck, forty years gone. I was to drive her. And the morning of, in rain you could have drowned ducks in, the off wheel drops a spoke not a mile from the house. So I roped it, round like a Midwinter ham, and she rode to her wedding sat on a flour sack, laughing at me the whole road.\n\nHe smiles at the stove.\n\n@Hendrik: That rope held two winters after. Two winters and one wedding. She still writes, every quarter-day. Tells me the price of flour, as if I'd asked.\n\nAcross the room the boy Tob has stopped pouring to listen. Elder Pella taps the slate, and he starts again.",
     "choices": [
       {
+        "id": "event4_stove_as_demon",
+        "label": "Take the hot kettle off the stove with your bare hand, and pour",
+        "condition": "origin.demon == true",
+        "aftermath": "It does not hurt you. You had done it before you thought.\n\nThe room has gone still. Hendrik looks at your hand, and at the kettle.\n\n@Hendrik: Well, that's handy. You'll not have to look for the cloth.\n\nHe holds out his cup. After a moment so does the man next to him.",
+        "outcomeSuccessNode": "event4_rumors",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event4_stove_as_orc",
+        "label": "Move your stool in between him and the draught",
+        "condition": "origin.orc == true",
+        "aftermath": "You are quite wide. It works very well.\n\nNobody says anything. After a time you notice that Pella has moved an old man's chair in behind you as well. Then somebody puts a baby there. By the end of the evening you have most of the parish out of the wind.",
+        "outcomeSuccessNode": "event4_rumors",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event4_stove_as_mercenary",
+        "label": "Ask who has been counting the cups",
+        "condition": "origin.mercenary == true",
+        "aftermath": "Nobody has. You see it go round the room. One camp fever will do that to a company. It gets round on whatever everyone shares.\n\nYou put the cups in a row and scratch a mark on each. You give the job to Tob, and you tell him that he is the only one who can do it. He stands up very straight. By morning everyone in the inn knows which cup is theirs.",
+        "outcomeSuccessNode": "event4_rumors",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event4_stove_as_vampire",
+        "label": "Listen to his heart, and be careful with your face",
+        "condition": "origin.vampire == true",
+        "aftermath": "It goes, and it goes, and it leaves one out. You have sat beside a great many hearts. You know how many of those there are in a person.\n\n@Hendrik: What's it say?\n\nNobody has ever just asked. You tell him it is a good one. That is true. You tell him that he should write to his sister. He looks at you for a moment, and says that he will do it tonight.",
+        "outcomeSuccessNode": "event4_rumors",
+        "effects": {
+          "health": 5
+        }
+      },
+      {
+        "id": "event4_stove_as_dwarf",
+        "label": "Take the other side of the wheel, and tap it",
+        "condition": "origin.dwarf == true",
+        "aftermath": "You tap. He tilts his head. You tap the next one.\n\n@Hendrik: That one.\n\nThat one, you say, at the same time.\n\nYou look at each other across the rim. There is no need to say anything else. You mend it together, and it takes a quarter of an hour, and nobody has talked so little and enjoyed it so much since you left the mountain.",
+        "outcomeSuccessNode": "event4_rumors",
+        "effects": {
+          "health": 5
+        }
+      },
+      {
+        "id": "event4_stove_as_elf",
+        "label": "Tell him what the ones who lived had in common",
+        "condition": "origin.elf == true",
+        "aftermath": "There was a name for it, each time. You can hear the four of them, one behind the other, like steps on a stair.\n\n@Hendrik: You've gone quiet. Is it as bad as all that?\n\nYou could tell him what came next, each time. You tell him what the ones who lived had in common, instead. It was nothing clever. Somebody had brought them water.",
+        "outcomeSuccessNode": "event4_rumors",
+        "effects": {
+          "health": 5
+        }
+      },
+      {
+        "id": "event4_stove_as_royal",
+        "label": "Take off your ring, and hold the wheel for him",
+        "condition": "origin.royal == true",
+        "aftermath": "It would catch in the spokes, he says. He is quite right.\n\nYou have opened two bridges, and a hospital. You have never before been any use to a wheel. He has you turn it a finger's width at a time, and says _there,_ and _there,_ and _no,_ exactly as he would to anybody.",
+        "outcomeSuccessNode": "event4_rumors",
+        "effects": {
+          "health": 5
+        }
+      },
+      {
+        "id": "event4_stove_as_civilian",
+        "label": "Listen to the cough the way your mother would",
+        "condition": "origin.civilian == true",
+        "aftermath": "She used to put her ear flat against your back. You do it. He lets you, which tells you a good deal.\n\nIt is low down, on the left. It crackles like a fire with damp in it.\n\n@Hendrik: Well?\n\nYou tell him that he wants steam, and honey, and somebody to nag him. He says that he had all that once, for thirty-one years.",
+        "outcomeSuccessNode": "event4_rumors",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event4_stove_as_wanderer",
+        "label": "Tell him about a cartwheel you once saw mended with a belt",
+        "condition": "origin.wanderer == true",
+        "aftermath": "@Hendrik: A belt!\n\nHe is delighted. He has you draw it for him, on the slate, on top of Tob's sums. Whose belt? How far did it get?\n\nYou had forgotten that you knew any of this. You have been picking things up along the road for years, and never once turned out your pockets.",
+        "outcomeSuccessNode": "event4_rumors",
+        "effects": {
+          "health": 5
+        }
+      },
+      {
         "id": "plague_stove_why_here",
         "label": "Ask what he is doing so far from his own road",
         "preview": "Let him tell it his way.",
@@ -791,7 +881,7 @@
   {
     "sceneId": "event4_pit",
     "illustrationId": null,
-    "narrative": "The churchyard at the dry end was full by the second day, so Fen has cut a trench in the field behind it, straight and square. It is six foot deep: he is standing in it, and you cannot see his cap.\n\nThe handcart stands at the lip, its wheel still squealing as it settles. Four under the sailcloth this morning. The nearest is a big man, and Fen has put him at the end, alone, with a little more room.\n\nHe goes through pockets, without hurry. He draws off a pair of boots, good ones, and stands them on the grass. A ring comes off a knuckle with a little spit and goes into a flour sack at his belt, onto other things.\n\nThen the part nobody watches. A woman has stiffened with her arms up. Fen takes her by the wrist and the elbow, sets his knee, and does what has to be done, and it makes a sound. He folds her hands. He straightens her cap.\n\n@Fen: Da showed me that. You do it quick and you don't say sorry, because you're not, you're helping.\n\nOver the big man he tips the lime slowly, from the feet up, and stops a while before the face.\n\n@Fen: Boots don't rot for nobody. That's nine silver, those, at Sallow Ferry. You going to say something about the sack?\n\nAt the far end there are prints in the lime, a dog's, but too big, and set too wide. Beyond the field wall something grey stands in the reeds, ribs showing. It was a drover's dog once. It watches the cart.\n\n@Fen: Blight hound. They come in off the Reaches when there's a pit. Da's bill-hook is by the wall, if you're the sort. I just dig deeper.",
+    "narrative": "The churchyard at the dry end was full by the second day, so Fen has cut a trench in the field behind it, straight and square. It is six foot deep: he is standing in it, and you cannot see his cap.\n\nThe handcart stands at the lip, its wheel still squealing as it settles. Four under the sailcloth this morning. The nearest is a big man, and Fen has put him at the end, alone, with a little more room.\n\nHe goes through pockets, without hurry. He draws off a pair of boots, good ones, and stands them on the grass. A ring comes off a knuckle with a little spit and goes into a flour sack at his belt, onto other things.\n\nHe has a stick, and he cuts it for each one. He counts the cuts, and then he counts the trench. He does it again.\n\n@Fen: There's one over.\n\nHe looks at the row of them, under the lime.\n\n@Fen: I know everybody. I've known everybody since I was born, there's only two streets. I put her in there _myself,_ I shut her eyes. Second from the end.\n\n@Fen: Who's that?\n\nThen the part nobody watches. A woman has stiffened with her arms up. Fen takes her by the wrist and the elbow, sets his knee, and does what has to be done, and it makes a sound. He folds her hands. He straightens her cap.\n\n@Fen: Da showed me that. You do it quick and you don't say sorry, because you're not, you're helping.\n\nOver the big man he tips the lime slowly, from the feet up, and stops a while before the face.\n\n@Fen: Boots don't rot for nobody. That's nine silver, those, at Sallow Ferry. You going to say something about the sack?\n\nAt the far end there are prints in the lime, a dog's, but too big, and set too wide. Beyond the field wall something grey stands in the reeds, ribs showing. It was a drover's dog once. It watches the cart.\n\n@Fen: Blight hound. They come in off the Reaches when there's a pit. Da's bill-hook is by the wall, if you're the sort. I just dig deeper.",
     "choices": [
       {
         "id": "plague_pit_hound",
@@ -859,6 +949,17 @@
           "reputation.commonfolk": 1,
           "world_flags.plague_fen": "paid",
           "run_history": "Bought a dead man's boots from Fen so his family could leave the Hollow Reaches"
+        }
+      },
+      {
+        "id": "event4_pit_gap",
+        "label": "Help Fen put up a marker for the one second from the end",
+        "aftermath": "It is half an eel-crate. He has his knife out, but he does not know what to put.\n\nWhat was she like, you say.\n\n@Fen: She had her hair done. All pinned up. She'd done it nice, even though she was. So somebody would see.\n\nHe cuts a hairpin. It is quite a good one. He bangs it in with the flat of the spade.\n\n@Fen: That's not right, though, is it? You can't just lose _somebody._",
+        "outcomeSuccessNode": "event4_line",
+        "effects": {
+          "world_add.gaps_kept": 1,
+          "run_history": "Marked the grave of a woman with her hair pinned up",
+          "world_flags.plague_fen": "helped"
         }
       }
     ]

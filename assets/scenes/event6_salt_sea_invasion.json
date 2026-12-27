@@ -168,8 +168,98 @@
   {
     "sceneId": "event6_net_loft",
     "illustrationId": null,
-    "narrative": "The net loft runs the length of the mole, a stone barn with one long room over the chandlery. At dark the whole town climbs the stair with a bowl. There is a pot of something made of barley and cockles, and nobody asks who you are until you have eaten it.\n\nThe north wall is covered by a net.\n\nIt hangs from rafter to floor, forty paces long, and it has never been wet. You can see that from the color. A fishing net goes black with tar and work. This one is every shade of twine from new straw to old bone, and no two handspans of it are tied alike.\n\n@Maren: The Long Net. Every mesh is somebody the sea kept. When a body is not found, the nearest kin says the name to the ebb. End of the mole, first low water, once. Then they tie a mesh, with the family's own knot. After that the name is in the net and it stays there.\n\nAlong the top beam are nailed the name-boards of lost boats. SORRY, MOTHER. KETTLE'S ADVANCE. THE REST NEXT YEAR.\n\nHalf the town has come up to mend. They sit along the wall with netting needles, going over old meshes where the twine has rotted, and they talk about the sails without looking at each other.\n\nAbove Maren's head, in a row perhaps thirty years old, there is a hole the width of a hand. Its edges have been whipped round with fresh twine, neatly, so it cannot run. Someone has kept that hole from growing for a long time, and never once closed it.",
+    "narrative": "The net loft runs the length of the mole, a stone barn with one long room over the chandlery. At dark the whole town climbs the stair with a bowl. There is a pot of something made of barley and cockles, and nobody asks who you are until you have eaten it.\n\nThe north wall is covered by a net.\n\nIt hangs from rafter to floor, forty paces long, and it has never been wet. You can see that from the color. A fishing net goes black with tar and work. This one is every shade of twine from new straw to old bone, and no two handspans of it are tied alike.\n\n@Maren: The Long Net. Every mesh is somebody the sea kept. When a body is not found, the nearest kin says the name to the ebb. End of the mole, first low water, once. Then they tie a mesh, with the family's own knot. After that the name is in the net and it stays there.\n\nAlong the top beam are nailed the name-boards of lost boats. SORRY, MOTHER. KETTLE'S ADVANCE. THE REST NEXT YEAR.\n\nHalf the town has come up to mend. They sit along the wall with netting needles, going over old meshes where the twine has rotted, and they talk about the sails without looking at each other.\n\nAcross from you a girl has stopped with her needle in the air. She has got to a mesh that is quite sound. It is new. It is this year's.\n\n@Net-Mender: Whose is this one?\n\nIt goes along the bench. People lean in. Each family has its own knot, and there is nobody in this room who does not know them all. Nobody knows that one.\n\n@Maren: Don't be soft. Somebody tied it. I'd have been _standing_ here.\n\nShe puts on her other glasses. For a moment nobody in the loft can hear the sea.\n\nAbove Maren's head, in a row perhaps thirty years old, there is a hole the width of a hand. Its edges have been whipped round with fresh twine, neatly, so it cannot run. Someone has kept that hole from growing for a long time, and never once closed it.",
     "choices": [
+      {
+        "id": "event6_net_loft_as_demon",
+        "label": "Ask if somebody can be put in the net who never had a name",
+        "condition": "origin.demon == true",
+        "aftermath": "There were others, in the circle, before you. They did not last. You do not think that anybody ever called them anything.\n\nMaren does not ask you what you mean. She thinks about it, in a practical way.\n\n@Maren: What did they like?\n\nYou had not expected that. You shut your eyes. _One of them liked it when it rained,_ you say. She ties it herself. Everybody there can tell you now which knot is Liked the Rain.",
+        "outcomeSuccessNode": "event6_torvald_yard",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event6_net_loft_as_orc",
+        "label": "Tell them that your people do this with stones",
+        "condition": "origin.orc == true",
+        "aftermath": "One for each. You carry it up a hill. If it is somebody that you loved, you take a big one.\n\n@Old Man: How big was your biggest?\n\nYou show him, with your arms. He looks at the gap between your hands for some time.\n\n@Old Man: Aye.\n\nHe does not say anything else. He gives you his own needle to use.",
+        "outcomeSuccessNode": "event6_torvald_yard",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event6_net_loft_as_mercenary",
+        "label": "Tie forty of them, without saying what they are for",
+        "condition": "origin.mercenary == true",
+        "aftermath": "It was a company. You do not explain. You just ask for more twine.\n\nAfter the tenth, the boy next to you starts cutting the pieces to length. After the twentieth, somebody puts a lamp by your hand. Nobody asks.\n\nAt the end of it Maren looks along the row.\n\n@Maren: That's a lot of kin.\n\nYes, you say. It was.",
+        "outcomeSuccessNode": "event6_torvald_yard",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event6_net_loft_as_vampire",
+        "label": "Say that you have a name, and no body, and no right to ask",
+        "condition": "origin.vampire == true",
+        "aftermath": "You had not known that you would. Her name was Ilsabet. She was six. She was not lost at sea.\n\nThere is a bit of a silence. Then a woman moves along the bench.\n\n@Net-Mender: Well, you can't leave her out in the _cold,_ can you.\n\nThey show you the plain knot. It takes you a long time. When you let go of it, it holds.",
+        "outcomeSuccessNode": "event6_torvald_yard",
+        "effects": {
+          "health": 5
+        }
+      },
+      {
+        "id": "event6_net_loft_as_dwarf",
+        "label": "Look at how the beam is taking all that weight",
+        "condition": "origin.dwarf == true",
+        "aftermath": "It is an old keel. It was never meant for this. You can see the place where it will go, in ten years or so.\n\nYou do not frighten anyone. You ask for a saw, and a length of oak, and somebody to hold the lamp. By the time the pot is empty there is a brace on it that will still be there when they are all in the net themselves.\n\nMaren gives it a slap. It does not move. She gives you a second bowl.",
+        "outcomeSuccessNode": "event6_torvald_yard",
+        "effects": {
+          "health": 5
+        }
+      },
+      {
+        "id": "event6_net_loft_as_elf",
+        "label": "Find the oldest knot, and tell them who it was",
+        "condition": "origin.elf == true",
+        "aftermath": "It is right in the corner, and it has gone the colour of bone. They have mended round it for three hundred years. Nobody knows whose it is.\n\nYou do. She was called Brid. She sold you a crab. She had a terrible voice, and she would not stop.\n\nThe whole loft has put its needles down. An old man says it over, to get it right. _Brid._ You can hear it go along the wall, from mouth to mouth, like a lamp being passed.",
+        "outcomeSuccessNode": "event6_torvald_yard",
+        "effects": {
+          "health": 5
+        }
+      },
+      {
+        "id": "event6_net_loft_as_royal",
+        "label": "Look for your own family on that wall. There was a prince lost at sea",
+        "condition": "origin.royal == true",
+        "aftermath": "You have to ask. It is in the ninth row. It looks like all the others. There is a cooper on one side of him, and a boy of eleven on the other.\n\nIn the palace there is a marble one, with dolphins.\n\n@Maren: Your great-aunt came and tied it. By herself. She was no good at it. She was here all night.\n\nYou stay there for some time. You had never liked the dolphins.",
+        "outcomeSuccessNode": "event6_torvald_yard",
+        "effects": {
+          "health": 5
+        }
+      },
+      {
+        "id": "event6_net_loft_as_civilian",
+        "label": "Tell them about your own family's knot",
+        "condition": "origin.civilian == true",
+        "aftermath": "You had never thought of it as one. It is only how your father ties a sack.\n\nThey pass a bit of twine down the row to you, and you do it. An old man bends right down to look.\n\n@Old Man: That's a good knot. That's not one of ours. Leave it on, will you? Not in the net. Just on the beam. So we've got it.",
+        "outcomeSuccessNode": "event6_torvald_yard",
+        "effects": {
+          "reputation.commonfolk": 1
+        }
+      },
+      {
+        "id": "event6_net_loft_as_wanderer",
+        "label": "Ask what becomes of the ones who had nobody to tie a knot",
+        "condition": "origin.wanderer == true",
+        "aftermath": "@Maren: Strangers? Off the boats?\n\nShe takes you down to the far end. There is a stretch where every knot is the same plain one, and there are hundreds.\n\n@Maren: We do those on Sundays. Somebody always comes. You'd be there too, if it was you. You needn't look so surprised.",
+        "outcomeSuccessNode": "event6_torvald_yard",
+        "effects": {
+          "health": 5
+        }
+      },
       {
         "id": "invasion_loft_hole",
         "label": "Ask her about the hole",
@@ -199,6 +289,16 @@
         "aftermath": "A man mending beside you follows your eyes.\n\n@Mender: You name a boat for what you owe. Borrowed the money off your mother, she is SORRY, MOTHER till she sinks. Nobody pays the debt off. An unnamed boat is bad luck, and a paid-up man has no reason to go out.\n\nHe bites off his twine.\n\n@Mender: THE REST NEXT YEAR was my uncle. He meant it, too. Every year.",
         "outcomeSuccessNode": "event6_torvald_yard",
         "effects": {}
+      },
+      {
+        "id": "event6_net_loft_gap",
+        "label": "Tie your own thread in beside the knot that nobody knows",
+        "aftermath": "You do not know their knot, so you use the plain one, right up against it.\n\n@Maren: What's that for?\n\nCompany, you say.\n\nShe does not laugh. She is a hard woman, and she has a row of people up there that she can say by heart in the dark. You see her lips begin to move. She is going through them. She is checking.",
+        "outcomeSuccessNode": "event6_torvald_yard",
+        "effects": {
+          "world_add.gaps_kept": 1,
+          "run_history": "Tied a thread beside a knot in the Long Net that nobody knew"
+        }
       }
     ]
   },

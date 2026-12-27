@@ -194,7 +194,7 @@
   {
     "sceneId": "event3_coffin",
     "illustrationId": null,
-    "narrative": "The wheels belong to a handcart, and on the handcart is a coffin.\n\nIt is elm, six foot, planed and oiled. The man pushing it is square and sandy and out of breath, and has a pencil behind each ear.\n\n@Dunmow: I asked what size. I said, what size is a temple. Speaker says, the size of what we've lost. Very nice. I've a jig for six foot and a jig for a child, so. It's had the six foot.\n\nNobody on the ground knows where to look. The lamp-bearers come down off the step. The old man's broom has stopped. The coffin sits on its cart in the middle of all that sky and it is exactly the size of a person.\n\n@Ash-Speaker: Thank you, Dunmow. It's right.\n\n@Bellik: It's a box.\n\n@Ash-Speaker: Yes.\n\n@Bellik: And what goes in the box? There's no body. There never was a body you could, there were forty-one and we buried what we.\n\nHe stops and starts again, lower.\n\n@Bellik: What goes in it?\n\n@Ash-Speaker: Ash from the altar-place. And the small-gifts. They're the only congregation it's got.\n\n@Bellik: You'll not lift one of them. Not one.\n\nIt is the reasonable voice. The other one is in it somewhere, like a stone in a snowball.\n\nBy the gate, under the broken hinge, a man in a good grey coat has unfolded a small table and sat down at it. He has a book open. As each person comes up to stare at the coffin he looks at them, briefly, and writes. He is not hiding it. He looks like a clerk taking a parish count, except that a clerk would look bored.",
+    "narrative": "The wheels belong to a handcart, and on the handcart is a coffin.\n\nIt is elm, six foot, planed and oiled. The man pushing it is square and sandy and out of breath, and has a pencil behind each ear.\n\n@Dunmow: I asked what size. I said, what size is a temple. Speaker says, the size of what we've lost. Very nice. I've a jig for six foot and a jig for a child, so. It's had the six foot.\n\nNobody on the ground knows where to look. The lamp-bearers come down off the step. The old man's broom has stopped. The coffin sits on its cart in the middle of all that sky and it is exactly the size of a person.\n\n@Ash-Speaker: Thank you, Dunmow. It's right.\n\n@Bellik: It's a box.\n\n@Ash-Speaker: Yes.\n\n@Bellik: And what goes in the box? There's no body. There never was a body you could, there were forty-one and we buried what we.\n\nHe stops and starts again, lower.\n\n@Bellik: What goes in it?\n\n@Ash-Speaker: Ash from the altar-place. And the small-gifts. They're the only congregation it's got.\n\n@Bellik: You'll not lift one of them. Not one.\n\nIt is the reasonable voice. The other one is in it somewhere, like a stone in a snowball.\n\nBy the gate, under the broken hinge, a man in a good grey coat has unfolded a small table and sat down at it. He has a book open. As each person comes up to stare at the coffin he looks at them, briefly, and writes. He is not hiding it. He looks like a clerk taking a parish count, except that a clerk would look bored.\n\nOn the side of the cart somebody has chalked up the forty-one, for the reading. You count them. It is only a habit. You make it forty, and a gap.\n\nIt is a gap the length of a name. The chalk has not been rubbed. The boards are not wet.\n\n@Dunmow: That's funny. I did forty-one. I know I did, I ran out of cart.",
     "choices": [
       {
         "id": "coffin_help",
@@ -235,6 +235,16 @@
         "preview": "A coffin tells you things about the people round it.",
         "aftermath": "The Speaker does not touch it. They stand with their hands at their sides, breathing.\n\nIt is the old man who touches it. He comes up as if against his will, and lays his palm flat on the lid, and stands there. Then he takes his sleeve and rubs out the mark his hand has left on the oil.\n\nThe grey man at the gate writes something down. The light is going. From the old oil-press against the wall comes the smell of onions.",
         "outcomeSuccessNode": "event3_kitchen"
+      },
+      {
+        "id": "event3_coffin_gap",
+        "label": "Chalk a line in the gap, so that it does not close up",
+        "aftermath": "It is a plain line, as long as a name. You press hard.\n\n@Dunmow: Who is it, then?\n\nYou say that you do not know. Only that there was one.\n\nHe looks at it with his head on one side. Then he takes the pencil from behind his left ear, and goes over it again, so that it will last in the rain. He does it very neatly. He does everything very neatly.",
+        "outcomeSuccessNode": "event3_kitchen",
+        "effects": {
+          "world_add.gaps_kept": 1,
+          "run_history": "Kept a place among the temple dead for one whose name had gone"
+        }
       }
     ]
   },

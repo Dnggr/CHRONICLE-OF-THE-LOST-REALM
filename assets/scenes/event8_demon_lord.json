@@ -104,6 +104,16 @@
         "when": "flags.settled_invasion == true",
         "after": "Iska's doing.",
         "text": "Three women from the coast have hung a net along the wall, to keep off the draught. Every knot in it is somebody. You came to that shore after the ships had gone. They show you an empty mesh all the same, and put the twine into your hand."
+      },
+      {
+        "when": "flags.gaps_kept >= 1",
+        "after": "@Iska: It's going from the oldest end.",
+        "text": "You have seen this. You have been seeing it for a year.\n\nIt was a line in a petition. It was a letter, or a post with forty notches in it, or a knot that nobody knew. You thought that it was tiredness. You thought that it was ink. It was this, already, long before anyone opened anything. It was only getting in under the door.\n\nAnd you wrote some of it down. You had nearly forgotten that you did."
+      },
+      {
+        "when": "flags.gaps_kept < 1",
+        "after": "@Iska: It's going from the oldest end.",
+        "text": "You have seen this. It takes you a moment to think where.\n\nA clerk was frowning at her own writing, on the Salt Road, and somebody said that it was smudged. There was a grave, and a knot in a net. It was such a small thing, every time, and you were busy. It was this. It was getting in under the door for a whole year, and you looked straight at it, and went on."
       }
     ],
     "choices": [
@@ -664,6 +674,60 @@
     },
     "choices": [
       {
+        "id": "event8_names_gaps_3",
+        "label": "\"Somebody was here.\" Read out what you wrote down on the road",
+        "condition": "flags.gaps_kept == 3 && flags.gaps_read == false",
+        "aftermath": "They are not names. You say so, before you begin. They are only the places where one was.\n\nThere are not very many. You had meant to do it every time. You read out what there is, and leave a space after each one, about as long as a name.\n\nNobody can fill them. But they are quiet for each, and it is a good quiet. It is the kind you leave for a person, and not the other kind.\n\n@Tilde: I'll rule a line for them. A proper one. So that nobody writes over it.",
+        "outcomeSuccessNode": "event8_names",
+        "effects": {
+          "world_flags.gaps_read": true,
+          "world_flags.demon_names_spoken": true,
+          "reputation.honor": 1,
+          "run_history": "Kept a place for some of the names that had gone"
+        }
+      },
+      {
+        "id": "event8_names_gaps_2",
+        "label": "\"Somebody was here.\" Read out what you wrote down on the road",
+        "condition": "flags.gaps_kept == 2 && flags.gaps_read == false",
+        "aftermath": "They are not names. You say so, before you begin. They are only the places where one was.\n\nThere are not very many. You had meant to do it every time. You read out what there is, and leave a space after each one, about as long as a name.\n\nNobody can fill them. But they are quiet for each, and it is a good quiet. It is the kind you leave for a person, and not the other kind.\n\n@Tilde: I'll rule a line for them. A proper one. So that nobody writes over it.",
+        "outcomeSuccessNode": "event8_names",
+        "effects": {
+          "world_flags.gaps_read": true,
+          "world_flags.demon_names_spoken": true,
+          "reputation.honor": 1,
+          "run_history": "Kept a place for some of the names that had gone"
+        }
+      },
+      {
+        "id": "event8_names_gaps_1",
+        "label": "\"Somebody was here.\" Read out what you wrote down on the road",
+        "condition": "flags.gaps_kept == 1 && flags.gaps_read == false",
+        "aftermath": "They are not names. You say so, before you begin. They are only the places where one was.\n\nThere are not very many. You had meant to do it every time. You read out what there is, and leave a space after each one, about as long as a name.\n\nNobody can fill them. But they are quiet for each, and it is a good quiet. It is the kind you leave for a person, and not the other kind.\n\n@Tilde: I'll rule a line for them. A proper one. So that nobody writes over it.",
+        "outcomeSuccessNode": "event8_names",
+        "effects": {
+          "world_flags.gaps_read": true,
+          "world_flags.demon_names_spoken": true,
+          "reputation.honor": 1,
+          "run_history": "Kept a place for some of the names that had gone"
+        }
+      },
+      {
+        "id": "event8_names_gaps_all",
+        "label": "\"Somebody was here.\" Read out all the ones you wrote down on the road",
+        "condition": "flags.gaps_kept >= 4 && flags.gaps_read == false",
+        "aftermath": "They are not names. You say so, before you begin. They are only the places where one was.\n\nThere was one between a Cooper and a Dace. There was one with a blue door, and a chipped jug, who got the words wrong on purpose. There was a woman who had pinned up her hair.\n\nYou stop. There is a big man standing up, at the back, in half a pikeman's coat. He has his hand on the front of it.\n\n@Pikeman: Lys. It's Lys. She got them wrong on _purpose._\n\nThen somebody else is on her feet. _Dace_ was next to _Cress,_ she says. Old Cress, with the donkeys! Nobody had thought of him in a year. It goes round the barn like a fire through dry grass. They are shouting. Tilde cannot write fast enough, and she is laughing, and there is ink all up her arm.\n\nYou had only kept the places. It turns out that that was enough. They had somewhere to come back to.",
+        "outcomeSuccessNode": "event8_names",
+        "effects": {
+          "world_flags.gaps_read": true,
+          "world_flags.gaps_answered": true,
+          "world_flags.demon_names_spoken": true,
+          "health": 10,
+          "reputation.commonfolk": 2,
+          "run_history": "Kept a place for the names that had gone, and heard them come back"
+        }
+      },
+      {
         "id": "demon_name_hendrik",
         "label": "\"Old Hendrik, wheelwright. He told three stories, never the same way twice.\"",
         "condition": "npc.old_hendrik.status == 'dead' && flags.demon_named_hendrik == false",
@@ -940,6 +1004,215 @@
       "flags.dragon_of_skell_outcome == 'bound'": "At ten paces you can feel it. Not a wind. A slope. The paving under your boots is flat, and every part of you insists that the easy direction is forward.\n\nYou reach for the name of the village where you were born and there is a moment, a single dropped stitch, when it is not there.\n\nYou set the Chronicle down on the stones and open it. The first hundred pages are bare ruled vellum.\n\nThen the taste of iron floods your mouth, stronger than you have ever known it, and a shadow crosses the square.\n\nShe comes down out of the north on wings the colour of old iron and lands on the palace steps, behind the door, where the Herald stood. The stone cracks under her. Ten thousand kneeling soldiers do not look up. She does not look at them. She lowers her head until one clouded eye is level with the gap, and regards it, and you feel her judgement of it as a pressure behind your own eyes: _cold. Unkept. A hearth nobody tends._\n\nShe turns the eye to you. An accounting. A party to a contract, asking what is required.\n\nBehind you the realm has stopped at the edge of the square, and is very quiet indeed."
     },
     "choices": [
+      {
+        "id": "event8_own_elf_open",
+        "label": "Sing it. There are eleven verses, and the eel man is in the last",
+        "condition": "origin.elf == true && flags.own_done == true && flags.own_end == 'open'",
+        "aftermath": "You sing it, badly, with the actions. By the third verse there are children singing it behind you, who had it from a boy with a boat. It is a song for remembering what is not safe to drink. It leans on the edge of the door, all eleven verses, and the door gives.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_elf_shut",
+        "label": "Say goodbye to it in the old speech. It takes a long time",
+        "condition": "origin.elf == true && flags.own_done == true && flags.own_end == 'shut'",
+        "aftermath": "You know how to shut a thing, now. You know what it costs, and which side of it you will be standing on. You say the long goodbye, and you do not leave out a word, and at every word the edge of it comes in by the breadth of a leaf.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_dwarf_mended",
+        "label": "Put your knuckles to the frame, and knock three times",
+        "condition": "origin.dwarf == true && flags.own_done == true && flags.own_end == 'mended'",
+        "aftermath": "It is cold. There is no answer. You had not expected one.\n\nYou have been behind a wall like this. You lay there for as long as it took. You put your shoulder to it, and you find the place, and you say to it what you said to the other one. _There you are._",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_dwarf_shut",
+        "label": "Tell it what you told the mountain. No",
+        "condition": "origin.dwarf == true && flags.own_done == true && flags.own_end == 'shut'",
+        "aftermath": "There were three hundred people on that stair, with their bowls, and you said it to them. This is only a hole.\n\nYou say it again. You have had a good deal of practice. It moves.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_vampire_kept",
+        "label": "Count the hearts behind you, aloud, and lean",
+        "condition": "origin.vampire == true && flags.own_done == true && flags.own_end == 'kept'",
+        "aftermath": "Two hundred and three, and a goose. There is one more, that does not beat, up on the cart, with a button sewn inside her sleeve. You count that one too.\n\nIt is a sort of hunger, the thing in front of you. You have sat up all night with worse. You put your back against the edge, and you stay.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_vampire_sent",
+        "label": "Scratch a button on the frame, and push beside it",
+        "condition": "origin.vampire == true && flags.own_done == true && flags.own_end == 'sent'",
+        "aftermath": "It is a small round shape, with four dots in it. It means that somebody is still counting.\n\nYou think of her, on whatever road she is on. You hope that she has found the last one that you left. You put your hand flat beside the mark, and you lean.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_mercenary_led",
+        "label": "\"Fall in!\"",
+        "condition": "origin.mercenary == true && flags.own_done == true && flags.own_end == 'led'",
+        "aftermath": "You had not thought about who would hear you. There are twenty grey cloaks at the back of that crowd, and they are in two lines before the echo has gone. And then there is a third line, behind them, and it is bakers.\n\nNobody has a weapon out. They put their shoulders where you put yours. Somebody, somewhere, is banging a pot.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_mercenary_home",
+        "label": "Call the roll. All sixty",
+        "condition": "origin.mercenary == true && flags.own_done == true && flags.own_end == 'home'",
+        "aftermath": "You know them by heart. You call it as he used to, with a stop after each for the answer.\n\nMost of them do not answer. But some do. You had not seen them there. They came in ones and twos, with their sisters, from the coast, and from the horse fairs. _Present,_ says Stoat, right behind you, and puts his hand on the door.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_orc_whole",
+        "label": "Pick it up as you picked up the stone",
+        "condition": "origin.orc == true && flags.own_done == true && flags.own_end == 'whole'",
+        "aftermath": "You bend your knees. You get your arms right round it. It is much heavier than the stone.\n\nYou have said harder things than this, with your arms shaking, in front of people who knew you. You begin to talk. You tell it everything. And as long as you do not put it down, nothing in the world is allowed to answer.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_orc_half",
+        "label": "Say the half that you left out. Say it out loud, to everyone",
+        "condition": "origin.orc == true && flags.own_done == true && flags.own_end == 'half'",
+        "aftermath": "You say how many houses there were. You say what was on the tables. There are two hundred lowlanders behind you, and some of them are from that road.\n\nNobody throws anything. You hear somebody start to cry, and somebody else say, _hush, let them finish._ It is the last thing that you were carrying. You put your empty hands on the door.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_demon_spared",
+        "label": "Tell it that you know what it is to be opened by a lonely man",
+        "condition": "origin.demon == true && flags.own_done == true && flags.own_end == 'spared'",
+        "aftermath": "Nobody meant it, very likely. You tell it so. Somebody was lonely, and had read a book.\n\nIt does not answer. It is not anyone. But you were not anyone, either, when you came through a door like this, and somebody told you to start from what you did that day. You put both hands on it. You start there.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_demon_witnessed",
+        "label": "Stay where it can see you, and say your name",
+        "condition": "origin.demon == true && flags.own_done == true && flags.own_end == 'witnessed'",
+        "aftermath": "You did this once before, across a great many heads. It is no harder here.\n\nYou say your name. It is not the one that means kneel. The door leans on you, and leans, and your knees do what they like, and you are still standing up.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_demon_left",
+        "label": "Look for the first name, to give it, and find that it has gone",
+        "condition": "origin.demon == true && flags.own_done == true && flags.own_end == 'left'",
+        "aftermath": "You had thought that you could throw it in. It would have been a good bargain. You look all through yourself for the word, and it is not there.\n\nSo there is nothing in you that this can call. You laugh out loud. You had not known, until this moment, that you were free. You put your shoulder to it, and it moves.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_civilian_stayed",
+        "label": "Move up, and make room on the edge of it for somebody else",
+        "condition": "origin.civilian == true && flags.own_done == true && flags.own_end == 'stayed'",
+        "aftermath": "There is a hand next to yours. It has ink on it. It is thin, and it has very old gloves on.\n\n@Nera: I can count for us. If that would help. We ought to push together.\n\nSo you do it on three. On the next three there is a flour-covered one on the other side of her, and it is Joren's. He does not look at her. He pushes.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_civilian_put_out",
+        "label": "Hold up the lamp",
+        "condition": "origin.civilian == true && flags.own_done == true && flags.own_end == 'put_out'",
+        "aftermath": "It is only what your mother did. You do not say anything to it. You hold up the light, on the edge of all that, for anybody who might still be trying to find their way back.\n\nYour arm gets tired. Somebody comes and takes it by the elbow. Then there is another lamp. There are forty of them, and in that light you can see the edge of the door quite plainly, and where to put your hands.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_royal_answered",
+        "label": "\"I read this.\" Say it to every name in the book",
+        "condition": "origin.royal == true && flags.own_done == true && flags.own_end == 'answered'",
+        "aftermath": "You had written it two thousand times. You had thought it was the least that anybody could do.\n\nYou say a name out of the Chronicle, and then you say, _I read this._ And the next. It is not a spell. It is only a person, at the right door for once, opening the letter while there is still time. The gap draws in, like somebody holding their breath.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_royal_shared",
+        "label": "Hand the pages out. \"I cannot read all of it by myself\"",
+        "condition": "origin.royal == true && flags.own_done == true && flags.own_end == 'shared'",
+        "aftermath": "You tear nothing. You only hold the book open, and beckon, and they come up. A carter. A pedlar. A girl of eleven, with a scullery maid beside her, who has her finger under the line.\n\n@Hanne: I can do this one! This one says _Please._\n\nThere are fifty of them reading, all at once, all different. You could not have made that noise alone in a hundred years. The door goes back from it.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_wanderer_sewn",
+        "label": "Tell it that there is a bed for you over a boat shed",
+        "condition": "origin.wanderer == true && flags.own_done == true && flags.own_end == 'sewn'",
+        "aftermath": "It is made of all the people who thought that nobody would notice if they went. You had been one of those. You know how it talks.\n\nThere is a man who would notice, you say. He has got a coat with odd buttons. You lean on the door with everything you have, because somebody has been airing the mattress.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
+      {
+        "id": "event8_own_wanderer_kept",
+        "label": "Say goodbye to them all first. Properly. Then go up to it",
+        "condition": "origin.wanderer == true && flags.own_done == true && flags.own_end == 'kept'",
+        "aftermath": "You turn round. You take your time about it. You tell them that you are going now, and that you did not want them to look up and find it.\n\nIt is only that. It is such a small thing, and there is a whole hole in the world in front of you that is made of people who did not. When you put your hand on the edge of it, it flinches.",
+        "outcomeSuccessNode": "event8_closing",
+        "effects": {
+          "reputation.honor": 1,
+          "run_history": "Met the open door with what they had finished on the road"
+        }
+      },
       {
         "id": "demon_read_chorus",
         "label": "Turn to the crowd. \"I'll read a name. You say it back. Loud.\"",

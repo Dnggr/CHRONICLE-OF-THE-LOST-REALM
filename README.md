@@ -13,7 +13,7 @@ through the aftermath of the events they settled.
 
 ## Download
 
-**[⬇ Download the APK (v1.22.0, 86 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/raw/main/releases/chronicle-of-the-lost-realm-v1.22.0.apk)**
+**[⬇ Download the APK (v1.22.0, 86 MB)](https://github.com/Dnggr/CHRONICLE-OF-THE-LOST-REALM/releases/download/v1.22.0/chronicle-of-the-lost-realm-v1.22.0.apk)**
 
 Android 7.0 or newer. It plays offline and asks for no permissions.
 

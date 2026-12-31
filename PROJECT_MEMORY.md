@@ -1752,3 +1752,17 @@ each colour on its own; none are left. The dead tap on a short page is
 fixed in this release.
 
 Open: never played on a real phone; audio not judged by ear.
+
+## 2026-12-31: the APK moves to GitHub Releases
+
+The owner asked for the APK to move out of the repo and into GitHub Releases.
+
+- `README.md` links to
+  `releases/download/v1.22.0/chronicle-of-the-lost-realm-v1.22.0.apk`, and
+  the APK is deleted from `releases/`. Copies in old commits stay in history.
+- From now on, do not commit APKs. Publish each version as a release with the
+  tag `vX.Y.Z` and the APK attached, then update the README's link, size and
+  SHA-256.
+- Open: the v1.22.0 release has to be published by the owner (the session
+  that made this change was refused permission to create releases). Publish it
+  before merging this change to `main`, or the README link gives a 404.
